@@ -1,0 +1,35 @@
+{
+  "id": "CAP-0004",
+  "alias": [
+    "requisitos-de-calidad"
+  ],
+  "dimension": "que-se-pide",
+  "orden": 4,
+  "nombre": {
+    "es": "Requisitos de calidad"
+  },
+  "tipo": "concepto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    64,
+    65,
+    120,
+    134,
+    197,
+    353,
+    368,
+    422,
+    440
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ",
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

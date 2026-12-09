@@ -1,0 +1,33 @@
+{
+  "id": "CAP-0069",
+  "alias": [
+    "refactorizar-con-la-prueba"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 44,
+  "nombre": {
+    "es": "Refactorizar con la prueba"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Mejorar la organización del código sin cambiar el resultado, vigilado por la prueba."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    62,
+    79,
+    81
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON",
+      "MAN"
+    ],
+    "iso25010": [
+      "MAN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

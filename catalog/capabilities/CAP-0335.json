@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0335",
+  "alias": [
+    "identidad-por-proyecto"
+  ],
+  "dimension": "conocimiento-entre-proyectos",
+  "orden": 6,
+  "nombre": {
+    "es": "Identidad por proyecto"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Evita confundir requisitos distintos que comparten el mismo identificador en dos repositorios."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    314
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "CAP-0015",
+  "alias": [
+    "carpeta-desechables"
+  ],
+  "dimension": "como-se-organiza",
+  "orden": 2,
+  "nombre": {
+    "es": "Carpeta desechables"
+  },
+  "tipo": "artefacto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    39,
+    117,
+    337
+  ],
+  "arranque": [
+    13,
+    14,
+    15
+  ],
+  "marcos": {
+    "swebok": [
+      "SCM"
+    ],
+    "iso25010": [
+      "MAN"
+    ],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

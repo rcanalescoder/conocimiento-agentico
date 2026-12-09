@@ -1,0 +1,37 @@
+{
+  "id": "P-063",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Nota para quien revisa (Shen y Tamkin; Balepur et al.) (amplía P-041)"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones que añaden los estudios recientes",
+  "version": "2.0",
+  "huella": "sha256:c77c5472eb3c2113cda44af8427656ef6a58d96577e6e9184438ba62d7d3b9ad",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:7ca4d843ccdcee077dbf43fe622b134049fc4348951beaefe0b7b6711d68deab"
+  },
+  "capacidades": [
+    "CAP-0094"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [
+    {
+      "tipo": "amplia",
+      "pieza": "P-041"
+    }
+  ],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "376"
+  },
+  "estado": "publicado-en-el-libro"
+}

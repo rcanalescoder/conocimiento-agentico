@@ -1,0 +1,32 @@
+{
+  "id": "P-047",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Compatibilidad y vuelta atrás"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones de control de versiones, integración y entrega",
+  "version": "2.0",
+  "huella": "sha256:3fbc595d67c56941505a12a7dcabda17a306897b287e34c1438ee35d4edbc017",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:b5a004d600a66ecc0c54d41f9af7912442e306e30b5c61dd5f24045ce18e08d5"
+  },
+  "capacidades": [
+    "CAP-0117"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "171"
+  },
+  "estado": "publicado-en-el-libro"
+}

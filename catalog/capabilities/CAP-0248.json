@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0248",
+  "alias": [
+    "orden-batch"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 40,
+  "nombre": {
+    "es": "Orden batch"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Reparte un cambio grande en unidades paralelas, cada una en su worktree."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    241
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

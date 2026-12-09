@@ -1,0 +1,5 @@
+{
+  "id": "S-versiones-coordinadas",
+  "descripcion": "Use it every time you build a package, change the data schema or modify a service's contract. It keeps the versions of the program, the database and the services coordinated; you assign the numbers.",
+  "titulo": "coordinated-versions"
+}

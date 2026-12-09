@@ -1,0 +1,234 @@
+{
+  "formato": "catalogo-agentico-nucleo/1",
+  "id": "general",
+  "nombre": {
+    "es": "Catálogo del libro",
+    "en": "Book catalogue"
+  },
+  "version": "1.0.3",
+  "fecha": "2026-12-09",
+  "edicionBase": {
+    "fecha": "2026-11-15"
+  },
+  "procedencia": {
+    "libro": {
+      "titulo": {
+        "es": "Desarrollo agéntico de software basado en especificaciones"
+      },
+      "autor": "Roberto Canales Mora",
+      "ediciones": [],
+      "pagina": {
+        "es": "https://hardment.com/sdd.html",
+        "en": "https://hardment.com/en/sdd.html"
+      }
+    },
+    "compra": [
+      {
+        "id": "leanpub",
+        "formato": {
+          "es": "PDF",
+          "en": "PDF"
+        },
+        "url": "https://leanpub.com/desarrollo-agentico-de-software-basado-en-especificaciones"
+      },
+      {
+        "id": "amazon-papel",
+        "formato": {
+          "es": "Tapa blanda",
+          "en": "Paperback"
+        },
+        "url": "https://www.amazon.es/dp/B0HSTFV5LC"
+      },
+      {
+        "id": "amazon-kindle",
+        "formato": {
+          "es": "Kindle",
+          "en": "Kindle"
+        },
+        "url": "https://www.amazon.es/dp/B0HP67JBVX"
+      }
+    ]
+  },
+  "plantaBaja": {
+    "id": "tu-aplicacion",
+    "color": "#56657a",
+    "nombre": {
+      "es": "Tu aplicación",
+      "en": "Your application"
+    },
+    "lema": {
+      "es": "Lo que un agente construye en un solo encargo: pantallas, lógica, datos y un repositorio. Funciona, y por eso parece terminada.",
+      "en": "What an agent builds from a single request: screens, logic, data and a repository. It works, which is why it looks finished."
+    },
+    "pregunta": {
+      "es": "¿Funciona?",
+      "en": "Does it work?"
+    },
+    "piezas": [
+      {
+        "es": "Interfaz",
+        "en": "Interface"
+      },
+      {
+        "es": "Lógica",
+        "en": "Logic"
+      },
+      {
+        "es": "Datos",
+        "en": "Data"
+      },
+      {
+        "es": "Repositorio",
+        "en": "Repository"
+      }
+    ]
+  },
+  "marcos": {
+    "swebok": [
+      {
+        "codigo": "REQ",
+        "es": "Requisitos",
+        "en": "Software Requirements"
+      },
+      {
+        "codigo": "ARQ",
+        "es": "Arquitectura",
+        "en": "Software Architecture"
+      },
+      {
+        "codigo": "DIS",
+        "es": "Diseño",
+        "en": "Software Design"
+      },
+      {
+        "codigo": "CON",
+        "es": "Construcción",
+        "en": "Software Construction"
+      },
+      {
+        "codigo": "PRU",
+        "es": "Pruebas",
+        "en": "Software Testing"
+      },
+      {
+        "codigo": "OPE",
+        "es": "Operaciones",
+        "en": "Software Engineering Operations"
+      },
+      {
+        "codigo": "MAN",
+        "es": "Mantenimiento",
+        "en": "Software Maintenance"
+      },
+      {
+        "codigo": "SCM",
+        "es": "Gestión de configuración",
+        "en": "Software Configuration Management"
+      },
+      {
+        "codigo": "GES",
+        "es": "Gestión",
+        "en": "Software Engineering Management"
+      },
+      {
+        "codigo": "PRO",
+        "es": "Proceso",
+        "en": "Software Engineering Process"
+      },
+      {
+        "codigo": "MOD",
+        "es": "Modelos y métodos",
+        "en": "Software Engineering Models and Methods"
+      },
+      {
+        "codigo": "CAL",
+        "es": "Calidad",
+        "en": "Software Quality"
+      },
+      {
+        "codigo": "SEG",
+        "es": "Seguridad",
+        "en": "Software Security"
+      },
+      {
+        "codigo": "PRA",
+        "es": "Práctica profesional",
+        "en": "Software Engineering Professional Practice"
+      },
+      {
+        "codigo": "ECO",
+        "es": "Economía",
+        "en": "Software Engineering Economics"
+      },
+      {
+        "codigo": "FCO",
+        "es": "Fundamentos de computación",
+        "en": "Computing Foundations"
+      },
+      {
+        "codigo": "FMA",
+        "es": "Fundamentos matemáticos",
+        "en": "Mathematical Foundations"
+      },
+      {
+        "codigo": "FIN",
+        "es": "Fundamentos de ingeniería",
+        "en": "Engineering Foundations"
+      }
+    ],
+    "iso25010": [
+      {
+        "codigo": "FUN",
+        "es": "Adecuación funcional",
+        "en": "Functional suitability"
+      },
+      {
+        "codigo": "REN",
+        "es": "Eficiencia de desempeño",
+        "en": "Performance efficiency"
+      },
+      {
+        "codigo": "COM",
+        "es": "Compatibilidad",
+        "en": "Compatibility"
+      },
+      {
+        "codigo": "INT",
+        "es": "Capacidad de interacción",
+        "en": "Interaction capability"
+      },
+      {
+        "codigo": "FIA",
+        "es": "Fiabilidad",
+        "en": "Reliability"
+      },
+      {
+        "codigo": "SEG",
+        "es": "Seguridad",
+        "en": "Security"
+      },
+      {
+        "codigo": "MAN",
+        "es": "Mantenibilidad",
+        "en": "Maintainability"
+      },
+      {
+        "codigo": "FLE",
+        "es": "Flexibilidad",
+        "en": "Flexibility"
+      },
+      {
+        "codigo": "SAF",
+        "es": "Seguridad frente a daños",
+        "en": "Safety"
+      }
+    ]
+  },
+  "interno": {
+    "nota": "No se publica: el generador no lo copia al índice ni al zip.",
+    "manuscritos": [
+      "LibroEspecificaciones84a.docx",
+      "Algrano17.docx"
+    ]
+  }
+}

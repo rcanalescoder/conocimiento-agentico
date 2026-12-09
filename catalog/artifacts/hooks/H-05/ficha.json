@@ -1,0 +1,39 @@
+{
+  "id": "H-05",
+  "alias": [],
+  "tipo": "hook",
+  "papel": null,
+  "titulo": {
+    "es": "No terminar con pendientes",
+    "en": "Do not finish with pending work"
+  },
+  "descripcion": {
+    "es": "Variante estricta del anterior: impide que el agente termine mientras queden tareas sin cerrar.",
+    "en": "Strict variant of the previous one: stops the agent from finishing while tasks remain open."
+  },
+  "version": "1.0",
+  "huella": "sha256:1ee4f1d795bed40e85c373c70e4a603fb4c3611f57dc14bb2544e95e46eb3942",
+  "archivo": "configuracion.json",
+  "versionAnterior": null,
+  "hook": {
+    "evento": "Stop",
+    "matcher": "",
+    "orden": ".claude/hooks/pendientes-estricto.sh"
+  },
+  "incompleto": true,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0167",
+    "CAP-0170"
+  ],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "464"
+  },
+  "estado": "propuesta"
+}

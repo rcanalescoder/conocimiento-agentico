@@ -1,0 +1,12 @@
+{
+  "catalogo.json": {
+    "sha256": "b9b7287926cab23560bf1de90806fe25d65d0f259cf54180cc987a8e5503fa71",
+    "bytes": 635726
+  },
+  "catalogo.zip": {
+    "sha256": "6408e60d8ee68538c0a4f60e9f0fdf195b0cb48e9afed08f5226c49993b55e3c",
+    "bytes": 205899
+  },
+  "version": "0.5.0",
+  "fecha": "2026-12-07"
+}

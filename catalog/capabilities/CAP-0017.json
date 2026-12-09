@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0017",
+  "alias": [
+    "dependencias-externas"
+  ],
+  "dimension": "como-se-organiza",
+  "orden": 4,
+  "nombre": {
+    "es": "Dependencias externas"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    101,
+    102,
+    121,
+    369
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "ARQ",
+      "DIS"
+    ],
+    "iso25010": [
+      "FIA"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

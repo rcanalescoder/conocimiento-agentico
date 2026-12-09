@@ -1,0 +1,35 @@
+{
+  "id": "CAP-0128",
+  "alias": [
+    "regenerar-un-modulo"
+  ],
+  "dimension": "usarla-y-mantenerla",
+  "orden": 6,
+  "nombre": {
+    "es": "Regenerar un módulo"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    132,
+    177,
+    179,
+    298,
+    372,
+    405,
+    432,
+    455
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MAN"
+    ],
+    "iso25010": [
+      "MAN"
+    ],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

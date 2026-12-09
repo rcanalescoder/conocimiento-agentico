@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0193",
+  "alias": [
+    "sesgo-de-automatizacion"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 61,
+  "nombre": {
+    "es": "Sesgo de automatización"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Confiar sin mirar en lo que propone el sistema: con demasiadas preguntas y pausas, quien revisa pierde la atención y lo acepta todo.",
+    "en": "Trusting what the system proposes without checking: with too many questions and pauses, the reviewer loses attention and accepts everything."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    45
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRA"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

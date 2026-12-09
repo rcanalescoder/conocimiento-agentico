@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0158",
+  "alias": [
+    "desacuerdo-y-lagunas-p02-p03"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 26,
+  "nombre": {
+    "es": "Desacuerdo y lagunas (P02/P03)"
+  },
+  "tipo": "regla",
+  "que": {
+    "es": "Ante interpretaciones distintas se exige dueño de la decisión y no se rellenan lagunas."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    390
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

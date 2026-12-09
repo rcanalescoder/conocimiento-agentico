@@ -1,0 +1,1 @@
+Al cerrar una tanda larga, dime qué parte del contexto sobró y qué órdenes devolvieron más salida de la necesaria, y propón cómo recortarlas la próxima vez (un filtro, un rango o un resumen guardado en fichero).

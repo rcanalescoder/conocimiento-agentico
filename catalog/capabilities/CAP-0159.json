@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0159",
+  "alias": [
+    "desalineaciones-del-agente"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 27,
+  "nombre": {
+    "es": "Desalineaciones del agente"
+  },
+  "tipo": "control",
+  "que": {
+    "es": "Clasifica los fallos: diagnóstico, intención, restricción ignorada, exceso de iniciativa, defecto, herramientas, informe inexacto."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    189,
+    204
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

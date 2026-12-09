@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0239",
+  "alias": [
+    "herramienta-tessl"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 31,
+  "nombre": {
+    "es": "Herramienta Tessl"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Gestiona reglas y skills como paquetes con versión, como dependencias del código."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    297
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

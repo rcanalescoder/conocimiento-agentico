@@ -1,0 +1,37 @@
+{
+  "id": "CAP-0003",
+  "alias": [
+    "requisitos-comprobables"
+  ],
+  "dimension": "que-se-pide",
+  "orden": 3,
+  "nombre": {
+    "es": "Requisitos comprobables"
+  },
+  "tipo": "artefacto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    65,
+    69,
+    70,
+    117,
+    120,
+    236,
+    353,
+    367,
+    379,
+    430
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

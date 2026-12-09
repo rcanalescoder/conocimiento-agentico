@@ -1,0 +1,5 @@
+{
+  "id": "S-portabilidad",
+  "descripcion": "Check whether an already closed change can be repeated with another model using only what is in the repository. Use before changing model or environment, and from time to time to find out how much the project depends on the current one.",
+  "titulo": "portability"
+}

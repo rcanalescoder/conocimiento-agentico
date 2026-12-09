@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0211",
+  "alias": [
+    "run-y-verify"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 3,
+  "nombre": {
+    "es": "/run y /verify"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Arrancan la aplicación y la prueban como una persona, sin ratificar ni corregir."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    240
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

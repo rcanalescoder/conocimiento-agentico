@@ -1,0 +1,41 @@
+{
+  "id": "P-058",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Contexto por dominio (Sam-Bodden; Grabowski) (amplía P-018 y P-020)"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones que añaden los estudios recientes",
+  "version": "2.0",
+  "huella": "sha256:46a30e22ffb6f780e1d5c2f3d69ae8e15cdf9602a730e370acaa6497175c66ba",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:d1eb533d214341d8342624b1256e93c13ae1eeb94fc127b65491340178b71954"
+  },
+  "capacidades": [
+    "CAP-0134"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [
+    {
+      "tipo": "amplia",
+      "pieza": "P-018"
+    },
+    {
+      "tipo": "amplia",
+      "pieza": "P-020"
+    }
+  ],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "212"
+  },
+  "estado": "publicado-en-el-libro"
+}

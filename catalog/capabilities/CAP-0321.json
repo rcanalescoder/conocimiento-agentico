@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0321",
+  "alias": [
+    "prototipo-desechable"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 14,
+  "nombre": {
+    "es": "Prototipo desechable"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Explorar rápido un comportamiento incierto, tirando el código antes de integrar."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    29,
+    355
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ",
+      "MOD"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

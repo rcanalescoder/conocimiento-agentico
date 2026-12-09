@@ -1,0 +1,39 @@
+{
+  "id": "EQ-ADR-006",
+  "alias": [],
+  "tipo": "adr",
+  "papel": null,
+  "titulo": {
+    "es": "Datos: un fichero SQLite junto a la aplicación",
+    "en": "Data: a SQLite file next to the application"
+  },
+  "descripcion": {
+    "es": "El agente guardó los tickets, las fotos, las cuentas y las sesiones en un fichero SQLite en la carpeta de la aplicación, y creaba las tablas al arrancar."
+  },
+  "grupo": null,
+  "version": "1.0",
+  "huella": "sha256:c15cb9e3027f69b60ba82865f75da555622cc6a8a3333835dd2c1724e54b9e1b",
+  "archivo": "adr.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0016"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Solo la aplicación de tickets de gastos del ejemplo, en su versión anterior a la etapa 3. Sirve de modelo para escribir lo que decidió un agente sin que nadie lo pidiera."
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "equipo",
+    "iteracion": "Etapa 3: la empresa adopta la aplicación"
+  },
+  "estado": "propuesta",
+  "ambito": "proyecto",
+  "decision": {
+    "estado": "sustituida",
+    "sustituidaPor": "EQ-ADR-002",
+    "excepcionDe": null,
+    "excepcion": null
+  },
+  "desde": null
+}

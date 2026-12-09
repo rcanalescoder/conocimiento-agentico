@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0342",
+  "alias": [
+    "rag-y-graphrag"
+  ],
+  "dimension": "conocimiento-entre-proyectos",
+  "orden": 13,
+  "nombre": {
+    "es": "RAG y GraphRAG"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Da al asistente solo los pasajes recuperados y sigue relaciones entre elementos conectados."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    334
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "FCO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

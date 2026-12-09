@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0270",
+  "alias": [
+    "tres-documentos-por-funcionalidad"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 62,
+  "nombre": {
+    "es": "Tres documentos por funcionalidad"
+  },
+  "tipo": "artefacto",
+  "que": {
+    "es": "Separa qué debe hacer, cómo se construirá y qué trabajo hay."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    269
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

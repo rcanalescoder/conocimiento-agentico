@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0315",
+  "alias": [
+    "jaula-trinquete-y-verja"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 8,
+  "nombre": {
+    "es": "Jaula, trinquete y verja"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Generación acotada, sin retroceder en lo ratificado y con bloqueo automático en la CI."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    10,
+    356
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

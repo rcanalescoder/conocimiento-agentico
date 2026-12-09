@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0071",
+  "alias": [
+    "revision-de-pruebas"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 46,
+  "nombre": {
+    "es": "Revisión de pruebas"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    88,
+    89,
+    123,
+    213,
+    363,
+    377
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL",
+      "PRU"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

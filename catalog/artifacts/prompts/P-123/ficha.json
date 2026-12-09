@@ -1,0 +1,29 @@
+{
+  "id": "P-123",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Documentación de la versión instalada"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de otras propuestas",
+  "version": "1.1",
+  "huella": "sha256:5885942e529792a5cc37f9b2d8c57bb2007bec8b0597e3d6716b8d047e9f30ed",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0125"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "381"
+  },
+  "estado": "publicado-en-el-libro"
+}

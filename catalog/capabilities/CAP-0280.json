@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0280",
+  "alias": [
+    "ciclo-de-vida-asistido"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 6,
+  "nombre": {
+    "es": "Ciclo de vida asistido"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Sitúa SDD dentro del ciclo completo, sin cubrir descubrimiento ni operación."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    132,
+    356
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

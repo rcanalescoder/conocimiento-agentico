@@ -1,0 +1,1 @@
+Si el sistema llama a otro servicio, define en el contrato qué se responde cuando falla, añade un cortacircuitos con tiempo de espera y reintento, y registra cada vez que se active.

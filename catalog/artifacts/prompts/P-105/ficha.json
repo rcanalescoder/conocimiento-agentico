@@ -1,0 +1,35 @@
+{
+  "id": "P-105",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Proteger la constitución y las pruebas"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de lo visto en Spec Kit",
+  "version": "2.0",
+  "huella": "sha256:124ba3cd63e90dfacada69b075257e7982f7a3a87a9f9964056828798992b8cf",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:a42cb9d7fd27085e21c156b057a53f732a952d772279802b976e05ae98f316c6"
+  },
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0079"
+  ],
+  "motivoPropuesta": {
+    "es": "Prohíbe cambiar el valor esperado de una prueba ratificada para que pase."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "P-008",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Revisión de pruebas"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones de las piezas que SDD hereda",
+  "version": "2.0",
+  "huella": "sha256:dd430acee00aff74ce1c0b33cfa27ff74c55527938349d4984292332f78c8474",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:6004aaff059de1bfff51565b353e53d4ffe50f54f32602455c68489e78aebb10"
+  },
+  "capacidades": [
+    "CAP-0071",
+    "CAP-0139"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "123"
+  },
+  "estado": "publicado-en-el-libro"
+}

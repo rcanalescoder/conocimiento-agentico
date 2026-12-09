@@ -1,0 +1,1 @@
+Sustituye por dobles solo lo que no controlas: lo que enumera la guía de pruebas y, si el proyecto los llama, los servicios externos. Usa stubs o fakes para controlar respuestas y mocks o spies para comprobar llamadas. Si el producto usa un modelo de lenguaje, lo que pase por él se prueba con el modelo real; una captura de pantalla no acredita el comportamiento.

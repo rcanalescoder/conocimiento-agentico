@@ -1,0 +1,32 @@
+{
+  "id": "P-077",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Rendimiento"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones del espectro y para proteger lo ratificado",
+  "version": "2.0",
+  "huella": "sha256:086cc3bd14612f54f0d6cef8e4e4b0d64edbddc7d0a23285d6ea0055e6f10098",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:886203c192375508164d23584e7eb5d5a28cf39bd4576e0e8b23ea55a2a1ebfe"
+  },
+  "capacidades": [
+    "CAP-0129"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "374"
+  },
+  "estado": "publicado-en-el-libro"
+}

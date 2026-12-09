@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0032",
+  "alias": [
+    "que-queda-sin-comprobar"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 7,
+  "nombre": {
+    "es": "Qué queda sin comprobar"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    39,
+    81,
+    191,
+    374,
+    461
+  ],
+  "arranque": [
+    3
+  ],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

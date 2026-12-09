@@ -1,0 +1,33 @@
+{
+  "id": "P-037",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Acciones protegidas"
+  },
+  "descripcion": null,
+  "grupo": "Lo que podemos montar con Claude Code",
+  "version": "2.0",
+  "huella": "sha256:8ef987625e64f2f61c973428778cd4219aade9107dc30589f2bfe7fc3397359b",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:8c37ab4fa81da63dd078b232f32c0a1c7928b0cbffb758e94a6f9f7d22ee6743"
+  },
+  "capacidades": [
+    "CAP-0086",
+    "CAP-0105"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "122"
+  },
+  "estado": "publicado-en-el-libro"
+}

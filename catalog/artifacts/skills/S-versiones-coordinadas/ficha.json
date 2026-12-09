@@ -1,0 +1,36 @@
+{
+  "id": "S-versiones-coordinadas",
+  "alias": [
+    "versiones-coordinadas"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "versiones-coordinadas"
+  },
+  "descripcion": {
+    "es": "Úsala cada vez que construyas un paquete, cambies el esquema de datos o modifiques el contrato de un servicio. Mantiene coordinadas las versiones del programa, de la base de datos y de los servicios; los números los asignas tú."
+  },
+  "version": "2.0",
+  "huella": "sha256:5b412b904322e5eebc6e69c5c9a37bf8212341c2b2095005b13df99925026cb4",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:1eea46186945d2e95cbc48e4ae2c188f20b537d439af6879240377d83838cbfa"
+  },
+  "capacidades": [
+    "CAP-0111"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:8f4ed8e5142873935f8eb140a7f78f182d80adb6c3e46f9e92cea49383213a46"
+}

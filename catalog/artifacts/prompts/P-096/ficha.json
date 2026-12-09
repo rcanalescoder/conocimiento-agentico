@@ -1,0 +1,32 @@
+{
+  "id": "P-096",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Cambio de versión"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones para el entorno del agente",
+  "version": "2.0",
+  "huella": "sha256:d45ff798dc2019085ff699470fe5927559b6ad23640851d1bcb692719a51801c",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:0a31905c15a853a5cc7002d8d4c3515b7996fa93149dafb578483e932becbaee"
+  },
+  "capacidades": [
+    "CAP-0111"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "236"
+  },
+  "estado": "publicado-en-el-libro"
+}

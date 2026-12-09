@@ -1,0 +1,32 @@
+{
+  "id": "P-115",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Explorar antes de proponer"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de lo visto en OpenSpec",
+  "version": "2.0",
+  "huella": "sha256:5bf232545e7af13c5f2b0a897de06b399f33ad3e63f1d6b7c243db72d7575d7a",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:76786b193775db743acd41a03745770d4bc4b07498a2b616d8da99840cd5e537"
+  },
+  "capacidades": [
+    "CAP-0093"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "380"
+  },
+  "estado": "publicado-en-el-libro"
+}

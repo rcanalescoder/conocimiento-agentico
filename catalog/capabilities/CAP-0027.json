@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0027",
+  "alias": [
+    "escenarios-de-uso"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 2,
+  "nombre": {
+    "es": "Escenarios de uso"
+  },
+  "tipo": "concepto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    90,
+    91,
+    258
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ",
+      "PRU"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

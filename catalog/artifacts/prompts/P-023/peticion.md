@@ -1,0 +1,1 @@
+No empieces una tarea que no cumpla la definición de listo. Si falta algo, pregunta en lugar de suponer.

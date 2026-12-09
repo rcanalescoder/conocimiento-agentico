@@ -1,0 +1,7 @@
+{
+  "id": "EQ-ADR-009",
+  "titulo": "Temporary exception: expense approvers outside the token",
+  "descripcion": "Until 30 June 2027, the receipt application may store who approves whose expenses in a relationship of its own, only to approve or reject, because the identity provider does not know this yet. Exception to obligation 3.4 of EQ-ADR-003.",
+  "aplicabilidad": "Only the expense-receipt application, and only the approval and rejection of receipts by the line manager. The rest of EQ-ADR-003 still applies.",
+  "motivoExcepcion": "The identity provider will not know who reports to whom until summer 2027, and managers need to approve their staff's expenses straight away."
+}

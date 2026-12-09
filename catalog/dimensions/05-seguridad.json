@@ -1,0 +1,18 @@
+{
+  "id": "seguridad",
+  "orden": 5,
+  "grupo": "proyecto",
+  "color": "#b8326e",
+  "nombre": {
+    "es": "Seguridad",
+    "en": "Security"
+  },
+  "pregunta": {
+    "es": "¿Qué lleva dentro tu aplicación y de qué te fías?",
+    "en": "What is inside your application, and what do you trust?"
+  },
+  "lema": {
+    "es": "Saber qué piezas lleva dentro la aplicación y desconfiar de lo que viene de fuera.",
+    "en": "Know which components the application contains and distrust what comes from outside."
+  }
+}

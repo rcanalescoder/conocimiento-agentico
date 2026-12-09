@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0241",
+  "alias": [
+    "linter-del-codigo"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 33,
+  "nombre": {
+    "es": "Linter del código"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Analiza el código sin ejecutarlo y señala errores probables y reglas incumplidas."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    153
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON",
+      "CAL"
+    ],
+    "iso25010": [
+      "MAN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

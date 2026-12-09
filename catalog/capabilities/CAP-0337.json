@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0337",
+  "alias": [
+    "llm-wiki-de-karpathy"
+  ],
+  "dimension": "conocimiento-entre-proyectos",
+  "orden": 8,
+  "nombre": {
+    "es": "LLM Wiki de Karpathy"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Separa fuentes en bruto de páginas enlazadas que mantiene un agente."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    316
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

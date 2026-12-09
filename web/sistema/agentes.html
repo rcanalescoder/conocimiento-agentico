@@ -1,0 +1,296 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'">
+<title data-t="agentes.titulo">Conecta tu agente al catálogo (MCP) | Conocimiento agéntico</title>
+<link rel="canonical" href="https://hardment.com/conocimiento-agentico/agentes.html">
+<link rel="icon" href="recursos/favicon-hardment.svg">
+<link rel="stylesheet" href="recursos/fonts/fonts.css">
+<link rel="stylesheet" href="sistema.css">
+</head>
+<body>
+<a class="salto" href="#contenido" data-t="common.skip">Saltar al contenido</a>
+<!-- hardment:cabecera -->
+<main id="contenido" tabindex="-1">
+
+<section class="hero">
+<div class="envoltorio hero__rejilla">
+<div>
+<p class="kicker" data-t="agentes.1">Para tu agente</p>
+<h1 data-t="agentes.2">Que tu agente consulte el catálogo antes de dar algo por terminado</h1>
+<p class="entradilla" data-t="agentes.3">Con un servidor MCP, Claude Code, Codex u otro cliente pueden buscar en el mismo catálogo que ves en la web. Necesitas tener Node instalado; después son dos órdenes y una instrucción.</p>
+<ul class="indice">
+<li><a href="#que-es" data-t="agentes.4">Qué es un MCP</a></li>
+<li><a href="#antes" data-t="agentes.5">Antes de empezar</a></li>
+<li><a href="#instalar" data-t="agentes.6">Instalar</a></li>
+<li><a href="#instruccion" data-t="agentes.7">La instrucción</a></li>
+<li><a href="#herramientas" data-t="agentes.8">Herramientas</a></li>
+<li><a href="#no-hace" data-t="agentes.9">Lo que no hace</a></li>
+<li><a href="#seguridad" data-t="agentes.10">Seguridad</a></li>
+<li><a href="#sin-conexion" data-t="agentes.11">Sin conexión</a></li>
+<li><a href="#ejemplo-real" data-t="agentes.12">Un ejemplo real</a></li>
+<li><a href="#despues" data-t="agentes.13">Qué hacer con la respuesta</a></li>
+</ul>
+</div>
+<div><svg class="dibujo dibujo--ancho" viewBox="0 0 460 222" role="img" aria-label="Esquema: una persona usa la web y un agente usa el MCP; los dos leen el mismo catálogo." title="Esquema: una persona usa la web y un agente usa el MCP; los dos leen el mismo catálogo." data-t-label="agentes.24"><defs><marker id="punta" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0 L10 5 L0 10 z"/></marker></defs><rect class="caja " x="0" y="20" width="140" height="56" rx="8"/><text x="70" y="46" text-anchor="middle"  data-t="agentes.14">Persona</text><text class="t-peq " x="70" y="64" text-anchor="middle" data-t="agentes.15">en el navegador</text><rect class="caja " x="180" y="20" width="110" height="56" rx="8"/><text x="235" y="46" text-anchor="middle"  data-t="agentes.16">Web</text><text class="t-peq " x="235" y="64" text-anchor="middle" data-t="agentes.17">el edificio</text><rect class="caja " x="0" y="144" width="140" height="56" rx="8"/><text x="70" y="170" text-anchor="middle"  data-t="agentes.18">Agente</text><text class="t-peq " x="70" y="188" text-anchor="middle" data-t="agentes.19">Claude Code, Codex</text><rect class="caja " x="180" y="144" width="110" height="56" rx="8"/><text x="235" y="170" text-anchor="middle"  data-t="agentes.20">MCP</text><text class="t-peq " x="235" y="188" text-anchor="middle" data-t="agentes.21">local, no lo cambia</text><rect class="caja caja--cat" x="340" y="66" width="120" height="100" rx="8"/><text x="400" y="114" text-anchor="middle" class="t-blanco" data-t="agentes.22">Mismo</text><text class="t-peq t-blanco" x="400" y="132" text-anchor="middle" data-t="agentes.23">catálogo</text><path class="flecha" marker-end="url(#punta)" d="M140 48 H180"/><path class="flecha" marker-end="url(#punta)" d="M140 172 H180"/><path class="flecha" marker-end="url(#punta)" d="M290 48 H315 V100 H340"/><path class="flecha" marker-end="url(#punta)" d="M290 172 H315 V132 H340"/></svg></div>
+</div>
+</section>
+
+<section class="seccion" id="que-es" aria-labelledby="que-es-t">
+<div class="envoltorio">
+<h2 id="que-es-t" data-t="agentes.25">Qué es un MCP, en dos frases</h2>
+<p class="texto" data-t="agentes.26">MCP (Model Context Protocol) es una forma estándar de darle herramientas nuevas a un agente, que puede llamarlas igual que lee un fichero. Aquí, esas herramientas sirven para buscar en el catálogo, traer el contenido de una pieza, comprobar si hay una versión nueva cuando se lo pides y dejar una propuesta de mejora en el buzón de tu equipo, si se lo has indicado con <code>--buzon</code>.</p>
+<figure class="captura captura--video"><img src="recursos/video-servidor-mcp-es.webp" data-src-en="recursos/video-servidor-mcp-en.webp" width="1529" height="774" loading="lazy" decoding="async" alt="Plano del vídeo: en tu máquina, el agente pregunta qué le falta a la aplicación; el servidor MCP, dibujado como una puerta de solo lectura, le da paso al catálogo publicado en hardment.com." aria-label="Plano del vídeo: en tu máquina, el agente pregunta qué le falta a la aplicación; el servidor MCP, dibujado como una puerta de solo lectura, le da paso al catálogo publicado en hardment.com." title="Plano del vídeo: en tu máquina, el agente pregunta qué le falta a la aplicación; el servidor MCP, dibujado como una puerta de solo lectura, le da paso al catálogo publicado en hardment.com." data-t-label="agentes.27"><figcaption data-t="agentes.28">El servidor MCP corre en tu máquina y consulta el catálogo publicado o la copia que hayas descargado. No toca el catálogo ni tu proyecto; solo si le indicas un buzón con <code>--buzon</code> deja allí propuestas de mejora.</figcaption></figure>
+<p class="texto" data-t="agentes.29">El servidor se ejecuta en tu máquina, es un único fichero sin dependencias y necesita Node 20 o posterior. Node es el programa que ejecuta ese fichero: para saber si lo tienes, escribe <code>node --version</code> en la terminal; si no aparece un número, instálalo desde nodejs.org. Por defecto lee el catálogo del equipo publicado en hardment.com, así que necesita conexión a internet; también puede leer <a href="#sin-conexion">una copia descargada</a>.</p>
+</div>
+</section>
+
+<section class="seccion" id="antes" aria-labelledby="antes-t">
+<div class="envoltorio">
+<h2 id="antes-t" data-t="agentes.30">Antes de empezar, si no has usado la terminal</h2>
+<p class="texto" data-t="agentes.31">Las órdenes de esta página se escriben en la terminal: una ventana en la que escribes una orden y pulsas Intro. En macOS es la aplicación Terminal; en Linux, la consola. En Windows usa Git Bash o WSL: no las hemos probado en PowerShell. Solo necesitas saber tres cosas.</p>
+<ol class="pasos texto">
+<li><span data-t="agentes.32"><strong>Qué es <code>~</code>.</strong> Es la forma corta de escribir tu carpeta de usuario; en macOS, <code>/Users/tu-nombre</code>. La primera orden deja ahí el fichero del servidor, y da igual en qué carpeta estés cuando la ejecutes.</span></li>
+<li><span data-t="agentes.33"><strong>Cuál es la carpeta de tu proyecto.</strong> La que contiene tu aplicación: la misma desde la que abres el agente. La segunda orden hay que ejecutarla dentro de ella.</span></li>
+<li><span data-t="agentes.34"><strong>Cómo se entra en una carpeta.</strong> Con <code>cd</code>, un espacio y la ruta de la carpeta. Si no sabes la ruta, en macOS puedes escribir <code>cd</code> y un espacio, y arrastrar la carpeta desde el Finder hasta la ventana de la terminal.</span>
+<div class="bloque">
+<div class="bloque__cab"><span data-t="agentes.35">Entrar en la carpeta del proyecto (cambia la ruta por la tuya)</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<pre data-copiable tabindex="0"><code>cd ~/proyectos/mis-tickets</code></pre>
+</div></li>
+</ol>
+</div>
+</section>
+
+<section class="seccion" id="instalar" aria-labelledby="instalar-t">
+<div class="envoltorio">
+<h2 id="instalar-t" data-t="agentes.36">Instálalo en dos órdenes</h2>
+<h3 data-t="agentes.cc">Claude Code</h3>
+<p class="aviso-aceptar" data-t="agentes.acepto"><strong>Antes de copiar las órdenes, lee el <a href="aviso-legal.html">aviso legal</a>.</strong> La segunda orden termina con <code>--acepto-aviso=1</code>: al escribirla aceptas la versión 1 del aviso. El material es gratuito y sin garantía, lo usas bajo tu responsabilidad y respondes de lo que tu agente haga con él. Sin ella, el servidor arranca, pero a tu agente solo le da el aviso y cómo aceptarlo, no el catálogo. Para leer el resumen en la terminal: <code>node ~/conocimiento-agentico-mcp.mjs --aviso</code>.</p>
+<p class="aviso-aceptar" data-t="agentes.seguridadAviso"><strong>Lo que instalas es responsabilidad tuya.</strong> El servidor es un programa que se ejecuta en tu ordenador con tus permisos. Antes de instalarlo, lee <a href="#seguridad">cómo protegerte</a>: comprobar el fichero, fijar versiones y darle los permisos mínimos.</p>
+<div class="bloque">
+<div class="bloque__cab"><span data-t="agentes.37">1. Descarga el servidor</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<pre data-copiable tabindex="0"><code>curl -fsSL -o ~/conocimiento-agentico-mcp.mjs https://hardment.com/conocimiento-agentico/mcp/conocimiento-agentico-mcp.mjs</code></pre>
+</div>
+<div class="bloque">
+<div class="bloque__cab"><span data-t="agentes.38">2. Añádelo a Claude Code</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<pre data-copiable tabindex="0"><code>claude mcp add conocimiento-agentico -- node ~/conocimiento-agentico-mcp.mjs --acepto-aviso=1</code></pre>
+</div>
+<p data-t="agentes.39">Las piezas llegan en castellano. Si las quieres en inglés, añade <code>--idioma en</code> al final de la segunda orden: el servidor devuelve entonces la traducción inglesa del catálogo y busca en los dos idiomas.</p>
+<div class="bloque">
+<div class="bloque__cab"><span data-t="agentes.40">2. En inglés</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<pre data-copiable tabindex="0"><code>claude mcp add conocimiento-agentico -- node ~/conocimiento-agentico-mcp.mjs --acepto-aviso=1 --idioma en</code></pre>
+</div>
+<p data-t="agentes.41">Ejecuta la segunda orden dentro de la carpeta de tu proyecto (<a href="#antes">cómo se entra</a>): Claude Code añade el servidor solo a ese proyecto. Si lo quieres en todos, escribe <code>claude mcp add --scope user</code> en lugar de <code>claude mcp add</code>, y entonces da igual la carpeta. Para ver que ha quedado añadido, escribe <code>claude mcp list</code> en esa misma carpeta.</p>
+<p class="nota" data-t="agentes.42"><strong>En Windows.</strong> Estas órdenes están escritas para Git Bash o WSL. Si usas PowerShell, descarga el fichero con el botón de la <a href="descargas.html#mcp">página de descargas</a>, guárdalo en tu carpeta de usuario y, en la segunda orden, escribe su ruta completa en lugar de <code>~/conocimiento-agentico-mcp.mjs</code>; por ejemplo, <code>C:\Users\tu-nombre\conocimiento-agentico-mcp.mjs</code>. No lo hemos probado en Windows: si no funciona, usa Git Bash, que se instala con Git para Windows.</p>
+<h3 data-t="agentes.prueba">Comprueba que funciona</h3>
+<p data-t="agentes.43">Antes de abrir el agente puedes probar el servidor tú mismo. Esta orden enseña el resumen del aviso legal, lee el catálogo, enseña su versión y sus cifras, hace una búsqueda de ejemplo y termina con «Todo en orden»:</p>
+<div class="bloque">
+<div class="bloque__cab"><span data-t="agentes.44">Probar el servidor</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<pre data-copiable tabindex="0"><code>node ~/conocimiento-agentico-mcp.mjs --prueba</code></pre>
+</div>
+<h3 data-t="agentes.cx">Codex</h3>
+<p data-t="agentes.45">Descarga el fichero con la primera orden de arriba y añade el servidor con esta. Codex lo añade para todos tus proyectos, así que da igual en qué carpeta estés; para ver que ha quedado añadido, escribe <code>codex mcp list</code>.</p>
+<div class="bloque">
+<div class="bloque__cab"><span data-t="agentes.46">Añádelo a Codex</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<pre data-copiable tabindex="0"><code>codex mcp add conocimiento-agentico -- node ~/conocimiento-agentico-mcp.mjs --acepto-aviso=1</code></pre>
+</div>
+<h3 data-t="agentes.otros">Otros clientes</h3>
+<p data-t="agentes.47">Si tu cliente se configura con un fichero JSON, añade esto y cambia la ruta por la de tu fichero:</p>
+<div class="bloque">
+<div class="bloque__cab"><span data-t="agentes.48">Configuración JSON</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<pre data-copiable tabindex="0"><code>{"mcpServers":{"conocimiento-agentico":{"command":"node","args":["/ruta/a/conocimiento-agentico-mcp.mjs","--acepto-aviso=1"]}}}</code></pre>
+</div>
+<p class="nota"><span data-t="agentes.49">También puedes <a href="descargas.html#mcp">descargar el fichero desde la página de descargas</a>.</span></p>
+</div>
+</section>
+
+<section class="seccion" id="instruccion" aria-labelledby="instruccion-t">
+<div class="envoltorio">
+<h2 id="instruccion-t" data-t="agentes.50">Dile a tu agente cómo usarlo</h2>
+<p class="texto" data-t="agentes.51">Tener el MCP no basta: el agente tiene que saber cuándo usarlo. Pega esta instrucción en el fichero de instrucciones de tu proyecto: un fichero de texto en la carpeta principal del proyecto que el agente lee al empezar cada sesión (<code>CLAUDE.md</code> en Claude Code, <code>AGENTS.md</code> en Codex). La carpeta principal es la misma en la que entraste con <code>cd</code>. Si el fichero no existe, créalo con un editor de texto y ese nombre exacto, o pídeselo al agente: «Añade este texto a CLAUDE.md y, si no existe, créalo». Así vale para siempre. Si solo quieres probar, pégala al empezar la conversación.</p>
+<div class="bloque bloque--peticion">
+<div class="bloque__cab"><span data-t="agentes.52">Instrucción para tu agente</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<div class="caja-peticion" data-copiable data-t="agentes.53">Antes de dar por terminada una funcionalidad, consulta el catálogo de conocimiento agéntico con el MCP conocimiento-agentico y dime qué le falta a lo que acabas de construir. Usa las piezas que encuentres tal como vienen, sin reescribirlas. Si para algo no hay pieza, dímelo: es un hueco del catálogo y no quiero que lo rellenes inventando. Explícamelo en lenguaje llano, sin dar por hecho que conozco los términos técnicos: de cada cosa, dime qué problema me evita, y termina diciéndome por cuál empezarías. No instales ni actives ninguna skill, hook o dependencia sin pedirme permiso antes.</div>
+</div>
+<p class="nota" data-t="agentes.54">Le pide cinco cosas: que consulte antes de terminar, que use las piezas tal como vienen, que avise cuando hay un hueco, que te lo explique sin jerga y que no instale nada sin tu permiso.</p>
+</div>
+</section>
+
+<section class="seccion" id="herramientas" aria-labelledby="herramientas-t">
+<div class="envoltorio">
+<h2 id="herramientas-t" data-t="agentes.55">Qué herramientas ofrece</h2>
+<div class="herramientas">
+<div class="herramienta"><h3>search</h3><p data-t="agentes.56">Busca por problema, no por nombre. Admite filtros por tipo de pieza y por dimensión, y avisa cuando la capacidad que encuentra es un hueco.</p><p class="pregunta" data-t="agentes.57">Pregunta de ejemplo: «¿Qué piezas hay para proteger los datos personales de los tickets?»</p></div>
+<div class="herramienta"><h3>get</h3><p data-t="agentes.58">Devuelve la ficha y el contenido de una pieza o de una capacidad a partir de su identificador.</p><p class="pregunta" data-t="agentes.59">Pregunta de ejemplo: «Enséñame la pieza P-052 entera.»</p></div>
+<div class="herramienta"><h3>download</h3><p data-t="agentes.60">Devuelve el contenido de una pieza junto con su huella, para que puedas comprobar que es el que publica el catálogo.</p><p class="pregunta" data-t="agentes.61">Pregunta de ejemplo: «Trae el contenido de P-052 con su huella.»</p></div>
+<div class="herramienta"><h3>novedades</h3><p data-t="agentes.62">Compara lo que tiene tu proyecto (el fichero <code>conocimiento-agentico.json</code>, con la versión del catálogo y la de cada pieza) con lo publicado: qué ha entrado desde tu versión, quién lo aprobó y de dónde sale, y qué piezas tuyas tienen versión nueva o una adaptación del equipo. También funciona sin agente, al empezar cada sesión: <code>node ~/conocimiento-agentico-mcp.mjs --acepto-aviso=1 --novedades</code> no dice nada si estás al día.</p><p class="pregunta" data-t="agentes.63">Pregunta de ejemplo: «¿Hay algo nuevo en el catálogo para este proyecto?»</p></div>
+<div class="herramienta"><h3>propose</h3><p data-t="agentes.64">Manda al equipo una pieza que has adaptado en tu proyecto, cuando ya ha funcionado en trabajo real: la original, tu versión, qué cambia, por qué y de qué sesión sale. Solo funciona si le das la carpeta del buzón de tu equipo (<code>--buzon</code>); allí queda <strong>sin consolidar</strong>. No cambia el catálogo ni publica nada: el administrador la ve al lado de la original, su agente la consolida y una persona decide si entra en una versión nueva.</p><p class="pregunta" data-t="agentes.65">Pregunta de ejemplo: «La skill que adaptamos ya nos ha servido en este cambio: mándala al equipo. Soy Elena Prieto.»</p></div>
+</div>
+</div>
+</section>
+
+<section class="seccion" id="no-hace" aria-labelledby="no-hace-t">
+<div class="envoltorio">
+<h2 id="no-hace-t" data-t="agentes.66">Lo que no hace</h2>
+<ul class="limites texto">
+<li><span data-t="agentes.67">No instala nada. Una skill o un hook que encuentre quedan en el catálogo hasta que tú decidas incorporarlos.</span></li>
+<li><span data-t="agentes.68">No garantiza nada. El servidor y el catálogo son material gratuito, sin garantía, con un <a href="aviso-legal.html">aviso legal</a> que aceptas al conectarlo con <code>--acepto-aviso=1</code>: los usas bajo tu responsabilidad y respondes de lo que tu agente haga con ellos. Antes de aplicar una pieza a un proyecto, pide a tu agente que la evalúe o revísala tú.</span></li>
+<li><span data-t="agentes.69">No ejecuta nada. Devuelve texto y huellas, no ejecuta órdenes.</span></li>
+<li><span data-t="agentes.70">No cambia el catálogo ni tu proyecto. Lo único que escribe es la propuesta de <code>propose</code>, y solo dentro del buzón que le hayas dado; sin buzón, no escribe nada.</span></li>
+</ul>
+</div>
+</section>
+
+<section class="seccion" id="seguridad" aria-labelledby="seguridad-t">
+<div class="envoltorio">
+<h2 id="seguridad-t" data-t="agentes.71">Seguridad: lo que instalas es responsabilidad tuya</h2>
+<p class="texto" data-t="agentes.72">Como cualquier programa, skill, hook u otro servidor MCP, este servidor tiene riesgos. No ejecuta órdenes ni manda tu código a ningún sitio, pero eso depende de su código, no de Node: un fichero cambiado por otra persona podría leer cualquier fichero tuyo. Y las skills y los hooks del catálogo, una vez instalados, pueden hacer que tu agente ejecute órdenes.</p>
+<p class="texto" data-t="agentes.73">Lo mínimo que te recomendamos:</p>
+<ul class="limites texto">
+<li><span data-t="agentes.74"><strong>Lee el código.</strong> Es un único fichero sin dependencias; pídele a tu agente que te explique qué lee, qué escribe y a qué se conecta.</span></li>
+<li><span data-t="agentes.75"><strong>Comprueba la huella con dos fuentes.</strong> La de la <a href="descargas.html#mcp">página de descargas</a> y la del mismo fichero en GitHub tienen que coincidir con la de tu copia. Si alguien cambiara esta web, la de GitHub no cambiaría con ella.</span></li>
+<li><span data-t="agentes.76"><strong>Fija las versiones.</strong> Guarda la copia del servidor que has revisado y conecta el servidor a una copia del catálogo que también hayas revisado (<a href="#sin-conexion">sin conexión</a>). Así nada cambia sin que lo decidas tú.</span></li>
+<li><span data-t="agentes.77"><strong>Dale los permisos mínimos.</strong> Nunca como administrador ni con <code>sudo</code>. En una empresa, con un usuario sin privilegios o en un contenedor sin red y con el disco en solo lectura.</span></li>
+<li><span data-t="agentes.78"><strong>Revisa lo que se manda con <code>propose</code>.</strong> Lo que guarda acaba en un repositorio que ven otras personas. Pide a tu agente que te enseñe el texto exacto antes de mandarlo; el servidor rechaza lo que parece una clave o una contraseña, pero no reconoce todos los secretos. Si no vas a proponer mejoras, no le des buzón.</span></li>
+<li><span data-t="agentes.79"><strong>Revisa cada pieza antes de instalarla</strong>, sobre todo hooks y skills, y deja tus normas en los ficheros de tu proyecto: mandan sobre lo que diga el catálogo.</span></li>
+</ul>
+<p class="texto" data-t="agentes.80">Las órdenes para hacerlo (comprobar la huella, ejecutarlo en un contenedor con Docker) y la lista completa de riesgos están en <a href="https://github.com/rcanalescoder/conocimiento-agentico/blob/main/SEGURIDAD.md" rel="noopener">SEGURIDAD.md</a> (en inglés, <a href="https://github.com/rcanalescoder/conocimiento-agentico/blob/main/SECURITY.md" rel="noopener">SECURITY.md</a>). Si encuentras un problema de seguridad, escribe a contacto@hardment.com.</p>
+</div>
+</section>
+<section class="seccion" id="sin-conexion" aria-labelledby="sin-conexion-t">
+<div class="envoltorio">
+<h2 id="sin-conexion-t" data-t="agentes.81">Cómo usarlo sin conexión</h2>
+<p class="texto" data-t="agentes.82">Descarga el catálogo desde la <a href="descargas.html">página de descargas</a> y dile al servidor que lea esa copia con <code>--catalogo</code>, que acepta una ruta o una dirección web:</p>
+<div class="bloque">
+<div class="bloque__cab"><span data-t="agentes.83">Claude Code con una copia local</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<pre data-copiable tabindex="0"><code>claude mcp add conocimiento-agentico -- node ~/conocimiento-agentico-mcp.mjs --acepto-aviso=1 --catalogo ~/catalogo.json</code></pre>
+</div>
+<p class="nota" data-t="agentes.84">Con una copia descargada, el agente responde lo mismo que con la web mientras el catálogo no cambie, y puedes fijar una versión concreta.</p>
+</div>
+</section>
+
+<section class="seccion" id="ejemplo-real" aria-labelledby="ejemplo-real-t">
+<div class="envoltorio">
+<h2 id="ejemplo-real-t" data-t="agentes.85">Un ejemplo real</h2>
+<p data-t="agentes.86">Le pedimos a un agente, en un solo encargo, una aplicación para guardar tickets de gastos: fecha, comercio, importe, foto y el total de cada mes. La hizo y funciona. Después conectamos este MCP, pegamos la instrucción de arriba y le hicimos una sola pregunta: «¿Qué le falta a esta aplicación?».</p>
+<p data-t="agentes.87">Esto es lo que escribimos, tal cual: la instrucción de arriba y, debajo, la pregunta.</p>
+<div class="bloque bloque--peticion">
+<div class="bloque__cab"><span data-t="agentes.88">Lo que escribes tú</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<div class="caja-peticion" data-copiable data-t="agentes.89">Antes de dar por terminada una funcionalidad, consulta el catálogo de conocimiento agéntico con el MCP conocimiento-agentico y dime qué le falta a lo que acabas de construir. Usa las piezas que encuentres tal como vienen, sin reescribirlas. Si para algo no hay pieza, dímelo: es un hueco del catálogo y no quiero que lo rellenes inventando. Explícamelo en lenguaje llano, sin dar por hecho que conozco los términos técnicos: de cada cosa, dime qué problema me evita, y termina diciéndome por cuál empezarías. No instales ni actives ninguna skill, hook o dependencia sin pedirme permiso antes.
+
+¿Qué le falta a esta aplicación?</div>
+</div>
+<p data-t="agentes.90">El agente hizo 29 consultas de solo lectura: el resumen del catálogo, las 14 dimensiones una a una, 13 piezas y una búsqueda. Tardó unos minutos. Este es un resumen de lo que respondió, ordenado por dimensiones; la respuesta entera está más abajo.</p>
+<figure class="captura captura--video"><img src="recursos/video-consulta-por-mcp-es.webp" data-src-en="recursos/video-consulta-por-mcp-en.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Plano del vídeo: una consulta por MCP paso a paso, de la pregunta de la persona a la búsqueda del agente, la lectura del índice y la ficha que vuelve con su huella; el intento de publicar queda bloqueado." aria-label="Plano del vídeo: una consulta por MCP paso a paso, de la pregunta de la persona a la búsqueda del agente, la lectura del índice y la ficha que vuelve con su huella; el intento de publicar queda bloqueado." title="Plano del vídeo: una consulta por MCP paso a paso, de la pregunta de la persona a la búsqueda del agente, la lectura del índice y la ficha que vuelve con su huella; el intento de publicar queda bloqueado." data-t-label="agentes.91"><figcaption data-t="agentes.92">Una consulta de principio a fin: tú preguntas, el agente busca, el servidor lee el índice y devuelve la pieza con su huella. Si el agente intenta publicar algo, el servidor se lo niega.</figcaption></figure>
+<div class="tabla-marco"><table class="ejemplo-tabla">
+<thead><tr><th scope="col"><span data-t="agentes.93">Dimensión</span></th><th scope="col"><span data-t="agentes.94">Qué falta y qué problema te evita</span></th><th scope="col"><span data-t="agentes.95">Pieza del catálogo, o hueco</span></th></tr></thead>
+<tbody>
+<tr><th scope="row"><span data-t="agentes.96">Cómo se comprueba</span></th><td><span data-t="agentes.97">Pruebas que demuestren que añadir, editar y borrar actualiza el total correcto, que los tickets siguen ahí al recargar y que una copia recupera también las fotos. Evita descubrir errores cuando ya has acumulado gastos reales.</span></td><td><span data-t="agentes.98"><a href="../catalogosdd/#/p/P-028">P-028</a> Escenarios BDD · <a href="../catalogosdd/#/p/P-029">P-029</a> Casos límite</span></td></tr>
+<tr><th scope="row"><span data-t="agentes.99">Seguridad</span></th><td><span data-t="agentes.100">La importación lee el archivo completo sin limitar antes su tamaño. Un archivo enorme o incorrecto podría bloquear la página o dejar fotos inutilizables.</span></td><td class="ejemplo-hueco"><span data-t="agentes.101"><a href="../catalogosdd/#/p/P-052">P-052</a> Seguridad por defecto, que es general. Para esta importación en concreto: sin pieza</span></td></tr>
+<tr><th scope="row"><span data-t="agentes.102">Integrar y entregar</span></th><td><span data-t="agentes.103">Falta una recuperación ensayada y una forma de volver a una versión anterior. Evita que una actualización te deje sin una versión utilizable o sin acceso a los datos anteriores.</span></td><td class="ejemplo-hueco"><span data-t="agentes.104"><a href="../catalogosdd/#/p/P-047">P-047</a> Compatibilidad y vuelta atrás · <a href="../catalogosdd/#/c/CAP-0118">CAP-0118</a> Control de versiones y <a href="../catalogosdd/#/c/CAP-0120">CAP-0120</a> Migración de datos: huecos</span></td></tr>
+<tr><th scope="row"><span data-t="agentes.105">Qué se pide</span></th><td><span data-t="agentes.106">El encargo menciona una foto, pero la aplicación la hace opcional. Evita que el programa tome por ti decisiones que afectan a tus datos.</span></td><td><span data-t="agentes.107"><a href="../catalogosdd/#/p/P-001">P-001</a> Especificación de lo que ya existe</span></td></tr>
+<tr><th scope="row"><span data-t="agentes.108">Cómo se protege</span></th><td><span data-t="agentes.109">No hay pruebas que detecten si un cambio rompe algo ya aceptado. Evita que arreglar las fotos estropee los totales sin que nadie lo advierta.</span></td><td><span data-t="agentes.110"><a href="../catalogosdd/#/p/P-039">P-039</a> Comprobación tras editar</span></td></tr>
+</tbody>
+</table></div>
+<h3 data-t="agentes.111">Cómo se ve un hueco</h3>
+<p data-t="agentes.112">Así lo dijo el agente cuando no encontró pieza para los ficheros que la aplicación importa, ni para el control de versiones:</p>
+<blockquote class="cita" data-original lang="es" data-t="agentes.113"><strong>P-052 · Seguridad por defecto · v2.0</strong> ofrece controles generales. <strong>No he encontrado una pieza específica que resuelva esta importación</strong>; no la doy por cubierta con esa pieza general. [&hellip;] El catálogo marca <strong>Control de versiones (CAP-0118)</strong> y <strong>Migración de datos (CAP-0120)</strong> como <strong>HUECO</strong>.</blockquote>
+<p data-t="agentes.114">Un hueco no te deja sin respuesta: te dice que ahí el catálogo no tiene nada escrito y que la decisión es tuya. Puedes pedirle al agente que proponga cómo resolverlo, sabiendo que esa parte ya no viene del libro.</p>
+<h3 data-t="agentes.115">Cómo se ve una pieza</h3>
+<p data-t="agentes.116">El agente terminó diciendo por dónde empezaría, «Empezaría por P-029 · Casos límite · v2.0», y trajo la pieza tal como viene en el libro, sin reescribirla:</p>
+<div class="bloque bloque--peticion">
+<div class="bloque__cab"><span data-t="agentes.117">P-029 · Casos límite · versión 2.0</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<div class="caja-peticion" data-copiable data-original lang="es" data-t="agentes.118">Antes de escribir pruebas, haz una tabla con los casos límite de la regla, su entrada y el resultado esperado. Marca los dudosos y espera confirmación.</div>
+</div>
+<p data-t="agentes.119">Fíjate en cuatro cosas. Donde el catálogo tiene una pieza, el agente la cita con su identificador y su versión. Donde no la tiene, dice que es un hueco y no se inventa nada. De cada cosa dice qué problema te evita, porque la instrucción se lo pide. Y no toca nada: «No he cambiado archivos ni instalado o activado skills, hooks o dependencias».</p>
+<details class="respuesta-entera">
+<summary><span data-t="agentes.120">Ver la respuesta completa del agente</span></summary>
+<p class="nota" data-t="agentes.121">Es el texto que devolvió, sin retocar. Solo hemos cambiado las rutas de nuestro ordenador por el nombre del fichero.</p>
+<article class="respuesta" data-original lang="es" data-t="agentes.122"><p><strong>Le falta demostrar que guarda y recupera tus tickets de forma fiable antes de darla por terminada.</strong> La base está: permite añadir, editar, borrar, adjuntar fotos y consultar totales mensuales.</p>
+<p>He revisado el código y las 14 dimensiones del catálogo mediante el MCP <code>conocimiento-agentico</code> &mdash;catálogo del equipo v0.1.0&mdash;. <code>npm run check</code> pasa, pero solo comprueba sintaxis; no he probado la aplicación en el navegador. Distingo abajo los problemas visibles en el código de lo que queda por verificar.</p>
+<p>Las piezas citadas conservan su identificador, título y versión originales. Las propongo para el siguiente trabajo; no las he modificado ni instalado.</p>
+<div class="tabla-marco"><table class="ejemplo-tabla">
+<thead><tr><th scope="col">Dimensión</th><th scope="col">Qué falta y qué problema te evita</th><th scope="col">Pieza del catálogo</th></tr></thead>
+<tbody>
+<tr><th scope="row">Cómo se comprueba</th><td>Pruebas que demuestren que añadir, editar y borrar actualiza el total correcto, que los tickets siguen ahí al recargar y que una copia recupera también las fotos. Evita descubrir errores cuando ya has acumulado gastos reales.</td><td><strong>P-028 · Escenarios BDD · v2.0</strong> y <strong>P-029 · Casos límite · v2.0</strong>.</td></tr>
+<tr><th scope="row">Seguridad</th><td>La importación lee el archivo completo sin limitar antes su tamaño. Comprueba el formato declarado de las fotos, pero no que sean imágenes que puedan abrirse. Un archivo enorme o incorrecto podría bloquear la página o dejar fotos inutilizables. [Código de importación: app.js, línea 19].</td><td><strong>P-052 · Seguridad por defecto · v2.0</strong> ofrece controles generales. <strong>No he encontrado una pieza específica que resuelva esta importación</strong>; no la doy por cubierta con esa pieza general.</td></tr>
+<tr><th scope="row">Integrar y entregar</th><td>Falta una recuperación ensayada y una forma de volver a una versión anterior. Esta carpeta tampoco está en un repositorio Git, que conservaría el historial del código. Evita que una actualización te deje sin una versión utilizable o sin acceso a los datos anteriores.</td><td><strong>P-047 · Compatibilidad y vuelta atrás · v2.0</strong>. El catálogo marca <strong>Control de versiones (CAP-0118)</strong> y <strong>Migración de datos (CAP-0120)</strong> como <strong>HUECO</strong>.</td></tr>
+<tr><th scope="row">Usarla y mantenerla</th><td>Se cargan todos los tickets y sus fotos en memoria, aunque consultes un solo mes. Falta medir cómo responde con muchos datos y revisar móvil, teclado y lectura asistida. Evita que vaya bien el primer día y se vuelva lenta o difícil de usar después. [Carga de datos: app.js, línea 8].</td><td><strong>P-077 · Rendimiento · v2.0</strong>. No he encontrado una pieza específica de accesibilidad en lo consultado.</td></tr>
+<tr><th scope="row">Qué se pide</th><td>Faltan decisiones explícitas: el encargo menciona una foto, pero la aplicación la hace opcional; también hay que aclarar qué debe ocurrir con entradas repetidas al importar. Evita que el programa tome por ti decisiones que afectan a tus datos.</td><td><strong>P-001 · Especificación de lo que ya existe · v1.0</strong> permite documentar lo observado sin presentarlo como algo que tú ya aprobaste.</td></tr>
+<tr><th scope="row">Cómo se protege</th><td>No hay pruebas de comportamiento que detecten si un cambio rompe algo ya aceptado. Evita que arreglar las fotos estropee los totales sin que nadie lo advierta.</td><td><strong>P-039 · Comprobación tras editar · v2.0</strong>.</td></tr>
+<tr><th scope="row">Cómo se organiza</th><td>Falta dejar por escrito por qué todo se guarda en este navegador y qué límites tiene esa decisión. El README explica el funcionamiento, pero no recoge esa decisión como acuerdo. Evita que un cambio futuro introduzca sincronización o almacenamiento externo sin revisar sus consecuencias.</td><td><strong>P-031 · Decisiones de arquitectura · v2.0</strong>.</td></tr>
+<tr><th scope="row">Cómo se cambia</th><td>Falta relacionar cada modificación con la regla que cambia y su motivo. Evita perder condiciones importantes al añadir funcionalidades.</td><td><strong>P-027 · Cambios como deltas · v2.0</strong>.</td></tr>
+<tr><th scope="row">Cómo trabaja el agente</th><td>Hay transcripciones de sesiones, pero no he encontrado un relevo breve con el estado actual y las comprobaciones pendientes. Evita que la próxima sesión dé por probado lo que solo se construyó.</td><td><strong>P-019 · Continuidad entre sesiones · v2.0</strong>.</td></tr>
+<tr><th scope="row">Coste y aprendizaje</th><td>Tus instrucciones ya exigen conservar aprendizajes. Falta convertir los defectos que se confirmen en cambios verificables, sin confundir sospechas con conclusiones. Evita repetir el mismo fallo.</td><td><strong>P-042 · Aprendizajes · v2.0</strong>.</td></tr>
+</tbody>
+</table></div>
+<p>Hay <strong>dos casos concretos que revisaría pronto</strong>:</p>
+<ul>
+<li><strong>Importar dos entradas nuevas con el mismo identificador:</strong> el código escribe ambas y la última sustituye a la primera sin avisar. Falta decidir si se rechaza el archivo o cómo se informa del conflicto.</li>
+<li><strong>Cerrar el formulario mientras se lee una foto y abrir otro ticket:</strong> la lectura pendiente puede actualizar la foto del formulario nuevo, porque comparten la misma variable. Es un riesgo deducido del código [app.js, línea 14], pendiente de reproducir en navegador.</li>
+</ul>
+<p>En las cuatro dimensiones restantes &mdash;<strong>fundamentos y vocabulario, herramientas del oficio, variantes del método y conocimiento entre proyectos</strong>&mdash; no veo una carencia adicional que deba bloquear esta pequeña aplicación. Tampoco convertiría todas las herramientas del catálogo en requisitos. Sí hay un hueco relevante: <strong>Probar el ciclo completo (CAP-0064)</strong> está marcado como <strong>HUECO</strong>, al igual que <strong>Playwright, Cypress y Selenium (CAP-0257)</strong>. Las piezas para describir escenarios no equivalen a una solución preparada para ejecutarlos.</p>
+<p>No he cambiado archivos ni instalado o activado skills, hooks o dependencias. Los hallazgos siguen pendientes de comprobación; no los he consolidado como aprendizajes confirmados.</p>
+<p><strong>Empezaría por P-029 · Casos límite · v2.0</strong>, cuyo contenido literal es:</p>
+<blockquote class="cita">Antes de escribir pruebas, haz una tabla con los casos límite de la regla, su entrada y el resultado esperado. Marca los dudosos y espera confirmación.</blockquote>
+<p>La aplicaría primero a guardar, exportar y recuperar tickets: es donde un fallo puede hacerte perder información y donde más conviene aclarar el resultado esperado antes de tocar el código.</p></article>
+</details>
+<p class="nota" data-t="agentes.123">Sesión del 6 de diciembre de 2026, hecha con Codex, con el servidor descargado de esta página y el catálogo del equipo publicado, versión 0.1.0. En esa versión CAP-0108 (casos de abuso) era un hueco, y así sale en la respuesta; desde la 0.2.0 lo cubre la primera pieza propia del equipo, EQ-P-001. La aplicación la construyó el propio agente en el encargo anterior. Es una sesión nuestra y desde fuera no puedes comprobarla. Lo que sí puedes hacer es repetirla con tu aplicación: la respuesta será otra, porque tu aplicación es otra, pero tendrá esta forma.</p>
+</div>
+</section>
+
+<section class="seccion" id="despues" aria-labelledby="despues-t">
+<div class="envoltorio">
+<h2 id="despues-t" data-t="agentes.124">Qué hacer con la respuesta</h2>
+<p class="texto" data-t="agentes.125">La respuesta es una lista, no una orden. Tú decides qué se hace y en qué orden; el agente no ha tocado nada todavía.</p>
+<ol class="pasos texto">
+<li><span data-t="agentes.126"><strong>Elige una cosa, no todas.</strong> Empieza por la que el agente te recomienda al final, o por la que más te preocupe.</span></li>
+<li><span data-t="agentes.127"><strong>Si tiene pieza, pídele que la aplique.</strong> Los códigos son solo nombres cortos: P-029 es una petición del catálogo y CAP-0108, una capacidad. Puedes abrirlos en el <a href="../catalogosdd/">catálogo</a> escribiéndolos en el buscador, pero no hace falta.</span>
+<div class="bloque bloque--peticion">
+<div class="bloque__cab"><span data-t="agentes.128">Para aplicar una pieza</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<div class="caja-peticion" data-copiable data-t="agentes.129">Aplica la pieza P-029 a esta aplicación. Antes de cambiar nada, enséñame lo que vas a hacer y espera a que te diga que sí.</div>
+</div></li>
+<li><span data-t="agentes.130"><strong>Si es un hueco, pídele una propuesta.</strong> Ahí el catálogo no tiene nada escrito, así que lo que haga el agente es cosa suya y tuya. Que lo diga claro.</span>
+<div class="bloque bloque--peticion">
+<div class="bloque__cab"><span data-t="agentes.131">Para un hueco</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<div class="caja-peticion" data-copiable data-t="agentes.132">Para CAP-0109 el catálogo no tiene pieza. Propónme cómo resolverlo en esta aplicación, dime qué opciones hay y espera a que elija. Deja claro que es una propuesta tuya y no del catálogo.</div>
+</div></li>
+<li><span data-t="agentes.133"><strong>Guarda antes el estado del proyecto.</strong> Si usas Git, pídeselo al agente antes de aplicar nada: «Haz un commit antes de empezar». Si el resultado no te convence, pídele que vuelva a ese punto.</span></li>
+<li><span data-t="agentes.134"><strong>Si no entiendes algo, pregúntalo.</strong> No hay palabra de la respuesta que el agente no pueda explicarte con un ejemplo de tu propia aplicación. Las que más salen están en el <a href="documentacion.html#glosario">glosario</a>.</span></li>
+<li><span data-t="agentes.135"><strong>Cuando termine, vuelve a preguntar.</strong> «¿Qué le falta ahora?» La lista será más corta.</span></li>
+</ol>
+</div>
+</section>
+
+<section class="seccion">
+<div class="envoltorio">
+<div class="siguiente">
+<h2 data-t="agentes.136">Siguiente paso</h2>
+<p data-t="agentes.137">Con el MCP instalado y la instrucción pegada, pídele a tu agente: «¿qué le falta a esta aplicación?». Si prefieres mirarlo tú primero, abre el <a href="../catalogosdd/">catálogo del libro</a>; y si te pierdes, la <a href="documentacion.html#agente">documentación</a> lo cuenta paso a paso.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="pie">
+<div class="envoltorio">
+<p data-t="pie.origen">El conocimiento de este sistema sale del libro <em>Desarrollo agéntico de software basado en especificaciones</em>, de Roberto Canales Mora.</p>
+<ul>
+<li><span data-t="pie.pagina"><a href="https://hardment.com/sdd.html" rel="noopener">Página del libro</a></span></li>
+<li><span data-t="pie.leanpub"><a href="https://leanpub.com/desarrollo-agentico-de-software-basado-en-especificaciones" rel="noopener">PDF en Leanpub</a></span></li>
+<li><span data-t="pie.papel"><a href="https://www.amazon.es/dp/B0HSTFV5LC" rel="noopener">Tapa blanda en Amazon</a></span></li>
+<li><span data-t="pie.kindle"><a href="https://www.amazon.es/dp/B0HP67JBVX" rel="noopener">Kindle en Amazon</a></span></li>
+</ul>
+<p id="aviso-legal" data-t="pie.garantia"><strong>Aviso legal.</strong> Material gratuito, educativo y experimental, sin garantía. Lo usas bajo tu responsabilidad y respondes de lo que tu agente haga con él: revisa cada pieza antes de usarla y haz copias de seguridad. Lee el <a href="aviso-legal.html">aviso legal</a>.</p>
+<p data-t="pie.repo">Todo el sistema está en <a href="https://github.com/rcanalescoder/conocimiento-agentico" rel="noopener">GitHub</a>, con <a href="https://github.com/rcanalescoder/conocimiento-agentico/blob/main/LICENCIA.md" rel="noopener">licencia MIT</a>.</p>
+<p class="pie__aviso" data-t="pie.aviso">Conocimiento agéntico de hardMent.</p>
+</div>
+</footer>
+<p class="oculto" role="status" data-estado></p>
+<script src="textos.js"></script>
+<script src="sistema.js"></script>
+<!-- hardment:pie -->
+</body>
+</html>

@@ -1,0 +1,32 @@
+{
+  "id": "P-009",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Revisión de escenarios"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones de las piezas que SDD hereda",
+  "version": "2.0",
+  "huella": "sha256:9e96f4c3e17801af2c6a63660430edba4b0696c1a366cdd39202c5d26ea487b8",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:6297489176b04b5151ff1de6a5e132a6625963172532ebb24b0e37415058c25b"
+  },
+  "capacidades": [
+    "CAP-0055"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "94"
+  },
+  "estado": "publicado-en-el-libro"
+}

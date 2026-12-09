@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0189",
+  "alias": [
+    "respuesta-escrita-de-antemano"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 57,
+  "nombre": {
+    "es": "Respuesta escrita de antemano"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Para auditorías se necesita una explicación revisada, no la que el agente improvise ese día."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    45
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

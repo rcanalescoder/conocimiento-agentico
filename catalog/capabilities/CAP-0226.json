@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0226",
+  "alias": [
+    "copia-de-trabajo-aparte"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 18,
+  "nombre": {
+    "es": "Copia de trabajo aparte"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Copia de trabajo separada para que varios agentes no se pisen al editar."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    146
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

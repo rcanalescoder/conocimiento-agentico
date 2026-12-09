@@ -1,0 +1,1 @@
+Una prueba sin aserción, o cuya aserción compara el valor consigo mismo, no cuenta como prueba. No la escribas y, si la encuentras, señálala.

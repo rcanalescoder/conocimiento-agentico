@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0038",
+  "alias": [
+    "comprobacion-sin-el-agente"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 13,
+  "nombre": {
+    "es": "Comprobación sin el agente"
+  },
+  "tipo": "control",
+  "que": {
+    "es": "Probar con Claude Code apagado que la aplicación acepta o rechaza según la autoridad."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    351
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU",
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

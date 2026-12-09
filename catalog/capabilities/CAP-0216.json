@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0216",
+  "alias": [
+    "cadena-de-suministro-in-toto"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 8,
+  "nombre": {
+    "es": "Cadena de suministro in-toto"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Define pasos y firmantes de la cadena de construcción y verifica que coincide."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    162
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SEG"
+    ],
+    "iso25010": [
+      "SEG"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

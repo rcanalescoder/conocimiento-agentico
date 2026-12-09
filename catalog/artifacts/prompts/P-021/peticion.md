@@ -1,0 +1,1 @@
+Mantén un glosario con los términos del dominio. Usa esos mismos nombres en la especificación, los escenarios y el código, y avísame si aparece un sinónimo o un término sin definir.

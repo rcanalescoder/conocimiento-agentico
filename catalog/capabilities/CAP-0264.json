@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0264",
+  "alias": [
+    "servidor-jenkins"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 56,
+  "nombre": {
+    "es": "Servidor Jenkins"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Servidor de automatización que vigila el repositorio y lanza construcción y pruebas."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    151
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "OPE",
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

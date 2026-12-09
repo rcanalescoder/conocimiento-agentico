@@ -1,0 +1,5 @@
+{
+  "id": "EQ-P-002",
+  "descripcion": "Before rebuilding an application to comply with a new standard, write down its decisions and what it does today, turn that into tests from the outside that pass today, rebuild it until those tests pass and migrate the data by comparing it field by field, without changing any behaviour without asking.",
+  "aplicabilidad": "Rewriting an application that is already in use: a change of language, database, way of accessing it or structure. It is not for adding new features: it checks that nothing is lost."
+}

@@ -1,0 +1,35 @@
+{
+  "id": "CAP-0088",
+  "alias": [
+    "puertas-humanas"
+  ],
+  "dimension": "como-se-protege",
+  "orden": 14,
+  "nombre": {
+    "es": "Puertas humanas"
+  },
+  "tipo": "concepto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    185,
+    207,
+    274,
+    292,
+    298,
+    349,
+    353,
+    381,
+    423,
+    431
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

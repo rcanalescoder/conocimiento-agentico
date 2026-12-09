@@ -1,0 +1,1 @@
+Antes de tocar una parte del sistema, localiza los acuerdos aplicables, su versión y su procedencia. Si falta una decisión necesaria para el cambio, señálala y no implementes esa parte por tu cuenta. No detengas trabajo independiente ya autorizado ni exijas recuperar una decisión histórica irrelevante si el acuerdo vigente resuelve el caso.

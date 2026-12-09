@@ -1,0 +1,32 @@
+{
+  "id": "P-128",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Decidir si hace falta revisión humana"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de otras propuestas",
+  "version": "1.0",
+  "huella": "sha256:8771471e9abd4b061f33253687f3e1c7f0f754560668cc52acaf822fd31e0d6c",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0122"
+  ],
+  "motivoPropuesta": {
+    "es": "Decide si el cambio exige revisión humana según la política de riesgo antes de integrarlo."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

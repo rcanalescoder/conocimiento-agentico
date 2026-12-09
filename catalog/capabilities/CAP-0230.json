@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0230",
+  "alias": [
+    "fichero-codeowners"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 22,
+  "nombre": {
+    "es": "Fichero CODEOWNERS"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Asigna responsables de revisión por carpeta o fichero, pero por sí solo no obliga a aprobar."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    254,
+    484
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM",
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

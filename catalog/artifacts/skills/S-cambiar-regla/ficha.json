@@ -1,0 +1,36 @@
+{
+  "id": "S-cambiar-regla",
+  "alias": [
+    "cambiar-regla"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "cambiar-regla"
+  },
+  "descripcion": {
+    "es": "Proponer el cambio de una regla ratificada sin tocar su prueba y esperar la ratificación antes de actualizar nada. Usar cuando haya que cambiar un valor o un comportamiento que figura en tests/dientes.yaml."
+  },
+  "version": "1.1",
+  "huella": "sha256:f315b71e67efc89a20ce4979737e111266f019af2c5e27885e5611c8f0ce3ecb",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:547b534d2406d221208f6f9c579225b07d5cd4be5a80dc6d2a7ca398bb1e5feb"
+  },
+  "capacidades": [
+    "CAP-0076"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:17e4fa300e4b3a95fd4811e0471a2458eff1ed2619b1451b95d7d5bff7f68876"
+}

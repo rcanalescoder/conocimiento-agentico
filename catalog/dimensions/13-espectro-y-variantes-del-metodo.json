@@ -1,0 +1,18 @@
+{
+  "id": "espectro-y-variantes-del-metodo",
+  "orden": 13,
+  "grupo": "oficio",
+  "color": "#7a6a92",
+  "nombre": {
+    "es": "Espectro y variantes del método",
+    "en": "Spectrum and variants of the method"
+  },
+  "pregunta": {
+    "es": "¿Cuánta especificación necesita tu caso?",
+    "en": "How much specification does your case need?"
+  },
+  "lema": {
+    "es": "Del encargo suelto a la especificación que manda: qué variantes hay y cuándo conviene cada una.",
+    "en": "From a loose request to the specification that governs: which variants exist and when each one fits."
+  }
+}

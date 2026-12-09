@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0164",
+  "alias": [
+    "fallo-tras-cada-regla"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 32,
+  "nombre": {
+    "es": "Fallo tras cada regla"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Junto a cada regla del fichero de contexto se apunta su motivo para poder borrarla luego."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    206,
+    210
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

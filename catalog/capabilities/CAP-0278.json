@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0278",
+  "alias": [
+    "alcance-permisos-y-seguridad"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 4,
+  "nombre": {
+    "es": "Alcance, permisos y seguridad"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Qué puede hacer el agente sin preguntar lo fija la configuración, no la especificación."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    134
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SEG"
+    ],
+    "iso25010": [
+      "SEG"
+    ],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

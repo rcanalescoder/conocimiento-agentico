@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0194",
+  "alias": [
+    "subagente-a-prueba"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 62,
+  "nombre": {
+    "es": "Subagente a prueba"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    235,
+    378,
+    471
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

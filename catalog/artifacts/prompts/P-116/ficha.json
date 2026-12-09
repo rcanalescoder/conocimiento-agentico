@@ -1,0 +1,35 @@
+{
+  "id": "P-116",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Proponer un cambio aislado"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de lo visto en OpenSpec",
+  "version": "2.0",
+  "huella": "sha256:feb2d2b711bec8e6b80c74d551d97834ef4b25189d24f43cf6dbb0270cef6953",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:e2dfbbbfd220ce01a3ddffd471548aaa11b3d848fbaa6f2399273bd52fab118a"
+  },
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0090"
+  ],
+  "motivoPropuesta": {
+    "es": "Crea una carpeta de cambio con propuesta, diseño, tareas y deltas, sin tocar specs/."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

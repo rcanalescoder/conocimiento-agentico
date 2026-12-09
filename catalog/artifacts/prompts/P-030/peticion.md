@@ -1,0 +1,1 @@
+En las funciones que no pueden fallar, escribe precondiciones y poscondiciones, busca una implementación incorrecta que las cumpla y no debilites una cláusula para que el código pase.

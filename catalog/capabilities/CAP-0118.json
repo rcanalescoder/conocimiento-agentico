@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0118",
+  "alias": [
+    "control-de-versiones"
+  ],
+  "dimension": "integrar-y-entregar",
+  "orden": 8,
+  "nombre": {
+    "es": "Control de versiones"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Guarda el historial del proyecto en commits (fotos con mensaje e identificador único) para saber qué cambió y recuperar estados anteriores.",
+    "en": "Keeps the project's history as commits (snapshots with a message and unique identifier), to see what changed and recover earlier states."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    141,
+    142,
+    144,
+    147
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,1 @@
+Revisa las pruebas nuevas buscando valores esperados copiados de la salida del código, comprobaciones sobre una variable que no representa el comportamiento y límites sin cubrir. Consulta los helpers, el código y los registros necesarios para contrastar cada hallazgo. Para cada regla del inventario, dime qué error del código dejaría pasar su prueba.

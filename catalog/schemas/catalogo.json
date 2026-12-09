@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Identidad del catálogo general",
+  "type": "object",
+  "required": [
+    "id",
+    "nombre",
+    "version",
+    "fecha",
+    "procedencia",
+    "plantaBaja",
+    "marcos"
+  ],
+  "properties": {
+    "id": {
+      "enum": [
+        "general"
+      ]
+    },
+    "nombre": {
+      "$ref": "#/$defs/texto"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "fecha": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "procedencia": {
+      "type": "object",
+      "required": [
+        "libro",
+        "compra"
+      ],
+      "properties": {
+        "libro": {
+          "type": "object",
+          "required": [
+            "titulo",
+            "autor",
+            "ediciones",
+            "pagina"
+          ]
+        },
+        "compra": {
+          "type": "array"
+        }
+      }
+    },
+    "plantaBaja": {
+      "type": "object",
+      "required": [
+        "id",
+        "color",
+        "nombre",
+        "lema",
+        "pregunta",
+        "piezas"
+      ]
+    },
+    "marcos": {
+      "type": "object",
+      "required": [
+        "swebok",
+        "iso25010"
+      ]
+    }
+  },
+  "$defs": {
+    "texto": {
+      "type": "object",
+      "required": [
+        "es"
+      ],
+      "properties": {
+        "es": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "huella": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}

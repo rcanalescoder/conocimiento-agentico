@@ -1,0 +1,33 @@
+{
+  "id": "CAP-0031",
+  "alias": [
+    "pruebas-de-propiedades"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 6,
+  "nombre": {
+    "es": "Pruebas de propiedades"
+  },
+  "tipo": "concepto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    106,
+    107,
+    108,
+    113,
+    273,
+    365
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0005",
+  "alias": [
+    "requisitos-por-dominios"
+  ],
+  "dimension": "que-se-pide",
+  "orden": 5,
+  "nombre": {
+    "es": "Requisitos por dominios"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    60,
+    362
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "P-132",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Validar el modelo antes de generar"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de otras propuestas",
+  "version": "1.0",
+  "huella": "sha256:76786b193775db743acd41a03745770d4bc4b07498a2b616d8da99840cd5e537",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0329"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "382"
+  },
+  "estado": "publicado-en-el-libro"
+}

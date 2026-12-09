@@ -1,0 +1,1 @@
+Separa las reglas del proyecto en ficheros: las generales, que se cargan siempre, y las de una zona, que solo entran al tocar sus rutas (por ejemplo, las de pruebas al trabajar en tests/). Al terminar, dime qué ficheros de reglas has tenido en cuenta.

@@ -1,0 +1,32 @@
+{
+  "id": "P-057",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Prueba de memoria (Wu et al., LongMemEval)"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones que añaden los estudios recientes",
+  "version": "2.0",
+  "huella": "sha256:14dd2cc7d2a875f0f71872aac062453ebfe87423302190bcfab44d5fbd59d515",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:e74efbc0e474408cee621abfeb3401137c1f5a4adb025f80397ead77004096be"
+  },
+  "capacidades": [
+    "CAP-0181"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "376"
+  },
+  "estado": "publicado-en-el-libro"
+}

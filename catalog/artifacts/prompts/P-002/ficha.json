@@ -1,0 +1,29 @@
+{
+  "id": "P-002",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Comportamiento actual antes de tocar"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones para trabajar con proyectos que ya existen",
+  "version": "1.0",
+  "huella": "sha256:385317268e7183ac303e07ef1d25f90e37e55545178940f623968e063ca922eb",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0124"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "361"
+  },
+  "estado": "publicado-en-el-libro"
+}

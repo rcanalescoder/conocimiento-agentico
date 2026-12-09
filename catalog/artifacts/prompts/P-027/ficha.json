@@ -1,0 +1,32 @@
+{
+  "id": "P-027",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Cambios como deltas"
+  },
+  "descripcion": null,
+  "grupo": "Lo que podemos montar con Claude Code",
+  "version": "2.0",
+  "huella": "sha256:59ffb81bf18b40eee9ae1c983b94bfa992d549398d738479c60062980f4df432",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:0129b62454752fbb51cc46ccbb28381f26192d98d102749ba8ca729e046733e4"
+  },
+  "capacidades": [
+    "CAP-0090"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "368"
+  },
+  "estado": "publicado-en-el-libro"
+}

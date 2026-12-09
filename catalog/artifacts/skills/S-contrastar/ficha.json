@@ -1,0 +1,36 @@
+{
+  "id": "S-contrastar",
+  "alias": [
+    "contrastar"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "contrastar"
+  },
+  "descripcion": {
+    "es": "Comparar los artefactos de un cambio con lo que se ha implementado y decir qué falta o qué sobra, sin modificar nada. Usar cuando las tareas estén marcadas como hechas y antes de pedir la revisión."
+  },
+  "version": "1.1",
+  "huella": "sha256:62fe79916f6d5907cba75a61b3cc191364f694bc1b13cce33908d9129dc50b73",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:76afb77363f2894fd7d1d899d0ec5c639f462e33d59f5729dc3f634210780da6"
+  },
+  "capacidades": [
+    "CAP-0042"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:438fdc13112b323106c0374cb3d30cf1d5abbd6766ea97657daea0150c78f71b"
+}

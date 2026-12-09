@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0348",
+  "alias": [
+    "vista-bases"
+  ],
+  "dimension": "conocimiento-entre-proyectos",
+  "orden": 19,
+  "nombre": {
+    "es": "Vista Bases"
+  },
+  "tipo": "artefacto",
+  "que": {
+    "es": "Consulta archivos y propiedades; si es derivada se regenera y no hace falta guardarla."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    329
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,43 @@
+{
+  "id": "CAP-0089",
+  "alias": [
+    "ratificar-con-version"
+  ],
+  "dimension": "como-se-protege",
+  "orden": 15,
+  "nombre": {
+    "es": "Ratificar con versión"
+  },
+  "tipo": "concepto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    10,
+    53,
+    71,
+    186,
+    193,
+    254,
+    263,
+    264,
+    277,
+    278,
+    281,
+    350,
+    351,
+    355,
+    380,
+    425,
+    430,
+    442
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

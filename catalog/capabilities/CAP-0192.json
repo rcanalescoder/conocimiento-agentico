@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0192",
+  "alias": [
+    "separacion-de-papeles"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 60,
+  "nombre": {
+    "es": "Separación de papeles"
+  },
+  "tipo": "regla",
+  "que": {
+    "es": "Lo que propone el agente, lo que comprueba y quien autoriza no son el mismo componente."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    225
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

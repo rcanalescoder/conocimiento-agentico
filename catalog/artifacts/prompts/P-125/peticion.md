@@ -1,0 +1,1 @@
+En la cabecera de la especificación, lista en targets los ficheros que describe, y marca con [@test] junto a cada requisito la prueba que lo comprueba. Avísame si un fichero de targets no existe o si un requisito se queda sin prueba.

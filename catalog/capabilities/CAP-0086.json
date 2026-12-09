@@ -1,0 +1,34 @@
+{
+  "id": "CAP-0086",
+  "alias": [
+    "permisos-de-tres-tipos"
+  ],
+  "dimension": "como-se-protege",
+  "orden": 12,
+  "nombre": {
+    "es": "Permisos de tres tipos"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    122,
+    244,
+    270,
+    349,
+    369,
+    467,
+    469
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SEG"
+    ],
+    "iso25010": [
+      "SEG"
+    ],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

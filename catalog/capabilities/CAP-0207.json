@@ -1,0 +1,35 @@
+{
+  "id": "CAP-0207",
+  "alias": [
+    "coste-por-cambio-aceptado"
+  ],
+  "dimension": "coste-y-aprendizaje",
+  "orden": 11,
+  "nombre": {
+    "es": "Coste por cambio aceptado"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Anota tokens, tiempo, intentos, tiempo de la persona e informes que no coinciden con las pruebas."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    138,
+    179,
+    182,
+    228,
+    310,
+    359,
+    440,
+    444
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "ECO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

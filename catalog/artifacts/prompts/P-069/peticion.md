@@ -1,0 +1,1 @@
+Haz una lista de las reglas ratificadas que tienen que sobrevivir a cualquier cambio. Para cada una indica de qué requisito sale, qué prueba la vigila y qué valor espera. Señala las reglas que todavía no tienen prueba y no inventes reglas para rellenar la lista.

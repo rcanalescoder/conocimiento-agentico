@@ -1,0 +1,34 @@
+{
+  "id": "P-044",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Dependencias e inventario de componentes"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones de control de versiones, integración y entrega",
+  "version": "2.0",
+  "huella": "sha256:ad185cacbb8b7cd92085d0b96bbede5cb7179251d8061c24f64b2a77c071415d",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:069ff60d54e05d9d523a9b6c12a7ad41855f2a1c85f6cb2a6064d48cba5604b4"
+  },
+  "capacidades": [
+    "CAP-0102",
+    "CAP-0104"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "162"
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:0646753111a62f913f744f4580920ba2e605e6d64ef2aeb99578a167dabf1b6f"
+}

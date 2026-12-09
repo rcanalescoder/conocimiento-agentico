@@ -1,0 +1,32 @@
+{
+  "id": "P-014",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Mutantes supervivientes"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones de las piezas que SDD hereda",
+  "version": "2.0",
+  "huella": "sha256:93ceee35b0b5dfa727bc04b1d6d64ff9f26b6cdbedb05d9056a15b05623c7b96",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:37ab537286ffa76920fffa4855b5fd3665ac35303612eaa795a8f9d7eb73bf64"
+  },
+  "capacidades": [
+    "CAP-0028"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "110"
+  },
+  "estado": "publicado-en-el-libro"
+}

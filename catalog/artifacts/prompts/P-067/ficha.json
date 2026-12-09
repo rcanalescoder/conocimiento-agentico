@@ -1,0 +1,32 @@
+{
+  "id": "P-067",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Regeneración de un módulo"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones del espectro y para proteger lo ratificado",
+  "version": "2.0",
+  "huella": "sha256:22fe0ebd5af668b97b7da82a7a9a2817b4046cc4b504e6e8a90d10a374abf471",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:10ab5e9caf00639783b84c8e29fe280b565b89507c9021d938cb55dc309659f9"
+  },
+  "capacidades": [
+    "CAP-0128"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "179"
+  },
+  "estado": "publicado-en-el-libro"
+}

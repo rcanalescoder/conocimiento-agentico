@@ -1,0 +1,36 @@
+{
+  "id": "S-escenarios",
+  "alias": [
+    "escenarios"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "escenarios"
+  },
+  "descripcion": {
+    "es": "Proponer escenarios con Dado, Cuando y Entonces para cada regla de un cambio y apuntar las preguntas que la especificación no responde. Usar cuando los requisitos estén redactados y antes de preparar los casos límite."
+  },
+  "version": "1.1",
+  "huella": "sha256:5faf0ff94a699749a1cde546e17406686569e600bb074b4017aa86045b796ee0",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:71cb3dccc5c304a11a7dfb7fdb486edbd4c70c04e93e9003f5239f26694d7cac"
+  },
+  "capacidades": [
+    "CAP-0052"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:a075c5db62e551eb844e0cf4d82019e4c51a7828a8f500643fc0e77e23b8a15d"
+}

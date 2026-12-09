@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0338",
+  "alias": [
+    "notas-zettelkasten"
+  ],
+  "dimension": "conocimiento-entre-proyectos",
+  "orden": 9,
+  "nombre": {
+    "es": "Notas Zettelkasten"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Cada idea en una ficha con referencia estable, enlazada desde varios sitios."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    314
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0325",
+  "alias": [
+    "requisitos-como-codigo"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 18,
+  "nombre": {
+    "es": "Requisitos como código"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Mantiene requisitos en archivos versionables con identidad, relaciones y vistas consultables."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    324
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ",
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

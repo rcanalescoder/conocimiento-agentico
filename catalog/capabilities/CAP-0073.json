@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0073",
+  "alias": [
+    "tolerancia-a-fallos-intermitentes"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 48,
+  "nombre": {
+    "es": "Tolerancia a fallos intermitentes"
+  },
+  "tipo": "regla",
+  "que": {
+    "es": "No copiar la tolerancia de OpenAI si el proyecto tiene reglas que no admiten error."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    220
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [
+      "FIA"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

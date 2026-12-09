@@ -1,0 +1,1 @@
+Antes de empezar, lee la raíz de la especificación y la carpeta del dominio afectado, según su índice. Amplía la lectura cuando una dependencia del cambio lo justifique y registra por qué; respeta los límites de acceso del proyecto. Lee entero el requisito que vas a cambiar y no sustituyas el texto vigente por un resumen.

@@ -1,0 +1,19 @@
+[
+  {
+    "fecha": "2026-01-02",
+    "iteracion": "Iteración de prueba",
+    "que": {
+      "es": "Adaptación de P-001"
+    },
+    "elementos": [
+      "EQ-P-001",
+      "EQ-CAP-001"
+    ],
+    "aprobadoPor": "Persona de prueba",
+    "tipo": "alta",
+    "huellas": {
+      "EQ-P-001": "sha256:d40fe125f4571fb3d3bc5d6b74aad098ca755f92ce1c0f0e890e776bde17c7d5",
+      "EQ-CAP-001": "sha256:873c0a2748147ea6cbf722af75877eaa2e9a0ff73bc54c6e646a32f5fe890856"
+    }
+  }
+]

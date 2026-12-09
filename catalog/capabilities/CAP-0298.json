@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0298",
+  "alias": [
+    "prueba-oraculo-y-evidencia"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 24,
+  "nombre": {
+    "es": "Prueba, oráculo y evidencia"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "La prueba compara con el resultado correcto y guarda su resultado junto a la versión comprobada."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    53,
+    81
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

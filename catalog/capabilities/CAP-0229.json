@@ -1,0 +1,33 @@
+{
+  "id": "CAP-0229",
+  "alias": [
+    "escenarios-con-cucumber"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 21,
+  "nombre": {
+    "es": "Escenarios con Cucumber"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Ejecuta escenarios Gherkin conectando cada paso con una definición de código."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    90,
+    92,
+    113
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU",
+      "REQ"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

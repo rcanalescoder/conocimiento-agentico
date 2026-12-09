@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0285",
+  "alias": [
+    "entidad-del-dominio"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 11,
+  "nombre": {
+    "es": "Entidad del dominio"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Objeto con identidad propia que sigue siendo el mismo aunque cambien sus datos."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    72,
+    73
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "DIS",
+      "MOD"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

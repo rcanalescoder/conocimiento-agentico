@@ -1,0 +1,27 @@
+{
+  "id": "CAP-0195",
+  "alias": [
+    "unidades-de-trabajo"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 63,
+  "nombre": {
+    "es": "Unidades de trabajo"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    120,
+    367
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "GES"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

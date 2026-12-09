@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0187",
+  "alias": [
+    "reparto-de-responsabilidades"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 55,
+  "nombre": {
+    "es": "Reparto de responsabilidades"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Distingue quién propone, quién valida estructura, quién reconstruye vistas y quién integra."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    332
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "GES"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

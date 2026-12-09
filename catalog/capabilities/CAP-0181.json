@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0181",
+  "alias": [
+    "prueba-de-memoria"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 49,
+  "nombre": {
+    "es": "Prueba de memoria"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    200,
+    212,
+    376
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

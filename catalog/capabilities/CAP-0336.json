@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0336",
+  "alias": [
+    "independencia-de-obsidian"
+  ],
+  "dimension": "conocimiento-entre-proyectos",
+  "orden": 7,
+  "nombre": {
+    "es": "Independencia de Obsidian"
+  },
+  "tipo": "control",
+  "que": {
+    "es": "Comprueba que todo se lee, valida y versiona sin tenerlo instalado."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    327
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [
+      "FLE"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

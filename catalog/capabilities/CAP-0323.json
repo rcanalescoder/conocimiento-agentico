@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0323",
+  "alias": [
+    "re-derivar-tareas"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 16,
+  "nombre": {
+    "es": "Re-derivar tareas"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Volver a derivar tareas sobre el código terminado para descubrir huecos o código sobrante."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    357
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "GES"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

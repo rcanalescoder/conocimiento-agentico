@@ -1,0 +1,1 @@
+Como revisor, no arregles nada: deja una lista con fichero, línea y motivo, y marca cuáles de tus hallazgos detectaría la CI y cuáles no. Lo que no detecte es candidato a una comprobación nueva.

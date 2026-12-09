@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0051",
+  "alias": [
+    "errores-estructurales-visibles"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 26,
+  "nombre": {
+    "es": "Errores estructurales visibles"
+  },
+  "tipo": "control",
+  "que": {
+    "es": "Muestra destinos inexistentes, identificadores duplicados y relaciones incompatibles con su explicación."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    426
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [
+      "MAN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

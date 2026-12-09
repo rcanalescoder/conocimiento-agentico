@@ -1,0 +1,36 @@
+{
+  "id": "CAP-0093",
+  "alias": [
+    "plan-guardado"
+  ],
+  "dimension": "como-se-cambia",
+  "orden": 4,
+  "nombre": {
+    "es": "Plan guardado"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    134,
+    207,
+    211,
+    259,
+    260,
+    375,
+    379,
+    380,
+    412,
+    452,
+    456
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "GES"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

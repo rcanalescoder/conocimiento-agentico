@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0173",
+  "alias": [
+    "menos-ruido-mas-foco"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 41,
+  "nombre": {
+    "es": "Menos ruido, más foco"
+  },
+  "tipo": "regla",
+  "que": {
+    "es": "Mantener CLAUDE.md breve y cargar solo lo que pide la tarea ahorra coste y mejora respuestas."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    201
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "P-011",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Ejemplos de una regla"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones de las piezas que SDD hereda",
+  "version": "2.0",
+  "huella": "sha256:1908f36c10ab20f5e7b775e661d8b594a44dcacc4e587961d852e71fcd41f339",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:6791fa3a38f9030f5438f0a0beb14551dd0caafef0340e44c5ecbd87c9e41d0d"
+  },
+  "capacidades": [
+    "CAP-0011"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "98"
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:33b35a97fa397012ab995b3a7b982850abb619ef62e836b039da0bf39ae6584f"
+}

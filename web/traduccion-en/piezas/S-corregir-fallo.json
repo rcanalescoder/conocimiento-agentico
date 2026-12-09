@@ -1,0 +1,5 @@
+{
+  "id": "S-corregir-fallo",
+  "descripcion": "Fix a failure by writing down what the program does today, what it should do and what must not change, with a test that reproduces it. Use when a behaviour that contradicts a requirement is reported.",
+  "titulo": "fix-failure"
+}

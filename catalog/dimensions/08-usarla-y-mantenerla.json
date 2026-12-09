@@ -1,0 +1,18 @@
+{
+  "id": "usarla-y-mantenerla",
+  "orden": 8,
+  "grupo": "proyecto",
+  "color": "#3d7fa6",
+  "nombre": {
+    "es": "Usarla y mantenerla",
+    "en": "Run and maintain it"
+  },
+  "pregunta": {
+    "es": "¿Va rápida, y sabrá alguien mantenerla dentro de un año?",
+    "en": "Is it fast, and will anyone be able to maintain it a year from now?"
+  },
+  "lema": {
+    "es": "Medir si va rápida y poner por escrito lo que ya existe.",
+    "en": "Measure whether it is fast and write down what already exists."
+  }
+}

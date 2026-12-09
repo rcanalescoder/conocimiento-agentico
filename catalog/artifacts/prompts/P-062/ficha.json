@@ -1,0 +1,37 @@
+{
+  "id": "P-062",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Informe de cierre (Casserini et al.; Tang et al.) (amplía P-041)"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones que añaden los estudios recientes",
+  "version": "2.0",
+  "huella": "sha256:b5a004d600a66ecc0c54d41f9af7912442e306e30b5c61dd5f24045ce18e08d5",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:077324d7f30b60b487368bfb34a3a13d27222681cb567b5bdf413ff278fb1956"
+  },
+  "capacidades": [
+    "CAP-0094"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [
+    {
+      "tipo": "amplia",
+      "pieza": "P-041"
+    }
+  ],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "376"
+  },
+  "estado": "publicado-en-el-libro"
+}

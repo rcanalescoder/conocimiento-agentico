@@ -1,0 +1,34 @@
+{
+  "id": "EQ-S-proponer-cambio",
+  "alias": [
+    "eq-proponer-cambio"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "Proponer un cambio, con la plantilla del delta incluida"
+  },
+  "descripcion": {
+    "es": "Preparar un cambio como propuesta aislada, con su motivo, su alcance y sus deltas, sin tocar la especificación aprobada. Usar al empezar cualquier cambio que modifique el comportamiento y antes de planificar. Trae la plantilla del delta del libro por si el proyecto no la tiene."
+  },
+  "version": "1.0",
+  "huella": "sha256:86b52edf3fd7416ac2c49aec9806e816e3dbf2b14908c9ce4f1aeb55e6a70863",
+  "archivo": "SKILL.md",
+  "capacidades": [
+    "CAP-0093"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "equipo",
+    "iteracion": "Etapa 5: los programadores mejoran el catálogo",
+    "aprobadoPor": "Roberto Canales Mora"
+  },
+  "estado": "aprobado-por-el-equipo",
+  "adapta": "S-proponer-cambio",
+  "desde": "2026-12-08"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0235",
+  "alias": [
+    "guia-fija-steering"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 27,
+  "nombre": {
+    "es": "Guía fija Steering"
+  },
+  "tipo": "artefacto",
+  "que": {
+    "es": "Guarda contexto persistente del producto, la tecnología y la estructura para el agente."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    269
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

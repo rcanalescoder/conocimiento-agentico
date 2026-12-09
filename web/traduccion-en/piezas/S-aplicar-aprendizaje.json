@@ -1,0 +1,5 @@
+{
+  "id": "S-aplicar-aprendizaje",
+  "descripcion": "Take each pending lesson in docs/lessons.md to the place where the project's behaviour changes (a rule, a hook, a CI check, a skill or a test) and mark it as applied or discarded. Use when closing a batch of changes and when the same failure appears for the second time.",
+  "titulo": "apply-lesson"
+}

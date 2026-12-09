@@ -1,0 +1,36 @@
+{
+  "id": "CAP-0114",
+  "alias": [
+    "publicar-una-version"
+  ],
+  "dimension": "integrar-y-entregar",
+  "orden": 4,
+  "nombre": {
+    "es": "Publicar una versión"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    135,
+    156,
+    157,
+    165,
+    170,
+    340,
+    350,
+    414,
+    427,
+    439
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM",
+      "OPE"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

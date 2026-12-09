@@ -1,0 +1,39 @@
+{
+  "id": "CAP-0096",
+  "alias": [
+    "tamano-del-cambio"
+  ],
+  "dimension": "como-se-cambia",
+  "orden": 7,
+  "nombre": {
+    "es": "Tamaño del cambio"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    54,
+    194,
+    203,
+    210,
+    256,
+    267,
+    270,
+    271,
+    356,
+    374,
+    404,
+    431,
+    490
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM",
+      "GES"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

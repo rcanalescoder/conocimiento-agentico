@@ -1,0 +1,32 @@
+{
+  "id": "P-064",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Revisor con lista (Chowdhury et al.)"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones que añaden los estudios recientes",
+  "version": "2.0",
+  "huella": "sha256:563dd0aa5ef11a56544e052d6ff5c60f36d5169899d1015a4cd7306c92ab081c",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:12824b8b768e3f7b1811ebee8dbbcb8f4eb1fd32ef50b4a12993de4d99a70878"
+  },
+  "capacidades": [
+    "CAP-0071"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "377"
+  },
+  "estado": "publicado-en-el-libro"
+}

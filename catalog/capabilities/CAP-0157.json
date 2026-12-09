@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0157",
+  "alias": [
+    "dependencia-de-un-proveedor"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 25,
+  "nombre": {
+    "es": "Dependencia de un proveedor"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Muestra que un proveedor puede retirar el acceso a un modelo de un día para otro."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    224,
+    303
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "ECO"
+    ],
+    "iso25010": [
+      "FLE"
+    ],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'">
+<title data-t="documentacion.titulo">Documentación: tres recorridos y un glosario | Conocimiento agéntico</title>
+<link rel="canonical" href="https://hardment.com/conocimiento-agentico/documentacion.html">
+<link rel="icon" href="recursos/favicon-hardment.svg">
+<link rel="stylesheet" href="recursos/fonts/fonts.css">
+<link rel="stylesheet" href="sistema.css">
+</head>
+<body>
+<a class="salto" href="#contenido" data-t="common.skip">Saltar al contenido</a>
+<!-- hardment:cabecera -->
+<nav class="barra-local" aria-label="Recursos del proyecto" data-t-label="local.etiqueta">
+<div class="envoltorio barra-local__dentro">
+<a href="descargas.html"><span data-t="local.descargas">Descargas</span></a>
+<a href="documentacion.html" aria-current="page"><span data-t="local.documentacion">Documentación</span></a>
+<a href="videos.html"><span data-t="local.videos">Vídeos del proyecto</span></a>
+<a href="caso.html"><span data-t="local.caso">El caso</span></a>
+<a href="aviso-legal.html"><span data-t="local.aviso">Aviso legal</span></a>
+</div>
+</nav>
+<main id="contenido" tabindex="-1">
+
+<section class="hero">
+<div class="envoltorio">
+<p class="kicker" data-t="documentacion.1">Documentación</p>
+<h1 data-t="documentacion.2">Cómo se usa, paso a paso</h1>
+<p class="entradilla" data-t="documentacion.3">Hay tres formas de usar el sistema según quién seas. Elige la tuya.</p>
+<ul class="indice">
+<li><a href="#persona" data-t="documentacion.4">Consulto el catálogo</a></li>
+<li><a href="#agente" data-t="documentacion.5">Lo usa mi agente</a></li>
+<li><a href="#administro" data-t="documentacion.6">Lo administro</a></li>
+<li><a href="#glosario" data-t="documentacion.7">Glosario</a></li>
+</ul>
+</div>
+</section>
+
+<section class="seccion" id="persona" aria-labelledby="persona-t">
+<div class="envoltorio">
+<h2 id="persona-t" data-t="documentacion.8">Recorrido 1: consulto el catálogo (una persona)</h2>
+<ol class="pasos">
+<li><span data-t="documentacion.9"><strong>Abre el edificio.</strong> Entra en el <a href="../catalogosdd/">catálogo del libro</a>. La planta gris es tu aplicación; las de colores son lo que le falta.</span></li>
+<li><span data-t="documentacion.10"><strong>Elige una planta.</strong> Cada planta es una dimensión: un tipo de preocupación, como la seguridad o las pruebas. Puedes elegirla en la lista de la izquierda o escribir un problema en el buscador de arriba.</span></li>
+<li><span data-t="documentacion.11"><strong>Abre una capacidad.</strong> Cada bloque de la planta es una capacidad: algo concreto que una aplicación de verdad necesita además de funcionar. Si tiene piezas, verás sus chips de colores; si no, es un hueco y el libro la explica en la página que se indica.</span></li>
+<li><span data-t="documentacion.12"><strong>Lee la petición.</strong> Las peticiones aparecen en una caja verde. Léela entera antes de usarla: es lo que le vas a pedir a tu agente.</span></li>
+<li><span data-t="documentacion.13"><strong>Cópiala y pégala.</strong> Pulsa «Copiar» y pégala en tu agente (Claude Code, Codex…).</span></li>
+<li><span data-t="documentacion.14"><strong>Comprueba el resultado.</strong> Mira qué ha cambiado y pruébalo antes de seguir con la siguiente planta.</span></li>
+</ol>
+<p class="nota" data-t="documentacion.15">Si empiezas un proyecto desde cero, salta al paso 5 con la <a href="../catalogosdd/#/arranque">petición de arranque</a>.</p>
+</div>
+</section>
+
+<section class="seccion" id="agente" aria-labelledby="agente-t">
+<div class="envoltorio">
+<h2 id="agente-t" data-t="documentacion.16">Recorrido 2: lo usa mi agente (MCP)</h2>
+<ol class="pasos">
+<li><span data-t="documentacion.17"><strong>Comprueba que tienes Node 20 o posterior.</strong></span>
+<div class="bloque">
+<div class="bloque__cab"><span data-t="documentacion.18">Terminal</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<pre data-copiable tabindex="0"><code>node --version</code></pre>
+</div></li>
+<li><span data-t="documentacion.19"><strong>Descarga el servidor y añádelo a tu agente.</strong> Son dos órdenes; las tienes en la <a href="agentes.html#instalar">página de agentes</a>, también para Codex y otros clientes. Si no has usado nunca la terminal, lee antes <a href="agentes.html#antes">estos tres puntos</a>.</span></li>
+<li><span data-t="documentacion.20"><strong>Pega la instrucción.</strong> En el fichero de instrucciones de tu proyecto o al empezar una sesión. La tienes <a href="agentes.html#instruccion">aquí</a>.</span></li>
+<li><span data-t="documentacion.21"><strong>Pregunta.</strong> Por ejemplo: «¿qué le falta a esta aplicación?». El agente buscará en el catálogo y te dirá qué piezas hay.</span></li>
+<li><span data-t="documentacion.22"><strong>Presta atención a los huecos.</strong> Si el agente dice que para algo no hay pieza, es información, no un fallo: ahí tendrás que decidir tú.</span></li>
+</ol>
+</div>
+</section>
+
+<section class="seccion" id="administro" aria-labelledby="administro-t">
+<div class="envoltorio">
+<h2 id="administro-t" data-t="documentacion.23">Recorrido 3: lo administro</h2>
+<span class="etiqueta etiqueta--camino" data-t="documentacion.24">En parte</span>
+<p class="texto" data-t="documentacion.25">Este recorrido es para la persona que decide qué entra en el catálogo de su equipo. Lo que te llega son mejoras: piezas del catálogo que un programador ha adaptado en su proyecto y que le han funcionado. Tú las miras, le pides a tu agente que las junte en una versión para todo el equipo, decides si entran y publicas una versión nueva del catálogo. Lo que no aprueba una persona no se publica: el generador se niega.</p>
+<figure class="captura captura--video"><img src="recursos/video-lo-aprendido-vuelve-es.webp" data-src-en="recursos/video-lo-aprendido-vuelve-en.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Plano del vídeo: un proyecto en el que el agente aprende algo, una persona que lo revisa y lo aprueba, y la organización, que lo incorpora a lo que usan todos." aria-label="Plano del vídeo: un proyecto en el que el agente aprende algo, una persona que lo revisa y lo aprueba, y la organización, que lo incorpora a lo que usan todos." title="Plano del vídeo: un proyecto en el que el agente aprende algo, una persona que lo revisa y lo aprueba, y la organización, que lo incorpora a lo que usan todos." data-t-label="documentacion.26"><figcaption data-t="documentacion.27">El ciclo en una imagen: lo que aprende un proyecto pasa por una persona que lo revisa y, si lo aprueba, llega a todos.</figcaption></figure>
+<p class="texto" data-t="documentacion.28">Todo lo que sigue funciona hoy en una copia del <a href="https://github.com/rcanalescoder/conocimiento-agentico" rel="noopener">repositorio público</a>, con el catálogo de ejemplo. Los ejemplos salen de una prueba completa que hicimos el 7 de diciembre de 2026: tres propuestas, de <code>PR-0004</code> a <code>PR-0006</code>, que acabaron en las versiones 0.5.0, 0.6.0 y 0.7.0 del catálogo del equipo. Los dos programadores del equipo, Elena y Jorge, son simulados; al final te contamos qué no demuestra esta prueba.</p>
+<ol class="pasos">
+<li><span data-t="documentacion.29"><strong>Haz tu copia del catálogo.</strong> Clona el repositorio. Necesitas git y Node 20 o posterior, y nada más.</span>
+<div class="bloque">
+<div class="bloque__cab"><span data-t="documentacion.30">Terminal</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<pre data-copiable tabindex="0"><code>git clone https://github.com/rcanalescoder/conocimiento-agentico
+cd conocimiento-agentico</code></pre>
+</div>
+<p data-t="documentacion.31">El catálogo del equipo vive en <code>equipo/</code> y solo tiene lo aprobado. Lo que llega espera antes en <code>admin/propuestas/</code>, el buzón, y mientras está ahí no sale ni en la web, ni en las descargas, ni en el MCP. Para probar el recorrido, usa el catálogo de ejemplo tal cual. Para montar el de tu equipo, antes quita lo del ejemplo y pon tu nombre en la lista de quién puede aprobar, en <code>equipo/base.json</code>. Qué es cada carpeta del repositorio, y el camino entero de clonarlo a tener el catálogo de tu empresa, está en <a href="index.html#repo-sistema">Los dos repositorios públicos</a>.</p></li>
+<figure class="captura captura--video"><img src="recursos/video-capas-es.webp" data-src-en="recursos/video-capas-en.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Plano del vídeo: las capas del catálogo apiladas, con el libro abajo sin cambios, encima la empresa, el equipo con sus piezas propias y su huella, y el proyecto arriba." aria-label="Plano del vídeo: las capas del catálogo apiladas, con el libro abajo sin cambios, encima la empresa, el equipo con sus piezas propias y su huella, y el proyecto arriba." title="Plano del vídeo: las capas del catálogo apiladas, con el libro abajo sin cambios, encima la empresa, el equipo con sus piezas propias y su huella, y el proyecto arriba." data-t-label="documentacion.32"><figcaption data-t="documentacion.33">Las capas: el libro no cambia; encima, lo de la empresa y lo del equipo, con su versión y su huella; arriba, cada proyecto.</figcaption></figure>
+<li><span data-t="documentacion.34"><strong>Abre el buzón a tu equipo.</strong> El buzón es una carpeta, y lo que dejen en ella los programadores tiene que acabar en tu copia: o es una carpeta que compartís todos, o cada uno la tiene en su copia del repositorio, sube la propuesta con un commit y tú la recibes al actualizar la tuya.</span>
+<p data-t="documentacion.35">Cada programador conecta el MCP (el fichero que se descarga en el <a href="#agente">recorrido 2</a>) con la opción <code>--buzon</code>, que apunta a esa carpeta <code>admin/propuestas/</code>. Sin esa opción, el MCP no escribe nada. Para que su agente sepa cuándo proponer, copia en su proyecto las instrucciones de <code>mcp/instrucciones/</code>.</p>
+<div class="bloque">
+<div class="bloque__cab"><span data-t="documentacion.36">Terminal</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<pre data-copiable tabindex="0"><code>claude mcp add conocimiento-agentico -- \
+  node ~/conocimiento-agentico-mcp.mjs --acepto-aviso=1 \
+  --buzon ~/conocimiento-agentico/admin/propuestas</code></pre>
+</div>
+<p data-t="documentacion.37">Cuando un programador adapta una pieza y la adaptación le funciona en trabajo real, su agente le pregunta si la manda al equipo. Si dice que sí, el agente llama a <code>propose</code> y en el buzón aparece una carpeta, como <code>PR-0004</code>, con la pieza tal como estaba (la <em>base</em>), la del proyecto (el <em>derivado</em>), qué cambia, por qué y de qué sesión de trabajo sale. Llega <strong>sin consolidar</strong>.</p>
+<div class="caso-real"><p class="caso-real__t" data-t="doc.caso">En la prueba</p><p data-t="documentacion.38">El agente de Elena no lo ofreció solo: lo hizo cuando Elena preguntó qué hacía con la skill adaptada. Lo corregimos después: desde la versión 0.10.0 del catálogo del equipo, la skill que se usa para cerrar un cambio pregunta al final si se manda la pieza adaptada.</p></div></li>
+<li><span data-t="documentacion.39"><strong>Mira qué ha llegado.</strong> Arranca la pantalla del administrador y abre <code>http://127.0.0.1:4321/</code> en el navegador.</span>
+<div class="bloque">
+<div class="bloque__cab"><span data-t="documentacion.40">Terminal</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<pre data-copiable tabindex="0"><code>node admin/pantalla.mjs</code></pre>
+</div>
+<p data-t="documentacion.41">Funciona solo en tu ordenador y solo lee: no aprueba ni cambia nada. A la izquierda está el buzón, separado en «sin consolidar», «para revisar» y «decididas». Al abrir una mejora ves qué cambia, por qué y de qué sesión sale y, debajo, la base y el derivado lado a lado, con lo añadido y lo quitado marcado. Al final te enseña la siguiente orden que hay que ejecutar, lista para copiar. Si prefieres la terminal, <code>node admin/propuestas.mjs lista</code> da una línea por propuesta.</p></li>
+<li><span data-t="documentacion.42"><strong>Pide a tu agente que consolide.</strong> Consolidar es convertir una o varias mejoras de la misma pieza en una sola versión que valga para todo el equipo. Abre tu agente (Claude Code, Codex…) en la carpeta del repositorio y pégale esta petición:</span>
+<div class="bloque bloque--peticion">
+<div class="bloque__cab"><span data-t="documentacion.43">Petición</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<div class="caja-peticion" data-copiable data-t="documentacion.44">Revisa el buzón del catálogo del equipo y consolida las mejoras que haya, siguiendo admin/consolidar/SKILL.md.</div>
+</div>
+<p data-t="documentacion.45">El agente sigue la skill <code>admin/consolidar/SKILL.md</code>. Junta las mejoras que tocan la misma pieza y separa, cambio a cambio, lo que vale para todo el equipo de lo que es de un solo proyecto, como sus nombres, sus rutas o sus excepciones. Escribe la versión del equipo y una nota, <code>CONSOLIDACION.md</code>, con cada cambio y adónde va. Después pasa la propuesta a «para revisar» y te avisa. No aprueba nada.</p>
+<figure class="captura captura--video"><img src="recursos/video-consolidar-mejora-es.webp" data-src-en="recursos/video-consolidar-mejora-en.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Plano del vídeo: el agente del administrador consolida la mejora PR-0004 de Elena; lo que es solo de su proyecto se queda allí y lo que vale para todos entra en la skill del equipo." aria-label="Plano del vídeo: el agente del administrador consolida la mejora PR-0004 de Elena; lo que es solo de su proyecto se queda allí y lo que vale para todos entra en la skill del equipo." title="Plano del vídeo: el agente del administrador consolida la mejora PR-0004 de Elena; lo que es solo de su proyecto se queda allí y lo que vale para todos entra en la skill del equipo." data-t-label="documentacion.46"><figcaption data-t="documentacion.47">Consolidar, en el vídeo: lo que es solo del proyecto de Elena se queda allí, y lo que vale para todos pasa a la primera skill del equipo.</figcaption></figure>
+<div class="caso-real"><p class="caso-real__t" data-t="doc.caso">En la prueba</p><p data-t="documentacion.48">La mejora de Elena hacía 16 cambios en la skill <code>S-incorporar-cambio</code>. Para la versión del equipo, <code>EQ-S-incorporar-cambio</code> 1.0, el agente añadió un paso inicial que comprueba que todo está preparado, distinguió las pruebas superadas, omitidas y bloqueadas, arregló fallos de la base y sumó ocho casos de prueba, hasta 11. Dejó en el proyecto lo que solo valía para Elena y descartó un cambio. También avisó de que no había medido nada: no ejecutó ninguno de esos 11 casos.</p></div>
+<figure class="captura"><a href="recursos/administro-consolidada.webp" target="_blank" rel="noopener"><img src="recursos/administro-consolidada.webp" width="1068" height="960" decoding="async" alt="Tres columnas de la pantalla del administrador: la skill base, el derivado de Elena y la versión del equipo, con las líneas añadidas en verde y las quitadas en rojo." aria-label="Tres columnas de la pantalla del administrador: la skill base, el derivado de Elena y la versión del equipo, con las líneas añadidas en verde y las quitadas en rojo." title="Tres columnas de la pantalla del administrador: la skill base, el derivado de Elena y la versión del equipo, con las líneas añadidas en verde y las quitadas en rojo." data-t-label="documentacion.49"></a><figcaption data-t="documentacion.50">La pantalla después de consolidar <code>PR-0004</code>: la base, el derivado de Elena y la versión del equipo, línea a línea. Pulsa para verla a tamaño real.</figcaption></figure></li>
+<li><span data-t="documentacion.51"><strong>Revisa y decide.</strong> <code>revisa</code> no toca nada: prueba el catálogo tal como quedaría y escribe <code>REVISION.md</code> con lo que entraría, qué huecos cierra y las cifras de antes y después.</span>
+<div class="bloque">
+<div class="bloque__cab"><span data-t="documentacion.52">Terminal</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<pre data-copiable tabindex="0"><code>node admin/propuestas.mjs revisa PR-0004</code></pre>
+</div>
+<p data-t="documentacion.53">Te da también un código de revisión: doce caracteres que identifican exactamente lo que has leído. Para aprobar, citas ese código y das la versión nueva del catálogo. La orden solo acepta un nombre de la lista de <code>equipo/base.json</code>, aunque no comprueba que seas tú. Si la propuesta ha cambiado después de que la leyeras, el código ya no coincide y la orden se niega: toca volver a leer. En la prueba, la orden fue esta:</p>
+<div class="bloque">
+<div class="bloque__cab"><span data-t="documentacion.54">Terminal</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<pre data-copiable tabindex="0"><code>node admin/propuestas.mjs aprueba PR-0004 \
+  --por "Roberto Canales Mora" \
+  --revision 7ad7fe42b342 \
+  --version 0.5.0</code></pre>
+</div>
+<p data-t="documentacion.55">Si dices que no, usa <code>rechaza</code> con tu nombre y un motivo. La propuesta se queda en el buzón con ese motivo, para que quede escrito por qué no entró.</p>
+<div class="bloque">
+<div class="bloque__cab"><span data-t="documentacion.56">Terminal</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<pre data-copiable tabindex="0"><code data-t="documentacion.57">node admin/propuestas.mjs rechaza PR-0004 \
+  --por "Tu nombre" \
+  --motivo "Por qué no entra"</code></pre>
+</div></li>
+<li><span data-t="documentacion.58"><strong>Genera, sella y publica, una propuesta cada vez.</strong> Después de aprobar, genera el catálogo y séllalo.</span>
+<div class="bloque">
+<div class="bloque__cab"><span data-t="documentacion.59">Terminal</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<pre data-copiable tabindex="0"><code>node build/construir.mjs
+node admin/propuestas.mjs sella</code></pre>
+</div>
+<p data-t="documentacion.60">El generador no escribe nada si encuentra algo sin aprobar, o algo que ha cambiado un solo byte desde que se aprobó. Sellar es guardar la edición en <code>ediciones/</code> para que no cambie nunca: quien trabaja con esa versión la puede seguir descargando igual. Publicar es dejar <code>dist/equipo/catalogo.json</code> donde lo lea el MCP de tu equipo: una dirección web o una carpeta compartida, que cada programador indica con <code>--catalogo</code>. Termina una propuesta antes de empezar la siguiente.</p>
+<div class="caso-real"><p class="caso-real__t" data-t="doc.caso">En la prueba</p><p data-t="documentacion.61">La primera vez aprobamos las tres propuestas seguidas; las versiones intermedias se quedaron sin sellar y tuvimos que repetirlo de una en una: la 0.5.0 para la skill, la 0.6.0 para la excepción y la 0.7.0 para el cambio de título de <code>EQ-ADR-003</code>.</p></div></li>
+<li><span data-t="documentacion.62"><strong>Cuida las normas de empresa.</strong> Los ADR (decisiones de arquitectura) de ámbito empresa valen para todos los proyectos y llevan candado: un proyecto no puede sustituirlos. Si no puede cumplir uno, declara una excepción: un ADR de proyecto que dice de cuál se aparta, por qué y hasta cuándo.</span>
+<p data-t="documentacion.63">La aprueba alguien de <code>aprobadoresEmpresa</code>, en <code>equipo/base.json</code>, y el generador comprueba estas reglas en cada ejecución. Lo que no mira es la fecha de hoy: vigilar si una excepción ha caducado es cosa tuya.</p>
+<div class="caso-real"><p class="caso-real__t" data-t="doc.caso">En la prueba</p><p data-t="documentacion.64">El agente de Jorge vio, sin que nadie se lo dijera, que el cambio chocaba con la obligación 3.4 de <code>EQ-ADR-003</code>. Escribió la excepción y no integró el código hasta que estuviera aprobada. El administrador la convirtió en propuesta y entró como <code>EQ-ADR-009</code>, con caducidad el 30 de junio de 2027.</p></div></li>
+<figure class="captura captura--video"><img src="recursos/video-excepcion-candado-es.webp" data-src-en="recursos/video-excepcion-candado-en.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Plano del vídeo: el ADR de empresa, con candado, y al lado la excepción de Jorge, EQ-ADR-009, con su motivo, su fecha de caducidad y quién la aprobó." aria-label="Plano del vídeo: el ADR de empresa, con candado, y al lado la excepción de Jorge, EQ-ADR-009, con su motivo, su fecha de caducidad y quién la aprobó." title="Plano del vídeo: el ADR de empresa, con candado, y al lado la excepción de Jorge, EQ-ADR-009, con su motivo, su fecha de caducidad y quién la aprobó." data-t-label="documentacion.65"><figcaption data-t="documentacion.66">La norma de empresa lleva candado. El proyecto no la cambia: declara una excepción con motivo y fecha de caducidad, y alguien de la empresa la aprueba.</figcaption></figure>
+<li><span data-t="documentacion.67"><strong>Comprueba que tu equipo se entera.</strong> Los programadores no tienen que vigilar la web: al abrir una sesión, su agente ve qué ha cambiado.</span>
+<p data-t="documentacion.68">En Claude Code lo hace el hook de inicio (<code>mcp/instrucciones/hook-novedades.json</code>, que se añade a <code>.claude/settings.json</code> del proyecto): ejecuta <code>--novedades</code> y compara las piezas que usa el proyecto, apuntadas en <code>conocimiento-agentico.json</code>, con el catálogo publicado. Si hay algo nuevo, el agente lo ve antes de empezar: qué entró en cada versión, quién lo propuso, quién lo aprobó y qué piezas suyas tienen versión nueva. No actualiza nada sin permiso. El hook no trae la aceptación del <a href="aviso-legal.html">aviso legal</a>: funciona después de que añadas tú <code>--acepto-aviso=1</code> a su orden, si lo aceptas; hasta entonces, solo recuerda que falta aceptarlo. Codex no tiene ese hook: el agente tiene que llamar a <code>novedades</code> él mismo.</p>
+<div class="caso-real"><p class="caso-real__t" data-t="doc.caso">En la prueba</p><p data-t="documentacion.69">En mitad de una sesión, el agente de Jorge no miró las novedades; en una sesión nueva, sí. Avisó a Jorge, pidió permiso y pasó el proyecto a la 0.7.0 después de comprobar 12 huellas.</p></div>
+<figure class="captura captura--terminal"><a href="recursos/administro-novedades.webp" target="_blank" rel="noopener"><img src="recursos/administro-novedades.webp" width="1358" height="824" decoding="async" alt="Salida de la orden de novedades en el proyecto de Jorge: tres versiones nuevas del catálogo del equipo, quién las aprobó y, pieza a pieza, qué versión tiene el proyecto." aria-label="Salida de la orden de novedades en el proyecto de Jorge: tres versiones nuevas del catálogo del equipo, quién las aprobó y, pieza a pieza, qué versión tiene el proyecto." title="Salida de la orden de novedades en el proyecto de Jorge: tres versiones nuevas del catálogo del equipo, quién las aprobó y, pieza a pieza, qué versión tiene el proyecto." data-t-label="documentacion.70"></a><figcaption data-t="documentacion.71">Lo que ve el agente de Jorge al empezar: las tres versiones nuevas y, pieza a pieza, qué tiene el proyecto y qué hay en el catálogo.</figcaption></figure></li>
+</ol>
+<h3 class="limites-t" data-t="documentacion.72">Lo que todavía no hace</h3>
+<ul class="limites">
+<li><span data-t="documentacion.73"><strong>Aprueba una sola persona.</strong> «Quién aprueba» es un nombre en una lista. No hay firma: quien puede escribir en el repositorio puede escribir ese nombre, y lo que de verdad identifica a la persona es quién hace el commit.</span></li>
+<li><span data-t="documentacion.74"><strong>La consolidación no está medida.</strong> <code>EQ-S-incorporar-cambio</code> 1.0 se aprobó solo por criterio. No hemos comprobado que funcione mejor que la skill del libro.</span></li>
+<li><span data-t="documentacion.75"><strong>La prueba es un ejercicio.</strong> Elena y Jorge son personas simuladas: agentes con un papel. Los agentes de Elena, de Jorge y del administrador fueron el mismo modelo (Codex), sobre una aplicación pequeña. Las aprobaciones se hicieron a nombre de Roberto Canales Mora, el único de la lista.</span></li>
+<li><span data-t="documentacion.76"><strong>El buzón es una carpeta.</strong> Una propuesta todavía no puede llegar como rama o pull request.</span></li>
+<li><span data-t="documentacion.77"><strong>Retirar o cambiar piezas es limitado.</strong> No hay orden para retirar una pieza, y cambiar una ya aprobada es otra propuesta que la sustituye entera.</span></li>
+<li><span data-t="documentacion.78"><strong>Tu catálogo propio se monta a mano.</strong> Partes del ejemplo y quitas lo suyo, y cuando sale una versión nueva del catálogo del libro la fijas tú en <code>equipo/base.json</code>. Que una empresa tenga su repositorio y reciba lo nuevo del libro sin perder lo suyo está <a href="index.html#en-camino">en camino</a>.</span></li>
+</ul>
+<p class="nota" data-t="documentacion.79">Cada orden y cada error del generador están explicados en <a href="https://github.com/rcanalescoder/conocimiento-agentico/blob/main/admin/LEEME.md" rel="noopener">admin/LEEME.md</a>; el MCP, en <a href="https://github.com/rcanalescoder/conocimiento-agentico/blob/main/mcp/LEEME.md" rel="noopener">mcp/LEEME.md</a>.</p>
+</div>
+</section>
+
+<section class="seccion" id="glosario" aria-labelledby="glosario-t">
+<div class="envoltorio">
+<h2 id="glosario-t" data-t="documentacion.80">Glosario</h2>
+<dl class="glosario">
+<dt><span data-t="documentacion.81">Edificio</span></dt><dd><span data-t="documentacion.82">El dibujo del catálogo. La planta gris es tu aplicación tal como sale de un encargo; cada planta de colores es una dimensión y cada bloque, una capacidad.</span></dd>
+<dt><span data-t="documentacion.83">Planta</span></dt><dd><span data-t="documentacion.84">Lo mismo que dimensión: un tipo de preocupación, con su pregunta. Por ejemplo, Seguridad.</span></dd>
+<dt><span data-t="documentacion.85">Pieza</span></dt><dd><span data-t="documentacion.86">El texto ya escrito que resuelve una capacidad: una petición, una skill o un hook. Cada pieza tiene identificador (P-038) y versión, y la mayoría, la página del libro donde se explican. Están escritas para tu agente: se la pegas y es él quien mira en tu proyecto qué hay y cómo aplicarla. No necesitas entender cada palabra para usarla; sí conviene para revisar lo que te devuelve, y para eso está este glosario.</span></dd>
+<dt><span data-t="documentacion.87">Petición de arranque</span></dt><dd><span data-t="documentacion.88">La primera petición del libro, pensada para empezar un proyecto nuevo. Ella sola cubre 25 capacidades.</span></dd>
+<dt><span data-t="documentacion.89">Capacidad</span></dt><dd><span data-t="documentacion.90">Algo concreto que una aplicación de verdad necesita además de funcionar. En el edificio es un bloque. El catálogo del libro tiene 348.</span></dd>
+<dt><span data-t="documentacion.91">Dimensión</span></dt><dd><span data-t="documentacion.92">Un grupo de capacidades que responden a la misma preocupación. En el edificio es una planta. Hay 14: diez sobre tu proyecto y cuatro de cimientos del oficio (Fundamentos y vocabulario, Herramientas del oficio, Espectro y variantes del método y Conocimiento entre proyectos), que no son de un proyecto concreto sino del oficio de desarrollar con agentes.</span></dd>
+<dt><span data-t="documentacion.93">Petición</span></dt><dd><span data-t="documentacion.94">Un texto que copias y pegas a tu agente para que haga algo concreto. Aparece en una caja verde. La petición de arranque es la que sirve para empezar un proyecto.</span></dd>
+<dt><span data-t="documentacion.95">Skill</span></dt><dd><span data-t="documentacion.96">Paquete de instrucciones, y a veces de scripts y recursos, que un agente carga cuando la tarea lo requiere. Es la definición del glosario del libro (pág. 501).</span></dd>
+<dt><span data-t="documentacion.97">Hook</span></dt><dd><span data-t="documentacion.98">Acción que el entorno del agente ejecuta automáticamente cuando ocurre un evento, por ejemplo antes de usar una herramienta o al terminar una tarea. Es la definición del glosario del libro (pág. 494).</span></dd>
+<dt><span data-t="documentacion.99">ADR</span></dt><dd><span data-t="documentacion.100">Registro de una decisión de arquitectura: qué se decidió, por qué y qué se descartó. En el catálogo del equipo hay cuatro, de ámbito empresa: valen para todos los proyectos y tienen candado (un proyecto no puede sustituirlas; solo declarar una excepción con motivo y fecha de caducidad). Los de ámbito proyecto valen solo para el suyo. El catálogo del libro no trae ninguno.</span></dd>
+<dt><span data-t="documentacion.101">Hueco</span></dt><dd><span data-t="documentacion.102">Una capacidad que el catálogo conoce pero para la que no tiene ninguna pieza. No es un error: dice dónde tendrás que decidir tú.</span></dd>
+<dt><span data-t="documentacion.103">MCP</span></dt><dd><span data-t="documentacion.104">Model Context Protocol. Una forma estándar de darle herramientas a un agente. El nuestro es local y de solo lectura.</span></dd>
+<dt><span data-t="documentacion.105">Huella</span></dt><dd><span data-t="documentacion.106">Un código calculado a partir del contenido de un fichero. Sirve para comprobar que lo que descargas es lo que se publicó.</span></dd>
+<dt><span data-t="documentacion.107">Catálogo del libro</span></dt><dd><span data-t="documentacion.108">El catálogo general: lo que trae el libro, igual para todo el mundo.</span></dd>
+<dt><span data-t="documentacion.109">Catálogo del equipo</span></dt><dd><span data-t="documentacion.110">El catálogo de un equipo concreto. Parte del del libro y se enriquece con lo propio. Es el que consulta tu agente. Hoy tiene todo lo del libro, dos peticiones propias y ocho decisiones (ADR): cuatro de empresa y cuatro de proyecto.</span></dd>
+<dt><span data-t="documentacion.111">Repositorio de conocimiento</span></dt><dd><span data-t="documentacion.112">Un sitio único donde un equipo guarda lo que ya sabe hacer bien, para reutilizarlo. Este sistema es uno: catálogo, descargas y MCP.</span></dd>
+<dt><span data-t="documentacion.113">Terminal</span></dt><dd><span data-t="documentacion.114">La ventana en la que escribes una orden y pulsas Intro. La página de agentes explica lo mínimo para usarla.</span></dd>
+<dt><span data-t="documentacion.115">Procedimiento editorial</span></dt><dd><span data-t="documentacion.116">Los pasos para que una mejora entre en el catálogo: alguien la propone, otra persona la revisa y se publica una versión nueva. Existe en una forma mínima, que puedes seguir en una copia del repositorio (es el recorrido 3 de la documentación): aprueba una sola persona, sin esa segunda revisión. El procedimiento completo está en camino.</span></dd>
+<dt><span data-t="documentacion.117">Instancia propia</span></dt><dd><span data-t="documentacion.118">Una copia de este sistema instalada por una empresa para guardar su conocimiento, sin dejar de recibir el catálogo del libro. Todavía no existe.</span></dd>
+<dt><span data-t="documentacion.119">Observatorio</span></dt><dd><span data-t="documentacion.120">Una página que enseña qué piezas se usan, cuáles no y dónde aparecen más huecos. Todavía no existe.</span></dd>
+<dt><span data-t="documentacion.121">Relevo entre sesiones</span></dt><dd><span data-t="documentacion.122">La nota que el agente deja al terminar una sesión para que la siguiente sepa por dónde iba y qué queda pendiente.</span></dd>
+<dt><span data-t="documentacion.123">Identificadores</span></dt><dd><span data-t="documentacion.124">CAP-0101 es una capacidad; P-038, una petición; S-aclarar, una skill; H-01, un hook. Escribe cualquiera en el buscador del catálogo para abrirlo.</span></dd>
+<dt><span data-t="documentacion.125">Versión de una pieza</span></dt><dd><span data-t="documentacion.126">El número que lleva cada pieza (1.0, 2.0): se lo da el libro o, en una pieza propia, el equipo que la aprueba. Sirve para saber si la que tienes copiada es la última.</span></dd>
+</dl>
+<h3 data-t="documentacion.127">Palabras que salen en las peticiones</h3>
+<p class="texto" data-t="documentacion.128">Las peticiones están escritas para el agente y usan palabras del oficio. No necesitas saberlas para usarlas, pero estas son las que más salen:</p>
+<dl class="glosario">
+<dt><span data-t="documentacion.129">Repositorio de código</span></dt><dd><span data-t="documentacion.130">La carpeta de tu proyecto junto con el historial de sus cambios, normalmente llevado con Git.</span></dd>
+<dt><span data-t="documentacion.131">Commit</span></dt><dd><span data-t="documentacion.132">Cada vez que se guarda un grupo de cambios en ese historial.</span></dd>
+<dt><span data-t="documentacion.133">CI</span></dt><dd><span data-t="documentacion.134">Integración continua: comprobaciones automáticas que se ejecutan cada vez que alguien sube cambios.</span></dd>
+<dt><span data-t="documentacion.135">Regresión</span></dt><dd><span data-t="documentacion.136">Algo que funcionaba y deja de funcionar al cambiar otra cosa.</span></dd>
+<dt><span data-t="documentacion.137">Caso límite</span></dt><dd><span data-t="documentacion.138">Una situación en el borde de una regla: el importe cero, la fecha de hoy, el fichero vacío.</span></dd>
+<dt><span data-t="documentacion.139">BDD</span></dt><dd><span data-t="documentacion.140">Una manera de escribir ejemplos de cómo debe comportarse la aplicación, con la forma «Dado… Cuando… Entonces…».</span></dd>
+<dt><span data-t="documentacion.141">Edición</span></dt><dd><span data-t="documentacion.142">Una versión del catálogo ya publicada, con su número (0.4.0) y su huella. Lo publicado con un número no vuelve a cambiar: si el contenido cambia, sale otra edición con otro número. Las anteriores siguen en su dirección.</span></dd>
+<dt><span data-t="documentacion.143">Ficha</span></dt><dd><span data-t="documentacion.144">Los datos de una pieza además de su texto: título, tipo, capacidades que cubre, versión y de dónde sale.</span></dd>
+<dt><span data-t="documentacion.145">Caso de abuso</span></dt><dd><span data-t="documentacion.146">Lo que intentaría alguien que quiere usar mal la aplicación: ver los datos de otro, hacerse pasar por otra persona o dejar a los demás sin poder entrar. Se escribe para comprobar que no lo consigue.</span></dd>
+<dt><span data-t="documentacion.147">Servidor y HTTP</span></dt><dd><span data-t="documentacion.148">El servidor es el programa que guarda los datos y contesta a la página; HTTP es la manera en que se hablan. Una prueba «por HTTP» le habla al servidor directamente, sin pasar por la pantalla, como haría quien quiere saltársela.</span></dd>
+<dt><span data-t="documentacion.149">Sesión</span></dt><dd><span data-t="documentacion.150">Lo que recuerda que ya has entrado con tu usuario y tu contraseña, para no pedírtelos en cada paso. Tiene un identificador que no debe poder leer nadie más.</span></dd>
+<dt><span data-t="documentacion.151">En claro</span></dt><dd><span data-t="documentacion.152">Guardado tal cual, de modo que quien abra el fichero lo lee. Una contraseña nunca se guarda en claro.</span></dd>
+<dt><span data-t="documentacion.153">Freno de intentos</span></dt><dd><span data-t="documentacion.154">El límite que impide probar contraseñas sin parar: tras varios fallos, hay que esperar. Puede contar los fallos por cuenta o por la dirección desde la que llegan.</span></dd>
+<dt><span data-t="documentacion.155">Proxy</span></dt><dd><span data-t="documentacion.156">Un intermediario por el que pasan las conexiones de mucha gente antes de llegar al servidor. Visto desde el servidor, todos parecen llegar de la misma dirección.</span></dd>
+<dt><span data-t="documentacion.157">Papel y dar de alta</span></dt><dd><span data-t="documentacion.158">El papel es lo que una cuenta puede hacer: ver solo lo suyo o ver lo de todos. Dar de alta es crear una cuenta nueva y dar de baja, quitarla. El dueño de un dato es la cuenta que lo creó.</span></dd>
+<dt><span data-t="documentacion.159">Cuerpo y dirección de una llamada</span></dt><dd><span data-t="documentacion.160">Cada vez que la página le pide algo al servidor hace una llamada. La dirección dice qué pide (por ejemplo, el gasto número 12) y el cuerpo lleva los datos que envía. Quien quiere abusar cambia a mano cualquiera de los dos.</span></dd>
+<dt><span data-t="documentacion.161">Funciones internas</span></dt><dd><span data-t="documentacion.162">Los trozos de programa del servidor que no se ven desde fuera. Una prueba que los llama directamente no demuestra que la puerta de entrada esté protegida; por eso la pieza pide probar por HTTP.</span></dd>
+<dt><span data-t="documentacion.163">Prueba</span></dt><dd><span data-t="documentacion.164">Un programa pequeño que comprueba solo que algo se cumple, por ejemplo que una cuenta no puede leer los gastos de otra. Una prueba vale si falla cuando quitas la protección que vigila; si sigue pasando, no estaba comprobando nada.</span></dd>
+<dt><span data-t="documentacion.165">Base de datos</span></dt><dd><span data-t="documentacion.166">Donde el servidor guarda los datos de la aplicación: las cuentas, los gastos, las sesiones. Suele ser un fichero o un programa aparte.</span></dd>
+<dt><span data-t="documentacion.167">Dirección de red</span></dt><dd><span data-t="documentacion.168">El número que identifica desde dónde se conecta alguien (la «IP»). No identifica a una persona: toda una oficina puede salir con la misma.</span></dd>
+<dt><span data-t="documentacion.169">Registro de consultas</span></dt><dd><span data-t="documentacion.170">La lista que apunta quién miró qué y cuándo. Sirve para poder responder después a «¿quién vio estos datos?».</span></dd>
+<dt><span data-t="documentacion.171">Escaneo de secretos</span></dt><dd><span data-t="documentacion.172">Una revisión automática que busca claves y contraseñas en lo que se va a guardar.</span></dd>
+</dl>
+<div class="siguiente">
+<h2 data-t="documentacion.173">Siguiente paso</h2>
+<p data-t="documentacion.174">Elige un recorrido y hazlo ahora: abre el <a href="../catalogosdd/">catálogo del libro</a> y copia una petición, o <a href="agentes.html">conecta tu agente</a>.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="pie">
+<div class="envoltorio">
+<p data-t="pie.origen">El conocimiento de este sistema sale del libro <em>Desarrollo agéntico de software basado en especificaciones</em>, de Roberto Canales Mora.</p>
+<ul>
+<li><span data-t="pie.pagina"><a href="https://hardment.com/sdd.html" rel="noopener">Página del libro</a></span></li>
+<li><span data-t="pie.leanpub"><a href="https://leanpub.com/desarrollo-agentico-de-software-basado-en-especificaciones" rel="noopener">PDF en Leanpub</a></span></li>
+<li><span data-t="pie.papel"><a href="https://www.amazon.es/dp/B0HSTFV5LC" rel="noopener">Tapa blanda en Amazon</a></span></li>
+<li><span data-t="pie.kindle"><a href="https://www.amazon.es/dp/B0HP67JBVX" rel="noopener">Kindle en Amazon</a></span></li>
+</ul>
+<p id="aviso-legal" data-t="pie.garantia"><strong>Aviso legal.</strong> Material gratuito, educativo y experimental, sin garantía. Lo usas bajo tu responsabilidad y respondes de lo que tu agente haga con él: revisa cada pieza antes de usarla y haz copias de seguridad. Lee el <a href="aviso-legal.html">aviso legal</a>.</p>
+<p data-t="pie.repo">Todo el sistema está en <a href="https://github.com/rcanalescoder/conocimiento-agentico" rel="noopener">GitHub</a>, con <a href="https://github.com/rcanalescoder/conocimiento-agentico/blob/main/LICENCIA.md" rel="noopener">licencia MIT</a>.</p>
+<p class="pie__aviso" data-t="pie.aviso">Conocimiento agéntico de hardMent.</p>
+</div>
+</footer>
+<p class="oculto" role="status" data-estado></p>
+<script src="textos.js"></script>
+<script src="sistema.js"></script>
+<!-- hardment:pie -->
+</body>
+</html>

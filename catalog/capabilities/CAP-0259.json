@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0259",
+  "alias": [
+    "preguntas-comunes-de-comparacion"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 51,
+  "nombre": {
+    "es": "Preguntas comunes de comparación"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Seis preguntas iguales para cada herramienta: intención, pasos, controles, bloqueo, multibola y aporte."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    216
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

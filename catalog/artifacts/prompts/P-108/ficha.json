@@ -1,0 +1,32 @@
+{
+  "id": "P-108",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Diseño que respeta los requisitos"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de lo visto en Kiro",
+  "version": "2.0",
+  "huella": "sha256:90f8235a49475fa3604cf6834aa6aaa89a1e9a9ea95b7433175491cd02b183b4",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:f6919ff33def10b48a9b0b6aad0ff578030fb6ab6642fa3e9f932e03a12c4222"
+  },
+  "capacidades": [
+    "CAP-0014"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "380"
+  },
+  "estado": "publicado-en-el-libro"
+}

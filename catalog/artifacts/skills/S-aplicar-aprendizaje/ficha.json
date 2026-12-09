@@ -1,0 +1,33 @@
+{
+  "id": "S-aplicar-aprendizaje",
+  "alias": [
+    "aplicar-aprendizaje"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "aplicar-aprendizaje"
+  },
+  "descripcion": {
+    "es": "Llevar cada aprendizaje pendiente de docs/aprendizajes.md al sitio donde cambia el comportamiento del proyecto (una regla, un hook, una comprobación de la CI, una skill o una prueba) y marcarlo como aplicado o descartado. Usar al cerrar una tanda de cambios y cuando un mismo fallo aparezca por segunda vez."
+  },
+  "version": "1.0",
+  "huella": "sha256:e40d5d3c93ede3bc8e21674befff7fdb75d6431bd33c1a30a095d875412f6305",
+  "archivo": "SKILL.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0197"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:fe74d3b309170856da2676dafdeb62226ab1050f09f3ef3dc07e5aa6579cc76a"
+}

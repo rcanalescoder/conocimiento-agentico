@@ -1,0 +1,1 @@
+Cuando trabajemos con un modelo que no sea de Anthropic, lee la configuración de Claude Code y dime qué modelo atiende la sesión principal, cuál los subagentes y cuál las tareas de fondo. Si alguno sigue siendo de Anthropic sin que yo lo haya pedido, avísame antes de empezar.

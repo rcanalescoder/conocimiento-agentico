@@ -1,0 +1,1 @@
+Antes de proponer nada, lee las especificaciones vigentes y el código que toca el cambio y dime qué reglas existen ya y qué opciones ves para el cambio. En esta conversación no crees ni modifiques ficheros.

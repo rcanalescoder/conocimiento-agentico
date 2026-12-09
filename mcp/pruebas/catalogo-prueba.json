@@ -1,0 +1,443 @@
+{
+ "formato": "catalogo-agentico/1",
+ "id": "equipo",
+ "nombre": {
+  "es": "Catálogo de prueba"
+ },
+ "version": "0.0.1",
+ "fecha": "2026-11-20",
+ "generado": "2026-12-06",
+ "huella": "sha256:0",
+ "base": null,
+ "procedencia": {
+  "libro": {
+   "titulo": {
+    "es": "Desarrollo agéntico de software basado en especificaciones"
+   },
+   "autor": "Roberto Canales Mora",
+   "ediciones": [],
+   "pagina": {
+    "es": "https://hardment.com/sdd.html"
+   }
+  },
+  "compra": [
+   {
+    "id": "leanpub",
+    "formato": {
+     "es": "PDF"
+    },
+    "url": "https://leanpub.com/ejemplo"
+   }
+  ]
+ },
+ "cifras": {
+  "dimensiones": 3,
+  "capacidades": 5,
+  "conPieza": 3,
+  "conPiezaPropuesta": 1,
+  "sinPieza": 1,
+  "peticiones": 3,
+  "skills": 1,
+  "hooks": 1,
+  "adr": 0,
+  "enElArranque": 1,
+  "propias": 1
+ },
+ "dimensiones": [
+  {
+   "id": "que-se-pide",
+   "grupo": "proyecto",
+   "color": "#2f6fd6",
+   "nombre": {
+    "es": "Qué se pide"
+   },
+   "pregunta": {
+    "es": "¿Qué hay que construir?"
+   },
+   "lema": {
+    "es": "Pedir bien"
+   },
+   "capacidades": [
+    "CAP-0001"
+   ]
+  },
+  {
+   "id": "seguridad",
+   "grupo": "oficio",
+   "color": "#c33",
+   "nombre": {
+    "es": "Seguridad"
+   },
+   "pregunta": {
+    "es": "¿Está protegido?"
+   },
+   "lema": {
+    "es": "Sin sustos"
+   },
+   "capacidades": [
+    "CAP-0002",
+    "CAP-0004"
+   ]
+  },
+  {
+   "id": "calidad",
+   "grupo": "oficio",
+   "color": "#3a3",
+   "nombre": {
+    "es": "Calidad"
+   },
+   "pregunta": {
+    "es": "¿Funciona de verdad?"
+   },
+   "lema": {
+    "es": "Probado"
+   },
+   "capacidades": [
+    "CAP-0003",
+    "CAP-0005"
+   ]
+  }
+ ],
+ "capacidades": [
+  {
+   "id": "CAP-0001",
+   "alias": [
+    "aclarar-encargo"
+   ],
+   "dimension": "que-se-pide",
+   "nombre": {
+    "es": "Aclarar el encargo"
+   },
+   "tipo": "concepto",
+   "que": null,
+   "queEstado": null,
+   "paginas": [],
+   "arranque": [],
+   "piezas": [
+    "P-000",
+    "S-aclarar"
+   ],
+   "piezasPropuestas": [],
+   "marcos": {},
+   "origen": "libro",
+   "estado": "publicado-en-el-libro"
+  },
+  {
+   "id": "CAP-0002",
+   "alias": [
+    "datos-personales"
+   ],
+   "dimension": "seguridad",
+   "nombre": {
+    "es": "Protección de datos personales"
+   },
+   "tipo": "concepto",
+   "que": null,
+   "queEstado": null,
+   "paginas": [],
+   "arranque": [],
+   "piezas": [
+    "P-006",
+    "EQ-P-001"
+   ],
+   "piezasPropuestas": [],
+   "marcos": {},
+   "origen": "libro",
+   "estado": "publicado-en-el-libro"
+  },
+  {
+   "id": "CAP-0003",
+   "alias": [
+    "pruebas-intocables"
+   ],
+   "dimension": "calidad",
+   "nombre": {
+    "es": "Pruebas que el agente no pueda cambiar"
+   },
+   "tipo": "concepto",
+   "que": null,
+   "queEstado": null,
+   "paginas": [],
+   "arranque": [],
+   "piezas": [
+    "P-007",
+    "H-01"
+   ],
+   "piezasPropuestas": [],
+   "marcos": {},
+   "origen": "libro",
+   "estado": "publicado-en-el-libro"
+  },
+  {
+   "id": "CAP-0004",
+   "alias": [],
+   "dimension": "seguridad",
+   "nombre": {
+    "es": "Gestión de contraseñas y secretos"
+   },
+   "tipo": "concepto",
+   "que": {
+    "es": "No guardar contraseñas en el código ni en el repositorio."
+   },
+   "queEstado": "sin-revisar",
+   "paginas": [],
+   "arranque": [],
+   "piezas": [],
+   "piezasPropuestas": [],
+   "marcos": {},
+   "origen": "libro",
+   "estado": "publicado-en-el-libro"
+  },
+  {
+   "id": "CAP-0005",
+   "alias": [],
+   "dimension": "calidad",
+   "nombre": {
+    "es": "Cobertura de pruebas"
+   },
+   "tipo": "concepto",
+   "que": {
+    "es": "Medir qué parte del código ejercitan las pruebas."
+   },
+   "queEstado": "sin-revisar",
+   "paginas": [],
+   "arranque": [],
+   "piezas": [],
+   "piezasPropuestas": [
+    "P-007"
+   ],
+   "marcos": {},
+   "origen": "libro",
+   "estado": "publicado-en-el-libro"
+  }
+ ],
+ "piezas": [
+  {
+   "alias": [],
+   "papel": "arranque",
+   "descripcion": null,
+   "grupo": null,
+   "version": "1.0",
+   "versionAnterior": null,
+   "hook": null,
+   "incompleto": false,
+   "capacidadesPropuestas": [],
+   "aplicabilidad": {
+    "es": "Sin restricciones conocidas"
+   },
+   "relaciones": [],
+   "relacionesInversas": [],
+   "origen": "libro",
+   "estado": "publicado-en-el-libro",
+   "adapta": null,
+   "desde": null,
+   "id": "P-000",
+   "tipo": "peticion",
+   "titulo": {
+    "es": "Petición de arranque"
+   },
+   "contenido": "Arranca el proyecto con estas reglas.\nNo toques nada sin preguntar.\n",
+   "fichero": "artifacts/prompts/P-000/peticion.md",
+   "capacidades": [
+    "CAP-0001"
+   ],
+   "procedencia": {
+    "fuente": "libro",
+    "pagina": "24"
+   },
+   "huella": "sha256:f46f1fa0f716683bc373cc47d655be2b4ee43b15307612ae262da714cefa1fa3"
+  },
+  {
+   "alias": [],
+   "papel": null,
+   "descripcion": null,
+   "grupo": "Peticiones para seguridad",
+   "version": "1.0",
+   "versionAnterior": null,
+   "hook": null,
+   "incompleto": false,
+   "capacidadesPropuestas": [],
+   "aplicabilidad": {
+    "es": "Sin restricciones conocidas"
+   },
+   "relaciones": [],
+   "relacionesInversas": [],
+   "origen": "libro",
+   "estado": "publicado-en-el-libro",
+   "adapta": null,
+   "desde": null,
+   "id": "P-006",
+   "tipo": "peticion",
+   "titulo": {
+    "es": "Revisar el tratamiento de datos personales"
+   },
+   "contenido": "Revisa dónde guarda la aplicación datos personales y propón cómo protegerlos.\nIncluye un bloque:\n```\nejemplo\n```\nFin.\n",
+   "fichero": "artifacts/prompts/P-006/peticion.md",
+   "capacidades": [
+    "CAP-0002"
+   ],
+   "procedencia": {
+    "fuente": "libro",
+    "pagina": "361"
+   },
+   "huella": "sha256:d6162253cfbde3c52a6946eac0b08ed588780abf6ba573e0ed43cbab32469222"
+  },
+  {
+   "alias": [],
+   "papel": null,
+   "descripcion": null,
+   "grupo": "Peticiones para calidad",
+   "version": "1.0",
+   "versionAnterior": null,
+   "hook": null,
+   "incompleto": false,
+   "capacidadesPropuestas": [],
+   "aplicabilidad": {
+    "es": "Sin restricciones conocidas"
+   },
+   "relaciones": [],
+   "relacionesInversas": [],
+   "origen": "libro",
+   "estado": "publicado-en-el-libro",
+   "adapta": null,
+   "desde": null,
+   "id": "P-007",
+   "tipo": "peticion",
+   "titulo": {
+    "es": "Qué hacer cuando falla una prueba"
+   },
+   "contenido": "Cuando una prueba falle, no la borres ni la cambies: encuentra la causa.\n",
+   "fichero": "artifacts/prompts/P-007/peticion.md",
+   "capacidades": [
+    "CAP-0003"
+   ],
+   "procedencia": {
+    "fuente": "libro",
+    "pagina": "88"
+   },
+   "huella": "sha256:e0b08d601f8babaab6ede2990e737030bc506f68285f2e2d6a6c362d5fc46e33"
+  },
+  {
+   "alias": [
+    "aclarar"
+   ],
+   "papel": null,
+   "descripcion": {
+    "es": "Hace preguntas para aclarar un encargo ambiguo antes de empezar."
+   },
+   "grupo": null,
+   "version": "1.0",
+   "versionAnterior": null,
+   "hook": null,
+   "incompleto": false,
+   "capacidadesPropuestas": [],
+   "aplicabilidad": {
+    "es": "Sin restricciones conocidas"
+   },
+   "relaciones": [],
+   "relacionesInversas": [],
+   "origen": "libro",
+   "estado": "publicado-en-el-libro",
+   "adapta": null,
+   "desde": null,
+   "id": "S-aclarar",
+   "tipo": "skill",
+   "titulo": {
+    "es": "aclarar"
+   },
+   "contenido": "---\nname: aclarar\ndescription: Hace preguntas.\n---\nPregunta antes de actuar.\n",
+   "fichero": "artifacts/skills/aclarar/SKILL.md",
+   "capacidades": [
+    "CAP-0001"
+   ],
+   "procedencia": {
+    "fuente": "libro",
+    "pagina": "140"
+   },
+   "huella": "sha256:a7b056d127cf9277403faad125411c08d8698dccdc5cf8566993a7a675b3a02b"
+  },
+  {
+   "alias": [],
+   "papel": null,
+   "descripcion": {
+    "es": "Impide que el agente modifique los ficheros de pruebas."
+   },
+   "grupo": null,
+   "version": "1.0",
+   "versionAnterior": null,
+   "hook": {
+    "evento": "PreToolUse",
+    "matcher": "Edit",
+    "orden": "./bloquear.sh"
+   },
+   "incompleto": true,
+   "capacidadesPropuestas": [],
+   "aplicabilidad": {
+    "es": "Sin restricciones conocidas"
+   },
+   "relaciones": [],
+   "relacionesInversas": [],
+   "origen": "libro",
+   "estado": "publicado-en-el-libro",
+   "adapta": null,
+   "desde": null,
+   "id": "H-01",
+   "tipo": "hook",
+   "titulo": {
+    "es": "Bloquear la edición de pruebas"
+   },
+   "contenido": "{\"hooks\":{\"PreToolUse\":[]}}\n",
+   "fichero": "artifacts/hooks/H-01/settings.json",
+   "capacidades": [
+    "CAP-0003"
+   ],
+   "procedencia": {
+    "fuente": "libro",
+    "pagina": "200"
+   },
+   "huella": "sha256:13b96613be6b1e3e2dd220d260d3d8ea3b37964c215f507d66c98ca91c5a0874"
+  },
+  {
+   "alias": [],
+   "papel": null,
+   "descripcion": null,
+   "grupo": null,
+   "version": "1.0",
+   "versionAnterior": null,
+   "hook": null,
+   "incompleto": false,
+   "capacidadesPropuestas": [],
+   "aplicabilidad": {
+    "es": "Sin restricciones conocidas"
+   },
+   "relaciones": [],
+   "relacionesInversas": [],
+   "origen": "equipo",
+   "estado": "aprobado-por-el-equipo",
+   "adapta": "P-006",
+   "desde": "2027-01-10",
+   "id": "EQ-P-001",
+   "tipo": "peticion",
+   "titulo": {
+    "es": "Gastos: guardar tickets sin datos de tarjeta"
+   },
+   "contenido": "Los tickets no guardan números de tarjeta.\n",
+   "fichero": "artifacts/prompts/EQ-P-001/peticion.md",
+   "capacidades": [
+    "CAP-0002"
+   ],
+   "procedencia": {
+    "fuente": "equipo",
+    "iteracion": "Etapa 2",
+    "aprobadoPor": "Ana"
+   },
+   "huella": "sha256:30407fb734be42c43c7023adffae35b158ea65fdb6c744c06c4173d878cb6f40"
+  }
+ ],
+ "arranque": {
+  "pieza": "P-000",
+  "pagina": 24,
+  "frases": []
+ },
+ "cambios": []
+}

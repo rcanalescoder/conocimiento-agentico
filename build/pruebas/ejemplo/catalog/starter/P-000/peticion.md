@@ -1,0 +1,1 @@
+Quiero arrancar una aplicación. Pregúntame lo que no sepas.

@@ -1,0 +1,1 @@
+Si cambias un comportamiento especificado, actualiza o cita el cambio ratificado correspondiente en el mismo candidato. Si el trabajo es una refactorización o no modifica ningún acuerdo, justifica por qué no hace falta editar la especificación. No añadas cambios vacíos para cumplir una comprobación basada solo en rutas.

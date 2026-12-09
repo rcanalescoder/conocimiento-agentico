@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0063",
+  "alias": [
+    "precondiciones-de-pruebas"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 38,
+  "nombre": {
+    "es": "Precondiciones de pruebas"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Pedir primero qué debe cumplir el código mejora la detección de fallos."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    111,
+    207
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

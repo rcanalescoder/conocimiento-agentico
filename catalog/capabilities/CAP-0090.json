@@ -1,0 +1,40 @@
+{
+  "id": "CAP-0090",
+  "alias": [
+    "cambios-como-deltas"
+  ],
+  "dimension": "como-se-cambia",
+  "orden": 1,
+  "nombre": {
+    "es": "Cambios como deltas"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    57,
+    58,
+    59,
+    60,
+    121,
+    196,
+    282,
+    284,
+    294,
+    301,
+    368,
+    380,
+    382,
+    459
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM",
+      "REQ"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

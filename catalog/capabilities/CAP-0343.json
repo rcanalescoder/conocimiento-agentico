@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0343",
+  "alias": [
+    "regenerar-un-indice-derivado"
+  ],
+  "dimension": "conocimiento-entre-proyectos",
+  "orden": 14,
+  "nombre": {
+    "es": "Regenerar un índice derivado"
+  },
+  "tipo": "control",
+  "que": {
+    "es": "Prueba que un índice borrado vuelve a construirse sin tocar requisitos ni decisiones."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    332
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

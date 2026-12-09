@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0331",
+  "alias": [
+    "equivalencias-del-conocimiento-enlazado"
+  ],
+  "dimension": "conocimiento-entre-proyectos",
+  "orden": 2,
+  "nombre": {
+    "es": "Equivalencias del conocimiento enlazado"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Traduce ficha, referencia, índice, nota de fuente y borrador a artefactos de SDD."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    325
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

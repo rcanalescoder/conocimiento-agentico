@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0087",
+  "alias": [
+    "prohibir-con-hook"
+  ],
+  "dimension": "como-se-protege",
+  "orden": 13,
+  "nombre": {
+    "es": "Prohibir con hook"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Skills y CLAUDE.md orientan, los hooks son locales; solo CI y rama protegida obligan a todos."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    124,
+    204,
+    250
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SEG"
+    ],
+    "iso25010": [
+      "SEG"
+    ],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0228",
+  "alias": [
+    "docker-compose"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 20,
+  "nombre": {
+    "es": "Docker Compose"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Describe en un fichero los contenedores de cada entorno, pruebas previas y producción."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    165
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "OPE"
+    ],
+    "iso25010": [
+      "FLE"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

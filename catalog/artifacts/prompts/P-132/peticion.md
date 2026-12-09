@@ -1,0 +1,1 @@
+Valida el modelo y corrige los errores antes de pedir la generación. Si una restricción no se puede expresar con los decoradores disponibles, dímelo en lugar de dejarla en un comentario.

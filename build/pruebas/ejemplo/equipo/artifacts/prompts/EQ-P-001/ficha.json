@@ -1,0 +1,33 @@
+{
+  "alias": [],
+  "papel": null,
+  "descripcion": null,
+  "versionAnterior": null,
+  "relaciones": [],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "estado": "aprobado-por-el-equipo",
+  "id": "EQ-P-001",
+  "tipo": "peticion",
+  "titulo": {
+    "es": "Requisitos del equipo"
+  },
+  "grupo": null,
+  "version": "1.0",
+  "capacidades": [
+    "CAP-0001",
+    "EQ-CAP-001"
+  ],
+  "adapta": "P-001",
+  "desde": "2026-01-02",
+  "procedencia": {
+    "fuente": "equipo",
+    "iteracion": "Iteración de prueba",
+    "aprobadoPor": "Persona de prueba"
+  },
+  "archivo": "peticion.md",
+  "huella": "sha256:c2185ee5c6669dae6971c5bd9318c018d2dda2828e6eb63229041867f3c8bae5"
+}

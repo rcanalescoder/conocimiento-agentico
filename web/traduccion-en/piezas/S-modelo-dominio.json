@@ -1,0 +1,5 @@
+{
+  "id": "S-modelo-dominio",
+  "descripcion": "Propose the domain model or the calculation rules of a part that must always give the same result (entities, rates, fees, limits) and separate what fits in them from the behaviour that is written separately. Use before planning a change to that part.",
+  "titulo": "domain-model"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0217",
+  "alias": [
+    "claude-agent-sdk"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 9,
+  "nombre": {
+    "es": "Claude Agent SDK"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Ofrece el motor de Claude Code como biblioteca para que otra aplicación lo use."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    220
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

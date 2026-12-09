@@ -1,0 +1,1 @@
+Al empezar, lee el estado, el objetivo y la tarea activa; no releas históricos ni carpetas enteras. Si tienes que parar, aunque sea por falta de cupo, deja escrito quién lo lleva, qué se decidió, qué queda y las trampas conocidas. Quien lo recoja empezará por ahí.

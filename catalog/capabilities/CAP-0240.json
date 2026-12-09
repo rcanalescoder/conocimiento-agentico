@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0240",
+  "alias": [
+    "instalar-sin-tocar-repositorios"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 32,
+  "nombre": {
+    "es": "Instalar sin tocar repositorios"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Separa instalar el programa de preparar un proyecto para no modificar nada ajeno."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    420
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

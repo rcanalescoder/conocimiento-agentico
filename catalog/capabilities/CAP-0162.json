@@ -1,0 +1,33 @@
+{
+  "id": "CAP-0162",
+  "alias": [
+    "estado-de-ejecucion-larga"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 30,
+  "nombre": {
+    "es": "Estado de ejecución larga"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Qué se ha hecho, qué falta y cuál es el último punto seguro desde el que reanudar una tarea larga que se interrumpe.",
+    "en": "What has been done, what is missing and the last safe point from which to resume a long task that gets interrupted."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    40,
+    92,
+    340,
+    343,
+    350
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "OPE"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

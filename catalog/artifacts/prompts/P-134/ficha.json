@@ -1,0 +1,32 @@
+{
+  "id": "P-134",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Comprobar que lo generado coincide"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de otras propuestas",
+  "version": "1.0",
+  "huella": "sha256:2a6798bb7e10447b9e0c0c9428750a0b8aa7a2f89c4b41ce44bf3d7c28ef8494",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0024"
+  ],
+  "motivoPropuesta": {
+    "es": "Regenera el código desde el modelo y el generador versionados y compara con el del repositorio."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

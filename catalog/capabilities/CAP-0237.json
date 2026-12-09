@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0237",
+  "alias": [
+    "herramienta-kiro"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 29,
+  "nombre": {
+    "es": "Herramienta Kiro"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Entorno de AWS que prepara requisitos, diseño y tareas esperando aprobación en cada paso."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    267,
+    278,
+    279
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,5 @@
+{
+  "id": "S-casos-limite",
+  "descripcion": "Prepare the table of edge cases for a rule before writing its tests. Use when you are asked to test a requirement or when a value that sets the behaviour changes, such as a maximum or a limit.",
+  "titulo": "edge-cases"
+}

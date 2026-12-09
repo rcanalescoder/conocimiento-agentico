@@ -1,0 +1,39 @@
+{
+  "id": "S-consultar-antecedentes",
+  "alias": [
+    "consultar-antecedentes"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "consultar-antecedentes"
+  },
+  "descripcion": {
+    "es": "Buscar decisiones o aprendizajes de otros proyectos para una pregunta concreta y proponer qué se puede aprovechar en el actual."
+  },
+  "version": "1.1",
+  "huella": "sha256:32e307b87c6590230922dbff92adb21356c97267d118a4fc5bfe0bdbd1c8da45",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:df891badb2461073922f1f610d287f3ecafda21e24f7fc4b2ba54874d73ab3ac"
+  },
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0345"
+  ],
+  "motivoPropuesta": {
+    "es": "Busca decisiones y aprendizajes de otros proyectos para aprovecharlos en el actual."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "propuesta",
+  "huellaCatalogoLibro": "sha256:7bad1a4f936829f61ffbac7fa6755201c425656c1eb5d4d87b05fe0314adebcc"
+}

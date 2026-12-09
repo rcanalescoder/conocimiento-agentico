@@ -1,0 +1,1 @@
+Toda tarea lleva de serie el análisis estático con reglas de seguridad y la revisión de dependencias, la pida o no la petición, y sus fallos se tratan como una prueba rota. En los primeros módulos del proyecto extrema el cuidado: son el ejemplo que copiarás después.

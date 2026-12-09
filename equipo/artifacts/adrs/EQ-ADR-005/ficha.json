@@ -1,0 +1,40 @@
+{
+  "id": "EQ-ADR-005",
+  "alias": [],
+  "tipo": "adr",
+  "papel": null,
+  "titulo": {
+    "es": "Lenguaje: JavaScript sin librerías",
+    "en": "Language: plain JavaScript with no libraries"
+  },
+  "descripcion": {
+    "es": "El agente escribió la aplicación en JavaScript, sin marco ni librerías, y la ejecutó con Node."
+  },
+  "grupo": null,
+  "version": "1.0",
+  "huella": "sha256:db0171a5b928e08d2a0652b5404f02d76615983bd2a7aed6ed84995b9f0bf6bf",
+  "archivo": "adr.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0016"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Solo la aplicación de tickets de gastos del ejemplo, en su versión anterior a la etapa 3. Sirve de modelo para escribir lo que decidió un agente sin que nadie lo pidiera."
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "equipo",
+    "iteracion": "Etapa 3: la empresa adopta la aplicación",
+    "aprobadoPor": "Roberto Canales Mora"
+  },
+  "estado": "aprobado-por-el-equipo",
+  "ambito": "proyecto",
+  "decision": {
+    "estado": "sustituida",
+    "sustituidaPor": "EQ-ADR-001",
+    "excepcionDe": null,
+    "excepcion": null
+  },
+  "desde": "2026-12-07"
+}

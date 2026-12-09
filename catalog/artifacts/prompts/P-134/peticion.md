@@ -1,0 +1,1 @@
+Regenera el código a partir del modelo y del generador versionados y compáralo con el del repositorio. Dime qué ficheros difieren, sin corregir nada.

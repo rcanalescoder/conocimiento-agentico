@@ -1,0 +1,6 @@
+{
+  "id": "EQ-P-001",
+  "titulo": "Abuse cases for account-based access",
+  "descripcion": "Before treating a feature with accounts as finished, turn what someone would attempt in order to see or touch what is not theirs, or to lock everyone else out, into tests against the server, and bring to light the access decisions the request did not settle.",
+  "aplicabilidad": "Applications with accounts in which each person has their own data and someone sees everyone's. It does not replace a security review or a data protection review."
+}

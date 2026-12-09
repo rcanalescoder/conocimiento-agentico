@@ -1,0 +1,26 @@
+{
+  "id": "CAP-0133",
+  "alias": [
+    "cambiar-de-modelo"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 1,
+  "nombre": {
+    "es": "Cambiar de modelo"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    304
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "GES"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

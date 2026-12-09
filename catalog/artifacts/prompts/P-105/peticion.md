@@ -1,0 +1,1 @@
+Si un cambio toca la constitución o una prueba ratificada, para y enséñame qué cambia antes de seguir. No cambies el valor esperado de una prueba para que pase.

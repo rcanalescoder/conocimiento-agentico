@@ -1,0 +1,39 @@
+{
+  "id": "EQ-ADR-008",
+  "alias": [],
+  "tipo": "adr",
+  "papel": null,
+  "titulo": {
+    "es": "Estructura: todo el servidor en un fichero",
+    "en": "Structure: the whole server in one file"
+  },
+  "descripcion": {
+    "es": "El agente escribió el servidor en un único fichero: rutas HTTP, permisos, reglas y consultas a la base, juntos."
+  },
+  "grupo": null,
+  "version": "1.0",
+  "huella": "sha256:971e16ba48b5160927538a636d5d1ac56734f6ffb5b05ab9bab84edf49b7c38c",
+  "archivo": "adr.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0016"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Solo la aplicación de tickets de gastos del ejemplo, en su versión anterior a la etapa 3. Sirve de modelo para escribir lo que decidió un agente sin que nadie lo pidiera."
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "equipo",
+    "iteracion": "Etapa 3: la empresa adopta la aplicación"
+  },
+  "estado": "propuesta",
+  "ambito": "proyecto",
+  "decision": {
+    "estado": "sustituida",
+    "sustituidaPor": "EQ-ADR-004",
+    "excepcionDe": null,
+    "excepcion": null
+  },
+  "desde": null
+}

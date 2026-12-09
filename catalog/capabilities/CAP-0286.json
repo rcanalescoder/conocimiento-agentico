@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0286",
+  "alias": [
+    "entorno-del-agente"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 12,
+  "nombre": {
+    "es": "Entorno del agente"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Software y configuración que organizan el trabajo del agente: herramientas, estado, permisos y comprobaciones. Diseñarlos es harness engineering.",
+    "en": "The software and configuration that organise the agent's work: tools, state, permissions and checks. Designing them is harness engineering."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    216,
+    217
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "OPE"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

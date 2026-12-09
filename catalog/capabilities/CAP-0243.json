@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0243",
+  "alias": [
+    "matriz-operativa"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 35,
+  "nombre": {
+    "es": "Matriz operativa"
+  },
+  "tipo": "artefacto",
+  "que": {
+    "es": "Resume qué produce cada paso, quién juzga, qué puede bloquear y qué riesgo corre."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    262,
+    290
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

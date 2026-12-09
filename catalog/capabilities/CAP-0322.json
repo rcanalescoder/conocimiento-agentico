@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0322",
+  "alias": [
+    "proyecciones-antes-de-generar"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 15,
+  "nombre": {
+    "es": "Proyecciones antes de generar"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Revisar las reglas como tabla de fronteras o estados antes de generar."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    301,
+    357,
+    383
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MOD"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

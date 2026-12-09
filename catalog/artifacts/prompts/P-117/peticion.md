@@ -1,0 +1,1 @@
+Escribe el cambio como delta por capacidad. Marca cada requisito como añadido, modificado, eliminado o renombrado y dale al menos un escenario con CUANDO y ENTONCES. En los modificados, copia el requisito completo con su nueva redacción.

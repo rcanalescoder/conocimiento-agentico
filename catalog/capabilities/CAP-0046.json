@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0046",
+  "alias": [
+    "codigo-candidato"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 21,
+  "nombre": {
+    "es": "Código candidato"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Trata lo que devuelve el agente como propuesta sin aceptar hasta que pase las comprobaciones."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    178
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

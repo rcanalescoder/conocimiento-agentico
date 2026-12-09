@@ -1,0 +1,1 @@
+Cuando corrijas un fallo, escribe primero una prueba que lo reproduzca y enséñame que falla por ese motivo. Después corrige el código y deja la prueba en la batería con una referencia al fallo. Añade la entrada correspondiente al inventario de dientes solo si la prueba protege una regla ratificada.

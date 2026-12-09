@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0256",
+  "alias": [
+    "pasarela-propia-litellm"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 48,
+  "nombre": {
+    "es": "Pasarela propia (LiteLLM)"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Pasa las llamadas por un servidor de la organización que decide proveedores y registra uso."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    304
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "OPE"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

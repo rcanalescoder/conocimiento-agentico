@@ -1,0 +1,1 @@
+Mantén un fichero de constitución con las reglas que no puede romper ningún cambio (consultas parametrizadas, ninguna contraseña en los registros, permisos comprobados en cada operación). Cada regla lleva al lado la comprobación que la vigila; si propones una regla sin comprobación, dímelo.

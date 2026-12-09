@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0272",
+  "alias": [
+    "verificador-dafny"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 64,
+  "nombre": {
+    "es": "Verificador Dafny"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Verifica que el código cumple las promesas escritas junto a él."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    109,
+    111
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MOD",
+      "CAL"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

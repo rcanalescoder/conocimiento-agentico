@@ -1,0 +1,5 @@
+{
+  "evento": "SessionEnd",
+  "matcher": "",
+  "orden": ".claude/hooks/anotar-relevo.sh"
+}

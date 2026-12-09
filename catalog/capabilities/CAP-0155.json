@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0155",
+  "alias": [
+    "copia-de-la-sesion"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 23,
+  "nombre": {
+    "es": "Copia de la sesión"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Se guarda una copia sin secretos porque Claude Code borra las sesiones a los treinta días."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    461
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "P-125",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Especificación enlazada al código"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de otras propuestas",
+  "version": "1.0",
+  "huella": "sha256:f6919ff33def10b48a9b0b6aad0ff578030fb6ab6642fa3e9f932e03a12c4222",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0013"
+  ],
+  "motivoPropuesta": {
+    "es": "Enlaza la especificación con los ficheros que describe y cada requisito con su prueba."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0091",
+  "alias": [
+    "contrastar-lo-hecho"
+  ],
+  "dimension": "como-se-cambia",
+  "orden": 2,
+  "nombre": {
+    "es": "Contrastar lo hecho"
+  },
+  "tipo": "concepto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    232,
+    256,
+    260,
+    432
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

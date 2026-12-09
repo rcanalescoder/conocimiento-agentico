@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0276",
+  "alias": [
+    "agentic-engineering"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 2,
+  "nombre": {
+    "es": "Agentic engineering"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "El agente escribe y las personas revisan y siguen respondiendo de lo que hace el programa."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    21
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

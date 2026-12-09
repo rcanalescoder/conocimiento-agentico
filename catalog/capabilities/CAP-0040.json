@@ -1,0 +1,34 @@
+{
+  "id": "CAP-0040",
+  "alias": [
+    "condiciones-de-reproducibilidad"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 15,
+  "nombre": {
+    "es": "Condiciones de reproducibilidad"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Para comparar partidas deben coincidir versión, estado inicial, entradas, generador y semilla."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    41,
+    47,
+    88,
+    178,
+    461
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [
+      "FIA"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

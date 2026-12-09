@@ -1,0 +1,36 @@
+{
+  "id": "S-incorporar-cambio",
+  "alias": [
+    "incorporar-cambio"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "incorporar-cambio"
+  },
+  "descripcion": {
+    "es": "Llevar a specs/ los deltas de un cambio ratificado y archivar su carpeta. Usar al preparar la integración de un cambio ratificado. El cambio se integra cuando la CI ha comprobado ese candidato y la revisión está aprobada."
+  },
+  "version": "1.1",
+  "huella": "sha256:fcbe0941b52b7037d3b97f148a13c8aad42d5e8073c9ff0664468a7821bef244",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:a7f576559b58f8fa0d766501de1b64a2b7cab5a00c59f782a39576db26eb50a5"
+  },
+  "capacidades": [
+    "CAP-0093"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:a1053030683bab8ab8ec0bfba8c408edc4d21dbc5307a0bdc4e675508a792552"
+}

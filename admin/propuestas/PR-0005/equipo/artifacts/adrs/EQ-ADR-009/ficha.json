@@ -1,0 +1,43 @@
+{
+  "id": "EQ-ADR-009",
+  "alias": [],
+  "tipo": "adr",
+  "papel": null,
+  "titulo": {
+    "es": "Excepción temporal: responsables de aprobación de gastos fuera del token"
+  },
+  "descripcion": {
+    "es": "Hasta el 30 de junio de 2027, la aplicación de tickets puede guardar quién aprueba los gastos de quién en una relación propia, solo para aprobar o rechazar, porque el proveedor de identidad todavía no lo sabe. Excepción a la obligación 3.4 de EQ-ADR-003."
+  },
+  "grupo": null,
+  "version": "1.0",
+  "huella": "sha256:ea941b9671a9b00d09f267f56ebeb68e7da2fcffade6098d2c2acfe8b9b781cd",
+  "archivo": "adr.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0106"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Solo la aplicación de tickets de gastos, y solo la aprobación y el rechazo de tickets por el responsable directo. El resto de EQ-ADR-003 sigue obligando."
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "equipo",
+    "iteracion": "Etapa 5: los programadores mejoran el catálogo"
+  },
+  "estado": "propuesta",
+  "ambito": "proyecto",
+  "decision": {
+    "estado": "vigente",
+    "sustituidaPor": null,
+    "excepcionDe": "EQ-ADR-003",
+    "excepcion": {
+      "motivo": {
+        "es": "El proveedor de identidad no sabe de quién depende cada persona hasta el verano de 2027, y los responsables tienen que aprobar los gastos de su gente desde ya."
+      },
+      "caduca": "2027-06-30"
+    }
+  },
+  "desde": null
+}

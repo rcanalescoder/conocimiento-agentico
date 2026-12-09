@@ -1,0 +1,1 @@
+Antes de instalar una skill, un fichero de reglas o un servidor MCP de terceros, enséñame su contenido y los permisos que usa; se revisa como un workflow de la CI. Antes de proponer un paquete, comprueba también desde cuándo está en el registro y cuánto se usa.

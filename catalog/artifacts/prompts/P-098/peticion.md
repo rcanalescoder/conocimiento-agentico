@@ -1,0 +1,1 @@
+Revisa el CLAUDE.md y señala cada instrucción que no esté respaldada por un fichero del repositorio (una especificación, un ADR, una prueba o la guía de pruebas). Para cada una, propón dónde debería guardarse para que el CLAUDE.md se pueda reconstruir sin ella.

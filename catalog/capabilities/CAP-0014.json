@@ -1,0 +1,38 @@
+{
+  "id": "CAP-0014",
+  "alias": [
+    "arquitectura-descrita"
+  ],
+  "dimension": "como-se-organiza",
+  "orden": 1,
+  "nombre": {
+    "es": "Arquitectura descrita"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    76,
+    77,
+    134,
+    200,
+    211,
+    259,
+    280,
+    335,
+    363,
+    375,
+    380
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "ARQ"
+    ],
+    "iso25010": [
+      "MAN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

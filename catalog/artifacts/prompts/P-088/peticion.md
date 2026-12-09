@@ -1,0 +1,1 @@
+Antes de una tarea grande, estima cuántas llamadas y subagentes necesitará y compáralo con lo que te diga que marca /usage. No conoces la cuota exacta, así que dámelo como orientación y espera mi visto bueno antes de empezar.

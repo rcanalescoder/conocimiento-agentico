@@ -1,0 +1,36 @@
+{
+  "id": "CAP-0103",
+  "alias": [
+    "entradas-externas"
+  ],
+  "dimension": "seguridad",
+  "orden": 3,
+  "nombre": {
+    "es": "Entradas externas"
+  },
+  "tipo": "regla",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    199,
+    203,
+    212,
+    319,
+    376,
+    394,
+    416,
+    423,
+    441
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SEG"
+    ],
+    "iso25010": [
+      "SEG"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

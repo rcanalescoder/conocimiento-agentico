@@ -1,0 +1,5 @@
+{
+  "id": "S-incorporar-cambio",
+  "descripcion": "Bring the deltas of a ratified change into specs/ and archive its folder. Use when preparing the integration of a ratified change. The change is integrated when CI has checked that candidate and the review has been approved.",
+  "titulo": "incorporate-change"
+}

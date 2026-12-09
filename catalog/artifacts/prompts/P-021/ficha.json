@@ -1,0 +1,32 @@
+{
+  "id": "P-021",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Vocabulario común"
+  },
+  "descripcion": null,
+  "grupo": "Lo que podemos montar con Claude Code",
+  "version": "2.0",
+  "huella": "sha256:6004aaff059de1bfff51565b353e53d4ffe50f54f32602455c68489e78aebb10",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:f4765a686a35ce708e62f37d34304ac7b1f8fe61e82a54a088e89e97e86f5c16"
+  },
+  "capacidades": [
+    "CAP-0007"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "120"
+  },
+  "estado": "publicado-en-el-libro"
+}

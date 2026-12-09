@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0171",
+  "alias": [
+    "limites-del-bucle"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 39,
+  "nombre": {
+    "es": "Límites del bucle"
+  },
+  "tipo": "regla",
+  "que": {
+    "es": "Los límites de turnos y de coste van en el programa que ejecuta el bucle."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    230
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "GES"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

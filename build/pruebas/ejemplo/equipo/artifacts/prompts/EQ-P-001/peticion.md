@@ -1,0 +1,1 @@
+Versión del equipo: requisitos con criterio y responsable.

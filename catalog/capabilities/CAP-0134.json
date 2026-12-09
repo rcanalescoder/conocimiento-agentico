@@ -1,0 +1,39 @@
+{
+  "id": "CAP-0134",
+  "alias": [
+    "contexto-finito"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 2,
+  "nombre": {
+    "es": "Contexto finito"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    44,
+    120,
+    200,
+    212,
+    227,
+    240,
+    269,
+    280,
+    281,
+    306,
+    367,
+    376,
+    380,
+    435
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "FCO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

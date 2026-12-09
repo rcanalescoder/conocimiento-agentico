@@ -1,0 +1,5 @@
+{
+  "id": "S-consultar-antecedentes",
+  "descripcion": "Look for decisions or lessons from other projects for a specific question and propose what can be reused in the current one.",
+  "titulo": "find-precedents"
+}

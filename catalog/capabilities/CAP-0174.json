@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0174",
+  "alias": [
+    "misma-pregunta-dos-dias"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 42,
+  "nombre": {
+    "es": "Misma pregunta dos días"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Si las respuestas leídas del código difieren, la regla no está escrita en ningún sitio."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    49
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

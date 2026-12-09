@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0161",
+  "alias": [
+    "donde-van-las-respuestas"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 29,
+  "nombre": {
+    "es": "Dónde van las respuestas"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    211,
+    249,
+    375
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

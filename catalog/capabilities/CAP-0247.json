@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0247",
+  "alias": [
+    "ollama-y-lm-studio"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 39,
+  "nombre": {
+    "es": "Ollama y LM Studio"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Dos programas gratuitos que descargan modelos abiertos y los ejecutan en tu equipo; con Ollama se puede usar Claude Code.",
+    "en": "Two free programs that download open models and run them on your own computer; Ollama can be used with Claude Code."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    304,
+    305,
+    306
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "OPE"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

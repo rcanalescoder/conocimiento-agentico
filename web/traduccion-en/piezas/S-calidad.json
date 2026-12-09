@@ -1,0 +1,5 @@
+{
+  "id": "S-calidad",
+  "descripcion": "Review which quality requirements a feature needs using the ISO/IEC 25010 vocabulary and mark those that do not apply. Use when the functional requirements of the change have been written.",
+  "titulo": "quality"
+}

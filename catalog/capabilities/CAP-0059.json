@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0059",
+  "alias": [
+    "informe-contra-transcripcion"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 34,
+  "nombre": {
+    "es": "Informe contra transcripción"
+  },
+  "tipo": "control",
+  "que": {
+    "es": "Compara lo que el agente dice haber hecho con lo que realmente abrió y ejecutó."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    426
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

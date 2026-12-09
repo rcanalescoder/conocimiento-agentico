@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0212",
+  "alias": [
+    "agent-os"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 4,
+  "nombre": {
+    "es": "Agent OS"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Descubre las convenciones del código existente y las propone como ficheros breves."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    296
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

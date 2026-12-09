@@ -1,0 +1,32 @@
+{
+  "id": "P-046",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Criterios de versionado"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones de control de versiones, integración y entrega",
+  "version": "2.0",
+  "huella": "sha256:cce56f16931566f8aeae86bd7292611d5a83572c1aa0095a83939a077078da63",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:e7d2c55f7b1ff9b3cefc949f770e0e335a126b2dfef262c83d0919722ccd223a"
+  },
+  "capacidades": [
+    "CAP-0111"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "170"
+  },
+  "estado": "publicado-en-el-libro"
+}

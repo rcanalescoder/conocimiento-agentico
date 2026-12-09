@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0123",
+  "alias": [
+    "arrancar-y-parar-seguro"
+  ],
+  "dimension": "usarla-y-mantenerla",
+  "orden": 1,
+  "nombre": {
+    "es": "Arrancar y parar seguro"
+  },
+  "tipo": "control",
+  "que": {
+    "es": "Dos scripts seguros: no fallan si ya estaba arrancado, no dejan procesos y dicen dónde está la app."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    39
+  ],
+  "arranque": [
+    16
+  ],
+  "marcos": {
+    "swebok": [
+      "OPE"
+    ],
+    "iso25010": [
+      "FIA"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

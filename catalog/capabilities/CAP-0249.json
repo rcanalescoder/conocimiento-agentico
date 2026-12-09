@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0249",
+  "alias": [
+    "orden-context"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 41,
+  "nombre": {
+    "es": "Orden context"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Muestra el desglose de lo que ocupa el contexto para decidir qué recortar."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    44
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,6 @@
+{
+  "id": "EQ-ADR-003",
+  "titulo": "Identity: access with corporate credentials",
+  "descripcion": "Sign-in is through OpenID Connect against the company's identity provider; no application stores passwords or creates accounts.",
+  "aplicabilidad": "Every application that people sign in to. Services that only talk to other services are outside this ADR."
+}

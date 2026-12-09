@@ -1,0 +1,32 @@
+{
+  "id": "P-038",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Secretos"
+  },
+  "descripcion": null,
+  "grupo": "Lo que podemos montar con Claude Code",
+  "version": "2.0",
+  "huella": "sha256:7868bfd8c7d6086f47f1d5212f84a1151ff934e2d5d097d1cb43206f68b621fb",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:bb00eea5796376fd76b8fd2f6d99ff087ce0a4582ea5b93e1ff975e6889d0de8"
+  },
+  "capacidades": [
+    "CAP-0101"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "122"
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,37 @@
+{
+  "id": "CAP-0094",
+  "alias": [
+    "quien-pide-que-y-por-que"
+  ],
+  "dimension": "como-se-cambia",
+  "orden": 5,
+  "nombre": {
+    "es": "Quién pide qué y por qué"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    133,
+    205,
+    212,
+    213,
+    338,
+    384,
+    387,
+    424,
+    452,
+    455,
+    460
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ",
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

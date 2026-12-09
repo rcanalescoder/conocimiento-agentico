@@ -1,0 +1,36 @@
+{
+  "id": "CAP-0185",
+  "alias": [
+    "relevo-entre-sesiones"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 53,
+  "nombre": {
+    "es": "Relevo entre sesiones"
+  },
+  "tipo": "artefacto",
+  "que": {
+    "es": "Recoge cambio activo, tarea, último commit verde, pendientes de ratificar, trampas y siguiente paso."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    221,
+    234,
+    330,
+    348,
+    377,
+    446,
+    472,
+    473,
+    476
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "GES"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

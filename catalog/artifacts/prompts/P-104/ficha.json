@@ -1,0 +1,35 @@
+{
+  "id": "P-104",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Separar lo ratificado de lo propuesto"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de lo visto en Spec Kit",
+  "version": "2.0",
+  "huella": "sha256:e2c969aa54db4068de464bd8a2d3fef21e755fa1620890598c0c09aea46a4133",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:c9fd8fc90ad23d859311d212ea2368fbf782086b0d48a43a3b51505b2b967d68"
+  },
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0084"
+  ],
+  "motivoPropuesta": {
+    "es": "El agente no toca la especificación aprobada: escribe la propuesta aparte y espera a que la ratifique la persona."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

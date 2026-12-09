@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0136",
+  "alias": [
+    "explicar-cada-opcion"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 4,
+  "nombre": {
+    "es": "Explicar cada opción"
+  },
+  "tipo": "regla",
+  "que": {
+    "es": "Cuando el agente pide una decisión, explica qué hace cada opción."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    40
+  ],
+  "arranque": [
+    27
+  ],
+  "marcos": {
+    "swebok": [
+      "PRA"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

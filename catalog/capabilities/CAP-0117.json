@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0117",
+  "alias": [
+    "vuelta-atras"
+  ],
+  "dimension": "integrar-y-entregar",
+  "orden": 7,
+  "nombre": {
+    "es": "Vuelta atrás"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    157,
+    171,
+    372
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "OPE"
+    ],
+    "iso25010": [
+      "FIA"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

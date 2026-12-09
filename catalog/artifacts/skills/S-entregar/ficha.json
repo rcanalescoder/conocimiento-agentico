@@ -1,0 +1,34 @@
+{
+  "id": "S-entregar",
+  "alias": [
+    "entregar"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "entregar"
+  },
+  "descripcion": {
+    "es": "Preparar la publicación de una versión y dejar escrito qué commit se publica, qué cambios lleva, con qué artefacto y cómo se vuelve a la anterior. Usar cuando los cambios estén integrados en la rama principal y alguien quiera publicar una versión."
+  },
+  "version": "1.0",
+  "huella": "sha256:1476174ead9bb061bef36034d3833a40e827be204f3e86ee2e22a484d5bc52a7",
+  "archivo": "SKILL.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0114",
+    "CAP-0119"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:a140c85a6fad23d5a54924fda1f765c01e2179fc8b8ffd17313aeb9ce6a9c58f"
+}

@@ -1,0 +1,1 @@
+Divide el diseño en tasks.md como una lista de casillas, con tareas pequeñas que se puedan comprobar, y anota en cada una los requisitos que cubre. Deja fuera lo que no consista en escribir o probar código.

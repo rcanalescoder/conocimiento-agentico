@@ -1,0 +1,1 @@
+Dime qué parte de esta funcionalidad cabe en el modelo, como los datos y sus restricciones, y qué parte es comportamiento que habrá que escribir y probar aparte, como un cálculo con sus límites o el orden en que se aplican las reglas.

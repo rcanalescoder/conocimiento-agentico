@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0334",
+  "alias": [
+    "frontmatter-yaml"
+  ],
+  "dimension": "conocimiento-entre-proyectos",
+  "orden": 5,
+  "nombre": {
+    "es": "Frontmatter YAML"
+  },
+  "tipo": "artefacto",
+  "que": {
+    "es": "Guarda en la misma nota los datos de identidad y estado junto al texto."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    320
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

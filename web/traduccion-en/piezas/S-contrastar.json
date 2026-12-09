@@ -1,0 +1,5 @@
+{
+  "id": "S-contrastar",
+  "descripcion": "Compare a change's artefacts with what has been implemented and say what is missing or what is extra, without modifying anything. Use when the tasks are marked as done and before asking for the review.",
+  "titulo": "cross-check"
+}

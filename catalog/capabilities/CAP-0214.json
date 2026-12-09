@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0214",
+  "alias": [
+    "analizador-sonarqube"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 6,
+  "nombre": {
+    "es": "Analizador SonarQube"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Reúne calidad, seguridad, duplicados y cobertura en un informe con puerta de calidad."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    82,
+    155
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [
+      "MAN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

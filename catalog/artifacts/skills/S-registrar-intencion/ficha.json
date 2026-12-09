@@ -1,0 +1,33 @@
+{
+  "id": "S-registrar-intencion",
+  "alias": [
+    "registrar-intencion"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "registrar-intencion"
+  },
+  "descripcion": {
+    "es": "Dejar escrito quién pide un cambio, con qué palabras, de dónde sale la petición y qué problema quiere resolver, antes de proponer nada. Usar cuando llegue una petición nueva, una incidencia, una queja de soporte o un dato de uso que pueda acabar en un cambio."
+  },
+  "version": "1.0",
+  "huella": "sha256:25f0f456205879b9214fe2c76d422a4eb130a0707a8c6d1b434f5b110f213e7b",
+  "archivo": "SKILL.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0094"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:31594f4fabb4f50e99fa4fe67a69621afb25a4d7d14a0b87dc03d3aa197b3a27"
+}

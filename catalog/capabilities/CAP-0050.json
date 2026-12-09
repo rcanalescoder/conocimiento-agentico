@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0050",
+  "alias": [
+    "empezar-con-una-regla"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 25,
+  "nombre": {
+    "es": "Empezar con una regla"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Empieza por la regla que más veces se rompió, con valores del borde."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    192
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0245",
+  "alias": [
+    "metodo-bmad"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 37,
+  "nombre": {
+    "es": "Método BMAD"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Organiza agentes con papeles y trocea requisitos por épica con el contexto de cada historia."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    296
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

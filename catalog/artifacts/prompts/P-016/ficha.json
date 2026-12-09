@@ -1,0 +1,32 @@
+{
+  "id": "P-016",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Descripción de la arquitectura"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones de las piezas que SDD hereda",
+  "version": "2.0",
+  "huella": "sha256:6737580d53330ab5eb8582194b8b1e452ab934c073df1725e3744c9b82d33d0f",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:b44d8e93fd5b60b9e9c3a8c02401187e980c45dbcc134b745a260b83f66cea37"
+  },
+  "capacidades": [
+    "CAP-0014"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "77"
+  },
+  "estado": "publicado-en-el-libro"
+}

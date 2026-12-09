@@ -1,0 +1,33 @@
+{
+  "id": "P-032",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Decisiones por ratificar"
+  },
+  "descripcion": null,
+  "grupo": "Lo que podemos montar con Claude Code",
+  "version": "2.0",
+  "huella": "sha256:ceae445c03418cad5712162c7b69ef7cc76248f8eccac832b66d92fdefe9fd52",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:a964c0e55dc8bcee76301d35c24e22cd0e64c33f1d9f43229337088d69a7e936"
+  },
+  "capacidades": [
+    "CAP-0006",
+    "CAP-0084"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "40"
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0309",
+  "alias": [
+    "especificacion-anclada"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 2,
+  "nombre": {
+    "es": "Especificación anclada"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "La especificación ratificada manda: se cambia primero ella y con esa referencia se modifica o regenera el código y se comprueba el resultado.",
+    "en": "The ratified specification rules: it is changed first, and with that reference the code is modified or regenerated and the result is checked."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    174,
+    176,
+    432
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MOD"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

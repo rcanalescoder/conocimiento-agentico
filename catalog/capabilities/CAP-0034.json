@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0034",
+  "alias": [
+    "asercion-de-una-prueba"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 9,
+  "nombre": {
+    "es": "Aserción de una prueba"
+  },
+  "tipo": "concepto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    81,
+    207,
+    213,
+    377
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

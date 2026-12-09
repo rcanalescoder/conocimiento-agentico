@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'">
+<title data-t="descargas.titulo">Descargas: los dos catálogos y el MCP | Conocimiento agéntico</title>
+<link rel="canonical" href="https://hardment.com/conocimiento-agentico/descargas.html">
+<link rel="icon" href="recursos/favicon-hardment.svg">
+<link rel="stylesheet" href="recursos/fonts/fonts.css">
+<link rel="stylesheet" href="sistema.css">
+</head>
+<body>
+<a class="salto" href="#contenido" data-t="common.skip">Saltar al contenido</a>
+<!-- hardment:cabecera -->
+<nav class="barra-local" aria-label="Recursos del proyecto" data-t-label="local.etiqueta">
+<div class="envoltorio barra-local__dentro">
+<a href="descargas.html" aria-current="page"><span data-t="local.descargas">Descargas</span></a>
+<a href="documentacion.html"><span data-t="local.documentacion">Documentación</span></a>
+<a href="videos.html"><span data-t="local.videos">Vídeos del proyecto</span></a>
+<a href="caso.html"><span data-t="local.caso">El caso</span></a>
+<a href="aviso-legal.html"><span data-t="local.aviso">Aviso legal</span></a>
+</div>
+</nav>
+<main id="contenido" tabindex="-1">
+
+<section class="hero">
+<div class="envoltorio">
+<p class="kicker" data-t="descargas.1">Descargas</p>
+<h1 data-t="descargas.2">Llévate el catálogo entero y comprueba que no ha cambiado</h1>
+<p class="entradilla" data-t="descargas.3">Hay dos catálogos y los dos se descargan igual: un índice en JSON y un zip con todas las piezas. Si solo quieres leer, no hace falta: usa la web. Descarga para trabajar sin conexión, para guardar una versión concreta o para que tu agente lea una copia.</p>
+</div>
+</section>
+
+<section class="seccion aceptar" id="aceptar" aria-labelledby="aceptar-t">
+<div class="envoltorio">
+<h2 id="aceptar-t" data-t="descargas.4">Antes de descargar: el aviso legal</h2>
+<p class="experimental" data-t="comun.noProduccion"><strong>Esto es un estudio y una propuesta experimental, no un producto para producción.</strong> Puedes usarlo como base para construir tu propio sistema. Si buscas una propuesta comercial a partir de él, <a href="https://hardment.com/#contacto" rel="noopener">escríbenos</a>.</p>
+<div class="aceptar__resumen" data-t="descargas.avisoResumen"><p>Este resumen no sustituye al texto completo, que está en el <a href="aviso-legal.html">aviso legal</a>.</p>
+<ul><li><strong>Es gratis y es para aprender y experimentar.</strong> No es un producto terminado ni un servicio, y nadie se compromete a mantenerlo.</li><li><strong>No tiene garantía.</strong> Puede tener errores, y parte se ha hecho con ayuda de inteligencia artificial.</li><li><strong>Tú decides qué usas y respondes de lo que pase en tus proyectos.</strong> Revisa cada pieza antes de usarla. Ten especial cuidado con los hooks y las skills, porque pueden hacer que tu agente ejecute órdenes en tu ordenador.</li><li><strong>Lo que haga tu agente de IA con estas piezas es responsabilidad de quien lo maneja.</strong> Dale solo los permisos que necesite.</li><li><strong>Haz copias de seguridad</strong> y prueba primero donde no pase nada si algo falla.</li><li><strong>No es asesoramiento profesional.</strong> Si tu empresa tiene que cumplir normas, compruébalo con quien corresponda.</li><li><strong>No respondemos de los daños que cause su uso</strong>, salvo en lo que la ley no permite excluir: el dolo, la culpa grave, la muerte o los daños a la salud, la responsabilidad por productos defectuosos y los derechos que tengas como consumidor.</li><li><strong>Se rige por la ley española.</strong> Si eres consumidor, conservas además la protección que te den las leyes obligatorias de tu país.</li><li><strong>Cualquier reclamación, venga de donde venga, va a los tribunales de la ciudad de Madrid (España).</strong> La única excepción es la que una ley obligatoria reserve a los consumidores.</li></ul>
+<p>Si no estás de acuerdo, no lo descargues ni lo uses.</p></div>
+<p class="aceptar__casilla"><input type="checkbox" id="acepto-aviso" data-acepto-aviso aria-describedby="aceptar-estado"> <label for="acepto-aviso" data-t="descargas.acepto">He leído y acepto el <a href="aviso-legal.html">aviso legal</a>.</label></p>
+<p class="nota aceptar__estado" id="aceptar-estado" data-aceptar-estado aria-live="polite" data-t="descargas.aceptarPendiente">Las descargas de esta página se activan al marcar la casilla.</p>
+</div>
+</section>
+
+<section class="seccion" id="catalogos" aria-labelledby="catalogos-t">
+<div class="envoltorio">
+<h2 id="catalogos-t" data-t="descargas.5">Los dos catálogos</h2>
+<div class="dos">
+
+<div class="panel">
+<h3 data-t="descargas.6">Catálogo del libro (general)</h3>
+<p data-t="descargas.7">Lo que trae el libro, igual para todo el mundo. Solo cambia cuando cambia el libro.</p>
+<p><span data-t="descargas.8">Versión</span>: <span data-huella="general" data-campo="version">1.0.3</span> · <span data-t="descargas.9">Fecha</span>: <span data-huella="general" data-campo="fecha">9 de diciembre de 2026</span></p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col"><span data-t="descargas.10">Fichero</span></th><th scope="col"><span data-t="descargas.11">Tamaño</span></th><th scope="col">sha256</th></tr></thead>
+<tbody>
+<tr><td><a href="descargas/general/catalogo.json" download data-descarga>catalogo.json</a></td><td><span data-huella="general" data-campo="json-bytes">578 KB</span></td><td class="hash"><span data-huella="general" data-campo="json-sha">884460d92da1456098cd2d7d12e64968e8fd341b7d47c9eb4afc2a4dad677b00</span></td></tr>
+<tr><td><a href="descargas/general/catalogo.zip" download data-descarga>catalogo.zip</a></td><td><span data-huella="general" data-campo="zip-bytes">190,1 KB</span></td><td class="hash"><span data-huella="general" data-campo="zip-sha">98e35c6da98e83875731ab4bae1e242b194a6742d083c08fbe4a0dfb01573579</span></td></tr>
+<tr><td><a href="descargas/general/catalogo-en.zip" download data-descarga>catalogo-en.zip</a> <span data-t="descargas.12">las piezas traducidas al inglés</span></td><td><span data-t="descargas.13">245,5 KB</span></td><td class="hash">4a35faf745060f20cbd876b261124a607dcef33e76771e7eefed3975f1d15bbc</td></tr>
+</tbody></table></div>
+<p class="nota"><span data-t="descargas.15">Cada edición publicada se queda además en una dirección que no cambia, por si quieres fijar una versión o volver a una anterior:</span> <a href="descargas/general/ediciones/1.0.3/catalogo.json" download data-descarga>1.0.3</a> <span data-t="descargas.14">(la actual)</span> · <a href="descargas/general/ediciones/1.0.2/catalogo.json" download data-descarga>1.0.2</a> · <a href="descargas/general/ediciones/1.0.1/catalogo.json" download data-descarga>1.0.1</a> · <a href="descargas/general/ediciones/1.0.0/catalogo.json" download data-descarga>1.0.0</a>. <span data-t="descargas.16">Para que tu agente lea esa edición y no la última, añade su dirección al final de la orden con la que <a href="agentes.html">conectas el servidor</a>:</span></p>
+<div class="bloque">
+<div class="bloque__cab"><span data-t="descargas.17">Claude Code con la edición 1.0.3</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<pre data-copiable tabindex="0"><code>claude mcp add conocimiento-agentico -- node ~/conocimiento-agentico-mcp.mjs --acepto-aviso=1 --catalogo https://hardment.com/conocimiento-agentico/descargas/general/ediciones/1.0.3/catalogo.json</code></pre>
+</div>
+<p class="nota"><span data-t="descargas.18">El servidor la lee de esa dirección cada vez que arranca, así que necesita conexión; si quieres trabajar sin ella, descarga el fichero y pon su ruta en lugar de la dirección. Si ya tenías conectado el servidor, quítalo antes con <code>claude mcp remove conocimiento-agentico</code>, en la misma carpeta donde lo añadiste (y con <code>--scope user</code> si lo añadiste así), y vuelve a añadirlo. Para comprobar qué edición lee, ejecuta el servidor a mano con <code>--prueba</code> y esa misma dirección (<code>node ~/conocimiento-agentico-mcp.mjs --prueba --catalogo</code> y la dirección): la primera línea dice la versión. El servidor también la pone en la respuesta de cada búsqueda que haga tu agente, pero no cuando solo le pide una pieza.</span></p>
+</div>
+
+<div class="panel">
+<h3 data-t="descargas.19">Catálogo del equipo</h3>
+<p data-t="descargas.20">El que consulta el agente y el que crece. Tiene todo lo del libro y lo que ha aprobado el equipo del ejemplo: dos peticiones, dos skills adaptadas y nueve decisiones (ADR), cuatro de empresa y cinco de proyecto. Son de una empresa de ejemplo: sirven para ver cómo funciona, no para copiarlas. Dentro del fichero, el apartado <code>cambios</code> dice qué entró, cuándo y quién lo aprobó, con la huella de lo aprobado: cubre la pieza y su ficha, por eso no coincide con la huella de la pieza sola.</p>
+<p><span data-t="descargas.21">Versión</span>: <span data-huella="equipo" data-campo="version">0.12.0</span> · <span data-t="descargas.22">Fecha</span>: <span data-huella="equipo" data-campo="fecha">9 de diciembre de 2026</span></p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col"><span data-t="descargas.23">Fichero</span></th><th scope="col"><span data-t="descargas.24">Tamaño</span></th><th scope="col">sha256</th></tr></thead>
+<tbody>
+<tr><td><a href="descargas/equipo/catalogo.json" download data-descarga>catalogo.json</a></td><td><span data-huella="equipo" data-campo="json-bytes">645,6 KB</span></td><td class="hash"><span data-huella="equipo" data-campo="json-sha">e009ecfbad48563763a2c3fb44440363e38982ab764067b1458e9cb1361e41b0</span></td></tr>
+<tr><td><a href="descargas/equipo/catalogo.zip" download data-descarga>catalogo.zip</a></td><td><span data-huella="equipo" data-campo="zip-bytes">224,9 KB</span></td><td class="hash"><span data-huella="equipo" data-campo="zip-sha">287be218b5ba02c5cde2f9aed945829f9ee96262930138160d888c558eb3a9ca</span></td></tr>
+<tr><td><a href="descargas/equipo/catalogo-en.zip" download data-descarga>catalogo-en.zip</a> <span data-t="descargas.25">las piezas traducidas al inglés</span></td><td><span data-t="descargas.26">293,3 KB</span></td><td class="hash">7dc667d74d7459caec982a0aaa6bd83165a0944f500b6d6d023b2973a4238b10</td></tr>
+</tbody></table></div>
+<p class="nota"><span data-t="descargas.28">Cada edición publicada se queda además en una dirección que no cambia, por si quieres fijar una versión o volver a una anterior:</span> <a href="descargas/equipo/ediciones/0.12.0/catalogo.json" download data-descarga>0.12.0</a> <span data-t="descargas.27">(la actual)</span> · <a href="descargas/equipo/ediciones/0.11.0/catalogo.json" download data-descarga>0.11.0</a> · <a href="descargas/equipo/ediciones/0.10.0/catalogo.json" download data-descarga>0.10.0</a> · <a href="descargas/equipo/ediciones/0.9.0/catalogo.json" download data-descarga>0.9.0</a> · <a href="descargas/equipo/ediciones/0.8.0/catalogo.json" download data-descarga>0.8.0</a> · <a href="descargas/equipo/ediciones/0.7.0/catalogo.json" download data-descarga>0.7.0</a> · <a href="descargas/equipo/ediciones/0.6.0/catalogo.json" download data-descarga>0.6.0</a> · <a href="descargas/equipo/ediciones/0.5.0/catalogo.json" download data-descarga>0.5.0</a> · <a href="descargas/equipo/ediciones/0.4.0/catalogo.json" download data-descarga>0.4.0</a> · <a href="descargas/equipo/ediciones/0.3.0/catalogo.json" download data-descarga>0.3.0</a> · <a href="descargas/equipo/ediciones/0.2.0/catalogo.json" download data-descarga>0.2.0</a> · <a href="descargas/equipo/ediciones/0.1.0/catalogo.json" download data-descarga>0.1.0</a>. <span data-t="descargas.29">Para que tu agente lea esa edición y no la última, añade su dirección al final de la orden con la que <a href="agentes.html">conectas el servidor</a>:</span></p>
+<div class="bloque">
+<div class="bloque__cab"><span data-t="descargas.30">Claude Code con la edición 0.12.0</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<pre data-copiable tabindex="0"><code>claude mcp add conocimiento-agentico -- node ~/conocimiento-agentico-mcp.mjs --acepto-aviso=1 --catalogo https://hardment.com/conocimiento-agentico/descargas/equipo/ediciones/0.12.0/catalogo.json</code></pre>
+</div>
+<p class="nota"><span data-t="descargas.31">El servidor la lee de esa dirección cada vez que arranca, así que necesita conexión; si quieres trabajar sin ella, descarga el fichero y pon su ruta en lugar de la dirección. Si ya tenías conectado el servidor, quítalo antes con <code>claude mcp remove conocimiento-agentico</code>, en la misma carpeta donde lo añadiste (y con <code>--scope user</code> si lo añadiste así), y vuelve a añadirlo. Para comprobar qué edición lee, ejecuta el servidor a mano con <code>--prueba</code> y esa misma dirección (<code>node ~/conocimiento-agentico-mcp.mjs --prueba --catalogo</code> y la dirección): la primera línea dice la versión. El servidor también la pone en la respuesta de cada búsqueda que haga tu agente, pero no cuando solo le pide una pieza.</span></p>
+</div>
+</div>
+</div>
+</section>
+
+<section class="seccion" id="repositorio" aria-labelledby="repositorio-t">
+<div class="envoltorio">
+<h2 id="repositorio-t" data-t="descargas.32">El sistema y el ejemplo, en GitHub</h2>
+<p data-t="descargas.33">Si quieres el sistema entero, no solo los catálogos, está en <a href="https://github.com/rcanalescoder/conocimiento-agentico" rel="noopener">GitHub</a>, y a su lado está el repositorio del ejemplo, con los registros de cada etapa. Qué hay en cada uno, para quién es y qué hacer con él, paso a paso, lo tienes en <a href="index.html#repositorios">Los dos repositorios públicos</a>.</p>
+<p data-t="descargas.34">Tiene <a href="https://github.com/rcanalescoder/conocimiento-agentico/blob/main/LICENCIA.md" rel="noopener">licencia MIT</a>: puedes usarlo, copiarlo, cambiarlo y distribuirlo, también en tu empresa, siempre que conserves el aviso de copyright y el de la licencia.</p>
+</div>
+</section>
+
+<section class="seccion" id="comprobar" aria-labelledby="comprobar-t">
+<div class="envoltorio">
+<h2 id="comprobar-t" data-t="descargas.35">Cómo comprobar la huella</h2>
+<p class="texto" data-t="descargas.36">La huella (sha256) es un código que se calcula a partir del contenido del fichero: si cambia un solo carácter, cambia la huella. Calcúlala en tu máquina y compárala con la de esta página.</p>
+<div class="bloque">
+<div class="bloque__cab"><span data-t="descargas.37">macOS y Linux</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<pre data-copiable tabindex="0"><code>shasum -a 256 catalogo.zip</code></pre>
+</div>
+<div class="bloque">
+<div class="bloque__cab"><span data-t="descargas.38">Windows (PowerShell)</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<pre data-copiable tabindex="0"><code>Get-FileHash catalogo.zip -Algorithm SHA256</code></pre>
+</div>
+</div>
+</section>
+
+<section class="seccion" id="dentro" aria-labelledby="dentro-t">
+<div class="envoltorio">
+<h2 id="dentro-t" data-t="descargas.39">Qué hay dentro del zip</h2>
+<figure class="captura captura--video"><img src="recursos/video-que-trae-el-zip-es.webp" data-src-en="recursos/video-que-trae-el-zip-en.webp" width="1499" height="616" loading="lazy" decoding="async" alt="Plano del vídeo: el zip del catálogo abierto, con el LEEME, el índice catalogo.json, la petición de arranque y las carpetas de peticiones, skills y hooks; el del equipo trae además sus ADR." aria-label="Plano del vídeo: el zip del catálogo abierto, con el LEEME, el índice catalogo.json, la petición de arranque y las carpetas de peticiones, skills y hooks; el del equipo trae además sus ADR." title="Plano del vídeo: el zip del catálogo abierto, con el LEEME, el índice catalogo.json, la petición de arranque y las carpetas de peticiones, skills y hooks; el del equipo trae además sus ADR." data-t-label="descargas.40"><figcaption data-t="descargas.41">Lo que trae el zip, en un plano del vídeo. Las versiones y las cifras son las del día de la grabación; las de hoy están arriba.</figcaption></figure>
+<ul class="limites texto">
+<li><span data-t="descargas.42">Las piezas en su formato nativo: cada petición como texto, cada skill como su <code>SKILL.md</code> entero y cada hook con su configuración. La ruta de cada una está en el campo <code>fichero</code> del índice.</span></li>
+<li><span data-t="descargas.43">El <code>catalogo.json</code> del catálogo.</span></li>
+<li><span data-t="descargas.44">Un <code>LEEME.md</code> con la procedencia: de qué libro sale el contenido y dónde se compra.</span></li>
+<li><span data-t="descargas.45">Un <code>AGENTS.md</code> para tu agente: qué es cada carpeta, cómo comprobar la huella de cada pieza antes de usarla, cómo buscar, qué hacer con los ADR de empresa y cómo apuntar lo que instala para enterarse después de las versiones nuevas.</span></li>
+</ul>
+<p class="texto" data-t="descargas.46"><strong>Aviso legal.</strong> Material gratuito, educativo y experimental, sin garantía. Lo usas bajo tu responsabilidad y respondes de lo que tu agente haga con él: revisa cada pieza antes de usarla y haz copias de seguridad. Lee el <a href="aviso-legal.html">aviso legal</a>.</p>
+<p class="texto" data-t="descargas.47">Si le das el zip a tu agente sin el servidor MCP, basta con esta petición. Cambia la carpeta por la tuya:</p>
+<div class="bloque bloque--peticion">
+<div class="bloque__cab"><span data-t="descargas.48">Para usar el catálogo descargado</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<div class="caja-peticion" data-copiable data-t="descargas.49">He descomprimido el catálogo del equipo en ~/catalogo-equipo. Lee su AGENTS.md y síguelo: comprueba las huellas antes de usar nada, mira qué le falta a este proyecto y dímelo en lenguaje llano, terminando por lo que harías primero. No instales nada sin preguntarme.</div>
+</div>
+</div>
+</section>
+
+<section class="seccion" id="mcp" aria-labelledby="mcp-t">
+<div class="envoltorio">
+<h2 id="mcp-t" data-t="descargas.50">El servidor MCP</h2>
+<p class="texto" data-t="descargas.51">Un único fichero, sin dependencias, que necesita Node 20 o posterior. No cambia el catálogo: lee, avisa de novedades y, si le das el buzón de tu equipo, deja allí propuestas de mejora. Para saber qué hace y cómo se conecta, mira la <a href="agentes.html">página de agentes</a>.</p>
+<p><a class="boton" href="mcp/conocimiento-agentico-mcp.mjs" download data-descarga>conocimiento-agentico-mcp.mjs</a></p>
+<p class="huella-mcp"><span data-t="descargas.52">Huella SHA-256 del fichero:</span> <code data-huella-mcp>f0129274213a5d45ef3f9cb40607368cfc116732d342c9ff9cb14b7db41573b3</code></p>
+<p class="nota" data-t="descargas.53">Compárala también con la del mismo fichero en <a href="https://github.com/rcanalescoder/conocimiento-agentico/blob/main/mcp/conocimiento-agentico-mcp.mjs" rel="noopener">GitHub</a>, que se publica por otro camino. Instalarlo es responsabilidad tuya: antes, lee <a href="agentes.html#seguridad">cómo protegerte</a>.</p>
+<p data-t="descargas.54">O por terminal:</p>
+<div class="bloque">
+<div class="bloque__cab"><span data-t="descargas.55">Descarga el servidor</span><button class="copiar" type="button" data-copiar data-t="common.copy">Copiar</button></div>
+<pre data-copiable tabindex="0"><code>curl -fsSL -o ~/conocimiento-agentico-mcp.mjs https://hardment.com/conocimiento-agentico/mcp/conocimiento-agentico-mcp.mjs</code></pre>
+</div>
+<div class="siguiente">
+<h2 data-t="descargas.56">Siguiente paso</h2>
+<p data-t="descargas.57">Con el catálogo descargado, <a href="agentes.html#sin-conexion">cuenta a tu agente cómo leerlo sin conexión</a>, o vuelve al <a href="../catalogosdd/">edificio</a> para ver qué contiene.</p>
+</div>
+</div>
+</section>
+</main>
+<footer class="pie">
+<div class="envoltorio">
+<p data-t="pie.origen">El conocimiento de este sistema sale del libro <em>Desarrollo agéntico de software basado en especificaciones</em>, de Roberto Canales Mora.</p>
+<ul>
+<li><span data-t="pie.pagina"><a href="https://hardment.com/sdd.html" rel="noopener">Página del libro</a></span></li>
+<li><span data-t="pie.leanpub"><a href="https://leanpub.com/desarrollo-agentico-de-software-basado-en-especificaciones" rel="noopener">PDF en Leanpub</a></span></li>
+<li><span data-t="pie.papel"><a href="https://www.amazon.es/dp/B0HSTFV5LC" rel="noopener">Tapa blanda en Amazon</a></span></li>
+<li><span data-t="pie.kindle"><a href="https://www.amazon.es/dp/B0HP67JBVX" rel="noopener">Kindle en Amazon</a></span></li>
+</ul>
+<p id="aviso-legal" data-t="pie.garantia"><strong>Aviso legal.</strong> Material gratuito, educativo y experimental, sin garantía. Lo usas bajo tu responsabilidad y respondes de lo que tu agente haga con él: revisa cada pieza antes de usarla y haz copias de seguridad. Lee el <a href="aviso-legal.html">aviso legal</a>.</p>
+<p data-t="pie.repo">Todo el sistema está en <a href="https://github.com/rcanalescoder/conocimiento-agentico" rel="noopener">GitHub</a>, con <a href="https://github.com/rcanalescoder/conocimiento-agentico/blob/main/LICENCIA.md" rel="noopener">licencia MIT</a>.</p>
+<p class="pie__aviso" data-t="pie.aviso">Conocimiento agéntico de hardMent.</p>
+</div>
+</footer>
+<p class="oculto" role="status" data-estado></p>
+<script src="textos.js"></script>
+<script src="sistema.js"></script>
+<!-- hardment:pie -->
+</body>
+</html>

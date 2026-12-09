@@ -1,0 +1,33 @@
+{
+  "id": "P-005",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Requisitos por dominios"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones de las piezas que SDD hereda",
+  "version": "2.0",
+  "huella": "sha256:8fd2a4b77890f26a400cc879b0946f643d34babb86f951acc080f2d57ab8db53",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:9df6a1bf933d7f3b94f8c7cd7036edc6eba25af1b0958288ac1ce4cde50c68d8"
+  },
+  "capacidades": [
+    "CAP-0005"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "60"
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:75289309c724bffb567e6328d9cf3a18934e22a85d82f0abbc2dbc0d30dfad6e"
+}

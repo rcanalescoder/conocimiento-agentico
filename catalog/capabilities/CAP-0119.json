@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0119",
+  "alias": [
+    "entregar-el-cambio"
+  ],
+  "dimension": "integrar-y-entregar",
+  "orden": 9,
+  "nombre": {
+    "es": "Entregar el cambio"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    413,
+    456
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM",
+      "OPE"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

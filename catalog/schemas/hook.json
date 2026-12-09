@@ -1,0 +1,224 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Hook",
+  "type": "object",
+  "required": [
+    "id",
+    "tipo",
+    "titulo",
+    "version",
+    "huella",
+    "archivo",
+    "capacidades",
+    "capacidadesPropuestas",
+    "aplicabilidad",
+    "procedencia",
+    "estado",
+    "hook",
+    "incompleto"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^(EQ-)?H-\\d{2,3}$"
+    },
+    "alias": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "tipo": {
+      "enum": [
+        "hook"
+      ]
+    },
+    "papel": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "titulo": {
+      "$ref": "#/$defs/texto"
+    },
+    "descripcion": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/texto"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "huella": {
+      "$ref": "#/$defs/huella"
+    },
+    "huellaCatalogoLibro": {
+      "$ref": "#/$defs/huella"
+    },
+    "archivo": {
+      "type": "string",
+      "minLength": 1
+    },
+    "versionAnterior": {
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "version",
+            "huella"
+          ],
+          "properties": {
+            "version": {
+              "type": "string"
+            },
+            "huella": {
+              "$ref": "#/$defs/huella"
+            }
+          }
+        }
+      ]
+    },
+    "capacidades": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "capacidadesPropuestas": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "motivoPropuesta": {
+      "$ref": "#/$defs/texto"
+    },
+    "aplicabilidad": {
+      "$ref": "#/$defs/texto"
+    },
+    "relaciones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "tipo",
+          "pieza"
+        ],
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pieza": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "procedencia": {
+      "type": "object",
+      "required": [
+        "fuente"
+      ],
+      "properties": {
+        "fuente": {
+          "enum": [
+            "libro",
+            "equipo"
+          ]
+        },
+        "pagina": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "iteracion": {
+          "type": "string"
+        },
+        "aprobadoPor": {
+          "type": "string"
+        }
+      }
+    },
+    "estado": {
+      "enum": [
+        "publicado-en-el-libro",
+        "propuesta",
+        "aprobado-por-el-equipo"
+      ]
+    },
+    "adapta": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "desde": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "hook": {
+      "type": "object",
+      "required": [
+        "evento",
+        "matcher",
+        "orden"
+      ],
+      "properties": {
+        "evento": {
+          "type": "string",
+          "minLength": 1
+        },
+        "matcher": {
+          "type": "string"
+        },
+        "orden": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "incompleto": {
+      "type": "boolean"
+    }
+  },
+  "$defs": {
+    "texto": {
+      "type": "object",
+      "required": [
+        "es"
+      ],
+      "properties": {
+        "es": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "huella": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}

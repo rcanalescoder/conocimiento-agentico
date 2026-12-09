@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0266",
+  "alias": [
+    "strictdoc-doorstop-y-sphinx-needs"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 58,
+  "nombre": {
+    "es": "StrictDoc, Doorstop y Sphinx-Needs"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Mantienen requisitos con identidad y relaciones junto al proyecto."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    324
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

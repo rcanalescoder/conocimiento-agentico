@@ -1,0 +1,33 @@
+{
+  "id": "CAP-0132",
+  "alias": [
+    "recorrido-de-uso-uso-nn"
+  ],
+  "dimension": "usarla-y-mantenerla",
+  "orden": 10,
+  "nombre": {
+    "es": "Recorrido de uso USO-nn"
+  },
+  "tipo": "artefacto",
+  "que": {
+    "es": "Lista los 38 pasos de uso, de instalar a entregar, como base de diseño y de comprobación."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    350,
+    351,
+    419
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ",
+      "PRU"
+    ],
+    "iso25010": [
+      "INT"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

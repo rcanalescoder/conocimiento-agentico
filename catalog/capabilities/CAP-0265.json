@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0265",
+  "alias": [
+    "servidor-simulado"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 57,
+  "nombre": {
+    "es": "Servidor simulado"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Permite desarrollar contra un doble del servicio cuando el real aún no existe."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    100,
+    101
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

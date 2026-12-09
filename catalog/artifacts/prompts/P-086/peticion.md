@@ -1,0 +1,1 @@
+Antes de dejar fijo un subagente, prepara entre cinco y diez tareas reales del proyecto, ejecútalas con el subagente y sin él, dos veces cada una, y dame una tabla con el resultado, el tiempo y el consumo de cada ejecución. Señala las tareas que cambian de resultado.

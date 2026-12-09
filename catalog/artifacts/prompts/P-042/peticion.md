@@ -1,0 +1,1 @@
+Cada hallazgo (un defecto, un límite, una decisión que no estaba prevista) se apunta con lo que cambia en la especificación, en el código o en una regla. Al cerrar, anota qué debería ser un script o una regla en vez de repetirse en la conversación.

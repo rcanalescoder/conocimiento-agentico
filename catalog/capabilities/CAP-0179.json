@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0179",
+  "alias": [
+    "probar-el-relevo"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 47,
+  "nombre": {
+    "es": "Probar el relevo"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Una sesión nueva que lea solo relevo, Git y pruebas debe saber tarea y siguiente paso."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    221,
+    377,
+    476
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

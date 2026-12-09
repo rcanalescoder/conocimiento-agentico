@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0284",
+  "alias": [
+    "diferencia-con-chatear"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 10,
+  "nombre": {
+    "es": "Diferencia con chatear"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Responde a los cinco problemas del chat con piezas guardadas en el proyecto."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    21,
+    22,
+    347
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

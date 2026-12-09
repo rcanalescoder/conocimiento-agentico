@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0053",
+  "alias": [
+    "evidencia-real-no-simulada"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 28,
+  "nombre": {
+    "es": "Evidencia real, no simulada"
+  },
+  "tipo": "regla",
+  "que": {
+    "es": "Separa lo verificado contra servicios reales de lo que solo pasó contra mocks."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    87,
+    408
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU",
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

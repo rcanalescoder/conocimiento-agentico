@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0296",
+  "alias": [
+    "pedirlo-todo-de-golpe"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 22,
+  "nombre": {
+    "es": "Pedirlo todo de golpe"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Pedir todo de una vez sin revisar ni corregir; vale para una demo."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    27
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

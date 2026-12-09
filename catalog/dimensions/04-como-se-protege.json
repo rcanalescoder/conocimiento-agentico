@@ -1,0 +1,18 @@
+{
+  "id": "como-se-protege",
+  "orden": 4,
+  "grupo": "proyecto",
+  "color": "#c2412d",
+  "nombre": {
+    "es": "Cómo se protege",
+    "en": "How it is protected"
+  },
+  "pregunta": {
+    "es": "¿Qué impide que el agente cambie lo que ya aprobaste?",
+    "en": "What stops the agent from changing what you already approved?"
+  },
+  "lema": {
+    "es": "Comprobaciones que saltan solas en cada edición, sin depender de que el agente se acuerde.",
+    "en": "Checks that fire on every edit, without relying on the agent to remember."
+  }
+}

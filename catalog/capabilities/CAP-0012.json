@@ -1,0 +1,35 @@
+{
+  "id": "CAP-0012",
+  "alias": [
+    "plantillas-ears"
+  ],
+  "dimension": "que-se-pide",
+  "orden": 12,
+  "nombre": {
+    "es": "Plantillas EARS"
+  },
+  "tipo": "concepto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    67,
+    113,
+    115,
+    272,
+    280,
+    339,
+    380,
+    428
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "S-seguridad",
+  "alias": [
+    "seguridad"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "seguridad"
+  },
+  "descripcion": {
+    "es": "Repasar un cambio con el catálogo de riesgos de seguridad que ha elegido el proyecto y dejar cada riesgo que aplique convertido en un requisito con su prueba. Usar cuando los requisitos del cambio estén redactados y siempre que el cambio toque datos de personas, entradas que llegan de fuera, permisos o dependencias."
+  },
+  "version": "1.1",
+  "huella": "sha256:d1643787ef33b91cec366a8f734302316fec2e00dd42ec437507c7781d49ea5d",
+  "archivo": "SKILL.md",
+  "versionAnterior": null,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0106"
+  ],
+  "motivoPropuesta": {
+    "es": "Repasa un cambio contra el catálogo de riesgos de seguridad del proyecto y convierte cada riesgo en requisito con prueba."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "propuesta",
+  "huellaCatalogoLibro": "sha256:2c00c117d71243b62b677f14b320f21f0532dc4924101e21935ccf3bf5a28fc6"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0260",
+  "alias": [
+    "protocolo-mcp"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 52,
+  "nombre": {
+    "es": "Protocolo MCP"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Protocolo estándar para conectar el agente con herramientas y servicios externos."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    36,
+    89,
+    103
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

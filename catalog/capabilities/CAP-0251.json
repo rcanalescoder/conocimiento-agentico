@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0251",
+  "alias": [
+    "orden-goal"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 43,
+  "nombre": {
+    "es": "Orden goal"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Fija una condición de cierre juzgada solo leyendo la conversación; debe nombrar una orden cuya salida quede."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    51,
+    232
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "GES"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

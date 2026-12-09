@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0288",
+  "alias": [
+    "fase-de-construccion"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 14,
+  "nombre": {
+    "es": "Fase de construcción"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "El agente escribe y corrige en ciclos cortos; se espera un cambio acotado."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    135
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

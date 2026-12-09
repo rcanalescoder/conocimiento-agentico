@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0252",
+  "alias": [
+    "orden-init"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 44,
+  "nombre": {
+    "es": "Orden init"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Prepara el CLAUDE.md del proyecto leyendo el código."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    51
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

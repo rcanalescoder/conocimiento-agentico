@@ -1,0 +1,1 @@
+Crea una carpeta para el cambio dentro de changes/ con proposal.md, que explique el motivo y el alcance, el diseño, las tareas y los deltas. No toques specs/.

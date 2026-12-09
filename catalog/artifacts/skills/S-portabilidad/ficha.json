@@ -1,0 +1,36 @@
+{
+  "id": "S-portabilidad",
+  "alias": [
+    "portabilidad"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "portabilidad"
+  },
+  "descripcion": {
+    "es": "Comprobar si un cambio ya cerrado se puede repetir con otro modelo usando solo lo que hay en el repositorio. Usar antes de cambiar de modelo o de entorno, y de vez en cuando para saber cuánto depende el proyecto del actual."
+  },
+  "version": "1.1",
+  "huella": "sha256:f11cdc707866ce54ddea90a95b8997c8b502c8d49e77a9f2d25520ec0526388c",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:4705f3b885ccb159622b0910a5c8a5a4b46a73be74c55a972db0ec481d005e32"
+  },
+  "capacidades": [
+    "CAP-0258"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:af52e32193b77c297809b3c1812f018f757b02e311e79a4021c3f99e6f77a111"
+}

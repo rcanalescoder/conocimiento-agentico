@@ -1,0 +1,32 @@
+{
+  "id": "P-019",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Continuidad entre sesiones"
+  },
+  "descripcion": null,
+  "grupo": "Lo que podemos montar con Claude Code",
+  "version": "2.0",
+  "huella": "sha256:840fcc31f88b265ee690253288d90773afb510a1af72ed245e93abbbd292d537",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:dd49eb62d0165b4c90c6dffe3921b7332d7578a5ad80e2dfd70077fff8fdff56"
+  },
+  "capacidades": [
+    "CAP-0135"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "119"
+  },
+  "estado": "publicado-en-el-libro"
+}

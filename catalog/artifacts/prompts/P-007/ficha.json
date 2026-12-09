@@ -1,0 +1,32 @@
+{
+  "id": "P-007",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Cómo escribir pruebas"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones de las piezas que SDD hereda",
+  "version": "2.0",
+  "huella": "sha256:22be0869f242da3ef6176337ee9de5fdf080d58584608cdf2e36273e50bb2b69",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:7809dcc674bb92eb18a8e0c5f017d97860fca7df846d5e1ccc0faacab24fd87b"
+  },
+  "capacidades": [
+    "CAP-0057"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "363"
+  },
+  "estado": "publicado-en-el-libro"
+}

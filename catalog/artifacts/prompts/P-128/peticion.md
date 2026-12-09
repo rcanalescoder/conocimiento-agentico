@@ -1,0 +1,1 @@
+Antes de proponer la integración, mira qué ficheros toca el cambio y dime si nuestra política de riesgo exige revisión humana y por qué regla.

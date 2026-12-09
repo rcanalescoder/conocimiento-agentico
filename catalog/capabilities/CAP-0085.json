@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0085",
+  "alias": [
+    "hooks-de-claude-code"
+  ],
+  "dimension": "como-se-protege",
+  "orden": 11,
+  "nombre": {
+    "es": "Hooks de Claude Code"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Disparan acciones ante eventos: impedir una edición protegida, lanzar pruebas o guardar el relevo."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    36,
+    239
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

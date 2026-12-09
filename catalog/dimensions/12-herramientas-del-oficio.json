@@ -1,0 +1,18 @@
+{
+  "id": "herramientas-del-oficio",
+  "orden": 12,
+  "grupo": "oficio",
+  "color": "#55708a",
+  "nombre": {
+    "es": "Herramientas del oficio",
+    "en": "Tools of the trade"
+  },
+  "pregunta": {
+    "es": "¿Con qué herramientas se hace cada cosa?",
+    "en": "Which tools are used for each job?"
+  },
+  "lema": {
+    "es": "Las herramientas que el libro usa o compara para hacer este trabajo.",
+    "en": "The tools the book uses or compares to do this work."
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0267",
+  "alias": [
+    "stryker-y-pit"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 59,
+  "nombre": {
+    "es": "Stryker y PIT"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Herramientas de pruebas de mutación (Stryker para JavaScript, PIT para Java) que generan cambios deliberados en el código para ver si las pruebas los detectan.",
+    "en": "Mutation testing tools (Stryker for JavaScript, PIT for Java) that generate deliberate changes in the code to see whether the tests catch them."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    107,
+    108,
+    109
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

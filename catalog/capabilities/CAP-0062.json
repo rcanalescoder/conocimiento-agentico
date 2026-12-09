@@ -1,0 +1,33 @@
+{
+  "id": "CAP-0062",
+  "alias": [
+    "oraculo-de-la-prueba"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 37,
+  "nombre": {
+    "es": "Oráculo de la prueba"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "El criterio externo que dice cuál es el resultado válido, por encima de lo que devuelva el programa."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    10,
+    82,
+    181,
+    355
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

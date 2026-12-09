@@ -1,0 +1,1 @@
+Escribe la especificación de esta funcionalidad describiendo qué necesita el usuario y por qué, sin elegir todavía lenguaje, bibliotecas ni arquitectura. Cuando algo no esté claro, márcalo como [NECESITA ACLARACIÓN] con la pregunta concreta en lugar de suponer la respuesta.

@@ -1,0 +1,41 @@
+{
+  "id": "PR-0003",
+  "fecha": "2026-12-07",
+  "estado": "aprobada",
+  "proponente": "El agente coordinador del ejercicio (Claude), a partir de las rondas A y B de la etapa 3",
+  "iteracion": "Etapa 3: la empresa adopta la aplicación",
+  "sesion": "https://github.com/rcanalescoder/tickets-por-etapas/tree/main/etapa-3-empresa",
+  "que": {
+    "es": "Una petición del equipo para rehacer una aplicación sin perder lo que hace (EQ-P-002), y cuatro ADR de proyecto, ya sustituidos, con lo que la aplicación de tickets decidió sin que nadie lo pidiera: JavaScript sin librerías, un fichero SQLite, cuentas propias y todo el servidor en un fichero (EQ-ADR-005 a EQ-ADR-008)."
+  },
+  "motivo": {
+    "es": "La empresa adoptó la aplicación y su norma obligó a rehacerla. Pedirlo sin más («pásala a la norma») conservó los 14 tickets, pero cambió 10 de los 60 comportamientos comprobados sin que nadie lo decidiera. Con este método, en el mismo punto de partida, cambiaron 2. Los ADR de proyecto dejan escrito lo que el agente decidió solo y qué ADR de empresa lo sustituye, para que el siguiente que llegue no tenga que reconstruirlo leyendo el código."
+  },
+  "evidencia": [
+    "etapa-3-empresa/RESUMEN.md: contrato de 75 comprobaciones, ronda A 50 bien y 10 mal, ronda B 58 bien y 2 mal; los 14 tickets iguales en las dos; norma 21 de 21 en A y 20 de 21 en B.",
+    "etapa-3-empresa/comprobaciones/resultados/ronda-a.json y ronda-b.json: el detalle de cada comprobación, dos pasadas iguales en cada ronda.",
+    "etapa-3-empresa/peticiones/b-001.md: el texto del método tal como se usó. La petición propuesta lo generaliza y añade dos cosas que el ejercicio enseñó: que las pruebas desde fuera las ejecute la construcción nueva (B falló el punto 4.6 de la norma por tenerlas en Node y no en Maven) y que corregir un error de la versión vieja también es un cambio que hay que preguntar.",
+    "etapa-3-empresa/registro/ronda-b/fotos.bundle: la aplicación de la ronda B, con el fichero TRANSICION-CORPORATIVA.md del que salen los cuatro ADR de proyecto."
+  ],
+  "comparacion": {
+    "es": "Del libro, P-002 (comprobar el comportamiento antes de tocarlo), P-047 (cambios compatibles y vuelta atrás) y P-073 (esperar aprobación antes de cambiar reglas) cubren partes; el agente de la ronda B las consultó y usó. Ninguna junta los cinco pasos ni la migración comparada campo a campo. CAP-0067 «Pruebas de regresión» era un hueco del catálogo y los dos agentes lo señalaron. Los ADR de empresa EQ-ADR-001 a 004 dicen qué manda la empresa; estos cuatro de proyecto dicen qué había antes."
+  },
+  "limites": {
+    "es": "Una sola ejecución por condición, con un modelo y una aplicación pequeña: ocho comprobaciones de diferencia en 75 son una señal, no una prueba. El texto de la petición no es exactamente el que se probó: añade dos frases sacadas del propio ejercicio que no se han probado todavía. El método lo escribió quien dirigía el ejercicio; hay que probarlo con otra redacción y en otra aplicación. Cuesta más que pedirlo sin más: en el ejercicio, un turno más y cuatro preguntas a la persona en vez de una."
+  },
+  "sustituye": false,
+  "decision": {
+    "tipo": "aprobada",
+    "por": "Roberto Canales Mora",
+    "fecha": "2026-12-07",
+    "revision": "sha256:dd11553a9bd471c4dc4874406a70d9afaf28b54d6390a6297c57f981aa9de6b8",
+    "version": "0.4.0",
+    "huellas": {
+      "EQ-ADR-005": "sha256:9355dcd519ccddca64e2d056d51e6d55b55500fb3b32df196409b6287ba283cf",
+      "EQ-ADR-006": "sha256:6e94804a69a6c918c8cf3c9b8247d3d61de7c3415cc2b1024dc02a89bdf065b1",
+      "EQ-ADR-007": "sha256:52d7de79aa0d3358f03c6c11b686c092bc4ebcc995afdecbcf955dac6db4d7b8",
+      "EQ-ADR-008": "sha256:6085570473bffdd79bc677d7daaaf49c2835d68af35029d9affba26a71922582",
+      "EQ-P-002": "sha256:80561e9b6b193d15249a868757667c48a42550cb9047ddaf63a69ef7dce5dc35"
+    }
+  }
+}

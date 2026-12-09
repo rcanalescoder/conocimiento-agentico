@@ -1,0 +1,1 @@
+Guarda el plan como un fichero en la carpeta del cambio antes de la primera edición y no lo borres al terminar. Al cerrar, compara el diff con el plan y declara cualquier fichero tocado que el plan no mencionaba. Un cambio no declarado no se integra.

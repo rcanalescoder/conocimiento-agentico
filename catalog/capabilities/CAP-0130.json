@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0130",
+  "alias": [
+    "catalogo-de-proyectos"
+  ],
+  "dimension": "usarla-y-mantenerla",
+  "orden": 8,
+  "nombre": {
+    "es": "Catálogo de proyectos"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Fichero con un enlace a los aprendizajes de cada proyecto, que permite consultar otros proyectos sin leer todos sus repositorios.",
+    "en": "A file linking to each project's learnings, so other projects can be consulted without reading all their repositories."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    314,
+    338,
+    383
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "GES"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

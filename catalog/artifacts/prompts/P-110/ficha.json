@@ -1,0 +1,35 @@
+{
+  "id": "P-110",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Corregir un fallo sin romper lo demás"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de lo visto en Kiro",
+  "version": "2.0",
+  "huella": "sha256:083b787939fb2e1e159d84c8d8b653c3b6ee035bd4281bd82eb4e429a68c53df",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:a345f40c9a0fb87f61a702128f36c7dbe29692b71db91f88a7a2978927a76024"
+  },
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0091"
+  ],
+  "motivoPropuesta": {
+    "es": "Pide fijar qué no debe cambiar y comprobar después que las demás pruebas siguen en verde. Encaje débil."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0308",
+  "alias": [
+    "arquitectura-dirigida-por-modelos"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 1,
+  "nombre": {
+    "es": "Arquitectura dirigida por modelos"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Generar software a partir de modelos; ahorra errores donde las reglas de negocio son estables y repetibles, como una tabla de tarifas.",
+    "en": "Generating software from models; it saves errors where business rules are stable and repeatable, such as a fee table."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    125,
+    130,
+    356
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MOD"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

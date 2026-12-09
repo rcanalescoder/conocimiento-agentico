@@ -1,0 +1,34 @@
+{
+  "id": "CAP-0208",
+  "alias": [
+    "piloto-comparativo"
+  ],
+  "dimension": "coste-y-aprendizaje",
+  "orden": 12,
+  "nombre": {
+    "es": "Piloto comparativo"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Repite cambios reales con y sin la herramienta, mismo modelo y presupuesto, alternando el orden."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    305,
+    310,
+    311,
+    354,
+    443,
+    445,
+    446
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "FIN"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,5 @@
+{
+  "id": "EQ-S-proponer-cambio",
+  "titulo": "Proposing a change, with the delta template included",
+  "descripcion": "Prepare a change as an isolated proposal, with its reason, its scope and its deltas, without touching the approved specification. Use when starting any change that modifies behaviour and before planning. It brings the book's delta template in case the project does not have it."
+}

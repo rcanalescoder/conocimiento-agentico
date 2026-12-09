@@ -1,0 +1,32 @@
+{
+  "id": "P-095",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Registro del entorno"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones para el entorno del agente",
+  "version": "2.0",
+  "huella": "sha256:4cbd6e532e9e45deaac72dd2a1a70795fa4795090872c7221e025f236a8aeab1",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:f4af8d83ad89662d5a7225565c2432838fb31ae217f4b0c5d93d51d5ccef2d3b"
+  },
+  "capacidades": [
+    "CAP-0201"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "379"
+  },
+  "estado": "publicado-en-el-libro"
+}

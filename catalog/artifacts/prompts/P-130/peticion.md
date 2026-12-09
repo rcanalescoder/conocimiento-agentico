@@ -1,0 +1,1 @@
+Antes de escribir código, propón un modelo de dominio de la funcionalidad con las entidades, sus atributos con tipo y las asociaciones con su cardinalidad. Escríbelo en texto en un fichero del repositorio y espera a que lo revise.

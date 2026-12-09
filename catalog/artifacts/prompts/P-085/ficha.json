@@ -1,0 +1,32 @@
+{
+  "id": "P-085",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Delegación medida"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones para el entorno del agente",
+  "version": "2.0",
+  "huella": "sha256:cd97fa133fcfd0f8099b9d7c4fa58c94f05ce99a7b5079cf01cc3262082ea2b7",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:a81abcc1ce30f0c3b9d945e10d99be6c62c4f7eabeef8dff262b724f1e09d30b"
+  },
+  "capacidades": [
+    "CAP-0156"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "378"
+  },
+  "estado": "publicado-en-el-libro"
+}

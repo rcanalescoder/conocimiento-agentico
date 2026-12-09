@@ -1,0 +1,35 @@
+{
+  "id": "CAP-0001",
+  "alias": [
+    "historias-pequenas"
+  ],
+  "dimension": "que-se-pide",
+  "orden": 1,
+  "nombre": {
+    "es": "Historias pequeñas"
+  },
+  "tipo": "concepto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    51,
+    52,
+    69,
+    71,
+    72,
+    73,
+    114,
+    362
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

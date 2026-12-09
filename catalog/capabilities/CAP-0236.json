@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0236",
+  "alias": [
+    "herramienta-conductor"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 28,
+  "nombre": {
+    "es": "Herramienta Conductor"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Guarda especificación y plan por funcionalidad en una carpeta para retomar el trabajo."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    296
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

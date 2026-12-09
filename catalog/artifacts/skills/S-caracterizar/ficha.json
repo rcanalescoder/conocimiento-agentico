@@ -1,0 +1,36 @@
+{
+  "id": "S-caracterizar",
+  "alias": [
+    "caracterizar"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "caracterizar"
+  },
+  "descripcion": {
+    "es": "Escribir pruebas de caracterización de un módulo sin pruebas antes de cambiarlo. Usar cuando haya que tocar código heredado cuyo comportamiento actual no está fijado."
+  },
+  "version": "1.1",
+  "huella": "sha256:670b71cda8bf30d4e6bce866a046afb361fb3811748a5dac16e925ed96ef2719",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:d63a5b9b2357b4b73d0fc7df52210a5205b0a9ba9b3e47250d835ba629e36ce2"
+  },
+  "capacidades": [
+    "CAP-0126"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:0d7fa05c811ee86e594d93eeacfa50d380cb1c7fe9612d5d9ba533b1ec7b9245"
+}

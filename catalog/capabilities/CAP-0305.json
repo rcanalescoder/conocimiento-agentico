@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0305",
+  "alias": [
+    "spec-driven-development"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 31,
+  "nombre": {
+    "es": "Spec-driven development"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Aclara de dónde viene el término y que la especificación se conserva y orienta la generación."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    193
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MOD"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

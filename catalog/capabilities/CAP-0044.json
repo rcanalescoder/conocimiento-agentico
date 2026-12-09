@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0044",
+  "alias": [
+    "cualidad-con-responsable"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 19,
+  "nombre": {
+    "es": "Cualidad con responsable"
+  },
+  "tipo": "control",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    65,
+    392,
+    434
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL",
+      "REQ"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

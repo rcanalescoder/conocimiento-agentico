@@ -1,0 +1,32 @@
+{
+  "id": "P-098",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "CLAUDE.md derivado"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones para preparar la portabilidad",
+  "version": "2.0",
+  "huella": "sha256:765333b807ead5ad90bc50e295ab8d12b04a5e8cff895c40d7fc5ce29a67ad3f",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:43cd84fbb04f43be454181fff5d84ad3d16fbd2c9ac376e73e24f580a7d6dbc5"
+  },
+  "capacidades": [
+    "CAP-0154"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "382"
+  },
+  "estado": "publicado-en-el-libro"
+}

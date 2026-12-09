@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0316",
+  "alias": [
+    "lenguaje-especifico-de-dominio"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 9,
+  "nombre": {
+    "es": "Lenguaje específico de dominio"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Notación pequeña para un campo concreto, como tarifas o mensajes entre sistemas."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    90,
+    130
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MOD",
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

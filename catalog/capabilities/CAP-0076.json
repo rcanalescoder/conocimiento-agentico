@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0076",
+  "alias": [
+    "cambio-de-una-regla"
+  ],
+  "dimension": "como-se-protege",
+  "orden": 2,
+  "nombre": {
+    "es": "Cambio de una regla"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    190,
+    373,
+    414,
+    456
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ",
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

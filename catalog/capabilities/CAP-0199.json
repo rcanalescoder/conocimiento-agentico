@@ -1,0 +1,38 @@
+{
+  "id": "CAP-0199",
+  "alias": [
+    "cuota-antes-de-lanzar"
+  ],
+  "dimension": "coste-y-aprendizaje",
+  "orden": 3,
+  "nombre": {
+    "es": "Cuota antes de lanzar"
+  },
+  "tipo": "control",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    39,
+    230,
+    235,
+    304,
+    305,
+    306,
+    378,
+    423,
+    435,
+    446
+  ],
+  "arranque": [
+    24,
+    25
+  ],
+  "marcos": {
+    "swebok": [
+      "ECO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0184",
+  "alias": [
+    "reglas-tras-compactar"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 52,
+  "nombre": {
+    "es": "Reglas tras compactar"
+  },
+  "tipo": "control",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    203,
+    212,
+    375
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "P-081",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Lo que la verja no ve"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones del espectro y para proteger lo ratificado",
+  "version": "2.0",
+  "huella": "sha256:12824b8b768e3f7b1811ebee8dbbcb8f4eb1fd32ef50b4a12993de4d99a70878",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:679bf414b3fad9fd0a9f3ade781e476fd4205395e51aa8652d13c2d9340b2466"
+  },
+  "capacidades": [
+    "CAP-0032"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "374"
+  },
+  "estado": "publicado-en-el-libro"
+}

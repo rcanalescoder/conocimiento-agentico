@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0141",
+  "alias": [
+    "agente-orquestador"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 9,
+  "nombre": {
+    "es": "Agente orquestador"
+  },
+  "tipo": "rol",
+  "que": {
+    "es": "Coordina varios agentes y recupera el estado del trabajo si uno se detiene."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    41
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

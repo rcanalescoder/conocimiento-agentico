@@ -1,0 +1,84 @@
+{
+  "general": {
+    "1.0.0": {
+      "huella": "sha256:40e6eb237d979c2de86c879b0e32f8be62871e85e8545b8f3fba08299baf6738",
+      "sellada": "2026-12-07",
+      "nota": "Primera edición del catálogo del libro. Es la base de las ediciones del equipo 0.1.0 a 0.7.0."
+    },
+    "1.0.1": {
+      "huella": "sha256:2a51c38924a385654317a7cdf42fa6d6586106adf82698591a2973f16b24a336",
+      "sellada": "2026-12-08",
+      "nota": "Base de las ediciones del equipo 0.8.0 a 0.10.0."
+    },
+    "1.0.2": {
+      "huella": "sha256:a0daf5448114f4e0526408ac3a8f16a67be452ea26d764d124a4b60a84afb947",
+      "sellada": "2026-12-08",
+      "nota": "Los 243 «qué es» que tiene el catálogo están revisados contra el texto del libro, en castellano y en inglés. Es la base de la edición del equipo 0.11.0."
+    },
+    "1.0.3": {
+      "huella": "sha256:4ccaa7023fc4f3fa94baa9de45fcefa3f9747b87b0a1a7ef213227d610247dfd",
+      "sellada": "2026-12-09",
+      "nota": "Mismas piezas que la edición anterior (general 1.0.2, equipo 0.11.0). El paquete trae el aviso legal, versión 1 (AVISO-LEGAL.md y LEGAL-NOTICE.md), y lo cita al principio del LEEME y del AGENTS.md."
+    }
+  },
+  "equipo": {
+    "0.1.0": {
+      "huella": "sha256:785d4a603a598b55dbf0334603cefbcd4fd5e6233ce334b1c3d1126e98fe8bd7",
+      "sellada": "2026-12-07",
+      "nota": "Es la que enseña el vídeo 1: el catálogo del libro, sin nada propio."
+    },
+    "0.2.0": {
+      "huella": "sha256:35353c6825b78ba165ad6b7a7df2eaa7318b92e3b4600e8f477ae2609f314241",
+      "sellada": "2026-12-07",
+      "nota": "Primera edición con una pieza propia: EQ-P-001, aprobada por Roberto Canales Mora (PR-0001)."
+    },
+    "0.3.0": {
+      "huella": "sha256:12f2860ec3d42074ff4c509f2fe9dbc9b5f41d797bc463fa9f60c2c02fb4d31c",
+      "sellada": "2026-12-07"
+    },
+    "0.4.0": {
+      "huella": "sha256:145debb413912e13cbefc87ad78c1a22100651b28e5c000211468573c108dd95",
+      "sellada": "2026-12-07"
+    },
+    "0.5.0": {
+      "huella": "sha256:b6d7f872ada673816188ba5971dfbea467188fe129bca0930627ceb90b1a2f57",
+      "sellada": "2026-12-07",
+      "nota": "Primera mejora que llega de un proyecto: EQ-S-incorporar-cambio 1.0, consolidada de la adaptación de Elena Prieto (PR-0004)."
+    },
+    "0.6.0": {
+      "huella": "sha256:cb6b4d70079e17a93700849a3c38e57aba69995102f52a8e15ad49d7d590f485",
+      "sellada": "2026-12-07",
+      "nota": "Primera excepción real: EQ-ADR-009, excepción de proyecto a EQ-ADR-003 (3.4) hasta el 2027-06-30 (PR-0005)."
+    },
+    "0.7.0": {
+      "huella": "sha256:722a7df168469d0e0c333480e32b7587b64bc0dc6fb1b9a6ac9636f3512a2bc6",
+      "sellada": "2026-12-07",
+      "nota": "EQ-ADR-003 1.1: nuevo título, «Identidad: acceso con credenciales corporativas» (PR-0006)."
+    },
+    "0.8.0": {
+      "huella": "sha256:1c14a9969641a352dd74ae0aa30eb0f4c8c40050c8ac6ad029432fa8b710c583",
+      "sellada": "2026-12-08",
+      "nota": "Sin piezas nuevas: parte del catálogo del libro 1.0.1."
+    },
+    "0.9.0": {
+      "huella": "sha256:64e4d0622a9d8a8a0ee5f228d68e80828ddcb7ee3cd8a05b3fc1255a46f7a6cd",
+      "sellada": "2026-12-08",
+      "nota": "EQ-S-proponer-cambio 1.0, con la plantilla del delta dentro (PR-0007). Aprobada por Roberto Canales Mora."
+    },
+    "0.10.0": {
+      "huella": "sha256:1c1c6b9a3e0697fa6f0f546b53c277ab02ff5b4ec6a7f864e71b001fa65086f5",
+      "sellada": "2026-12-08",
+      "nota": "EQ-S-incorporar-cambio 1.1: plantilla del requisito dentro y ofrece propose al cerrar si hay buzón (PR-0008). Aprobada por Roberto Canales Mora."
+    },
+    "0.11.0": {
+      "huella": "sha256:d8c91ce416450f24226f2a230ff47bf9b4b47faf2c3d43d8d1bb4979a9cdcba8",
+      "sellada": "2026-12-08",
+      "nota": "Sin piezas nuevas: parte del catálogo del libro 1.0.2."
+    },
+    "0.12.0": {
+      "huella": "sha256:2be84f9d7969628d381f7dc1083af8445374f1918e59d2d4d7b34ca96848bed4",
+      "sellada": "2026-12-09",
+      "nota": "Mismas piezas que la edición anterior (general 1.0.2, equipo 0.11.0). El paquete trae el aviso legal, versión 1 (AVISO-LEGAL.md y LEGAL-NOTICE.md), y lo cita al principio del LEEME y del AGENTS.md."
+    }
+  }
+}

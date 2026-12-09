@@ -1,0 +1,33 @@
+{
+  "id": "CAP-0024",
+  "alias": [
+    "codigo-generado"
+  ],
+  "dimension": "como-se-organiza",
+  "orden": 11,
+  "nombre": {
+    "es": "Código generado"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    191,
+    194,
+    301,
+    357,
+    374,
+    382
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [
+      "MAN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0218",
+  "alias": [
+    "claude-code"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 10,
+  "nombre": {
+    "es": "Claude Code"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Programa que rodea al modelo con herramientas, contexto y control de ejecución."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    220
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

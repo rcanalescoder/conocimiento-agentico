@@ -1,0 +1,36 @@
+{
+  "id": "S-escribir-pruebas",
+  "alias": [
+    "escribir-pruebas"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "escribir-pruebas"
+  },
+  "descripcion": {
+    "es": "Escribir o modificar pruebas siguiendo docs/guia-de-pruebas.md, con la prueba antes que el código. Usar cada vez que se toque tests/ y siempre después de casos-limite."
+  },
+  "version": "1.1",
+  "huella": "sha256:2c59bd48f8b4bc6e9adbf1924edc775c03f883ff155be19e83b5fe6a164df415",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:ba00c812f75e7ffa0b66fcdb48d3e9ead04b52ff86cf44bfc3b7808f2960b258"
+  },
+  "capacidades": [
+    "CAP-0057"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:402b4b1e8a59b1af0233241b2d3ebda71e7973167b97a14a4f3a2ffc642fed0b"
+}

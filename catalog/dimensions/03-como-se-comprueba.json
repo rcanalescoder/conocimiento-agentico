@@ -1,0 +1,18 @@
+{
+  "id": "como-se-comprueba",
+  "orden": 3,
+  "grupo": "proyecto",
+  "color": "#0f8a8a",
+  "nombre": {
+    "es": "Cómo se comprueba",
+    "en": "How it is checked"
+  },
+  "pregunta": {
+    "es": "¿Cómo sabes que hace lo que acordasteis y que no se ha roto nada?",
+    "en": "How do you know it does what you agreed and nothing broke?"
+  },
+  "lema": {
+    "es": "Escenarios de uso, casos límite y mutantes.",
+    "en": "Usage scenarios, edge cases and mutants."
+  }
+}

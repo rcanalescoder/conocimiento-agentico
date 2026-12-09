@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0176",
+  "alias": [
+    "paralelismo-y-alcance-p07-p17"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 44,
+  "nombre": {
+    "es": "Paralelismo y alcance (P07/P17)"
+  },
+  "tipo": "regla",
+  "que": {
+    "es": "No compensa dividir por temas un trabajo que comparte datos: cada traspaso pierde detalle."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    228,
+    401
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "GES"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

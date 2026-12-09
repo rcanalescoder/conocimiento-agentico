@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0035",
+  "alias": [
+    "base-de-datos-efimera"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 10,
+  "nombre": {
+    "es": "Base de datos efímera"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Prueba la concurrencia y el estado real, no solo dobles en memoria."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    77,
+    106
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

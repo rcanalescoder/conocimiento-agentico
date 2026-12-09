@@ -1,0 +1,1 @@
+Si la petición admite más de una lectura y la especificación no la resuelve, pregunta antes de la primera edición; si ya la resuelve, no preguntes. Las respuestas no se quedan en el chat: escríbelas en la especificación como decisiones y copia cada pregunta con su respuesta en la nota del cambio.

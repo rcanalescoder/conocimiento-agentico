@@ -1,0 +1,1 @@
+Amplía lo anterior con ejemplos.

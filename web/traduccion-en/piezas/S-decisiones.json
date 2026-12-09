@@ -1,0 +1,5 @@
+{
+  "id": "S-decisiones",
+  "descripcion": "Read the ADRs before changing the design and draft a new one when the proposal contradicts any of them or adds a component to the system. Use when preparing the plan for a change or when a design decision is delegated.",
+  "titulo": "decisions"
+}

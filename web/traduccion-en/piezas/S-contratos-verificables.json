@@ -1,0 +1,5 @@
+{
+  "id": "S-contratos-verificables",
+  "descripcion": "Write preconditions and postconditions for a function that must not fail and check that they reject wrong implementations. Use with a cap or a calculation with limits whose rule is already ratified.",
+  "titulo": "verifiable-contracts"
+}

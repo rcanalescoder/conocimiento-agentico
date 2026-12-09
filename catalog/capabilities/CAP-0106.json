@@ -1,0 +1,36 @@
+{
+  "id": "CAP-0106",
+  "alias": [
+    "seguridad-por-defecto"
+  ],
+  "dimension": "seguridad",
+  "orden": 6,
+  "nombre": {
+    "es": "Seguridad por defecto"
+  },
+  "tipo": "control",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    162,
+    196,
+    197,
+    199,
+    209,
+    211,
+    375,
+    394,
+    480
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SEG"
+    ],
+    "iso25010": [
+      "SEG"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

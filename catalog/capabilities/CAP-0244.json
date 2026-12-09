@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0244",
+  "alias": [
+    "mejoras-y-criticas"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 36,
+  "nombre": {
+    "es": "Mejoras y críticas"
+  },
+  "tipo": "regla",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    70,
+    123,
+    370
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

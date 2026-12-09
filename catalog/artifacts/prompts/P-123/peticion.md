@@ -1,0 +1,1 @@
+Antes de usar una biblioteca, consulta la documentación de la versión que usa el proyecto. Si package.json declara un rango, comprueba la versión instalada o, si aún no está instalada, la que fija el archivo de bloqueo (lockfile). Si no puedes confirmar la versión o la función que necesitas no aparece en su documentación, dímelo.

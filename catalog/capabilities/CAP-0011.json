@@ -1,0 +1,34 @@
+{
+  "id": "CAP-0011",
+  "alias": [
+    "ejemplos-de-una-regla"
+  ],
+  "dimension": "que-se-pide",
+  "orden": 11,
+  "nombre": {
+    "es": "Ejemplos de una regla"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    46,
+    65,
+    97,
+    98,
+    245,
+    320,
+    364
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

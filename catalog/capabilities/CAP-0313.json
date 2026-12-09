@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0313",
+  "alias": [
+    "espectro-sdd"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 6,
+  "nombre": {
+    "es": "Espectro SDD"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Elige cuánta formalidad aplicar a cada parte: spec-first, spec-anchored o spec-as-source por reglas."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    172,
+    180,
+    265,
+    356
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MOD"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

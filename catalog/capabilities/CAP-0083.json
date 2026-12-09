@@ -1,0 +1,35 @@
+{
+  "id": "CAP-0083",
+  "alias": [
+    "efecto-unknown",
+    "efecto-desconocido"
+  ],
+  "dimension": "como-se-protege",
+  "orden": 9,
+  "nombre": {
+    "es": "Efecto desconocido (unknown)",
+    "en": "Unknown effect"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Cuando se pierde la respuesta de un servicio externo, no se sabe si la operación se hizo: anótala como de efecto desconocido y comprueba qué pasó antes de repetirla.",
+    "en": "When the reply from an external service is lost, you cannot tell whether the operation went through: record it as having an unknown effect and check what happened before retrying it."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    342,
+    428,
+    436
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SEG"
+    ],
+    "iso25010": [
+      "SEG"
+    ],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

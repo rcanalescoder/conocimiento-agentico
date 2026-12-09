@@ -1,0 +1,1 @@
+Falla si cambia una prueba del inventario o su valor esperado sin una justificación y la aprobación exigida para esa revisión exacta. Si cambia el significado, exige el cambio ratificado del requisito; si solo se corrige la prueba para observar el mismo acuerdo, conserva la versión del requisito y registra qué defecto de la prueba se corrige.

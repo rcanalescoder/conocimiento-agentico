@@ -1,0 +1,39 @@
+{
+  "id": "CAP-0105",
+  "alias": [
+    "preguntar-antes-de-borrar"
+  ],
+  "dimension": "seguridad",
+  "orden": 5,
+  "nombre": {
+    "es": "Preguntar antes de borrar"
+  },
+  "tipo": "control",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    40,
+    148,
+    222,
+    243,
+    348,
+    423,
+    441,
+    442,
+    464,
+    465
+  ],
+  "arranque": [
+    28
+  ],
+  "marcos": {
+    "swebok": [
+      "SEG"
+    ],
+    "iso25010": [
+      "FIA"
+    ],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

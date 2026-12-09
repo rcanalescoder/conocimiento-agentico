@@ -1,0 +1,1 @@
+Al cerrar el cambio, añade a la nota una parte para quien revise: qué comportamiento cambió, en qué requisito y en qué parte del código, y dos o tres preguntas que esa persona tenga que saber responder. No des el cambio por cerrado hasta que las haya contestado.

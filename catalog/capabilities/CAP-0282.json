@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0282",
+  "alias": [
+    "contexto-no-es-especificacion"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 8,
+  "nombre": {
+    "es": "Contexto no es especificación"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Las instrucciones dicen cómo trabaja el agente, no qué debe hacer el juego ni por qué."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    40,
+    44
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0102",
+  "alias": [
+    "dependencias-al-dia"
+  ],
+  "dimension": "seguridad",
+  "orden": 2,
+  "nombre": {
+    "es": "Dependencias al día"
+  },
+  "tipo": "control",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    39,
+    208
+  ],
+  "arranque": [
+    18
+  ],
+  "marcos": {
+    "swebok": [
+      "SEG",
+      "MAN"
+    ],
+    "iso25010": [
+      "SEG"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

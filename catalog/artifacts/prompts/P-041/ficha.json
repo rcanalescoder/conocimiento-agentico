@@ -1,0 +1,32 @@
+{
+  "id": "P-041",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Tareas pendientes"
+  },
+  "descripcion": null,
+  "grupo": "Lo que podemos montar con Claude Code",
+  "version": "2.0",
+  "huella": "sha256:adcfaeed00976a3a77a21fc38655ca0c782c1c3a04f979a01500fd9b7daea346",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:97a2dd232769c6a780734a6c8b71a40bc82907bdf2c30a8c3d05077b92cf3c6c"
+  },
+  "capacidades": [
+    "CAP-0125"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "123"
+  },
+  "estado": "publicado-en-el-libro"
+}

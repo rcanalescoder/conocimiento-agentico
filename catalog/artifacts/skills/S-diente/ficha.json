@@ -1,0 +1,36 @@
+{
+  "id": "S-diente",
+  "alias": [
+    "diente"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "diente"
+  },
+  "descripcion": {
+    "es": "Mantener el inventario de reglas ratificadas con la prueba que vigila cada una y comprobar que esa prueba falla cuando la regla se rompe. Usar cuando se ratifique una regla o se añada una prueba que la proteja."
+  },
+  "version": "1.1",
+  "huella": "sha256:fb0ef6ea7c7a98f2fc7fdb20ac166f8e1fdbd07b598d374b73d3cd0f2caed96a",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:23f08db0fbaae2be3fdf9f0c176795556b83d5d1296fe9ee2fc9ef1da0b767be"
+  },
+  "capacidades": [
+    "CAP-0028"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:d9eb9dbd86aa9d95965f4c25338a61386562e54d708ea8336a6c39b44c39a64e"
+}

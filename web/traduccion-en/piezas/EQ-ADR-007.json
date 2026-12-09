@@ -1,0 +1,5 @@
+{
+  "id": "EQ-ADR-007",
+  "descripcion": "When several colleagues used it, the agent added accounts with passwords stored in the application itself, with a person in charge who created and removed them.",
+  "aplicabilidad": "Only the example expense-receipt application, in its version before stage 3. It serves as a model for recording what an agent decided without anyone asking it to."
+}

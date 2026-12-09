@@ -1,0 +1,20 @@
+{
+  "id": "EQ-CAP-001",
+  "alias": [],
+  "dimension": "beta",
+  "orden": null,
+  "nombre": {
+    "es": "Capacidad propia"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [],
+  "arranque": [],
+  "marcos": {
+    "swebok": [],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "aprobado-por-el-equipo"
+}

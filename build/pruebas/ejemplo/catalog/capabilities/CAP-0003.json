@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0003",
+  "alias": [
+    "cap-3"
+  ],
+  "dimension": "beta",
+  "orden": 1,
+  "nombre": {
+    "es": "Tercera (hueco)"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Texto sin revisar"
+  },
+  "queEstado": "sin-revisar",
+  "paginas": [
+    13
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "P-087",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Secretos fuera de alcance"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones para el entorno del agente",
+  "version": "2.0",
+  "huella": "sha256:3e91f2bc3597c2a7357cba9b4b445aa1a1413f0966e5689163f1161cecfbd712",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:e2c969aa54db4068de464bd8a2d3fef21e755fa1620890598c0c09aea46a4133"
+  },
+  "capacidades": [
+    "CAP-0101"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "235"
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,5 @@
+{
+  "evento": "PreCompact",
+  "matcher": "",
+  "orden": ".claude/hooks/anotar-relevo.sh"
+}

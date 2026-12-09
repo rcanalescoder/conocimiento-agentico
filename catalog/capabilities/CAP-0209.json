@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0209",
+  "alias": [
+    "max-turns-y-max-budget-usd"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 1,
+  "nombre": {
+    "es": "--max-turns y --max-budget-usd"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Acotan una ejecución automática por turnos y por coste estimado de API."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    239
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "ECO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0095",
+  "alias": [
+    "repaso-punto-por-punto"
+  ],
+  "dimension": "como-se-cambia",
+  "orden": 6,
+  "nombre": {
+    "es": "Repaso punto por punto"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Antes de dar por terminado, el agente dice qué está hecho, qué falta y qué no pudo comprobar."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    40
+  ],
+  "arranque": [
+    26
+  ],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

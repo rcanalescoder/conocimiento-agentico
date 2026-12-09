@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0324",
+  "alias": [
+    "representacion-intermedia"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 17,
+  "nombre": {
+    "es": "Representación intermedia"
+  },
+  "tipo": "artefacto",
+  "que": {
+    "es": "Fichero legible de tablas y reglas que se revisa antes de tocar el cálculo."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    131
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MOD",
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

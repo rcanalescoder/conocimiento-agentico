@@ -1,0 +1,38 @@
+{
+  "alias": [],
+  "papel": null,
+  "descripcion": {
+    "es": "Avisa al terminar.",
+    "en": "Warns at the end."
+  },
+  "versionAnterior": null,
+  "relaciones": [],
+  "capacidadesPropuestas": [
+    "CAP-0002"
+  ],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "estado": "propuesta",
+  "id": "H-01",
+  "tipo": "hook",
+  "titulo": {
+    "es": "Hook de ejemplo",
+    "en": "Example hook"
+  },
+  "version": "1.0",
+  "hook": {
+    "evento": "Stop",
+    "matcher": "",
+    "orden": ".claude/hooks/ejemplo.sh"
+  },
+  "incompleto": true,
+  "capacidades": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "3"
+  },
+  "archivo": "configuracion.json",
+  "huella": "sha256:9a3d8107064801986411bdadc502cadc4c8fd5534910072d3e7f73ef38077dd2"
+}

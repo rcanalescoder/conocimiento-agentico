@@ -1,0 +1,32 @@
+{
+  "id": "P-089",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Modo ahorro"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones para el entorno del agente",
+  "version": "2.0",
+  "huella": "sha256:756434058b0f15e173812776e0184959d19f468606d6a1ef7eb658b8f85f9959",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:1bf7108b8138816658646b32268f320866ffa810c7ce74496f2b9a213d65b4ea"
+  },
+  "capacidades": [
+    "CAP-0200"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "235"
+  },
+  "estado": "publicado-en-el-libro"
+}

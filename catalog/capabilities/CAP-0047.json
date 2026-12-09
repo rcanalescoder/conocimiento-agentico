@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0047",
+  "alias": [
+    "desfiladero-de-comprobaciones"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 22,
+  "nombre": {
+    "es": "Desfiladero de comprobaciones"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "El código debe superar todas las comprobaciones antes de salir, sin que el agente pueda saltarlas."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    189
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

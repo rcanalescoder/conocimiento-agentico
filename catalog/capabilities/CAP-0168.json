@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0168",
+  "alias": [
+    "hook-antes-de-actuar"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 36,
+  "nombre": {
+    "es": "Hook antes de actuar"
+  },
+  "tipo": "control",
+  "que": {
+    "es": "Intercepta una acción del agente antes de ejecutarse, por ejemplo editar una prueba."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    36,
+    122,
+    369
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SEG"
+    ],
+    "iso25010": [
+      "SEG"
+    ],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

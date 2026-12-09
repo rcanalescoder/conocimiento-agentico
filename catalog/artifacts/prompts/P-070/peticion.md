@@ -1,0 +1,1 @@
+Escribe la prueba a partir del texto del requisito, antes de abrir la implementación. El valor esperado sale de la regla; si la regla no lo da, pregúntame. Pon el identificador del requisito en el nombre de la prueba.

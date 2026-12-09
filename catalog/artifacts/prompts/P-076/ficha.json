@@ -1,0 +1,32 @@
+{
+  "id": "P-076",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Fronteras entre módulos"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones del espectro y para proteger lo ratificado",
+  "version": "2.0",
+  "huella": "sha256:30326867ec2ee79a45f7509b043d8da225186ac29ff6bb77802a57d011d23377",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:9396198f31ac37600fbcfa077ef5d29499776f235b0b3834d9e870edf3370fcb"
+  },
+  "capacidades": [
+    "CAP-0019"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "374"
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,1 @@
+Si te digo que queda poca cuota (por ejemplo, menos del 15 % de la semana), no lances subagentes en paralelo. Trabaja en serie, con el modelo más barato que sirva, recorta las salidas de las órdenes y actualiza el relevo antes de cada tarea larga, por si hay que parar.

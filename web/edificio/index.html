@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'">
+  <title>Catálogo del libro SDD · hardMent</title>
+  <link rel="icon" href="recursos/favicon-hardment.svg">
+  <link rel="stylesheet" href="recursos/fonts/fonts.css">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <a class="salto" href="#contenido" data-t="skip">Saltar al contenido</a>
+
+  <!-- hardment:cabecera -->
+
+  <!-- Zona local. Dos variantes en el mismo fichero (data-solo): la del catálogo del libro y la del equipo.
+       Los destinos están escritos aquí para que se pueda salir aunque falle el JavaScript; web/publicar.mjs
+       adapta los del catálogo del equipo, y cargar.js les añade ?lang= con el idioma actual. -->
+  <section class="local" aria-labelledby="local-titulo">
+    <h1 id="local-titulo" class="local__titulo"><span data-solo="libro" data-t="localTitleBook">Catálogo del libro SDD</span><span data-solo="equipo" data-t="localTitleTeam" hidden>Catálogo del equipo</span></h1>
+    <label class="buscar"><span class="buscar__etiqueta"><span data-solo="libro" data-t="searchLabelBook">Buscar en el catálogo del libro SDD</span><span data-solo="equipo" data-t="searchLabelTeam" hidden>Buscar en el catálogo del equipo</span></span>
+      <input type="search" data-buscar autocomplete="off" spellcheck="false"></label>
+
+    <nav class="barra-local" data-solo="libro" aria-label="Catálogo del libro SDD" data-t-label="localNavLabel">
+      <a href="./" data-inicio data-enlace="explorar" aria-current="page" data-t="navExplore">Explorar</a>
+      <a href="guia/" data-enlace="guia" data-t="navGuideLocal">Guía explicada</a>
+    </nav>
+
+    <section class="equipo" data-equipo hidden>
+      <p class="equipo__base" data-equipo-base></p>
+      <p class="equipo__igual" data-equipo-igual hidden></p>
+      <div class="equipo__acciones">
+        <label class="filtro"><input type="checkbox" data-solo-propio> <span data-t="ownOnly">Solo lo propio</span></label>
+        <a class="equipo__cambios" data-cambios href="#/cambios" data-t="changesLink">Registro de cambios</a>
+      </div>
+    </section>
+
+    <p class="local__relacionados" data-solo="libro"><span data-t="relatedLabel">Relacionados:</span>
+      <a href="../conocimiento-agentico/equipo/" data-enlace="equipoCat" data-t="navTeamCat">Catálogo del equipo</a> ·
+      <a href="../conocimiento-agentico/agentes.html" data-enlace="agentes" data-t="navAgents">Para tu agente</a></p>
+    <p class="local__relacionados" data-solo="equipo" hidden><span data-t="relatedLabel">Relacionados:</span>
+      <a href="./" data-enlace="libroCat" data-t="navBookCat">Catálogo del libro SDD</a></p>
+  </section>
+
+  <section class="hero" aria-labelledby="hero-titulo">
+    <div class="hero__texto">
+      <p class="hero__kicker" data-tc="heroKicker"></p>
+      <h2 id="hero-titulo" data-tc="heroTitle"></h2>
+      <p data-tc="heroText"></p>
+      <p class="diferencia"><span data-tc="diffText"></span> <a href="../conocimiento-agentico/equipo/" data-enlace="otro" data-tc="diffLink">el catálogo del equipo</a>.</p>
+      <p class="garantia" role="note"><strong data-t="noWarrantyTitle">Aviso legal.</strong> <span data-t="noWarrantyText">Material gratuito, educativo y experimental, sin garantía. Lo usas bajo tu responsabilidad y respondes de lo que tu agente haga con él: revisa cada pieza antes de usarla y haz copias de seguridad.</span> <a href="/conocimiento-agentico/aviso-legal.html" data-t="noWarrantyLink">Lee el aviso legal</a>.</p>
+    </div>
+    <!-- Las seis cifras, cada una junto a un ejemplar de lo que cuenta. Al pulsar una, el edificio se desmonta para contarla. -->
+    <div class="recuento">
+      <ul class="cifras" data-cifras></ul>
+      <p class="recuento__pista" data-pista></p>
+    </div>
+  </section>
+
+  <p class="error-carga" data-error-carga role="alert" hidden></p>
+  <p class="cargando" data-cargando data-t="loading">Cargando el catálogo…</p>
+
+  <p class="aviso-idioma" data-aviso-idioma hidden></p>
+
+  <main id="contenido" class="zonas" tabindex="-1">
+    <nav class="carril" data-carril aria-labelledby="carril-titulo"></nav>
+
+    <section class="escena" aria-labelledby="escena-titulo">
+      <h2 id="escena-titulo" class="oculto" data-t="canvasLabel"></h2>
+      <div class="escena__barra">
+        <div class="grupo-botones" role="group">
+          <button type="button" data-vista="edificio" data-t="viewBuilding">Edificio</button>
+          <button type="button" data-vista="planta" data-t="viewFloor">Planta</button>
+          <button type="button" data-vista="plano" data-t="viewPlan">Plano</button>
+          <button type="button" data-vista="despiece" data-t="viewExploded">Despiece</button>
+        </div>
+        <div class="grupo-botones" role="group">
+          <button type="button" data-zoom="-1" data-t-label="zoomOut">−</button>
+          <button type="button" data-zoom="1" data-t-label="zoomIn">+</button>
+          <button type="button" data-encuadrar data-t="fit">Encuadrar</button>
+        </div>
+        <button type="button" class="boton-fino" data-repite data-t="replay" hidden>Volver a contar</button>
+        <label class="separacion" data-separacion-caja><span data-t="separation">Separación</span>
+          <input type="range" min="0.6" max="4" step="0.05" value="2.8" data-separacion></label>
+      </div>
+      <div class="escena__lienzo" data-lienzo-caja data-vista-activa="edificio">
+        <canvas data-lienzo role="img"></canvas>
+        <canvas data-despiece role="img" aria-hidden="true"></canvas>
+        <p class="escena__eco" data-eco aria-live="polite"></p>
+        <div class="etiqueta-flotante" data-flotante hidden></div>
+        <p class="escena__pista" data-pista-lienzo></p>
+      </div>
+      <ul class="leyenda" data-leyenda></ul>
+    </section>
+
+    <aside class="ficha" data-ficha aria-live="polite"></aside>
+  </main>
+
+  <section class="franja" data-franja hidden>
+    <p class="franja__texto" data-franja-texto></p>
+    <ul class="franja__compra" data-compra></ul>
+    <a class="franja__agentes" href="../conocimiento-agentico/agentes.html" data-enlace="agentes" data-t="forAgents">Para agentes</a>
+  </section>
+
+  <footer class="pie"><p data-pie></p></footer>
+  <div class="aviso" data-aviso role="status" aria-live="polite" hidden></div>
+
+  <script src="buscar.js"></script>
+  <script src="i18n.js"></script>
+  <script src="escena.js"></script>
+  <script src="despiece.js"></script>
+  <script src="cargar.js"></script>
+  <script src="app.js"></script>
+
+  <!-- hardment:pie -->
+</body>
+</html>

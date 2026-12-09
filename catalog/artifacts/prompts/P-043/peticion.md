@@ -1,0 +1,1 @@
+En cada pull request, ejecuta todas las pruebas, aplica el umbral de calidad y falla si desaparece una prueba que existía en la rama principal. Al cerrar corre la comprobación entera, no solo las pruebas de lo tocado; lo que falle y no sea tuyo se arregla o se aplaza con motivo, nunca se omite. Si el juego debe funcionar en otra plataforma, la CI corre también allí.

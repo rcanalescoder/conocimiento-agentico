@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0271",
+  "alias": [
+    "validar-con-strict"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 63,
+  "nombre": {
+    "es": "Validar con --strict"
+  },
+  "tipo": "control",
+  "que": {
+    "es": "Revisa estructura, secciones y referencias antes de la revisión humana."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    291
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

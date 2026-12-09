@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0065",
+  "alias": [
+    "probar-jugando"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 40,
+  "nombre": {
+    "es": "Probar jugando"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "La aplicación se juega como una persona y descubre fallos que 44 pruebas no veían."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    89,
+    90,
+    248
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [
+      "INT"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

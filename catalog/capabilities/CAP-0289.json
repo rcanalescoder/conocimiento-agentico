@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0289",
+  "alias": [
+    "greenfield-y-brownfield"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 15,
+  "nombre": {
+    "es": "Greenfield y brownfield"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Proyecto nuevo es fácil para el modelo; uno existente exige respetar lo ya hecho."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    28,
+    41
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MAN"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,1 @@
+Para cada requisito EARS de la funcionalidad, propón una propiedad que deba cumplirse con cualquier entrada válida y su prueba basada en propiedades. Enséñame las propiedades antes de escribir las pruebas, porque el resultado esperado lo ratifico yo.

@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0220",
+  "alias": [
+    "complementos-del-agente"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 12,
+  "nombre": {
+    "es": "Complementos del agente"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Añaden comandos, agentes, hooks, skills o MCP; hay que fijar versión y revisarlos."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    239
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

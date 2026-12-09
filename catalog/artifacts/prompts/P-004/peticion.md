@@ -1,0 +1,1 @@
+Si te he pedido lo mismo en varias sesiones, propón convertirlo en una skill. Enséñame el borrador antes de crearla y escribe en la descripción cuándo debe usarse.

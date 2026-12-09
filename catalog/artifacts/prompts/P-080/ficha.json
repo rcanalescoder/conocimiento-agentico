@@ -1,0 +1,35 @@
+{
+  "id": "P-080",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Seguridad"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones del espectro y para proteger lo ratificado",
+  "version": "2.0",
+  "huella": "sha256:7ca4d843ccdcee077dbf43fe622b134049fc4348951beaefe0b7b6711d68deab",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:4559f1b64a9baa022d92f9e62c15e4b04dda1d3c2fc6e3a65a83336fa7a0e6a8"
+  },
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0107"
+  ],
+  "motivoPropuesta": {
+    "es": "Pasa el análisis estático y el escaneo de dependencias, y bloquea la integración según la política de gravedad."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "374"
+  },
+  "estado": "propuesta"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "CAP-0048",
+  "alias": [
+    "doble-de-prueba"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 23,
+  "nombre": {
+    "es": "Doble de prueba"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Componente que sustituye red, reloj o servicios externos para aislar la lógica probada."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    86,
+    87,
+    88,
+    122,
+    205,
+    369
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

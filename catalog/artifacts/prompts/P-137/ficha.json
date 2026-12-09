@@ -1,0 +1,32 @@
+{
+  "id": "P-137",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "La comparación como verja"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de otras propuestas",
+  "version": "1.0",
+  "huella": "sha256:2eca2b410c8806179cfa5726087d3c6f0327d43dc02c5409bbd45e521e1abeaf",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0116"
+  ],
+  "motivoPropuesta": {
+    "es": "Hace fallar la integración si la salida regenerada no coincide con la del commit."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

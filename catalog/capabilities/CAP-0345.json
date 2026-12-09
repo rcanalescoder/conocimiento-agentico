@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0345",
+  "alias": [
+    "segundo-cerebro-entre-proyectos"
+  ],
+  "dimension": "conocimiento-entre-proyectos",
+  "orden": 16,
+  "nombre": {
+    "es": "Segundo cerebro entre proyectos"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Conserva aprendizajes con procedencia y condiciones, y solo pasan a otro proyecto mediante un cambio revisado."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    424
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

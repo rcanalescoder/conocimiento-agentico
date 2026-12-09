@@ -1,0 +1,41 @@
+{
+  "id": "P-049",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Qué va en la especificación (Agarwal et al.; Alenezi) (amplía P-025 y P-026)"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones que añaden los estudios recientes",
+  "version": "2.0",
+  "huella": "sha256:3166eda684f3eed4344ccfeac5e1d561a3ee801b4662bc62349824ce7d097fa7",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:563dd0aa5ef11a56544e052d6ff5c60f36d5169899d1015a4cd7306c92ab081c"
+  },
+  "capacidades": [
+    "CAP-0302"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [
+    {
+      "tipo": "amplia",
+      "pieza": "P-025"
+    },
+    {
+      "tipo": "amplia",
+      "pieza": "P-026"
+    }
+  ],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "374"
+  },
+  "estado": "publicado-en-el-libro"
+}

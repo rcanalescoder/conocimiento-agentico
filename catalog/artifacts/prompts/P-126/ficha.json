@@ -1,0 +1,32 @@
+{
+  "id": "P-126",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Revisar un paquete antes de instalarlo"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de otras propuestas",
+  "version": "1.0",
+  "huella": "sha256:67872aa8115f4fedf47a5461faaa02b4ffe5af9acfe511fd04d6cdd18e3ba98f",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0110"
+  ],
+  "motivoPropuesta": {
+    "es": "Pide leer un plugin o una skill antes de instalarlo, es decir, comprobar de dónde viene y qué contiene."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

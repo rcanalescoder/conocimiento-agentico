@@ -1,0 +1,32 @@
+{
+  "id": "P-103",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Revisar sin tocar"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de lo visto en Spec Kit",
+  "version": "2.0",
+  "huella": "sha256:67842e9bb01936f978c60fea542fc0f2f0e3a74c5e937e49f00729da348dcbc0",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:b1b837f9aba3cd744f7a37d88c731c056d30a1297d7e1b69ca58e6adb3c1554f"
+  },
+  "capacidades": [
+    "CAP-0071"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "380"
+  },
+  "estado": "publicado-en-el-libro"
+}

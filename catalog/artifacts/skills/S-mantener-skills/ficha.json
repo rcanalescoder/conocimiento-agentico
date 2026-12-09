@@ -1,0 +1,33 @@
+{
+  "id": "S-mantener-skills",
+  "alias": [
+    "mantener-skills"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "mantener-skills"
+  },
+  "descripcion": {
+    "es": "Crear, versionar, revisar y medir las skills del proyecto. Usar cuando una petición se repita en varias sesiones, cuando cambie una skill o cuando se quiera instalar una de terceros."
+  },
+  "version": "1.0",
+  "huella": "sha256:09f1a90784f20fd413f915cc535c708b652ba75349968c9e80add7a29adda58a",
+  "archivo": "SKILL.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0138"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:b6f2831d727a77612ae5c20cb41048bfc49f0718ab7643d5492ec54a1f2f00b2"
+}

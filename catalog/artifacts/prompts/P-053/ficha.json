@@ -1,0 +1,32 @@
+{
+  "id": "P-053",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Arquitectura legible por el modelo (Canedo)"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones que añaden los estudios recientes",
+  "version": "2.0",
+  "huella": "sha256:1ca655acda1a4547c026fc86d94d0571ae2235070614309f97aab957b330bd75",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:098b3ec7d9288786b79f9eeae7b98bcb3043076befaff27a756b4cd8479aefcf"
+  },
+  "capacidades": [
+    "CAP-0014"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "375"
+  },
+  "estado": "publicado-en-el-libro"
+}

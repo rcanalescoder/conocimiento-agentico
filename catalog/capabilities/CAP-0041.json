@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0041",
+  "alias": [
+    "condiciones-de-una-verja"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 16,
+  "nombre": {
+    "es": "Condiciones de una verja"
+  },
+  "tipo": "regla",
+  "que": {
+    "es": "Una comprobación bloquea de verdad si es ejecutable, obligatoria y con consecuencias."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    183
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

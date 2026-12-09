@@ -1,0 +1,18 @@
+{
+  "id": "como-trabaja-el-agente",
+  "orden": 9,
+  "grupo": "proyecto",
+  "color": "#4f5fd1",
+  "nombre": {
+    "es": "Cómo trabaja el agente",
+    "en": "How the agent works"
+  },
+  "pregunta": {
+    "es": "¿Recuerda el agente las reglas mañana, y quién revisa lo que hace?",
+    "en": "Will the agent remember the rules tomorrow, and who reviews its work?"
+  },
+  "lema": {
+    "es": "Que no pierda el hilo entre sesiones y un segundo agente que revisa al primero.",
+    "en": "Keep the thread between sessions, and a second agent that reviews the first."
+  }
+}

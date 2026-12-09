@@ -1,0 +1,35 @@
+{
+  "id": "P-101",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Aclarar antes de planificar"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones para preparar la portabilidad",
+  "version": "2.0",
+  "huella": "sha256:dd3b8e6c9edc0891b14459d94bb21f317a60844fd6b064981f68edae64920c63",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:938b3b9fe44ac1e88abc5626e376517ba8375e68148c70559a2cff12c2017fbe"
+  },
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0002"
+  ],
+  "motivoPropuesta": {
+    "es": "Pide hasta cinco preguntas, una a una, sobre lo que sigue sin decidir antes de planificar."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

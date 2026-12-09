@@ -1,0 +1,32 @@
+{
+  "id": "P-050",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Dónde van las respuestas (Edwards y Schuster; Hassan et al.)"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones que añaden los estudios recientes",
+  "version": "2.0",
+  "huella": "sha256:ea11389ba4ce2c80eccec6eeff7568092d408cf0052c22e7d1ae4f42b766f5e1",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:ea51256635c51e9005d7cbbd01fbf0a10d2b85f25d4d0c54874e712c515368cf"
+  },
+  "capacidades": [
+    "CAP-0161"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "375"
+  },
+  "estado": "publicado-en-el-libro"
+}

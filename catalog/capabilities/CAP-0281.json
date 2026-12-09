@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0281",
+  "alias": [
+    "complejidad-esencial-y-accidental"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 7,
+  "nombre": {
+    "es": "Complejidad esencial y accidental"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Los agentes abaratan escribir código, pero decidir qué debe hacer sigue exigiendo pensar."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    65
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "DIS"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

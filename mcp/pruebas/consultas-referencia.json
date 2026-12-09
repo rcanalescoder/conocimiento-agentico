@@ -1,0 +1,21 @@
+{
+  "nota": "Consultas reales que el buscador tiene que responder bien sobre el catálogo del libro. Cada una dice qué identificadores deben salir entre los primeros («entre»), cuál debe ir el primero («primero») o cuáles no deben colarse («sin»). Las de «origen: etapa 2» salen de la sesión guardada del 7 de diciembre de 2026 (docs/videos/video-2/ejercicio/registro).",
+  "consultas": [
+    { "consulta": "protección de datos", "capacidades": { "primero": "CAP-0109", "sin": ["CAP-0035", "CAP-0120"] }, "piezas": { "primero": "S-seguridad" }, "origen": "etapa 2", "porque": "Antes ganaba «Base de datos efímera» por orden de identificador." },
+    { "consulta": "datos personales", "capacidades": { "primero": "CAP-0109" }, "piezas": { "primero": "S-seguridad" }, "origen": "fase 7" },
+    { "consulta": "login", "capacidades": { "entre": ["CAP-0106", "CAP-0108"] }, "piezas": { "entre": ["S-seguridad", "P-052"] }, "origen": "etapa 2", "porque": "Antes no devolvía nada." },
+    { "consulta": "autenticación", "capacidades": { "entre": ["CAP-0106", "CAP-0108"] }, "piezas": { "entre": ["S-seguridad", "P-052"] }, "origen": "etapa 2", "porque": "Antes no devolvía nada." },
+    { "consulta": "inicio de sesión", "capacidades": { "entre": ["CAP-0106", "CAP-0108"], "sin": ["CAP-0135", "CAP-0185"] }, "piezas": { "entre": ["S-seguridad"] }, "origen": "etapa 2", "porque": "No va de las sesiones del agente." },
+    { "consulta": "control de acceso", "capacidades": { "entre": ["CAP-0086", "CAP-0106", "CAP-0108"], "sin": ["CAP-0118", "CAP-0225"] }, "piezas": { "entre": ["S-seguridad"] }, "origen": "etapa 2", "porque": "Antes devolvía «Control de versiones»." },
+    { "consulta": "acceso", "capacidades": { "entre": ["CAP-0086", "CAP-0108"] }, "piezas": { "entre": ["S-seguridad"] }, "origen": "etapa 2", "porque": "Antes casaba con «accesibilidad»." },
+    { "consulta": "roles", "capacidades": { "entre": ["CAP-0086"] }, "piezas": {}, "origen": "etapa 2", "porque": "Antes no devolvía nada." },
+    { "consulta": "autenticación usuarios contraseñas permisos aislamiento datos seguridad", "capacidades": { "entre": ["CAP-0106", "CAP-0108", "CAP-0101"] }, "piezas": { "primero": "S-seguridad", "entre": ["P-052"] }, "origen": "etapa 2", "porque": "La consulta literal que hizo el agente de la ronda B." },
+    { "consulta": "caso de abuso", "capacidades": { "primero": "CAP-0108" }, "piezas": { "primero": "S-seguridad" }, "origen": "etapa 2" },
+    { "consulta": "usuarios y contraseñas", "capacidades": { "primero": "CAP-0101" }, "piezas": { "entre": ["P-038", "P-087"] }, "origen": "etapa 2" },
+    { "consulta": "contraseñas", "capacidades": { "primero": "CAP-0101" }, "piezas": { "entre": ["P-038"] }, "origen": "fase 7" },
+    { "consulta": "permisos", "capacidades": { "entre": ["CAP-0086", "CAP-0278"] }, "piezas": { "entre": ["P-136", "S-seguridad", "P-037"] }, "origen": "fase 8" },
+    { "consulta": "borrar", "capacidades": { "primero": "CAP-0105" }, "piezas": {}, "origen": "fase 7" },
+    { "consulta": "no tocar las pruebas", "capacidades": { "entre": ["CAP-0080", "CAP-0071"] }, "piezas": { "entre": ["P-103"] }, "origen": "fase 8", "porque": "Un primer arreglo las perdía: los sinónimos tienen que seguir casando por prefijo." },
+    { "consulta": "xyzzy", "capacidades": { "vacio": true }, "piezas": { "vacio": true }, "origen": "fase 8", "porque": "Lo que no está tiene que seguir dando vacío: es la señal de hueco." }
+  ]
+}

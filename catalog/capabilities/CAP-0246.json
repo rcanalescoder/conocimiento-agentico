@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0246",
+  "alias": [
+    "notas-con-obsidian"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 38,
+  "nombre": {
+    "es": "Notas con Obsidian"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Permite consultar y relacionar los ficheros sin convertirse en la autoridad del proyecto."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    327
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

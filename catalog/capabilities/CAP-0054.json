@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0054",
+  "alias": [
+    "explorar-y-fijar-regresion"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 29,
+  "nombre": {
+    "es": "Explorar y fijar regresión"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "El agente explora y escribe las pruebas; herramientas clásicas las ejecutan igual en cada cambio."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    89,
+    91
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

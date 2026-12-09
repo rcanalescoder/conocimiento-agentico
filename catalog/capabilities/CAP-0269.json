@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0269",
+  "alias": [
+    "tablas-de-decision"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 61,
+  "nombre": {
+    "es": "Tablas de decisión"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Estándar de tablas de decisión que negocio puede leer y un programa ejecuta."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    131
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ",
+      "PRU"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

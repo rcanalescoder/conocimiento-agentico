@@ -1,0 +1,33 @@
+{
+  "id": "P-012",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Interruptor de emergencia"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones de las piezas que SDD hereda",
+  "version": "2.0",
+  "huella": "sha256:e70d33431e32d39f7e983b3a6a965c6c83630615d4a33e1e91767d9baa8c043b",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:f43ec4716ce163b96c8d16077f9c908c491fa8b3712482eb286e87a064688fe2"
+  },
+  "capacidades": [
+    "CAP-0127"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "103"
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:2c21be022b980b59f285630f204a2bdeef5ee9e2e1d05e1659fc8934644f3c86"
+}

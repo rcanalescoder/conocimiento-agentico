@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0144",
+  "alias": [
+    "autopilot-y-supervised"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 12,
+  "nombre": {
+    "es": "Autopilot y Supervised"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Gradúa cuánta libertad tiene el agente para modificar archivos sin pedir permiso."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    270
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

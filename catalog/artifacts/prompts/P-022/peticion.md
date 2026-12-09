@@ -1,0 +1,1 @@
+Antes de especificar, enumera quién usa el sistema o se relaciona con él (tipos de usuario, administradores, otros sistemas) y comprueba que cada uno tiene sus historias.

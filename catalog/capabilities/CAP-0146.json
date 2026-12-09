@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0146",
+  "alias": [
+    "cadena-de-artefactos"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 14,
+  "nombre": {
+    "es": "Cadena de artefactos"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Deja en el repositorio la secuencia de documentos que alimenta cada paso siguiente."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    260
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}
