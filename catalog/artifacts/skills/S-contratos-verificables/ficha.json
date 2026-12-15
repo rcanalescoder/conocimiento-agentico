@@ -1,0 +1,36 @@
+{
+  "id": "S-contratos-verificables",
+  "alias": [
+    "contratos-verificables"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "contratos-verificables"
+  },
+  "descripcion": {
+    "es": "Escribir precondiciones y poscondiciones para una función que no puede fallar y comprobar que rechazan las implementaciones equivocadas. Usar con un tope o un cálculo con límites cuya regla ya esté ratificada."
+  },
+  "version": "1.1",
+  "huella": "sha256:d5676d89f10d6eb59f3f6ead50b7b596f613f8f280ecde55af32ae269c6acdc9",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:beb026504f00ad07c87f3d476aed8e4784becc3f2e689724b0099438df173231"
+  },
+  "capacidades": [
+    "CAP-0043"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:efa9c1e16b6a5598c9581f4705983b7aff8e14c06a7fa44a2a194faa50747636"
+}

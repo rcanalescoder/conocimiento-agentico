@@ -1,0 +1,1 @@
+Cuando ratifique los deltas, prepara en la rama del cambio un commit candidato con specs/ actualizado, el expediente en la carpeta de archivo, el código y las pruebas. Integra el candidato en la rama principal cuando la CI haya pasado sobre ese mismo commit y tengas autorización para integrarlo. Da por archivado el cambio cuando compruebes que ha llegado a la rama principal.

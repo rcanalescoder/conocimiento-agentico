@@ -1,0 +1,1 @@
+Cuando la conversación se compacte o se resuma, vuelve a leer la constitución y las reglas del proyecto antes de la siguiente edición; no te fíes del resumen para recordar lo prohibido.

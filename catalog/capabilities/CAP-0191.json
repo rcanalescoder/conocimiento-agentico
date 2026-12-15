@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0191",
+  "alias": [
+    "ruta-por-notas-enlazadas"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 59,
+  "nombre": {
+    "es": "Ruta por notas enlazadas"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Guía al agente del CLAUDE.md al requisito y a la prueba que lo protege."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    317
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,36 @@
+{
+  "id": "S-modelo-dominio",
+  "alias": [
+    "modelo-dominio"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "modelo-dominio"
+  },
+  "descripcion": {
+    "es": "Proponer el modelo de dominio o las reglas de cálculo de una parte que deba dar siempre el mismo resultado (entidades, tarifas, comisiones, límites) y separar lo que cabe en ellos del comportamiento que se escribe aparte. Usar antes de planificar un cambio en esa parte."
+  },
+  "version": "1.1",
+  "huella": "sha256:ba85c11b19eba4db56d4babd2777a397aea3c171e1ef899a3f2d58a3ac83f95b",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:b468a69364e54d364558de7eeb89b0d338398fb5c15fa34278ec46c24337a546"
+  },
+  "capacidades": [
+    "CAP-0020"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:8f30a63c95c2478da21251d43904f8bfaf6f72eb270b66edb5f64e89d353381d"
+}

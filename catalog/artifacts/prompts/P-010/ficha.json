@@ -1,0 +1,33 @@
+{
+  "id": "P-010",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Modelo de dominio"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones de las piezas que SDD hereda",
+  "version": "2.0",
+  "huella": "sha256:f2bf8ad1a4c24da971cd4ef20c2bb7d3c009b502747fd0c9d966a2e3b4f62253",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:dece7d83dfb11bf7166771587aca4c6111b8afb0407cbaa0f1387b1950399dc9"
+  },
+  "capacidades": [
+    "CAP-0020"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "75"
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:9e26e29ff868c6de68fba359d907ec91267512bbe234bb0a2d486c4e7188c38c"
+}

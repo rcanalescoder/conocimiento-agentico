@@ -1,0 +1,18 @@
+{
+  "id": "coste-y-aprendizaje",
+  "orden": 10,
+  "grupo": "proyecto",
+  "color": "#9a5a2e",
+  "nombre": {
+    "es": "Coste y aprendizaje",
+    "en": "Cost and learning"
+  },
+  "pregunta": {
+    "es": "¿Cuánto te cuesta, y aprendes algo de cada tanda?",
+    "en": "What does it cost, and do you learn from each round?"
+  },
+  "lema": {
+    "es": "Salidas recortadas y un repaso al cerrar cada tanda.",
+    "en": "Trimmed outputs and a review when each round closes."
+  }
+}

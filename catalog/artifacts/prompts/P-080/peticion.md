@@ -1,0 +1,1 @@
+Pasa el análisis estático de seguridad y el escaneo de dependencias en cada pull request. Aplica la política acordada de gravedad y excepciones, identifica la base y su fecha y registra la revisión de posibles falsos positivos. Un hallazgo que esa política considere bloqueante detiene la integración igual que una prueba en rojo.

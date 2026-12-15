@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0151",
+  "alias": [
+    "conectar-herramientas-al-empezar"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 19,
+  "nombre": {
+    "es": "Conectar herramientas al empezar"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Conectar MCP al inicio y solo para leer, porque una herramienta nueva rehace la caché."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    243
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

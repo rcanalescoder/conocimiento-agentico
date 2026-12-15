@@ -1,0 +1,35 @@
+{
+  "id": "CAP-0067",
+  "alias": [
+    "pruebas-de-regresion"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 42,
+  "nombre": {
+    "es": "Pruebas de regresión"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Repiten en cada cambio las comprobaciones ya aceptadas para avisar si se ha roto algo que antes funcionaba.",
+    "en": "They rerun, on every change, the checks already accepted to warn if something that used to work has broken."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    24,
+    88,
+    90,
+    344
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU",
+      "MAN"
+    ],
+    "iso25010": [
+      "FIA"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,18 @@
+{
+ "repos-mapa-ancho": [
+  960,
+  1034
+ ],
+ "repos-mapa-estrecho": [
+  600,
+  2234
+ ],
+ "repos-camino-ancho": [
+  960,
+  820
+ ],
+ "repos-camino-estrecho": [
+  600,
+  1975
+ ]
+}

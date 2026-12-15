@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0318",
+  "alias": [
+    "modelo-de-modelos"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 11,
+  "nombre": {
+    "es": "Modelo de modelos"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Define qué se puede escribir en un modelo; lo que no cabe, no se genera."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    128
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MOD"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

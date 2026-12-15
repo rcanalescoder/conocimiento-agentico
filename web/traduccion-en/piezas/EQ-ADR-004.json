@@ -1,0 +1,6 @@
+{
+  "id": "EQ-ADR-004",
+  "titulo": "Layered structure with tests in each layer",
+  "descripcion": "Three layers with dependencies in one direction only (input, business rules and data), each with its own tests.",
+  "aplicabilidad": "Every company service with business rules. One-off scripts are excluded."
+}

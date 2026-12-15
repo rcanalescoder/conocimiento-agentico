@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0213",
+  "alias": [
+    "agente-codex"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 5,
+  "nombre": {
+    "es": "Agente Codex"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Runtime de OpenAI con bucle, herramientas y controles, parecido a Claude Code."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    223
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

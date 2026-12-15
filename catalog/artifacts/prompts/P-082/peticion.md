@@ -1,0 +1,1 @@
+Busca los CLAUDE.md y CLAUDE.local.md de esta carpeta y de todas las superiores hasta la raíz, además de ~/.claude/CLAUDE.md y del que pueda haber instalado la organización. Dime la ruta de cada uno y, en una frase, qué te pide. Señala los que no son de este proyecto y las instrucciones que choquen con el CLAUDE.md del repositorio. No modifiques ninguno.

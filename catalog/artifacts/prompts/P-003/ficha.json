@@ -1,0 +1,32 @@
+{
+  "id": "P-003",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Cruces con las reglas que ya existen"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones para trabajar con proyectos que ya existen",
+  "version": "1.1",
+  "huella": "sha256:dcd54684cd372d7a2962b153bf32d9635486dac14baa36e727b4b467f80e0666",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:cdd3dd30edf2187831c2e53f93ade5c5b4d92a71e885a8a0d75f34bf9e6d608b"
+  },
+  "capacidades": [
+    "CAP-0131"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "361"
+  },
+  "estado": "publicado-en-el-libro"
+}

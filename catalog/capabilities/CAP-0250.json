@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0250",
+  "alias": [
+    "orden-diff"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 42,
+  "nombre": {
+    "es": "Orden diff"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Muestra los cambios del árbol de trabajo antes de confirmarlos."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    240
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

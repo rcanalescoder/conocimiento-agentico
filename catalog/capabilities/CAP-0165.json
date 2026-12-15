@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0165",
+  "alias": [
+    "higiene-del-contexto"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 33,
+  "nombre": {
+    "es": "Higiene del contexto"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    210,
+    211,
+    375,
+    377,
+    450
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

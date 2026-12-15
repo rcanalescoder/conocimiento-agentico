@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0109",
+  "alias": [
+    "datos-sensibles-al-generar"
+  ],
+  "dimension": "seguridad",
+  "orden": 9,
+  "nombre": {
+    "es": "Datos sensibles al generar"
+  },
+  "tipo": "control",
+  "que": {
+    "es": "Comprueba que la salida generada respeta lo marcado como sensible en el modelo."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    432,
+    441
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SEG"
+    ],
+    "iso25010": [
+      "SEG"
+    ],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

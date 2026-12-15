@@ -1,0 +1,29 @@
+{
+  "id": "P-133",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "No tocar lo generado"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de otras propuestas",
+  "version": "1.0",
+  "huella": "sha256:e2dfbbbfd220ce01a3ddffd471548aaa11b3d848fbaa6f2399273bd52fab118a",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0100"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "382"
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0320",
+  "alias": [
+    "metodos-formales"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 13,
+  "nombre": {
+    "es": "Métodos formales"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Buscan errores sin ejecutar el programa, analizando descripciones con significado matemático: demuestran propiedades, exploran estados o buscan contraejemplos.",
+    "en": "They look for errors without running the program, analysing mathematically defined descriptions: they prove properties, explore states or search for counterexamples."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    109,
+    110
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MOD"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

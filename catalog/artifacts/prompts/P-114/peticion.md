@@ -1,0 +1,1 @@
+Cuando apruebe requirements.md, design.md o tasks.md, guarda en el repositorio quién lo aprobó, la fecha y el commit del documento. Si después lo modificas, avísame de que esa aprobación ya no vale.

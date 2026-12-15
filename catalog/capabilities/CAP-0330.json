@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0330",
+  "alias": [
+    "enlace-a-otro-proyecto"
+  ],
+  "dimension": "conocimiento-entre-proyectos",
+  "orden": 1,
+  "nombre": {
+    "es": "Enlace a otro proyecto"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Muestra notas de otro repositorio sin copiarlas; no se versiona y conviene solo lectura."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    333
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

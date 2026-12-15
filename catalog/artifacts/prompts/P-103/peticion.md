@@ -1,0 +1,1 @@
+Revisa spec.md, plan.md y tasks.md sin modificar ningún fichero. Dime qué requisito no tiene tarea, qué tarea no corresponde a ningún requisito, qué término se usa con dos significados y qué contradice la constitución, ordenado por gravedad.

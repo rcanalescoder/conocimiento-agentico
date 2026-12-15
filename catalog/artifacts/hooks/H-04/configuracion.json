@@ -1,0 +1,5 @@
+{
+  "evento": "Stop",
+  "matcher": "",
+  "orden": ".claude/hooks/pendientes.sh"
+}

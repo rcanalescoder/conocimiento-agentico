@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0205",
+  "alias": [
+    "contrastar-con-tu-ia"
+  ],
+  "dimension": "coste-y-aprendizaje",
+  "orden": 9,
+  "nombre": {
+    "es": "Contrastar con tu IA"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Quien usa la IA para entender conceptos aprende más que quien copia el código."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    205
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRA"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

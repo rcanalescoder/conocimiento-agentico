@@ -1,0 +1,1 @@
+Regenera la salida desde su fuente y compárala con la versionada. Si no coinciden, falla, muestra la diferencia e investiga si cambiaron la salida, las fuentes, el generador o el entorno.

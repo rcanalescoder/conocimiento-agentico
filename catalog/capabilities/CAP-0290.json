@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0290",
+  "alias": [
+    "guias-y-sensores"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 16,
+  "nombre": {
+    "es": "Guías y sensores"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Diseñar lo que rodea al modelo: instrucciones que lo orientan y comprobaciones que revisan su trabajo."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    21,
+    218,
+    357
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0149",
+  "alias": [
+    "capas-del-agente"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 17,
+  "nombre": {
+    "es": "Capas del agente"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Separar lo que pone la herramienta de lo que pone el entorno del agente."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    216,
+    303
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "FCO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

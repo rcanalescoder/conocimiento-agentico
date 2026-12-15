@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0186",
+  "alias": [
+    "reparto-agente-persona-programa"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 54,
+  "nombre": {
+    "es": "Reparto agente, persona, programa"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Aclara qué propone el agente, qué ratifica la persona y qué comprueba el programa."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    340
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

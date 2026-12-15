@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0170",
+  "alias": [
+    "limite-del-hook"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 38,
+  "nombre": {
+    "es": "Límite del hook"
+  },
+  "tipo": "control",
+  "que": {
+    "es": "El hook solo ve Edit y Write, así que la CI repite la regla sobre el commit."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    467
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

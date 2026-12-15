@@ -1,0 +1,5 @@
+{
+  "id": "S-resumen-cambios",
+  "descripcion": "Summarises uncommitted changes and flags risks. Use when reviewing the diff.",
+  "titulo": "summarise-changes"
+}

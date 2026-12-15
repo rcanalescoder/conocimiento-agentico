@@ -1,0 +1,37 @@
+{
+  "id": "CAP-0007",
+  "alias": [
+    "vocabulario-comun"
+  ],
+  "dimension": "que-se-pide",
+  "orden": 7,
+  "nombre": {
+    "es": "Vocabulario común"
+  },
+  "tipo": "concepto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    39,
+    51,
+    57,
+    73,
+    117,
+    120,
+    355,
+    367,
+    437
+  ],
+  "arranque": [
+    10
+  ],
+  "marcos": {
+    "swebok": [
+      "REQ",
+      "MOD"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

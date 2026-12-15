@@ -1,0 +1,38 @@
+{
+  "id": "CAP-0026",
+  "alias": [
+    "casos-limite"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 1,
+  "nombre": {
+    "es": "Casos límite"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    83,
+    84,
+    85,
+    97,
+    121,
+    246,
+    368,
+    396,
+    453,
+    460
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [
+      "FUN",
+      "FIA"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

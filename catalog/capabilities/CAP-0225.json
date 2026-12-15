@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0225",
+  "alias": [
+    "control-con-git"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 17,
+  "nombre": {
+    "es": "Control con Git"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Sistema de control de versiones para guardar, comparar y recuperar estados del proyecto."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    142,
+    143,
+    150
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

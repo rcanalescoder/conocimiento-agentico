@@ -1,0 +1,30 @@
+{
+  "id": "P-004",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Capacidades que se repiten"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones para trabajar con proyectos que ya existen",
+  "version": "1.0",
+  "huella": "sha256:234929ac14a534d3cdb4810cdb49d2fee38f25e24cc773a6aa6b3c11de962c89",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0138",
+    "CAP-0148"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "361"
+  },
+  "estado": "publicado-en-el-libro"
+}

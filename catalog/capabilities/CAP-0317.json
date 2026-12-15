@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0317",
+  "alias": [
+    "limites-de-los-generadores"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 10,
+  "nombre": {
+    "es": "Límites de los generadores"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Aclara que generan estructura, no la lógica específica como la multibola."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    299
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MOD",
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "CAP-0009",
+  "alias": [
+    "decisiones-abiertas"
+  ],
+  "dimension": "que-se-pide",
+  "orden": 9,
+  "nombre": {
+    "es": "Decisiones abiertas"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Lo que nadie ha decidido todavía de una funcionalidad: se enumera antes de construir para que lo decida una persona y no el agente al escribir el código.",
+    "en": "What nobody has decided yet about a feature: it is listed before building so a person decides it, not the agent while writing the code."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    56,
+    63,
+    251,
+    339,
+    424,
+    437
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ",
+      "ARQ"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

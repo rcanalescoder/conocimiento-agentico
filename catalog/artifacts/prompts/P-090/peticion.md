@@ -1,0 +1,1 @@
+Cuando ejecutes las pruebas o el build, no traigas la salida completa a la conversación; quédate con los fallos y las líneas que los explican. Si la tarea se alarga y arrastras salidas que ya no sirven, avísame para compactar o para seguir en una sesión nueva desde el fichero de relevo.

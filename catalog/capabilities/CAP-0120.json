@@ -1,0 +1,34 @@
+{
+  "id": "CAP-0120",
+  "alias": [
+    "migracion-de-datos"
+  ],
+  "dimension": "integrar-y-entregar",
+  "orden": 10,
+  "nombre": {
+    "es": "Migración de datos"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Antes de una transformación destructiva de datos se acuerdan compatibilidad y vuelta atrás."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    167,
+    168,
+    407,
+    427
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MAN",
+      "OPE"
+    ],
+    "iso25010": [
+      "FIA"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

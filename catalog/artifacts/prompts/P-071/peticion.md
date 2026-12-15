@@ -1,0 +1,1 @@
+Antes de dar por buena una prueba nueva, cambia a mano en el código el valor que vigila (por ejemplo, sube en una unidad el límite que comprueba), ejecútala, confirma que falla y deshaz el cambio.

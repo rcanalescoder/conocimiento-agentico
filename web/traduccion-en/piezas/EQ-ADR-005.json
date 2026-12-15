@@ -1,0 +1,5 @@
+{
+  "id": "EQ-ADR-005",
+  "descripcion": "The agent wrote the application in JavaScript, with no framework or libraries, and ran it with Node.",
+  "aplicabilidad": "Only the example expense-receipt application, in its version before stage 3. It serves as a model for recording what an agent decided without anyone asking it to."
+}

@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0169",
+  "alias": [
+    "hook-del-agente"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 37,
+  "nombre": {
+    "es": "Hook del agente"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Repiten controles al editar, pero solo la política de integración los convierte en obligatorios."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    36,
+    37,
+    278,
+    424,
+    464
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

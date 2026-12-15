@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0066",
+  "alias": [
+    "prueba-de-humo"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 41,
+  "nombre": {
+    "es": "Prueba de humo"
+  },
+  "tipo": "control",
+  "que": {
+    "es": "Ejercita las funciones esenciales tras desplegar; si falla, se vuelve atrás."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    157
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [
+      "FIA"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

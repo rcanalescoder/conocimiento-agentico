@@ -1,0 +1,38 @@
+{
+  "id": "PR-0008",
+  "fecha": "2026-12-08",
+  "estado": "aprobada",
+  "proponente": "Agente del administrador (Claude), por encargo del hilo coordinador",
+  "iteracion": "Etapa 5: los programadores mejoran el catálogo",
+  "sesion": "docs/videos/video-5/ejercicio/RESUMEN.md («Lo que enseña», puntos 2 y 5); docs/videos/video-5/ejercicio/registro/elena/002-respuesta.md, 003-respuesta.md y 009-respuesta.md",
+  "que": {
+    "es": "EQ-S-incorporar-cambio 1.1: trae dentro la plantilla del requisito (docs/plantillas/requisito.md), copiada tal cual del libro (apéndice C.4, pág. 454), y añade un paso 11: al cerrar, si se ha usado una pieza adaptada que ya ha funcionado en trabajo real, comprueba si el MCP tiene buzón (--buzon) y, si lo tiene, pregunta al usuario si se manda al equipo con propose."
+  },
+  "motivo": {
+    "es": "Dos huecos de la etapa 5. La skill exige docs/plantillas/requisito.md, que el catálogo no entrega, y el agente de Elena no pudo incorporar el cambio (registro 003). Y el agente no ofreció por su cuenta mandar al equipo la skill que había adaptado: solo lo hizo cuando se le preguntó (registro 009); la instrucción general de AGENTS.md no bastó."
+  },
+  "evidencia": [
+    "RESUMEN.md de la etapa 5, punto 5 (las plantillas) y punto 2 («Mejora candidata: que S-incorporar-cambio pida, al cerrar, preguntar si la pieza adaptada se manda al equipo»).",
+    "registro/elena/003-respuesta.md: «S-incorporar-cambio v1.1 exige crear la ficha de cada requisito añadido con docs/plantillas/requisito.md… Esa plantilla sigue ausente».",
+    "registro/elena/009-respuesta.md: el agente propone la mejora solo después de la pregunta «¿Y la skill que adaptamos?».",
+    "La plantilla es la del libro, apéndice C.4, página 454 del Word de producción (SDD-castellano-1.0-produccion.docx), sin cambiar un carácter.",
+    "Autorización de Roberto Canales Mora, transmitida por el hilo coordinador el 8 dic 2026 (bitácora docs/bitacora/fase-9), para preparar, aprobar en su nombre, sellar y publicar estas correcciones: «No me esperes, tomas las decisiones más razonables y tira» y «Corrige todo y termina»."
+  ],
+  "comparacion": {
+    "es": "Sustituye a EQ-S-incorporar-cambio 1.0 (misma pieza, mismo identificador). De los pasos 0 a 10 solo cambia lo que toca a la plantilla (pasos 0, 4 y 5, con los campos ratified_by y ratified_at); el paso 11 es nuevo."
+  },
+  "limites": {
+    "es": "No se ha medido: ningún agente ha usado todavía esta versión. El paso 11 depende de que el agente pueda ver cómo está registrado el servidor MCP; si no puede, avisa de que hay una adaptación que podría mandarse y no ofrece el envío. Los proyectos que tienen fijada la 1.0 la verán en novedades."
+  },
+  "sustituye": true,
+  "decision": {
+    "tipo": "aprobada",
+    "por": "Roberto Canales Mora",
+    "fecha": "2026-12-08",
+    "revision": "sha256:2c07597df0ede57e661a79bc3746c5aeb299cc9d252a8ea437284e3289fac78d",
+    "version": "0.10.0",
+    "huellas": {
+      "EQ-S-incorporar-cambio": "sha256:531b689a1f1f4072ddd25f78789f9849c09254b776371cf1a5d0ba843f1a0dd0"
+    }
+  }
+}

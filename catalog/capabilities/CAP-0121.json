@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0121",
+  "alias": [
+    "plantilla-de-pull-request"
+  ],
+  "dimension": "integrar-y-entregar",
+  "orden": 11,
+  "nombre": {
+    "es": "Plantilla de pull request"
+  },
+  "tipo": "artefacto",
+  "que": {
+    "es": "Texto base de cada pull request que pide enumerar lo que ninguna prueba comprueba y adjuntar una captura o grabación corta.",
+    "en": "Base text for each pull request asking the author to list what no test checks and attach a screenshot or short recording."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    144,
+    191,
+    485
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM",
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

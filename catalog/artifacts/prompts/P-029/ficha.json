@@ -1,0 +1,32 @@
+{
+  "id": "P-029",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Casos límite"
+  },
+  "descripcion": null,
+  "grupo": "Lo que podemos montar con Claude Code",
+  "version": "2.0",
+  "huella": "sha256:b44d8e93fd5b60b9e9c3a8c02401187e980c45dbcc134b745a260b83f66cea37",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:96a3e69af15af14c15436baa1c97a3cf5963e5e10162d173ce6b3eb39b89c2cf"
+  },
+  "capacidades": [
+    "CAP-0026"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "121"
+  },
+  "estado": "publicado-en-el-libro"
+}

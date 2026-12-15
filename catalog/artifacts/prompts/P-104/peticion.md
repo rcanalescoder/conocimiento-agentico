@@ -1,0 +1,1 @@
+No modifiques la especificación aprobada. Escribe el cambio en un fichero aparte de la carpeta de propuestas, con los requisitos que añade, cambia o elimina, y espera a que lo ratifique antes de llevarlo a la especificación.

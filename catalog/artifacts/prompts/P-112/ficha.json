@@ -1,0 +1,35 @@
+{
+  "id": "P-112",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Propiedades a partir de los requisitos"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de lo visto en Kiro",
+  "version": "2.0",
+  "huella": "sha256:9249d34daf95ed1b2c381a69ca9faf246c573da2ae2090ac5e5e35324218a177",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:cddbebda2c97b128b71cacb8f0f11c206eb4922870997df86ac91479bcf45bb9"
+  },
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0031"
+  ],
+  "motivoPropuesta": {
+    "es": "Pide una propiedad y su prueba basada en propiedades por cada requisito."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

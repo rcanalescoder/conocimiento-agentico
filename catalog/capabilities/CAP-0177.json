@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0177",
+  "alias": [
+    "pedir-el-script"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 45,
+  "nombre": {
+    "es": "Pedir el script"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "El agente escribe el script desde su descripción y se prueba con casos que lo hagan fallar."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    483
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

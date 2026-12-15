@@ -1,0 +1,41 @@
+{
+  "id": "EQ-ADR-003",
+  "alias": [],
+  "tipo": "adr",
+  "papel": null,
+  "titulo": {
+    "es": "Identidad: acceso con credenciales corporativas"
+  },
+  "descripcion": {
+    "es": "La entrada es por OpenID Connect contra el proveedor de identidad de la empresa; ninguna aplicación guarda contraseñas ni da altas de cuentas."
+  },
+  "grupo": null,
+  "version": "1.1",
+  "huella": "sha256:2e350c2100d49761226aaff653657ddc49e6e377062ebbdfd3e25948d70aacfa",
+  "archivo": "adr.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:001fbd20ea89de7546fc0ee011a14849dfcc9ab0d36e1db8e37e502766b63a20"
+  },
+  "capacidades": [
+    "CAP-0106"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Toda aplicación con personas que entran en ella. Los servicios que solo hablan con otros servicios quedan fuera de este ADR."
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "equipo",
+    "iteracion": "Etapa 5: los programadores mejoran el catálogo"
+  },
+  "estado": "propuesta",
+  "ambito": "empresa",
+  "decision": {
+    "estado": "vigente",
+    "sustituidaPor": null,
+    "excepcionDe": null,
+    "excepcion": null
+  },
+  "desde": null
+}

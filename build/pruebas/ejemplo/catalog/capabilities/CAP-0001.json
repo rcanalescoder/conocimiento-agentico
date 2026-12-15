@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0001",
+  "alias": [
+    "cap-1"
+  ],
+  "dimension": "alfa",
+  "orden": 1,
+  "nombre": {
+    "es": "Primera"
+  },
+  "tipo": "concepto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    11
+  ],
+  "arranque": [
+    1
+  ],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

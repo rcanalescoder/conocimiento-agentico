@@ -1,0 +1,32 @@
+{
+  "id": "P-061",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Documentación para personas (Gao y Chen; Balepur et al.)"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones que añaden los estudios recientes",
+  "version": "2.0",
+  "huella": "sha256:e7d2c55f7b1ff9b3cefc949f770e0e335a126b2dfef262c83d0919722ccd223a",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:60aa64f592b61bb52cef28f2f5831dc4e0e89236ec58f7d112532e270abfa06d"
+  },
+  "capacidades": [
+    "CAP-0125"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "376"
+  },
+  "estado": "publicado-en-el-libro"
+}

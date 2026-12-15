@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0224",
+  "alias": [
+    "contratos-con-pact"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 16,
+  "nombre": {
+    "es": "Contratos con Pact"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Cada servicio consumidor fija lo mínimo que el proveedor debe cumplir en la CI."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    105,
+    106
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [
+      "COM"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

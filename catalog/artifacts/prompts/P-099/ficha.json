@@ -1,0 +1,33 @@
+{
+  "id": "P-099",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Prueba de portabilidad"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones para preparar la portabilidad",
+  "version": "2.0",
+  "huella": "sha256:9895c37d5fb0469e84952dfdba90af18ce995f8e31a3ba44d122205972cd3d35",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:feb2d2b711bec8e6b80c74d551d97834ef4b25189d24f43cf6dbb0270cef6953"
+  },
+  "capacidades": [
+    "CAP-0133",
+    "CAP-0258"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "382"
+  },
+  "estado": "publicado-en-el-libro"
+}

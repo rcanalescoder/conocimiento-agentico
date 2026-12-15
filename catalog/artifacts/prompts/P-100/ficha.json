@@ -1,0 +1,35 @@
+{
+  "id": "P-100",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Especificar sin decidir la tecnología"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones para preparar la portabilidad",
+  "version": "2.0",
+  "huella": "sha256:78cdd35a4ede03ab59d86eb867e7fb9e9670de5da84010acf9ef6c0874e92b56",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:2151508e2b8831b4d5634d56bd01685786f0604a0dfccd6e6207e1a969f7db50"
+  },
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0009"
+  ],
+  "motivoPropuesta": {
+    "es": "Describe qué necesita el usuario sin decidir la tecnología y deja marcado como [NECESITA ACLARACIÓN] lo que no está decidido."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "P-074",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Vigilancia del inventario"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones del espectro y para proteger lo ratificado",
+  "version": "2.0",
+  "huella": "sha256:e74efbc0e474408cee621abfeb3401137c1f5a4adb025f80397ead77004096be",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:2f916c04c23a847e680a627026a589c5571a17fae38f94a556315d5582e23da8"
+  },
+  "capacidades": [
+    "CAP-0104"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "373"
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0242",
+  "alias": [
+    "limites-de-config-yaml"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 34,
+  "nombre": {
+    "es": "Límites de config.yaml"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Orienta la redacción de documentos pero no concede permisos ni protege rutas."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    292
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

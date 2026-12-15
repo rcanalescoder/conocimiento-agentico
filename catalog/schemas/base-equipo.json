@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Base de la capa del equipo",
+  "type": "object",
+  "required": [
+    "base",
+    "equipo"
+  ],
+  "properties": {
+    "base": {
+      "type": "object",
+      "required": [
+        "id",
+        "version",
+        "huella"
+      ],
+      "properties": {
+        "id": {
+          "enum": [
+            "general"
+          ]
+        },
+        "version": {
+          "type": "string",
+          "pattern": "^\\d+\\.\\d+\\.\\d+$"
+        },
+        "huella": {
+          "$ref": "#/$defs/huella"
+        }
+      }
+    },
+    "equipo": {
+      "type": "object",
+      "required": [
+        "nombre",
+        "version",
+        "fecha",
+        "aprobadores"
+      ],
+      "properties": {
+        "nombre": {
+          "$ref": "#/$defs/texto"
+        },
+        "version": {
+          "type": "string"
+        },
+        "fecha": {
+          "type": "string"
+        },
+        "aprobadores": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "aprobadoresEmpresa": {
+          "description": "Opcional. Quién puede aprobar un ADR de ámbito empresa o una excepción a uno. Si falta, vale la lista «aprobadores».",
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "texto": {
+      "type": "object",
+      "required": [
+        "es"
+      ],
+      "properties": {
+        "es": {
+          "type": "string",
+          "minLength": 1
+        },
+        "en": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "huella": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}$"
+    }
+  }
+}

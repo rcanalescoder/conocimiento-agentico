@@ -1,0 +1,36 @@
+{
+  "id": "S-calidad",
+  "alias": [
+    "calidad"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "calidad"
+  },
+  "descripcion": {
+    "es": "Revisar qué requisitos de calidad necesita una funcionalidad con el vocabulario de ISO/IEC 25010 y marcar los que no apliquen. Usar cuando los requisitos funcionales del cambio estén redactados."
+  },
+  "version": "2.0",
+  "huella": "sha256:0f9bc8372add19cb478c64c19713b11aaafe30480ae78c9204d3fa1efb94a151",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:f3597fc2db463585d42538ef7c9177ffa037e0a0e5ea0c4c05edce7ceee478d7"
+  },
+  "capacidades": [
+    "CAP-0044"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:6efcaee43cf29b2f282a395aa1b7948ccf39a00e153720431c0b0c86f64fd84d"
+}

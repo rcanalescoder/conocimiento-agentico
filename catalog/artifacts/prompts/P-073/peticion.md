@@ -1,0 +1,1 @@
+Si crees que una regla protegida debe cambiar, no toques su prueba. Propón el cambio en la especificación con el motivo y espera la ratificación; después actualiza la especificación y el valor esperado en el mismo commit.

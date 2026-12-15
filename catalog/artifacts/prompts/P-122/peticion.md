@@ -1,0 +1,1 @@
+Si el cambio depende de otra propuesta o de un ADR, enlázalos desde proposal.md y avísame si alguno ha cambiado desde que se escribió.

@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0274",
+  "alias": [
+    "config-yaml-de-openspec"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 66,
+  "nombre": {
+    "es": "config.yaml de OpenSpec"
+  },
+  "tipo": "artefacto",
+  "que": {
+    "es": "Declara contexto común y reglas que recibirá el asistente al preparar documentos."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    284
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

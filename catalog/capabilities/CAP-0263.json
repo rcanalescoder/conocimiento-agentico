@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0263",
+  "alias": [
+    "runner-autoalojado"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 55,
+  "nombre": {
+    "es": "Runner autoalojado"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Ejecuta los pasos de GitHub Actions en tu máquina sin gastar minutos."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    163
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "OPE"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

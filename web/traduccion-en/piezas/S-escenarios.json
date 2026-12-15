@@ -1,0 +1,5 @@
+{
+  "id": "S-escenarios",
+  "descripcion": "Propose scenarios with Given, When and Then for each rule in a change and note the questions that the specification does not answer. Use when the requirements have been written and before preparing the edge cases.",
+  "titulo": "scenarios"
+}

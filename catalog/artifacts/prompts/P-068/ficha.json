@@ -1,0 +1,33 @@
+{
+  "id": "P-068",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Política de integración"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones del espectro y para proteger lo ratificado",
+  "version": "2.0",
+  "huella": "sha256:0dcd31c7b5978f32f8ba2af9eadd31d41d2b2234233adf0063ca014a60a6018d",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:cd97fa133fcfd0f8099b9d7c4fa58c94f05ce99a7b5079cf01cc3262082ea2b7"
+  },
+  "capacidades": [
+    "CAP-0122"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "186"
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:2774d96337a8b12ab7ad957c6d797c6463b9e7b8c275f3d47f1df9884ac885bd"
+}

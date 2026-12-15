@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0254",
+  "alias": [
+    "orden-plan"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 46,
+  "nombre": {
+    "es": "Orden plan"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Entra en modo de planificación donde el agente lee y propone sin editar."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    238
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "GES"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

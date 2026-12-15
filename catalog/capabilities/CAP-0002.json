@@ -1,0 +1,38 @@
+{
+  "id": "CAP-0002",
+  "alias": [
+    "preguntar-antes-de-construir"
+  ],
+  "dimension": "que-se-pide",
+  "orden": 2,
+  "nombre": {
+    "es": "Preguntar antes de construir"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    39,
+    93,
+    94,
+    196,
+    245,
+    255,
+    259,
+    389,
+    452
+  ],
+  "arranque": [
+    9
+  ],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

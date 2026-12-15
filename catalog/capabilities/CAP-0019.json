@@ -1,0 +1,37 @@
+{
+  "id": "CAP-0019",
+  "alias": [
+    "fronteras-entre-modulos"
+  ],
+  "dimension": "como-se-organiza",
+  "orden": 6,
+  "nombre": {
+    "es": "Fronteras entre módulos"
+  },
+  "tipo": "concepto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    103,
+    105,
+    106,
+    121,
+    139,
+    191,
+    369,
+    374,
+    477
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "ARQ",
+      "DIS"
+    ],
+    "iso25010": [
+      "MAN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

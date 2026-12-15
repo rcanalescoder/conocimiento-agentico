@@ -1,0 +1,33 @@
+{
+  "id": "P-015",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Mutantes a partir de las reglas"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones de las piezas que SDD hereda",
+  "version": "2.0",
+  "huella": "sha256:881962f61cbb64980cb5e7c86d882480beb3c1840db51bde0cc9335911a563e5",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:ae1ed82057b7d328b1c905890afff93cf6f2ca9dc469e983b6d6e20ea0755770"
+  },
+  "capacidades": [
+    "CAP-0028"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "110"
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:d792fee70d94748530fc448a75531e6864db5fb6ec7f8c151403605255ea80da"
+}

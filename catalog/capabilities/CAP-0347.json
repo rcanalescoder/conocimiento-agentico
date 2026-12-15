@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0347",
+  "alias": [
+    "vault-personal-agregado"
+  ],
+  "dimension": "conocimiento-entre-proyectos",
+  "orden": 18,
+  "nombre": {
+    "es": "Vault personal agregado"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Permite navegar varios proyectos sin definir su estado canónico ni intervenir en la CI."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    327
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

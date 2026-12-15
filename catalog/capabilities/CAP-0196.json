@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0196",
+  "alias": [
+    "varias-personas-un-cambio"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 64,
+  "nombre": {
+    "es": "Varias personas, un cambio"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Comparten expediente, cada uno trabaja en su rama y solo quien coordina actualiza el relevo común."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    476
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM",
+      "GES"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

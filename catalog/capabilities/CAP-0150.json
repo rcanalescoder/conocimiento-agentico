@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0150",
+  "alias": [
+    "cierre-con-goal"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 18,
+  "nombre": {
+    "es": "Cierre con goal"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Reservar /goal para el final, para comprobar el cierre; si se lanza antes de las etapas, el agente se salta las revisiones intermedias.",
+    "en": "Keep /goal for the end, to check the work is closed out; launched before the stages, the agent skips the intermediate reviews."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    51,
+    248
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "GES"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

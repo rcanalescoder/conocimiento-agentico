@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0327",
+  "alias": [
+    "spike-descartable"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 20,
+  "nombre": {
+    "es": "Spike descartable"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Explorar en una rama desechable cuando aún no sabes qué quieres, sin integrarla nunca tal cual."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    182
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MOD"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

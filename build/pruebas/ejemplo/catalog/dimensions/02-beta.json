@@ -1,0 +1,18 @@
+{
+  "id": "beta",
+  "orden": 2,
+  "grupo": "oficio",
+  "color": "#6a4fc9",
+  "nombre": {
+    "es": "Beta",
+    "en": "Beta"
+  },
+  "pregunta": {
+    "es": "¿Beta?",
+    "en": "Beta?"
+  },
+  "lema": {
+    "es": "Lema beta",
+    "en": "Beta motto"
+  }
+}

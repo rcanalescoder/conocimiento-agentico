@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0221",
+  "alias": [
+    "contenedores-docker"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 13,
+  "nombre": {
+    "es": "Contenedores Docker"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Crea contenedores: entornos aislados que ejecutan los programas de una imagen."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    164
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "OPE"
+    ],
+    "iso25010": [
+      "FLE"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0112",
+  "alias": [
+    "especificacion-y-codigo-juntos"
+  ],
+  "dimension": "integrar-y-entregar",
+  "orden": 2,
+  "nombre": {
+    "es": "Especificación y código juntos"
+  },
+  "tipo": "control",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    194,
+    427,
+    449,
+    477
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM"
+    ],
+    "iso25010": [
+      "MAN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

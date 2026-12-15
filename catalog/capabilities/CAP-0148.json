@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0148",
+  "alias": [
+    "capacidades-que-se-repiten"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 16,
+  "nombre": {
+    "es": "Capacidades que se repiten"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    49,
+    361,
+    417,
+    418
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

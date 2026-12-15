@@ -1,0 +1,5 @@
+{
+  "id": "EQ-ADR-008",
+  "descripcion": "The agent wrote the server in a single file: HTTP routes, permissions, rules and database queries, all together.",
+  "aplicabilidad": "Only the example expense-receipt application, in its version before stage 3. It serves as a model for recording what an agent decided without anyone asking it to."
+}

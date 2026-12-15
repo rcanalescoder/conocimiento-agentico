@@ -1,0 +1,5 @@
+{
+  "id": "S-entregar",
+  "descripcion": "Prepare the release of a version and write down which commit is released, which changes it includes, with which artefact and how to roll back to the previous one. Use when the changes have been merged into the main branch and someone wants to release a version.",
+  "titulo": "release"
+}

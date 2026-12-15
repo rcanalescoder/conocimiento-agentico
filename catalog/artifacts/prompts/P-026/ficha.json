@@ -1,0 +1,32 @@
+{
+  "id": "P-026",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Categorías de requisitos"
+  },
+  "descripcion": null,
+  "grupo": "Lo que podemos montar con Claude Code",
+  "version": "2.0",
+  "huella": "sha256:a75e372cb63cc517fe95f69ac772dee65b666566924b9219dbf59bd73f739d11",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:7868bfd8c7d6086f47f1d5212f84a1151ff934e2d5d097d1cb43206f68b621fb"
+  },
+  "capacidades": [
+    "CAP-0004"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "65"
+  },
+  "estado": "publicado-en-el-libro"
+}

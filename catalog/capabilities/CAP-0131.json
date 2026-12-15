@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0131",
+  "alias": [
+    "convenciones-observadas"
+  ],
+  "dimension": "usarla-y-mantenerla",
+  "orden": 9,
+  "nombre": {
+    "es": "Convenciones observadas"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    45,
+    300,
+    361,
+    381
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON",
+      "MAN"
+    ],
+    "iso25010": [
+      "MAN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "P-093",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Cobertura declarada"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones para el entorno del agente",
+  "version": "2.0",
+  "huella": "sha256:9396198f31ac37600fbcfa077ef5d29499776f235b0b3834d9e870edf3370fcb",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:083b787939fb2e1e159d84c8d8b653c3b6ee035bd4281bd82eb4e429a68c53df"
+  },
+  "capacidades": [
+    "CAP-0032",
+    "CAP-0060"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "236"
+  },
+  "estado": "publicado-en-el-libro"
+}

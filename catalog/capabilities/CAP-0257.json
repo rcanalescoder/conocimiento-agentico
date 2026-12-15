@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0257",
+  "alias": [
+    "playwright-cypress-y-selenium"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 49,
+  "nombre": {
+    "es": "Playwright, Cypress y Selenium"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Automatizan navegadores para pruebas funcionales de aplicaciones web."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    89,
+    90
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [
+      "FUN",
+      "INT"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "PR-0004",
+  "fecha": "2026-12-07",
+  "estado": "aprobada",
+  "tipo": "mejora",
+  "proponente": "Elena Prieto",
+  "proyecto": "Aplicación de tickets · elena",
+  "iteracion": "Trabajo en Aplicación de tickets · elena",
+  "sesion": "changes/csv-mensual/cierre.md; changes/csv-mensual/adaptacion-skill.md; commit 29578544b96f1c08e6943e21ed3e7ed3bb321e3a; integración ea79ee997de888749f78a09964845229922b684d",
+  "que": {
+    "es": "La adaptación 1.1-local.1 añade una comprobación temprana de preparación, conserva la evidencia de aprobaciones previas al commit y distingue pruebas superadas, omitidas y bloqueadas. Hace explícitas las reparaciones de la base y diferencia preparación, comprobación e integración."
+  },
+  "motivo": {
+    "es": "En el cambio de CSV mensual, la base v1.1 remitía a una plantilla inexistente y daba por disponibles una aprobación ligada a commit, CI y protección de rama. La aprobación real estaba ligada a documentos con SHA-256; hubo que recuperar fuentes ocultados por .gitignore y Chromium no arrancó por permisos. La adaptación se usó para conservar esa evidencia y preparar una entrega manual revisable sin afirmar que se habían superado las comprobaciones pendientes. Elena autorizó expresamente conservar el formato existente de requisitos y dejar CI pendiente; esas excepciones pertenecen al proyecto y no se proponen como norma general. El usuario realizó después la integración en main."
+  },
+  "evidencia": [
+    "changes/csv-mensual/adaptacion-skill.diff: comparación con S-incorporar-cambio v1.1.",
+    "changes/csv-mensual/revision.json y aprobacion.md: identificación por huellas del delta aprobado antes del commit.",
+    "changes/csv-mensual/resultado.md: construcción local correcta y 19 casos HTTP superados; navegador bloqueado, no aprobado.",
+    "changes/csv-mensual/cierre.md y entrega.json: uso real de la adaptación en la preparación de la entrega manual, con excepciones explícitas del responsable.",
+    "Integración en main comprobada en ea79ee997de888749f78a09964845229922b684d. No demuestra CI ni prueba visual: ambas siguen pendientes."
+  ],
+  "base": {
+    "id": "S-incorporar-cambio",
+    "version": "1.1",
+    "huella": "sha256:fcbe0941b52b7037d3b97f148a13c8aad42d5e8073c9ff0664468a7821bef244",
+    "fichero": "SKILL.md",
+    "catalogo": "equipo",
+    "catalogoVersion": "0.4.0"
+  },
+  "derivado": {
+    "fichero": "SKILL.md",
+    "huella": "sha256:5ae064d7c58766ee8ce169ab91bc2598d7a2bb5f79e27a774e2de895ceb66517",
+    "bytes": 6863
+  },
+  "enviadaCon": "conocimiento-agentico 0.4.0",
+  "sustituye": false,
+  "consolidacion": {
+    "por": "Codex, agente del administrador por encargo del usuario",
+    "fecha": "2026-12-07",
+    "junta": [],
+    "nota": "CONSOLIDACION.md"
+  },
+  "decision": {
+    "tipo": "aprobada",
+    "por": "Roberto Canales Mora",
+    "fecha": "2026-12-07",
+    "revision": "sha256:7ad7fe42b34215b023edce1620c1c27e04d7c50e4942eb8f35a910f91f7acf71",
+    "version": "0.5.0",
+    "huellas": {
+      "EQ-S-incorporar-cambio": "sha256:635c4353a31791a704c5bfdd8596abaf50b52346bb353c734bfd0e30d9ec7b43"
+    }
+  }
+}

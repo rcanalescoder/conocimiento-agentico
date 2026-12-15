@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0028",
+  "alias": [
+    "mutantes-de-codigo"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 3,
+  "nombre": {
+    "es": "Mutantes de código"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    109,
+    110,
+    190,
+    365,
+    366
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

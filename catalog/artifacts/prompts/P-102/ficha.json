@@ -1,0 +1,32 @@
+{
+  "id": "P-102",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Contrastar el plan con la constitución"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de lo visto en Spec Kit",
+  "version": "2.0",
+  "huella": "sha256:a81abcc1ce30f0c3b9d945e10d99be6c62c4f7eabeef8dff262b724f1e09d30b",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:0cf52ba815df55cf25ab5eb99f627aabf2eeb6f9b5f6cef856be5d380970b093"
+  },
+  "capacidades": [
+    "CAP-0093"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro"
+}

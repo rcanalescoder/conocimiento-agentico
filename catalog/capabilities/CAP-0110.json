@@ -1,0 +1,33 @@
+{
+  "id": "CAP-0110",
+  "alias": [
+    "procedencia-y-huella"
+  ],
+  "dimension": "seguridad",
+  "orden": 10,
+  "nombre": {
+    "es": "Procedencia y huella"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "El digest identifica los bytes del paquete; la procedencia, quién y cómo lo construyó."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    158,
+    161,
+    163
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SEG",
+      "SCM"
+    ],
+    "iso25010": [
+      "SEG"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

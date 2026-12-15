@@ -1,0 +1,32 @@
+{
+  "id": "P-082",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Instrucciones heredadas"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones para el entorno del agente",
+  "version": "2.0",
+  "huella": "sha256:7e595e13e6cbd8ae69f116e16a8dacd6ff475b52b03ff07b2a632047b6442055",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:9895c37d5fb0469e84952dfdba90af18ce995f8e31a3ba44d122205972cd3d35"
+  },
+  "capacidades": [
+    "CAP-0154"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "377"
+  },
+  "estado": "publicado-en-el-libro"
+}

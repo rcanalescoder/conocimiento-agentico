@@ -1,0 +1,18 @@
+{
+  "id": "como-se-organiza",
+  "orden": 2,
+  "grupo": "proyecto",
+  "color": "#6a4fc9",
+  "nombre": {
+    "es": "Cómo se organiza",
+    "en": "How it is organised"
+  },
+  "pregunta": {
+    "es": "¿Se entiende por qué el código está como está?",
+    "en": "Can anyone tell why the code is shaped the way it is?"
+  },
+  "lema": {
+    "es": "La arquitectura descrita y cada decisión apuntada con su porqué.",
+    "en": "The architecture written down, and every decision recorded with its reason."
+  }
+}

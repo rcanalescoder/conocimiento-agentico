@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0045",
+  "alias": [
+    "cuatro-comprobaciones-obligatorias"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 20,
+  "nombre": {
+    "es": "Cuatro comprobaciones obligatorias"
+  },
+  "tipo": "regla",
+  "que": {
+    "es": "Concurrencia, reintentos, acceso de otro usuario y comportamiento heredado, cuando apliquen."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    396
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

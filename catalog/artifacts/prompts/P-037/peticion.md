@@ -1,0 +1,1 @@
+Bloquea la edición de las pruebas ratificadas y de la configuración de despliegue. Esto nunca sin mi sí expreso: publicar, crear remotos, borrar datos, instalar programas en mi ordenador, reescribir el histórico o gastar por API.

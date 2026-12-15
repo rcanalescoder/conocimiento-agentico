@@ -1,0 +1,38 @@
+{
+  "id": "CAP-0052",
+  "alias": [
+    "especificacion-mediante-ejemplos"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 27,
+  "nombre": {
+    "es": "Especificación mediante ejemplos"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    91,
+    93,
+    94,
+    95,
+    96,
+    114,
+    121,
+    368,
+    395,
+    453
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ",
+      "PRU"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

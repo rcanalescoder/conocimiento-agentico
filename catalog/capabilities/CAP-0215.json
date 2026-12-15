@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0215",
+  "alias": [
+    "analisis-de-spec-kit"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 7,
+  "nombre": {
+    "es": "Análisis de Spec Kit"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Compara especificación, plan y tareas en solo lectura para detectar contradicciones."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    256
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

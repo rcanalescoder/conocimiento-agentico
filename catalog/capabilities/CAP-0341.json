@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0341",
+  "alias": [
+    "primera-opcion-y-ampliacion"
+  ],
+  "dimension": "conocimiento-entre-proyectos",
+  "orden": 12,
+  "nombre": {
+    "es": "Primera opción y ampliación"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Empieza con lo que Obsidian incluye y añade plugins solo si aportan valor."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    329
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

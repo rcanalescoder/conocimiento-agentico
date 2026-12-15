@@ -1,0 +1,1 @@
+No leas ficheros de credenciales ni repitas claves, tokens o enlaces con clave en tus respuestas ni en el repositorio. Comprueba también qué ficheros están preparados para el commit y pasa el escaneo de secretos antes de guardarlo.

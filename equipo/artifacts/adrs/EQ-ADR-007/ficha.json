@@ -1,0 +1,40 @@
+{
+  "id": "EQ-ADR-007",
+  "alias": [],
+  "tipo": "adr",
+  "papel": null,
+  "titulo": {
+    "es": "Identidad: cuentas y contraseñas propias",
+    "en": "Identity: the application's own accounts and passwords"
+  },
+  "descripcion": {
+    "es": "Cuando la usaron varios compañeros, el agente añadió cuentas con contraseña guardadas en la propia aplicación, con un responsable que daba de alta y de baja."
+  },
+  "grupo": null,
+  "version": "1.0",
+  "huella": "sha256:035aaa058efbc4317150b722a9809e4fd8d6b17fc5d1c6088647e01cb420337d",
+  "archivo": "adr.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0016"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Solo la aplicación de tickets de gastos del ejemplo, en su versión anterior a la etapa 3. Sirve de modelo para escribir lo que decidió un agente sin que nadie lo pidiera."
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "equipo",
+    "iteracion": "Etapa 3: la empresa adopta la aplicación",
+    "aprobadoPor": "Roberto Canales Mora"
+  },
+  "estado": "aprobado-por-el-equipo",
+  "ambito": "proyecto",
+  "decision": {
+    "estado": "sustituida",
+    "sustituidaPor": "EQ-ADR-003",
+    "excepcionDe": null,
+    "excepcion": null
+  },
+  "desde": "2026-12-07"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "H-07",
+  "alias": [],
+  "tipo": "hook",
+  "papel": null,
+  "titulo": {
+    "es": "Anotar el relevo al cerrar",
+    "en": "Write the handover at session end"
+  },
+  "descripcion": {
+    "es": "Al cerrar la sesión, actualiza el relevo para que la siguiente empiece donde terminó esta.",
+    "en": "When the session closes, updates the handover so the next one starts where this one ended."
+  },
+  "version": "1.0",
+  "huella": "sha256:9519a1c5aa0d1e8afbd2439bab9b9118a6b1519c766fb6e01b6de9698780577b",
+  "archivo": "configuracion.json",
+  "versionAnterior": null,
+  "hook": {
+    "evento": "SessionEnd",
+    "matcher": "",
+    "orden": ".claude/hooks/anotar-relevo.sh"
+  },
+  "incompleto": true,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0185",
+    "CAP-0179"
+  ],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "464"
+  },
+  "estado": "propuesta"
+}

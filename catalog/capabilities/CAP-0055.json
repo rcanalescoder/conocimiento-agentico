@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0055",
+  "alias": [
+    "fallos-tipicos-de-escenarios"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 30,
+  "nombre": {
+    "es": "Fallos típicos de escenarios"
+  },
+  "tipo": "concepto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    92,
+    93,
+    94,
+    364
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

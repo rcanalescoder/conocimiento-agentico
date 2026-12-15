@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0277",
+  "alias": [
+    "agregado-y-raiz"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 3,
+  "nombre": {
+    "es": "Agregado y raíz"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Grupo de objetos que deben cambiar juntos a través de uno, para evitar puntos cobrados dos veces."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    74
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "DIS",
+      "MOD"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0033",
+  "alias": [
+    "argumento-de-aceptacion-gsn"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 8,
+  "nombre": {
+    "es": "Argumento de aceptación GSN"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Organiza qué afirmaciones sostienen las evidencias, con supuestos y cuestiones pendientes."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    425
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

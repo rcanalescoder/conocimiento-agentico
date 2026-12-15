@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0172",
+  "alias": [
+    "memoria-automatica"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 40,
+  "nombre": {
+    "es": "Memoria automática"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Distingue la memoria personal de la máquina de la memoria compartida del repositorio."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    318
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "FCO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0178",
+  "alias": [
+    "probar-el-contexto"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 46,
+  "nombre": {
+    "es": "Probar el contexto"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    44,
+    301,
+    381
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0232",
+  "alias": [
+    "flyway-y-liquibase"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 24,
+  "nombre": {
+    "es": "Flyway y Liquibase"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Guardan los cambios del esquema versionados y anotan en la base cuáles se aplicaron."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    167
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM",
+      "MAN"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "CAP-0139",
+  "alias": [
+    "un-segundo-agente-revisa"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 7,
+  "nombre": {
+    "es": "Un segundo agente revisa"
+  },
+  "tipo": "rol",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    88,
+    108,
+    135,
+    206,
+    246,
+    296,
+    348,
+    426,
+    470
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

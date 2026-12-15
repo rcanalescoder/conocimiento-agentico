@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0166",
+  "alias": [
+    "hook-sessionstart"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 34,
+  "nombre": {
+    "es": "Hook SessionStart"
+  },
+  "tipo": "control",
+  "que": {
+    "es": "Gancho que carga la constitución y el fichero de relevo al empezar la sesión, al reanudarla y después de compactar.",
+    "en": "Hook that loads the constitution and the handoff file when a session starts, resumes and after compaction."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    36,
+    367,
+    464
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

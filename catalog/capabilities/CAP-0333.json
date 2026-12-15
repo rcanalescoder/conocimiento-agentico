@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0333",
+  "alias": [
+    "formato-comun-de-notas"
+  ],
+  "dimension": "conocimiento-entre-proyectos",
+  "orden": 4,
+  "nombre": {
+    "es": "Formato común de notas"
+  },
+  "tipo": "regla",
+  "que": {
+    "es": "Limita extras de Obsidian y deja fuera de Git el estado personal."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    328
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

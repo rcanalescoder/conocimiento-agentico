@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0023",
+  "alias": [
+    "contrato-de-interfaz"
+  ],
+  "dimension": "como-se-organiza",
+  "orden": 10,
+  "nombre": {
+    "es": "Contrato de interfaz"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Acuerdo sobre datos, respuestas y errores entre dos partes que se comunican."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    53,
+    99
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "DIS"
+    ],
+    "iso25010": [
+      "COM"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

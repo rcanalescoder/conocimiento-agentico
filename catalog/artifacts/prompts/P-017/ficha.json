@@ -1,0 +1,32 @@
+{
+  "id": "P-017",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Estructura de carpetas"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones de las piezas que SDD hereda",
+  "version": "2.0",
+  "huella": "sha256:a286ead0fc989f17cdda07cd842f1e66c2af7e7a9fa9380bb44ba470eb2445c4",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:a6048257b1398a8bb3083e8e4d4d34db8d25e375b7e63be4fe41f98dbe3ed5df"
+  },
+  "capacidades": [
+    "CAP-0018"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "118"
+  },
+  "estado": "publicado-en-el-libro"
+}

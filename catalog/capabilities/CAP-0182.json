@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0182",
+  "alias": [
+    "rama-propia-con-presupuesto"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 50,
+  "nombre": {
+    "es": "Rama propia con presupuesto"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "El agente trabaja en una rama y carpeta del cambio, con permisos por ruta y tope."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    425
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

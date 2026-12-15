@@ -1,0 +1,1 @@
+Antes de pedir la integración, enumera lo que el cambio afecta y ninguna prueba comprueba, como el aspecto de la pantalla o la respuesta del control, y adjunta lo que necesite una persona para revisarlo (una captura o una grabación corta).

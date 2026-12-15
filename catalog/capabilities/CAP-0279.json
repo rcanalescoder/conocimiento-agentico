@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0279",
+  "alias": [
+    "cim-pim-y-psm"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 5,
+  "nombre": {
+    "es": "CIM, PIM y PSM"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Tres modelos que añaden decisiones tecnológicas poco a poco, de negocio a plataforma."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    125
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MOD"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0234",
+  "alias": [
+    "github-spec-kit"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 26,
+  "nombre": {
+    "es": "GitHub Spec Kit"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Kit de código abierto que da al equipo una forma común de trabajar con su agente: cada petición pasa por especificación, plan y tareas.",
+    "en": "Open-source kit that gives a team a common way to work with its agent: each request goes through a specification, a plan and a task list."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    251,
+    252,
+    258,
+    263
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

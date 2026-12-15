@@ -1,0 +1,32 @@
+{
+  "id": "P-040",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Mejoras y críticas"
+  },
+  "descripcion": null,
+  "grupo": "Lo que podemos montar con Claude Code",
+  "version": "2.0",
+  "huella": "sha256:482dbfd45d42430f543d4c13230b9df49a3c201a977e5ed44b724b3a8df6581b",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:8e6a0dcd022db07a02d52acff892825ab0f63cf6cab34d3c7249274d1b980008"
+  },
+  "capacidades": [
+    "CAP-0244"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "123"
+  },
+  "estado": "publicado-en-el-libro"
+}

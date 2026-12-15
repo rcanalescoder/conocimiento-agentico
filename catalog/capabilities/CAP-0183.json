@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0183",
+  "alias": [
+    "referencia-no-memoria"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 51,
+  "nombre": {
+    "es": "Referencia, no memoria"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Lo escrito permite revisar lo que entrega el agente, que no estuvo en la reunión."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    78,
+    79
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

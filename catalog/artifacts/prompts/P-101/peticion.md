@@ -1,0 +1,1 @@
+Lee la especificación y hazme como mucho cinco preguntas sobre lo que sigue sin decidir, empezando por las que más cambiarían el diseño. Hazlas de una en una, propón la opción que te parezca más razonable y, cuando responda, escribe la decisión en una sección de aclaraciones de la especificación.

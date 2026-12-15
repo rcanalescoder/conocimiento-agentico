@@ -1,0 +1,1 @@
+Al cerrar la tarea, deja una nota con lo que leíste, tocaste y ejecutaste. Enlaza el registro capturado por el ejecutor, el comando, el commit candidato y el resultado; retira secretos y conserva una huella si el registro es voluminoso. No presentes una salida redactada o copiada por ti como prueba independiente de ejecución.

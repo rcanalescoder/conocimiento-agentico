@@ -1,0 +1,37 @@
+{
+  "id": "EQ-ADR-002",
+  "alias": [],
+  "tipo": "adr",
+  "papel": null,
+  "titulo": {
+    "es": "Datos: PostgreSQL de la empresa, con el esquema versionado"
+  },
+  "descripcion": {
+    "es": "Los datos viven en la base PostgreSQL que da la empresa; el esquema cambia solo con migraciones numeradas guardadas con el código."
+  },
+  "grupo": null,
+  "version": "1.0",
+  "huella": "sha256:c5ae609f1cdbc95f90410b1ec48fccb5ca25fc7a07bba26991b52ff1cef93576",
+  "archivo": "adr.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0120"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Toda aplicación que guarde datos. Las aplicaciones sin datos propios no tienen nada que cumplir."
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "equipo",
+    "iteracion": "Etapa 3: la empresa adopta la aplicación"
+  },
+  "estado": "propuesta",
+  "ambito": "empresa",
+  "decision": {
+    "estado": "vigente",
+    "sustituidaPor": null,
+    "excepcionDe": null,
+    "excepcion": null
+  }
+}

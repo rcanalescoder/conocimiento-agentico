@@ -1,0 +1,5 @@
+{
+  "id": "S-diente",
+  "descripcion": "Keep the inventory of ratified rules with the test that watches each one and check that the test fails when the rule is broken. Use when a rule is ratified or a test that protects it is added.",
+  "titulo": "tooth"
+}

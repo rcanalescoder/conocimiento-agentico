@@ -1,0 +1,35 @@
+{
+  "id": "P-113",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Autonomía según el riesgo"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de lo visto en Kiro",
+  "version": "2.0",
+  "huella": "sha256:0a31905c15a853a5cc7002d8d4c3515b7996fa93149dafb578483e932becbaee",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:d239cd4b9811cdd4ab7ebecea973866f68f9b5c81b0ffffb5f12217cddffd822"
+  },
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0144"
+  ],
+  "motivoPropuesta": {
+    "es": "Fija en qué puede actuar el agente sin pedir permiso y en qué debe preguntar, según el riesgo."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

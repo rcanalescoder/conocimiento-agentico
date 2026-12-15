@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0222",
+  "alias": [
+    "contrato-asyncapi"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 14,
+  "nombre": {
+    "es": "Contrato AsyncAPI"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Describe los eventos y mensajes como OpenAPI describe las llamadas HTTP."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    102,
+    104
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "DIS"
+    ],
+    "iso25010": [
+      "COM"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

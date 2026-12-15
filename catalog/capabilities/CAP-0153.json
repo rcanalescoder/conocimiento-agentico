@@ -1,0 +1,27 @@
+{
+  "id": "CAP-0153",
+  "alias": [
+    "contexto-del-proyecto"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 21,
+  "nombre": {
+    "es": "Contexto del proyecto"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    119,
+    366
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

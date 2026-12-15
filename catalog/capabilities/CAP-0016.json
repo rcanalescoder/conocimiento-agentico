@@ -1,0 +1,45 @@
+{
+  "id": "CAP-0016",
+  "alias": [
+    "decisiones-de-arquitectura"
+  ],
+  "dimension": "como-se-organiza",
+  "orden": 3,
+  "nombre": {
+    "es": "Decisiones de arquitectura"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    46,
+    53,
+    75,
+    76,
+    77,
+    78,
+    115,
+    121,
+    264,
+    292,
+    295,
+    337,
+    368,
+    381,
+    399,
+    431,
+    454,
+    459
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "ARQ"
+    ],
+    "iso25010": [
+      "MAN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

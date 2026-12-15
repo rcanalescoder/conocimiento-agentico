@@ -1,0 +1,1 @@
+Si a mitad de una tarea ves que haría falta otro modelo o un servidor MCP nuevo, no me lo pidas en ese momento salvo que estés bloqueado. Apúntalo en el relevo y propónmelo al cerrar la tarea, antes de empezar la siguiente.

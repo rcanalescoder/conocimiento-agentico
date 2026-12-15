@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0319",
+  "alias": [
+    "metodo-two-loops"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 12,
+  "nombre": {
+    "es": "Método Two Loops"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Separa moldear modelos cortos con personas de implementar y verificar de forma autónoma."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    298
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

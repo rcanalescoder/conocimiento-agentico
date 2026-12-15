@@ -1,0 +1,32 @@
+{
+  "id": "P-066",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Medidas del repositorio (Agarwal et al.; He et al.; Borg et al.)"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones que añaden los estudios recientes",
+  "version": "2.0",
+  "huella": "sha256:0e9488418215b93d0b64cc6f40fea40a941b408121b3ae0127c2ed2416bec2d9",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:4abf5a24d2f227990bca401380a148316b94c1e6cdb4c8b5da5b7fb5e925cae4"
+  },
+  "capacidades": [
+    "CAP-0206"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "377"
+  },
+  "estado": "publicado-en-el-libro"
+}

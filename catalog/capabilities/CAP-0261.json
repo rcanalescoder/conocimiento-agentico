@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0261",
+  "alias": [
+    "reglas-en-claude"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 53,
+  "nombre": {
+    "es": "Reglas en .claude"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Aplica instrucciones solo a ciertas rutas del proyecto."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    238
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

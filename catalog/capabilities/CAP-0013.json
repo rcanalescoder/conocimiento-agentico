@@ -1,0 +1,43 @@
+{
+  "id": "CAP-0013",
+  "alias": [
+    "trazabilidad-de-requisitos"
+  ],
+  "dimension": "que-se-pide",
+  "orden": 13,
+  "nombre": {
+    "es": "Trazabilidad de requisitos"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    57,
+    62,
+    64,
+    158,
+    190,
+    339,
+    343,
+    350,
+    373,
+    393,
+    404,
+    420,
+    421,
+    425,
+    455,
+    488
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [
+      "MAN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

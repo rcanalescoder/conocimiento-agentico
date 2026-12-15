@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0042",
+  "alias": [
+    "contrastar-implementacion-y-artefactos"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 17,
+  "nombre": {
+    "es": "Contrastar implementación y artefactos"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    294,
+    376,
+    381,
+    408,
+    455
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

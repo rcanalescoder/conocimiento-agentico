@@ -1,0 +1,1 @@
+Para cada regla, propón escenarios con Dado, Cuando y Entonces, y apunta las preguntas que la especificación no responde.

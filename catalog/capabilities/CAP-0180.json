@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0180",
+  "alias": [
+    "prompt-estructurado-reasons"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 48,
+  "nombre": {
+    "es": "Prompt estructurado REASONS"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Trata el prompt como artefacto versionado con siete apartados fijos y se revisa antes."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    297
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

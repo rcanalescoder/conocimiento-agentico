@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0344",
+  "alias": [
+    "revisar-base-de-notas"
+  ],
+  "dimension": "conocimiento-entre-proyectos",
+  "orden": 15,
+  "nombre": {
+    "es": "Revisar base de notas"
+  },
+  "tipo": "control",
+  "que": {
+    "es": "Busca páginas huérfanas, enlaces rotos y contradicciones, con validador determinista."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    316
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

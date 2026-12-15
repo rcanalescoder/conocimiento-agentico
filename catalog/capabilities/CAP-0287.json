@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0287",
+  "alias": [
+    "estudios-sobre-agentes"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 13,
+  "nombre": {
+    "es": "Estudios sobre agentes"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Dan cifras a riesgos: rehacer líneas, aserciones débiles, vulnerabilidades y contexto que perjudica."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    357
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "FIN"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

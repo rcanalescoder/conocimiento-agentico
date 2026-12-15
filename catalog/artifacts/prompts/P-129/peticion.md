@@ -1,0 +1,1 @@
+Cuando cambie la skill o el plugin, compáralo con la versión aprobada y dime qué instrucciones han cambiado. No lo uses en cambios ratificados hasta que apruebe la versión nueva.

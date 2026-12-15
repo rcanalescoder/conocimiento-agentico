@@ -1,0 +1,36 @@
+{
+  "id": "S-extraer-especificacion",
+  "alias": [
+    "extraer-especificacion"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "extraer-especificacion"
+  },
+  "descripcion": {
+    "es": "Proponer una especificación con el comportamiento observable de un módulo que no la tiene. Usar al llegar a un proyecto heredado o antes del primer cambio en un módulo sin requisitos escritos."
+  },
+  "version": "1.1",
+  "huella": "sha256:13e0425e0fad15003f065c355940baa9f27e1d90cdf68be838ca4fb92b83c1de",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:5982765b58b2ec6b75ef0e9b9e75cf7c54e9ab9d4cf8bca937311e8056c947a4"
+  },
+  "capacidades": [
+    "CAP-0126"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:29d747d295e974874c6a4139fe5fff7ff5ff4bb66e254d7c94d46c0df7682d1b"
+}

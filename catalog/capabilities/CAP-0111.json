@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0111",
+  "alias": [
+    "criterios-de-versionado"
+  ],
+  "dimension": "integrar-y-entregar",
+  "orden": 1,
+  "nombre": {
+    "es": "Criterios de versionado"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    168,
+    169,
+    170,
+    372,
+    406,
+    407,
+    455
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

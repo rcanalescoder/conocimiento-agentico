@@ -1,0 +1,41 @@
+{
+  "id": "P-059",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Lo que viene de fuera (Wang et al.; Churilov) (amplía P-037 y P-044)"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones que añaden los estudios recientes",
+  "version": "2.0",
+  "huella": "sha256:5b46eed7e148548932ed0ed877cef8f338a6b74f005592f5cb2f41601b2b93a6",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:30326867ec2ee79a45f7509b043d8da225186ac29ff6bb77802a57d011d23377"
+  },
+  "capacidades": [
+    "CAP-0103"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [
+    {
+      "tipo": "amplia",
+      "pieza": "P-037"
+    },
+    {
+      "tipo": "amplia",
+      "pieza": "P-044"
+    }
+  ],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "376"
+  },
+  "estado": "publicado-en-el-libro"
+}

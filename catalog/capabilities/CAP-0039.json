@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0039",
+  "alias": [
+    "computacional-e-inferencial"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 14,
+  "nombre": {
+    "es": "Computacional e inferencial"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Distingue comprobaciones deterministas y rápidas de las que juzga un modelo, caras y probabilísticas."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    218
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

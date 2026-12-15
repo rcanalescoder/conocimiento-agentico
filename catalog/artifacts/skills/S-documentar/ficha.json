@@ -1,0 +1,33 @@
+{
+  "id": "S-documentar",
+  "alias": [
+    "documentar"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "documentar"
+  },
+  "descripcion": {
+    "es": "Poner al día la documentación del proyecto para tres lectores (quien usa el programa, quien lo mantiene y quien decide sin entrar en el detalle técnico) a partir de lo que el cambio ha hecho de verdad. Usar cuando contrastar no encuentre huecos y antes de escribir la nota de cierre."
+  },
+  "version": "1.0",
+  "huella": "sha256:a5460ee47d2dd570470dac7a2432400eff954379b80085c13a75fcc7df8b1a83",
+  "archivo": "SKILL.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0125"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:1b298433d55c0fefa379ec6344714ed10376a2e778d8cdbc6660b7699f42ee88"
+}

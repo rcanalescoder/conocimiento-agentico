@@ -1,0 +1,5 @@
+{
+  "id": "S-comprobar-dependencias",
+  "descripcion": "Review which version of each library the project has, whether it is still supported and which compatible updates exist, separating the security ones from those that break something, and show what would change before updating anything. Use before a delivery, when someone wants to add or update a dependency, and from time to time even if nothing has changed.",
+  "titulo": "check-dependencies"
+}

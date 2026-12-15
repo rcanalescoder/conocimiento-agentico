@@ -1,0 +1,32 @@
+{
+  "id": "P-006",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Historias con INVEST"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones de las piezas que SDD hereda",
+  "version": "2.0",
+  "huella": "sha256:3813928bd9aca553cc3dbf86512ac789b53446f75a276e8499200e061276982f",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:840fcc31f88b265ee690253288d90773afb510a1af72ed245e93abbbd292d537"
+  },
+  "capacidades": [
+    "CAP-0001"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "73"
+  },
+  "estado": "publicado-en-el-libro"
+}

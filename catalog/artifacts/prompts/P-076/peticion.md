@@ -1,0 +1,1 @@
+Escribe como regla ejecutable qué módulos no pueden importar a cuáles (por ejemplo, que la lógica no importe nada de la interfaz) y haz que la CI cuente las infracciones. Con una sola, el cambio no entra.

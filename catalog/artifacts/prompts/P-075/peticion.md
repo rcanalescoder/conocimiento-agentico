@@ -1,0 +1,1 @@
+Fija las versiones de las dependencias y del entorno de pruebas, y la semilla de todo lo aleatorio. Si una prueba da resultados distintos sobre el mismo commit, márcala como inestable y avísame; no repitas hasta obtener un verde que oculte la inestabilidad. Puedes repetir para diagnosticarla si conservas todos los resultados.

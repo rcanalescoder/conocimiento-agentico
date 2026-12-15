@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0049",
+  "alias": [
+    "elegir-pruebas-leyendo-codigo"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 24,
+  "nombre": {
+    "es": "Elegir pruebas leyendo código"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Revisar el código sirve para decidir la siguiente prueba, como hizo Beck con casos nuevos."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    189
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

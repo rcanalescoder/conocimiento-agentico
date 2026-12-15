@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0008",
+  "alias": [
+    "actores-del-sistema"
+  ],
+  "dimension": "que-se-pide",
+  "orden": 8,
+  "nombre": {
+    "es": "Actores del sistema"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    72,
+    120,
+    197,
+    284,
+    367
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

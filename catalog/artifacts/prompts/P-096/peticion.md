@@ -1,0 +1,1 @@
+Al empezar, compara la versión de Claude Code y el modelo con los de la última entrada del relevo. Si no coinciden, avísame antes de seguir y repite primero una tarea que ya esté anotada para comparar su resultado y su consumo con los de entonces.

@@ -1,0 +1,32 @@
+{
+  "id": "P-030",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Contratos verificables"
+  },
+  "descripcion": null,
+  "grupo": "Lo que podemos montar con Claude Code",
+  "version": "2.0",
+  "huella": "sha256:a6048257b1398a8bb3083e8e4d4d34db8d25e375b7e63be4fe41f98dbe3ed5df",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:f6a8ed6b4c6412ee42748e7dedbf827de7ce17ada36f00c497975df321438eb4"
+  },
+  "capacidades": [
+    "CAP-0043"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "368"
+  },
+  "estado": "publicado-en-el-libro"
+}

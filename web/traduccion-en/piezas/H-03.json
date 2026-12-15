@@ -1,0 +1,4 @@
+{
+  "id": "H-03",
+  "orden": ".claude/hooks/after-edit.sh"
+}

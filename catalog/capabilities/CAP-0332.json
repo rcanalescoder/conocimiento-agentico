@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0332",
+  "alias": [
+    "formas-de-representar-notas"
+  ],
+  "dimension": "conocimiento-entre-proyectos",
+  "orden": 3,
+  "nombre": {
+    "es": "Formas de representar notas"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Compara Markdown con cabecera, JSON, base de datos local y herramientas de requisitos."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    325
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

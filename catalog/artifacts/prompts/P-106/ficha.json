@@ -1,0 +1,35 @@
+{
+  "id": "P-106",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Enlazar la razón"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de lo visto en Spec Kit",
+  "version": "2.0",
+  "huella": "sha256:1bf7108b8138816658646b32268f320866ffa810c7ce74496f2b9a213d65b4ea",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:721f26ae791d0bc85f4886ba8cf74fcc31af24c029cc73314f8a24c2ea3aed34"
+  },
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0016"
+  ],
+  "motivoPropuesta": {
+    "es": "Pide un ADR breve, con las alternativas descartadas, para las decisiones de diseño."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

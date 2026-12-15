@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0127",
+  "alias": [
+    "interruptor-de-emergencia"
+  ],
+  "dimension": "usarla-y-mantenerla",
+  "orden": 5,
+  "nombre": {
+    "es": "Interruptor de emergencia"
+  },
+  "tipo": "concepto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    102,
+    103,
+    365
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "OPE"
+    ],
+    "iso25010": [
+      "FIA",
+      "SAF"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

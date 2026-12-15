@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0339",
+  "alias": [
+    "nucleo-de-conocimiento"
+  ],
+  "dimension": "conocimiento-entre-proyectos",
+  "orden": 10,
+  "nombre": {
+    "es": "Núcleo de conocimiento"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Guarda reglas, decisiones y pruebas en ficheros enlazados que sobreviven a cualquier chat."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    312
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

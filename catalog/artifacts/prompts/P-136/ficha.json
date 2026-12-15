@@ -1,0 +1,32 @@
+{
+  "id": "P-136",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Permisos del agente sobre el modelo"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de otras propuestas",
+  "version": "1.0",
+  "huella": "sha256:333da900daf139e157b836802785263fdc9dbfbeb2eefbaed2c3837581485039",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0187"
+  ],
+  "motivoPropuesta": {
+    "es": "Fija qué puede hacer el agente sobre el modelo (leer y validar) y qué necesita aprobación (modificar o generar)."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

@@ -1,0 +1,35 @@
+{
+  "id": "CAP-0021",
+  "alias": [
+    "arquitectura-con-linters"
+  ],
+  "dimension": "como-se-organiza",
+  "orden": 8,
+  "nombre": {
+    "es": "Arquitectura con linters"
+  },
+  "tipo": "control",
+  "que": {
+    "es": "El linter limita función, fichero y complejidad ciclomática para que el código siga siendo fácil de cambiar."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    77,
+    185,
+    209,
+    219,
+    450
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "ARQ",
+      "CAL"
+    ],
+    "iso25010": [
+      "MAN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

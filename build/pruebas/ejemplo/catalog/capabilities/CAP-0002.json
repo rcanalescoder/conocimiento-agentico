@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0002",
+  "alias": [
+    "cap-2"
+  ],
+  "dimension": "alfa",
+  "orden": 2,
+  "nombre": {
+    "es": "Segunda"
+  },
+  "tipo": "concepto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    12
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,1 @@
+Resuelve la misma tarea con la skill cargada y sin ella, con las mismas pruebas, y dime con cuál pasan más y cuántos tokens has gastado en cada caso.

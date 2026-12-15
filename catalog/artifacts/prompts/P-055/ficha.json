@@ -1,0 +1,41 @@
+{
+  "id": "P-055",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Higiene del fichero de contexto (Tsuchida et al.; Xu y Wu; Chakrabarti) (amplía P-018 y P-020)"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones que añaden los estudios recientes",
+  "version": "2.0",
+  "huella": "sha256:8e6a0dcd022db07a02d52acff892825ab0f63cf6cab34d3c7249274d1b980008",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:bd2d2934cd83fbed15f7932d2fbefc8a8a682d95ed6c8e200deb236180e51950"
+  },
+  "capacidades": [
+    "CAP-0165"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [
+    {
+      "tipo": "amplia",
+      "pieza": "P-018"
+    },
+    {
+      "tipo": "amplia",
+      "pieza": "P-020"
+    }
+  ],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "375"
+  },
+  "estado": "publicado-en-el-libro"
+}

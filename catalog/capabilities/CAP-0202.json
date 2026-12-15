@@ -1,0 +1,27 @@
+{
+  "id": "CAP-0202",
+  "alias": [
+    "retro-de-la-tanda"
+  ],
+  "dimension": "coste-y-aprendizaje",
+  "orden": 6,
+  "nombre": {
+    "es": "Retro de la tanda"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    236,
+    379
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

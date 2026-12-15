@@ -1,0 +1,5 @@
+{
+  "id": "S-documentar",
+  "descripcion": "Bring the project documentation up to date for three readers (whoever uses the program, whoever maintains it and whoever makes decisions without going into the technical detail) based on what the change has actually done. Use when the cross-check skill finds no gaps and before writing the closing note.",
+  "titulo": "document"
+}

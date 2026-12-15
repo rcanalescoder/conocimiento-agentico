@@ -1,0 +1,32 @@
+{
+  "id": "P-013",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Propiedades"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones de las piezas que SDD hereda",
+  "version": "2.0",
+  "huella": "sha256:0d8632dcd3a90603af41710f4defbd6ce8fe469d4e54fd3a22c7e732184fbdd1",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:a75e372cb63cc517fe95f69ac772dee65b666566924b9219dbf59bd73f739d11"
+  },
+  "capacidades": [
+    "CAP-0031"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "108"
+  },
+  "estado": "publicado-en-el-libro"
+}

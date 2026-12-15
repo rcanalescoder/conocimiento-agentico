@@ -1,0 +1,34 @@
+{
+  "id": "CAP-0043",
+  "alias": [
+    "contratos-verificables"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 18,
+  "nombre": {
+    "es": "Contratos verificables"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    110,
+    112,
+    121,
+    368,
+    397,
+    453
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "DIS",
+      "PRU"
+    ],
+    "iso25010": [
+      "COM"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "P-107",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Requisitos en EARS con aprobación"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de lo visto en Kiro",
+  "version": "2.0",
+  "huella": "sha256:636a8c9d828ee0abd0aecc8dae87c2f896ff87aa6b50feee0d85df896d1135f0",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:748637d65f44b60fc9602abff17151579622ef22d1020a71bfc8e1feb24cf103"
+  },
+  "capacidades": [
+    "CAP-0012"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "380"
+  },
+  "estado": "publicado-en-el-libro"
+}

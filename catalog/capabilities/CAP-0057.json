@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0057",
+  "alias": [
+    "guia-de-pruebas"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 32,
+  "nombre": {
+    "es": "Guía de pruebas"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    88,
+    89,
+    117,
+    122,
+    363,
+    402,
+    454
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

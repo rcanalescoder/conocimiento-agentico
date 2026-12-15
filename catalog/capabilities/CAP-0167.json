@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0167",
+  "alias": [
+    "hook-stop"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 35,
+  "nombre": {
+    "es": "Hook Stop"
+  },
+  "tipo": "control",
+  "que": {
+    "es": "Se dispara cuando el agente da por terminada su respuesta, para revisar lo pendiente."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    123,
+    370
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

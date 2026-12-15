@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0082",
+  "alias": [
+    "contrato-de-capacidades"
+  ],
+  "dimension": "como-se-protege",
+  "orden": 8,
+  "nombre": {
+    "es": "Contrato de capacidades"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "La aplicación habla con el agente solo mediante leer, proponer, editar y ejecutar, y registra cada uso."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    308,
+    434,
+    435
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SEG"
+    ],
+    "iso25010": [
+      "SEG"
+    ],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

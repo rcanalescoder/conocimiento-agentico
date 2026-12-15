@@ -1,0 +1,5 @@
+{
+  "id": "S-extraer-especificacion",
+  "descripcion": "Propose a specification with the observable behaviour of a module that does not have one. Use when arriving at a legacy project or before the first change to a module with no written requirements.",
+  "titulo": "extract-specification"
+}

@@ -1,0 +1,1 @@
+Antes de cambiar un módulo sin pruebas, escribe pruebas de caracterización con entradas repetibles (datos fijos, semillas, peticiones grabadas) y guarda la salida que produce hoy. No cambies el código. Márcalas como descripción del comportamiento actual, no como reglas ratificadas, y si una salida te parece un defecto, apúntala como pregunta en lugar de corregirla.

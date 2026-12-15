@@ -1,0 +1,1 @@
+Revisa esta prueba con la guía, la regla y el diff. Señala aserciones vacías, pruebas omitidas y valores copiados del propio código.

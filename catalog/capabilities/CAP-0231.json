@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0231",
+  "alias": [
+    "flujo-automatico-con-paradas"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 23,
+  "nombre": {
+    "es": "Flujo automático con paradas"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "specify workflow run encadena pasos y se detiene a que una persona apruebe especificación y plan."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    256
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

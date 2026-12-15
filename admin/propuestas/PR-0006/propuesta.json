@@ -1,0 +1,31 @@
+{
+  "id": "PR-0006",
+  "fecha": "2026-12-07",
+  "estado": "aprobada",
+  "proponente": "Roberto Canales Mora (administrador del catálogo), a partir de la revisión del vídeo de gobierno",
+  "iteracion": "Etapa 5: los programadores mejoran el catálogo",
+  "sesion": "Revisión del vídeo «Gobierno corporativo de activos» (versión f), 7 dic 2026: la escena del choque nombra la norma por su asunto, «Credenciales corporativas»",
+  "que": {
+    "es": "EQ-ADR-003 pasa a la versión 1.1 con el título «Identidad: acceso con credenciales corporativas». Cambia solo el título y una línea de versión; las obligaciones 3.1 a 3.5 no cambian."
+  },
+  "motivo": {
+    "es": "«Se entra con la cuenta corporativa» describe solo el primer paso; la norma también dice de dónde salen los permisos, y ahí es donde chocó la aplicación de tickets. El título nuevo nombra la norma entera y es el que usa el vídeo."
+  },
+  "evidencia": [
+    "Diferencia con la versión 1.0: la primera línea y la nota de versión al final; el resto, igual byte a byte."
+  ],
+  "limites": {
+    "es": "Es un cambio de nombre: no se ha medido nada. Los proyectos que tienen fijada la 1.0 lo verán en novedades como versión nueva de una norma de empresa."
+  },
+  "sustituye": true,
+  "decision": {
+    "tipo": "aprobada",
+    "por": "Roberto Canales Mora",
+    "fecha": "2026-12-07",
+    "revision": "sha256:184115795601f795aee9d39bee988950731ea79a019b8fe0e8fcd9220ef0de93",
+    "version": "0.7.0",
+    "huellas": {
+      "EQ-ADR-003": "sha256:2f2baa2de10b184f5d217e725c8a89d3f1463ca72355e11483d939d1187afb5d"
+    }
+  }
+}

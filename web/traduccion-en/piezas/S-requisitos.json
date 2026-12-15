@@ -1,0 +1,5 @@
+{
+  "id": "S-requisitos",
+  "descripcion": "Draft the requirements for a feature with an identifier, an EARS template and the glossary terms, without choosing technology. Use after running the clarify skill and before any design.",
+  "titulo": "write-requirements"
+}

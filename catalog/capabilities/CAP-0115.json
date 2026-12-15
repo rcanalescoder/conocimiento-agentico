@@ -1,0 +1,34 @@
+{
+  "id": "CAP-0115",
+  "alias": [
+    "veredicto-repetible"
+  ],
+  "dimension": "integrar-y-entregar",
+  "orden": 5,
+  "nombre": {
+    "es": "Veredicto repetible"
+  },
+  "tipo": "control",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    191,
+    247,
+    373,
+    428,
+    434,
+    441,
+    479,
+    486
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL",
+      "PRU"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

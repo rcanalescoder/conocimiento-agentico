@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0107",
+  "alias": [
+    "vulnerabilidades-conocidas"
+  ],
+  "dimension": "seguridad",
+  "orden": 7,
+  "nombre": {
+    "es": "Vulnerabilidades conocidas"
+  },
+  "tipo": "control",
+  "que": {
+    "es": "Compara la SBOM con bases de vulnerabilidades y licencias permitidas, sin decidir el riesgo."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    163
+  ],
+  "arranque": [
+    19
+  ],
+  "marcos": {
+    "swebok": [
+      "SEG"
+    ],
+    "iso25010": [
+      "SEG"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

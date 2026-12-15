@@ -1,0 +1,1 @@
+Antes de instalar este plugin o esta skill, lee todo lo que contiene y dime qué instrucciones da al agente y qué órdenes o conexiones externas necesita. No lo instales hasta que te lo diga.

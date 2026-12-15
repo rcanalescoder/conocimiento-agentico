@@ -1,0 +1,1 @@
+Escribe requirements.md con historias de usuario y, para cada una, criterios de aceptación en formato EARS (CUANDO…, EL SISTEMA DEBERÁ…), incluidos los casos límite y los errores. Cuando termines, pregúntame si los apruebo y no pases al diseño hasta que te diga que sí.

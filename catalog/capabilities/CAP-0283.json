@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0283",
+  "alias": [
+    "dieciseis-elementos-del-ciclo"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 9,
+  "nombre": {
+    "es": "Dieciséis elementos del ciclo"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "E-01 a E-16 recorre del punto de partida al aprendizaje para ver qué queda sin atender."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    491
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

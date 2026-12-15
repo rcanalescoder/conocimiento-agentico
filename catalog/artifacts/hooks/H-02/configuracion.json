@@ -1,0 +1,5 @@
+{
+  "evento": "PreToolUse",
+  "matcher": "Edit|Write",
+  "orden": ".claude/hooks/proteger-ratificado.py"
+}

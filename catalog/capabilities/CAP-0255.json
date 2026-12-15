@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0255",
+  "alias": [
+    "pasarela-openrouter"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 47,
+  "nombre": {
+    "es": "Pasarela OpenRouter"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Intermediario con una cuenta y una clave para muchos modelos de distintas empresas."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    304
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "OPE"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

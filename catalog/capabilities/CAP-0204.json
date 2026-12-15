@@ -1,0 +1,39 @@
+{
+  "id": "CAP-0204",
+  "alias": [
+    "conocimiento-enlazado-entre-proyectos"
+  ],
+  "dimension": "coste-y-aprendizaje",
+  "orden": 8,
+  "nombre": {
+    "es": "Conocimiento enlazado entre proyectos"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Las decisiones, los patrones y las pruebas difíciles de cada proyecto quedan identificados y enlazados, para recuperarlos sin juntar todos los proyectos en un repositorio.",
+    "en": "Each project's decisions, patterns and hard tests are identified and linked, so they can be retrieved without putting every project in one repository."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    313,
+    315,
+    316,
+    317,
+    332,
+    334,
+    358,
+    383,
+    390,
+    450,
+    452
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

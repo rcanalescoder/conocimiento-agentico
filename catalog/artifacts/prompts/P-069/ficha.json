@@ -1,0 +1,33 @@
+{
+  "id": "P-069",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Inventario de dientes"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones del espectro y para proteger lo ratificado",
+  "version": "2.0",
+  "huella": "sha256:82d3b7331063213e56f2519a0ffe8bfc218e658138a16cbe33cfb7c7e79aefca",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:1661d864a2fc6e19480f770a428b19a1c488c654863ad131182bc620e01079cc"
+  },
+  "capacidades": [
+    "CAP-0028",
+    "CAP-0081"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "373"
+  },
+  "estado": "publicado-en-el-libro"
+}

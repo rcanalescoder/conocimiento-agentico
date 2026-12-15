@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0329",
+  "alias": [
+    "validar-antes-de-generar"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 22,
+  "nombre": {
+    "es": "Validar antes de generar"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    301,
+    382
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL",
+      "MOD"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

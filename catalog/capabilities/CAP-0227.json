@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0227",
+  "alias": [
+    "deep-agents"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 19,
+  "nombre": {
+    "es": "Deep Agents"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Biblioteca de LangChain para montar un agente propio con modelos de varios proveedores."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    223
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

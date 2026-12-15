@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Pantalla del administrador · catálogo del equipo</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="fuentes/fonts.css">
+  <link rel="stylesheet" href="pantalla.css">
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__marca">
+      <svg class="cabecera__capas" viewBox="0 0 44 40" aria-hidden="true" data-glifo-marca></svg>
+      <div>
+        <p class="cabecera__kicker">Catálogo del equipo</p>
+        <h1 class="cabecera__titulo">Pantalla del administrador</h1>
+      </div>
+    </div>
+    <ul class="cabecera__capas-leyenda" aria-label="Las tres capas">
+      <li><span class="mu mu--libro"></span>Libro</li>
+      <li><span class="mu mu--equipo"></span>Equipo</li>
+      <li><span class="mu mu--proyecto"></span>Proyecto</li>
+    </ul>
+    <p class="cabecera__solo" title="Esta pantalla no escribe nada: las órdenes se ejecutan en la terminal."><span class="candado" aria-hidden="true"></span>Solo lectura</p>
+  </header>
+
+  <div class="zonas">
+    <nav class="buzon" aria-labelledby="buzon-titulo">
+      <div class="buzon__cabeza">
+        <h2 id="buzon-titulo" class="buzon__titulo">Buzón</h2>
+        <button type="button" class="boton-fino" data-recargar>Actualizar</button>
+      </div>
+      <p class="buzon__cifras" data-cifras></p>
+      <div data-buzon></div>
+    </nav>
+
+    <main id="contenido" class="detalle" tabindex="-1" data-detalle aria-live="polite">
+      <p class="vacio">Cargando las propuestas…</p>
+    </main>
+  </div>
+
+  <p class="aviso-error" data-error role="alert" hidden></p>
+  <script src="pantalla.js"></script>
+</body>
+</html>

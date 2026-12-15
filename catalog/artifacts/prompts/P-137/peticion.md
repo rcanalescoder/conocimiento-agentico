@@ -1,0 +1,1 @@
+Prepara en la CI un paso que regenere la salida con la versión fijada del generador y haga fallar la integración si no coincide con la del commit.

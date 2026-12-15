@@ -1,0 +1,36 @@
+{
+  "id": "S-decisiones",
+  "alias": [
+    "decisiones"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "decisiones"
+  },
+  "descripcion": {
+    "es": "Leer los ADR antes de cambiar el diseño y redactar uno nuevo cuando la propuesta contradiga alguno o añada una pieza al sistema. Usar al preparar el plan de un cambio o cuando se delegue una decisión de diseño."
+  },
+  "version": "2.0",
+  "huella": "sha256:c5a9ecd4fa431197620f13219cb3414eafd3a57ba8ecfc7db616d76fbf103a0a",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:38b0ca2be4a52ef785809b29f7de5d6b3b018af8c6a8b45059777417d6988cd0"
+  },
+  "capacidades": [
+    "CAP-0016"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:4c2da13971a41cd9220ac6f9fb2328b2501ede7f8943473a4ffb5626a9a54a0f"
+}

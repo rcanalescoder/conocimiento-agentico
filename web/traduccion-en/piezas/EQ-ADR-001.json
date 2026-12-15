@@ -1,0 +1,6 @@
+{
+  "id": "EQ-ADR-001",
+  "titulo": "Language and framework: Java with Spring Boot",
+  "descripcion": "The company's services are written in Java with Spring Boot, in the latest released version that the framework supports, and are built with Maven.",
+  "aplicabilidad": "Every new or rewritten service in the company. It does not require rewriting what already works, except where Architecture decides otherwise."
+}

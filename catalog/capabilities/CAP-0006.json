@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0006",
+  "alias": [
+    "supuestos-apuntados"
+  ],
+  "dimension": "que-se-pide",
+  "orden": 6,
+  "nombre": {
+    "es": "Supuestos apuntados"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    39
+  ],
+  "arranque": [
+    12
+  ],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

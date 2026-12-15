@@ -1,0 +1,32 @@
+{
+  "id": "P-130",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Modelo antes que código"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de otras propuestas",
+  "version": "1.0",
+  "huella": "sha256:ed4c040035035d96aa4b8a9f952733da55ebbf1d1e9f7d7ab362b0ea8ccf5f6d",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0020"
+  ],
+  "motivoPropuesta": {
+    "es": "Pide proponer el modelo de dominio (entidades, atributos y asociaciones) antes de escribir código."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

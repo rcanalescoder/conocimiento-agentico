@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0233",
+  "alias": [
+    "gemini-cli"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 25,
+  "nombre": {
+    "es": "Gemini CLI"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Runtime de Google desde terminal con ficheros de instrucciones en cada carpeta."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    223
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

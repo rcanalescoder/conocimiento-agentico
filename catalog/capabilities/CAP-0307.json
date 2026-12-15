@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0307",
+  "alias": [
+    "vibe-coding"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 33,
+  "nombre": {
+    "es": "Vibe coding"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Construir una aplicación pidiéndosela a un modelo en lenguaje natural y aceptando lo que parezca funcionar, sin una especificación que gobierne los cambios.",
+    "en": "Building an application by asking a model in natural language and accepting whatever seems to work, with no specification governing the changes."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    21,
+    355
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

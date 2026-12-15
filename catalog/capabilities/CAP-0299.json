@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0299",
+  "alias": [
+    "punto-de-partida"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 25,
+  "nombre": {
+    "es": "Punto de partida"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Saber si se empieza de cero o sobre un código sin especificar."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    28,
+    133
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

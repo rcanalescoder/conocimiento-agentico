@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0068",
+  "alias": [
+    "pruebas-segun-riesgo"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 43,
+  "nombre": {
+    "es": "Pruebas según riesgo"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Combina unitarias, BDD, propiedades y caracterización según lo que haya que proteger."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    87,
+    89,
+    355
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

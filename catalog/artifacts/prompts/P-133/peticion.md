@@ -1,0 +1,1 @@
+No edites a mano los ficheros generados. Si hace falta un cambio, proponlo en el modelo o en el generador y vuelve a generar.

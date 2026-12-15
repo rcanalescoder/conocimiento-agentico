@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0206",
+  "alias": [
+    "coste-de-la-imprecision"
+  ],
+  "dimension": "coste-y-aprendizaje",
+  "orden": 10,
+  "nombre": {
+    "es": "Coste de la imprecisión"
+  },
+  "tipo": "concepto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    65,
+    66,
+    195,
+    213,
+    377
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "ECO"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

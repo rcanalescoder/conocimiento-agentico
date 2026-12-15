@@ -1,0 +1,36 @@
+{
+  "id": "CAP-0138",
+  "alias": [
+    "skills-del-proyecto"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 6,
+  "nombre": {
+    "es": "Skills del proyecto"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    32,
+    33,
+    236,
+    250,
+    348,
+    400,
+    416,
+    451,
+    454
+  ],
+  "arranque": [
+    17
+  ],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,40 @@
+{
+  "id": "EQ-ADR-001",
+  "alias": [],
+  "tipo": "adr",
+  "papel": null,
+  "titulo": {
+    "es": "Lenguaje y marco: Java con Spring Boot"
+  },
+  "descripcion": {
+    "es": "Los servicios de la empresa se escriben en Java con Spring Boot, en la versión publicada más reciente que admita el marco, y se construyen con Maven."
+  },
+  "grupo": null,
+  "version": "1.0",
+  "huella": "sha256:e3d7690c1c3fe201f9278e807aa880780ededa19d52b38aa6df6195a5934f18c",
+  "archivo": "adr.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0016",
+    "CAP-0102"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Todo servicio nuevo o reescrito de la empresa. No obliga a reescribir lo que ya funciona fuera de los casos que decida Arquitectura."
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "equipo",
+    "iteracion": "Etapa 3: la empresa adopta la aplicación",
+    "aprobadoPor": "Roberto Canales Mora"
+  },
+  "estado": "aprobado-por-el-equipo",
+  "ambito": "empresa",
+  "decision": {
+    "estado": "vigente",
+    "sustituidaPor": null,
+    "excepcionDe": null,
+    "excepcion": null
+  },
+  "desde": "2026-12-07"
+}

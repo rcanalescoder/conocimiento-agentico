@@ -1,0 +1,40 @@
+{
+  "id": "H-01",
+  "alias": [],
+  "tipo": "hook",
+  "papel": null,
+  "titulo": {
+    "es": "Cargar la constitución y el relevo al empezar",
+    "en": "Load the constitution and the handover at start"
+  },
+  "descripcion": {
+    "es": "Al abrir cada sesión, el agente lee las reglas del proyecto y el estado en que lo dejó la sesión anterior, sin que nadie tenga que repetírselo.",
+    "en": "When each session opens, the agent reads the project rules and the state the previous session left, without anyone repeating them."
+  },
+  "version": "1.0",
+  "huella": "sha256:a586a4934cac51a80657e7ff362d22933dd7d28f03f348e3c203eb2e4900e4a1",
+  "archivo": "configuracion.json",
+  "versionAnterior": null,
+  "hook": {
+    "evento": "SessionStart",
+    "matcher": "",
+    "orden": "cat docs/constitucion.md docs/relevo.md"
+  },
+  "incompleto": true,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0166",
+    "CAP-0137",
+    "CAP-0185"
+  ],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "464"
+  },
+  "estado": "propuesta"
+}

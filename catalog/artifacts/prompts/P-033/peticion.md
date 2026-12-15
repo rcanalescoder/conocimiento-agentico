@@ -1,0 +1,1 @@
+Por defecto, un monolito modular. No separes lo que tiene que cambiar a la vez; propón un servicio nuevo solo si hay otro equipo, otro ritmo de entrega o una necesidad de escalado, y hazlo con un ADR.

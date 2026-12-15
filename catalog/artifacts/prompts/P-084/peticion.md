@@ -1,0 +1,1 @@
+Planifica y decide con el modelo de la sesión. Delega en subagentes con el modelo más barato que sirva las tareas mecánicas, como buscar en el código, leer registros o pasar las pruebas y resumir los fallos. Reserva el modelo caro para el diseño, las revisiones de seguridad y los cambios que tocan reglas ratificadas, y dime en el plan qué modelo usarás en cada parte.

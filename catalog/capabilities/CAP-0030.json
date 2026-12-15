@@ -1,0 +1,35 @@
+{
+  "id": "CAP-0030",
+  "alias": [
+    "pruebas-con-valor-esperado"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 5,
+  "nombre": {
+    "es": "Pruebas con valor esperado"
+  },
+  "tipo": "regla",
+  "que": {
+    "es": "La prueba espera lo que dice la especificación ratificada, aunque el código devuelva otra cosa."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    39,
+    81,
+    433,
+    435
+  ],
+  "arranque": [
+    2
+  ],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

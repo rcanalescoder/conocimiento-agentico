@@ -1,0 +1,1 @@
+Puedes leer y validar el modelo, pero no lo modifiques ni lances una generación sin que te lo apruebe. Enséñame antes en qué se diferencia de la versión revisada.

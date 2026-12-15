@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0326",
+  "alias": [
+    "round-trip-engineering"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 19,
+  "nombre": {
+    "es": "Round-trip engineering"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Sincronizar modelo y código en ambos sentidos es difícil, porque el código se corrige a mano."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    130
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MOD",
+      "MAN"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

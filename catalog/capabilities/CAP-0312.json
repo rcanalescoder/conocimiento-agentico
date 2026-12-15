@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0312",
+  "alias": [
+    "especificacion-primero"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 5,
+  "nombre": {
+    "es": "Especificación primero"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Especificar antes de programar; luego manda el código y la especificación envejece."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    173
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MOD"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

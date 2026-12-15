@@ -1,0 +1,45 @@
+{
+  "id": "CAP-0018",
+  "alias": [
+    "estructura-de-carpetas"
+  ],
+  "dimension": "como-se-organiza",
+  "orden": 5,
+  "nombre": {
+    "es": "Estructura de carpetas"
+  },
+  "tipo": "artefacto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    39,
+    80,
+    117,
+    118,
+    202,
+    253,
+    268,
+    284,
+    330,
+    336,
+    348,
+    366,
+    446,
+    447,
+    458
+  ],
+  "arranque": [
+    11
+  ],
+  "marcos": {
+    "swebok": [
+      "CON",
+      "SCM"
+    ],
+    "iso25010": [
+      "MAN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

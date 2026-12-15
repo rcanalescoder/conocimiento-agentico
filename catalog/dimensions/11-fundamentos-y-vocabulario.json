@@ -1,0 +1,18 @@
+{
+  "id": "fundamentos-y-vocabulario",
+  "orden": 11,
+  "grupo": "oficio",
+  "color": "#6b7280",
+  "nombre": {
+    "es": "Fundamentos y vocabulario",
+    "en": "Foundations and vocabulary"
+  },
+  "pregunta": {
+    "es": "¿Qué significan las palabras que usan el agente y el libro?",
+    "en": "What do the words the agent and the book use mean?"
+  },
+  "lema": {
+    "es": "Los conceptos que hay debajo de todo lo demás.",
+    "en": "The concepts underneath everything else."
+  }
+}

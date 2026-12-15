@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0294",
+  "alias": [
+    "objeto-valor"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 20,
+  "nombre": {
+    "es": "Objeto valor"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Objeto sin identidad, definido por sus valores y unidades, que se sustituye en vez de modificarse."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    73
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "DIS",
+      "MOD"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "H-02",
+  "alias": [],
+  "tipo": "hook",
+  "papel": null,
+  "titulo": {
+    "es": "Proteger lo ratificado",
+    "en": "Protect what has been ratified"
+  },
+  "descripcion": {
+    "es": "Antes de editar, pregunta si el cambio toca especificaciones, casos o pruebas ya aprobadas, y bloquea si el inventario de pruebas protegidas está roto.",
+    "en": "Before an edit, asks if the change touches approved specifications, cases or tests, and blocks if the inventory of protected tests is broken."
+  },
+  "version": "1.0",
+  "huella": "sha256:140534db6530afa836838dbb19f2316d8bbe23dc2684d63355820c4bd135c0d5",
+  "archivo": "configuracion.json",
+  "versionAnterior": null,
+  "hook": {
+    "evento": "PreToolUse",
+    "matcher": "Edit|Write",
+    "orden": ".claude/hooks/proteger-ratificado.py"
+  },
+  "incompleto": true,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0168",
+    "CAP-0087"
+  ],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "464"
+  },
+  "estado": "propuesta"
+}

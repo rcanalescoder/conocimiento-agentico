@@ -1,0 +1,33 @@
+{
+  "id": "CAP-0137",
+  "alias": [
+    "reglas-en-cada-sesion"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 5,
+  "nombre": {
+    "es": "Reglas en cada sesión"
+  },
+  "tipo": "regla",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    31,
+    36,
+    39,
+    40,
+    258,
+    347
+  ],
+  "arranque": [
+    21
+  ],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

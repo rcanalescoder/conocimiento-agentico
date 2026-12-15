@@ -1,0 +1,36 @@
+{
+  "id": "CAP-0020",
+  "alias": [
+    "modelo-de-dominio"
+  ],
+  "dimension": "como-se-organiza",
+  "orden": 7,
+  "nombre": {
+    "es": "Modelo de dominio"
+  },
+  "tipo": "concepto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    73,
+    75,
+    104,
+    116,
+    132,
+    362,
+    398,
+    454
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MOD",
+      "DIS"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

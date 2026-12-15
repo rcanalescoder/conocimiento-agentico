@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0156",
+  "alias": [
+    "cuando-usar-subagentes"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 24,
+  "nombre": {
+    "es": "Cuándo usar subagentes"
+  },
+  "tipo": "regla",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    227,
+    235,
+    246,
+    378,
+    470
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

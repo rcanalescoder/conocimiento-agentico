@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0147",
+  "alias": [
+    "calibrar-la-confianza"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 15,
+  "nombre": {
+    "es": "Calibrar la confianza"
+  },
+  "tipo": "control",
+  "que": {
+    "es": "Comprueba que el 90 % de confianza que declara el modelo corresponda a unos nueve aciertos de diez."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    229
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

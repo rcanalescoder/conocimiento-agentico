@@ -1,0 +1,39 @@
+{
+  "id": "H-06",
+  "alias": [],
+  "tipo": "hook",
+  "papel": null,
+  "titulo": {
+    "es": "Anotar el relevo antes de compactar",
+    "en": "Write the handover before compaction"
+  },
+  "descripcion": {
+    "es": "Antes de que se resuma la conversación, deja escrito en el relevo qué se estaba haciendo, para no perderlo.",
+    "en": "Before the conversation is summarised, records in the handover what was being done, so it is not lost."
+  },
+  "version": "1.0",
+  "huella": "sha256:d56a1ab1237d86d5510f3bebae19c379ba3ca7f0cf8282e48180283d935e2371",
+  "archivo": "configuracion.json",
+  "versionAnterior": null,
+  "hook": {
+    "evento": "PreCompact",
+    "matcher": "",
+    "orden": ".claude/hooks/anotar-relevo.sh"
+  },
+  "incompleto": true,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0184",
+    "CAP-0185"
+  ],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "464"
+  },
+  "estado": "propuesta"
+}

@@ -1,0 +1,5 @@
+{
+  "id": "S-cierre",
+  "descripcion": "Leave the closing note of a change with the test record, the part for the reviewer and the lessons learned. Use when the cross-check skill finds no gaps and the document skill has finished, before asking for integration.",
+  "titulo": "closing"
+}

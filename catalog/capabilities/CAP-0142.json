@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0142",
+  "alias": [
+    "agentes-por-papel"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 10,
+  "nombre": {
+    "es": "Agentes por papel"
+  },
+  "tipo": "rol",
+  "que": {
+    "es": "Varios agentes trabajan a la vez con papeles distintos (uno analiza, otro implementa y otro revisa), coordinados por un orquestador.",
+    "en": "Several agents work at once with different roles (one analyses, one implements, one reviews), coordinated by an orchestrator."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    137
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

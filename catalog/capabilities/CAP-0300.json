@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0300",
+  "alias": [
+    "que-es-especificar"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 26,
+  "nombre": {
+    "es": "Qué es especificar"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Acuerdo versionado sobre el comportamiento: requisitos, criterios, ejemplos, propiedades y contratos."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    22,
+    53,
+    133
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

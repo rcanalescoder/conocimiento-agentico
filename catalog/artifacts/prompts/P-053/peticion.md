@@ -1,0 +1,1 @@
+Antes de implementar, lee docs/arquitectura.md y localiza las representaciones ratificadas para el alcance del cambio: prosa, diagramas, contratos o interfaces. Si discrepan, registra la diferencia y espera la decisión necesaria; el formato más cercano al código no adquiere autoridad por ser más fácil de procesar.

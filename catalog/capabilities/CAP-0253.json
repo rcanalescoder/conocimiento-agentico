@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0253",
+  "alias": [
+    "orden-memory"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 45,
+  "nombre": {
+    "es": "Orden memory"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Muestra y edita los CLAUDE.md cargados y la memoria automática."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    238
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

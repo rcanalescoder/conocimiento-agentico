@@ -1,0 +1,1 @@
+Antes de dar la tarea por terminada, revisa la lista de tareas y dime cuáles siguen abiertas. Repasa también punto por punto lo que te pedí y dime qué está hecho, qué falta y qué no has podido comprobar. Nada queda sin dueño: cada pendiente va a una tarea, se aplaza con motivo o me espera a mí.

@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0306",
+  "alias": [
+    "verificacion-y-validacion"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 32,
+  "nombre": {
+    "es": "Verificación y validación"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Verificar es comprobar que se cumple lo especificado; validar, comprobar con las partes interesadas que se satisface la necesidad real.",
+    "en": "Verifying checks that what was specified is met; validating checks with stakeholders that the real need is satisfied."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    61,
+    62,
+    63,
+    135
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

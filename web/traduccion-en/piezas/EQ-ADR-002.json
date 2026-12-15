@@ -1,0 +1,6 @@
+{
+  "id": "EQ-ADR-002",
+  "titulo": "Data: the company's PostgreSQL, with a versioned schema",
+  "descripcion": "The data lives in the PostgreSQL database that the company provides; the schema changes only through numbered migrations kept with the code.",
+  "aplicabilidad": "Every application that stores data. Applications without data of their own have nothing to comply with."
+}

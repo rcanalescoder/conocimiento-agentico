@@ -1,0 +1,1 @@
+Si la condición para dar una tarea por terminada no dice con qué orden se comprueba, propónme una que la demuestre (por ejemplo, que las pruebas de colisiones terminen sin fallos) antes de empezar, y no la des por cumplida hasta que su salida aparezca en la conversación.

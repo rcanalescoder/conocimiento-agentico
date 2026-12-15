@@ -1,0 +1,36 @@
+{
+  "id": "CAP-0099",
+  "alias": [
+    "expediente-del-cambio"
+  ],
+  "dimension": "como-se-cambia",
+  "orden": 10,
+  "nombre": {
+    "es": "Expediente del cambio"
+  },
+  "tipo": "artefacto",
+  "que": {
+    "es": "Carpeta de un cambio que reúne su motivo, el diseño, las tareas y los deltas, y pasa al archivo cuando el cambio se integra.",
+    "en": "Folder for one change gathering its rationale, design, tasks and deltas, which moves to the archive once the change is integrated."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    59,
+    199,
+    283,
+    288,
+    321,
+    424,
+    431,
+    458
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

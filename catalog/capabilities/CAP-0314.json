@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0314",
+  "alias": [
+    "fuente-por-reglas"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 7,
+  "nombre": {
+    "es": "Fuente por reglas"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Un generador determinista revisado por el equipo produce siempre el mismo resultado desde las reglas."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    181
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MOD"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

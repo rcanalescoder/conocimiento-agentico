@@ -1,0 +1,1 @@
+Cuando tomes una decisión de diseño que alguien querrá entender dentro de seis meses, escribe un ADR breve con las alternativas descartadas y enlázalo desde el plan y desde la tarea que lo aplica. Para decisiones rutinarias no hace falta.

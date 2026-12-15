@@ -1,0 +1,29 @@
+{
+  "id": "P-001",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Especificación de lo que ya existe"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones para trabajar con proyectos que ya existen",
+  "version": "1.0",
+  "huella": "sha256:be9f868d909dac14b684be552dd0cdfa71ef8bd08a8183335d13f7ae8dd7517d",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0126"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "361"
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,7 @@
+Antes de añadir una dependencia, dime para qué la necesitas y si se puede resolver con lo que ya tiene el proyecto o con unas pocas líneas propias. Comprueba en el registro que el paquete existe con ese nombre exacto, quién lo mantiene, cuándo publicó su última versión y con qué licencia se distribuye. No la instales hasta que te conteste y, si te digo que sí, fija la versión exacta en el fichero de bloqueo.
+
+Comprueba también si las bibliotecas que ya usamos están en su última versión y enséñame qué cambiaría antes de actualizar nada. Consulta un servicio que registre vulnerabilidades conocidas, enviándole solo el nombre y la versión de cada biblioteca, y dime cuáles nos afectan.
+
+Mira si la CI ya genera una SBOM y un documento de procedencia en cada construcción; si falta alguno, propón los pasos que habría que añadir al flujo de trabajo y no lo modifiques hasta que yo lo apruebe.
+
+Compara la SBOM de la última construcción con las bases de datos de vulnerabilidades y con la lista de licencias permitidas, y dime qué componentes nos afectan, con su gravedad y las versiones del juego que los incluyen. Comprueba también con gh attestation verify que el paquete publicado tiene la procedencia de nuestra CI. No decidas tú qué riesgo aceptamos.

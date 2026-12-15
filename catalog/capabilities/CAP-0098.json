@@ -1,0 +1,36 @@
+{
+  "id": "CAP-0098",
+  "alias": [
+    "dividir-un-cambio-grande"
+  ],
+  "dimension": "como-se-cambia",
+  "orden": 9,
+  "nombre": {
+    "es": "Dividir un cambio grande"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    44,
+    243,
+    246,
+    298,
+    301,
+    376,
+    383,
+    401,
+    479,
+    486
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "GES",
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

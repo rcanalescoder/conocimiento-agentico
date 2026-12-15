@@ -1,0 +1,33 @@
+{
+  "id": "CAP-0025",
+  "alias": [
+    "eventos-asincronos"
+  ],
+  "dimension": "como-se-organiza",
+  "orden": 12,
+  "nombre": {
+    "es": "Eventos asíncronos"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Forma de comunicar servicios en la que uno publica que ha pasado algo y los demás reaccionan a su ritmo; esos eventos también son un contrato.",
+    "en": "A way for services to communicate: one publishes that something happened and the others react at their own pace; those events are also a contract."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    103,
+    106
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "ARQ",
+      "DIS"
+    ],
+    "iso25010": [
+      "COM"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

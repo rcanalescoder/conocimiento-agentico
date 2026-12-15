@@ -1,0 +1,1 @@
+Antes de pedirme que revise el cambio, ejecuta openspec validate con --strict y corrige los errores de estructura. Después dime qué decisiones de contenido quedan para mí.

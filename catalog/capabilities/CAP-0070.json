@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0070",
+  "alias": [
+    "revision-de-convergencia"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 45,
+  "nombre": {
+    "es": "Revisión de convergencia"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Detecta con ayuda del modelo el trabajo que queda pendiente respecto a lo acordado."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    257
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

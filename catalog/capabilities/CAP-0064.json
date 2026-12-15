@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0064",
+  "alias": [
+    "probar-el-ciclo-completo"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 39,
+  "nombre": {
+    "es": "Probar el ciclo completo"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Comprueba que el modelo lee, edita y ejecuta, no solo que responde bien en chat."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    306
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

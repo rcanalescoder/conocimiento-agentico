@@ -1,0 +1,33 @@
+{
+  "id": "P-071",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Prueba que muerde"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones del espectro y para proteger lo ratificado",
+  "version": "2.0",
+  "huella": "sha256:a3577950cdbee73e5130533b0465d23fdbdeebac55ec333745644f4c066fc29d",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:c2942c383f685d83aac25a81aa039b92280235dae9a1c3a3dd9182104b0ae7cb"
+  },
+  "capacidades": [
+    "CAP-0028",
+    "CAP-0079"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "373"
+  },
+  "estado": "publicado-en-el-libro"
+}

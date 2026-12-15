@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0022",
+  "alias": [
+    "constitucion-del-proyecto"
+  ],
+  "dimension": "como-se-organiza",
+  "orden": 9,
+  "nombre": {
+    "es": "Constitución del proyecto"
+  },
+  "tipo": "artefacto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    254,
+    375,
+    446
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

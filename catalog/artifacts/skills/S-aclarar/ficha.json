@@ -1,0 +1,36 @@
+{
+  "id": "S-aclarar",
+  "alias": [
+    "aclarar"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "aclarar"
+  },
+  "descripcion": {
+    "es": "Encontrar lo que una petición o una especificación deja sin decidir y preguntarlo antes de planificar. Usar cuando llegue una funcionalidad nueva o cuando un requisito lleve la marca [NECESITA ACLARACIÓN]."
+  },
+  "version": "1.1",
+  "huella": "sha256:407676ae5406b8471a72ffb187e9b397ad3cb107ba071cdebb47e45472a4ee56",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:1c5c14dbc14c6a2457c5a6c0bb7ef5ab444a57db4b321bc918d77379ae60e75a"
+  },
+  "capacidades": [
+    "CAP-0002"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:a592db1261e6daaaea6fbafaab421eb2293346a6f979e321b7205a3a69b85023"
+}

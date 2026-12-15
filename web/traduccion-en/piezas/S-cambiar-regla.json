@@ -1,0 +1,5 @@
+{
+  "id": "S-cambiar-regla",
+  "descripcion": "Propose the change of a ratified rule without touching its test and wait for ratification before updating anything. Use when a value or a behaviour listed in tests/teeth.yaml has to change.",
+  "titulo": "change-rule"
+}

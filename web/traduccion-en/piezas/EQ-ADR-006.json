@@ -1,0 +1,5 @@
+{
+  "id": "EQ-ADR-006",
+  "descripcion": "The agent stored the receipts, the photos, the accounts and the sessions in a SQLite file in the application's folder, and created the tables at startup.",
+  "aplicabilidad": "Only the example expense-receipt application, in its version before stage 3. It serves as a model for recording what an agent decided without anyone asking it to."
+}

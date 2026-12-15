@@ -1,0 +1,5 @@
+{
+  "id": "S-planificar",
+  "descripcion": "Write the plan for a change, check it against the constitution and split it into small tasks that note the requirements they cover. Use when the change's deltas are ratified and before the first code edit.",
+  "titulo": "plan-change"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "integrar-y-entregar",
+  "orden": 7,
+  "grupo": "proyecto",
+  "color": "#2c8a4b",
+  "nombre": {
+    "es": "Integrar y entregar",
+    "en": "Integrate and deliver"
+  },
+  "pregunta": {
+    "es": "¿Se comprueba cada cambio antes de aceptarlo, y puedes volver atrás?",
+    "en": "Is every change checked before it is accepted, and can you roll back?"
+  },
+  "lema": {
+    "es": "Cada cambio se comprueba solo antes de aceptarlo, y la vuelta atrás.",
+    "en": "Every change is checked automatically before it is accepted, and you can roll back."
+  }
+}

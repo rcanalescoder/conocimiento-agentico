@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0036",
+  "alias": [
+    "caso-de-prueba"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 11,
+  "nombre": {
+    "es": "Caso de prueba"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Ejemplo con resultado observable que precisa cómo se entiende un requisito."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    51,
+    53
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0262",
+  "alias": [
+    "reqif-y-oslc"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 54,
+  "nombre": {
+    "es": "ReqIF y OSLC"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Intercambian requisitos entre equipos y enlazan requisito y prueba en herramientas distintas."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    325
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

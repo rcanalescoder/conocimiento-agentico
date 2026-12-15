@@ -1,0 +1,1 @@
+Lee los ADR antes de cambiar el diseño. Si tu propuesta contradice uno o añade una pieza nueva al sistema, para y redacta un ADR.

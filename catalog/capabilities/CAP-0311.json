@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0311",
+  "alias": [
+    "especificacion-como-proyeccion"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 4,
+  "nombre": {
+    "es": "Especificación como proyección"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "El código pierde el porqué de las decisiones, por eso la especificación viva se versiona."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    193
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MOD"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

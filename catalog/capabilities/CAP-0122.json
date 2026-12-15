@@ -1,0 +1,33 @@
+{
+  "id": "CAP-0122",
+  "alias": [
+    "rama-principal-protegida"
+  ],
+  "dimension": "integrar-y-entregar",
+  "orden": 12,
+  "nombre": {
+    "es": "Rama principal protegida"
+  },
+  "tipo": "control",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    144,
+    157,
+    186,
+    272,
+    348,
+    373,
+    427,
+    484
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

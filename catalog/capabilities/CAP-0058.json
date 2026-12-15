@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0058",
+  "alias": [
+    "hallazgos-convertidos-en-reglas"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 33,
+  "nombre": {
+    "es": "Hallazgos convertidos en reglas"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Si el revisor repite un hallazgo, se convierte en regla automática de la CI."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    471
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO",
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

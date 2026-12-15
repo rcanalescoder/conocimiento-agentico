@@ -1,0 +1,1 @@
+Antes de dar por terminada una revisión, lista los ficheros que tenías que revisar y marca cuáles has abierto de verdad. Si alguno ha quedado sin abrir, dilo en el informe en lugar de dar la revisión por completa. Si has usado subagentes, pídeles la lista de ficheros que abrieron y compárala con la que les encargaste antes de repetir sus conclusiones.

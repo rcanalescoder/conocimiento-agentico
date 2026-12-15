@@ -1,0 +1,36 @@
+{
+  "id": "S-corregir-fallo",
+  "alias": [
+    "corregir-fallo"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "corregir-fallo"
+  },
+  "descripcion": {
+    "es": "Corregir un fallo dejando escrito qué hace hoy el programa, qué debería hacer y qué no debe cambiar, con una prueba que lo reproduzca. Usar cuando se informe de un comportamiento que contradice un requisito."
+  },
+  "version": "1.1",
+  "huella": "sha256:15314f3cc519d41cf8b008cb906633085ce4a6a8324ba20c299e2fd002558d33",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:b88715f70c6bd00ac70e20411b3fe3efa8b48844bff242976e3ba25ecf72852a"
+  },
+  "capacidades": [
+    "CAP-0013"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:43191d70b2674d8db9826c0338a8107ebb606c7de3f9759c15ffeeb89f33d363"
+}

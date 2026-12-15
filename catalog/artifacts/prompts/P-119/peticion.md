@@ -1,0 +1,1 @@
+Implementa las tareas de tasks.md por orden y marca cada una al terminarla. Si una tarea obliga a cambiar un requisito, para y actualiza primero el delta.

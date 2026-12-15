@@ -1,0 +1,1 @@
+Al cerrar cada tarea, anota en docs/relevo.md la versión de Claude Code (la que devuelve claude --version), el modelo con el que has trabajado, cuántos subagentes has lanzado y cuántos intentos hicieron falta hasta tener las pruebas en verde.

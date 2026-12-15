@@ -1,0 +1,1 @@
+Para cada funcionalidad, revisa también los requisitos de calidad (rendimiento, seguridad, accesibilidad, mantenibilidad, según ISO/IEC 25010) y marca expresamente los que no apliquen.

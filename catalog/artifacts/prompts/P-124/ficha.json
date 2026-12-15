@@ -1,0 +1,32 @@
+{
+  "id": "P-124",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Procedimiento como skill versionada"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de otras propuestas",
+  "version": "1.0",
+  "huella": "sha256:748637d65f44b60fc9602abff17151579622ef22d1020a71bfc8e1feb24cf103",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0339"
+  ],
+  "motivoPropuesta": {
+    "es": "Convierte un procedimiento en una skill con versión, es decir, conocimiento propio del proyecto con identidad. Encaje débil."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

@@ -1,0 +1,18 @@
+{
+  "id": "como-se-cambia",
+  "orden": 6,
+  "grupo": "proyecto",
+  "color": "#d4880f",
+  "nombre": {
+    "es": "Cómo se cambia",
+    "en": "How it changes"
+  },
+  "pregunta": {
+    "es": "¿Puedes pedir un cambio sin que se descontrole el resto?",
+    "en": "Can you ask for a change without the rest getting out of hand?"
+  },
+  "lema": {
+    "es": "Cambios pequeños, con un plan guardado, y contrastar lo hecho con lo pedido.",
+    "en": "Small changes, a saved plan, and comparing what was done with what was asked."
+  }
+}

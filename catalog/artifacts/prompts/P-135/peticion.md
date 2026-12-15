@@ -1,0 +1,1 @@
+Cuando una convención de arquitectura se repita en todos los módulos, propón llevarla al generador para que se aplique sola, y dime qué ficheros cambiarían al regenerar.

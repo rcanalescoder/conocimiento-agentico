@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0152",
+  "alias": [
+    "configuracion-del-agente"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 20,
+  "nombre": {
+    "es": "Configuración del agente"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Ocho vías para configurar al agente: contexto, skills, subagentes, comandos, reglas, ajustes, hooks y MCP."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    193,
+    220
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

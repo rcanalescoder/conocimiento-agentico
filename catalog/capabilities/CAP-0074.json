@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0074",
+  "alias": [
+    "verja-en-local"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 49,
+  "nombre": {
+    "es": "Verja en local"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Sin servidor de CI, los mismos scripts se ejecutan en local antes de integrar con merge no-ff."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    479
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL",
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

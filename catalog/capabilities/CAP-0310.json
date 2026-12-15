@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0310",
+  "alias": [
+    "especificacion-como-fuente"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 3,
+  "nombre": {
+    "es": "Especificación como fuente"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Los cambios entran por un fichero de reglas y un generador propio escribe el código."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    132,
+    174
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MOD"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

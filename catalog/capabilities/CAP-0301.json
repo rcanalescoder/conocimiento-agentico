@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0301",
+  "alias": [
+    "que-es-un-cambio"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 27,
+  "nombre": {
+    "es": "Qué es un cambio"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Agrupa lo que modifica la especificación, el trabajo para construirlo y la evidencia de aceptación."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    54
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM",
+      "MAN"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

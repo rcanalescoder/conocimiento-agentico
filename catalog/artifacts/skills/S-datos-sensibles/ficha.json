@@ -1,0 +1,47 @@
+{
+  "id": "S-datos-sensibles",
+  "alias": [
+    "datos-sensibles"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "datos-sensibles"
+  },
+  "descripcion": {
+    "es": "Marcar en el modelo y en el glosario qué datos son sensibles y comprobar que lo que se genera o se escribe (código, registros, trazas, datos de prueba y lo que queda escrito para el agente) respeta esa marca. Usar cuando un cambio añada o toque datos de personas, secretos o datos que la organización considere reservados, y después de cada regeneración."
+  },
+  "version": "1.0",
+  "huella": "sha256:61f4005b8f17e19713ffc67bf8f1a4d7aa18a461e6922e64143aa940dba545a6",
+  "archivo": "SKILL.md",
+  "versionAnterior": null,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0109"
+  ],
+  "motivoPropuesta": {
+    "es": "Comprueba que lo generado respeta lo que el modelo marca como sensible."
+  },
+  "aplicabilidad": {
+    "es": "Proyectos que manejan datos de personas, secretos o datos reservados. No recoge los requisitos de ningún marco ni norma de gobierno del dato; quien siga alguno (por ejemplo, DAMA-DMBOK o las especificaciones UNE 0077 a 0081) tiene que contrastarlo aparte.",
+    "en": "Projects that handle personal data, secrets or restricted data. It does not include the requirements of any data governance framework or standard; anyone following one (for example, DAMA-DMBOK or the UNE 0077 to 0081 specifications) has to check against it separately."
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "catalogo",
+    "pagina": null
+  },
+  "reconocimiento": [
+    {
+      "tipo": "inspirada-en",
+      "quien": "Pedro (@PedroAeriaa)",
+      "enlace": "https://x.com/PedroAeriaa",
+      "fecha": "2026-12-11",
+      "que": {
+        "es": "«Aplicar Gobierno del Dato como Código», del catálogo de su equipo",
+        "en": "“Apply Data Governance as Code”, from their team's catalogue"
+      }
+    }
+  ],
+  "estado": "propuesta"
+}

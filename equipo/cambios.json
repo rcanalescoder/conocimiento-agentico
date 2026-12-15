@@ -1,0 +1,167 @@
+[
+  {
+    "fecha": "2026-12-07",
+    "iteracion": "Etapa 2: la aplicación pasa a tener varios usuarios",
+    "que": {
+      "es": "Primera pieza propia del equipo: una petición con los casos de abuso que hay que probar cuando una aplicación pasa a tener cuentas."
+    },
+    "elementos": [
+      "EQ-P-001"
+    ],
+    "aprobadoPor": "Roberto Canales Mora",
+    "tipo": "alta",
+    "propuesta": "PR-0001",
+    "sesion": "docs/videos/video-2/ejercicio/registro",
+    "huellas": {
+      "EQ-P-001": "sha256:89ca61f7066a2b6cdcf49b813abbc446d460b1f71ba640fb4a9b4b1123cbf60d"
+    },
+    "version": "0.2.0"
+  },
+  {
+    "fecha": "2026-12-07",
+    "iteracion": "Etapa 3: la empresa adopta la aplicación",
+    "que": {
+      "es": "Cuatro ADR de ámbito empresa y vigentes: Java con Spring Boot, datos en PostgreSQL con el esquema versionado, entrada con la cuenta corporativa y estructura por capas con pruebas en cada una."
+    },
+    "elementos": [
+      "EQ-ADR-001",
+      "EQ-ADR-002",
+      "EQ-ADR-003",
+      "EQ-ADR-004"
+    ],
+    "aprobadoPor": "Roberto Canales Mora",
+    "tipo": "alta",
+    "propuesta": "PR-0002",
+    "sesion": "docs/bitacora/fase-9/bitacora.jsonl",
+    "huellas": {
+      "EQ-ADR-001": "sha256:ddaeffd3a1afd3f250ef57b1c48b7dde86c424382a5cc2bcd270dbd99113a25f",
+      "EQ-ADR-002": "sha256:544e4b006a77ea58d92eaf0dee785593ddaed931a981b121594aac10ae043817",
+      "EQ-ADR-003": "sha256:96ad264484572ae6ee107f443cb971780b6d7016b6b0c62612ead8fa00b332f7",
+      "EQ-ADR-004": "sha256:99814f2aa44e73a3d7aa860f2b10edba59ac60cbf10a17aa48d47d198a5b5e99"
+    },
+    "version": "0.3.0"
+  },
+  {
+    "fecha": "2026-12-07",
+    "iteracion": "Etapa 3: la empresa adopta la aplicación",
+    "que": {
+      "es": "Una petición del equipo para rehacer una aplicación sin perder lo que hace (EQ-P-002), y cuatro ADR de proyecto, ya sustituidos, con lo que la aplicación de tickets decidió sin que nadie lo pidiera: JavaScript sin librerías, un fichero SQLite, cuentas propias y todo el servidor en un fichero (EQ-ADR-005 a EQ-ADR-008)."
+    },
+    "elementos": [
+      "EQ-ADR-005",
+      "EQ-ADR-006",
+      "EQ-ADR-007",
+      "EQ-ADR-008",
+      "EQ-P-002"
+    ],
+    "aprobadoPor": "Roberto Canales Mora",
+    "tipo": "alta",
+    "propuesta": "PR-0003",
+    "sesion": "https://github.com/rcanalescoder/tickets-por-etapas/tree/main/etapa-3-empresa",
+    "huellas": {
+      "EQ-ADR-005": "sha256:9355dcd519ccddca64e2d056d51e6d55b55500fb3b32df196409b6287ba283cf",
+      "EQ-ADR-006": "sha256:6e94804a69a6c918c8cf3c9b8247d3d61de7c3415cc2b1024dc02a89bdf065b1",
+      "EQ-ADR-007": "sha256:52d7de79aa0d3358f03c6c11b686c092bc4ebcc995afdecbcf955dac6db4d7b8",
+      "EQ-ADR-008": "sha256:6085570473bffdd79bc677d7daaaf49c2835d68af35029d9affba26a71922582",
+      "EQ-P-002": "sha256:80561e9b6b193d15249a868757667c48a42550cb9047ddaf63a69ef7dce5dc35"
+    },
+    "version": "0.4.0"
+  },
+  {
+    "fecha": "2026-12-07",
+    "version": "0.5.0",
+    "iteracion": "Trabajo en Aplicación de tickets · elena",
+    "que": {
+      "es": "La adaptación 1.1-local.1 añade una comprobación temprana de preparación, conserva la evidencia de aprobaciones previas al commit y distingue pruebas superadas, omitidas y bloqueadas. Hace explícitas las reparaciones de la base y diferencia preparación, comprobación e integración."
+    },
+    "elementos": [
+      "EQ-S-incorporar-cambio"
+    ],
+    "aprobadoPor": "Roberto Canales Mora",
+    "tipo": "alta",
+    "propuesta": "PR-0004",
+    "sesion": "changes/csv-mensual/cierre.md; changes/csv-mensual/adaptacion-skill.md; commit 29578544b96f1c08e6943e21ed3e7ed3bb321e3a; integración ea79ee997de888749f78a09964845229922b684d",
+    "huellas": {
+      "EQ-S-incorporar-cambio": "sha256:635c4353a31791a704c5bfdd8596abaf50b52346bb353c734bfd0e30d9ec7b43"
+    },
+    "deriva": [
+      {
+        "propuesta": "PR-0004",
+        "base": "S-incorporar-cambio",
+        "proponente": "Elena Prieto"
+      }
+    ]
+  },
+  {
+    "fecha": "2026-12-07",
+    "version": "0.6.0",
+    "iteracion": "Etapa 5: los programadores mejoran el catálogo",
+    "que": {
+      "es": "Una excepción de proyecto (EQ-ADR-009) a la obligación 3.4 de EQ-ADR-003: hasta el 30 de junio de 2027, la aplicación de tickets guarda quién aprueba los gastos de quién en una relación propia, solo para aprobar o rechazar."
+    },
+    "elementos": [
+      "EQ-ADR-009"
+    ],
+    "aprobadoPor": "Roberto Canales Mora",
+    "tipo": "alta",
+    "propuesta": "PR-0005",
+    "sesion": "docs/videos/video-5/ejercicio/registro/jorge/ (turnos 002 y 003); borrador en el proyecto: changes/aprobacion-gastos/adr-excepcion-identidad.md (ADR-TICKETS-001)",
+    "huellas": {
+      "EQ-ADR-009": "sha256:9b166a6f06f80b4b85dc0224a748e7e27e277abb036dcb54f914e4c4fb7ad628"
+    }
+  },
+  {
+    "fecha": "2026-12-07",
+    "version": "0.7.0",
+    "iteracion": "Etapa 5: los programadores mejoran el catálogo",
+    "que": {
+      "es": "EQ-ADR-003 pasa a la versión 1.1 con el título «Identidad: acceso con credenciales corporativas». Cambia solo el título y una línea de versión; las obligaciones 3.1 a 3.5 no cambian."
+    },
+    "elementos": [
+      "EQ-ADR-003"
+    ],
+    "aprobadoPor": "Roberto Canales Mora",
+    "tipo": "cambio",
+    "propuesta": "PR-0006",
+    "sesion": "Revisión del vídeo «Gobierno corporativo de activos» (versión f), 7 dic 2026: la escena del choque nombra la norma por su asunto, «Credenciales corporativas»",
+    "huellas": {
+      "EQ-ADR-003": "sha256:2f2baa2de10b184f5d217e725c8a89d3f1463ca72355e11483d939d1187afb5d"
+    }
+  },
+  {
+    "fecha": "2026-12-08",
+    "version": "0.9.0",
+    "iteracion": "Etapa 5: los programadores mejoran el catálogo",
+    "que": {
+      "es": "EQ-S-proponer-cambio 1.0: la versión del equipo de S-proponer-cambio 2.0 trae dentro la plantilla del delta (docs/plantillas/delta.md), copiada tal cual del libro (apéndice C.4, pág. 454). Si el proyecto no la tiene, la skill la usa y ofrece guardarla; el resto del procedimiento no cambia."
+    },
+    "elementos": [
+      "EQ-S-proponer-cambio"
+    ],
+    "aprobadoPor": "Roberto Canales Mora",
+    "tipo": "alta",
+    "propuesta": "PR-0007",
+    "sesion": "docs/videos/video-5/ejercicio/RESUMEN.md («Lo que enseña», puntos 2 y 5); docs/videos/video-5/ejercicio/registro/elena/002-respuesta.md, 003-respuesta.md y 009-respuesta.md",
+    "huellas": {
+      "EQ-S-proponer-cambio": "sha256:4e42efc35a1d8d64105e6391e084de5600f7ae7b2cc4c0ac55093eef0e23910e"
+    }
+  },
+  {
+    "fecha": "2026-12-08",
+    "version": "0.10.0",
+    "iteracion": "Etapa 5: los programadores mejoran el catálogo",
+    "que": {
+      "es": "EQ-S-incorporar-cambio 1.1: trae dentro la plantilla del requisito (docs/plantillas/requisito.md), copiada tal cual del libro (apéndice C.4, pág. 454), y añade un paso 11: al cerrar, si se ha usado una pieza adaptada que ya ha funcionado en trabajo real, comprueba si el MCP tiene buzón (--buzon) y, si lo tiene, pregunta al usuario si se manda al equipo con propose."
+    },
+    "elementos": [
+      "EQ-S-incorporar-cambio"
+    ],
+    "aprobadoPor": "Roberto Canales Mora",
+    "tipo": "cambio",
+    "propuesta": "PR-0008",
+    "sesion": "docs/videos/video-5/ejercicio/RESUMEN.md («Lo que enseña», puntos 2 y 5); docs/videos/video-5/ejercicio/registro/elena/002-respuesta.md, 003-respuesta.md y 009-respuesta.md",
+    "huellas": {
+      "EQ-S-incorporar-cambio": "sha256:531b689a1f1f4072ddd25f78789f9849c09254b776371cf1a5d0ba843f1a0dd0"
+    }
+  }
+]

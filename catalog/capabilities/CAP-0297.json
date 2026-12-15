@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0297",
+  "alias": [
+    "producto-con-ia-dentro"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 23,
+  "nombre": {
+    "es": "Producto con IA dentro"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Distingue desarrollar con IA de construir un producto que incorpora un modelo."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    29,
+    88,
+    133
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "FCO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

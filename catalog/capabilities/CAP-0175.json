@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0175",
+  "alias": [
+    "motivo-sin-conjeturas"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 43,
+  "nombre": {
+    "es": "Motivo sin conjeturas"
+  },
+  "tipo": "regla",
+  "que": {
+    "es": "Hace que el agente cite el fichero de cada afirmación o admita que falta."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    318
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "S-resumen-cambios",
+  "alias": [
+    "resumen-cambios"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "resumen-cambios"
+  },
+  "descripcion": {
+    "es": "Resume los cambios sin confirmar y señala riesgos. Usar al revisar el diff."
+  },
+  "version": "1.0",
+  "huella": "sha256:242553fcebd58c8d13bc962124b45a6fa454bf61f1dc2b0412bd469df593d54b",
+  "archivo": "SKILL.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0094"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:a4ad26ae4d73737d305936261d183804ea2bafa652df7f269220eae0f995e52a"
+}

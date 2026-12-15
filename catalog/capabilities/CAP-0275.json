@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0275",
+  "alias": [
+    "accidentes-de-implementacion"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 1,
+  "nombre": {
+    "es": "Accidentes de implementación"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Decisiones que el agente tomó sin que nadie las pidiera ni las decidiera."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    29
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "DIS"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

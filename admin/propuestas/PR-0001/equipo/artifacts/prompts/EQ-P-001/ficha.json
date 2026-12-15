@@ -1,0 +1,30 @@
+{
+  "id": "EQ-P-001",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Casos de abuso del acceso con cuentas"
+  },
+  "descripcion": {
+    "es": "Antes de dar por terminada una funcionalidad con cuentas, convertir en pruebas contra el servidor lo que intentaría quien quiere ver o tocar lo que no es suyo, o dejar fuera a los demás, y sacar a la luz las decisiones de acceso que la petición no fijaba."
+  },
+  "grupo": "Peticiones del equipo",
+  "version": "1.0",
+  "huella": "sha256:0b3a3559f56e4c4f5a17f742b05b7c3913613c0a8ba567e91df06037c9d8c408",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0108"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Aplicaciones con cuentas en las que cada persona tiene datos propios y alguien ve los de todos. No sustituye a una auditoría de seguridad ni a una revisión de protección de datos."
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "equipo",
+    "iteracion": "Etapa 2: la aplicación pasa a tener varios usuarios"
+  },
+  "estado": "propuesta"
+}

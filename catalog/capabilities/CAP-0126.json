@@ -1,0 +1,45 @@
+{
+  "id": "CAP-0126",
+  "alias": [
+    "especificar-lo-existente"
+  ],
+  "dimension": "usarla-y-mantenerla",
+  "orden": 4,
+  "nombre": {
+    "es": "Especificar lo existente"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    41,
+    42,
+    43,
+    44,
+    175,
+    203,
+    205,
+    278,
+    283,
+    326,
+    361,
+    385,
+    386,
+    424,
+    439,
+    447,
+    451
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MAN",
+      "REQ"
+    ],
+    "iso25010": [
+      "MAN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

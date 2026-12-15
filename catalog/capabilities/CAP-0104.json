@@ -1,0 +1,39 @@
+{
+  "id": "CAP-0104",
+  "alias": [
+    "inventario-de-componentes"
+  ],
+  "dimension": "seguridad",
+  "orden": 4,
+  "nombre": {
+    "es": "Inventario de componentes"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    159,
+    160,
+    162,
+    165,
+    190,
+    199,
+    371,
+    373,
+    413,
+    439,
+    477
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SEG",
+      "SCM"
+    ],
+    "iso25010": [
+      "SEG"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

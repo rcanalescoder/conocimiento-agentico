@@ -1,0 +1,33 @@
+{
+  "id": "P-018",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Contexto del proyecto"
+  },
+  "descripcion": null,
+  "grupo": "Lo que podemos montar con Claude Code",
+  "version": "2.0",
+  "huella": "sha256:ea879f5f37a8758add541ca30aba3586d6074d34eca9c552e84a30eaaa6d1904",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:e0cbd38a38573dfaa0c469ae1c0b0e4a6fbb22c59e108d69fe27afd62e1294c3"
+  },
+  "capacidades": [
+    "CAP-0137",
+    "CAP-0153"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "119"
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0219",
+  "alias": [
+    "cola-de-integracion"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 11,
+  "nombre": {
+    "es": "Cola de integración"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Pone los cambios en fila y prueba cada uno sobre el anterior."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    184
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM",
+      "OPE"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

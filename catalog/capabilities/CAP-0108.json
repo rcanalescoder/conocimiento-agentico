@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0108",
+  "alias": [
+    "caso-de-abuso"
+  ],
+  "dimension": "seguridad",
+  "orden": 8,
+  "nombre": {
+    "es": "Caso de abuso"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Describe qué intentaría quien quiere dañar el sistema y qué debería ocurrir."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    394
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SEG",
+      "REQ"
+    ],
+    "iso25010": [
+      "SEG"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

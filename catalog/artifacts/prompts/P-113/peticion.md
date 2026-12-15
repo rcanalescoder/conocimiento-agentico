@@ -1,0 +1,1 @@
+En este cambio puedes editar src/ sin pedirme permiso, pero pregúntame antes de tocar specs/, las pruebas ratificadas, la configuración de la CI o los permisos.

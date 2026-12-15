@@ -1,0 +1,38 @@
+{
+  "id": "H-04",
+  "alias": [],
+  "tipo": "hook",
+  "papel": null,
+  "titulo": {
+    "es": "Avisar de lo pendiente",
+    "en": "Warn about pending work"
+  },
+  "descripcion": {
+    "es": "Cuando el agente da por terminada su respuesta, avisa si quedan tareas sin cerrar.",
+    "en": "When the agent considers its answer finished, warns if tasks remain open."
+  },
+  "version": "1.0",
+  "huella": "sha256:c718fe2819446c544b8729c77f7a1ae0871f3c167f519b25963b09ba8bc06211",
+  "archivo": "configuracion.json",
+  "versionAnterior": null,
+  "hook": {
+    "evento": "Stop",
+    "matcher": "",
+    "orden": ".claude/hooks/pendientes.sh"
+  },
+  "incompleto": true,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0167"
+  ],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "464"
+  },
+  "estado": "propuesta"
+}

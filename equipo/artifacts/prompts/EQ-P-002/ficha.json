@@ -1,0 +1,34 @@
+{
+  "id": "EQ-P-002",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Rehacer una aplicación sin perder lo que hace",
+    "en": "Rebuild an application without losing what it does"
+  },
+  "descripcion": {
+    "es": "Antes de rehacer una aplicación para cumplir una norma nueva, escribir sus decisiones y lo que hace hoy, convertirlo en pruebas desde fuera que pasen hoy, rehacerla hasta que esas pruebas pasen y migrar los datos comparándolos campo a campo, sin cambiar ningún comportamiento sin preguntar."
+  },
+  "grupo": "Peticiones del equipo",
+  "version": "1.0",
+  "huella": "sha256:22aa143a723912757e9acc031960ab1b06e54533c1c3a71936387cdb3373cb04",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0067",
+    "CAP-0120"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Reescribir una aplicación que ya se usa: cambio de lenguaje, de base de datos, de forma de entrar o de estructura. No sirve para añadir funciones nuevas: lo que mide es que no se pierda nada."
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "equipo",
+    "iteracion": "Etapa 3: la empresa adopta la aplicación",
+    "aprobadoPor": "Roberto Canales Mora"
+  },
+  "estado": "aprobado-por-el-equipo",
+  "desde": "2026-12-07"
+}

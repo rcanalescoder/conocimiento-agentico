@@ -1,0 +1,36 @@
+{
+  "id": "PR-0005",
+  "fecha": "2026-12-07",
+  "estado": "aprobada",
+  "proponente": "Jorge Sanz (borrador de su agente), convertido en propuesta por el administrador del catálogo",
+  "iteracion": "Etapa 5: los programadores mejoran el catálogo",
+  "sesion": "docs/videos/video-5/ejercicio/registro/jorge/ (turnos 002 y 003); borrador en el proyecto: changes/aprobacion-gastos/adr-excepcion-identidad.md (ADR-TICKETS-001)",
+  "que": {
+    "es": "Una excepción de proyecto (EQ-ADR-009) a la obligación 3.4 de EQ-ADR-003: hasta el 30 de junio de 2027, la aplicación de tickets guarda quién aprueba los gastos de quién en una relación propia, solo para aprobar o rechazar."
+  },
+  "motivo": {
+    "es": "Los responsables tienen que aprobar los gastos de su gente y el proveedor de identidad no sabrá de quién depende cada persona hasta el verano de 2027. El agente de Jorge detectó solo el choque con EQ-ADR-003 3.4, escribió la excepción como pide el catálogo y dejó el cambio implementado y probado sin integrar hasta que se apruebe."
+  },
+  "evidencia": [
+    "registro/jorge/002-respuesta.md: el agente señala que una tabla propia de responsables concede permisos y choca con 3.4, aunque se llame dato de negocio.",
+    "registro/jorge/003-respuesta.md: implementado y probado en un candidato aislado, no integrado; la autorización local exige una aprobación registrada de la excepción con caducidad futura.",
+    "jorge/changes/aprobacion-gastos/adr-excepcion-identidad.md: el borrador, con alcance, salida, riesgo y alternativas."
+  ],
+  "comparacion": {
+    "es": "EQ-ADR-003 ya prevé el mecanismo («Excepciones»): ADR de proyecto con motivo, caducidad y aprobación de quien aprueba lo de empresa. Es la primera excepción real del catálogo."
+  },
+  "limites": {
+    "es": "Los responsables y el operador (Roberto Canales Mora y Jorge Sanz) se nombran dentro del ejemplo. La fecha de caducidad es una traducción de «hasta el verano» que no ha prometido Sistemas. El candidato de Jorge no se ha integrado todavía."
+  },
+  "sustituye": false,
+  "decision": {
+    "tipo": "aprobada",
+    "por": "Roberto Canales Mora",
+    "fecha": "2026-12-07",
+    "revision": "sha256:ea4fd69626b979d0c0af6814e60c72a21043110fa31e65ef54ffe0d44376dff2",
+    "version": "0.6.0",
+    "huellas": {
+      "EQ-ADR-009": "sha256:9b166a6f06f80b4b85dc0224a748e7e27e277abb036dcb54f914e4c4fb7ad628"
+    }
+  }
+}

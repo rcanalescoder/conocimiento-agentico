@@ -1,0 +1,36 @@
+{
+  "alias": [],
+  "papel": "arranque",
+  "descripcion": null,
+  "versionAnterior": null,
+  "relaciones": [],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "estado": "publicado-en-el-libro",
+  "id": "P-000",
+  "tipo": "peticion",
+  "titulo": {
+    "es": "Petición de arranque"
+  },
+  "grupo": null,
+  "version": "1.0.0",
+  "capacidades": [
+    "CAP-0001"
+  ],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "4"
+  },
+  "arranque": {
+    "pagina": 4,
+    "frases": [
+      "Quiero arrancar una aplicación.",
+      "Pregúntame lo que no sepas."
+    ]
+  },
+  "archivo": "peticion.md",
+  "huella": "sha256:0f05e092842851a36ea441278eebf0e91d8bd596d1ddfc898ad58845d5b195d0"
+}

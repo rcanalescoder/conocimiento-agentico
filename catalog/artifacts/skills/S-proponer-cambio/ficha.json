@@ -1,0 +1,36 @@
+{
+  "id": "S-proponer-cambio",
+  "alias": [
+    "proponer-cambio"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "proponer-cambio"
+  },
+  "descripcion": {
+    "es": "Preparar un cambio como propuesta aislada, con su motivo, su alcance y sus deltas, sin tocar la especificación aprobada. Usar al empezar cualquier cambio que modifique el comportamiento y antes de planificar."
+  },
+  "version": "2.0",
+  "huella": "sha256:b554bc5ff52865071a51f63245d4dece4b5d3a380fc9fb2d8377b6c1846db551",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:0965e6f619b5ac2217afe1003c4988e8f8854c37202534243874c5cb67cc4461"
+  },
+  "capacidades": [
+    "CAP-0093"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:04bf0b036a4fbae71a22ec30234696acc73010e7be35fd5f1ad0da05287f9638"
+}

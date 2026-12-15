@@ -1,0 +1,5 @@
+{
+  "id": "S-regenerar",
+  "descripcion": "In a rule-generated layer, regenerate the output from the versioned model and generator and compare it with the one in the repository. Use when the model or the generator changes, and before closing a change that touches a generated layer.",
+  "titulo": "regenerate"
+}

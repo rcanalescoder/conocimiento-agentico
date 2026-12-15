@@ -1,0 +1,39 @@
+{
+  "id": "H-03",
+  "alias": [],
+  "tipo": "hook",
+  "papel": null,
+  "titulo": {
+    "es": "Comprobar después de editar",
+    "en": "Check after editing"
+  },
+  "descripcion": {
+    "es": "Después de cada edición da formato y comprueba el fichero tocado, para que el error aparezca en el momento y no al final.",
+    "en": "After each edit, formats and checks the file that changed, so errors appear at once and not at the end."
+  },
+  "version": "1.0",
+  "huella": "sha256:f82fae9358e00a8fea52d51348051017e349c23743fdbd70a0362f90c59b1b4f",
+  "archivo": "configuracion.json",
+  "versionAnterior": null,
+  "hook": {
+    "evento": "PostToolUse",
+    "matcher": "Edit|Write",
+    "orden": ".claude/hooks/tras-editar.sh"
+  },
+  "incompleto": true,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0077",
+    "CAP-0169"
+  ],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "464"
+  },
+  "estado": "propuesta"
+}

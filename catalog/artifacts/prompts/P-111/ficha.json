@@ -1,0 +1,32 @@
+{
+  "id": "P-111",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Contexto con alcance"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de lo visto en Kiro",
+  "version": "2.0",
+  "huella": "sha256:3db3c97bd1e65d32c181ddda68a5a4795547112dc05e068aec48dfcb63588d18",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:8771471e9abd4b061f33253687f3e1c7f0f754560668cc52acaf822fd31e0d6c"
+  },
+  "capacidades": [
+    "CAP-0134"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "380"
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,5 @@
+{
+  "id": "S-detectar-vulnerabilidades",
+  "descripcion": "Query an internet service that records known vulnerabilities, sending it only the name and version of each library, and say which ones affect the project. Use before a delivery, after adding or updating a dependency, and when a security advisory is published that may affect the project.",
+  "titulo": "detect-vulnerabilities"
+}

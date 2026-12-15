@@ -1,0 +1,18 @@
+{
+  "base": {
+    "id": "general",
+    "version": "1.0.0",
+    "huella": "sha256:cc12e3fdece2fad00850950b5d166cf7a01b8e2e1aa7d9bba20209d66338c9d2"
+  },
+  "equipo": {
+    "nombre": {
+      "es": "Catálogo del equipo",
+      "en": "Team catalogue"
+    },
+    "version": "0.1.0",
+    "fecha": "2026-01-02",
+    "aprobadores": [
+      "Persona de prueba"
+    ]
+  }
+}

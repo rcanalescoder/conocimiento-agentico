@@ -1,0 +1,35 @@
+{
+  "id": "P-070",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Prueba desde la regla"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones del espectro y para proteger lo ratificado",
+  "version": "2.0",
+  "huella": "sha256:098b3ec7d9288786b79f9eeae7b98bcb3043076befaff27a756b4cd8479aefcf",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:3e91f2bc3597c2a7357cba9b4b445aa1a1413f0966e5689163f1161cecfbd712"
+  },
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0029"
+  ],
+  "motivoPropuesta": {
+    "es": "Pide escribir la prueba desde el requisito antes de abrir la implementación."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

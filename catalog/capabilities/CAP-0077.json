@@ -1,0 +1,35 @@
+{
+  "id": "CAP-0077",
+  "alias": [
+    "comprobar-tras-editar"
+  ],
+  "dimension": "como-se-protege",
+  "orden": 3,
+  "nombre": {
+    "es": "Comprobar tras editar"
+  },
+  "tipo": "control",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    36,
+    38,
+    122,
+    124,
+    247,
+    271,
+    273,
+    370,
+    467
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON",
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

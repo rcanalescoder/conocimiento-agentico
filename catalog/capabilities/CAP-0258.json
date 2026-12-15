@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0258",
+  "alias": [
+    "portabilidad-del-metodo"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 50,
+  "nombre": {
+    "es": "Portabilidad del método"
+  },
+  "tipo": "concepto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    309,
+    311,
+    357,
+    382,
+    417,
+    420,
+    442
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

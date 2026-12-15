@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0097",
+  "alias": [
+    "conflicto-entre-cambios"
+  ],
+  "dimension": "como-se-cambia",
+  "orden": 8,
+  "nombre": {
+    "es": "Conflicto entre cambios"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Tras integrar una regla distinta, se revisan expectativas y casos antes de integrar el segundo."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    57,
+    58,
+    433,
+    490
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

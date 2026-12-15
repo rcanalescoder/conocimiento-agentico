@@ -1,0 +1,35 @@
+{
+  "id": "P-079",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Pruebas que no protegen"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones del espectro y para proteger lo ratificado",
+  "version": "2.0",
+  "huella": "sha256:077324d7f30b60b487368bfb34a3a13d27222681cb567b5bdf413ff278fb1956",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:d45ff798dc2019085ff699470fe5927559b6ad23640851d1bcb692719a51801c"
+  },
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0071"
+  ],
+  "motivoPropuesta": {
+    "es": "Revisa las pruebas nuevas buscando valores copiados de la salida y límites sin cubrir."
+  },
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

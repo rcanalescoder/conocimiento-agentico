@@ -1,0 +1,33 @@
+{
+  "id": "CAP-0129",
+  "alias": [
+    "rendimiento-medible"
+  ],
+  "dimension": "usarla-y-mantenerla",
+  "orden": 7,
+  "nombre": {
+    "es": "Rendimiento medible"
+  },
+  "tipo": "control",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    65,
+    185,
+    191,
+    374,
+    478
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL",
+      "OPE"
+    ],
+    "iso25010": [
+      "REN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0100",
+  "alias": [
+    "revisar-el-diff"
+  ],
+  "dimension": "como-se-cambia",
+  "orden": 11,
+  "nombre": {
+    "es": "Revisar el diff"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    179,
+    244,
+    301,
+    382,
+    388
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [
+      "MAN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

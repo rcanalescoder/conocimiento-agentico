@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0295",
+  "alias": [
+    "operacion-y-uso-real"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 21,
+  "nombre": {
+    "es": "Operación y uso real"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Convierte incidencias y datos de uso en intenciones nuevas con su versión y evidencia."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    136,
+    350
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "OPE"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

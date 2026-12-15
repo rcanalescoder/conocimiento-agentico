@@ -1,0 +1,1 @@
+Deniega la lectura de los ficheros de credenciales (.env y las carpetas de secretos) para la sesión y sus subagentes. Comprueba también el acceso mediante shell y MCP, y aplica aislamiento del sistema donde sea necesario. La regla del CLAUDE.md recuerda la restricción; el permiso solo la hace efectiva en las vías que realmente cubre.

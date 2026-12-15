@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0081",
+  "alias": [
+    "reglas-con-vigilante"
+  ],
+  "dimension": "como-se-protege",
+  "orden": 7,
+  "nombre": {
+    "es": "Reglas con vigilante"
+  },
+  "tipo": "regla",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    40,
+    432,
+    482
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

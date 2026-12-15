@@ -1,0 +1,29 @@
+{
+  "alias": [],
+  "papel": null,
+  "descripcion": null,
+  "versionAnterior": null,
+  "relaciones": [],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "estado": "publicado-en-el-libro",
+  "id": "P-001",
+  "tipo": "peticion",
+  "titulo": {
+    "es": "Requisitos pequeños"
+  },
+  "grupo": "Peticiones de ejemplo",
+  "version": "1.0",
+  "capacidades": [
+    "CAP-0001"
+  ],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "1"
+  },
+  "archivo": "peticion.md",
+  "huella": "sha256:33268c8c74cd2540bc95f203946ff70c11004567625514f17e08eb933b7bf0e4"
+}

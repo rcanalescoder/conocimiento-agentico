@@ -1,0 +1,5 @@
+{
+  "id": "S-escribir-pruebas",
+  "descripcion": "Write or modify tests following docs/testing-guide.md, with the test before the code. Use whenever tests/ is touched and always after edge-cases.",
+  "titulo": "write-tests"
+}

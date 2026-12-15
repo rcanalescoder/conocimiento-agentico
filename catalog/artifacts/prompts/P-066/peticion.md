@@ -1,0 +1,1 @@
+Al cerrar la tanda, informa de coedición de especificación y código, complejidad y avisos, y discrepancias entre informe y ejecución. Indica periodo, población, denominador y método; separa refactorizaciones y casos sin cambio de acuerdo. Usa esas señales para investigar, sin convertirlas en pruebas automáticas de deriva o calidad.

@@ -1,0 +1,32 @@
+{
+  "id": "P-117",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Escribir deltas"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones al agente a partir de lo visto en OpenSpec",
+  "version": "2.0",
+  "huella": "sha256:2151508e2b8831b4d5634d56bd01685786f0604a0dfccd6e6207e1a969f7db50",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:2a6798bb7e10447b9e0c0c9428750a0b8aa7a2f89c4b41ce44bf3d7c28ef8494"
+  },
+  "capacidades": [
+    "CAP-0090"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "380"
+  },
+  "estado": "publicado-en-el-libro"
+}

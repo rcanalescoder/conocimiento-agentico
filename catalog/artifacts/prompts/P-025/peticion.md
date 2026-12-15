@@ -1,0 +1,1 @@
+Al redactar un requisito, si aparece una palabra sin medida, como rápido o adecuado, propón una cifra. Si un valor cambia el comportamiento, como un máximo o un límite, dale nombre y sitio en la especificación en vez de dejarlo suelto en el código.

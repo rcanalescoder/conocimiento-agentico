@@ -1,0 +1,32 @@
+{
+  "id": "P-052",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Seguridad por defecto (Pearce; Wu et al.; Deng, Fan y Meng)"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones que añaden los estudios recientes",
+  "version": "2.0",
+  "huella": "sha256:8c37ab4fa81da63dd078b232f32c0a1c7928b0cbffb758e94a6f9f7d22ee6743",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:82d3b7331063213e56f2519a0ffe8bfc218e658138a16cbe33cfb7c7e79aefca"
+  },
+  "capacidades": [
+    "CAP-0106"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "375"
+  },
+  "estado": "publicado-en-el-libro"
+}

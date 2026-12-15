@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0078",
+  "alias": [
+    "fallo-primero-la-prueba"
+  ],
+  "dimension": "como-se-protege",
+  "orden": 4,
+  "nombre": {
+    "es": "Fallo: primero la prueba"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    39,
+    83
+  ],
+  "arranque": [
+    7
+  ],
+  "marcos": {
+    "swebok": [
+      "PRU",
+      "MAN"
+    ],
+    "iso25010": [
+      "FIA"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

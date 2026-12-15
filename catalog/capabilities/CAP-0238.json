@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0238",
+  "alias": [
+    "herramienta-openspec"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 30,
+  "nombre": {
+    "es": "Herramienta OpenSpec"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Guarda separado lo que el sistema ya hace y lo que se propone cambiar."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    282
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

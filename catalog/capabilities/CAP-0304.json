@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0304",
+  "alias": [
+    "sensores-de-comprobacion"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 30,
+  "nombre": {
+    "es": "Sensores de comprobación"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Lo que mira el resultado y devuelve señal para corregirse: análisis estático, pruebas, revisor."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    218
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

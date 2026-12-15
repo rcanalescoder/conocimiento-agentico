@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0160",
+  "alias": [
+    "descripcion-de-la-skill"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 28,
+  "nombre": {
+    "es": "Descripción de la skill"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "El campo de la skill que dice cuándo aplicarla: con él se decide para qué tareas se activa y para cuáles no.",
+    "en": "The skill field that says when to apply it: it decides which tasks the skill is activated for and which it is not."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    33,
+    457
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

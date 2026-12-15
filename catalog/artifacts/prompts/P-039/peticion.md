@@ -1,0 +1,1 @@
+Después de cada edición del código, pasa el formateador y ejecuta las pruebas rápidas. Mantén los ficheros y las funciones pequeños (por ejemplo, 180 líneas por fichero y 40 por función) y no desactives una regla para que pase.

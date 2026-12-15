@@ -1,0 +1,32 @@
+{
+  "id": "P-088",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Estimación del gasto"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones para el entorno del agente",
+  "version": "2.0",
+  "huella": "sha256:c2942c383f685d83aac25a81aa039b92280235dae9a1c3a3dd9182104b0ae7cb",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:124ba3cd63e90dfacada69b075257e7982f7a3a87a9f9964056828798992b8cf"
+  },
+  "capacidades": [
+    "CAP-0199"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "235"
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,1 @@
+Con los requisitos aprobados, escribe design.md con la arquitectura, los componentes, los datos, el tratamiento de errores y la estrategia de pruebas. Si al diseñar descubres que falta un requisito, dímelo y vuelve a requirements.md en lugar de resolverlo en el diseño.

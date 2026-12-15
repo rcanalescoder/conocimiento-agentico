@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0060",
+  "alias": [
+    "matriz-de-cobertura"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 35,
+  "nombre": {
+    "es": "Matriz de cobertura"
+  },
+  "tipo": "artefacto",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    82,
+    83,
+    232,
+    236,
+    337,
+    425
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU",
+      "REQ"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

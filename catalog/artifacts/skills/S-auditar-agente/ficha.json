@@ -1,0 +1,60 @@
+{
+  "id": "S-auditar-agente",
+  "alias": [
+    "auditar-agente"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "auditar-agente"
+  },
+  "descripcion": {
+    "es": "Repasar las defensas de un proyecto en el que trabaja un agente o que usa un modelo: qué puede leer y hacer el agente, cómo se trata lo que llega de fuera, qué rastro queda y si cada paquete entregado se puede relacionar con el código y la construcción que lo produjeron. Usar antes de una entrega, al dar al agente una herramienta o un permiso nuevo y al conectar una fuente externa (incidencias, páginas web o servidores MCP)."
+  },
+  "version": "1.0",
+  "huella": "sha256:f7c095f4dfadebee550ce9d5c11b532f951f3251f87643d08e902ad363c90fce",
+  "archivo": "SKILL.md",
+  "versionAnterior": null,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0110"
+  ],
+  "motivoPropuesta": {
+    "es": "Comprueba que la huella del paquete entregado es la del construido y que su procedencia es la de la CI del proyecto."
+  },
+  "aplicabilidad": {
+    "es": "Proyectos en los que un agente trabaja con permisos sobre el repositorio o sobre entornos, o que usan un modelo. No recoge los requisitos de ninguna norma de seguridad; quien deba cumplir una (por ejemplo, el Esquema Nacional de Seguridad en España) tiene que contrastarla aparte.",
+    "en": "Projects where an agent works with permissions over the repository or over environments, or that use a model. It does not include the requirements of any security standard; anyone who must comply with one (for example, Spain's Esquema Nacional de Seguridad) has to check against it separately."
+  },
+  "relaciones": [
+    {
+      "tipo": "amplia",
+      "pieza": "P-037"
+    },
+    {
+      "tipo": "amplia",
+      "pieza": "P-044"
+    },
+    {
+      "tipo": "amplia",
+      "pieza": "P-059"
+    }
+  ],
+  "procedencia": {
+    "fuente": "catalogo",
+    "pagina": null
+  },
+  "reconocimiento": [
+    {
+      "tipo": "inspirada-en",
+      "quien": "Pedro (@PedroAeriaa)",
+      "enlace": "https://x.com/PedroAeriaa",
+      "fecha": "2026-12-11",
+      "que": {
+        "es": "«Auditar Seguridad IA», del catálogo de su equipo",
+        "en": "“Audit AI Security”, from their team's catalogue"
+      }
+    }
+  ],
+  "estado": "propuesta"
+}

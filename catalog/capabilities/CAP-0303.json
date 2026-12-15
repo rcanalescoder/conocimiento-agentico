@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0303",
+  "alias": [
+    "riesgos-del-chat"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 29,
+  "nombre": {
+    "es": "Riesgos del chat"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Contexto disperso, huecos que rellena el agente, encargos a medias y trabajo invisible sin hacer."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    22
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

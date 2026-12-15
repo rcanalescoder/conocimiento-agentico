@@ -1,0 +1,37 @@
+{
+  "alias": [],
+  "papel": null,
+  "descripcion": null,
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:4c3c27ff3f70d67986ec1f4324b8b64cae036ff6320aa1c11ba01c6fb84d9d6d"
+  },
+  "relaciones": [
+    {
+      "tipo": "amplia",
+      "pieza": "P-001"
+    }
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "estado": "publicado-en-el-libro",
+  "id": "P-002",
+  "tipo": "peticion",
+  "titulo": {
+    "es": "Con ejemplos (amplía P-001)"
+  },
+  "grupo": "Peticiones de ejemplo",
+  "version": "1.1",
+  "capacidades": [
+    "CAP-0002"
+  ],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "2"
+  },
+  "archivo": "peticion.md",
+  "huella": "sha256:912281447fc99ed624a55f219f2d713eed68ae00a3d9fe58d3f4848eef2353e0"
+}

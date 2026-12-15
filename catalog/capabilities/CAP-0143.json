@@ -1,0 +1,27 @@
+{
+  "id": "CAP-0143",
+  "alias": [
+    "aplicar-marcando-tareas"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 11,
+  "nombre": {
+    "es": "Aplicar marcando tareas"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    294,
+    381
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "GES"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

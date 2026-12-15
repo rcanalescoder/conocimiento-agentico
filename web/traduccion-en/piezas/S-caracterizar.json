@@ -1,0 +1,5 @@
+{
+  "id": "S-caracterizar",
+  "descripcion": "Write characterisation tests for a module without tests before changing it. Use when you have to touch legacy code whose current behaviour is not pinned down.",
+  "titulo": "characterise"
+}

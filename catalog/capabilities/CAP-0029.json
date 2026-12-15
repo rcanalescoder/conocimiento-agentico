@@ -1,0 +1,35 @@
+{
+  "id": "CAP-0029",
+  "alias": [
+    "prueba-antes-del-codigo"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 4,
+  "nombre": {
+    "es": "Prueba antes del código"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    79,
+    83,
+    84,
+    114,
+    122,
+    369,
+    426
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU",
+      "CON"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

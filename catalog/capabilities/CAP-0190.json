@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0190",
+  "alias": [
+    "runtime-y-entorno-completo"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 58,
+  "nombre": {
+    "es": "Runtime y entorno completo"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "El runtime es el programa que ejecuta el bucle del agente; el entorno completo suma el contexto, las herramientas, las comprobaciones y el registro del proyecto.",
+    "en": "The runtime is the program that runs the agent loop; the full environment adds the project's context, tools, checks and record-keeping."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    222,
+    224,
+    225,
+    233
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "OPE"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

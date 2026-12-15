@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0037",
+  "alias": [
+    "clasificador-que-se-abstiene"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 12,
+  "nombre": {
+    "es": "Clasificador que se abstiene"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Si la petición es ambigua, el clasificador la pasa a una persona en vez de adivinar categoría."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    229
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

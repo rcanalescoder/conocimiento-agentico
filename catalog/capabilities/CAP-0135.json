@@ -1,0 +1,35 @@
+{
+  "id": "CAP-0135",
+  "alias": [
+    "continuidad-entre-sesiones"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 3,
+  "nombre": {
+    "es": "Continuidad entre sesiones"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    30,
+    40,
+    119,
+    134,
+    221,
+    256,
+    367,
+    421,
+    472,
+    474
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "GES"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

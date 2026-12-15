@@ -1,0 +1,32 @@
+{
+  "id": "P-097",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Modelos asignados"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones para preparar la portabilidad",
+  "version": "2.0",
+  "huella": "sha256:4559f1b64a9baa022d92f9e62c15e4b04dda1d3c2fc6e3a65a83336fa7a0e6a8",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:8d18b5de484d75ebf35eb4d03ff0d0b400db17c9a6982b21f1e5d93f625cd221"
+  },
+  "capacidades": [
+    "CAP-0200"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "382"
+  },
+  "estado": "publicado-en-el-libro"
+}

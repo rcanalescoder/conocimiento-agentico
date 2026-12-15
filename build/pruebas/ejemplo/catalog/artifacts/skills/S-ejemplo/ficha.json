@@ -1,0 +1,32 @@
+{
+  "alias": [
+    "ejemplo"
+  ],
+  "papel": null,
+  "descripcion": {
+    "es": "Skill de ejemplo."
+  },
+  "versionAnterior": null,
+  "relaciones": [],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "estado": "publicado-en-el-libro",
+  "id": "S-ejemplo",
+  "tipo": "skill",
+  "titulo": {
+    "es": "ejemplo"
+  },
+  "version": "1.0",
+  "capacidades": [
+    "CAP-0001"
+  ],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": null
+  },
+  "archivo": "SKILL.md",
+  "huella": "sha256:c3b6542b4869b5d89caf13d6fd4bebebee97ea4aa4cfcc6e11fdf0cf83ba45a2"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0075",
+  "alias": [
+    "avisar-si-cambian-las-reglas"
+  ],
+  "dimension": "como-se-protege",
+  "orden": 1,
+  "nombre": {
+    "es": "Avisar si cambian las reglas"
+  },
+  "tipo": "regla",
+  "que": {
+    "es": "Si un cambio pedido altera las reglas del arranque, el agente pregunta si se actualizan."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    39
+  ],
+  "arranque": [
+    22
+  ],
+  "marcos": {
+    "swebok": [
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

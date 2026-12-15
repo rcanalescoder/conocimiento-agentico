@@ -1,0 +1,1 @@
+Antes de corregir el fallo, escribe qué hace hoy el programa, qué debería hacer y qué no debe cambiar, y añade una prueba que falle por ese motivo. Corrige después y comprueba que las demás pruebas siguen en verde.

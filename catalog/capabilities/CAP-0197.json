@@ -1,0 +1,36 @@
+{
+  "id": "CAP-0197",
+  "alias": [
+    "aprendizajes-del-trabajo"
+  ],
+  "dimension": "coste-y-aprendizaje",
+  "orden": 1,
+  "nombre": {
+    "es": "Aprendizajes del trabajo"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    34,
+    123,
+    136,
+    228,
+    297,
+    370,
+    410,
+    415,
+    416,
+    438,
+    456
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

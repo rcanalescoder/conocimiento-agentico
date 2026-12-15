@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0188",
+  "alias": [
+    "requisito-y-codigo-enteros"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 56,
+  "nombre": {
+    "es": "Requisito y código enteros"
+  },
+  "tipo": "regla",
+  "que": {
+    "es": "El requisito y el código a modificar llegan completos; se recorta todo lo demás."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    201
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

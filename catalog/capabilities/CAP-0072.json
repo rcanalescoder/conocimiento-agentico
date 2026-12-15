@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0072",
+  "alias": [
+    "spec-correctness"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 47,
+  "nombre": {
+    "es": "Spec Correctness"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Saca propiedades de los requisitos y las convierte en pruebas ejecutables."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    267
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

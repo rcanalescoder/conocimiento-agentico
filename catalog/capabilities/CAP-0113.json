@@ -1,0 +1,36 @@
+{
+  "id": "CAP-0113",
+  "alias": [
+    "integracion-continua"
+  ],
+  "dimension": "integrar-y-entregar",
+  "orden": 3,
+  "nombre": {
+    "es": "Integración continua"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    60,
+    135,
+    150,
+    152,
+    165,
+    166,
+    332,
+    371,
+    477,
+    479
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "OPE",
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

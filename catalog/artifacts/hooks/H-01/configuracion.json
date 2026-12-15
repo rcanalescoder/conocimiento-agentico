@@ -1,0 +1,5 @@
+{
+  "evento": "SessionStart",
+  "matcher": "",
+  "orden": "cat docs/constitucion.md docs/relevo.md"
+}

@@ -1,0 +1,1 @@
+Para cada requisito de rendimiento, fija la carga, el entorno, la métrica y el umbral, y añade una prueba que falle si se supera. Si la máquina de la CI no sirve como referencia, dímelo antes de usarla.

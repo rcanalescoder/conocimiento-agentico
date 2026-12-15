@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0140",
+  "alias": [
+    "adaptar-skills-de-terceros"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 8,
+  "nombre": {
+    "es": "Adaptar skills de terceros"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    95,
+    246,
+    301,
+    381,
+    423,
+    438
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

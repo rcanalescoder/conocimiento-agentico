@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0340",
+  "alias": [
+    "piloto-de-enlazar-notas"
+  ],
+  "dimension": "conocimiento-entre-proyectos",
+  "orden": 11,
+  "nombre": {
+    "es": "Piloto de enlazar notas"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Compara la misma pregunta antes y después de enlazar, midiendo tiempo y aclaraciones."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    320
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "FIN"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

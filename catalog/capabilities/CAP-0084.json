@@ -1,0 +1,40 @@
+{
+  "id": "CAP-0084",
+  "alias": [
+    "el-agente-no-ratifica"
+  ],
+  "dimension": "como-se-protege",
+  "orden": 10,
+  "nombre": {
+    "es": "El agente no ratifica"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    10,
+    40,
+    53,
+    121,
+    124,
+    247,
+    321,
+    369,
+    431,
+    440,
+    461,
+    485,
+    487,
+    489,
+    490
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

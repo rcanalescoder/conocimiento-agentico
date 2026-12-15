@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0163",
+  "alias": [
+    "evento-filtro-y-accion"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 31,
+  "nombre": {
+    "es": "Evento, filtro y acción"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Las tres piezas de un hook: qué ocurrió, cuándo actúa y qué ejecuta."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    36,
+    37
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "P-045",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Integración y entrega en local"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones de control de versiones, integración y entrega",
+  "version": "2.0",
+  "huella": "sha256:7a58e34019b56b98fb5a29d5c41a4ae6c56e03a80485e1b5df09091e431397fa",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:fe33ace4ca1c0cbaf016f40ddebc91befbaa1af35e69ad6c9ad0f1dda12369fe"
+  },
+  "capacidades": [
+    "CAP-0113"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "166"
+  },
+  "estado": "publicado-en-el-libro"
+}

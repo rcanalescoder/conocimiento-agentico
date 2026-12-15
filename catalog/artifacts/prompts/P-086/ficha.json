@@ -1,0 +1,32 @@
+{
+  "id": "P-086",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Subagente a prueba"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones para el entorno del agente",
+  "version": "2.0",
+  "huella": "sha256:1661d864a2fc6e19480f770a428b19a1c488c654863ad131182bc620e01079cc",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:67842e9bb01936f978c60fea542fc0f2f0e3a74c5e937e49f00729da348dcbc0"
+  },
+  "capacidades": [
+    "CAP-0194"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "235"
+  },
+  "estado": "publicado-en-el-libro"
+}

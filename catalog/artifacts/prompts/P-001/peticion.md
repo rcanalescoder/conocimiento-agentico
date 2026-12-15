@@ -1,0 +1,1 @@
+Analiza el código y las pruebas del proyecto y propón una especificación con el comportamiento observable actual. Separa lo que has comprobado de lo que deduces, y escribe como pregunta lo que no sepas. No cambies el código ni presentes la propuesta como una intención ratificada.

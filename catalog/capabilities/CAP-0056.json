@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0056",
+  "alias": [
+    "forma-validada-intencion-ratificada"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 31,
+  "nombre": {
+    "es": "Forma validada, intención ratificada"
+  },
+  "tipo": "control",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    288,
+    323,
+    380,
+    477
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

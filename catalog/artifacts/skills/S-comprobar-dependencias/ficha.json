@@ -1,0 +1,44 @@
+{
+  "id": "S-comprobar-dependencias",
+  "alias": [
+    "comprobar-dependencias"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "comprobar-dependencias"
+  },
+  "descripcion": {
+    "es": "Revisar qué versión tiene el proyecto de cada biblioteca, si sigue teniendo soporte y qué actualizaciones compatibles hay, separando las de seguridad de las que rompen algo, y enseñar qué cambiaría antes de actualizar nada. Usar antes de una entrega, cuando se quiera añadir o actualizar una dependencia y de vez en cuando aunque no haya cambios."
+  },
+  "version": "1.0",
+  "huella": "sha256:8796880a34dda6ba116280eb0deddd6bc92feb2da4904b66ba97414d5db4b333",
+  "archivo": "SKILL.md",
+  "versionAnterior": null,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0102"
+  ],
+  "motivoPropuesta": {
+    "es": "Revisa la versión y el soporte de cada biblioteca y enseña qué actualizaciones hay antes de cambiar nada."
+  },
+  "aplicabilidad": {
+    "es": "La petición de arranque (P-000) pide al agente que cree esta skill; aquí va ya escrita, a partir de esa definición y de la petición P-044. El paso 1 hay que ajustarlo al gestor de paquetes del proyecto.",
+    "en": "The starter prompt (P-000) asks the agent to create this skill; here it is already written, based on that definition and on prompt P-044. Step 1 has to be adjusted to the project's package manager."
+  },
+  "relaciones": [
+    {
+      "tipo": "amplia",
+      "pieza": "P-044"
+    },
+    {
+      "tipo": "amplia",
+      "pieza": "P-000"
+    }
+  ],
+  "procedencia": {
+    "fuente": "catalogo",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

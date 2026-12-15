@@ -1,0 +1,1 @@
+Sigue la guía de pruebas: una cosa por prueba, comprobada a través del comportamiento visible y con valores esperados sacados de la especificación, nunca de ejecutar el código.

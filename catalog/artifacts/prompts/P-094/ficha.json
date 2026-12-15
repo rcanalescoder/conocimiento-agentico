@@ -1,0 +1,32 @@
+{
+  "id": "P-094",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Condición comprobable"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones para el entorno del agente",
+  "version": "2.0",
+  "huella": "sha256:886203c192375508164d23584e7eb5d5a28cf39bd4576e0e8b23ea55a2a1ebfe",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:3db3c97bd1e65d32c181ddda68a5a4795547112dc05e068aec48dfcb63588d18"
+  },
+  "capacidades": [
+    "CAP-0003"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "236"
+  },
+  "estado": "publicado-en-el-libro"
+}

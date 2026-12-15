@@ -1,0 +1,31 @@
+{
+  "id": "CAP-0080",
+  "alias": [
+    "pruebas-que-apruebas-tu"
+  ],
+  "dimension": "como-se-protege",
+  "orden": 6,
+  "nombre": {
+    "es": "Pruebas que apruebas tú"
+  },
+  "tipo": "regla",
+  "que": {
+    "es": "Las pruebas se enseñan antes y, una vez aprobadas, no se cambian sin permiso."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    39,
+    80
+  ],
+  "arranque": [
+    4
+  ],
+  "marcos": {
+    "swebok": [
+      "CAL"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

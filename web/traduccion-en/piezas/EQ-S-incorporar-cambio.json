@@ -1,0 +1,5 @@
+{
+  "id": "EQ-S-incorporar-cambio",
+  "titulo": "Incorporating a change with verifiable preparation and evidence",
+  "descripcion": "Bring the deltas of a ratified change into specs/ and archive its folder. Use when preparing the integration of a ratified change. The change is integrated when CI has checked that candidate and the review is approved. It brings the book's requirement template in case the project does not have it and, when closing, asks whether an adapted piece should be sent to the team."
+}

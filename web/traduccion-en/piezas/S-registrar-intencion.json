@@ -1,0 +1,5 @@
+{
+  "id": "S-registrar-intencion",
+  "descripcion": "Write down who is requesting a change, in what words, where the request comes from and what problem it aims to solve, before proposing anything. Use when a new request, an incident, a support complaint or a usage data point arrives that could end up as a change.",
+  "titulo": "record-intent"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0210",
+  "alias": [
+    "permissions-y-sandbox"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 2,
+  "nombre": {
+    "es": "/permissions y /sandbox"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Fijan qué se permite, pregunta o deniega, y aíslan el acceso a archivos y red."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    240
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SEG"
+    ],
+    "iso25010": [
+      "SEG"
+    ],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,33 @@
+{
+  "id": "CAP-0223",
+  "alias": [
+    "contrato-openapi"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 15,
+  "nombre": {
+    "es": "Contrato OpenAPI"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Describe en un fichero qué ofrece una API, qué espera y qué devuelve."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    98,
+    99,
+    100,
+    101
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "DIS"
+    ],
+    "iso25010": [
+      "COM"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

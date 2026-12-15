@@ -1,0 +1,32 @@
+{
+  "id": "P-051",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Constitución de seguridad (Marri)"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones que añaden los estudios recientes",
+  "version": "2.0",
+  "huella": "sha256:5c84baf3066a5b398c7c1420140de72823e97953eb426a9f5de2fe51ffa4dfb9",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:0e9488418215b93d0b64cc6f40fea40a941b408121b3ae0127c2ed2416bec2d9"
+  },
+  "capacidades": [
+    "CAP-0022"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "375"
+  },
+  "estado": "publicado-en-el-libro"
+}

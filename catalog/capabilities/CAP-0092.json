@@ -1,0 +1,35 @@
+{
+  "id": "CAP-0092",
+  "alias": [
+    "cuaderno-de-bitacora"
+  ],
+  "dimension": "como-se-cambia",
+  "orden": 3,
+  "nombre": {
+    "es": "Cuaderno de bitácora"
+  },
+  "tipo": "artefacto",
+  "que": {
+    "es": "Registra cada intento con efectos y resultado para continuar o conciliar si se pierde una respuesta."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    39,
+    200,
+    335,
+    341,
+    350,
+    425
+  ],
+  "arranque": [
+    11
+  ],
+  "marcos": {
+    "swebok": [
+      "GES"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

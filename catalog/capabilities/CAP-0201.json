@@ -1,0 +1,35 @@
+{
+  "id": "CAP-0201",
+  "alias": [
+    "que-modelo-hizo-cada-cosa"
+  ],
+  "dimension": "coste-y-aprendizaje",
+  "orden": 5,
+  "nombre": {
+    "es": "Qué modelo hizo cada cosa"
+  },
+  "tipo": "práctica",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    39,
+    233,
+    236,
+    242,
+    379,
+    383,
+    420,
+    426
+  ],
+  "arranque": [
+    23
+  ],
+  "marcos": {
+    "swebok": [
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

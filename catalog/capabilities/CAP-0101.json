@@ -1,0 +1,41 @@
+{
+  "id": "CAP-0101",
+  "alias": [
+    "claves-fuera-del-codigo"
+  ],
+  "dimension": "seguridad",
+  "orden": 1,
+  "nombre": {
+    "es": "Claves fuera del código"
+  },
+  "tipo": "regla",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    32,
+    122,
+    148,
+    149,
+    235,
+    305,
+    332,
+    370,
+    378,
+    428,
+    465,
+    477
+  ],
+  "arranque": [
+    29
+  ],
+  "marcos": {
+    "swebok": [
+      "SEG"
+    ],
+    "iso25010": [
+      "SEG"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

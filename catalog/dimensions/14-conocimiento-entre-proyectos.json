@@ -1,0 +1,18 @@
+{
+  "id": "conocimiento-entre-proyectos",
+  "orden": 14,
+  "grupo": "oficio",
+  "color": "#5f7f6a",
+  "nombre": {
+    "es": "Conocimiento entre proyectos",
+    "en": "Knowledge across projects"
+  },
+  "pregunta": {
+    "es": "¿Lo que aprendiste aquí sirve en el siguiente proyecto?",
+    "en": "Does what you learned here carry over to the next project?"
+  },
+  "lema": {
+    "es": "Lo que se lleva de un proyecto a otro sin empezar de cero.",
+    "en": "What you carry from one project to the next without starting over."
+  }
+}

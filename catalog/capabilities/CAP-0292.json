@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0292",
+  "alias": [
+    "intencion-versionada"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 18,
+  "nombre": {
+    "es": "Intención versionada"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Dejar lo que se quiere escrito fuera del chat y comprobar cada cambio contra ello."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    23
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ",
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,61 @@
+{
+  "formato": "catalogo-agentico-nucleo/1",
+  "id": "general",
+  "nombre": {
+    "es": "Catálogo de ejemplo",
+    "en": "Example catalogue"
+  },
+  "version": "1.0.0",
+  "fecha": "2026-01-01",
+  "procedencia": {
+    "libro": {
+      "titulo": {
+        "es": "Libro de ejemplo"
+      },
+      "autor": "Autora de ejemplo",
+      "ediciones": [
+        "Ejemplo.docx"
+      ],
+      "pagina": {
+        "es": "https://example.org/"
+      }
+    },
+    "compra": []
+  },
+  "plantaBaja": {
+    "id": "tu-aplicacion",
+    "color": "#56657a",
+    "nombre": {
+      "es": "Tu aplicación",
+      "en": "Your application"
+    },
+    "lema": {
+      "es": "Lema"
+    },
+    "pregunta": {
+      "es": "¿Funciona?"
+    },
+    "piezas": [
+      {
+        "es": "Interfaz",
+        "en": "Interface"
+      }
+    ]
+  },
+  "marcos": {
+    "swebok": [
+      {
+        "codigo": "REQ",
+        "es": "Requisitos",
+        "en": "Software Requirements"
+      }
+    ],
+    "iso25010": [
+      {
+        "codigo": "FUN",
+        "es": "Adecuación funcional",
+        "en": "Functional suitability"
+      }
+    ]
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "id": "EQ-S-incorporar-cambio",
+  "alias": [
+    "eq-incorporar-cambio"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "Incorporar un cambio con preparación y evidencia verificables"
+  },
+  "descripcion": {
+    "es": "Llevar a specs/ los deltas de un cambio ratificado y archivar su carpeta. Usar al preparar la integración de un cambio ratificado. El cambio se integra cuando la CI ha comprobado ese candidato y la revisión está aprobada."
+  },
+  "version": "1.0",
+  "huella": "sha256:32b6abe8d0594943b8716b88dd698960a5427091d1acfc3457a44da358edd864",
+  "archivo": "SKILL.md",
+  "capacidades": [
+    "CAP-0093"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "equipo",
+    "iteracion": "Trabajo en Aplicación de tickets · elena"
+  },
+  "estado": "propuesta",
+  "adapta": "S-incorporar-cambio",
+  "desde": null
+}

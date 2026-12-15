@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0291",
+  "alias": [
+    "hook-no-es-especificacion"
+  ],
+  "dimension": "fundamentos-y-vocabulario",
+  "orden": 17,
+  "nombre": {
+    "es": "Hook no es especificación"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Un hook automatiza cuándo se ejecutan las pruebas, pero no decide qué deben comprobar."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    36,
+    38
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0268",
+  "alias": [
+    "subagente-auxiliar"
+  ],
+  "dimension": "herramientas-del-oficio",
+  "orden": 60,
+  "nombre": {
+    "es": "Subagente auxiliar"
+  },
+  "tipo": "herramienta",
+  "que": {
+    "es": "Ayudante en el que delega la sesión principal; se describe en un fichero del proyecto que indica qué modelo usa y qué herramientas puede tocar.",
+    "en": "A helper the main session delegates to; it is described in a project file that says which model it uses and which tools it may touch."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    227
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,39 @@
+{
+  "id": "EQ-ADR-004",
+  "alias": [],
+  "tipo": "adr",
+  "papel": null,
+  "titulo": {
+    "es": "Estructura por capas y pruebas en cada una"
+  },
+  "descripcion": {
+    "es": "Tres capas con dependencias en un solo sentido (entrada, reglas del negocio y datos), cada una con sus pruebas."
+  },
+  "grupo": null,
+  "version": "1.0",
+  "huella": "sha256:3357def4fd094f4cfb7bb587654243a1d28e1bb551f025b6fa7ccfb33e7ec8e3",
+  "archivo": "adr.md",
+  "versionAnterior": null,
+  "capacidades": [
+    "CAP-0019",
+    "CAP-0035",
+    "CAP-0014"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Todo servicio de la empresa con reglas de negocio. Los scripts de un solo uso quedan fuera."
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "equipo",
+    "iteracion": "Etapa 3: la empresa adopta la aplicación"
+  },
+  "estado": "propuesta",
+  "ambito": "empresa",
+  "decision": {
+    "estado": "vigente",
+    "sustituidaPor": null,
+    "excepcionDe": null,
+    "excepcion": null
+  }
+}

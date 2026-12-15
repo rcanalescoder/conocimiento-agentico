@@ -1,0 +1,32 @@
+{
+  "id": "P-022",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Actores"
+  },
+  "descripcion": null,
+  "grupo": "Lo que podemos montar con Claude Code",
+  "version": "2.0",
+  "huella": "sha256:6297489176b04b5151ff1de6a5e132a6625963172532ebb24b0e37415058c25b",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:c30f4d148a9763ad6a8a1d906917d7f171e7a963a984ff8e29f32e7ac3288f1f"
+  },
+  "capacidades": [
+    "CAP-0008"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "libro",
+    "pagina": "120"
+  },
+  "estado": "publicado-en-el-libro"
+}

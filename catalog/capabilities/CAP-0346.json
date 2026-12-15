@@ -1,0 +1,28 @@
+{
+  "id": "CAP-0346",
+  "alias": [
+    "varias-copias-montadas"
+  ],
+  "dimension": "conocimiento-entre-proyectos",
+  "orden": 17,
+  "nombre": {
+    "es": "Varias copias montadas"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Actualiza a la vez las piezas copiadas en cada proyecto, sin obligar a adoptarlas ya."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    350
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

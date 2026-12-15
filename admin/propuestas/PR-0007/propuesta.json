@@ -1,0 +1,37 @@
+{
+  "id": "PR-0007",
+  "fecha": "2026-12-08",
+  "estado": "aprobada",
+  "proponente": "Agente del administrador (Claude), por encargo del hilo coordinador",
+  "iteracion": "Etapa 5: los programadores mejoran el catálogo",
+  "sesion": "docs/videos/video-5/ejercicio/RESUMEN.md («Lo que enseña», puntos 2 y 5); docs/videos/video-5/ejercicio/registro/elena/002-respuesta.md, 003-respuesta.md y 009-respuesta.md",
+  "que": {
+    "es": "EQ-S-proponer-cambio 1.0: la versión del equipo de S-proponer-cambio 2.0 trae dentro la plantilla del delta (docs/plantillas/delta.md), copiada tal cual del libro (apéndice C.4, pág. 454). Si el proyecto no la tiene, la skill la usa y ofrece guardarla; el resto del procedimiento no cambia."
+  },
+  "motivo": {
+    "es": "S-proponer-cambio exige docs/plantillas/delta.md y el catálogo no la entrega. En la etapa 5 el agente de Elena escribió la propuesta y el delta sin esa plantilla y avisó de que faltaba (registro 002); no se inventó una sustituta, que es lo correcto, pero en un proyecto sin la plantilla el paso 3 no se puede seguir tal como está escrito."
+  },
+  "evidencia": [
+    "RESUMEN.md de la etapa 5, punto 5: «docs/plantillas/requisito.md y docs/plantillas/delta.md, que exigen S-proponer-cambio y S-incorporar-cambio, no están en el catálogo».",
+    "registro/elena/002-respuesta.md: «Sigue pendiente la plantilla que S-proponer-cambio v2.0 exige».",
+    "La plantilla es la del libro, apéndice C.4 «Las plantillas que comparten las skills», página 454 del Word de producción (SDD-castellano-1.0-produccion.docx), sin cambiar un carácter (sin la primera línea, que en el libro solo dice el nombre del fichero).",
+    "Autorización de Roberto Canales Mora, transmitida por el hilo coordinador el 8 dic 2026 (bitácora docs/bitacora/fase-9), para preparar, aprobar en su nombre, sellar y publicar estas correcciones: «No me esperes, tomas las decisiones más razonables y tira» y «Corrige todo y termina»."
+  ],
+  "comparacion": {
+    "es": "Cubre CAP-0093 como S-proponer-cambio 2.0, a la que adapta; en el equipo vale esta. Ninguna otra pieza del catálogo trae la plantilla del delta."
+  },
+  "limites": {
+    "es": "No se ha medido: ningún agente ha usado todavía esta versión. El libro guarda las plantillas en docs/plantillas/ para que varias skills compartan formato; con la plantilla dentro de la skill, si el usuario no la guarda en el proyecto, el formato vive en la skill."
+  },
+  "sustituye": false,
+  "decision": {
+    "tipo": "aprobada",
+    "por": "Roberto Canales Mora",
+    "fecha": "2026-12-08",
+    "revision": "sha256:1afc0d19a6af45ae20c35b4f71052290686763909319e5260ac287b8b9ab2e17",
+    "version": "0.9.0",
+    "huellas": {
+      "EQ-S-proponer-cambio": "sha256:4e42efc35a1d8d64105e6391e084de5600f7ae7b2cc4c0ac55093eef0e23910e"
+    }
+  }
+}

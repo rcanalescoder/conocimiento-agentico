@@ -1,0 +1,38 @@
+{
+  "id": "CAP-0145",
+  "alias": [
+    "claude-md-como-mapa"
+  ],
+  "dimension": "como-trabaja-el-agente",
+  "orden": 13,
+  "nombre": {
+    "es": "CLAUDE.md como mapa"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "CLAUDE.md lleva reglas generales y los procedimientos largos van en ficheros o skills enlazados."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    30,
+    31,
+    39,
+    194,
+    199,
+    200,
+    202,
+    245,
+    329,
+    448,
+    449
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRO"
+    ],
+    "iso25010": [],
+    "agentico": 1
+  },
+  "estado": "publicado-en-el-libro"
+}

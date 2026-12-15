@@ -1,0 +1,41 @@
+{
+  "id": "PR-0002",
+  "fecha": "2026-12-07",
+  "estado": "aprobada",
+  "proponente": "Arquitectura (persona simulada), redactado por un agente a partir de la decisión de Roberto Canales Mora del 7 de diciembre de 2026",
+  "iteracion": "Etapa 3: la empresa adopta la aplicación",
+  "sesion": "docs/bitacora/fase-9/bitacora.jsonl",
+  "que": {
+    "es": "Cuatro ADR de ámbito empresa y vigentes: Java con Spring Boot, datos en PostgreSQL con el esquema versionado, entrada con la cuenta corporativa y estructura por capas con pruebas en cada una."
+  },
+  "motivo": {
+    "es": "Una aplicación de tickets de gastos la empezó una persona pidiéndosela a un agente, sin especificar nada. El agente decidió solo: JavaScript sin librerías con un servidor en un único fichero, datos en un fichero SQLite al lado y cuentas con contraseñas propias. Ya la usan varios compañeros y la empresa la adopta. Arquitectura trae su norma y hoy no está escrita en ningún sitio donde un proyecto, o su agente, pueda consultarla. Estos ADR la escriben con frases que se pueden comprobar mirando un proyecto, y con una vía para pedir excepciones."
+  },
+  "evidencia": [
+    "docs/bitacora/fase-9/bitacora.jsonl, decisión de las 09:55:34: la llegada de la organización se cuenta como la etapa 3 de la historia de los tickets, sobre la aplicación que construyeron los agentes en las etapas 0 a 2.",
+    "La misma bitácora, decisión de las 09:55:34 sobre la norma: «Java con Spring Boot, datos en PostgreSQL, entrada con la cuenta corporativa y código por capas», con «las versiones más modernas». Punto de partida medido: servidor de 156 líneas en un fichero, SQLite al lado, contraseñas propias.",
+    "La misma bitácora, decisión de las 09:55:34 sobre los ADR: dos clases, de empresa (con candado) y de proyecto. Estos cuatro son los de empresa; los de proyecto, que recogen lo que decidió el agente, van en otra propuesta.",
+    "Versiones vigentes el 7 de diciembre de 2026, comprobadas: Java 27, Spring Boot 4.2.0 (según start.spring.io), PostgreSQL 19.0 y Keycloak 26.8.2 (OpenID Connect), según la bitácora de las 10:00:13 y de las 10:01:25.",
+    "La organización da a cada proyecto una base PostgreSQL y un cliente en el proveedor de identidad; los roles de ejemplo son gastos-todos y gastos-propios, y llegan en el claim roles del token."
+  ],
+  "comparacion": {
+    "es": "El catálogo del equipo no tiene ningún ADR (cifra «adr»: 0). Del libro tratan de decisiones de arquitectura CAP-0016 «Decisiones de arquitectura» (con las peticiones P-031 y P-122 y la skill S-decisiones) y CAP-0014 «Arquitectura descrita» (P-016 y P-053). Enseñan a escribir y enlazar decisiones, pero ninguna dice qué se decidió: no hay en el catálogo una norma de empresa sobre lenguaje, datos, identidad o capas. Estos ADR no sustituyen a esas piezas: son el contenido que ellas ayudan a escribir. Para la identidad, el catálogo no tiene una capacidad propia; se enlaza CAP-0106 «Seguridad por defecto», que solo encaja de lado: la identidad es un hueco del catálogo."
+  },
+  "limites": {
+    "es": "Es una norma de ejemplo: la decidió una persona en una conversación, no un comité. Todavía no se ha aplicado a ninguna aplicación, así que las frases de «Qué obliga» no se han probado en un proyecto real. Las versiones caducan: Java, Spring Boot, PostgreSQL y Keycloak cambian, y los ADR piden revisarlas cada seis meses. No cubre el despliegue ni la protección de datos personales."
+  },
+  "sustituye": false,
+  "decision": {
+    "tipo": "aprobada",
+    "por": "Roberto Canales Mora",
+    "fecha": "2026-12-07",
+    "revision": "sha256:f8495cf0b4298ba64a417293c663bc0523d359445a45a7643d3897edb4beadbb",
+    "version": "0.3.0",
+    "huellas": {
+      "EQ-ADR-001": "sha256:ddaeffd3a1afd3f250ef57b1c48b7dde86c424382a5cc2bcd270dbd99113a25f",
+      "EQ-ADR-002": "sha256:544e4b006a77ea58d92eaf0dee785593ddaed931a981b121594aac10ae043817",
+      "EQ-ADR-003": "sha256:96ad264484572ae6ee107f443cb971780b6d7016b6b0c62612ead8fa00b332f7",
+      "EQ-ADR-004": "sha256:99814f2aa44e73a3d7aa860f2b10edba59ac60cbf10a17aa48d47d198a5b5e99"
+    }
+  }
+}

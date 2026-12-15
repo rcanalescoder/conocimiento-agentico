@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0328",
+  "alias": [
+    "transformaciones-y-plantillas"
+  ],
+  "dimension": "espectro-y-variantes-del-metodo",
+  "orden": 21,
+  "nombre": {
+    "es": "Transformaciones y plantillas"
+  },
+  "tipo": "concepto",
+  "que": {
+    "es": "Reglas que pasan un modelo a otro y plantillas, textos con huecos que el generador rellena, que producen el código.",
+    "en": "Rules that turn one model into another, and templates, texts with gaps a generator fills in, that produce the code."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    128
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "MOD",
+      "CON"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

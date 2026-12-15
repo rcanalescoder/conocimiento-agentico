@@ -1,0 +1,5 @@
+{
+  "evento": "PostToolUse",
+  "matcher": "Edit|Write",
+  "orden": ".claude/hooks/tras-editar.sh"
+}

@@ -1,0 +1,32 @@
+{
+  "id": "CAP-0010",
+  "alias": [
+    "demostraciones-frecuentes"
+  ],
+  "dimension": "que-se-pide",
+  "orden": 10,
+  "nombre": {
+    "es": "Demostraciones frecuentes"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "Lo que sale de la demo vuelve a la historia como criterio nuevo, ratificado y versionado."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    71,
+    72
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "REQ",
+      "GES"
+    ],
+    "iso25010": [
+      "FUN"
+    ],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

@@ -1,0 +1,29 @@
+{
+  "id": "CAP-0061",
+  "alias": [
+    "motivo-en-pruebas-omitidas"
+  ],
+  "dimension": "como-se-comprueba",
+  "orden": 36,
+  "nombre": {
+    "es": "Motivo en pruebas omitidas"
+  },
+  "tipo": "regla",
+  "que": {
+    "es": "Una prueba omitida solo se acepta si su misma línea lleva el motivo escrito."
+  },
+  "queEstado": "revisado",
+  "paginas": [
+    477,
+    483
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "PRU"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

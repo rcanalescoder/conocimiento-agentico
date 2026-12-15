@@ -1,0 +1,37 @@
+{
+  "id": "CAP-0116",
+  "alias": [
+    "verja-de-integracion"
+  ],
+  "dimension": "integrar-y-entregar",
+  "orden": 6,
+  "nombre": {
+    "es": "Verja de integración"
+  },
+  "tipo": "control",
+  "que": null,
+  "queEstado": null,
+  "paginas": [
+    82,
+    123,
+    146,
+    154,
+    183,
+    184,
+    260,
+    370,
+    434,
+    472,
+    477
+  ],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "CAL",
+      "SCM"
+    ],
+    "iso25010": [],
+    "agentico": 0
+  },
+  "estado": "publicado-en-el-libro"
+}

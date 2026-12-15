@@ -1,0 +1,1 @@
+Si el cambio afecta a algo que ven los usuarios o que necesita saber quien mantiene el sistema, actualiza en el mismo commit la documentación de usuario o el README. Escríbela para alguien que no ha leído el código: qué cambia y cómo se usa, con un ejemplo. No copies la especificación ni tus notas de trabajo.
