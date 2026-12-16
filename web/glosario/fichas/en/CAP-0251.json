@@ -1,0 +1,61 @@
+{
+  "id": "CAP-0251",
+  "definicion": "Claude Code's /goal command sets a closing condition, and the agent keeps working until it is met or finds a reason to stop. A small model judges just by reading the conversation, so the condition must name a command whose output is written in it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Who decides that it is finished",
+      "parrafos": [
+        "After each turn, a small model reads the conversation and decides whether the condition is met. If not, the agent continues; if it sees that it cannot reach it, it stops. That model does not run tests or open files: it only sees what has been written down. That is why a condition such as “make it work” is no use, while one such as “the collision tests finish without failures, with their output visible” is, because the command leaves a result that the judge can read.",
+        "The command does not by itself establish stages or review pauses. If it is used from the start to build a feature, the agent may proceed without the intermediate reviews that the team expected."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The same goal, before and after",
+      "parrafos": [
+        "In the brick-breaking game, the closing condition is that the game compiles, the linter and the tests pass, it can be opened in the browser, the multiball cases have been observed and the README is up to date. When the command was launched at the beginning, before reviewing anything, the agent implemented multiball, the README and a browser script in a single turn of about nine minutes, skipping the intermediate reviews the team wanted to carry out.",
+        "Placed at the end, when the work had already been done in reviewed increments, it plays its part: the agent runs whatever is missing, leaves the output of each command in the conversation and says whether the condition is met or what is missing."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Availability",
+      "parrafos": [
+        "It is a Claude Code command whose availability depends on the version. For non-interactive runs, there are separate limits on turns and budget, which cut the work off but do not define when it is well done."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write the condition with the command that proves it",
+      "texto": "Ask the agent, if the condition does not say which command checks it, to propose one before starting, and not to treat the condition as met until its output appears in the conversation.",
+      "pieza": "P-094"
+    },
+    {
+      "titulo": "Build it in stages and leave /goal for the close",
+      "texto": "Split the work into small units, each with something you can test when it is finished, and keep the automatic condition for confirming that nothing is missing.",
+      "pieza": "P-024"
+    },
+    {
+      "titulo": "Check for yourself what the judge cannot see",
+      "texto": "A model declaring the condition met is an assisted review. Review the diff yourself and let the integration gate check the commit with a command that does not depend on the agent.",
+      "pieza": "P-043"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0150",
+    "CAP-0171",
+    "CAP-0209",
+    "CAP-0038"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic. (n.d.). *Keep Claude working toward a goal*.",
+      "url": "https://code.claude.com/docs/en/goal",
+      "etiqueta": "code.claude.com"
+    }
+  ],
+  "libro": "Chapter 3, page 51, and chapter 10, page 232 (Spanish edition).",
+  "huella": "6e3341034e2f70e4"
+}

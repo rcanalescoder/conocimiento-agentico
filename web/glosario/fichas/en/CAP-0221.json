@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0221",
+  "definicion": "Docker creates containers: isolated environments in which the programs of an image are run, an image being a read-only template with a minimal system and whatever is needed (Node.js, Jenkins, whatever it may be). It is used to have the same environment every time and to set up continuous integration on your own computer.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Image, container and repeatable environment",
+      "parrafos": [
+        "Two things need to be told apart. The image is the template: a minimal system with the necessary programs. The container is a specific run of that image, isolated from everything else. On Linux, containers share the kernel of the system that runs them, which is why several can be created without starting a virtual machine for each one. On macOS or Windows, Docker Desktop provides that Linux environment through a virtual machine.",
+        "For a project with agents there are two uses. The first is to run each check in a fresh container from a pinned image, to reduce its dependence on what is installed on each computer. The second is to run integration and delivery on your own machine, without spending GitHub Actions minutes. The licence for Docker Desktop depends on the type of use, so it is worth reading its current terms."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Local integration with Jenkins inside a container",
+      "parrafos": [
+        "Someone who uses GitHub only as a remote installs Docker and starts Jenkins in a container, with a volume where it keeps its configuration so that it is not lost when the machine is switched off. Each task runs in a fresh Node.js container, just as GitHub prepared a new runner on every run. The credentials for reading the repository and those for publishing go into Jenkins' credential store. You have to configure who can access them and protect changes to the workflow that uses them.",
+        "The result is a complete cycle on your own computer. It has limits: it only checks while the machine is on, and Jenkins asks the remote every few minutes whether there are new commits. In addition, the Jenkinsfile is just another file in the repository, and an agent that edits it could remove the test step without anyone noticing. Its configuration must be kept on a volume with permissions that the agent does not have, and changes to that file must go through review."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask the agent to set it up, but with stops for your decisions",
+      "texto": "The prompt creates credentials, opens ports and writes files, so ask the agent to show you each step of that kind and wait for your confirmation before running it. Use it if you are interested in working without the cloud and accept maintaining the pieces yourself.",
+      "pieza": "P-045"
+    },
+    {
+      "titulo": "Pin versions so that the verdict is repeatable",
+      "texto": "Freeze the versions of the dependencies and the test environment, and the seed of anything random. If a test gives different results on the same commit, mark it as flaky and do not keep rerunning it just to get a green result.",
+      "pieza": "P-075"
+    },
+    {
+      "titulo": "Review who can change the Jenkinsfile",
+      "texto": "Treat it like the workflows in `.github/workflows/`: changes to it go through review and its configuration is kept with permissions that the agent does not have."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0228",
+    "CAP-0264",
+    "CAP-0263",
+    "CAP-0074"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 6, page 164 (Spanish edition).",
+  "huella": "1c1fcdc33630dff7"
+}

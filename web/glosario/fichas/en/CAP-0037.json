@@ -1,0 +1,56 @@
+{
+  "id": "CAP-0037",
+  "definicion": "A classifier that abstains is a model that, faced with a prompt that is ambiguous, incomplete or fits no category, says so and passes it to a person instead of choosing the closest category.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What a classifier is used for and why it must be able to stay silent",
+      "parrafos": [
+        "Sometimes a language model is used to sort the prompts that reach the project: deciding which review each one needs, who should see it or which rule it relates to. That classification guides the work, but it gives no permission to change anything. The model may have misunderstood the prompt even though its answer has the right format.",
+        "If the classifier is obliged to always pick a category, a doubtful case can turn into a wrong assignment that looks certain. That is why it is given one more way out: to say it cannot decide and return the prompt to a person."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Two prompts about the brick game",
+      "parrafos": [
+        "Someone writes: “make the ×3 brick give more points”. The classifier recognises that it touches the scoring rule of the brick, which is ratified, and proposes that whoever answers for that rule reviews it. The proposal changes nothing; it routes the prompt.",
+        "Another person writes: “make the game better”. It could be about ball speed, scoring or something else. Here the classifier must not choose whatever looks most similar. It answers that the prompt is ambiguous and passes it to a person, who will ask what was meant."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "How to tell whether it works",
+      "parrafos": [
+        "Two figures are counted: how many prompts it classifies wrongly and how many it ends up passing to a person. A classifier that abstains on almost everything saves no work, and one that almost never does so can let errors through without warning. If it also returns a confidence score, that figure comes from the model itself and has to be checked against its hits: of the prompts it marks at 90%, around nine in ten should be correctly classified."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Add the “I don't know” way out to the instructions",
+      "texto": "If you use a model to classify prompts, write in its instructions what it should do when the prompt is ambiguous, lacks information or fits no category: say so and pass it to a person."
+    },
+    {
+      "titulo": "Count the errors and the referrals",
+      "texto": "Prepare a set of prompts already classified by a person, run it through the model and note how many it classifies wrongly and how many it refers on. Repeat the measurement when you change model or instructions."
+    },
+    {
+      "titulo": "Check its confidence against its hits",
+      "texto": "Group the results by the confidence it declares and check that each group is right with a frequency close to the stated figure. If it does not match, do not use that score to decide."
+    },
+    {
+      "titulo": "Classifying must not equal authorising",
+      "texto": "Let the classification propose who reviews, and let that person decide whether anything is changed. A ratified rule must not be modified because a model has labelled a prompt."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0039",
+    "CAP-0147",
+    "CAP-0084",
+    "CAP-0186"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 10, page 229 (Spanish edition).",
+  "huella": "c1304161bdcdcd3a"
+}

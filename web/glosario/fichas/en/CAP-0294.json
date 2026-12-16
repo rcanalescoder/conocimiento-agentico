@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0294",
+  "definicion": "A value object is an element of the model that is defined by what it contains, with no identity that needs to be followed. If it represents a quantity, the unit is part of the value. When it changes it is not modified, it is replaced by another one.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The problem it solves",
+      "parrafos": [
+        "Not everything that appears in a program needs an identifier. Giving an identity to every position or every quantity would force us to follow and compare them one by one, when all that matters is what value they have. In domain-driven design (DDD) these elements are called value objects."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A ball's position",
+      "parrafos": [
+        "The position (120, 340) is equal to any other position (120, 340). When the ball moves, its previous position is not edited: it is replaced by a new one, for example (124, 336). Nor is there any need to know whether the new position “is the same” as the previous one.",
+        "What does matter is the unit. Ten pixels and ten board cells are not the same thing, even if the number matches, so the value carries its unit with it."
+      ],
+      "codigo": "position before: (120, 340) ==px==\nposition after:  (124, 336) ==px==\n\n10 ==px==  ≠  10 ==cells==",
+      "despues": [
+        "If the unit is not written down, an agent can add pixels to cells without any test complaining, because both are simply numbers."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "In the ball, the identity belongs to the entity (ball-2) and the position is a value that the entity has at each moment. The criterion for deciding what each thing is, is whether it needs to be followed over time."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for every value in the model to carry its unit",
+      "texto": "When the agent proposes the domain model, ask it to state the units of each value object that represents a quantity and to explain why it considers it a value and not an entity. The prompt mentions docs/glossary.md and docs/domain-model.md: if you do not have them, create them or remove those references.",
+      "pieza": "P-010"
+    },
+    {
+      "titulo": "Write the unit in the name and in the specification",
+      "texto": "Instead of “speed: 4”, note the unit with the figure (pixels per frame, for example) in the requirement and in the variable name. That way the test and the code talk about the same quantity."
+    },
+    {
+      "titulo": "Before giving a piece of data an identifier, ask whether it needs to be followed",
+      "texto": "If it is enough to know what value it has, treat it as a value object and let it be replaced when it changes. Keep identifiers for what must remain the same one, such as a particular ball in multiball."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0285",
+    "CAP-0277",
+    "CAP-0300",
+    "CAP-0279"
+  ],
+  "fuentes": [
+    {
+      "texto": "Evans, E. (2003). *Domain-driven design: Tackling complexity in the heart of software*. Addison-Wesley."
+    }
+  ],
+  "libro": "Chapter 3, page 73 (Spanish edition).",
+  "huella": "9a2868cddbd90bdf"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "CAP-0343",
+  "definicion": "Regenerating a derived index is a test: you delete an index that is rebuilt from the notes and check that it comes out the same again, without changing requirements, decisions or states.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What is derived and what is not",
+      "parrafos": [
+        "An index, a graph or a view can be built from the reference artefacts and from the definition of the view, which is kept. If they are declared derived, there is no need to store their output. An index note written by hand or a Canvas, on the other hand, is work of its own and must be kept. Until it has been shown that an index regenerates, calling it “derived” is only an assumption."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Deleting the capability map",
+      "parrafos": [
+        "In the brick-breaking project there is an index that groups the requirements by capability. It is declared derived and a note records the command that generates it. To test it, the team deletes it, runs the generation and checks two things: that the index reappears with the same content and that Git shows no changes in the requirements, the decisions or the states of the notes.",
+        "If the generation failed, the cause would have to be found and fixed. If it were also necessary to add by hand information that is not in the sources, that information would have to be kept or built into the generation process."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "The test is only valid with the generator configured and versioned. A process that nobody has run for months may have stopped working."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Declare what can be lost",
+      "texto": "Record which indexes and views are derived and with which command they are rebuilt. Whatever cannot be rebuilt is kept."
+    },
+    {
+      "titulo": "Delete one and regenerate it",
+      "texto": "Do the test with a real index, on a branch. After regenerating, review the diff: only what is derived should change."
+    },
+    {
+      "titulo": "Repeat the test after touching the generator",
+      "texto": "When you change the schema or the generator, repeat the regeneration. An innocent change can alter the result."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0348",
+    "CAP-0336",
+    "CAP-0333",
+    "CAP-0345"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 17, page 332 (Spanish edition).",
+  "huella": "086fa22b7363da97"
+}

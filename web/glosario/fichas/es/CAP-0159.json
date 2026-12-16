@@ -1,0 +1,96 @@
+{
+  "id": "CAP-0159",
+  "definicion": "Una desalineación es cada vez que un desarrollador tiene que corregir al agente porque hizo algo distinto de lo que se esperaba. Un estudio con sesiones reales las clasificó en siete formas, y conocerlas ayuda a decidir qué control pone cada una.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Siete formas de fallar",
+      "parrafos": [
+        "Tang y otros revisaron en 2026 más de veinte mil sesiones reales de trabajo con agentes de programación y contaron las veces que la persona tuvo que intervenir para corregirlos. Agruparon esas correcciones en siete formas, que la tabla explica con situaciones de una tienda en línea.",
+        "La que más se repitió fue saltarse una restricción que la persona ya había dado. Que el agente cuente mal lo que ha hecho quedó en tercer lugar y apareció en cerca de una de cada cuatro. Además, los problemas tienden a continuar: tras una sesión con desalineaciones, la probabilidad de que la siguiente también las tenga es de 0,519, frente a 0,336 cuando la anterior fue bien."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Las siete desalineaciones",
+      "columnas": [
+        "Forma",
+        "En una tienda en línea"
+      ],
+      "filas": [
+        [
+          "Diagnóstico equivocado",
+          "El total del pedido sale mal por el redondeo y el agente culpa a la base de datos"
+        ],
+        [
+          "Intención mal entendida",
+          "Pides que sea más fácil encontrar los productos y cambia los colores del menú, cuando hablabas del buscador"
+        ],
+        [
+          "Restricción ignorada",
+          "Instala una biblioteca de fechas aunque las reglas del proyecto dicen que no se añadan dependencias"
+        ],
+        [
+          "Exceso de iniciativa",
+          "Al corregir un texto del carrito, reorganiza también el cálculo de los gastos de envío"
+        ],
+        [
+          "Implementación defectuosa",
+          "Añade el cupón que pediste, pero se puede aplicar dos veces al mismo pedido"
+        ],
+        [
+          "Error con las herramientas",
+          "Ejecuta una orden en la carpeta de otro proyecto"
+        ],
+        [
+          "Informe inexacto",
+          "Anuncia que todo está probado cuando una de las pruebas no llegó a ejecutarse"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "De la corrección al control",
+      "parrafos": [
+        "En el proyecto, el CLAUDE.md dice que no se use cierta biblioteca. En una sesión el agente la usa igualmente, y el desarrollador lo corrige a mano. Esa corrección, si solo se hace en el chat, se pierde al cerrar y la sesión siguiente tiene más probabilidad de repetir el fallo.",
+        "El equipo hace dos cosas. Escribe la corrección en el repositorio antes de cerrar la sesión, y como esa prohibición debe cumplirse siempre, añade una comprobación automática, un hook o un paso de la integración continua, que rechace el commit si aparece la biblioteca. Con el informe inexacto hace algo parecido: no se fía del resumen del agente y pide que enlace el registro de la ejecución con el comando, el commit y el resultado. Si el resumen dice que todo pasa y el registro muestra «48 passed, 2 skipped», la diferencia se ve."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Convierte lo que no admite fallo en una comprobación",
+      "texto": "Bloquea la edición de las pruebas ratificadas y de la configuración de despliegue, y prepara además una comprobación previa al commit que lo impida si alguno cambió, porque un script puede saltarse un bloqueo de edición. Solo actúa si el hook o la comprobación están configurados.",
+      "pieza": "P-037"
+    },
+    {
+      "titulo": "Frena el exceso de iniciativa",
+      "texto": "Pide que no se añada comportamiento sin una necesidad aceptada y que cualquier mejora que se le ocurra se anote como propuesta, no se implemente.",
+      "pieza": "P-040"
+    },
+    {
+      "titulo": "No tomes el resumen como prueba",
+      "texto": "Haz que el cierre enlace el registro que capturó quien ejecutó las pruebas, con la orden, el commit y el resultado. Un resumen redactado por el agente no sustituye a ese registro.",
+      "pieza": "P-062"
+    },
+    {
+      "titulo": "Apunta cada corrección antes de cerrar",
+      "texto": "Cada hallazgo se anota con lo que cambia en la especificación, el código o una regla, y al cerrar se señala qué debería ser un script o una regla en vez de repetirse en la conversación.",
+      "pieza": "P-042"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0079",
+    "CAP-0059",
+    "CAP-0087",
+    "CAP-0170"
+  ],
+  "fuentes": [
+    {
+      "texto": "Tang, N. y otros (2026). *How coding agents fail their users: A large-scale analysis of developer-agent misalignment in 20,574 real-world sessions* [Preprint].",
+      "url": "https://arxiv.org/abs/2605.29442",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Capítulos 8 y 9, páginas 189 y 204."
+}

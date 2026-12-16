@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0192",
+  "definicion": "Lo que propone el agente, lo que comprueba que está bien y quien autoriza aceptar el cambio no deben quedar en manos del mismo componente. Si una sola pieza escribe, evalúa y da el visto bueno, nadie puede contradecirla.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Tres papeles que conviene separar",
+      "parrafos": [
+        "Un cambio pasa por tres momentos distintos. Alguien propone el código o la regla, algo comprueba que cumple lo acordado y alguien con autoridad decide si se acepta. Cuando el mismo modelo hace los tres, puede definir qué significa el requisito, implementarlo y declarar suficiente la evidencia que él mismo ha preparado, y los errores de interpretación se refuerzan en cada paso en lugar de detectarse.",
+        "La separación tiene grados. Conviene automatizar las comprobaciones que puedan expresarse con reglas precisas y ejecutarlas en integración continua. Para comparar resultados, también deben mantenerse las mismas condiciones de ejecución. Un segundo modelo revisor también ayuda, pero su opinión se guarda como valoración asistida y no como una prueba más, porque otro día puede señalar cosas distintas sobre el mismo cambio. La autorización final corresponde a una persona."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Quien escribe la prueba no la revisa",
+      "parrafos": [
+        "El agente escribe las pruebas de la multibola. Al releerlas, las lee pensando en lo que quería comprobar y pasa por alto lo que dio por supuesto. Por eso se le pide a un segundo agente, en una sesión distinta que no ha visto la conversación anterior, que las revise con tres cosas delante: la guía de pruebas, la regla de la especificación y el diff, es decir, las líneas que el cambio añade o quita.",
+        "El revisor señala aserciones vacías, pruebas omitidas y valores copiados del propio código. La opinión del revisor ayuda a la persona responsable a decidir. Para exigir además que pasen los controles, hay que configurar la integración continua y proteger la rama para que requiera su resultado sobre ese commit."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "En proyectos pequeños puede que una sola persona ocupe varios papeles. Aun así, mantenerlos distinguidos en el proceso permite repartirlos cuando el riesgo o el tamaño aumenten."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Haz revisar las pruebas a otra sesión",
+      "texto": "Pide a un segundo agente, sin el historial de la conversación, que revise las pruebas con la guía, la regla y el diff. Que señale lo que encuentre y no corrija nada.",
+      "pieza": "P-008"
+    },
+    {
+      "titulo": "Pide una lista que distinga lo que detecta la CI",
+      "texto": "Que el revisor deje una lista con fichero, línea y motivo y marque cuáles de sus hallazgos detectaría la integración continua. Los que no, son candidatos a una comprobación nueva.",
+      "pieza": "P-064"
+    },
+    {
+      "titulo": "Protege los valores que ya ratificaste",
+      "texto": "Indica que las pruebas y la constitución ratificadas no se cambian sin tu permiso y que el agente no modifique el valor esperado de una prueba para que pase. Esto es una instrucción: si quieres que sea una protección, tienes que apoyarla con permisos o con una comprobación automática.",
+      "pieza": "P-105"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0186",
+    "CAP-0139",
+    "CAP-0187",
+    "CAP-0038"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10, página 225."
+}

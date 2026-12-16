@@ -5,7 +5,15 @@
   'use strict';
 
   window.arrancaCatalogo = function (C) {
-    const COL = { P: '#15813b', S: '#7a4fc0', H: '#d9692b', ADR: '#2f6fb5', R: '#15813b' };
+    const COL = { P: '#15813b', S: '#7a4fc0', H: '#d9692b', ADR: '#2f6fb5', R: '#15813b', V: '#18202c' };
+    const VERJAS = window.PETICION_INICIAL || null;   // la petición inicial, con las verjas dentro
+    if (VERJAS && VERJAS.colores) C.dimensiones.forEach(d => { if (VERJAS.colores[d.id]) d.color = VERJAS.colores[d.id]; });
+    // Las verjas van dentro de la petición inicial: sus frases se suman a las de siempre y sus capacidades quedan pedidas.
+    if (VERJAS) for (const [id, frase] of Object.entries(VERJAS.frases)) {
+      const c = C.capacidades.find(x => x.id === id); if (!c || (c.arranque || []).length) continue;
+      const n = C.arranque.frases.push(frase); if (C.arranque.frasesEn) C.arranque.frasesEn.push(VERJAS.frasesEn[id] || frase);
+      c.arranque = [n]; c.deVerjas = true;      // rayo y texto en negro
+    }
     // Las piezas propuestas (sin revisar) se dibujan con el mismo color, aclarado.
     const aclara = hex => {
       const n = parseInt(hex.slice(1), 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => Math.round(v + (255 - v) * 0.6));
@@ -16,7 +24,8 @@
     const PREF = ES_EQUIPO ? 'e_' : 'g_';
     // Destinos hacia la otra pieza: los define cargar.js (no dependen de los datos del catálogo).
     const casa = window.CASA_CATALOGO[ES_EQUIPO ? 'equipo' : 'general'];
-    const CIFRAS = C.cifras;
+    const CON_FICHA = new Set(window.GLOSARIO || []), enGlosario = c => CON_FICHA.has(c.id);   // términos explicados en el glosario
+    const CIFRAS = VERJAS ? { ...C.cifras, enElArranque: C.capacidades.filter(c => (c.arranque || []).length).length } : C.cifras;
 
     // ---------- idioma ----------
     let L = window.idiomaInicial();
@@ -91,6 +100,7 @@
     const capsDePieza = p => [...(p.capacidades || []), ...(p.capacidadesPropuestas || [])].filter(id => CAPS.has(id));
     const capsDeTipo = t => new Set(sueltas.filter(p => LETRA[p.tipo] === t).flatMap(capsDePieza));
     const capsArranque = () => new Set(C.capacidades.filter(enArranque).map(c => c.id));
+    const valladas = () => VERJAS ? Object.keys(VERJAS.valla).filter(id => CAPS.has(id)) : [];
     // Sin pieza propia, pero la trae la petición de arranque: cuenta como hueco (las cifras no cambian), pero la ficha
     // no lo llama así, porque quien la lee ya tiene con qué cubrirla.
     const soloEnArranque = c => estadoCap(c) === 'hueco' && enArranque(c);
@@ -112,6 +122,7 @@
       { k: 'H', t: 'statH', n: CIFRAS.hooks, color: COL.H, lee: 'readH', eco: 'ecoH' },
       { k: 'R', t: 'statR', n: CIFRAS.enElArranque, color: COL.R, lee: 'readR', eco: 'ecoR' }
     ];
+    if (VERJAS) CLAVES.push({ k: 'V', t: 'statV', n: valladas().length, color: COL.V, lee: 'readV', eco: 'ecoV' });
     const CLAVE = new Map(CLAVES.map(c => [c.k, c]));
     const TIPO_TXT = { P: 'prompt', S: 'skill', H: 'hook', ADR: 'adrKind' };
     // El desglose de cada cifra, contado en los datos: [muestra, texto, cuántas]. Las filas a cero no salen.
@@ -126,6 +137,7 @@
       if (k === 'dim') return [['bandeja', 'dProy', proyecto.length], ['fondo', 'dOfi', oficio.length]];
       if (k === 'P') return [...piezas('P', 'p', true), [null, 'dMulti', de('P').filter(p => capsDePieza(p).length > 1).length]];
       if (k === 'S') return piezas('S', 's', false);
+      if (k === 'V') { const v = Object.values(VERJAS.valla); return [['valla', 'dVLocal', v.filter(x => x === 'local').length], ['valla-abierta', 'dVRemota', v.filter(x => x === 'remota').length]]; }
       if (k === 'H') return [...piezas('H', 'h', false), [null, 'dCapsH', capsDeTipo('H').size], [null, 'dDimsH', dims(capsDeTipo('H'))]];
       const arr = C.capacidades.filter(enArranque);
       return [[null, 'dDimsR', dims(arr.map(c => c.id))], [null, 'dSolas', arr.filter(c => estadoCap(c) === 'hueco').length]];
@@ -196,13 +208,14 @@
           const todas = conf(c).concat(prop(c)).filter(p => !esArranque(p) && DIBUJADOS.includes(LETRA[p.tipo]));
           const tipos = {}; todas.forEach(p => { tipos[LETRA[p.tipo]] = true; });
           return {
-            id: c.id, estado: estadoCap(c), arranque: enArranque(c), tipos,
+            id: c.id, estado: estadoCap(c), arranque: enArranque(c) && !c.deVerjas, tipos,
             npiezas: todas.filter(p => casaDe.get(p.id) === c.id).length,
             anclas: todas.filter(p => casaDe.get(p.id) !== c.id).map(p => ({ tipo: LETRA[p.tipo], prop: propuesta(p) }))
           };
         })
       }));
-      return { bandejas, piezas, arranque: { caps: [...capsArranque()] } };
+      return { bandejas, piezas, arranque: { caps: C.capacidades.filter(c => enArranque(c) && !c.deVerjas).map(c => c.id) },
+        verjas: VERJAS ? { pide: C.capacidades.filter(c => c.deVerjas).map(c => c.id), valla: VERJAS.valla } : null };
     }
 
     const escena = window.Escena($('[data-lienzo]'), { colores: COLORES });
@@ -218,7 +231,8 @@
     let contando = false, enVuelo = false, montando = false, cuentaViva = null, espera = null, sepPuesta = null;
     const botones = new Map();
     const enDespiece = () => vista === 'despiece';
-    const activa = () => pasajera || (enDespiece() ? fijada : null);
+    // con una cifra elegida manda ella: pasar el ratón por las demás no cambia el dibujo
+    const activa = () => (enDespiece() && fijada) || pasajera;
     // En la portada (sin ficha abierta ni búsqueda) la ficha explica la cifra señalada y el edificio responde.
     const enPortada = () => ruta.tipo === 'inicio' && !busqueda.trim();
 
@@ -265,7 +279,7 @@
       pintaLeyenda();
       pintaCarril();
       escena.modelo(modeloEscena());
-      despiece.textos({ arranque: T('startSheet') });
+      despiece.textos({ arranque: T('startSheet'), });
       despiece.datos(modeloDespiece());
     }
     let ordenBandejas = [];              // en qué orden numera el despiece sus bandejas, cuando no caben los nombres
@@ -275,7 +289,8 @@
       $('[data-leyenda]').replaceChildren(...((enDespiece() ? [
         ...ordenBandejas.map(planta),
         fila('losa', T('legendTile', { n: num(CIFRAS.conPieza) })), fila('losa-prop', T('legendTileProp', { n: num(CIFRAS.conPiezaPropuesta) })), fila('contorno', T('legendOutline', { n: num(CIFRAS.sinPieza) })),
-        fila('p', T('legendSheet')), fila('s', T('legendBook')), fila('h', T('legendHook')), CIFRAS.adr ? fila('adr', T('legendPlate')) : null, fila('pp', T('legendLight')), fila('arranque', T('legendStart'))
+        fila('p', T('legendSheet')), fila('s', T('legendBook')), fila('h', T('legendHook')), CIFRAS.adr ? fila('adr', T('legendPlate')) : null, fila('pp', T('legendLight')), fila('arranque', T('legendStart')),
+        ...(VERJAS ? [fila('arranque2', T('legendAsked2')), fila('valla', T('legendFence')), fila('valla-abierta', T('legendFenceOpen'))] : [])
       ] : [
         fila('p', T('legendP')), fila('s', T('legendS'), T('glossarySkill')), fila('h', T('legendH'), T('glossaryHook')), CIFRAS.adr ? fila('adr', T('legendADRon')) : null,
         fila('con', T('legendWith', { n: num(CIFRAS.conPieza) })), fila('propuesta', T('legendProposed', { n: num(CIFRAS.conPiezaPropuesta) })),
@@ -323,7 +338,7 @@
       if (!CON_RATON) pasajera = null;
       if (busqueda.trim()) { busqueda = ''; $('[data-buscar]').value = ''; }
       const yaEstaba = enDespiece();
-      fijada = yaEstaba && fijada === k && enPortada() ? null : k;
+      fijada = k;                                             // pulsarla otra vez no la apaga: para eso está «Ver todo»
       if (ruta.tipo !== 'inicio') location.hash = '#/';       // la ficha vuelve a la portada, que explica la cifra
       if (yaEstaba) aplica(); else ponVista('despiece');
     }
@@ -340,6 +355,7 @@
         let res = resRuta, soloTipo = null;
         if (TRES.includes(k)) { soloTipo = k; res = capsDeTipo(k); }
         else if (k === 'R') res = capsArranque();
+        else if (k === 'V') res = new Set(valladas());
         else if (k === 'dim') quiere = Math.max(sep, 3.6);
         escena.estado({ vista, foco: ruta.dim || null, sel: ruta.tipo === 'cap' ? ruta.id : null, resaltados: res && res.size ? res : null, soloTipo, unidades: k === 'cap' });
       }
@@ -392,7 +408,7 @@
       const k = activa(), d = enDespiece();
       botones.forEach((b, clave) => { b.setAttribute('aria-pressed', String(d && fijada === clave)); b.className = 'cifra' + (k === clave ? ' es-activa' : ''); });
       $('[data-eco]').textContent = d
-        ? (enVuelo ? T('ecoCounting', cuentaViva || { cap: 0, dim: 0, P: 0, S: 0, H: 0, R: 0 }) : '')
+        ? (enVuelo ? T('ecoCounting', cuentaViva || { cap: 0, dim: 0, P: 0, S: 0, H: 0, R: 0, V: 0 }) : '')
         : k && enPortada() ? T(CLAVE.get(k).eco, { n: num(CLAVE.get(k).n) }) : '';
       ponDespiece();
       pintaPortada();
@@ -535,7 +551,18 @@
     }
     function configuracionHook(p) {
       const k = p.hook || {};
-      return JSON.stringify({ hooks: { [k.evento]: [Object.assign(k.matcher ? { matcher: k.matcher } : {}, { hooks: [{ type: 'command', command: k.orden }] })] } }, null, 2);
+      return JSON.stringify({ hooks: { [k.evento]: [Object.assign(k.matcher ? { matcher: k.matcher } : {}, { hooks: [Object.assign({ type: 'command', command: k.orden }, k.siFalla ? { onFailure: k.siFalla } : {})] })] } }, null, 2);
+    }
+    // El programa que ejecuta el hook: plegado en las listas y abierto en su ficha, con su propio botón de copiar.
+    function programaHook(p, abierta) {
+      const g = p.programa;
+      if (!g || typeof g.contenido !== 'string') return null;
+      const nombre = String(g.fichero).split('/').pop();
+      const pre = h('pre', { class: 'caja-hook' }, g.contenido);
+      pre.hidden = !abierta;
+      const boton = h('button', { type: 'button', class: 'enlace-boton', 'aria-expanded': String(!!abierta) }, abierta ? T('hideProgram') : T('showProgram'));
+      boton.addEventListener('click', () => { pre.hidden = !pre.hidden; boton.textContent = pre.hidden ? T('showProgram') : T('hideProgram'); boton.setAttribute('aria-expanded', String(!pre.hidden)); });
+      return [h('p', { class: 'pieza__desc' }, T('hookProgram', { f: nombre }), ' ', chipPorId('P-138')), h('div', { class: 'pieza__programa' }, boton, botonCopiar(g.contenido)), pre];
     }
     function tarjetaHook(p, abierta) {
       const k = p.hook || {};
@@ -551,7 +578,9 @@
         h('h4', { class: 'pieza__titulo' }, textoPieza(p)),
         h('p', { class: 'pieza__desc' }, tx(p.descripcion)),
         p.incompleto ? avisoIncompleto() : null,
+        p.programa ? h('p', { class: 'pieza__desc' }, T('hookConfig')) : null,
         h('pre', { class: 'caja-hook' }, config),
+        programaHook(p, abierta),
         abierta ? [procedencia(p), relaciones(p), cubre(p), glosario('hook')] : null);
     }
     // Un ADR es una decisión: no se copia, se cumple. Su ficha dice de quién es, en qué estado está y a qué obliga.
@@ -661,7 +690,8 @@
       return [
         migas({ t: T('existingTitle') }),
         h('h2', {}, T('existingTitle')),
-        h('p', {}, T('existingText', { g: GRUPO_EXISTE })),
+        EXISTE ? peticionExiste() : null,
+        h('p', {}, T(EXISTE ? 'existingLooseText' : 'existingText', { g: GRUPO_EXISTE })),
         h('p', { class: 'nota' }, T('existingNote')),
         deExiste.map(p => [cuandoExiste(p) ? h('p', { class: 'existe__para' }, cuandoExiste(p)) : null, tarjeta(p)])
       ];
@@ -761,12 +791,48 @@
       ];
     }
 
+    // ---------- el resumen de un término del glosario ----------
+    // Se pide una vez por idioma, al abrir la primera capacidad que lo necesita. Si no llega, queda la frase corta del catálogo.
+    const resumenes = {};
+    function resumenDe(c) {
+      if (!enGlosario(c)) return null;
+      const l = L;
+      if (resumenes[l] === undefined) {
+        resumenes[l] = null;
+        const pide = fetch(casa.glosario + `resumen-${l}.json`);
+        if (pide && pide.then) pide.then(x => x.ok ? x.json() : null).then(x => { resumenes[l] = x; if (x && l === L && ruta.tipo === 'cap') aplica(false); }).catch(() => {});
+      }
+      return resumenes[l] && resumenes[l][c.id] || null;
+    }
+    // Las marcas de los textos del glosario (*cursiva*, `código` y [enlace](https://…)), montadas con nodos.
+    const conMarcas = t => String(t).split(/(`[^`]+`|\[[^\]]+\]\((?:https:\/\/[^)\s]+|#arranque)\)|\*[^*\s][^*]*\*)/).map((x, i) => {
+      if (!(i % 2)) return x;
+      if (x[0] === '`') return h('code', {}, x.slice(1, -1));
+      if (x[0] === '*') return h('em', {}, x.slice(1, -1));
+      const [, texto, url] = x.match(/^\[([^\]]+)\]\((.+)\)$/);
+      return h('a', { href: url === '#arranque' ? '#/arranque' : url }, texto);
+    });
+    function resumenGlosario(c, s) {
+      const leer = window.conIdioma(casa.glosario, L) + '#' + c.id, r = s.recomendacion, p = r && r.pieza && PZ.get(r.pieza);
+      const rel = (s.relacionadas || []).map(id => CAPS.get(id)).filter(Boolean);
+      return [
+        h('section', { class: 'res-ejemplo' }, h('h3', {}, h('span', {}, T('resExample')), ' ', conMarcas(s.ejemplo.titulo || '')),
+          s.ejemplo.parrafos.map(x => h('p', {}, conMarcas(x))), s.ejemplo.codigo ? h('pre', {}, s.ejemplo.codigo) : null),
+        r ? h('section', { class: 'res-consejo' }, h('h3', {}, h('span', {}, T('resAdvice')), ' ', conMarcas(r.titulo)), h('p', {}, conMarcas(r.texto)),
+          p ? h('p', { class: 'res-pieza' }, esArranque(p) ? h('a', { href: '#/arranque' }, T('startTitle')) : enlace(LETRA[p.tipo].toLowerCase() + '/' + p.id, `${p.id} · ${textoPieza(p)}`)) : null) : null,
+        h('section', { class: 'res-mas' },
+          s.mas.length ? [h('h3', {}, T('resMore')), h('ul', {}, s.mas.slice(0, 5).map(x => h('li', {}, h('a', { href: leer }, conMarcas(x)))))] : null,
+          h('p', {}, h('a', { class: 'al-glosario', href: leer }, T('readGlossary')))),
+        rel.length ? h('p', { class: 'res-rel' }, h('strong', {}, T('resRelated'), ': '), rel.map((x, i) => [i ? ', ' : '', enlace('c/' + x.id, tx(x.nombre))])) : null
+      ];
+    }
+
     function fichaCapacidad(c) {
       const d = DIM.get(c.dimension);
       const k = conf(c), q = prop(c), e = estadoCap(c), soloArr = soloEnArranque(c);
       const marcos = (lista, clave) => ((c.marcos && c.marcos[clave]) || []).map(x => lista.find(m => m.codigo === x)).filter(Boolean);
       const sw = marcos(C.marcos.swebok, 'swebok'), iso = marcos(C.marcos.iso25010, 'iso25010');
-      const agentica = !!(c.marcos && c.marcos.agentico);
+      const agentica = !!(c.marcos && c.marcos.agentico), s = resumenDe(c);
       return [
         migas(cabDim(d), { t: tx(c.nombre) }),
         h('p', { class: 'ficha__kicker', color: d.color }, (T('types')[c.tipo] || c.tipo), ' · ', tx(d.nombre)),
@@ -774,14 +840,15 @@
         h('p', { class: 'insignias' },
           soloArr ? h('span', { class: 'insignia insignia--cap-arranque' }, T('capStartOnly')) : h('span', { class: 'insignia insignia--cap-' + e }, T('capStates')[e]),
           c.origen === 'equipo' ? h('span', { class: 'insignia insignia--equipo' }, T('origins').equipo) : null),
-        c.que ? h('p', { class: 'que' }, tx(c.que)) : null,
-        c.que && c.queEstado === 'sin-revisar' ? h('p', { class: 'nota' }, T('queUnreviewed')) : null,
+        s ? h('p', { class: 'que' }, conMarcas(s.definicion)) : c.que ? h('p', { class: 'que' }, tx(c.que)) : null,
+        s ? resumenGlosario(c, s) : enGlosario(c) ? h('p', {}, h('a', { class: 'al-glosario', href: window.conIdioma(casa.glosario, L) + '#' + c.id }, T('readGlossary'))) : null,
+        !s && c.que && c.queEstado === 'sin-revisar' ? h('p', { class: 'nota' }, T('queUnreviewed')) : null,
         enArranque(c) ? h('div', { class: 'en-arranque' },
           h('p', {}, h('span', { class: 'mu mu--arranque' }), h('strong', {}, T('coveredByStart'))),
-          c.arranque.map(i => h('blockquote', {}, FRASES[i - 1])),
+          c.arranque.map(i => h('blockquote', { class: c.deVerjas ? 'es-verja' : null }, FRASES[i - 1])),
           h('a', { href: '#/arranque' }, T('startTitle'))) : null,
         k.length ? [h('h3', {}, T('pieces')), k.map(p => tarjeta(p))]
-          : q.length ? null : soloArr ? h('p', { class: 'nota nota--arranque' }, T('noPieceStart')) : h('p', { class: 'nota nota--hueco' }, ES_EQUIPO ? T('noPieceTeam') : T('noPiece')),
+          : q.length ? null : soloArr ? h('p', { class: 'nota nota--arranque' }, T('noPieceStart')) : enGlosario(c) ? null : h('p', { class: 'nota nota--hueco' }, ES_EQUIPO ? T('noPieceTeam') : T('noPiece')),
         q.length ? [h('h3', { class: 'titulo-propuesta' }, T('proposedHead')), h('p', { class: 'nota' }, T('proposedNote')),
           q.map(p => h('div', { class: 'propuesta' }, h('p', { class: 'propuesta__etiqueta' }, T('proposedLink')), tarjeta(p)))] : null,
         // «agentico» es una marca aparte de SWEBOK: casi todas las capacidades que la llevan tienen también su área
@@ -803,6 +870,69 @@
       ];
     }
 
+    // ---------- la petición completa para una aplicación que ya existe ----------
+    // Reutiliza párrafos de la petición inicial (verde) y añade lo propio de esta situación (negro).
+    const EXISTE = VERJAS && window.PETICION_EXISTENTE || null;
+    const partesExiste = () => EXISTE.map(p => {
+      const en = L === 'en', base = p.comun === undefined ? null : (en ? VERJAS.partesEn : VERJAS.partes)[p.comun];
+      const propios = lista => (lista || []).map(x => Array.isArray(x) ? [0, x[0]] : [1, x]);
+      return {
+        titulo: (en ? p.tituloEn : p.titulo) || base.titulo, nota: (en ? p.notaEn : p.nota) || base.nota,
+        segs: [...propios(en ? p.antesEn : p.antes), ...(base ? [[0, base.segs.map(s => s[1]).join('')]] : []), ...propios(en ? p.en : p.es)],
+        piezas: (p.piezas || []).map(id => PZ.get(id)).filter(Boolean)
+      };
+    });
+    function peticionExiste() {
+      const partes = partesExiste(), todo = partes.map(p => p.segs.map(s => s[1]).join('')).join('\n\n');
+      const copiar = () => h('p', { class: 'inicial__pie' }, h('button', { type: 'button', class: 'copiar-todo', onclick: () => copia(todo, T('copiedAll')) }, T('copyAll')));
+      return [
+        copiar(),
+        h('p', {}, T('existingFull')),
+        h('p', { class: 'clave-colores' }, h('span', { class: 'es-base' }, T('inkSame')), h('span', { class: 'es-verja' }, T('inkExisting'))),
+        h('article', { class: 'inicial' },
+          L === 'en' ? h('p', { class: 'nota-traduccion' }, T('initialTranslated')) : null,
+          partes.map(p => h('section', { class: 'inicial__fila' },
+            h('p', { class: 'inicial__texto' }, p.segs.map(s => h('span', { class: s[0] ? 'es-verja' : 'es-base' }, s[1]))),
+            h('div', { class: 'inicial__nota' }, h('h3', {}, p.titulo), h('p', {}, p.nota),
+              p.piezas.length ? h('p', { class: 'cubre' }, h('span', {}, T('existingPieces'), ': '), p.piezas.map((x, j) => [j ? ', ' : '', enlace(LETRA[x.tipo].toLowerCase() + '/' + x.id, textoPieza(x))])) : null))),
+          copiar()),
+        h('h2', { class: 'sueltas' }, T('existingLoose'))
+      ];
+    }
+
+    // ---------- la petición inicial, con las verjas dentro ----------
+    // El texto va en dos colores (verde, la base; negro, las verjas) y cada párrafo lleva al lado para qué sirve y qué cubre.
+    function fichaInicial() {
+      const texto = p => p.segs.map(s => s[1]).join('');
+      const partes = L === 'en' ? VERJAS.partesEn : VERJAS.partes;
+      const todo = partes.map(texto).join('\n\n');
+      const copiarTodo = () => h('button', { type: 'button', class: 'copiar-todo', onclick: () => copia(todo, T('copiedAll')) }, T('copyAll'));
+      const lista = (ids, m) => h('ul', { class: 'lista-verjas' }, ids.map(id => h('li', {}, h('span', { class: 'mu mu--' + m }), enlace('c/' + id, tx(CAPS.get(id).nombre)))));
+      const de = t => valladas().filter(id => VERJAS.valla[id] === t);
+      const cubre = p => { const t = texto(p), es = C.arranque.frases; return C.capacidades.filter(c => (c.arranque || []).some(i => t.includes(es[i - 1]))); };
+      return [
+        migas({ t: T('startTitle') }),
+        h('h2', {}, T('startTitle')),
+        h('p', { class: 'inicial__pie' }, copiarTodo()),
+        textoArranque(),
+        h('p', {}, T('startExtended', { v: valladas().length })),
+        h('p', { class: 'clave-colores' }, h('span', { class: 'es-base' }, T('inkBase')), h('span', { class: 'es-verja' }, T('inkFence'))),
+        h('article', { class: 'inicial' },
+          h('header', { class: 'inicial__cab' }, h('span', { class: 'pieza__tipo' }, T('prompt')), h('span', { class: 'pieza__meta' }, `${T('page')} ${C.arranque.pagina}`)),
+          L === 'en' ? h('p', { class: 'nota-traduccion' }, T('initialTranslated')) : null,
+          partes.map((p, n) => {
+            const cs = cubre(VERJAS.partes[n]);      // se busca siempre por la frase castellana
+            return h('section', { class: 'inicial__fila' },
+              h('p', { class: 'inicial__texto' }, p.segs.map(s => h('span', { class: s[0] ? 'es-verja' : 'es-base' }, s[1]))),
+              h('div', { class: 'inicial__nota' }, h('h3', {}, p.titulo), h('p', {}, p.nota),
+                cs.length ? h('p', { class: 'cubre' }, h('span', {}, T('startCovers'), ': '), cs.map((c, j) => [j ? ', ' : '', enlace('c/' + c.id, tx(c.nombre))])) : null));
+          }),
+          h('p', { class: 'inicial__pie' }, copiarTodo())),
+        h('div', { class: 'inicial__vallas' },
+          h('div', {}, h('h3', { class: 'titulo-verjas' }, T('fenceLocal', { n: de('local').length })), lista(de('local'), 'valla')),
+          h('div', {}, h('h3', { class: 'titulo-verjas' }, T('fenceRemote', { n: de('remota').length })), lista(de('remota'), 'valla-abierta')))
+      ];
+    }
     function fichaArranque() {
       const frases = FRASES;
       const todo = frases.join(' ');
@@ -923,6 +1053,7 @@
         }
       }
       if (t === 'arranque') return { tipo: 'arranque' };
+      if (t === 'verjas') return { tipo: 'arranque' };
       if (t === 'ya-existe' && deExiste.length) return { tipo: 'existe' };
       if (t === 'piezas') return { tipo: 'piezas' };
       if (t === 'cambios' && ES_EQUIPO) return { tipo: 'cambios' };
@@ -938,11 +1069,12 @@
       else if (ruta.tipo === 'dim') contenido = ruta.dim === BASE.id ? fichaBase() : fichaDimension(DIM.get(ruta.dim));
       else if (ruta.tipo === 'cap') contenido = fichaCapacidad(CAPS.get(ruta.id));
       else if (DIBUJADOS.includes(ruta.tipo)) contenido = fichaPieza(PZ.get(ruta.id));
-      else if (ruta.tipo === 'arranque') contenido = fichaArranque();
+      else if (ruta.tipo === 'arranque') contenido = VERJAS ? fichaInicial() : fichaArranque();
       else if (ruta.tipo === 'existe') contenido = fichaExiste();
       else if (ruta.tipo === 'piezas') contenido = fichaPiezas();
       else if (ruta.tipo === 'cambios') contenido = fichaCambios();
       else { contenido = fichaPortada(); firmaPortada = [L, activa(), enDespiece(), soloPropio].join('|'); }
+      document.documentElement.setAttribute('data-ancha', (ruta.tipo === 'arranque' || ruta.tipo === 'existe') && VERJAS ? 'si' : 'no');
       const f = ponFicha(contenido);
 
       let res = resaltadosDe(r);
@@ -988,7 +1120,8 @@
         b.setAttribute('aria-pressed', String(v === vista));
         b.disabled = (v === 'planta' || v === 'plano') && (!ruta.dim || d);
       });
-      $('[data-repite]').hidden = !d || REDUCIDO;
+      $('[data-repite]').hidden = !d || REDUCIDO || !!fijada;    // con una cifra elegida, su sitio lo ocupa «Ver todo»
+      $('[data-todo]').hidden = !d || !fijada;
       $('[data-separacion-caja]').hidden = d;
       $('[data-lienzo]').setAttribute('aria-hidden', String(d));
       $('[data-despiece]').setAttribute('aria-hidden', String(!d));
@@ -1049,6 +1182,9 @@
     document.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => motor().zoom(Number(b.getAttribute('data-zoom')))));
     $('[data-encuadrar]').addEventListener('click', () => motor().encuadra());
     $('[data-separacion]').addEventListener('input', e => { sepPuesta = Number(e.target.value); escena.separacion(sepPuesta); });
+    // en una pantalla grande sobra ancho y falta alto: con las plantas más juntas, la torre se dibuja más grande
+    if (window.matchMedia('(min-width: 1760px)').matches) { $('[data-separacion]').value = '2'; sepPuesta = 2; escena.separacion(2); }
+    $('[data-todo]').addEventListener('click', () => { fijada = pasajera = null; aplica(); });
     $('[data-repite]').addEventListener('click', () => {
       if (!enDespiece() || REDUCIDO) return;
       fijada = pasajera = null; contando = enVuelo = true; cuentaViva = null; ponCeros();

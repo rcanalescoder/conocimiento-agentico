@@ -1,0 +1,56 @@
+{
+  "id": "CAP-0348",
+  "definicion": "Bases is a core Obsidian plugin that creates views over files and properties. The view is stored in a file of its own and the data stay in the notes.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it is and what it stores",
+      "parrafos": [
+        "With Bases you can see a table of notes filtered by their properties, with calculated columns. The definition of the view (filters, formulas and presentation) is stored in a file with the extension `.base`. The data queried are not copied: they stay in the Markdown notes. An SDD application could, for example, prepare the coverage results so that they can be consulted in a Bases table."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Requirements without a test",
+      "parrafos": [
+        "A team wants to see which requirements have the state “ratified” but no verification field. It creates a Bases view with that filter. If it declares the view derived, it keeps the notes and the `.base` file and does not store the resulting table, which can be regenerated. An index note written by hand with the same list, on the other hand, contains work of its own and must be kept.",
+        "The view has no authority. If it shows a requirement without a test, the decision about what to do belongs to the person responsible, not to the table."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Consult the current Obsidian documentation to see what Bases offers in your version; the options may change."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Try Bases before installing anything",
+      "texto": "Before adding a query plugin, check whether a Bases view can produce the list you need."
+    },
+    {
+      "titulo": "Check whether the view’s result can be regenerated",
+      "texto": "Check that you can rebuild the result from the notes and the `.base` file. If so, keep those sources and the definition of the view; there is no need to store the resulting table as well."
+    },
+    {
+      "titulo": "Review the view when the schema changes",
+      "texto": "If you rename a property in the headers, update the view’s filter, or it will show fewer notes than there are."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0343",
+    "CAP-0341",
+    "CAP-0334",
+    "CAP-0336"
+  ],
+  "fuentes": [
+    {
+      "texto": "Obsidian (n.d.). Introduction to Bases. Obsidian Help.",
+      "url": "https://obsidian.md/help/bases",
+      "etiqueta": "Obsidian Help"
+    }
+  ],
+  "libro": "Chapter 17, page 329 (Spanish edition).",
+  "huella": "bd872ab2a7ab9895"
+}

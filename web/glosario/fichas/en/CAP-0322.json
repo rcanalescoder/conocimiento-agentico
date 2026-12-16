@@ -1,0 +1,88 @@
+{
+  "id": "CAP-0322",
+  "definicion": "Reviewing the rules in a short view (a flow diagram, a sequence per branch or a table of boundaries or states) before asking for generation, to validate the behaviour without approving pages of prose unread.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "The multiball boundary table",
+      "parrafos": [
+        "A long multiball specification can be approved without anyone thoroughly checking the 200-ball cap. A boundary table puts it in plain view: each row is a limit situation with its expected result according to the rule."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Balls before and after breaking the brick that triples",
+      "columnas": [
+        "Balls before",
+        "Balls after",
+        "What it checks"
+      ],
+      "filas": [
+        [
+          "0",
+          "0",
+          "With no balls there is nothing to triple"
+        ],
+        [
+          "66",
+          "198",
+          "Last value that fits without the cap"
+        ],
+        [
+          "67",
+          "200",
+          "First value that the cap cuts"
+        ],
+        [
+          "199",
+          "200",
+          "Case close to the limit"
+        ],
+        [
+          "200",
+          "200",
+          "Already at the maximum"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What the reviewer sees",
+      "parrafos": [
+        "Someone who knows the game looks at the table and checks that 66 gives 198 and 67 gives 200, or discovers that they expected something else. If the projection reveals an undecided branch, such as what happens when two balls hit the multiplier brick at the same instant, that doubt is noted as a question before going further. In a sequence per branch you would see which impact is processed first and why the brick scores only once.",
+        "The Two Loops method makes this review a condition for moving on: people review projections (among them, the code that a program without artificial intelligence generates) and not prose written by a language model."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for a projection before ratifying",
+      "texto": "Before approving a long specification or a model, ask for a short view: a flow diagram or a sequence per branch, a table of transitions or a table of boundaries. There is no published prompt with this text; you can give it to the agent as it is."
+    },
+    {
+      "titulo": "Turn what you discover into questions",
+      "texto": "If the projection leaves a branch undecided, ask the agent to note it as pending and not to resolve it on its own. The decisions you delegate are marked as pending ratification.",
+      "pieza": "P-032"
+    },
+    {
+      "titulo": "Keep a record of which version you approved",
+      "texto": "When you give your approval, have it recorded who gave it, when and on which version of the document. If the agent later modifies one of those documents, the prompt tells it to warn you that the approval no longer holds.",
+      "pieza": "P-114"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0319",
+    "CAP-0293",
+    "CAP-0026",
+    "CAP-0329"
+  ],
+  "fuentes": [
+    {
+      "texto": "García Sainz-Aja, I. (2026). *Spec-driven development Two Loops: Model-driven human in the loop*.",
+      "url": "https://ivangsa.com/articles/sdd-two-loops-model-driven-human-in-the-loop/",
+      "etiqueta": "ivangsa.com"
+    }
+  ],
+  "libro": "Pages 301, 357 and 383 (Spanish edition).",
+  "huella": "5780b76e3aa0c998"
+}

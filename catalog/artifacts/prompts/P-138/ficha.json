@@ -1,0 +1,30 @@
+{
+  "id": "P-138",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Colocar los hooks en el proyecto",
+    "en": "Set up the hooks in the project"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones para el entorno del agente",
+  "version": "1.0",
+  "huella": "sha256:b3dec218f6b382538c18df41b8355e8bdc8349ee9e9651c17d9ed352d56ea8d1",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0085",
+    "CAP-0169"
+  ],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "catalogo"
+  },
+  "estado": "propuesta"
+}

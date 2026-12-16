@@ -1,0 +1,57 @@
+{
+  "id": "CAP-0216",
+  "definicion": "in-toto is an open framework from the CNCF foundation for recording and verifying signed evidence about the steps in the building of a program and who is responsible for them. Each step leaves a signed note, and a final check verifies that the complete chain matches what was planned.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "A chain of custody for software",
+      "parrafos": [
+        "A software bill of materials (SBOM) says what is inside a package, but it does not prove that the package is the one that came out of our continuous integration. SLSA adds a provenance document that explains where, when and how it was produced. in-toto goes further: it defines the steps of the chain in advance and who may sign each one.",
+        "To use it, the organisation writes a file called a layout with the steps (for example, build, run the tests and package) and the authorised signers. Each step is run through in-toto, which notes which files went in and which came out and signs it. At the end, a verification checks that everything matches the layout. The result resembles the chain of custody of a piece of evidence in court: if someone changes something between the build and the release, the signatures do not match."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "From the repository to the game's package",
+      "parrafos": [
+        "The brick-breaking game is released as a package. The layout declares three steps: build, run the tests and package, and each one is signed by the CI account. If someone swaps the package for another before it is released, the verification detects that its hash does not match the recorded output, as long as it checks the package that is about to be released.",
+        "The agent plays no part in that circuit: CI runs and signs it, with credentials that must be kept out of the agent's reach and safe from any unauthorised change to the workflow. Many teams use in-toto without knowing it, because SLSA's provenance format and the attestations that GitHub Actions generates follow its format."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Start by checking what your continuous integration already generates",
+      "texto": "See whether each build produces a bill of materials and a provenance document, and whether the published package can be verified against them. If anything is missing, have the agent propose the steps without touching the workflow until you approve it. The prompt also covers dependencies and vulnerabilities, so it is broader than the chain of signatures.",
+      "pieza": "P-044"
+    },
+    {
+      "titulo": "Protect the signing credentials",
+      "texto": "The keys and credentials with which CI signs each step must stay out of the agent's reach. Review who can change the workflow and require human review of those changes."
+    },
+    {
+      "titulo": "Verify the signature and the policy as well",
+      "texto": "A valid signature is not enough if you do not check who produced it, which artefact it identifies and which policy it was supposed to meet. Document who decides what risk is accepted."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0110",
+    "CAP-0104",
+    "CAP-0113",
+    "CAP-0107"
+  ],
+  "fuentes": [
+    {
+      "texto": "in-toto. (n.d.). *in-toto Attestation Framework specification* (living documentation; version 1.2 when consulted).",
+      "url": "https://github.com/in-toto/attestation/blob/main/spec/README.md",
+      "etiqueta": "in-toto"
+    },
+    {
+      "texto": "SLSA. (n.d.). *SLSA specification* (version 1.2).",
+      "url": "https://slsa.dev/spec/v1.2/",
+      "etiqueta": "slsa.dev"
+    }
+  ],
+  "libro": "Chapter 6, page 162 (Spanish edition).",
+  "huella": "9a570bf6aa919509"
+}

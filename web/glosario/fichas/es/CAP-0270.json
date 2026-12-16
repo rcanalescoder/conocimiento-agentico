@@ -1,0 +1,78 @@
+{
+  "id": "CAP-0270",
+  "definicion": "En Kiro, cada funcionalidad se describe con tres documentos Markdown guardados en su carpeta dentro de specs/. Uno recoge qué debe hacer (requirements.md), otro cómo se construirá (design.md) y el tercero qué trabajo hay que ejecutar (tasks.md).",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "Los tres documentos",
+      "columnas": [
+        "Documento",
+        "Responde a",
+        "Qué contiene"
+      ],
+      "filas": [
+        [
+          "requirements.md",
+          "Qué debe hacer",
+          "El comportamiento, con historias y patrones EARS (una notación que da forma a cada requisito con palabras como CUANDO o EL SISTEMA DEBERÁ)"
+        ],
+        [
+          "design.md",
+          "Cómo se construirá",
+          "Las interfaces, los datos y las decisiones técnicas"
+        ],
+        [
+          "tasks.md",
+          "Qué trabajo hay que ejecutar",
+          "La implementación desglosada en trabajo concreto"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La multibola en tres pasos",
+      "parrafos": [
+        "Un equipo añade al juego de los ladrillos la regla de que, al romper un ladrillo x3, se triplican las bolas con un máximo de 200. Empieza por requirements.md, que dice cuándo se activa el ladrillo, cuántas bolas deben quedar y qué límite no se puede superar. Se revisan los requisitos y se aprueban.",
+        "Con esa aprobación se escribe design.md, que decide qué módulos cambian y cómo se calcula el tope. Si al diseñar aparece un hueco, como el de qué pasa si hay 199 bolas, el equipo vuelve a requirements.md en lugar de resolverlo en el diseño. Por último, tasks.md parte la implementación en tareas lo bastante concretas para hacerlas y comprobarlas, cada una con su prueba."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Por qué separarlos",
+      "parrafos": [
+        "Los tres documentos separan decisiones que pertenecen a momentos distintos y se guardan junto al código. Con Git se puede ver quién cambió una regla, cuándo lo hizo y qué implementación la acompañó. Spec Kit propone una división equivalente con spec.md, plan.md y tasks.md.",
+        "Las aprobaciones detienen el flujo dentro de Kiro, pero para conservarlas como decisiones del proyecto hay que registrar quién aceptó cada versión y proteger el documento aprobado. Nada de eso impide por sí solo integrar un cambio: para eso hace falta la CI sobre el commit candidato y la protección de rama."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Aprueba los requisitos antes del diseño",
+      "texto": "Pide que escriba requirements.md con historias de usuario y criterios EARS, incluidos casos límite y errores, y que te pregunte si los apruebas sin pasar al diseño hasta que digas que sí. Esa pausa solo se cumple si el agente la respeta, así que revisa también el historial.",
+      "pieza": "P-107"
+    },
+    {
+      "titulo": "Que el diseño no invente requisitos",
+      "texto": "Con los requisitos aprobados, pide design.md con arquitectura, datos, errores y estrategia de pruebas, y que cualquier hueco que descubra lo devuelva a requirements.md.",
+      "pieza": "P-108"
+    },
+    {
+      "titulo": "Guarda quién aprobó cada documento",
+      "texto": "Pide que se anote quién aprobó cada documento, la fecha y el commit, y que se te avise si se modifica después. Si cambia, la aprobación anterior ya no vale.",
+      "pieza": "P-114"
+    },
+    {
+      "titulo": "Revisa los tres sin modificarlos",
+      "texto": "Antes de implementar, pide que contraste los tres documentos y señale qué requisito no tiene tarea, qué tarea no corresponde a ningún requisito y qué término se usa con dos significados. La petición está escrita para spec.md, plan.md y tasks.md de Spec Kit, así que cambia esos nombres por los de Kiro.",
+      "pieza": "P-103"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0237",
+    "CAP-0012",
+    "CAP-0235",
+    "CAP-0234"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 12, página 269."
+}

@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0210",
+  "definicion": "`/permissions` es la pantalla de Claude Code donde se ven y se editan las reglas que dicen qué puede hacer el agente sin preguntar, qué debe consultar antes y qué tiene prohibido. `/sandbox`, donde está disponible, es otra cosa: aísla el acceso del agente a los ficheros y a la red.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Reglas que se piden y aislamiento que se impone",
+      "parrafos": [
+        "Los permisos se reparten en tres grupos: lo que se permite sin preguntar (allow), lo que se pregunta cada vez (ask) y lo que se deniega (deny). Se escriben en la configuración del proyecto y `/permissions` los muestra en un panel con pestañas. Repartirlos según el riesgo evita descubrirlos cuando el agente ya ha tocado algo que no debía.",
+        "El aislamiento funciona a otro nivel. `/permissions` solo muestra y edita reglas; lo que impide de verdad que un proceso alcance ciertos ficheros o salga a la red es el aislamiento del sistema, como el sandbox. Para que una restricción se mantenga al margen de lo que decida el modelo, conviene combinar ambas cosas con permisos del propio sistema operativo."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Las reglas del juego de los ladrillos",
+      "parrafos": [
+        "En el proyecto del juego de romper ladrillos se permiten sin preguntar las órdenes que ejecutan las pruebas y el linter. Se pide confirmación antes de editar el código de `src/`. Se deniega editar la prueba ratificada del máximo de 200 bolas y se deniega `git push`, para que el agente no pueda cambiar por su cuenta una prueba protegida ni publicar en el remoto.",
+        "Al ensayarlo en modo manual, Claude Code mostró 101 menús de permiso a lo largo del recorrido, uno por cada orden de terminal, lectura fuera de lo permitido o edición de `src/`, y `git push` quedó denegado sin llegar a preguntar. Aquel recorrido se hizo con una versión concreta que, sin un modo por defecto indicado, abría la sesión en un modo que aprueba por su cuenta lo que considera seguro. Conviene comprobar en la documentación oficial qué modo se aplica en la versión que uses."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Un permiso orienta lo que el agente puede pedir; no garantiza nada fuera de las vías que cubre. Si una prueba protegida se puede cambiar con otra herramienta (una orden de terminal o un servidor MCP), el permiso sobre la edición no la protege."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Fija los permisos antes de la primera edición",
+      "texto": "Abre `/permissions` al empezar, reparte las reglas entre permitir, preguntar y denegar según el riesgo y guárdalas en la configuración del proyecto. Deja el modo en el que cada permiso te pregunte mientras aprendes qué pide el agente."
+    },
+    {
+      "titulo": "Protege lo ratificado y avisa de lo que ningún bloqueo cubre",
+      "texto": "Además de denegar la edición de las pruebas y casos aprobados, prepara una comprobación que se ejecute sola antes de cada commit y lo impida si alguno ha cambiado. Esta comprobación detecta cambios que hayan entrado por un script, siempre que se ejecute y no se eluda al hacer el commit. La petición incluye también otras acciones protegidas, como publicar o gastar por API, así que revisa qué se añade a tu configuración.",
+      "pieza": "P-037"
+    },
+    {
+      "titulo": "Deniega la lectura de secretos y comprueba las demás vías",
+      "texto": "Pide que los ficheros de credenciales queden fuera de alcance del agente y de sus subagentes, y verifica que tampoco se pueden leer con la terminal o con un servidor MCP. Donde haga falta, añade aislamiento del sistema; los permisos son solo una parte.",
+      "pieza": "P-087"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0086",
+    "CAP-0087",
+    "CAP-0085",
+    "CAP-0278"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10, página 240."
+}

@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0217",
+  "definicion": "The Claude Agent SDK offers, as a library, the same engine that Claude Code uses, so that another application can drive the agent from its own code. It saves you from writing the agent's loop from scratch, but the rest of the environment, such as the project's rules, remains the application's business.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "A runtime that is called from another program",
+      "parrafos": [
+        "Claude is the model and Claude Code is the program that surrounds it: it gives it tools to read and edit files or run commands, prepares its context and controls the execution. The SDK lets an application use that same engine without going through the terminal. Whoever does so gains a runtime that is already built, with its loop, its tools and its enforcement of permissions.",
+        "What the runtime does not bring are the rules of each project. The application will have to decide what intent and which decisions are kept in the repository, what context each task receives, which files the agent may touch, which model each job uses, how much each brief may spend and which checks are mandatory before a change is accepted. It must also separate who proposes, who checks and who authorises."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "An application that manages specifications",
+      "parrafos": [
+        "An application that helps a team maintain its specifications wants to offer a button to propose a change with the help of an agent. Instead of programming the loop, it uses the SDK. When the button is pressed, it launches the agent on a restricted folder of the repository and collects what it returns.",
+        "The agent can propose changes, but deciding whether they are written and whether they are accepted is up to the application and the people. If the runtime edits directly inside the folder, the application needs safeguards that work even if the model does not respect them. And because the runtime changes with each version, it helps to record which one each trial was made with, since the quality problems that Anthropic acknowledged in 2026 lay in the program that surrounds the model and also affected the SDK, not the API."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Note the version and the model in every trial",
+      "texto": "When you close each task, record the runtime version, the model, the subagents launched and the attempts it took to get the tests green. Without that record you will not know what changed when results get worse.",
+      "pieza": "P-095"
+    },
+    {
+      "titulo": "Decide the model for each job",
+      "texto": "Keep the expensive model for design, security and changes that touch ratified rules, and delegate the mechanical tasks to a cheaper one.",
+      "pieza": "P-084"
+    },
+    {
+      "titulo": "Keep outside the runtime whatever must survive",
+      "texto": "Decisions, the active task and the last verified state go in repository files, because the conversation loses detail when it is compacted or resumed.",
+      "pieza": "P-019"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0218",
+    "CAP-0190",
+    "CAP-0149",
+    "CAP-0201"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 10, page 220 (Spanish edition).",
+  "huella": "0969c2abc23dcd3c"
+}

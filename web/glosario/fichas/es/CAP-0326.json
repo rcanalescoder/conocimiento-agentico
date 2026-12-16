@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0326",
+  "definicion": "Intento de mantener un modelo y su código sincronizados en los dos sentidos, de modo que un cambio en cualquiera se refleje en el otro. Es difícil porque el código suele corregirse a mano y, desde el código, no siempre se puede saber qué decisión de diseño lo produjo.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un 200 que pasa a 100 en el navegador",
+      "parrafos": [
+        "El modelo del juego de romper ladrillos dice que nunca hay más de 200 bolas. De él se genera la versión para el navegador y la de escritorio. Alguien cambia a mano el tope por 100 en el JavaScript del navegador, y una herramienta de sincronización lee ese código para actualizar el modelo.",
+        "Al ver el nuevo límite, la herramienta no sabe si debe actualizar la regla común a las dos versiones o conservarlo como una particularidad del navegador. El mismo cambio de código admite ambas explicaciones, pero elegir una u otra modifica el alcance de la actualización."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué se hace en su lugar",
+      "parrafos": [
+        "La alternativa habitual es una sola dirección: los cambios entran por el modelo y el código generado no se edita. Es la razón por la que, en los proyectos que trabajan con agentes, se pide que ningún cambio se haga a mano sobre lo generado. El problema de la sincronización en ambos sentidos se ha estudiado en la literatura de transformaciones de modelos (Hettel, Lawley y Raymond, 2008)."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Elige una dirección y dila",
+      "texto": "Decide si los cambios entran por el modelo o por el código, y anótalo en el fichero de reglas del proyecto. Mantener las dos direcciones a la vez es lo que resulta difícil."
+    },
+    {
+      "titulo": "Pide que el cambio vaya al sitio correcto",
+      "texto": "Cuando haga falta modificar lo generado, el agente debe proponerlo en el modelo o en el generador y regenerar. Es una instrucción: la comprobación que detecta una edición manual la pone la integración continua.",
+      "pieza": "P-133"
+    },
+    {
+      "titulo": "Si alguien edita a mano, decide qué fue",
+      "texto": "Cuando aparezca una diferencia entre la salida guardada y la regenerada, decide si el cambio manual era una regla, un ajuste de una plataforma o un error, y lleva la decisión al modelo, al generador o al descarte.",
+      "pieza": "S-regenerar"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0308",
+    "CAP-0310",
+    "CAP-0314",
+    "CAP-0128"
+  ],
+  "fuentes": [
+    {
+      "texto": "Hettel, T., Lawley, M. y Raymond, K. (2008). *Model synchronisation: Definitions for round-trip engineering*. ICMT 2008.",
+      "url": "https://doi.org/10.1007/978-3-540-69927-9_3",
+      "etiqueta": "ICMT 2008"
+    }
+  ],
+  "libro": "Capítulo 5, página 130."
+}

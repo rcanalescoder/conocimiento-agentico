@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0147",
+  "definicion": "Cuando un modelo acompaña una respuesta con un porcentaje de confianza, calibrarla es comprobar con casos reales que esa cifra se corresponde con los aciertos: de las respuestas marcadas con un 90 %, deberían estar bien unas nueve de cada diez.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "La cifra la pone el propio modelo",
+      "parrafos": [
+        "A un modelo se le pueden encargar tareas de clasificación: decidir de qué tipo es una petición, qué prueba corresponde a qué regla, qué revisión necesita un cambio. Muchas veces devuelve además una puntuación de confianza. Esa puntuación es una salida más del modelo, no una medida independiente de lo seguro que se puede estar, y puede ser más alta o más baja de lo que justifican sus aciertos.",
+        "Calibrarla consiste en comparar. Se reúne un conjunto de casos cuya respuesta correcta se conoce, se agrupan las respuestas del modelo por la confianza que declaró y se cuenta en cada grupo cuántas eran correctas. Si el grupo del 90 % acierta aproximadamente nueve de cada diez, la cifra es útil para decidir qué revisar primero. Si acierta seis de cada diez, no."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Relacionar pruebas con reglas en un banco",
+      "parrafos": [
+        "En un proyecto de un banco se sube la comisión de una transferencia de 2 a 3 euros. Se pide a un modelo que lea la especificación y las pruebas y proponga qué pruebas corresponden a la regla. Sugiere que la prueba de la comisión urgente corresponde a esa regla «con un 90 % de confianza».",
+        "Mientras no se compare ese porcentaje con aciertos reales, no se sabe cuánto se equivoca. Y aunque la prueba y la regla traten del mismo asunto, la prueba puede seguir esperando 2 euros. Para calibrar, alguien revisa a mano un conjunto de enlaces, por ejemplo los de un módulo ya conocido, y mira si los marcados con alta confianza eran de verdad correctos. Con ese resultado se decide qué umbral exige revisión humana.",
+        "En cualquier caso, la sugerencia solo ahorra buscar. Para darla por buena, el agente tiene que abrir la prueba, ejecutarla contra la versión vigente de la regla y dejar el resultado, y una persona revisa esa evidencia."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Qué no resuelve",
+      "parrafos": [
+        "Una buena calibración dice que, en promedio, la cifra se corresponde con los aciertos. No dice si un caso concreto está bien. Tampoco sirve de permiso para cambiar nada: la clasificación orienta el trabajo, y lo que modifica reglas lo decide quien responde de ellas."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Reúne casos con la respuesta conocida",
+      "texto": "Antes de fiarte de una puntuación, prepara un conjunto de ejemplos en los que ya sabes la respuesta correcta y pide al modelo que los clasifique. Con lo que devuelva, mide los aciertos por tramos de confianza."
+    },
+    {
+      "titulo": "Deja que el modelo se abstenga",
+      "texto": "Si la petición es ambigua o no encaja en ninguna categoría, el clasificador debe poder decirlo y pasarla a una persona. Cuenta cuántas clasifica mal y cuántas acaba pasando a una persona, porque las dos cifras juntas te dicen si funciona."
+    },
+    {
+      "titulo": "Usa la confianza para ordenar la revisión, no para saltártela",
+      "texto": "Ordena las sugerencias para revisarlas según la confianza y el riesgo de equivocarse, sin aceptarlas solo por tener una puntuación alta. Pide al agente que abra el artefacto relacionado, lo ejecute y deje el resultado, y mira esa evidencia antes de dar el enlace por válido."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0037",
+    "CAP-0193",
+    "CAP-0062",
+    "CAP-0013"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10, página 229."
+}

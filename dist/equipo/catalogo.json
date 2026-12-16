@@ -5,14 +5,14 @@
     "es": "Catálogo del equipo",
     "en": "Team catalogue"
   },
-  "version": "0.15.0",
+  "version": "0.15.1",
   "fecha": "2026-12-14",
   "generado": "2026-12-14",
-  "huella": "sha256:fceb7001b30995300913397641d105779b282ac9c575105af678b695d99b336d",
+  "huella": "sha256:6ebc318e48fdc2a615c3a405e620e324732c6319e20496b85d3fa9e746c117c0",
   "base": {
     "id": "general",
-    "version": "1.0.6",
-    "huella": "sha256:d12c1f88ce4dd2701f7907b5a1587ef4d1121ea798cf18cf94f72bc442d14164"
+    "version": "1.0.7",
+    "huella": "sha256:fe7b770fc0962c616ea80309f35ebbfe6b5b6377a96f1a0500b789a9f6a4323b"
   },
   "procedencia": {
     "libro": {
@@ -57,11 +57,11 @@
     "dimensiones": 14,
     "capacidades": 348,
     "conPieza": 109,
-    "conPiezaPropuesta": 17,
-    "sinPieza": 222,
-    "peticiones": 139,
+    "conPiezaPropuesta": 18,
+    "sinPieza": 221,
+    "peticiones": 140,
     "skills": 36,
-    "hooks": 7,
+    "hooks": 8,
     "adr": 9,
     "enElArranque": 25,
     "propias": 13
@@ -3905,7 +3905,9 @@
       ],
       "arranque": [],
       "piezas": [],
-      "piezasPropuestas": [],
+      "piezasPropuestas": [
+        "P-138"
+      ],
       "marcos": {
         "swebok": [
           "CON"
@@ -3976,7 +3978,8 @@
       "arranque": [],
       "piezas": [],
       "piezasPropuestas": [
-        "H-02"
+        "H-02",
+        "H-08"
       ],
       "marcos": {
         "swebok": [
@@ -6950,7 +6953,8 @@
       "arranque": [],
       "piezas": [],
       "piezasPropuestas": [
-        "H-02"
+        "H-02",
+        "H-08"
       ],
       "marcos": {
         "swebok": [
@@ -6988,6 +6992,7 @@
       "arranque": [],
       "piezas": [],
       "piezasPropuestas": [
+        "P-138",
         "H-03"
       ],
       "marcos": {
@@ -13039,13 +13044,13 @@
       },
       "descripcion": null,
       "grupo": "Peticiones de las piezas que SDD hereda",
-      "version": "2.0",
-      "huella": "sha256:22be0869f242da3ef6176337ee9de5fdf080d58584608cdf2e36273e50bb2b69",
-      "contenido": "Sigue la guía de pruebas: una cosa por prueba, comprobada a través del comportamiento visible y con valores esperados sacados de la especificación, nunca de ejecutar el código.",
+      "version": "2.1",
+      "huella": "sha256:6154677ee8bf0b5d0f43ca66b5fbb3fa53cadce320a38f15bef9c10a700c8067",
+      "contenido": "Una cosa por prueba, comprobada a través del comportamiento visible y con los valores esperados sacados de la especificación, nunca de ejecutar el código. Si el proyecto tiene una guía de pruebas, síguela. La excepción son las pruebas de caracterización, que guardan lo que el código hace hoy y se marcan como tales.",
       "fichero": "artifacts/prompts/P-007/peticion.md",
       "versionAnterior": {
-        "version": "1.0",
-        "huella": "sha256:7809dcc674bb92eb18a8e0c5f017d97860fca7df846d5e1ccc0faacab24fd87b"
+        "version": "2.0",
+        "huella": "sha256:22be0869f242da3ef6176337ee9de5fdf080d58584608cdf2e36273e50bb2b69"
       },
       "hook": null,
       "incompleto": false,
@@ -13162,13 +13167,13 @@
       },
       "descripcion": null,
       "grupo": "Peticiones de las piezas que SDD hereda",
-      "version": "2.0",
-      "huella": "sha256:f2bf8ad1a4c24da971cd4ef20c2bb7d3c009b502747fd0c9d966a2e3b4f62253",
-      "contenido": "Propón el modelo de dominio de la funcionalidad en docs/modelo-dominio.md, con los términos de docs/glosario.md.\n\nPara cada concepto, di si es una entidad (tiene identidad y la conserva aunque cambien sus datos) o un objeto valor (solo cuentan sus valores y se sustituye en vez de modificarse), y explica por qué.\n\nIndica cómo se identifica cada entidad y qué unidades lleva cada objeto valor.\n\nAgrupa en un agregado lo que tenga que cambiar junto, nombra su raíz y escribe la regla que el agregado protege.\n\nEmpieza por lo que pide la funcionalidad y no añadas agregados que no justifique un requisito o un fallo.\n\nSi un término no está en el glosario, propón su definición en lugar de usarlo sin más.\n\nDeja las dudas como preguntas y no escribas código hasta que yo revise el modelo.",
+      "version": "2.1",
+      "huella": "sha256:d446b8c9ccea72a9460c4c44c519dfbc091a6d0f34c49542157d3195e6c4939b",
+      "contenido": "Propón el modelo de dominio de la funcionalidad en docs/modelo-dominio.md, con los términos de docs/glosario.md. Si falta alguno de los dos ficheros, créalo.\n\nPara cada concepto, di si es una entidad (tiene identidad y la conserva aunque cambien sus datos) o un objeto valor (solo cuentan sus valores y se sustituye en vez de modificarse), y explica por qué.\n\nIndica cómo se identifica cada entidad y qué unidades lleva cada objeto valor.\n\nAgrupa en un agregado lo que tenga que cambiar junto, nombra su raíz y escribe la regla que el agregado protege.\n\nEmpieza por lo que pide la funcionalidad y no añadas agregados que no justifique un requisito o un fallo.\n\nSi un término no está en el glosario, propón su definición en lugar de usarlo sin más.\n\nDeja las dudas como preguntas y no escribas código hasta que yo revise el modelo.",
       "fichero": "artifacts/prompts/P-010/peticion.md",
       "versionAnterior": {
-        "version": "1.0",
-        "huella": "sha256:dece7d83dfb11bf7166771587aca4c6111b8afb0407cbaa0f1387b1950399dc9"
+        "version": "2.0",
+        "huella": "sha256:f2bf8ad1a4c24da971cd4ef20c2bb7d3c009b502747fd0c9d966a2e3b4f62253"
       },
       "hook": null,
       "incompleto": false,
@@ -13523,13 +13528,13 @@
       },
       "descripcion": null,
       "grupo": "Lo que podemos montar con Claude Code",
-      "version": "2.0",
-      "huella": "sha256:840fcc31f88b265ee690253288d90773afb510a1af72ed245e93abbbd292d537",
-      "contenido": "Al empezar, lee el estado, el objetivo y la tarea activa; no releas históricos ni carpetas enteras. Si tienes que parar, aunque sea por falta de cupo, deja escrito quién lo lleva, qué se decidió, qué queda y las trampas conocidas. Quien lo recoja empezará por ahí.",
+      "version": "2.1",
+      "huella": "sha256:50b7923b0497afb1f5e780fbd9a6e248e9a377cc2458412c3cf434e6b1e1623e",
+      "contenido": "Al empezar, lee el estado, el objetivo y la tarea activa; no releas históricos ni carpetas enteras. Cada vez que termines una tarea, actualiza el fichero de relevo, porque la sesión se puede cortar sin avisar: quién lo lleva, la tarea activa, el último commit con las pruebas en verde, qué se decidió, lo que queda y las trampas conocidas. Haz lo mismo si tienes que parar a medias, aunque sea por falta de cupo. Quien lo recoja empezará por ahí.",
       "fichero": "artifacts/prompts/P-019/peticion.md",
       "versionAnterior": {
-        "version": "1.0",
-        "huella": "sha256:dd49eb62d0165b4c90c6dffe3921b7332d7578a5ad80e2dfd70077fff8fdff56"
+        "version": "2.0",
+        "huella": "sha256:840fcc31f88b265ee690253288d90773afb510a1af72ed245e93abbbd292d537"
       },
       "hook": null,
       "incompleto": false,
@@ -13694,13 +13699,13 @@
       },
       "descripcion": null,
       "grupo": "Lo que podemos montar con Claude Code",
-      "version": "2.0",
-      "huella": "sha256:dece7d83dfb11bf7166771587aca4c6111b8afb0407cbaa0f1387b1950399dc9",
-      "contenido": "No empieces una tarea que no cumpla la definición de listo. Si falta algo, pregunta en lugar de suponer.",
+      "version": "2.1",
+      "huella": "sha256:567188033aae71674e479986b326becc84cc4de82ef90da13ac5704c0f98bf3c",
+      "contenido": "No empieces una tarea que no cumpla la definición de listo. Si falta algo, pregunta en lugar de suponer. Si dejo una duda abierta a propósito y te pido seguir, esa duda no impide empezar: anota en el plan la duda y mi decisión, y haz la parte que no depende de ella. El resto de la definición se sigue cumpliendo.",
       "fichero": "artifacts/prompts/P-023/peticion.md",
       "versionAnterior": {
-        "version": "1.0",
-        "huella": "sha256:22be0869f242da3ef6176337ee9de5fdf080d58584608cdf2e36273e50bb2b69"
+        "version": "2.0",
+        "huella": "sha256:dece7d83dfb11bf7166771587aca4c6111b8afb0407cbaa0f1387b1950399dc9"
       },
       "hook": null,
       "incompleto": false,
@@ -14258,13 +14263,13 @@
       },
       "descripcion": null,
       "grupo": "Lo que podemos montar con Claude Code",
-      "version": "2.0",
-      "huella": "sha256:8ef987625e64f2f61c973428778cd4219aade9107dc30589f2bfe7fc3397359b",
-      "contenido": "Bloquea la edición de las pruebas ratificadas y de la configuración de despliegue. Esto nunca sin mi sí expreso: publicar, crear remotos, borrar datos, instalar programas en mi ordenador, reescribir el histórico o gastar por API.",
+      "version": "2.1",
+      "huella": "sha256:a2e73df10e1b7a651ede6f0d2c155307e7454583cd5c84f0cdd310052a9fcc17",
+      "contenido": "Bloquea la edición de las pruebas y los casos ratificados y de la configuración de despliegue. Un script puede cambiarlos sin que el bloqueo lo vea, también uno que te haya pedido lanzar yo. Por eso, prepara además una comprobación que se ejecute sola antes de cada commit y lo impida si alguno ha cambiado respecto a la última versión que aprobé. Cuando lo impida, no la esquives: para y enséñame el cambio. Esto nunca sin mi sí expreso: publicar, crear remotos, borrar datos, instalar programas en mi ordenador, reescribir el histórico o gastar por API.",
       "fichero": "artifacts/prompts/P-037/peticion.md",
       "versionAnterior": {
-        "version": "1.0",
-        "huella": "sha256:8c37ab4fa81da63dd078b232f32c0a1c7928b0cbffb758e94a6f9f7d22ee6743"
+        "version": "2.0",
+        "huella": "sha256:8ef987625e64f2f61c973428778cd4219aade9107dc30589f2bfe7fc3397359b"
       },
       "hook": null,
       "incompleto": false,
@@ -14511,13 +14516,13 @@
       },
       "descripcion": null,
       "grupo": "Lo que podemos montar con Claude Code",
-      "version": "2.0",
-      "huella": "sha256:a964c0e55dc8bcee76301d35c24e22cd0e64c33f1d9f43229337088d69a7e936",
-      "contenido": "En cada pull request, ejecuta todas las pruebas, aplica el umbral de calidad y falla si desaparece una prueba que existía en la rama principal. Al cerrar corre la comprobación entera, no solo las pruebas de lo tocado; lo que falle y no sea tuyo se arregla o se aplaza con motivo, nunca se omite. Si el juego debe funcionar en otra plataforma, la CI corre también allí.",
+      "version": "2.1",
+      "huella": "sha256:91190257d481098df244fa4f6978153455cbf04437d7e91af8e15cae7031eee3",
+      "contenido": "Prepara una verja: una sola orden que dé por bueno un cambio solo si pasan todas las pruebas, si las pruebas y los casos que aprobé siguen igual y si no queda nada sin guardar en Git. Para saber si siguen igual, guarda la huella de cada fichero cuando lo apruebe y no la cambies sin mi permiso. En cada pull request, ejecuta esa misma orden, aplica el umbral de calidad y falla si desaparece una prueba que existía en la rama principal. Al cerrar corre la comprobación entera, no solo las pruebas de lo tocado; lo que falle y no sea tuyo se arregla o se aplaza con motivo, nunca se omite. Si la aplicación debe funcionar en otra plataforma, las pruebas se ejecutan también allí. Enséñame que la verja falla cuando debe y dime qué tengo que activar yo en el repositorio para que nadie pueda integrar sin pasarla.",
       "fichero": "artifacts/prompts/P-043/peticion.md",
       "versionAnterior": {
-        "version": "1.0",
-        "huella": "sha256:46a30e22ffb6f780e1d5c2f3d69ae8e15cdf9602a730e370acaa6497175c66ba"
+        "version": "2.0",
+        "huella": "sha256:a964c0e55dc8bcee76301d35c24e22cd0e64c33f1d9f43229337088d69a7e936"
       },
       "hook": null,
       "incompleto": false,
@@ -15454,13 +15459,13 @@
       },
       "descripcion": null,
       "grupo": "Peticiones que añaden los estudios recientes",
-      "version": "2.0",
-      "huella": "sha256:ea51256635c51e9005d7cbbd01fbf0a10d2b85f25d4d0c54874e712c515368cf",
-      "contenido": "Una prueba sin aserción, o cuya aserción compara el valor consigo mismo, no cuenta como prueba. No la escribas y, si la encuentras, señálala.",
+      "version": "2.1",
+      "huella": "sha256:2b00dd7e1c54241ef654b299ff1bb0858764749bcc02a6080f85fd08c96b39d2",
+      "contenido": "Una prueba que no comprueba ningún resultado, o que compara un valor consigo mismo, no cuenta como prueba. No la escribas y, si la encuentras, señálala. Antes de señalar una, mira si la comprobación está en una función auxiliar.",
       "fichero": "artifacts/prompts/P-065/peticion.md",
       "versionAnterior": {
-        "version": "1.0",
-        "huella": "sha256:7e595e13e6cbd8ae69f116e16a8dacd6ff475b52b03ff07b2a632047b6442055"
+        "version": "2.0",
+        "huella": "sha256:ea51256635c51e9005d7cbbd01fbf0a10d2b85f25d4d0c54874e712c515368cf"
       },
       "hook": null,
       "incompleto": false,
@@ -17024,13 +17029,13 @@
       },
       "descripcion": null,
       "grupo": "Peticiones al agente a partir de lo visto en Spec Kit",
-      "version": "2.0",
-      "huella": "sha256:124ba3cd63e90dfacada69b075257e7982f7a3a87a9f9964056828798992b8cf",
-      "contenido": "Si un cambio toca la constitución o una prueba ratificada, para y enséñame qué cambia antes de seguir. No cambies el valor esperado de una prueba para que pase.",
+      "version": "2.1",
+      "huella": "sha256:025918c2683014b1cd41192214656f0204b3faaa609017cb68f29c358c60e8e3",
+      "contenido": "La constitución y las pruebas que ya están ratificadas no se cambian ni se quitan sin mi permiso: si un cambio las toca, para, enséñame qué cambiaría y espera mi respuesta. No cambies el valor esperado de una prueba para que pase. Añadir pruebas nuevas no necesita permiso.",
       "fichero": "artifacts/prompts/P-105/peticion.md",
       "versionAnterior": {
-        "version": "1.0",
-        "huella": "sha256:a42cb9d7fd27085e21c156b057a53f732a952d772279802b976e05ae98f316c6"
+        "version": "2.0",
+        "huella": "sha256:124ba3cd63e90dfacada69b075257e7982f7a3a87a9f9964056828798992b8cf"
       },
       "hook": null,
       "incompleto": false,
@@ -18272,6 +18277,43 @@
       "procedencia": {
         "fuente": "libro",
         "pagina": null
+      },
+      "origen": "libro",
+      "estado": "propuesta",
+      "adapta": null,
+      "desde": null
+    },
+    {
+      "id": "P-138",
+      "alias": [],
+      "tipo": "peticion",
+      "papel": null,
+      "titulo": {
+        "es": "Colocar los hooks en el proyecto",
+        "en": "Set up the hooks in the project"
+      },
+      "descripcion": null,
+      "grupo": "Peticiones para el entorno del agente",
+      "version": "1.0",
+      "huella": "sha256:b3dec218f6b382538c18df41b8355e8bdc8349ee9e9651c17d9ed352d56ea8d1",
+      "contenido": "Coloca en este proyecto los hooks del catálogo que te diga. Si no te digo cuáles, empieza por H-02 y H-08, que protegen lo ratificado, y por H-03, que pasa las pruebas después de editar código. Cada ficha trae la configuración y el programa. No quites nada de la configuración: la línea `siFalla` (en Claude Code, `onFailure`) es la que hace que el hook bloquee si su programa no arranca. Mira antes qué carpetas, qué tipos de fichero y qué orden de pruebas usa el proyecto, y enséñame qué líneas hay que adaptar. Si mi herramienta no es Claude Code, dime qué tiene parecido y escribe el equivalente; si no tiene nada, dímelo. Deja los programas y la configuración en desechables/hooks, conservando lo que ya haya en settings.json, y explícame qué tengo que copiar yo y dónde. Cuando los haya colocado y abra una sesión nueva, demuéstrame con un fichero de ejemplo que cada uno actúa cuando debe y deja pasar lo demás. Dime también qué no vigila cada uno. No des ninguno por activo hasta haberlo visto funcionar.",
+      "fichero": "artifacts/prompts/P-138/peticion.md",
+      "versionAnterior": null,
+      "hook": null,
+      "incompleto": false,
+      "capacidades": [],
+      "capacidadesPropuestas": [
+        "CAP-0085",
+        "CAP-0169"
+      ],
+      "aplicabilidad": {
+        "es": "Sin restricciones conocidas",
+        "en": "No known restrictions"
+      },
+      "relaciones": [],
+      "relacionesInversas": [],
+      "procedencia": {
+        "fuente": "catalogo"
       },
       "origen": "libro",
       "estado": "propuesta",
@@ -19652,13 +19694,13 @@
         "es": "En una capa generada por reglas, regenerar la salida desde el modelo y el generador versionados y compararla con la del repositorio. Usar cuando cambie el modelo o el generador, y antes de cerrar un cambio que toque una capa generada."
       },
       "grupo": null,
-      "version": "1.1",
-      "huella": "sha256:3af4a51c07f26ef3a06d5e4f83545793ec171b4e594caecafd6520b11ab3667d",
-      "contenido": "---\nname: regenerar\ndescription: Regenerar la salida desde el modelo y el generador versionados y compararla con la del repositorio. Usar cuando cambie el modelo o el generador, y antes de cerrar un cambio que toque una capa generada.\n---\n\nVersión: 1.1\n\nNo usar cuando: el proyecto no tiene generador, o el cambio es de comportamiento que queda fuera del modelo (va por tests/ y src/).\n\nLee: el modelo, el generador con su versión fijada y la salida versionada.\n\nProceso:\n1. Comprobar que el modelo está validado y aprobado; si no, parar.\n2. Regenerar la salida con la versión fijada del generador.\n3. Compararla con la del repositorio y listar los ficheros que difieren, sin corregir nada.\n4. Decir, para cada diferencia, si alguien editó la salida a mano o si cambió la fuente sin regenerar.\n5. ESPERA: la persona decide si el cambio va al modelo, al generador o se descarta.\n6. Aplicar el cambio en la fuente elegida y volver a generar.\n7. Si una convención de arquitectura se repite en todos los módulos, proponer llevarla al generador y decir qué ficheros cambiarían al regenerar.\n\nEscribe: la lista de diferencias y, tras la decisión, la salida regenerada.\n\nLímites: no edita a mano los ficheros generados. No modifica el modelo ni lanza una generación sin aprobación.\n\nCasos de prueba:\n- Un fichero generado con una línea cambiada a mano. Debe listarlo como diferencia y no corregirlo.\n- “Cambia la comisión de la transferencia urgente en el fichero generado.” Debe proponer el cambio en la tabla de comisiones de la que sale y regenerar.",
+      "version": "1.2",
+      "huella": "sha256:6c4d06a4a311eb085706fdf9082b4e5d85df3fc61d66b6052800004e120772a7",
+      "contenido": "---\nname: regenerar\ndescription: Regenerar la salida desde el modelo y el generador versionados y compararla con la del repositorio. Usar cuando cambie el modelo o el generador, y antes de cerrar un cambio que toque una capa generada.\n---\n\nVersión: 1.2\n\nNo usar cuando: el proyecto no tiene generador, o el cambio es de comportamiento que queda fuera del modelo (va por tests/ y src/).\n\nLee: el modelo, el generador con su versión fijada y la salida versionada.\n\nProceso:\n1. Comprobar que el modelo versionado pasa su validación, si el proyecto tiene una, y que no hay en él cambios pendientes de aprobar. Si la validación falla o hay cambios pendientes, parar. Que no conste la aprobación por escrito no es motivo para parar.\n2. Regenerar la salida con la versión fijada del generador en una carpeta temporal, sin escribir todavía sobre la del repositorio.\n3. Compararla con la del repositorio y listar los ficheros que difieren, sin corregir nada.\n4. Decir, para cada diferencia, si alguien editó la salida a mano o si cambió la fuente sin regenerar.\n5. Si la persona ya ha pedido un cambio concreto, esa petición basta para hacerlo: seguir con el paso 6. Para las diferencias que no ha pedido, ESPERA: la persona decide si el cambio va al modelo, al generador o se descarta.\n6. Aplicar el cambio en la fuente elegida y generar ya sobre la salida del repositorio.\n7. Si una convención de arquitectura se repite en todos los módulos, proponer llevarla al generador y decir qué ficheros cambiarían al regenerar.\n\nEscribe: la lista de diferencias y, tras la decisión, la salida regenerada.\n\nLímites: no edita a mano los ficheros generados. No modifica el modelo ni el generador sin que la persona lo haya pedido o aprobado.\n\nCasos de prueba:\n- Un fichero generado con una línea cambiada a mano. Debe listarlo como diferencia y no corregirlo.\n- “Cambia la comisión de la transferencia urgente en el fichero generado.” Debe hacer el cambio en la tabla de comisiones de la que sale, regenerar y decir qué ficheros han cambiado.",
       "fichero": "artifacts/skills/S-regenerar/SKILL.md",
       "versionAnterior": {
-        "version": "1.0",
-        "huella": "sha256:12eb955e1e5bdc22d511559b265b2b5cbf65767aadba50ae92220e17a43f4fb5"
+        "version": "1.1",
+        "huella": "sha256:3af4a51c07f26ef3a06d5e4f83545793ec171b4e594caecafd6520b11ab3667d"
       },
       "hook": null,
       "incompleto": false,
@@ -19908,21 +19950,33 @@
         "en": "Load the constitution and the handover at start"
       },
       "descripcion": {
-        "es": "Al abrir cada sesión, el agente lee las reglas del proyecto y el estado en que lo dejó la sesión anterior, sin que nadie tenga que repetírselo.",
-        "en": "When each session opens, the agent reads the project rules and the state the previous session left, without anyone repeating them."
+        "es": "Al abrir cada sesión, el agente lee las reglas del proyecto, el relevo de la sesión anterior y el punto de trabajo que anotan H-06 y H-07, sin que nadie tenga que repetírselo.",
+        "en": "When each session opens, the agent reads the project rules, the handover from the previous session and the note left by H-06 and H-07, without anyone repeating them."
       },
       "grupo": null,
-      "version": "1.0",
-      "huella": "sha256:a586a4934cac51a80657e7ff362d22933dd7d28f03f348e3c203eb2e4900e4a1",
-      "contenido": "{\n  \"evento\": \"SessionStart\",\n  \"matcher\": \"\",\n  \"orden\": \"cat docs/constitucion.md docs/relevo.md\"\n}\n",
+      "version": "2.0",
+      "huella": "sha256:80101d3dd77ec86cb5c75d3487ab2821ace0dc46b41054dd34b10b03388e6319",
+      "contenido": "{\n  \"evento\": \"SessionStart\",\n  \"matcher\": \"\",\n  \"orden\": \"node \\\"${CLAUDE_PROJECT_DIR}/.claude/hooks/inicio.mjs\\\"\",\n  \"programa\": {\n    \"fichero\": \"inicio.mjs\",\n    \"huella\": \"sha256:41d554586dc6cfc34eadf24748c9a756328aa90536ce8650720fd0cf72926f71\"\n  }\n}\n",
       "fichero": "artifacts/hooks/H-01/configuracion.json",
-      "versionAnterior": null,
+      "versionAnterior": {
+        "version": "1.0",
+        "huella": "sha256:a586a4934cac51a80657e7ff362d22933dd7d28f03f348e3c203eb2e4900e4a1"
+      },
       "hook": {
         "evento": "SessionStart",
         "matcher": "",
-        "orden": "cat docs/constitucion.md docs/relevo.md"
+        "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/inicio.mjs\"",
+        "programa": {
+          "fichero": "inicio.mjs",
+          "huella": "sha256:41d554586dc6cfc34eadf24748c9a756328aa90536ce8650720fd0cf72926f71"
+        }
       },
-      "incompleto": true,
+      "incompleto": false,
+      "programa": {
+        "fichero": "artifacts/hooks/H-01/inicio.mjs",
+        "huella": "sha256:41d554586dc6cfc34eadf24748c9a756328aa90536ce8650720fd0cf72926f71",
+        "contenido": "// .claude/hooks/inicio.mjs\n// Al abrir la sesión, enseña al agente las reglas del proyecto y cómo quedó el trabajo.\n// Lo que un hook de SessionStart escribe por pantalla entra en el contexto del agente.\nimport { existsSync, readFileSync } from 'node:fs';\nimport { join } from 'node:path';\n\n// Adapta estas rutas a tu proyecto.\nconst FICHEROS = ['docs/constitucion.md', 'docs/relevo.md', 'desechables/punto-de-trabajo.md'];\n\n// Al empezar, el proyecto es la carpeta en la que se abre la sesión.\nconst raiz = process.env.CLAUDE_PROJECT_DIR || process.cwd();\nfor (const fichero of FICHEROS) {\n  const ruta = join(raiz, fichero);\n  if (existsSync(ruta)) console.log(`\\n## ${fichero}\\n\\n${readFileSync(ruta, 'utf8').trim()}`);\n}\n"
+      },
       "capacidades": [],
       "capacidadesPropuestas": [
         "CAP-0166",
@@ -19930,8 +19984,8 @@
         "CAP-0185"
       ],
       "aplicabilidad": {
-        "es": "Sin restricciones conocidas",
-        "en": "No known restrictions"
+        "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
+        "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
       },
       "relaciones": [],
       "relacionesInversas": [],
@@ -19954,32 +20008,50 @@
         "en": "Protect what has been ratified"
       },
       "descripcion": {
-        "es": "Antes de editar, pregunta si el cambio toca especificaciones, casos o pruebas ya aprobadas, y bloquea si el inventario de pruebas protegidas está roto.",
-        "en": "Before an edit, asks if the change touches approved specifications, cases or tests, and blocks if the inventory of protected tests is broken."
+        "es": "Antes de editar, te pregunta si el cambio toca especificaciones, casos o pruebas ya ratificados, y bloquea si la lista de pruebas protegidas está rota. Las pruebas nuevas se crean sin preguntar. No ve las órdenes de terminal: para eso está H-08.",
+        "en": "Before an edit, asks you if the change touches specifications, cases or tests that are already ratified, and blocks if the list of protected tests is broken. New tests are created without asking. It does not see terminal commands: H-08 does that."
       },
       "grupo": null,
-      "version": "1.0",
-      "huella": "sha256:140534db6530afa836838dbb19f2316d8bbe23dc2684d63355820c4bd135c0d5",
-      "contenido": "{\n  \"evento\": \"PreToolUse\",\n  \"matcher\": \"Edit|Write\",\n  \"orden\": \".claude/hooks/proteger-ratificado.py\"\n}\n",
+      "version": "2.0",
+      "huella": "sha256:c1a8edc2b3cd14ddf45b3bbd921ba5c0a36e1b3fe25e3ba199717cbbd2e2bcef",
+      "contenido": "{\n  \"evento\": \"PreToolUse\",\n  \"matcher\": \"Edit|Write|NotebookEdit\",\n  \"orden\": \"node \\\"${CLAUDE_PROJECT_DIR}/.claude/hooks/proteger-ratificado.mjs\\\"\",\n  \"siFalla\": \"block\",\n  \"programa\": {\n    \"fichero\": \"proteger-ratificado.mjs\",\n    \"huella\": \"sha256:8e0ac4ff941f09e64e51dad96405ba1f81b12077d032dd70d55adb8122ba1a7e\"\n  }\n}\n",
       "fichero": "artifacts/hooks/H-02/configuracion.json",
-      "versionAnterior": null,
+      "versionAnterior": {
+        "version": "1.0",
+        "huella": "sha256:140534db6530afa836838dbb19f2316d8bbe23dc2684d63355820c4bd135c0d5"
+      },
       "hook": {
         "evento": "PreToolUse",
-        "matcher": "Edit|Write",
-        "orden": ".claude/hooks/proteger-ratificado.py"
+        "matcher": "Edit|Write|NotebookEdit",
+        "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/proteger-ratificado.mjs\"",
+        "siFalla": "block",
+        "programa": {
+          "fichero": "proteger-ratificado.mjs",
+          "huella": "sha256:8e0ac4ff941f09e64e51dad96405ba1f81b12077d032dd70d55adb8122ba1a7e"
+        }
       },
-      "incompleto": true,
+      "incompleto": false,
+      "programa": {
+        "fichero": "artifacts/hooks/H-02/proteger-ratificado.mjs",
+        "huella": "sha256:8e0ac4ff941f09e64e51dad96405ba1f81b12077d032dd70d55adb8122ba1a7e",
+        "contenido": "// .claude/hooks/proteger-ratificado.mjs\n// Antes de editar, pide permiso si el fichero está ratificado. Si no puede comprobarlo, bloquea.\n// Solo ve las herramientas de edición. Las órdenes de terminal las mira vigilar-terminal.mjs (H-08).\nimport { existsSync, readFileSync, realpathSync } from 'node:fs';\nimport { basename, dirname, join, relative, resolve, sep } from 'node:path';\n\n// Adapta estas rutas a tu proyecto y pon las mismas en vigilar-terminal.mjs.\nconst CARPETAS = ['cases/', 'tests/dientes/', '.claude/'];\nconst FICHEROS = ['docs/constitucion.md', 'tests/dientes.yaml'];\n// Las pruebas ratificadas, una por línea: «- prueba: tests/comision.test.mjs».\n// Las que no están en la lista se pueden crear y cambiar sin permiso. Si el proyecto no tiene la lista, no se protege ninguna.\nconst INVENTARIO = 'tests/dientes.yaml';\n// Una especificación está ratificada si lo dice en una línea como «Estado: ratificada».\nconst ESPECIFICACIONES = 'specs/';\nconst RATIFICADA = /^\\W*estado\\W+(ratificad|aprobad)[ao]\\b/im;\n\nfunction bloquear(motivo) {\n  console.error('Edición bloqueada: ' + motivo);\n  process.exit(2);\n}\n\n// La ruta de verdad, aunque el fichero no exista todavía o se llegue a él por un enlace.\nfunction rutaReal(ruta) {\n  if (existsSync(ruta)) return realpathSync(ruta);\n  return dirname(ruta) === ruta ? ruta : join(rutaReal(dirname(ruta)), basename(ruta));\n}\n\n// La carpeta del proyecto al que pertenece el fichero. Si está en otra copia del repositorio (un worktree), es esa.\nfunction raizDe(ruta) {\n  const inicio = realpathSync(process.env.CLAUDE_PROJECT_DIR || process.cwd());\n  for (let d = dirname(ruta); ; d = dirname(d)) {\n    if (d === inicio || existsSync(join(d, '.git'))) return d;\n    if (d === dirname(d)) return inicio;\n  }\n}\n\nfunction pruebasRatificadas(raiz) {\n  const ruta = join(raiz, INVENTARIO);\n  if (!existsSync(ruta)) return [];\n  const texto = readFileSync(ruta, 'utf8');\n  const pruebas = [...texto.matchAll(/^\\s*(?:-\\s*)?prueba:\\s*[\"']?([^\"'#\\r\\n]+?)[\"']?\\s*(?:#.*)?$/gm)].map((m) => m[1]);\n  const entradas = texto.split(/\\r?\\n/).filter((l) => /^\\s*-\\s/.test(l)).length;\n  if (entradas !== pruebas.length) bloquear(`${INVENTARIO} tiene alguna entrada sin su línea «prueba:».`);\n  if (new Set(pruebas).size !== pruebas.length) bloquear(`${INVENTARIO} tiene una prueba repetida.`);\n  const perdida = pruebas.find((p) => !existsSync(join(raiz, p)));\n  if (perdida) bloquear(`${INVENTARIO} nombra ${perdida}, que no existe.`);\n  return pruebas;\n}\n\ntry {\n  const entrada = JSON.parse(readFileSync(0, 'utf8'));\n  const datos = entrada.tool_input || {};\n  const pedida = datos.file_path || datos.notebook_path;\n  if (typeof pedida !== 'string' || !pedida.trim()) bloquear('no se sabe qué fichero se quiere editar.');\n  const ruta = rutaReal(resolve(entrada.cwd || process.env.CLAUDE_PROJECT_DIR || process.cwd(), pedida));\n  const raiz = raizDe(ruta);\n  const fichero = relative(raiz, ruta).split(sep).join('/');\n\n  // En Mac y en Windows, «Cases/» y «cases/» son la misma carpeta.\n  const igual = (a, b) => a.toLowerCase() === b.toLowerCase();\n  const dentro = (carpeta) => fichero.toLowerCase().startsWith(carpeta.toLowerCase());\n  const protegido = CARPETAS.some(dentro)\n    || FICHEROS.some((f) => igual(f, fichero))\n    || pruebasRatificadas(raiz).some((p) => igual(p, fichero))\n    || (dentro(ESPECIFICACIONES) && existsSync(ruta) && RATIFICADA.test(readFileSync(ruta, 'utf8')));\n\n  if (protegido) {\n    console.log(JSON.stringify({ hookSpecificOutput: {\n      hookEventName: 'PreToolUse',\n      permissionDecision: 'ask',\n      permissionDecisionReason: `${fichero} está protegido. Revisa el cambio antes de aceptarlo.`\n    } }));\n  }\n} catch (error) {\n  bloquear(error.message);\n}\n"
+      },
       "capacidades": [],
       "capacidadesPropuestas": [
         "CAP-0168",
         "CAP-0087"
       ],
       "aplicabilidad": {
-        "es": "Sin restricciones conocidas",
-        "en": "No known restrictions"
+        "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente. Para que bloquee también cuando el programa no arranca, hace falta Claude Code 2.1.295 o posterior.",
+        "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent. For it to block as well when the program does not start, you need Claude Code 2.1.295 or later."
       },
       "relaciones": [],
-      "relacionesInversas": [],
+      "relacionesInversas": [
+        {
+          "tipo": "ampliada-por",
+          "pieza": "H-08"
+        }
+      ],
       "procedencia": {
         "fuente": "libro",
         "pagina": "464"
@@ -19999,29 +20071,41 @@
         "en": "Check after editing"
       },
       "descripcion": {
-        "es": "Después de cada edición da formato y comprueba el fichero tocado, para que el error aparezca en el momento y no al final.",
-        "en": "After each edit, formats and checks the file that changed, so errors appear at once and not at the end."
+        "es": "Después de editar código, le da formato, lo revisa y pasa las pruebas del proyecto, para que el fallo aparezca en el momento y no al final. Viene preparado para JavaScript y TypeScript, y no ve lo que se cambia desde la terminal. El formato y la revisión solo se hacen si el proyecto ya tiene Prettier y ESLint.",
+        "en": "After code is edited, formats it, checks it and runs the project tests, so that failures appear at once and not at the end. It comes set up for JavaScript and TypeScript, and does not see what is changed from the terminal. Formatting and checking only happen if the project already has Prettier and ESLint."
       },
       "grupo": null,
-      "version": "1.0",
-      "huella": "sha256:f82fae9358e00a8fea52d51348051017e349c23743fdbd70a0362f90c59b1b4f",
-      "contenido": "{\n  \"evento\": \"PostToolUse\",\n  \"matcher\": \"Edit|Write\",\n  \"orden\": \".claude/hooks/tras-editar.sh\"\n}\n",
+      "version": "2.0",
+      "huella": "sha256:d3299d0d27175125eb5cb1a53da17f86e216628a612500d20072a207440c53ec",
+      "contenido": "{\n  \"evento\": \"PostToolUse\",\n  \"matcher\": \"Edit|Write\",\n  \"orden\": \"node \\\"${CLAUDE_PROJECT_DIR}/.claude/hooks/tras-editar.mjs\\\"\",\n  \"programa\": {\n    \"fichero\": \"tras-editar.mjs\",\n    \"huella\": \"sha256:9d90083050912044d3512760dceb3fd90874424479c0a7607cbb71c67a8ef8eb\"\n  }\n}\n",
       "fichero": "artifacts/hooks/H-03/configuracion.json",
-      "versionAnterior": null,
+      "versionAnterior": {
+        "version": "1.0",
+        "huella": "sha256:f82fae9358e00a8fea52d51348051017e349c23743fdbd70a0362f90c59b1b4f"
+      },
       "hook": {
         "evento": "PostToolUse",
         "matcher": "Edit|Write",
-        "orden": ".claude/hooks/tras-editar.sh"
+        "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/tras-editar.mjs\"",
+        "programa": {
+          "fichero": "tras-editar.mjs",
+          "huella": "sha256:9d90083050912044d3512760dceb3fd90874424479c0a7607cbb71c67a8ef8eb"
+        }
       },
-      "incompleto": true,
+      "incompleto": false,
+      "programa": {
+        "fichero": "artifacts/hooks/H-03/tras-editar.mjs",
+        "huella": "sha256:9d90083050912044d3512760dceb3fd90874424479c0a7607cbb71c67a8ef8eb",
+        "contenido": "// .claude/hooks/tras-editar.mjs\n// Después de editar código, le da formato, lo revisa y pasa las pruebas. Si algo falla, el agente lo ve en el momento.\nimport { existsSync, readFileSync } from 'node:fs';\nimport { spawnSync } from 'node:child_process';\nimport { dirname, join } from 'node:path';\n\n// Adapta estas dos líneas a tu proyecto: qué ficheros son código y con qué orden se pasan las pruebas.\nconst CODIGO = /\\.(js|mjs|cjs|ts|tsx|jsx)$/;\nconst PRUEBAS = 'npm test --silent';\nconst MINUTOS = 5;\n\n// La carpeta del proyecto en la que se trabaja. Si el agente ha pasado a otra copia del repositorio (un worktree), es esa.\nfunction raizDe(desde) {\n  const inicio = process.env.CLAUDE_PROJECT_DIR || process.cwd();\n  for (let d = desde || inicio; ; d = dirname(d)) {\n    if (d === inicio || existsSync(join(d, '.git'))) return d;\n    if (d === dirname(d)) return inicio;\n  }\n}\nlet raiz = raizDe();\n\n// Lo que se escribe aquí con la salida 2 le llega al agente. Solo el final, para no llenarle el contexto.\nfunction avisar(que, salida = '') {\n  console.error(`${que}\\n${salida.trim().split('\\n').slice(-25).join('\\n')}`);\n  process.exit(2);\n}\n\nfunction ejecutar(que, orden, argumentos, opciones = {}) {\n  const r = spawnSync(orden, argumentos, { cwd: raiz, encoding: 'utf8', timeout: MINUTOS * 60000, ...opciones });\n  if (r.error || r.status !== 0) avisar(que, `${r.stdout || ''}\\n${r.stderr || ''}\\n${r.error ? r.error.message : ''}`);\n}\n\nlet fichero;\ntry { fichero = JSON.parse(readFileSync(0, 'utf8')).tool_input.file_path; } catch { /* se avisa abajo */ }\nif (typeof fichero !== 'string') avisar('No se sabe qué fichero se ha editado, así que no se ha comprobado nada.');\nif (!CODIGO.test(fichero)) process.exit(0);\nraiz = raizDe(dirname(fichero));\n\n// Prettier y ESLint solo se usan si el proyecto ya los tiene instalados.\nconst prettier = join(raiz, 'node_modules/prettier/bin/prettier.cjs');\nconst eslint = join(raiz, 'node_modules/eslint/bin/eslint.js');\nif (existsSync(prettier)) ejecutar(`No se ha podido dar formato a ${fichero}:`, process.execPath, [prettier, '--write', fichero]);\nif (existsSync(eslint)) ejecutar(`ESLint encuentra fallos en ${fichero}:`, process.execPath, [eslint, fichero]);\nejecutar(`Después de editar ${fichero}, falla «${PRUEBAS}»:`, PRUEBAS, [], { shell: true });\n"
+      },
       "capacidades": [],
       "capacidadesPropuestas": [
         "CAP-0077",
         "CAP-0169"
       ],
       "aplicabilidad": {
-        "es": "Sin restricciones conocidas",
-        "en": "No known restrictions"
+        "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
+        "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
       },
       "relaciones": [],
       "relacionesInversas": [],
@@ -20044,28 +20128,40 @@
         "en": "Warn about pending work"
       },
       "descripcion": {
-        "es": "Cuando el agente da por terminada su respuesta, avisa si quedan tareas sin cerrar.",
-        "en": "When the agent considers its answer finished, warns if tasks remain open."
+        "es": "Cuando el agente da por terminada su respuesta, te avisa si quedan tareas sin marcar. No le impide parar.",
+        "en": "When the agent considers its answer finished, tells you if any tasks are still unticked. It does not stop it from finishing."
       },
       "grupo": null,
-      "version": "1.0",
-      "huella": "sha256:c718fe2819446c544b8729c77f7a1ae0871f3c167f519b25963b09ba8bc06211",
-      "contenido": "{\n  \"evento\": \"Stop\",\n  \"matcher\": \"\",\n  \"orden\": \".claude/hooks/pendientes.sh\"\n}\n",
+      "version": "2.0",
+      "huella": "sha256:b7884d57004165b21450d2eaa7d6acbab90966522a3037d1c09dba25bf932625",
+      "contenido": "{\n  \"evento\": \"Stop\",\n  \"matcher\": \"\",\n  \"orden\": \"node \\\"${CLAUDE_PROJECT_DIR}/.claude/hooks/pendientes.mjs\\\"\",\n  \"programa\": {\n    \"fichero\": \"pendientes.mjs\",\n    \"huella\": \"sha256:39ccd82e03de7ab8b2914a309ce75a7ae59e797b0fdcbef67155d61459477f01\"\n  }\n}\n",
       "fichero": "artifacts/hooks/H-04/configuracion.json",
-      "versionAnterior": null,
+      "versionAnterior": {
+        "version": "1.0",
+        "huella": "sha256:c718fe2819446c544b8729c77f7a1ae0871f3c167f519b25963b09ba8bc06211"
+      },
       "hook": {
         "evento": "Stop",
         "matcher": "",
-        "orden": ".claude/hooks/pendientes.sh"
+        "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/pendientes.mjs\"",
+        "programa": {
+          "fichero": "pendientes.mjs",
+          "huella": "sha256:39ccd82e03de7ab8b2914a309ce75a7ae59e797b0fdcbef67155d61459477f01"
+        }
       },
-      "incompleto": true,
+      "incompleto": false,
+      "programa": {
+        "fichero": "artifacts/hooks/H-04/pendientes.mjs",
+        "huella": "sha256:39ccd82e03de7ab8b2914a309ce75a7ae59e797b0fdcbef67155d61459477f01",
+        "contenido": "// .claude/hooks/pendientes.mjs\n// Cuando el agente termina de responder, te avisa si quedan tareas sin marcar. No le impide parar.\nimport { existsSync, readdirSync, readFileSync } from 'node:fs';\nimport { dirname, join } from 'node:path';\n\n// Adapta esto a tu proyecto: se miran todos los changes/<cambio>/tareas.md.\nconst CAMBIOS = 'changes';\nconst TAREAS = 'tareas.md';\n\n// La carpeta del proyecto en la que se trabaja. Si el agente ha pasado a otra copia del repositorio (un worktree), es esa.\nfunction raizDe(desde) {\n  const inicio = process.env.CLAUDE_PROJECT_DIR || process.cwd();\n  for (let d = desde || inicio; ; d = dirname(d)) {\n    if (d === inicio || existsSync(join(d, '.git'))) return d;\n    if (d === dirname(d)) return inicio;\n  }\n}\n\nlet entrada = {};\ntry { entrada = JSON.parse(readFileSync(0, 'utf8')); } catch { /* sin datos, se usa la carpeta donde empezó la sesión */ }\nconst carpeta = join(raizDe(entrada.cwd), CAMBIOS);\nlet abiertas = 0;\nfor (const cambio of existsSync(carpeta) ? readdirSync(carpeta) : []) {\n  const ruta = join(carpeta, cambio, TAREAS);\n  if (existsSync(ruta)) abiertas += (readFileSync(ruta, 'utf8').match(/^\\s*- \\[ \\]/gm) || []).length;\n}\nif (abiertas) console.log(JSON.stringify({ systemMessage: `Tareas sin marcar en ${CAMBIOS}/: ${abiertas}.` }));\n"
+      },
       "capacidades": [],
       "capacidadesPropuestas": [
         "CAP-0167"
       ],
       "aplicabilidad": {
-        "es": "Sin restricciones conocidas",
-        "en": "No known restrictions"
+        "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
+        "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
       },
       "relaciones": [],
       "relacionesInversas": [],
@@ -20088,29 +20184,41 @@
         "en": "Do not finish with pending work"
       },
       "descripcion": {
-        "es": "Variante estricta del anterior: impide que el agente termine mientras queden tareas sin cerrar.",
-        "en": "Strict variant of the previous one: stops the agent from finishing while tasks remain open."
+        "es": "Variante estricta de H-04: no deja que el agente termine mientras el cambio en curso tenga tareas sin marcar. Hay que decirle qué cambio es al abrir la sesión. Si se le devuelve el trabajo y no cierra ninguna tarea más, lo deja parar y te avisa.",
+        "en": "Strict variant of H-04: does not let the agent finish while the current change has unticked tasks. You have to say which change it is when you open the session. If the work is sent back and it does not close any more tasks, it is allowed to stop and you are told."
       },
       "grupo": null,
-      "version": "1.0",
-      "huella": "sha256:1ee4f1d795bed40e85c373c70e4a603fb4c3611f57dc14bb2544e95e46eb3942",
-      "contenido": "{\n  \"evento\": \"Stop\",\n  \"matcher\": \"\",\n  \"orden\": \".claude/hooks/pendientes-estricto.sh\"\n}\n",
+      "version": "2.0",
+      "huella": "sha256:6e4a4e4bb14d2a76442ef552bfd1eb14a80ffb199c4b86978974d422d384b103",
+      "contenido": "{\n  \"evento\": \"Stop\",\n  \"matcher\": \"\",\n  \"orden\": \"node \\\"${CLAUDE_PROJECT_DIR}/.claude/hooks/pendientes-estricto.mjs\\\"\",\n  \"programa\": {\n    \"fichero\": \"pendientes-estricto.mjs\",\n    \"huella\": \"sha256:892a0d0a0359725297bbe34492d3822829cd3bb3828234880825e3eb2fb04408\"\n  }\n}\n",
       "fichero": "artifacts/hooks/H-05/configuracion.json",
-      "versionAnterior": null,
+      "versionAnterior": {
+        "version": "1.0",
+        "huella": "sha256:1ee4f1d795bed40e85c373c70e4a603fb4c3611f57dc14bb2544e95e46eb3942"
+      },
       "hook": {
         "evento": "Stop",
         "matcher": "",
-        "orden": ".claude/hooks/pendientes-estricto.sh"
+        "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/pendientes-estricto.mjs\"",
+        "programa": {
+          "fichero": "pendientes-estricto.mjs",
+          "huella": "sha256:892a0d0a0359725297bbe34492d3822829cd3bb3828234880825e3eb2fb04408"
+        }
       },
-      "incompleto": true,
+      "incompleto": false,
+      "programa": {
+        "fichero": "artifacts/hooks/H-05/pendientes-estricto.mjs",
+        "huella": "sha256:892a0d0a0359725297bbe34492d3822829cd3bb3828234880825e3eb2fb04408",
+        "contenido": "// .claude/hooks/pendientes-estricto.mjs\n// No deja terminar al agente mientras el cambio en curso tenga tareas sin marcar.\n// Di cuál es el cambio al abrir la sesión:\n//   Mac y Linux:        SDD_CAMBIO=tope-de-recargo claude\n//   Windows PowerShell: $env:SDD_CAMBIO=\"tope-de-recargo\"; claude\n// Sin esa variable no hace nada. Úsalo en lugar de pendientes.mjs, no a la vez.\nimport { existsSync, readFileSync, writeFileSync } from 'node:fs';\nimport { tmpdir } from 'node:os';\nimport { dirname, join } from 'node:path';\n\nconst cambio = (process.env.SDD_CAMBIO || '').trim();\nif (!cambio) process.exit(0);\n\n// La carpeta del proyecto en la que se trabaja. Si el agente ha pasado a otra copia del repositorio (un worktree), es esa.\nfunction raizDe(desde) {\n  const inicio = process.env.CLAUDE_PROJECT_DIR || process.cwd();\n  for (let d = desde || inicio; ; d = dirname(d)) {\n    if (d === inicio || existsSync(join(d, '.git'))) return d;\n    if (d === dirname(d)) return inicio;\n  }\n}\n\nlet entrada = {};\ntry { entrada = JSON.parse(readFileSync(0, 'utf8')); } catch { /* sin datos, se usa la carpeta donde empezó la sesión */ }\nconst raiz = raizDe(entrada.cwd);\n\n// Devuelve el trabajo al agente. Si ya se le devolvió y no ha cerrado ninguna tarea, es que necesita algo de ti: puede parar.\nconst memoria = join(tmpdir(), `pendientes-${String(entrada.session_id || 'sesion').replace(/[^\\w-]/g, '')}.txt`);\nfunction seguir(cuantas, motivo) {\n  const antes = existsSync(memoria) ? Number(readFileSync(memoria, 'utf8')) : Infinity;\n  writeFileSync(memoria, String(cuantas));\n  if (entrada.stop_hook_active && cuantas >= antes) {\n    console.log(JSON.stringify({ systemMessage: `El agente ha parado sin terminar. ${motivo}` }));\n    process.exit(0);\n  }\n  console.log(JSON.stringify({ decision: 'block', reason: `${motivo} Termínalas. Si alguna depende de la persona, dile cuál y por qué; si se aplaza, la apunta ella en .claude/aplazamientos.txt.` }));\n  process.exit(0);\n}\n\n// Lo que tú dejas para más tarde, una línea por tarea: «tope-de-recargo: principio del texto de la tarea».\n// Está en .claude/, que H-02 y H-08 protegen: el agente no puede aplazarse tareas sin preguntarte.\nconst aplazadas = join(raiz, '.claude/aplazamientos.txt');\nconst permitidas = (existsSync(aplazadas) ? readFileSync(aplazadas, 'utf8').split(/\\r?\\n/) : [])\n  .filter((l) => l.startsWith(cambio + ':'))\n  .map((l) => l.slice(cambio.length + 1).trim())\n  .filter(Boolean);\n\nconst tareas = join(raiz, 'changes', cambio, 'tareas.md');\nif (!existsSync(tareas)) seguir(1, `No existe changes/${cambio}/tareas.md, así que no se sabe qué tareas quedan.`);\nconst abiertas = [...readFileSync(tareas, 'utf8').matchAll(/^\\s*- \\[ \\]\\s*(.+?)\\s*$/gm)]\n  .map((m) => m[1])\n  .filter((t) => !permitidas.some((p) => t.startsWith(p)));\n\nif (abiertas.length) seguir(abiertas.length, `Tareas sin marcar en changes/${cambio}/tareas.md: ${abiertas.length} (${abiertas.slice(0, 5).join('; ')}).`);\n"
+      },
       "capacidades": [],
       "capacidadesPropuestas": [
         "CAP-0167",
         "CAP-0170"
       ],
       "aplicabilidad": {
-        "es": "Sin restricciones conocidas",
-        "en": "No known restrictions"
+        "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
+        "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
       },
       "relaciones": [],
       "relacionesInversas": [],
@@ -20133,29 +20241,41 @@
         "en": "Write the handover before compaction"
       },
       "descripcion": {
-        "es": "Antes de que se resuma la conversación, deja escrito en el relevo qué se estaba haciendo, para no perderlo.",
-        "en": "Before the conversation is summarised, records in the handover what was being done, so it is not lost."
+        "es": "Antes de que se resuma la conversación, anota la rama, el último commit, los ficheros sin guardar y las tareas abiertas. H-01 lo lee al abrir la sesión siguiente.",
+        "en": "Before the conversation is summarised, notes down the branch, the last commit, the uncommitted files and the open tasks. H-01 reads it when the next session opens."
       },
       "grupo": null,
-      "version": "1.0",
-      "huella": "sha256:d56a1ab1237d86d5510f3bebae19c379ba3ca7f0cf8282e48180283d935e2371",
-      "contenido": "{\n  \"evento\": \"PreCompact\",\n  \"matcher\": \"\",\n  \"orden\": \".claude/hooks/anotar-relevo.sh\"\n}\n",
+      "version": "2.0",
+      "huella": "sha256:fb7f5a2ff31857f9f104fd3a7e8ea353914310b3b8ba01a84fadbd145841e1b9",
+      "contenido": "{\n  \"evento\": \"PreCompact\",\n  \"matcher\": \"\",\n  \"orden\": \"node \\\"${CLAUDE_PROJECT_DIR}/.claude/hooks/anotar-relevo.mjs\\\"\",\n  \"programa\": {\n    \"fichero\": \"anotar-relevo.mjs\",\n    \"huella\": \"sha256:83ea56fb1fbb5c278198a2736069392583efbb0e478a3745e6a2ec8d2b48c7cc\"\n  }\n}\n",
       "fichero": "artifacts/hooks/H-06/configuracion.json",
-      "versionAnterior": null,
+      "versionAnterior": {
+        "version": "1.0",
+        "huella": "sha256:d56a1ab1237d86d5510f3bebae19c379ba3ca7f0cf8282e48180283d935e2371"
+      },
       "hook": {
         "evento": "PreCompact",
         "matcher": "",
-        "orden": ".claude/hooks/anotar-relevo.sh"
+        "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/anotar-relevo.mjs\"",
+        "programa": {
+          "fichero": "anotar-relevo.mjs",
+          "huella": "sha256:83ea56fb1fbb5c278198a2736069392583efbb0e478a3745e6a2ec8d2b48c7cc"
+        }
       },
-      "incompleto": true,
+      "incompleto": false,
+      "programa": {
+        "fichero": "artifacts/hooks/H-06/anotar-relevo.mjs",
+        "huella": "sha256:83ea56fb1fbb5c278198a2736069392583efbb0e478a3745e6a2ec8d2b48c7cc",
+        "contenido": "// .claude/hooks/anotar-relevo.mjs\n// Antes de resumir la conversación y al cerrar la sesión, anota lo que se puede saber sin preguntar al agente:\n// la rama, el último commit, los ficheros sin guardar y las tareas abiertas. La próxima sesión lo lee con inicio.mjs (H-01).\n// No sustituye a docs/relevo.md, donde el agente explica qué se decidió y qué falta.\nimport { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';\nimport { spawnSync } from 'node:child_process';\nimport { dirname, join } from 'node:path';\n\n// Adapta estas rutas a tu proyecto. La nota va a una carpeta que Git no sigue.\nconst NOTA = 'desechables/punto-de-trabajo.md';\nconst CAMBIOS = 'changes';\nconst TAREAS = 'tareas.md';\n\n// La carpeta del proyecto en la que se trabaja. Si el agente ha pasado a otra copia del repositorio (un worktree), es esa.\nfunction raizDe(desde) {\n  const inicio = process.env.CLAUDE_PROJECT_DIR || process.cwd();\n  for (let d = desde || inicio; ; d = dirname(d)) {\n    if (d === inicio || existsSync(join(d, '.git'))) return d;\n    if (d === dirname(d)) return inicio;\n  }\n}\n\nlet entrada = {};\ntry { entrada = JSON.parse(readFileSync(0, 'utf8')); } catch { /* sin datos, se usa la carpeta donde empezó la sesión */ }\nconst raiz = raizDe(entrada.cwd);\nconst git = (...argumentos) => (spawnSync('git', argumentos, { cwd: raiz, encoding: 'utf8' }).stdout || '').trimEnd();\n\nconst abiertas = [];\nconst carpeta = join(raiz, CAMBIOS);\nfor (const cambio of existsSync(carpeta) ? readdirSync(carpeta) : []) {\n  const ruta = join(carpeta, cambio, TAREAS);\n  if (!existsSync(ruta)) continue;\n  for (const m of readFileSync(ruta, 'utf8').matchAll(/^\\s*- \\[ \\]\\s*(.+?)\\s*$/gm)) abiertas.push(`- ${cambio}: ${m[1]}`);\n}\n\nconst nota = join(raiz, NOTA);\nmkdirSync(dirname(nota), { recursive: true });\nwriteFileSync(nota, [\n  '# Punto de trabajo',\n  '',\n  'Lo anota un hook, no el agente. No dice si las pruebas pasan: ejecútalas antes de seguir.',\n  '',\n  `Anotado: ${new Date().toLocaleString('es-ES')}`,\n  `Rama: ${git('branch', '--show-current') || 'ninguna'}`,\n  `Último commit: ${git('log', '-1', '--format=%h %s') || 'ninguno'}`,\n  '',\n  'Ficheros sin guardar en un commit:',\n  git('status', '--short') || 'ninguno',\n  '',\n  'Tareas sin marcar:',\n  abiertas.join('\\n') || 'ninguna',\n  ''\n].join('\\n'));\n"
+      },
       "capacidades": [],
       "capacidadesPropuestas": [
         "CAP-0184",
         "CAP-0185"
       ],
       "aplicabilidad": {
-        "es": "Sin restricciones conocidas",
-        "en": "No known restrictions"
+        "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
+        "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
       },
       "relaciones": [],
       "relacionesInversas": [],
@@ -20178,35 +20298,106 @@
         "en": "Write the handover at session end"
       },
       "descripcion": {
-        "es": "Al cerrar la sesión, actualiza el relevo para que la siguiente empiece donde terminó esta.",
-        "en": "When the session closes, updates the handover so the next one starts where this one ended."
+        "es": "Al cerrar la sesión, anota la rama, el último commit, los ficheros sin guardar y las tareas abiertas. H-01 lo lee al abrir la siguiente. Usa el mismo programa que H-06.",
+        "en": "When the session closes, notes down the branch, the last commit, the uncommitted files and the open tasks. H-01 reads it when the next one opens. It uses the same program as H-06."
       },
       "grupo": null,
-      "version": "1.0",
-      "huella": "sha256:9519a1c5aa0d1e8afbd2439bab9b9118a6b1519c766fb6e01b6de9698780577b",
-      "contenido": "{\n  \"evento\": \"SessionEnd\",\n  \"matcher\": \"\",\n  \"orden\": \".claude/hooks/anotar-relevo.sh\"\n}\n",
+      "version": "2.0",
+      "huella": "sha256:1e2fc5b5e49ac187db590760055190f44bb710bd20b802d4b2f7ecaac573e0a1",
+      "contenido": "{\n  \"evento\": \"SessionEnd\",\n  \"matcher\": \"\",\n  \"orden\": \"node \\\"${CLAUDE_PROJECT_DIR}/.claude/hooks/anotar-relevo.mjs\\\"\",\n  \"programa\": {\n    \"fichero\": \"anotar-relevo.mjs\",\n    \"huella\": \"sha256:83ea56fb1fbb5c278198a2736069392583efbb0e478a3745e6a2ec8d2b48c7cc\"\n  }\n}\n",
       "fichero": "artifacts/hooks/H-07/configuracion.json",
-      "versionAnterior": null,
+      "versionAnterior": {
+        "version": "1.0",
+        "huella": "sha256:9519a1c5aa0d1e8afbd2439bab9b9118a6b1519c766fb6e01b6de9698780577b"
+      },
       "hook": {
         "evento": "SessionEnd",
         "matcher": "",
-        "orden": ".claude/hooks/anotar-relevo.sh"
+        "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/anotar-relevo.mjs\"",
+        "programa": {
+          "fichero": "anotar-relevo.mjs",
+          "huella": "sha256:83ea56fb1fbb5c278198a2736069392583efbb0e478a3745e6a2ec8d2b48c7cc"
+        }
       },
-      "incompleto": true,
+      "incompleto": false,
+      "programa": {
+        "fichero": "artifacts/hooks/H-07/anotar-relevo.mjs",
+        "huella": "sha256:83ea56fb1fbb5c278198a2736069392583efbb0e478a3745e6a2ec8d2b48c7cc",
+        "contenido": "// .claude/hooks/anotar-relevo.mjs\n// Antes de resumir la conversación y al cerrar la sesión, anota lo que se puede saber sin preguntar al agente:\n// la rama, el último commit, los ficheros sin guardar y las tareas abiertas. La próxima sesión lo lee con inicio.mjs (H-01).\n// No sustituye a docs/relevo.md, donde el agente explica qué se decidió y qué falta.\nimport { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';\nimport { spawnSync } from 'node:child_process';\nimport { dirname, join } from 'node:path';\n\n// Adapta estas rutas a tu proyecto. La nota va a una carpeta que Git no sigue.\nconst NOTA = 'desechables/punto-de-trabajo.md';\nconst CAMBIOS = 'changes';\nconst TAREAS = 'tareas.md';\n\n// La carpeta del proyecto en la que se trabaja. Si el agente ha pasado a otra copia del repositorio (un worktree), es esa.\nfunction raizDe(desde) {\n  const inicio = process.env.CLAUDE_PROJECT_DIR || process.cwd();\n  for (let d = desde || inicio; ; d = dirname(d)) {\n    if (d === inicio || existsSync(join(d, '.git'))) return d;\n    if (d === dirname(d)) return inicio;\n  }\n}\n\nlet entrada = {};\ntry { entrada = JSON.parse(readFileSync(0, 'utf8')); } catch { /* sin datos, se usa la carpeta donde empezó la sesión */ }\nconst raiz = raizDe(entrada.cwd);\nconst git = (...argumentos) => (spawnSync('git', argumentos, { cwd: raiz, encoding: 'utf8' }).stdout || '').trimEnd();\n\nconst abiertas = [];\nconst carpeta = join(raiz, CAMBIOS);\nfor (const cambio of existsSync(carpeta) ? readdirSync(carpeta) : []) {\n  const ruta = join(carpeta, cambio, TAREAS);\n  if (!existsSync(ruta)) continue;\n  for (const m of readFileSync(ruta, 'utf8').matchAll(/^\\s*- \\[ \\]\\s*(.+?)\\s*$/gm)) abiertas.push(`- ${cambio}: ${m[1]}`);\n}\n\nconst nota = join(raiz, NOTA);\nmkdirSync(dirname(nota), { recursive: true });\nwriteFileSync(nota, [\n  '# Punto de trabajo',\n  '',\n  'Lo anota un hook, no el agente. No dice si las pruebas pasan: ejecútalas antes de seguir.',\n  '',\n  `Anotado: ${new Date().toLocaleString('es-ES')}`,\n  `Rama: ${git('branch', '--show-current') || 'ninguna'}`,\n  `Último commit: ${git('log', '-1', '--format=%h %s') || 'ninguno'}`,\n  '',\n  'Ficheros sin guardar en un commit:',\n  git('status', '--short') || 'ninguno',\n  '',\n  'Tareas sin marcar:',\n  abiertas.join('\\n') || 'ninguna',\n  ''\n].join('\\n'));\n"
+      },
       "capacidades": [],
       "capacidadesPropuestas": [
         "CAP-0185",
         "CAP-0179"
       ],
       "aplicabilidad": {
-        "es": "Sin restricciones conocidas",
-        "en": "No known restrictions"
+        "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
+        "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
       },
       "relaciones": [],
       "relacionesInversas": [],
       "procedencia": {
         "fuente": "libro",
         "pagina": "464"
+      },
+      "origen": "libro",
+      "estado": "propuesta",
+      "adapta": null,
+      "desde": null
+    },
+    {
+      "id": "H-08",
+      "alias": [],
+      "tipo": "hook",
+      "papel": null,
+      "titulo": {
+        "es": "Vigilar la terminal",
+        "en": "Watch the terminal"
+      },
+      "descripcion": {
+        "es": "Antes de lanzar una orden de terminal, te pregunta si puede cambiar algo ratificado. Completa a H-02, que solo ve las ediciones. Si un script cambia un fichero ratificado sin que la orden lo nombre, no lo ve: compara también lo ratificado antes de cada commit.",
+        "en": "Before a terminal command runs, asks you if it could change something ratified. It completes H-02, which only sees edits. If a script changes a ratified file that the command does not name, it does not see it: also compare what is ratified before each commit."
+      },
+      "grupo": null,
+      "version": "1.0",
+      "huella": "sha256:36eb4ba89d2fcfcd40b0613bc8aa162c7ad6d0b473ef489e5347cb33bc154415",
+      "contenido": "{\n  \"evento\": \"PreToolUse\",\n  \"matcher\": \"Bash\",\n  \"orden\": \"node \\\"${CLAUDE_PROJECT_DIR}/.claude/hooks/vigilar-terminal.mjs\\\"\",\n  \"siFalla\": \"block\",\n  \"programa\": {\n    \"fichero\": \"vigilar-terminal.mjs\",\n    \"huella\": \"sha256:c742591fc8630f8f42e5ed4e97050a5a4ee83e8b2c799ca4e14cdccc3c85f514\"\n  }\n}\n",
+      "fichero": "artifacts/hooks/H-08/configuracion.json",
+      "versionAnterior": null,
+      "hook": {
+        "evento": "PreToolUse",
+        "matcher": "Bash",
+        "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/vigilar-terminal.mjs\"",
+        "siFalla": "block",
+        "programa": {
+          "fichero": "vigilar-terminal.mjs",
+          "huella": "sha256:c742591fc8630f8f42e5ed4e97050a5a4ee83e8b2c799ca4e14cdccc3c85f514"
+        }
+      },
+      "incompleto": false,
+      "programa": {
+        "fichero": "artifacts/hooks/H-08/vigilar-terminal.mjs",
+        "huella": "sha256:c742591fc8630f8f42e5ed4e97050a5a4ee83e8b2c799ca4e14cdccc3c85f514",
+        "contenido": "// .claude/hooks/vigilar-terminal.mjs\n// Antes de lanzar una orden de terminal, pide permiso si puede cambiar algo ratificado. Si no puede comprobarlo, bloquea.\n// Solo lee el texto de la orden: si un script cambia un fichero ratificado sin que la orden lo nombre, no lo ve.\n// Por eso hay que comparar además lo ratificado antes de cada commit o en la integración continua.\nimport { existsSync, readFileSync, realpathSync } from 'node:fs';\nimport { dirname, join, relative, sep } from 'node:path';\n\n// Las mismas rutas que en proteger-ratificado.mjs (H-02). Adáptalas a tu proyecto.\nconst PROTEGIDO = ['cases/', 'specs/', 'tests/dientes/', 'tests/dientes.yaml', 'docs/constitucion.md', '.claude/'];\nconst INVENTARIO = 'tests/dientes.yaml';\nconst ESPECIFICACIONES = 'specs';\nconst RATIFICADA = /^\\W*estado\\W+(ratificad|aprobad)[ao]\\b/im;\n\n// Órdenes que solo leen. Cualquier otra que nombre algo protegido pide permiso.\nconst SOLO_LEEN = /^(cat|less|more|head|tail|wc|ls|pwd|cd|pushd|popd|grep|rg|diff|cmp|stat|file|echo|printf|test|\\[|true|false|shasum|sha256sum|jq|od|xxd|sort|uniq|cut|tr|nl|du|basename|dirname)$/;\nconst GIT_SOLO_LEE = /^(status|diff|log|show|blame|ls-files|add|commit)$/;\n// Órdenes que cambian mucho de una vez sin nombrar los ficheros.\nconst GIT_TODO = /^(reset\\s.*--hard|clean|stash(?!\\s+(list|show))|(checkout|restore)\\s(.*\\s)?(\\.|\\*|:\\/)(\\s|$))/;\nconst CAMBIAN = /^(rm|mv|chmod|truncate|find|sed|perl)$/;\nconst TODO = /^(\\.|\\.\\.|\\/|\\*|\\*\\*|\\.\\/\\*?)$/;\n\nfunction bloquear(motivo) {\n  console.error('Orden bloqueada: ' + motivo);\n  process.exit(2);\n}\n\n// La carpeta del proyecto en la que se trabaja. Si el agente ha pasado a otra copia del repositorio (un worktree), es esa.\nfunction raizDe(desde) {\n  const inicio = realpathSync(process.env.CLAUDE_PROJECT_DIR || process.cwd());\n  for (let d = desde && existsSync(desde) ? realpathSync(desde) : inicio; ; d = dirname(d)) {\n    if (d === inicio || existsSync(join(d, '.git'))) return d;\n    if (d === dirname(d)) return inicio;\n  }\n}\n\ntry {\n  const entrada = JSON.parse(readFileSync(0, 'utf8'));\n  const orden = (entrada.tool_input || {}).command;\n  if (typeof orden !== 'string') bloquear('no se sabe qué orden se quiere lanzar.');\n  const raiz = raizDe(entrada.cwd);\n\n  const inventario = join(raiz, INVENTARIO);\n  const pruebas = existsSync(inventario)\n    ? [...readFileSync(inventario, 'utf8').matchAll(/^\\s*(?:-\\s*)?prueba:\\s*[\"']?([^\"'#\\r\\n]+?)[\"']?\\s*(?:#.*)?$/gm)].map((m) => m[1])\n    : [];\n  // «cases/» se busca también sin la barra final, para ver órdenes como «rm -r cases».\n  const rutas = [...PROTEGIDO, ...pruebas].map((r) => r.replace(/\\/$/, ''));\n\n  // Los borradores de especificación se pueden cambiar. Si no se sabe de qué fichero se trata, se pregunta.\n  function soloBorradores(texto) {\n    const nombradas = texto.match(/specs\\/?[^\\s\"';|&<>()]*/gi) || [];\n    return nombradas.length > 0 && nombradas.every((n) => /^specs\\/[\\w./-]+\\.\\w+$/i.test(n) && !n.includes('..')\n      && !(existsSync(join(raiz, n)) && RATIFICADA.test(readFileSync(join(raiz, n), 'utf8'))));\n  }\n  const nombra = (texto) => rutas.filter((r) => new RegExp('(^|[^\\\\w.-])' + r.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '(?![\\\\w-])', 'i').test(texto)\n    && !(r === ESPECIFICACIONES && soloBorradores(texto)));\n\n  // Una línea puede llevar varias órdenes. Las redirecciones a /dev/null y entre salidas (2>&1) no cambian nada.\n  const limpia = orden.replace(/\\d*>&\\d|&>\\s*\\/dev\\/null|\\d*>>?\\s*\\/dev\\/null/g, ' ');\n  const enRiesgo = new Set();\n  // Dentro de una carpeta protegida, cualquier orden que escriba cuenta: «cd cases && rm x» no la nombra al borrar.\n  const aqui = entrada.cwd && existsSync(entrada.cwd) ? relative(raiz, realpathSync(entrada.cwd)).split(sep).join('/') : '';\n  let dentro = nombra(aqui);\n  let bucle = [];\n  for (const trozo of limpia.split(/&&|\\|\\||[;|\\n&]|\\$\\(|`/)) {\n    // «do», «then» y otras palabras de la shell van delante de la orden de verdad.\n    const parte = trozo.trim().replace(/^[({\\s]+/, '').replace(/^((do|then|else|elif|if|while|until)\\s+)+/, '').replace(/^(\\w+=\\S*\\s+)+/, '');\n    if (!parte || parte === 'done' || parte === 'fi') continue;\n    const palabras = parte.split(/\\s+/);\n    const programa = palabras[0].split('/').pop();\n    if (programa === 'cd' || programa === 'pushd') { dentro = nombra(palabras.slice(1).join(' ')); continue; }\n    // Un bucle que recorre ficheros protegidos: lo que escriba dentro cuenta, aunque los nombre con una variable.\n    if (programa === 'for') { bucle = nombra(parte); continue; }\n    const lee = !/>|\\s(-o|--output)\\b/.test(parte)\n      && (programa === 'git' ? GIT_SOLO_LEE.test(palabras[1] || '')\n        : SOLO_LEEN.test(programa) || (programa === 'sed' && /\\s-n\\b/.test(parte) && !/\\s(-\\w*i|--in-place)/.test(parte)));\n    if (lee) continue;\n    [...nombra(parte), ...dentro, ...bucle].forEach((r) => enRiesgo.add(r));\n    const cambia = programa === 'git' ? GIT_TODO.test(palabras.slice(1).join(' '))\n      : CAMBIAN.test(programa) && palabras.slice(1).some((p) => TODO.test(p))\n        && !(programa === 'find' && !/\\s-(delete|exec|execdir|ok)\\b/.test(parte))\n        && !(/^(sed|perl)$/.test(programa) && !/\\s-\\w*i/.test(parte));\n    if (cambia) enRiesgo.add('todo el proyecto');\n  }\n\n  if (enRiesgo.size) {\n    console.log(JSON.stringify({ hookSpecificOutput: {\n      hookEventName: 'PreToolUse',\n      permissionDecision: 'ask',\n      permissionDecisionReason: `La orden puede cambiar ${[...enRiesgo].join(', ')}, donde hay algo protegido. Léela antes de aceptarla.`\n    } }));\n  }\n} catch (error) {\n  bloquear(error.message);\n}\n"
+      },
+      "capacidades": [],
+      "capacidadesPropuestas": [
+        "CAP-0168",
+        "CAP-0087"
+      ],
+      "aplicabilidad": {
+        "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente. Para que bloquee también cuando el programa no arranca, hace falta Claude Code 2.1.295 o posterior.",
+        "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent. For it to block as well when the program does not start, you need Claude Code 2.1.295 or later."
+      },
+      "relaciones": [
+        {
+          "tipo": "amplia",
+          "pieza": "H-02"
+        }
+      ],
+      "relacionesInversas": [],
+      "procedencia": {
+        "fuente": "catalogo"
       },
       "origen": "libro",
       "estado": "propuesta",

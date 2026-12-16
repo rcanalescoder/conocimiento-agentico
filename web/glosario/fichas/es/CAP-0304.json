@@ -1,0 +1,70 @@
+{
+  "id": "CAP-0304",
+  "definicion": "Un sensor es cualquier comprobación que mira lo que el agente ya ha hecho y le devuelve una señal con la que puede corregirse: el análisis estático, las pruebas, los registros o un segundo agente que revisa.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Dos clases de sensores",
+      "parrafos": [
+        "Un sensor computacional es un programa que aplica una comprobación escrita: un linter, una prueba automática, una regla que cuenta importaciones prohibidas. Suele ser rápido y da el mismo veredicto ante el mismo cambio, siempre que la prueba no dependa del azar o del ordenador donde corre. Un sensor inferencial es un modelo que juzga, y se usa para lo que pide criterio, aunque es más caro y puede dar respuestas distintas en dos lecturas. Birgitta Böckeler observa que los computacionales detectan con fiabilidad lo estructural, como el código duplicado, la complejidad, la cobertura que falta o las desviaciones de la arquitectura.",
+        "Ningún sensor de ninguna de las dos clases detecta con fiabilidad un diagnóstico equivocado o una instrucción mal entendida. Si nadie dijo con claridad qué se quería, no hay nada contra lo que el sensor pueda comparar el resultado."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dos sensores para un juego de romper ladrillos",
+      "parrafos": [
+        "En el juego, la lógica de la física no debe depender de la pantalla. Se escribe esa frontera como una regla que una herramienta revisa (dependency-cruiser en un proyecto de JavaScript, ArchUnit en uno de Java): ningún fichero de la carpeta de la física puede importar nada de la carpeta de la interfaz. La integración continua, que es el proceso automático que ejecuta las comprobaciones en cada cambio, cuenta cuántas importaciones prohibidas hay."
+      ],
+      "codigo": "Regla: ningún fichero de src/fisica/ importa nada de src/ui/\nImportaciones prohibidas: ==0==  →  la integración sigue\nImportaciones prohibidas: ==1==  →  la integración se detiene",
+      "despues": [
+        "Si el agente toma el atajo de hacer que la física lea directamente el lienzo de la pantalla, el contador sube a uno y el cambio se detiene aunque todas las pruebas de la multibola sigan en verde.",
+        "El segundo sensor vigila el rendimiento: con 200 bolas en pantalla, ningún fotograma puede tardar más de 16 milisegundos en una máquina de referencia. Mientras no se concreten la máquina, el navegador, la partida grabada y la forma de medir, ese umbral es solo un borrador. Cuando se fijan, la integración continua puede medirlo cada vez de la misma manera."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Cada sensor vigila solo lo que mide. El de las importaciones no ve una frontera que se salta con una variable global o con un módulo intermedio: para eso hace falta otra regla o una prueba específica."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Convierte una regla de arquitectura en una comprobación que cuente infracciones",
+      "texto": "Escribe qué módulos no pueden importar a cuáles y haz que la integración continua cuente las infracciones, de modo que con una sola el cambio no entre. Solo funciona si tienes configurada la integración continua y una herramienta que lea las importaciones; la petición no se encarga de ese montaje, así que pídelo antes si te falta.",
+      "pieza": "P-076"
+    },
+    {
+      "titulo": "Fija cómo se mide un umbral de rendimiento antes de exigirlo",
+      "texto": "Para cada requisito de rendimiento, concreta la carga, el entorno, la métrica y el umbral, y añade una prueba que falle si se supera. Si la máquina donde corre la comprobación no sirve de referencia, conviene saberlo antes de fiarse de la cifra.",
+      "pieza": "P-077"
+    },
+    {
+      "titulo": "Saca de las instrucciones lo que un sensor ya vigila",
+      "texto": "Si un linter o una prueba detecta en segundos una norma de estilo o de estructura, quítala del fichero de instrucciones del agente y deja que la vigile el código. El fichero queda más corto y centrado en lo que orienta el trabajo. Las reglas de negocio acordadas siguen necesitando sus pruebas."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0290",
+    "CAP-0298",
+    "CAP-0306",
+    "CAP-0276"
+  ],
+  "fuentes": [
+    {
+      "texto": "Böckeler, B. (2026a, 2 de abril). *Harness engineering for coding agent users*. martinfowler.com.",
+      "url": "https://martinfowler.com/articles/harness-engineering.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Böckeler, B. (2026b, 27 de mayo). *Maintainability sensors for coding agents*. martinfowler.com.",
+      "url": "https://martinfowler.com/articles/sensors-for-coding-agents.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Ford, N., Parsons, R. y Kua, P. (2017). *Building evolutionary architectures: Support constant change*. O’Reilly Media."
+    }
+  ],
+  "libro": "Capítulo 8, página 218."
+}

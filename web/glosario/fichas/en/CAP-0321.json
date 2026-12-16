@@ -1,0 +1,56 @@
+{
+  "id": "CAP-0321",
+  "definicion": "Code written quickly to explore an uncertain behaviour and thrown away before anything is merged into the product. It allows some improvisation, in exchange for not turning it into the basis of the project.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "Trying out how multiball feels in an afternoon",
+      "parrafos": [
+        "Before fixing the multiball rule, the team wants to see how it feels when the balls multiply on screen as a brick is broken. It asks the agent for a brick-breaking game in a single HTML file, with paddle, ball and bricks, and adjusts it as it watches. There is no specification and no tests, and none are needed: the question is whether the idea works, not how it will be properly built.",
+        "When the doubt is settled, the lessons are noted down (what worked, what was discarded, what odd cases came up) and the code is thrown away. The version that will evolve is built afterwards, with a specification and tests."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Where the boundary lies",
+      "parrafos": [
+        "This way of working, asking for successive adjustments while barely reading the code, is quick and good for exploring. The line you should not cross is merging that code as it stands. When the product has to evolve, you need to tell apart what was asked for from what the model assumed during generation, and in a prototype that difference is not recorded. Piskala, in his spec-driven development framework, leaves prototypes and small changes outside, and the author of the book agrees on the first and not on the second: in a product that already works with a specification, leaving small changes without one opens a gap through which the code starts to diverge."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "A prototype does not have to be a spike. The disposable spike is the variant with a marked branch, a short deadline and an explicit closure; the disposable prototype can be any quick experiment that is thrown away."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Say from the start that the code will be thrown away",
+      "texto": "Ask the agent to treat it as an experiment and write that in the name of the folder or the branch. That way nobody mistakes it later for the product's code."
+    },
+    {
+      "titulo": "Note what you learned before deleting",
+      "texto": "Keep what worked, what was discarded and which odd cases appeared. That is what does pass on to the specification; the code does not."
+    },
+    {
+      "titulo": "Go through the normal door when building the real version",
+      "texto": "When you know what you want, record the request, clear up the doubts and specify the change like any other, with its tests."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0327",
+    "CAP-0307",
+    "CAP-0312",
+    "CAP-0054"
+  ],
+  "fuentes": [
+    {
+      "texto": "Piskala, D. B. (2026). *Spec-driven development: From code to contract in the age of AI coding assistants* [Preprint].",
+      "url": "https://arxiv.org/abs/2602.00180",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Chapters 2 and 21, pages 29 and 355 (Spanish edition).",
+  "huella": "17badedfcad4ad7f"
+}

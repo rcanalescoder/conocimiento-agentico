@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0174",
+  "definicion": "A simple check is to ask the agent the same question about a rule on two different days. If, reading only the code, its answers do not match, it is worth checking whether the intention is documented and comparing both answers against that source.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What the difference shows",
+      "parrafos": [
+        "When we ask an agent to explain how something works, the explanation comes from what it reads in the code, and the code only says what it does, not what it was meant to do. If the intention is not written down, the agent has to infer it, and an inference can come out differently from one day to the next. That is why an answer that changes works as a warning: there may be an undocumented intention or a mistaken interpretation of the code.",
+        "The test also guards against a false sense of safety. A specification extracted from the code by reverse engineering only describes the observable behaviour, so it gives the impression that the system remembers why it is the way it is when in fact it does not know."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The bounce off the paddle",
+      "parrafos": [
+        "In the brick-breaking game the ball bounces off the paddle at an angle that depends on the point of impact. On Monday you ask the agent whether that angle is a decision to give the player control. It answers that it seems so. On Wednesday you repeat the question and it replies that it is just a formula with no particular intention.",
+        "Neither answer is a reliable source, because the code records the behaviour and does not say whether it was planned. The right way out is for a person to decide what was intended and write it down as a requirement or as a decision; from then on, questions are answered by citing the file."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Repeat the question before trusting an inherited rule",
+      "texto": "Ask the same question in two sessions and compare. If they differ, look for the current rule and decision and compare the answers against them. If the intention is not on record, raise the question with whoever is responsible."
+    },
+    {
+      "titulo": "Ask it to separate what has been checked from what has been inferred",
+      "texto": "When extracting a specification from existing code, ask the agent to distinguish what it has checked from what it assumes and to write what it does not know as a question. The proposal must not be presented as a ratified intention.",
+      "pieza": "P-001"
+    },
+    {
+      "titulo": "Record the answers in the specification",
+      "texto": "When someone resolves a doubt, have the answer written as a decision in the specification and copied, together with its question, into the note for the change. That way the next session does not have to guess it.",
+      "pieza": "P-050"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0189",
+    "CAP-0175",
+    "CAP-0161",
+    "CAP-0009"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 2, page 49 (Spanish edition).",
+  "huella": "09d4d1f33ba3ce52"
+}

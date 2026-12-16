@@ -1,0 +1,10 @@
+{
+  "evento": "PreToolUse",
+  "matcher": "Bash",
+  "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/vigilar-terminal.mjs\"",
+  "siFalla": "block",
+  "programa": {
+    "fichero": "vigilar-terminal.mjs",
+    "huella": "sha256:c742591fc8630f8f42e5ed4e97050a5a4ee83e8b2c799ca4e14cdccc3c85f514"
+  }
+}

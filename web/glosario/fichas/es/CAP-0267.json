@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0267",
+  "definicion": "Stryker (para JavaScript y TypeScript) y PIT (para Java) son herramientas de pruebas de mutación. Introducen cambios pequeños y deliberados en el código, llamados mutantes, y comprueban si las pruebas detectan alguno.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué comprueban",
+      "parrafos": [
+        "Una batería de pruebas puede estar en verde y, sin embargo, no vigilar una regla importante. La prueba de mutación lo averigua cambiando el código a propósito, por ejemplo una operación o un valor, y ejecutando las pruebas. Si alguna falla, el mutante queda detectado. Si todas pasan, el mutante sobrevive, y eso indica un cambio que la batería no distingue.",
+        "El resultado se resume en la puntuación de mutación, la proporción de mutantes detectados sobre los evaluables. Un porcentaje solo es comparable si se dice cómo se tratan los mutantes equivalentes (cambios que no modifican el comportamiento y que ninguna prueba puede detectar), los errores de ejecución y las exclusiones. Estas pruebas se usaron poco durante años porque eran lentas y producían muchos mutantes irrelevantes o equivalentes."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El tope de la multibola",
+      "parrafos": [
+        "La regla del juego dice que al romper un ladrillo x3 se triplican las bolas, con un máximo de 200, y el código la calcula con min(3 × n, 200). La herramienta genera un mutante que lo sustituye por min(2 × n, 200), y otro que elimina el tope.",
+        "Si todas las pruebas siguen en verde con alguno de ellos, la batería no distingue ese cambio en el código y conviene revisar qué caso falta. El agente puede entonces revisar el informe de supervivientes, indicar cuáles parecen equivalentes y proponer la prueba que detectaría los demás, con su entrada y su resultado esperado según la especificación."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Qué reparte el trabajo",
+      "parrafos": [
+        "La herramienta solo hace cambios de sintaxis, como sustituir un operador por otro. Los mutantes que salen de una regla de la especificación, por ejemplo aplicarla solo a una parte de los casos, los puede proponer un agente, pero hay que describirlos con fichero, línea y cambio para que un programa los aplique y ejecute la batería. El agente propone cuáles son equivalentes; descartarlos no debe quedar a su cuenta."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Revisa los mutantes supervivientes sin tocar nada",
+      "texto": "Pide que, sin modificar el código ni las pruebas, el agente clasifique cada superviviente como probable equivalente o hueco de las pruebas, con el motivo, y proponga la prueba que cubriría cada hueco. La propuesta queda en un fichero aparte y no se descarta ningún mutante por su cuenta.",
+      "pieza": "P-014"
+    },
+    {
+      "titulo": "Genera mutantes a partir de las reglas",
+      "texto": "Pide que lea las reglas ratificadas y el código, sin abrir las pruebas, y proponga uno o dos mutantes que imiten un error verosímil de cada regla. Que no los aplique ni ejecute la batería. Para ejecutarlos necesitarás un programa que lo haga con esa lista.",
+      "pieza": "P-015"
+    },
+    {
+      "titulo": "Haz a mano un mutante antes de fiarte de una prueba nueva",
+      "texto": "Cambia a mano en el código el valor que vigila una prueba recién escrita, por ejemplo sube en uno el límite, ejecútala y confirma que falla. Después deshaz el cambio. Es una versión manual de lo que hacen Stryker y PIT.",
+      "pieza": "P-071"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0298",
+    "CAP-0067",
+    "CAP-0272",
+    "CAP-0257"
+  ],
+  "fuentes": [
+    {
+      "texto": "DeMillo, R. A., Lipton, R. J. y Sayward, F. G. (1978). *Hints on test data selection: Help for the practicing programmer*. Computer, 11(4), 34–41.",
+      "url": "https://doi.org/10.1109/C-M.1978.218136",
+      "etiqueta": "IEEE Computer"
+    }
+  ],
+  "libro": "Capítulo 4, páginas 107, 108 y 109."
+}

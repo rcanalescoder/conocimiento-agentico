@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0177",
+  "definicion": "For a check that has to be repeated in exactly the same way every time, you ask the agent to write a script from a description of what it must watch for. Then you test the script with correct and faulty inputs to confirm that it accepts and rejects the expected cases.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Describe what is promised, test what is delivered",
+      "parrafos": [
+        "A script is a small program that runs commands or checks. Many rules of a project with agents can be watched this way: that every requirement has its card, that a test is not deleted, that a protected value does not change. The value of asking the agent for it is that you describe in words what it must check and it writes the code, without you having to master the scripting language.",
+        "What has to be added is the test of the script itself. A script that never fails is useless, because there is no way of knowing whether it checks anything. The first test is to give it a faulty input and watch it fail, and then give it a correct input and watch it pass. From there, you add one case for each thing it promises to check."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Validating the requirement cards",
+      "parrafos": [
+        "In the brick-breaking game, you want every requirement to have a card in the specs/ folder, with an identifier of the form FR-001 and a status of either proposed or ratified, and you want that identifier to appear in the cases in cases/. You describe this to the agent and ask for the script, validate-shape.sh. Before trusting it, you test it like this:",
+        "With a card that has no identifier, the script has to fail. With a valid card for FR-002 and its correct references, it has to pass. Then you add one case for each promise (status, identifier, references between files and format of the cases) and another with a header that cannot be parsed, to see what it does with a broken file."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "The script checks the form, not the substance. That a card has an identifier and a status does not mean the rule is the agreed one: for that, a person has to review it. And a script that is part of what decides whether a change gets in must be reviewed like any other code in the project."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Describe what the script must watch for before asking for it",
+      "texto": "Write in sentences which inputs it accepts, what it must reject and what message it has to give. The more concrete the description, the easier it will be afterwards to check that the script meets it."
+    },
+    {
+      "titulo": "Test the script with an input that makes it fail",
+      "texto": "Create a faulty case on purpose and confirm that the script stops. Then add one case for each thing it promises to check, and another with a file that cannot be read."
+    },
+    {
+      "titulo": "Run the check in continuous integration as well",
+      "texto": "If what the script watches must stop a change, have it also run in continuous integration on the commit you want to merge, so that the verdict does not depend on a local session. This only takes effect if continuous integration is configured and the main branch requires its result. The prompt also prepares a command that gathers all the tests, protects the approved files and checks that nothing is left unsaved in Git.",
+      "pieza": "P-043"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0038",
+    "CAP-0056",
+    "CAP-0041"
+  ],
+  "fuentes": [],
+  "libro": "Appendix C, page 483 (Spanish edition).",
+  "huella": "f677d142e341e633"
+}

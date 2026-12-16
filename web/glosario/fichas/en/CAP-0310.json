@@ -1,0 +1,65 @@
+{
+  "id": "CAP-0310",
+  "definicion": "An extreme variant of the method in which the specification, not the code, is what gets edited: to change the system you modify the source and rebuild the output. If someone edits the code by hand, the next rebuild either overwrites the edit or exposes it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What changes compared with maintaining code and specification",
+      "parrafos": [
+        "In the anchored specification both things are edited, and the specification prevails when they disagree. In specification as source (*spec-as-source*, in Böckeler's classification) the output is no longer edited: to change the system you touch the specification or the artefacts that serve as the source, and you rebuild. For this to work, the rebuild has to start from the authorised sources and process. Even so, the fact that the output matches the regenerated one does not show that the code keeps all the meaning of the specification."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Two ways of producing the output",
+      "parrafos": [
+        "A traditional generator transforms a structured source with fixed rules and, given the same input, returns the same code, like a compiler. An agent starts from a broader versioned package (the natural-language specification, the cases, the contracts, the decisions, the tests, the policies and the permitted context) and may return different code on each run. The first corresponds to rule-based source, which has its own entry, and the second to specification-governed regeneration. They can coexist in the same repository, each in the layers where it is useful."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "When a module takes the step",
+      "parrafos": [
+        "In the brick-breaking game, the scoring module is well bounded, its rules are stable and nobody needs to adjust it by hand. The team identifies which files come from the specification, checks that it can rebuild them repeatably, detects any manual edit and maintains tests that protect what is observed from outside. From then on, anyone who wants to change a detail of the points has to go through the specification.",
+        "By contrast, what happens when the last ball falls stays in the anchored specification, because its transitions and edge cases are not described in the chosen notation."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "The author of the book regards specification as source in its full sense as a goal to aim for but unachievable today in real projects: each regeneration consumes tokens, compute time and the attention of whoever reviews it, and agents do not always do exactly what they are asked. That is why he proposes applying it module by module and with fixed rules, not to the whole system."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Move to this regime one module at a time",
+      "texto": "Choose a bounded module and check three things: that you know which files come from the specification, that you can rebuild them identically in a clean environment, and that you have tests of the visible behaviour. If any is missing, the module remains anchored."
+    },
+    {
+      "titulo": "Forbid editing generated files by hand",
+      "texto": "Ask the agent not to touch the generated files and to propose any change in the source or in the generator. Since this is only an instruction, it is worth having continuous integration rebuild the output and fail if it differs from the stored one.",
+      "pieza": "P-133"
+    },
+    {
+      "titulo": "Compare the rebuild with what is stored",
+      "texto": "When the source or the generator changes, regenerate into a temporary folder and list which files differ from those in the repository before applying anything. The skill also lets you decide whether the change goes to the model, to the generator or is discarded.",
+      "pieza": "S-regenerar"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0309",
+    "CAP-0314",
+    "CAP-0313",
+    "CAP-0128"
+  ],
+  "fuentes": [
+    {
+      "texto": "Böckeler, B. (2025). *Understanding spec-driven development: Kiro, spec-kit, and Tessl*.",
+      "url": "https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html",
+      "etiqueta": "martinfowler.com"
+    }
+  ],
+  "libro": "Chapter 5, page 132, and chapter 7, page 174 (Spanish edition).",
+  "huella": "637399b3795a226e"
+}

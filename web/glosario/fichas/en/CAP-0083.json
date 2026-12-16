@@ -1,0 +1,86 @@
+{
+  "id": "CAP-0083",
+  "definicion": "The state of an operation against an external service whose response has been lost: it is not known whether it managed to produce its effect. It has to be recorded as such and checked to see what happened before repeating it, because repeating it blindly can duplicate the effect.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why retrying is not enough",
+      "parrafos": [
+        "When a command is sent to another system and the connection drops before the response arrives, there are several possibilities: that the command never arrived, that it arrived and was executed without the confirmation being received, or that it is still in progress. From the outside you cannot tell them apart. If you simply retry, in the second case the operation is done twice.",
+        "The way to reduce the risk is twofold. An operation is idempotent when repeating it has the same effect as doing it once, and for a retry to be safe the service that receives it must recognise the same reference and not apply it again. As long as that cannot be taken for granted, the effect is recorded as unknown and what happened is looked up."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A transfer order with no response",
+      "parrafos": [
+        "In a test of the bank, a transfer order is sent to the payment service simulator and the connection drops before the response arrives. The logbook keeps the order's reference. Before resending it, the simulator is queried: if it is already recorded, its result is retrieved and it is not sent again.",
+        "As long as it is not known for certain, the attempt stays pending. The table lists the three possible outcomes."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "What to do depending on what is found",
+      "columnas": [
+        "What is found out",
+        "State of the attempt",
+        "Decision"
+      ],
+      "filas": [
+        [
+          "The service reliably confirms that the order was not executed and is not in progress",
+          "No effect",
+          "A retry can be considered; for the same reference to prevent duplicates, the service must recognise it and guarantee that behaviour"
+        ],
+        [
+          "The order is recorded",
+          "Effect produced, response lost",
+          "The result is retrieved and the order is not resent"
+        ],
+        [
+          "It cannot be queried yet",
+          "Unknown effect",
+          "The attempt stays pending; it is not considered cancelled"
+        ]
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "A late response is not a second attempt",
+      "parrafos": [
+        "If the response to the first attempt arrives after the retry, it is treated as a duplicate and its effect is not applied again. The same goes for a result notification that arrives twice."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Record each external operation before launching it",
+      "texto": "Save its reference and its retry key outside the conversation, so that you can query it if the response is lost. Leave secrets and the model's private reasoning out of the record."
+    },
+    {
+      "titulo": "Check before repeating",
+      "texto": "When a session is cut off just after asking for something with effects, such as creating a commit, check the real state (the Git history, the service) before deciding. Ask the agent to do that and not to retry."
+    },
+    {
+      "titulo": "Define in the contract what happens when the service fails",
+      "texto": "Write the agreed response, a circuit breaker with a timeout and retry, and record each time it is triggered.",
+      "pieza": "P-034",
+      "aparte": "The prompt does not deal with unknown effects: it is for service failure. The query and the recognition of the same reference have to be requested separately."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0092",
+    "CAP-0117",
+    "CAP-0017",
+    "CAP-0023"
+  ],
+  "fuentes": [
+    {
+      "texto": "Fielding, R., Nottingham, M. and Reschke, J. (Eds.). (2022). *HTTP semantics* (RFC 9110). RFC Editor.",
+      "url": "https://doi.org/10.17487/RFC9110",
+      "etiqueta": "doi.org"
+    }
+  ],
+  "libro": "Chapter 18 and appendix B, pages 342, 428 and 436 (Spanish edition).",
+  "huella": "7b7fc4cea9847a02"
+}

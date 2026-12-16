@@ -1,0 +1,101 @@
+{
+  "id": "CAP-0276",
+  "subtitulo": "Agentic engineering",
+  "definicion": "When an agent writes code for the project, the programmers review the changes, decide which ones to take in and remain responsible for how the program works.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it is",
+      "parrafos": [
+        "In May 2026, Martin Fowler published a post that distinguishes agentic engineering from *vibe coding*. In both ways of working an agent writes the code, and it can be the same agent. What changes is the people's work. The table exaggerates the contrast to make it visible; in practice there are intermediate degrees:"
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "columnas": [
+        "",
+        "Vibe coding",
+        "Agentic engineering"
+      ],
+      "filas": [
+        [
+          "Who looks at the code",
+          "It is barely read: you try the application and ask for changes",
+          "The programmers read what the agent delivers and decide whether it goes in"
+        ],
+        [
+          "Who can do it",
+          "Also someone who cannot program",
+          "Someone who can judge what they receive"
+        ],
+        [
+          "What it is for",
+          "Exploring an idea or putting together a prototype",
+          "Programs that grow or go into production"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "One brief, from start to finish",
+      "parrafos": [
+        "In a brick-breaking game there is a rule: when an x3 brick is broken the balls triple, never going past 200. Someone points out that with 199 balls in play, more than 200 appear, and you give the agent the job of fixing it.",
+        "If it has access to the project and permission to run the tests, the agent looks for the code for that rule, writes a test that reproduces the failure, changes the code, runs the tests and, if any fail, tries again. That cycle of reading, editing, running and correcting is what lets it carry a whole task through without you writing a line.",
+        "Your part comes before and after. Before, you tell it what must change, what must keep working and how it will be checked. Afterwards, you read what it delivers and decide whether it is taken in."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Guides and sensors",
+      "parrafos": [
+        "Fowler calls guides the rules, specifications and examples that steer the agent, and sensors the checks that review its work, such as automated tests and style checks. When you delegate a change, a good part of your work consists of preparing both."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Request small changes and agree how they are checked",
+      "texto": "Before starting, make clear what must change and what must stay the same, and with which command it will be checked that it is done. The smaller the change, the easier it will be for you to review all of it.",
+      "pieza": "P-094"
+    },
+    {
+      "titulo": "Keep the project's rules in the repository",
+      "texto": "Keep in a short file what the product does, where the code and the tests are and what rules the agent must follow. Add what it cannot touch without consulting you, for example an already approved test.",
+      "pieza": "P-018",
+      "aparte": "If the project is new, the [starter prompt](#arranque) prepares all of this in a single step."
+    },
+    {
+      "titulo": "Review the change yourself before taking it in",
+      "texto": "Read the proposed changes in the code (the *diff*) and check that each one is related to the brief. Look at what the tests check and at the result of running them. If there is a part you cannot explain, ask before accepting it. If you cannot program and the application is going to have users, find someone who can, and show them the brief, the changes and the test results.",
+      "pieza": "P-054"
+    },
+    {
+      "titulo": "Make the check compulsory",
+      "texto": "Configure the tests to run on every pull request and protect the main branch so that it requires their result. With that protection switched on and no exceptions, the repository does not let a change in if the check fails or is still pending.",
+      "pieza": "P-068"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0307",
+    "CAP-0290",
+    "CAP-0284",
+    "CAP-0303"
+  ],
+  "fuentes": [
+    {
+      "texto": "Fowler, M. (2026). *Agentic engineering*.",
+      "url": "https://martinfowler.com/bliki/AgenticEngineering.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Fowler, M. (2026). *Vibe coding*.",
+      "url": "https://martinfowler.com/bliki/VibeCoding.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Kim, G. and Yegge, S. (2025). *Vibe coding*. IT Revolution Press."
+    }
+  ],
+  "libro": "Chapter 1, page 21 (Spanish edition).",
+  "huella": "d09c6a70d7083c7e"
+}

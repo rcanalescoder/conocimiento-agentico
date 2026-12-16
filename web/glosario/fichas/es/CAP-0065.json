@@ -1,0 +1,50 @@
+{
+  "id": "CAP-0065",
+  "definicion": "Comprobar la aplicación jugándola o usándola como lo haría una persona, con un agente que maneje un navegador. Descubre fallos de uso que las pruebas automáticas, escritas desde las reglas, no recogen.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Lo que ve quien usa la aplicación",
+      "parrafos": [
+        "Las pruebas automáticas comprueban lo que alguien pensó en comprobar. Si nadie escribió un caso para cierto gesto del jugador, ninguna prueba lo vigilará. Un agente con acceso a un navegador puede arrancar la aplicación, jugar una partida, probar combinaciones raras y contar lo que ha visto. Esa exploración no sustituye a las pruebas, porque no se puede repetir igual ni es barata, pero encuentra cosas que ellas no ven.",
+        "En Claude Code hay skills, es decir, procedimientos que el agente puede seguir, incluidas con ese fin. Una de ellas arranca el juego y lo prueba como lo haría una persona, y otra lo construye y lo ejecuta para comprobar que el cambio hace lo que debe. Sus nombres y su funcionamiento pueden cambiar, así que conviene mirar la documentación vigente."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un toque rápido de la barra espaciadora",
+      "parrafos": [
+        "En una prueba con el proyecto del juego de romper ladrillos, las 44 pruebas pasaban en verde y el linter no daba errores. Se lanzó además una sesión en la que el agente jugó con un navegador sin ventana. Encontró un fallo que ninguna de las 44 pruebas veía: un toque rápido de la barra espaciadora no sacaba la bola. Se confirmó a mano.",
+        "El agente explicó el fallo sin arreglarlo, y así debe ser. Corregirlo es una petición nueva que decide el desarrollador, con su prueba. La segunda skill, la de verificación, tardó más de ocho minutos, ganó una partida con un bot y dijo qué no había podido ver: más de tres bolas a la vez en pantalla."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Que el agente no haya visto un fallo no prueba que no exista, y lo que descubra jugando solo protege el proyecto cuando se convierte en una prueba que se repita."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide una partida y un informe, sin arreglos",
+      "texto": "Después de un cambio, pide al agente que use la aplicación como una persona, con casos normales, valores intermedios y límites, y que cuente qué ha visto y qué no ha podido comprobar. Que no corrija nada."
+    },
+    {
+      "titulo": "Confirma el fallo a mano",
+      "texto": "Antes de encargar el arreglo, reproduce el fallo tú. Así sabes que no es una interpretación equivocada del agente."
+    },
+    {
+      "titulo": "Deja a la vista lo que ninguna prueba cubre",
+      "texto": "Antes de pedir la integración, pide una lista de lo que el cambio afecta y ninguna prueba comprueba, como el aspecto de la pantalla, con una captura o una grabación corta para quien revise.",
+      "pieza": "P-081"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0054",
+    "CAP-0066",
+    "CAP-0032"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 4, páginas 89 y 90; capítulo 10, página 248."
+}

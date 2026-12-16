@@ -1,0 +1,109 @@
+{
+  "id": "CAP-0132",
+  "definicion": "It is a numbered list of 38 steps of use of an SDD application, from USO-01 to USO-38, running from installing it to delivering the work. It serves as a basis for designing the application and, later, for checking which steps it covers.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it is and why it is numbered",
+      "parrafos": [
+        "The walkthrough describes, step by step, what a person will do and what the application will have to do at each moment. The USO-nn identifiers make it possible to cite a step from a requirement and to link it with the views, files and operations that get designed. Once there is an implementation, they will serve to record which steps are covered and checked and which are still pending.",
+        "The steps are grouped into nine phases, which follow the natural order of working on a project:"
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "The phases of the walkthrough",
+      "columnas": [
+        "Phase",
+        "Steps",
+        "What it settles"
+      ],
+      "filas": [
+        [
+          "1. Install the application",
+          "USO-01 to USO-03",
+          "A single package, a check of what it needs, and the separation between installing and preparing a project"
+        ],
+        [
+          "2. Start and return to work",
+          "USO-04 to USO-06",
+          "An interface of its own over the repository's files, and picking a session back up without rereading the conversation"
+        ],
+        [
+          "3. Define a new project",
+          "USO-07 to USO-10",
+          "Choose a folder or repository and write the purpose in one's own words"
+        ],
+        [
+          "4. Define the architecture",
+          "USO-11 to USO-14",
+          "Propose a technology base with alternatives and ratify it"
+        ],
+        [
+          "5. Define the way of working",
+          "USO-15 to USO-17",
+          "Guided or automatic mode, rigour according to risk, and spending limits"
+        ],
+        [
+          "6. Use skills and commands",
+          "USO-18 to USO-21",
+          "Show where each mechanism of the agent's environment comes from and bring in skills in a controlled way"
+        ],
+        [
+          "7. Define the intent and commission the change",
+          "USO-22 to USO-27",
+          "State the intent, analyse it and ratify"
+        ],
+        [
+          "8. See the project on screen",
+          "USO-28 to USO-31",
+          "Navigate from the intent to the tests and the evidence"
+        ],
+        [
+          "9. Validate, merge and deliver",
+          "USO-32 to USO-38",
+          "Tests, review, merge and delivery"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Two steps and a requirement that refers to them",
+      "parrafos": [
+        "For example, USO-25 describes how the application would record the version of a change approved by a person and would warn if a later change invalidated that approval. USO-17 provides for setting limits on consumption, time and attempts in advance.",
+        "Requirements cite the step they come from. The one that asks the application to talk to the agent through a capability contract refers to USO-05, and the one that asks to check what actually got executed before retrying an operation after an interruption refers to USO-38."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "It is a design, not a product",
+      "parrafos": [
+        "The walkthrough is the specification of an application that is planned to be built, not the description of one that exists. Anyone who does not intend to build one can use the same method with the shortcomings of their own project: write each one as a requirement with a priority and run a small pilot to see whether it is worth solving."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write your project's walkthrough as numbered steps",
+      "texto": "Describe what the person does and what the system must do at each step, from start to finish. Give each step an identifier so that it can be cited."
+    },
+    {
+      "titulo": "Cite the step from each requirement",
+      "texto": "Write each requirement with the step it comes from and with the check that will say whether it is met. The prompt helps to pin down terms without a measure, such as “fast”, but the link to the step and the check have to be asked for separately.",
+      "pieza": "P-025"
+    },
+    {
+      "titulo": "Keep count of what is covered",
+      "texto": "Note which steps are implemented and checked and which are still pending, so you can see progress without rereading everything."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0243",
+    "CAP-0146",
+    "CAP-0208",
+    "CAP-0302"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 20 and appendix B, pages 350, 351 and 419 (Spanish edition).",
+  "huella": "7d4fbc17cde5f529"
+}

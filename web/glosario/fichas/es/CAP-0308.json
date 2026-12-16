@@ -1,0 +1,58 @@
+{
+  "id": "CAP-0308",
+  "definicion": "Enfoque que describe el sistema con modelos (dibujos o ficheros estructurados de clases, estados y reglas) y genera de ellos parte del código con un programa. Compensa donde las reglas son estables y se repiten, como una tabla de tarifas, y estorba cuando solo hay una versión pequeña que escribir.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dos versiones del juego con una sola regla",
+      "parrafos": [
+        "Un equipo tiene el juego de romper ladrillos en el navegador y le piden una versión de escritorio. Además de adaptar los gráficos, el equipo tiene que conservar las reglas. Si al trasladar la multibola una versión multiplica todas las bolas activas y la otra solo la que golpea el ladrillo, cada juego se comportará de forma distinta.",
+        "La arquitectura dirigida por modelos (MDA, por *Model Driven Architecture*) propone escribir esa regla una sola vez, en un modelo que no mencione ninguna tecnología, y obtener de él las dos versiones. El modelo recoge las clases (partida, nivel, pala, bola, ladrillo), los estados de la partida y la regla de que cada bola pasa a ser tres sin superar 200. Después, un generador adapta ese modelo a cada plataforma y escribe la parte repetitiva del código. Si la regla cambia, se corrige el modelo y se vuelve a generar en las dos versiones."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué modelos distingue y qué genera",
+      "parrafos": [
+        "MDA, propuesta del Object Management Group (OMG) a principios de los años 2000, separa tres niveles según cuánta tecnología contienen. El modelo independiente de la computación describe lo que se espera del sistema con el vocabulario de quien lo usa. El modelo independiente de la plataforma añade el diseño (clases, relaciones, estados) sin elegir tecnología. Por último, hay un modelo para cada plataforma concreta, del que sale el código. La ficha de CIM, PIM y PSM los explica con detalle.",
+        "Una herramienta de este tipo suele ser un editor para dibujar los modelos más un conjunto de transformaciones y plantillas preparadas para una arquitectura determinada. Con ellas escribe las clases del dominio, el acceso a la base de datos o la máquina de estados, y deja huecos para lo que el modelo no describe. El rebote de la bola o la forma de pintar un ladrillo se escriben a mano en los lugares que el generador respeta."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Montar el generador puede costar más que escribir la función. Con una sola versión del juego, escribir la regla de la multibola y sus pruebas suele llevar menos tiempo que preparar el modelo y su generador. El coste empieza a compensar con lógica más compleja, varias plataformas o muchas piezas con la misma forma, como el cálculo de comisiones de un banco. El autor sostiene, como interpretación suya, que MDA se adoptó poco porque las herramientas eran pesadas y caras, cada fabricante guardaba los modelos a su manera y el modelo dejaba de reflejar el código en cuanto este se corregía a mano."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Separa lo que cabe en el modelo de lo que se escribe aparte",
+      "texto": "Antes de generar nada, pide al agente que clasifique la funcionalidad: qué parte son datos y restricciones que el modelo puede expresar y qué parte es comportamiento, como un cálculo con límites, que habrá que programar y probar por separado. Por ejemplo, habrá que comprobar si el modelo elegido puede expresar la regla de las 200 bolas o si esa parte se debe programar aparte.",
+      "pieza": "P-131"
+    },
+    {
+      "titulo": "Corrige el modelo, no el código generado",
+      "texto": "Si hay que cambiar algo en lo generado, la petición pide proponerlo en el modelo o en el generador y volver a generar. Esa petición es solo una instrucción para el agente: para que no pueda saltársela hace falta además una comprobación en la integración continua que compare lo generado con lo que produce el modelo.",
+      "pieza": "P-133"
+    },
+    {
+      "titulo": "Calcula si compensa antes de montar el generador",
+      "texto": "Cuenta cuántas plataformas o piezas parecidas tienes y cuántas veces cambiará la regla. Si es una sola versión y una regla estable, escribir la función y sus pruebas suele bastar. Los generadores que ya usas sin llamarlos así, como el que crea el código de un cliente a partir de un contrato OpenAPI, son un buen indicio de dónde sí compensa."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0279",
+    "CAP-0314",
+    "CAP-0317",
+    "CAP-0328"
+  ],
+  "fuentes": [
+    {
+      "texto": "OMG (Object Management Group) (2014). *MDA guide revision 2.0*.",
+      "url": "https://www.omg.org/mda/",
+      "etiqueta": "OMG"
+    }
+  ],
+  "libro": "Capítulo 5, páginas 125 y 130; capítulo 21, página 356."
+}

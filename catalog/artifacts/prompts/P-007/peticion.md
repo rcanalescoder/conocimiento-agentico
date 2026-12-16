@@ -1,1 +1,1 @@
-Sigue la guía de pruebas: una cosa por prueba, comprobada a través del comportamiento visible y con valores esperados sacados de la especificación, nunca de ejecutar el código.
+Una cosa por prueba, comprobada a través del comportamiento visible y con los valores esperados sacados de la especificación, nunca de ejecutar el código. Si el proyecto tiene una guía de pruebas, síguela. La excepción son las pruebas de caracterización, que guardan lo que el código hace hoy y se marcan como tales.

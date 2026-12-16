@@ -1,0 +1,62 @@
+{
+  "id": "CAP-0323",
+  "definicion": "Cuando todas las tareas de un lote están hechas, volver a derivar la lista de tareas desde la especificación aprobada, mirando el código y las pruebas actuales, en una sesión limpia. Si la lista sale vacía, esa revisión no ha encontrado tareas pendientes; todavía hay que revisar la trazabilidad y las pruebas.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Para qué sirve",
+      "parrafos": [
+        "Las tareas se derivan de la especificación antes de escribir código. Al terminarlas, nada asegura que el conjunto cubra todo lo acordado: una tarea mal cortada, una rama olvidada o un requisito que se quedó fuera pasan desapercibidos porque el tablero está vacío. Volver a pedir la derivación, ahora con el código ya escrito delante, convierte la pregunta en una comprobación: si la lista sale vacía, se revisa la trazabilidad entre requisitos, código y pruebas; si aparecen posibles huecos, se estudian antes de cerrar el lote."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La multibola cuando ya hay 200 bolas",
+      "parrafos": [
+        "Un agente termina las tareas de la multibola. Todas están marcadas como hechas y las pruebas pasan. En una sesión limpia se le pide derivar de nuevo las tareas desde los requisitos aprobados mirando el código actual. La lista sale con una tarea pendiente: ninguna prueba cubre qué ocurre cuando llega una multibola y ya hay 200 bolas en juego.",
+        "Se devuelve ese hueco antes de cerrar. Si la lista hubiera salido vacía, se pide una tabla de trazabilidad con cada requisito, el código que lo implementa y la prueba que lo cubre. Es un caso ilustrativo; la regla de las 200 bolas sí es la del juego."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Una lista vacía significa que esta revisión no ha encontrado nada sin cubrir, no que el sistema sea correcto. Tampoco sustituye a las pruebas ni a la revisión de una persona."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Cierra el lote con una derivación nueva",
+      "texto": "Cuando todo esté marcado como hecho, abre una sesión limpia y pide una lista de tareas desde la especificación aprobada, con el código y las pruebas actuales delante. Si queda algo, vuelve a trabajar antes de cerrar."
+    },
+    {
+      "titulo": "Compara lo hecho con lo acordado",
+      "texto": "La petición pide cruzar la implementación con los cambios aprobados y las tareas: qué requisitos no tienen código ni prueba y qué código no responde a ninguno, sin corregir nada.",
+      "pieza": "P-120"
+    },
+    {
+      "titulo": "Usa la skill cuando las tareas estén cerradas",
+      "texto": "La skill revisa primero la forma (identificadores, escenarios, requisitos anotados en cada tarea) y luego cruza lo hecho con lo pedido. No se usa mientras queden tareas abiertas.",
+      "pieza": "S-contrastar"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0042",
+    "CAP-0319",
+    "CAP-0060",
+    "CAP-0013"
+  ],
+  "fuentes": [
+    {
+      "texto": "ZenWave 360 (s. f.). *Two Loops: Model-driven development with agents*. ZenWave 360 Docs.",
+      "url": "https://www.zenwave360.io/docs/ai-assisted-model-driven-development/",
+      "etiqueta": "zenwave360.io"
+    },
+    {
+      "texto": "García Sainz-Aja, I. (2026). *Spec-driven development Two Loops: Agentic away from keyboard loop*.",
+      "url": "https://ivangsa.com/articles/sdd-two-loops-agentic-away-from-keyboard-loop/",
+      "etiqueta": "ivangsa.com"
+    }
+  ],
+  "libro": "Página 357."
+}

@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0277",
+  "definicion": "Un agregado es un grupo de objetos que comparten unas reglas y que solo se modifican a través de uno de ellos, la raíz. Así hay un único sitio que comprueba que las reglas se siguen cumpliendo después de cada cambio.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "El problema que resuelve",
+      "parrafos": [
+        "Si dos bolas golpean el mismo ladrillo en el mismo fotograma, hay dos pasos que tienen que ocurrir juntos: quitar el ladrillo del tablero y sumar sus puntos. Ya se ha acordado que un ladrillo puntúa una sola vez. Si el programa quita el ladrillo y se interrumpe antes de apuntar el premio, la partida queda descuadrada. Si cada bola procesa el impacto por su cuenta, los puntos se cobran dos veces."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La partida como raíz",
+      "parrafos": [
+        "La solución del diseño guiado por el dominio (DDD) es marcar una frontera de consistencia, es decir, decidir qué objetos tienen que estar de acuerdo entre sí en cada momento, y obligar a que todo cambio pase por uno solo de ellos. En el juego, esa raíz sería la partida. Las bolas no borran ladrillos ni suman puntos por su cuenta: avisan del impacto y la partida lo resuelve en un único paso.",
+        "Con bola-1 y bola-3 golpeando el mismo ladrillo, la partida resuelve el primer impacto de una vez, quitando el ladrillo y sumando sus puntos, y el segundo ya no encuentra nada que puntuar. Para que sea así, el código tiene que hacer los dos pasos como uno solo y atender los impactos de uno en uno; tener una raíz da el sitio donde hacerlo, pero no lo hace por sí solo. El esquema siguiente lo muestra con un ladrillo de ejemplo (L17)."
+      ],
+      "codigo": "impacto(bola-1, ladrillo-L17)  →  partida: quita L17 y suma ==50== puntos\nimpacto(bola-3, ladrillo-L17)  →  partida: L17 ya no está, ==0== puntos"
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "En un juego pequeño no hace falta modelarlo todo desde el principio. Se puede empezar por la bola, el ladrillo y la partida, y crear un agregado cuando un fallo concreto, como la doble puntuación, lo pida. Mantener el modelo también lleva tiempo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide un agregado solo cuando un fallo o un requisito lo justifique",
+      "texto": "Al encargar el modelo del dominio, pide que agrupe en un agregado lo que comparta una misma regla, que nombre su raíz y que escriba la regla que protege. La petición ya indica que no se añadan agregados sin un requisito o un fallo que los justifique. Menciona los ficheros docs/glosario.md y docs/modelo-dominio.md: si no existen, créalos o quita esas referencias.",
+      "pieza": "P-010"
+    },
+    {
+      "titulo": "Antes del código, escribe la regla que la raíz tiene que proteger",
+      "texto": "Una frase como «un ladrillo puntúa una sola vez, aunque lo golpeen varias bolas a la vez» ya basta para que el agente sepa qué no puede repartirse entre varios objetos. Deja esa frase en la especificación, junto al requisito."
+    },
+    {
+      "titulo": "Prepara el caso de dos impactos a la vez",
+      "texto": "Pide una tabla de casos límite que incluya dos bolas golpeando el mismo ladrillo en el mismo fotograma, con el resultado esperado, y confirma tú los que sean dudosos antes de que se escriban las pruebas.",
+      "pieza": "P-029"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0285",
+    "CAP-0294",
+    "CAP-0300",
+    "CAP-0298"
+  ],
+  "fuentes": [
+    {
+      "texto": "Evans, E. (2003). *Domain-driven design: Tackling complexity in the heart of software*. Addison-Wesley."
+    },
+    {
+      "texto": "Vernon, V. (2013). *Implementing domain-driven design*. Addison-Wesley."
+    }
+  ],
+  "libro": "Capítulo 3, página 74."
+}

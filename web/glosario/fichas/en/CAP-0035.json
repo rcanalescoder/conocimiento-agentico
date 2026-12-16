@@ -1,0 +1,78 @@
+{
+  "id": "CAP-0035",
+  "definicion": "An ephemeral database is a real database that is created to run the tests and discarded afterwards, for example by means of a container. Another way of isolating some tests is to roll back their transactions at the end. It is useful for testing what an in-memory double does not reproduce: real concurrency and the state that stays stored.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What an in-memory double leaves unseen",
+      "parrafos": [
+        "To keep tests fast, the code that stores data is usually replaced by a double: a simple version that acts as a database without touching disk or network. An accounts repository that keeps balances in a dictionary is enough to check the logic of a transfer. What it lacks is the way the real database resolves two operations that arrive at the same time, or what stays stored from one operation to the next.",
+        "An ephemeral database adds that part. It is started clean for the test, filled with some starting data and destroyed afterwards, so that each run begins the same way and does not depend on what another one left behind. A container is an isolated environment that is easy to create and destroy, which is why it is often used for this; transactions that are rolled back when the test ends can also be enough."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "What each option covers",
+      "columnas": [
+        "",
+        "What it is useful for",
+        "What it leaves unchecked"
+      ],
+      "filas": [
+        [
+          "In-memory double",
+          "Testing business logic quickly and without depending on anything external",
+          "Real concurrency and persistent state"
+        ],
+        [
+          "Ephemeral database",
+          "Testing behaviour with a real database that is born and dies with the test",
+          "A third-party service that is not started alongside the database"
+        ],
+        [
+          "Shared database",
+          "Avoided in integration tests",
+          "Repeatable results, because they depend on what another run left behind"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Two transfers at once on the same account",
+      "parrafos": [
+        "An account has €1,000 and two orders of €800 arrive at the same time. The rule says only one can be accepted. With the in-memory double, the test runs the orders one after the other and the result comes out right, because they never overlap.",
+        "With an ephemeral database, the test creates a real, empty database, saves the account in it with its €1,000 and launches the two orders at the same time. It then queries how many entries were saved and what the balance is. If the program lets both through, the test shows it. When it finishes the database is deleted and the next run starts from zero."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Leave one test with real components for each rule tested with doubles",
+      "texto": "Ask the agent to write, alongside the tests with doubles, at least one that uses the real components of that rule. That test is the one that checks what the double takes for granted.",
+      "pieza": "S-escribir-pruebas"
+    },
+    {
+      "titulo": "Include the simultaneous operation among the cases",
+      "texto": "When you prepare the cases for a rule that touches a shared resource, such as an account balance, add two simultaneous operations on the same data. Check whether that case applies and add it to the table before writing the tests.",
+      "pieza": "S-casos-limite"
+    },
+    {
+      "titulo": "Decide in the testing guide where a double is enough",
+      "texto": "Note what is replaced (time, randomness, the network, the disk, drawing on screen) and what is tested with the real code and database. The prompt also asks for each test to check one thing only through visible behaviour and to take its expected result from the specification.",
+      "pieza": "P-007"
+    },
+    {
+      "titulo": "Check that you can really start the database",
+      "texto": "An ephemeral database requires the project to know how to create it from the migrations and some sample data, and normally a container engine to be installed. Ask the agent to get it working and show you the run before you rely on it in continuous integration."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0048",
+    "CAP-0045",
+    "CAP-0053",
+    "CAP-0057"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 3, page 77; chapter 4, page 106 (Spanish edition).",
+  "huella": "bb0d67feff8bc272"
+}

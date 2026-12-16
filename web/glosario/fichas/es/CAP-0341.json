@@ -1,0 +1,86 @@
+{
+  "id": "CAP-0341",
+  "definicion": "Con Obsidian conviene empezar por lo que incluye de serie y añadir un plugin de la comunidad solo cuando resuelva una dificultad concreta y compense el esfuerzo de mantenerlo.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Primero lo que viene incluido",
+      "parrafos": [
+        "Obsidian trae plantillas, búsqueda, enlaces, propiedades y la vista Bases. Un plugin de la comunidad añade capacidades, pero también es código de terceros que se ejecuta dentro del vault y que alguien tiene que mantener. Por eso se pide añadirlo cuando haya una necesidad que lo justifique y se pueda comprobar que el tiempo que ahorra supera el de configurarlo y revisarlo."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Primera opción y ampliación",
+      "columnas": [
+        "Necesidad",
+        "Primera opción",
+        "Ampliación"
+      ],
+      "filas": [
+        [
+          "Repetir la estructura de una nota",
+          "Plantillas incluidas",
+          "Templater, si hace falta lógica o datos calculados"
+        ],
+        [
+          "Reunir notas por propiedades",
+          "Búsqueda o Bases",
+          "Dataview, para consultas que necesiten su lenguaje"
+        ],
+        [
+          "Registrar capturas repetidas",
+          "Una nota o plantilla sencilla",
+          "QuickAdd, para una secuencia recurrente"
+        ],
+        [
+          "Usar Git desde el editor",
+          "La terminal u otra interfaz",
+          "Obsidian Git, plugin de la comunidad"
+        ],
+        [
+          "Guardar una lectura web",
+          "Un enlace y una nota propia",
+          "Web Clipper, extensión oficial"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un listado de requisitos pendientes",
+      "parrafos": [
+        "Un equipo quiere ver en una tabla los requisitos sin prueba. Prueba primero con Bases, que consulta propiedades de las notas, y le basta para localizar los requisitos que no tienen registrada una referencia a una prueba. Si más adelante necesitara una consulta escrita en el lenguaje de Dataview, valoraría ese plugin. Antes de instalarlo, el equipo decidiría si lo aprueba, ya que cada plugin ejecuta código."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Haz la primera prueba con lo incluido",
+      "texto": "Plantea una pregunta real del proyecto y resuélvela solo con notas, búsqueda y enlaces. Si funciona, no necesitas más."
+    },
+    {
+      "titulo": "Aprueba los plugins en equipo",
+      "texto": "Acordad una lista de plugins permitidos y revisad el código antes de añadir uno nuevo. Es lo mismo que haríais con una dependencia externa.",
+      "pieza": "P-059",
+      "aparte": "La petición habla de skills y servidores MCP de terceros; la misma revisión vale para un plugin."
+    },
+    {
+      "titulo": "Consulta la documentación oficial",
+      "texto": "Los plugins y sus opciones cambian. Antes de depender de uno, mira su documentación actual y la de Obsidian."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0348",
+    "CAP-0333",
+    "CAP-0246",
+    "CAP-0336"
+  ],
+  "fuentes": [
+    {
+      "texto": "Obsidian (s. f.). Obsidian Help.",
+      "url": "https://obsidian.md/help/",
+      "etiqueta": "Obsidian Help"
+    }
+  ],
+  "libro": "Capítulo 17, página 329."
+}

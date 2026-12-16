@@ -26,7 +26,7 @@
   const MARGEN = 0.36, SEPARA = 0.8, CALLE = 3.5, HUNDIDO = 0.9, LADO = 0.74, PISO = 2.3;
   const GRIS = { losa: '#c5cfdf', hueco: '#c3ccda', apagado: '#e4e8ef', borde: '#bfc9d8', suelo: '#ffffff', sueloOficio: '#eef1f6' };
   // tiempos del desmontaje, en milisegundos del reloj
-  const T = { paso: 80, vuelo: 700, P: 1800, pasoP: 4, S: 2600, pasoS: 12, H: 3200, pasoH: 45, sube: 440, hoja: 3750, hilos: 3950, pasoHilo: 24, hilo: 380 };
+  const T = { paso: 80, vuelo: 700, P: 1800, pasoP: 4, S: 2600, pasoS: 12, H: 3200, pasoH: 45, sube: 440, hoja: 3750, hilos: 3950, pasoHilo: 24, hilo: 380, estela: 520, pasoHilo2: 70, valla: 520 };
 
   function hexRgb(h) { const n = parseInt(h.slice(1), 16); return [n >> 16 & 255, n >> 8 & 255, n & 255]; }
   function mezcla(h, con, t) {
@@ -176,16 +176,54 @@
     function pliego(cx, cz, y, hw, hd, color, o) {
       // la petición de arranque: una hoja grande, clara, con su borde verde y sus renglones
       o = o || {};
-      const r = caja(cx - hw, cz - hd, cx + hw, cz + hd, y, y + 0.14, color, { tapa: o.resalta ? '#dff1e5' : '#f2faf4', lateral: s => oscuro(color, s * 0.7), trazo: color, grosor: 1.5 });
+      const r = caja(cx - hw, cz - hd, cx + hw, cz + hd, y, y + 0.14, color, { tapa: o.resalta ? (o.tapaResalta || '#dff1e5') : (o.tapa || '#f2faf4'), lateral: s => oscuro(color, s * 0.7), trazo: color, grosor: 1.5 });
       const filas = o.filas || 6;
       for (let i = 0; i < filas; i++) {
         const z = cz - hd * 0.66 + (hd * 1.32) * i / (filas - 1);
         const largo = i === filas - 1 ? 0.48 : i % 3 === 1 ? 0.9 : 1;
-        linea(proyecta(cx - hw * 0.82, y + 0.145, z), proyecta(cx - hw * 0.82 + hw * 1.64 * largo, y + 0.145, z), alfa(color, 0.6), Math.max(1, cam.k * 0.07));
+        linea(proyecta(cx - hw * 0.82, y + 0.145, z), proyecta(cx - hw * 0.82 + hw * 1.64 * largo, y + 0.145, z), alfa(o.tintaDos > 0.3 && i % 2 ? o.colorReja : color, 0.65), Math.max(1, cam.k * 0.07));
+      }
+      if (o.barrotes > 0.01) {
+        // la reja que rodea la hoja. Los paños, de atrás adelante.
+        const cr = o.colorReja || color, sube = 0.7 * o.barrotes, yy = y + 0.14, g = Math.max(1, cam.k * 0.055);
+        const esq = [[cx - hw, cz - hd], [cx + hw, cz - hd], [cx + hw, cz + hd], [cx - hw, cz + hd]];
+        const panos = esq.map((a, i) => { const b = esq[(i + 1) % 4]; return { a, b, z: proyecta((a[0] + b[0]) / 2, yy, (a[1] + b[1]) / 2)[2] }; }).sort((p, q) => p.z - q.z);
+        for (const l of panos) {
+          const n = Math.max(2, Math.round(Math.hypot(l.b[0] - l.a[0], l.b[1] - l.a[1]) / 0.6));
+          for (let i = 0; i <= n; i++) {
+            const x = lerp(l.a[0], l.b[0], i / n), z = lerp(l.a[1], l.b[1], i / n);
+            linea(proyecta(x, yy, z), proyecta(x, yy + sube, z), cr, i === 0 || i === n ? g * 1.7 : g);
+          }
+          linea(proyecta(l.a[0], yy + sube, l.a[1]), proyecta(l.b[0], yy + sube, l.b[1]), cr, g * 1.6);
+        }
       }
       return r;
     }
-    return { proyecta, poligono, caja, linea, rombo, pieza, marca, pliego };
+    function valla(cx, cz, y, r, sube, color, a, o) {
+      // una valla alrededor de una losa: cuatro postes, un pasamanos y sus barrotes. «Abierta» (a trazos) cuando
+      // quien la cierra es el repositorio de la persona y no el proyecto.
+      if (sube <= 0.01 || a <= 0.01) return;
+      o = o || {};
+      const esq = [[cx - r, cz - r], [cx + r, cz - r], [cx + r, cz + r], [cx - r, cz + r]];
+      const g = Math.max(1.1, cam.k * 0.07), trazos = o.abierta ? [g * 1.6, g * 1.8] : null;
+      const abajo = esq.map(([x, z]) => proyecta(x, y, z)), alto = esq.map(([x, z]) => proyecta(x, y + sube, z));
+      const en = (p, q, f) => [lerp(p[0], q[0], f), lerp(p[1], q[1], f)];
+      const panos = [0, 1, 2, 3].sort((i, j) => (abajo[i][2] + abajo[(i + 1) % 4][2]) - (abajo[j][2] + abajo[(j + 1) % 4][2]));
+      // o.parte: 'atras' dibuja los dos paños del fondo (antes que las piezas de la losa) y 'delante' los otros dos
+      const lejos = [0, 1, 2, 3].reduce((m, i) => abajo[i][2] < abajo[m][2] ? i : m, 0);
+      const toca = n => !o.parte || (o.parte === 'atras') === (n < 2);
+      ctx.globalAlpha = a;
+      panos.forEach((i, n) => {
+        if (!toca(n)) return;
+        const j = (i + 1) % 4;
+        if (n >= 2) poligono([abajo[i], abajo[j], alto[j], alto[i]], alfa(color, o.abierta ? 0.05 : 0.1), null);
+        if (cam.k >= 20 && !o.abierta) for (const f of [1 / 3, 2 / 3]) linea(en(abajo[i], abajo[j], f), en(alto[i], alto[j], f), color, g * 0.55);
+        linea(alto[i], alto[j], color, g * 1.2, trazos);
+      });
+      for (let i = 0; i < 4; i++) if (!o.parte || (o.parte === 'atras') === (i === lejos)) linea(abajo[i], alto[i], color, g * 1.5);
+      ctx.globalAlpha = 1;
+    }
+    return { proyecta, poligono, caja, linea, rombo, pieza, marca, pliego, valla };
   }
 
   function ajusta(lienzo, ctx) {
@@ -205,14 +243,14 @@
     const CAM_MONTADO = { yaw: -0.62, pitch: 0.46 };
     const cam = { yaw: CAM_MONTADO.yaw, pitch: CAM_MONTADO.pitch, k: 12, px: 0, py: 0 };
     const mano = { yaw: 0, pitch: 0, zoom: 1, px: 0, py: 0 };       // lo que mueve la persona
-    const mez = { cap: 0, dim: 0, P: 0, S: 0, H: 0, ADR: 0, R: 0 };
+    const mez = { cap: 0, dim: 0, P: 0, S: 0, H: 0, ADR: 0, R: 0, V: 0 };
     let ancho = 0, alto = 0;
     const P = pintor(ctx, cam, () => [ancho, alto]);
     const { proyecta, poligono, caja, linea, rombo } = P;
     let datos = null, geo = null, animando = false, zonas = [];
     let foco = null, encima = null, elegido = null, bandejaSel = null, mezSel = 0;
     let resaltados = null, mezRes = 0;      // capacidades que se dejan en color (y cuánto ha entrado ya el efecto)
-    let textos = { arranque: 'Petición de arranque' };
+    let textos = { arranque: 'Petición inicial' };
     const GRUESO = { P: 0.2, S: 0.47, H: 1.2, ADR: 0.3 };
     const TIPOS = ['ADR', 'P', 'S', 'H'];
     // cuánto se ve cada tipo de pieza (se calcula en cada cuadro): al contar capacidades o dimensiones se retiran
@@ -233,7 +271,7 @@
 
     // ---------- disposición ----------
     // Según la forma del lienzo: 0 apaisado (una fila de proyecto), 1 casi cuadrado (dos filas), 2 vertical (dos filas más hondas).
-    const formaDe = () => { const p = ancho / Math.max(1, alto); return p >= 1.35 ? 0 : p >= 0.9 ? 1 : 2; };
+    const formaDe = () => { const p = ancho / Math.max(1, alto); return p >= 1.35 ? 0 : p >= 0.9 || ancho >= 600 && p >= 0.7 ? 1 : 2; };   // el vertical estrecha las plantas: con 600 px de ancho no hace falta
     function dispone() {
       if (!datos || !ancho) return;
       const forma = formaDe();
@@ -319,21 +357,44 @@
       const hoja = { cx: mx, cz: z0 - 2.1 - 1.1, y: 1.5 - HUNDIDO, hw: 3.3, hd: 2.1 };
       anilladas.sort((a, b) => a.cx - b.cx || a.cz - b.cz);
       anilladas.forEach((u, i) => { u.naceHilo = T.hilos + i * T.pasoHilo; });
+      const fin1 = T.hilos + anilladas.length * T.pasoHilo + T.hilo + T.estela + 60;
+      // las verjas van en la misma hoja: cuando han bajado los rayos verdes, le crece la reja y salen los negros.
+      let hoja2 = null, cercadas = [];
+      for (const u of losas.values()) u.l.verja = null;
+      if (datos.verjas) {
+        hoja2 = { cx: hoja.cx, cz: hoja.cz, y: hoja.y, hw: hoja.hw, hd: hoja.hd, nace: fin1 + 220 };
+        const ya = new Set(datos.arranque.caps), vallas = datos.verjas.valla || {};
+        cercadas = [...new Set([...(datos.verjas.pide || []), ...Object.keys(vallas)])].map(id => losas.get(id)).filter(Boolean);
+        cercadas.sort((a, b) => a.cx - b.cx || a.cz - b.cz);
+        cercadas.forEach((u, i) => { u.valla = vallas[u.l.id] || null; u.nueva = !ya.has(u.l.id); u.l.verja = u.valla ? 'valla' : 'pide'; u.naceHilo2 = hoja2.nace + 560 + i * T.pasoHilo2; });
+      }
+      const fin2 = hoja2 ? hoja2.nace + 560 + cercadas.length * T.pasoHilo2 + T.hilo + Math.max(T.valla, T.estela) + 80 : fin1;
       // lo que hay de cada cosa en cada bandeja: es lo que se escribe junto a su nombre al contar una cifra
       bandejas.forEach((bj, i) => {
         const de = t => bj.piezas.filter(q => q.p.tipo === t).length;
         bj.ordinal = i + 1;
-        bj.cuenta = { cap: bj.losas.length, P: de('P'), S: de('S'), H: de('H'), ADR: de('ADR'), R: anilladas.filter(u => u.bj === bj).length };
+        bj.cuenta = { cap: bj.losas.length, P: de('P'), S: de('S'), H: de('H'), ADR: de('ADR'), R: anilladas.filter(u => u.bj === bj).length, V: cercadas.filter(u => u.bj === bj && u.valla).length };
+        bj.cuenta.R2 = bj.cuenta.R + cercadas.filter(u => u.bj === bj && u.nueva).length;
       });
-      geo = { bandejas, losas, piezas, hoja, anilladas, despegue: (pila.length - 1) * T.paso + T.vuelo, fin: T.hilos + anilladas.length * T.pasoHilo + T.hilo + 60, forma };
-      if (destino > 0) { destino = geo.fin; if (reloj > 0) reloj = geo.fin; }
+      geo = { bandejas, losas, piezas, hoja, hoja2, anilladas, cercadas, despegue: (pila.length - 1) * T.paso + T.vuelo, fin1, fin2, forma };
+      if (destino > 0) { destino = finDe(); if (reloj > 0) reloj = finDe(); }
       if (pendiente) { const o = pendiente; pendiente = null; api.desmonta(o); }
     }
     const camSuelo = () => !geo || geo.forma === 0 ? { yaw: -0.36, pitch: 0.52 } : geo.forma === 1 ? { yaw: -0.2, pitch: 0.66 } : { yaw: -0.12, pitch: 0.74 };
 
-    // ---------- el reloj: de montado (0) a desmontado (geo.fin) ----------
+    // ---------- el reloj: de montado (0) a desmontado (finDe()) ----------
     const desmontado = () => geo ? vaiven(reloj / geo.despegue) : 0;          // 0 apilado, 1 en el suelo
-        const bajaHoja = () => suave((reloj - T.hoja) / 420);
+    const bajaHoja = () => suave((reloj - T.hoja) / 420);
+    const finDe = () => geo.fin2;
+    const bajaHoja2 = () => geo.hoja2 ? suave((reloj - geo.hoja2.nace) / 420) : 0;
+    const reja = () => geo.hoja2 ? suave((reloj - geo.hoja2.nace) / 520) : 0;
+    // el hilo se ve mientras baja y un momento después: luego queda solo su marca
+    const estela = nace => { const d = reloj - nace; return d <= 0 ? 0 : d < T.hilo ? 0.9 : limita(1 - (d - T.hilo) / T.estela, 0, 1) * 0.9; };
+    const sobreHoja = id => encima && encima.tipo === 'hoja' && encima.id === id ? 1 : 0;
+    const eArranque = () => Math.max(mez.R, sobreHoja('arranque'));
+    const eVerjas = () => Math.max(mez.V, mez.R, sobreHoja('arranque'));
+    // un hilo por capacidad: la cifra de vallas enciende solo las que la tienen; la de la petición, en negro, solo lo que añaden
+    const eHilo2 = u => Math.max(u.valla ? mez.V : 0, u.nueva ? eArranque() : 0);
     function posa() {
       for (const bj of geo.bandejas) {
         const a = vaiven((reloj - bj.sale) / T.vuelo);
@@ -343,6 +404,7 @@
       }
     }
 
+    const aumento = () => ancho > 900 ? Math.min(1.7, Math.max(1, alto / 650)) : 1;      // igual que en el edificio
     const hondo = (x, z) => x * Math.sin(cam.yaw) + z * Math.cos(cam.yaw);
     function encuadra() {
       const g = desmontado(), base = camSuelo();
@@ -359,7 +421,7 @@
         mete(caja1, x, bj.y - bj.grosor, z); mete(caja1, x, bj.y + bj.altoPiezas, z);
       }
       const h = geo.hoja;
-      for (const x of [h.cx - h.hw, h.cx + h.hw]) for (const z of [h.cz - h.hd, h.cz + h.hd]) mete(caja1, x, h.y + 0.2, z);
+      for (const x of [h.cx - h.hw, h.cx + h.hw]) for (const z of [h.cz - h.hd, h.cz + h.hd]) mete(caja1, x, h.y + (geo.hoja2 ? 0.9 : 0.2), z);
       const c = caja0.map((v, i) => lerp(v, caja1[i], g));
       const mIzq = 14, mDer = 14, mArr = lerp(18, 34, g), mAba = lerp(30, 58, g);
       const k = Math.min((ancho - mIzq - mDer) / (c[1] - c[0]), (alto - mArr - mAba) / (c[3] - c[2]));
@@ -377,9 +439,9 @@
     }
 
     // ---------- énfasis ----------
-    const fuerza = () => Math.max(mez.cap, mez.dim, mez.P, mez.S, mez.H, mez.ADR, mez.R, mezRes);
+    const fuerza = () => Math.max(mez.cap, mez.dim, mez.P, mez.S, mez.H, mez.ADR, mez.R, mez.V, mezRes);
     const enRes = id => resaltados && resaltados.has(id) ? mezRes : 0;
-    const enfasisLosa = l => Math.max(mez.cap, mez.dim, l.arranque ? mez.R : 0, l.tipos.P ? mez.P : 0, l.tipos.S ? mez.S : 0, l.tipos.H ? mez.H : 0, l.tipos.ADR ? mez.ADR : 0, enRes(l.id));
+    const enfasisLosa = l => Math.max(mez.cap, mez.dim, l.arranque || l.verja ? mez.R : 0, l.verja === 'valla' ? mez.V : 0, l.tipos.P ? mez.P : 0, l.tipos.S ? mez.S : 0, l.tipos.H ? mez.H : 0, l.tipos.ADR ? mez.ADR : 0, enRes(l.id));
     // cuánto color de planta enseña una bandeja: todo mientras vuela, nada en reposo, todo al señalar «dimensiones» o elegirla
     const colorBandeja = bj => Math.max(1 - bj.a, mez.dim, bandejaSel === bj.b.id ? mezSel : 0, encima && encima.tipo === 'bandeja' && encima.id === bj.b.id ? 0.55 : 0);
 
@@ -467,17 +529,18 @@
     }
 
     function hilosArranque(fuertes) {
-      const h = geo.hoja, n = geo.anilladas.length, F = fuerza(), e = Math.max(mez.R, encima && encima.tipo === 'hoja' ? 1 : 0);
+      const h = geo.hoja, n = geo.anilladas.length, F = fuerza(), e = eArranque(), hx = h.cx;
       if (bajaHoja() <= 0) return;
       geo.anilladas.forEach((u, i) => {
         const t = limita((reloj - u.naceHilo) / T.hilo, 0, 1);
         if (t <= 0) return;
-        const a = [h.cx - h.hw * 0.86 + (h.hw * 1.72) * (n > 1 ? i / (n - 1) : 0.5), h.y, h.cz + h.hd], b = [u.cx, u.y + 0.16 + altoPilaDe(u), u.cz];
+        const a = [hx - h.hw * 0.86 + (h.hw * 1.72) * (n > 1 ? i / (n - 1) : 0.5), h.y, h.cz + h.hd], b = [u.cx, u.y + 0.16 + altoPilaDe(u), u.cz];
         const A = proyecta(...a), M = proyecta(lerp(a[0], b[0], 0.5), Math.max(a[1], b[1]) + 1.6, lerp(a[2], b[2], 0.5)), B = proyecta(...b);
         const q1 = [lerp(A[0], M[0], t), lerp(A[1], M[1], t)], q2 = [lerp(M[0], B[0], t), lerp(M[1], B[1], t)];
         const fin = [lerp(q1[0], q2[0], t), lerp(q1[1], q2[1], t)];
-        if (fuertes && e > 0.01) {
-          ctx.globalAlpha = e;
+        const vivo = fuertes ? Math.max(e, estela(u.naceHilo) * (1 - F)) : 0;
+        if (vivo > 0.01) {
+          ctx.globalAlpha = vivo;
           ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.quadraticCurveTo(q1[0], q1[1], fin[0], fin[1]);
           ctx.strokeStyle = col.R; ctx.lineWidth = 1.7; ctx.stroke();
           ctx.globalAlpha = 1;
@@ -489,16 +552,54 @@
       });
     }
     function dibujaHoja() {
-      const h = geo.hoja, a = bajaHoja(), F = fuerza(), e = Math.max(mez.R, encima && encima.tipo === 'hoja' ? 1 : 0);
+      const h = geo.hoja, a = bajaHoja(), F = fuerza(), e = eArranque();
       if (a <= 0) return;
-      ctx.globalAlpha = a * (1 - (F - mez.R));
+      ctx.globalAlpha = a * (1 - (F - Math.max(mez.R, mez.V)));
       if (ctx.globalAlpha < 0.02) { ctx.globalAlpha = 1; return; }
-      const y = h.y + (1 - a) * 2.5;
-      const r = P.pliego(h.cx, h.cz, y, h.hw, h.hd, col.R, { resalta: e > 0.5 });
+      const y = h.y + (1 - a) * 2.5, b = reja();
+      const r = P.pliego(h.cx, h.cz, y, h.hw, h.hd, col.R, { resalta: e > 0.5, barrotes: b, colorReja: col.V, tintaDos: b });
       if (a > 0.9) r.caras.forEach(poly => zonas.push({ tipo: 'hoja', id: 'arranque', poly }));
       const izq = r.arriba.reduce((m, p) => p[0] < m[0] ? p : m, r.arriba[0]), alta = r.arriba.reduce((m, p) => p[1] < m[1] ? p : m, r.arriba[0]);
-      texto(textos.arranque, izq[0] + 2, alta[1] - 11, { alinea: 'left', tam: ancho < 520 ? 11.5 : 13, peso: 800, color: oscuro(col.R, 0.15), halo: 'rgba(255,255,255,.92)' });
+      texto(textos.arranque, izq[0] + 2, alta[1] - 11 - 0.7 * cam.k * Math.cos(cam.pitch) * b, { alinea: 'left', tam: (ancho < 520 ? 11.5 : 13) * aumento(), peso: 800, color: oscuro(col.R, 0.15), halo: 'rgba(255,255,255,.92)' });
       ctx.globalAlpha = 1;
+    }
+    // ---------- las verjas: rayos negros y vallas ----------
+    function hilosVerjas() {
+      const h = geo.hoja2;
+      if (!h || bajaHoja2() <= 0) return;
+      const n = geo.cercadas.length, F = fuerza();
+      geo.cercadas.forEach((u, i) => {
+        const e = eHilo2(u);
+        const t = limita((reloj - u.naceHilo2) / T.hilo, 0, 1);
+        if (t <= 0) return;
+        const a = [h.cx - h.hw * 0.86 + (h.hw * 1.72) * (n > 1 ? i / (n - 1) : 0.5), h.y, h.cz + h.hd], b = [u.cx, u.y + (u.valla ? 0.62 : 0.16 + altoPilaDe(u)), u.cz];
+        const A = proyecta(...a), M = proyecta(lerp(a[0], b[0], 0.5), Math.max(a[1], b[1]) + 1.6, lerp(a[2], b[2], 0.5)), B = proyecta(...b);
+        const q1 = [lerp(A[0], M[0], t), lerp(A[1], M[1], t)], q2 = [lerp(M[0], B[0], t), lerp(M[1], B[1], t)];
+        const fin = [lerp(q1[0], q2[0], t), lerp(q1[1], q2[1], t)];
+        const vivo = Math.max(e, estela(u.naceHilo2) * (1 - F));
+        if (vivo > 0.01) {
+          ctx.globalAlpha = vivo;
+          ctx.beginPath(); ctx.moveTo(A[0], A[1]); ctx.quadraticCurveTo(q1[0], q1[1], fin[0], fin[1]);
+          ctx.strokeStyle = col.V; ctx.lineWidth = 2.4; ctx.stroke();
+          ctx.globalAlpha = 1;
+        }
+        if (t >= 1 && !u.valla) {
+          const visible = Math.max(e, 1 - F);
+          if (visible > 0.03) P.marca(B, limita(LADO * cam.k * 0.27, 2.8, 8) * (1 + 0.15 * e), col.V, visible);
+        }
+      });
+    }
+    function dibujaVallas(parte) {
+      if (!geo.hoja2) return;
+      const F = fuerza(), e = eVerjas(), visible = Math.max(e, 1 - F);
+      for (const u of geo.cercadas.slice().sort((a, b) => hondo(a.cx, a.cz) - hondo(b.cx, b.cz))) {
+        if (!u.valla) continue;
+        const t = (reloj - u.naceHilo2 - T.hilo) / T.valla;
+        if (t <= 0) continue;
+        // se levanta, se pasa un poco y se asienta
+        const sube = t >= 1 ? 1 : 1 - Math.pow(1 - t, 3) + Math.sin(t * Math.PI) * 0.16;
+        P.valla(u.cx, u.cz, u.y + 0.15, LADO / 2 + 0.1, 0.46 * sube * (1 + 0.1 * e), col.V, visible, { abierta: u.valla === 'remota', parte });
+      }
     }
 
     // rótulos de dimensión: al señalar «dimensiones», al elegir una bandeja o al pasar por encima.
@@ -511,7 +612,7 @@
         const v = Math.max(bandejaSel === bj.b.id ? mezSel : 0, encima && encima.tipo === 'bandeja' && encima.id === bj.b.id ? 1 : 0);
         return { bj, v, p: proyecta((bj.x0 + bj.x1) / 2, bj.y - bj.grosor, bj.z1) };
       }).filter(x => x.v > 0.02).sort((a, b) => a.p[1] - b.p[1] || a.p[0] - b.p[0]);
-      const tam = ancho < 520 ? 10.5 : 12, altoEt = tam + 9;
+      const tam = (ancho < 520 ? 10.5 : 12) * aumento(), altoEt = tam + 9;
       ctx.font = `800 ${tam}px Manrope, system-ui, sans-serif`;
       for (const { bj, v, p } of lista) {
         const tope = ancho < 520 ? 20 : 40;
@@ -540,21 +641,22 @@
       const aparece = suave((reloj - geo.despegue) / 400);
       if (aparece <= 0) return;
       // segunda pasada, ya con los hilos de la petición de arranque dibujados: el nombre se repite encima, con halo
-      const eR = Math.max(mez.R, encima && encima.tipo === 'hoja' ? 1 : 0);
+      const eR = Math.max(eArranque(), eVerjas());
       if (arriba && eR < 0.02) return;
       // al contar una cifra, cada bandeja dice delante de su nombre cuánto hay en ella: las catorce suman la cifra
-      const clave = ['cap', 'P', 'S', 'H', 'ADR', 'R'].reduce((a, k) => mez[k] > mez[a] ? k : a, 'cap'), mc = mez[clave];
+      const clave = ['cap', 'P', 'S', 'H', 'ADR', 'R', 'V'].reduce((a, k) => mez[k] > mez[a] ? k : a, 'cap'), mc = mez[clave];
       const tinta = clave === 'cap' ? '#3d5a80' : col[clave];
       const cy = Math.cos(cam.yaw), sy = Math.sin(cam.yaw), sp = Math.sin(cam.pitch);
       const nx = Math.hypot(cy, sy * sp), nz = Math.hypot(sy, cy * sp);
       const ux = [cy / nx, sy * sp / nx], uz = [-sy / nz, cy * sp / nz];
-      const tam = limita(cam.k * 0.46, 10.5, 15), renglon = tam * 1.1;
+      const tam = limita(cam.k * 0.46, 10.5, 15 * aumento()), renglon = tam * 1.1;
       ctx.font = `800 ${tam}px Manrope, system-ui, sans-serif`; ctx.textAlign = 'left'; ctx.textBaseline = 'top';
       for (const bj of geo.bandejas) {
         const e = Math.max(mez.dim, bandejaSel === bj.b.id ? mezSel : 0, encima && encima.tipo === 'bandeja' && encima.id === bj.b.id ? 1 : 0);
         const o = proyecta(bj.x0 + 0.06, bj.y - bj.grosor, bj.z1 + 0.32);
         const tope = Math.min((bj.limite - bj.x0) * cam.k * nx, (ancho - 6 - o[0]) / Math.max(0.3, ux[0]));
-        const cifra = mc > 0.02 && bj.cuenta[clave] ? String(bj.cuenta[clave]) : '';
+        const cuantas = clave === 'R' ? bj.cuenta.R2 : bj.cuenta[clave];
+        const cifra = mc > 0.02 && cuantas ? String(cuantas) : '';
         const sangria = cifra ? ctx.measureText(cifra).width + tam * 0.5 : 0;
         const renglones = []; let r = '';
         for (const w of bj.b.nombre.split(' ')) {
@@ -617,9 +719,12 @@
       dibujaNombres();
       for (const bj of bandejas) bj.losas.slice().sort(porLosa).forEach(dibujaLosa);
       hilosArranque(false);
+      dibujaVallas('atras');
       geo.piezas.slice().sort(porPieza).forEach(dibujaPieza);
+      dibujaVallas('delante');
       dibujaHoja();
       hilosArranque(true);
+      hilosVerjas();
       dibujaNombres(true);
       dibujaNumeros();
       dibujaRotulos();
@@ -627,8 +732,10 @@
 
     function cuenta() {
       if (!geo) return;
-      const fin = reloj >= geo.fin;
-      const c = { dim: 0, cap: 0, P: 0, S: 0, H: 0, ADR: 0, R: geo.anilladas.filter(u => reloj >= u.naceHilo + T.hilo).length };
+      const fin = destino >= reloj && reloj >= finDe();
+      const c = { dim: 0, cap: 0, P: 0, S: 0, H: 0, ADR: 0,
+        R: geo.anilladas.filter(u => reloj >= u.naceHilo + T.hilo).length + geo.cercadas.filter(u => u.nueva && reloj >= u.naceHilo2 + T.hilo).length,
+        V: geo.cercadas.filter(u => u.valla && reloj >= u.naceHilo2 + T.hilo + T.valla * 0.6).length };
       for (const bj of geo.bandejas) { if (reloj >= bj.sale + T.vuelo * 0.5) c.dim++; c.cap += Math.round(bj.losas.length * limita((reloj - bj.sale - T.vuelo * 0.5) / (T.vuelo * 0.5), 0, 1)); }
       for (const q of geo.piezas) if (reloj >= q.nace + T.sube * 0.5) c[q.p.tipo]++;
       const firma = JSON.stringify(c) + fin;
@@ -730,11 +837,11 @@
       desmonta(o) {
         o = o || {};
         if (!geo) { pendiente = o; return; }
-        if (o.instante !== undefined) { reloj = destino = Math.min(o.instante, geo.fin); contando = true; ultimaCuenta = ''; avisa = null; pide(); return; }
+        if (o.instante !== undefined) { reloj = destino = Math.min(o.instante, finDe()); contando = true; ultimaCuenta = ''; avisa = null; pide(); return; }
         if (o.desdeCero) reloj = 0;
-        if (o.yaHecho) reloj = geo.fin;
+        if (o.yaHecho) reloj = finDe();
         contando = !!o.contar && !quieto && !o.yaHecho; ultimaCuenta = '';
-        destino = geo.fin; ritmo = 1; avisa = 'desmontado';
+        destino = finDe(); ritmo = 1; avisa = 'desmontado';
         pide();
       },
       monta() {
@@ -744,7 +851,7 @@
       },
       zoom(d) { mano.zoom = limita(mano.zoom * (d > 0 ? 1.3 : 1 / 1.3), 1, 6); if (mano.zoom === 1) { mano.px = 0; mano.py = 0; } pide(); },
       encuadra() { Object.assign(mano, { yaw: 0, pitch: 0, zoom: 1, px: 0, py: 0 }); pide(); },
-      desmontado: () => !!geo && reloj >= geo.fin,
+      desmontado: () => !!geo && reloj >= finDe(),
       redibuja: pide
     };
     return api;
@@ -775,6 +882,13 @@
         if (llena) P.caja(x - 0.34, z - 0.34, x + 0.34, z + 0.34, 0, 0.13, marino, { tapa: claro(marino, 0.45), lateral: s => claro(marino, 0.25 - s * 0.5), trazo: '#ffffff' });
         else P.rombo(x, z, 0.01, 0.34, '#ffffff', claro(marino, 0.3), 1);
       });
+    } else if (clave === 'V') {
+      // una capacidad con su valla
+      cam.k = alto * 0.5; cam.py = alto * 0.2;
+      ctx.save(); ctx.shadowColor = 'rgba(16,35,63,.2)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3;
+      P.caja(-0.4, -0.4, 0.4, 0.4, 0, 0.16, marino, { tapa: '#b4c0d4', lateral: s => oscuro('#b4c0d4', 0.22 + s * 0.5), trazo: '#ffffff' });
+      ctx.restore();
+      P.valla(0, 0, 0.16, 0.52, 0.5, col.V, 1);
     } else if (clave === 'R') {
       // la petición de arranque y una capacidad ya marcada
       cam.k = alto * 0.3; cam.py = alto * 0.06;

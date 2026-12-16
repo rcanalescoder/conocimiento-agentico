@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0075",
+  "definicion": "Se puede indicar al agente que, cuando un cambio pedido altere las reglas con las que arrancó el proyecto, pregunte si quieres actualizarlas antes de seguir. Como es una instrucción, conviene comprobar que la cumple.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué son las reglas de arranque",
+      "parrafos": [
+        "Al empezar un proyecto se fijan unas reglas de trabajo que el agente leerá en cada sesión: cómo se organiza el proyecto, qué tecnología se usa, qué debe preguntar antes de hacer algo y dónde se apuntan los cambios. Suelen guardarse en un fichero de instrucciones del repositorio, como CLAUDE.md.",
+        "Con el tiempo, una petición nueva puede chocar con una de esas reglas sin que nadie lo note. Si el agente la cumple al pie de la letra, no hace lo que pediste; si la ignora, las reglas dejan de ser lo que dicen ser. La petición de arranque incluye por eso una instrucción: si un cambio pedido altera las reglas dadas, el agente pregunta si se actualizan."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una biblioteca en un proyecto sin dependencias",
+      "parrafos": [
+        "El juego de romper ladrillos arrancó con la regla de que se escribe en JavaScript sin dependencias, con la física hecha a mano, y de que las pruebas se ejecutan con npm test. Semanas después se pide que cada rebote suene.",
+        "Para reproducir sonido conviene una biblioteca, lo que contradice la regla. El agente no la instala ni se calla: pregunta si quieres actualizar la regla para admitir esa dependencia. Si respondes que sí, se cambia el fichero de instrucciones en el mismo cambio y queda constancia de por qué. Si respondes que no, se busca otra solución dentro de la regla.",
+        "En los dos casos las instrucciones siguen describiendo cómo se trabaja de verdad en el proyecto."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Es una instrucción, no un bloqueo",
+      "parrafos": [
+        "Un prompt orienta al agente pero no le obliga, y en una sesión larga puede olvidarse de preguntar. Las reglas que importan de verdad conviene comprobarlas con un programa, como un hook o la integración continua, para no depender de su memoria."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Incluye la pregunta en las instrucciones del proyecto",
+      "texto": "Añade a CLAUDE.md una línea que diga que, si un cambio pedido contradice las reglas generales, el agente debe preguntar antes de seguir. Después de pegar la petición de arranque, lee lo que el agente ha guardado, porque eso es lo que leerá en cada sesión.",
+      "aparte": "La [petición de arranque](#arranque) ya incluye esta instrucción."
+    },
+    {
+      "titulo": "Protege lo que no debe cambiar sin tu permiso",
+      "texto": "Para la constitución del proyecto y las pruebas ratificadas, pide que el agente pare, te enseñe qué cambiaría y espere tu respuesta. La petición cubre esos dos casos, no todas las reglas del fichero de instrucciones.",
+      "pieza": "P-105"
+    },
+    {
+      "titulo": "Cambia la regla por escrito y en el mismo cambio",
+      "texto": "Cuando respondas que sí, pide que la regla nueva se escriba en el fichero de instrucciones junto al código que la necesita, con el motivo, para que no queden reglas antiguas contradiciendo al código."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0145",
+    "CAP-0153",
+    "CAP-0154",
+    "CAP-0076"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 2, página 39."
+}

@@ -1,0 +1,57 @@
+{
+  "id": "CAP-0299",
+  "definicion": "El punto de partida es la primera pregunta del ciclo: si se empieza desde cero o sobre un código que ya existe y no se especificó. La respuesta cambia lo que tiene que hacer el agente antes de escribir una línea.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué se pregunta primero",
+      "parrafos": [
+        "No es lo mismo empezar el juego de romper ladrillos desde cero que añadir la multibola a un juego que ya existe y que no se especificó. Con un proyecto nuevo, el modelo elige muchos detalles a su manera, porque no tiene nada anterior que respetar. Con uno existente tiene que entender el código que hay, respetar lo que hace y resolver dependencias que seguramente no aparecen en la petición."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Añadir la multibola a un juego que ya existe",
+      "parrafos": [
+        "El juego lleva meses en uso y nadie escribió qué hace. Antes de tocar nada, se le pide al agente que lea el código y proponga una descripción de lo que el juego hace hoy. El resultado es una propuesta, no un acuerdo: hay que revisarla con quien conoce el juego antes de tomarla como base, porque el agente puede describir como una regla algo que es un accidente del código.",
+        "Esa revisión es lo que da valor a la descripción. Cuando una persona la ratifica, el equipo puede empezar la funcionalidad nueva con un texto que dice qué se debe conservar. Hasta entonces, cualquier cambio en el código arriesga alterar algo que alguien usaba."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "AWS convierte este reconocimiento en la primera etapa de su ciclo: detectar qué tecnología usa el proyecto y si es nuevo o existente."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Describe el producto y dónde está cada cosa antes de pedir nada",
+      "texto": "En un proyecto nuevo, escribe en pocas líneas qué es el producto, con qué tecnología se construye y dónde están el código, las pruebas y la especificación. El agente empieza cada sesión leyendo eso en lugar de adivinarlo.",
+      "pieza": "P-018"
+    },
+    {
+      "titulo": "En un proyecto existente, pide una descripción de la arquitectura que separe lo visto de lo deducido",
+      "texto": "Que el agente proponga qué módulos hay, cómo dependen unos de otros y qué datos salen del sistema, enlazando cada parte con las decisiones que la justifican y dejando como pregunta lo que no pueda saber.",
+      "pieza": "P-016"
+    },
+    {
+      "titulo": "No uses lo que el agente dedujo como base hasta revisarlo",
+      "texto": "Lee la descripción con quien conoce el sistema, corrige lo que sea un accidente del código y solo entonces trátala como punto de partida."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0289",
+    "CAP-0283",
+    "CAP-0280",
+    "CAP-0275"
+  ],
+  "fuentes": [
+    {
+      "texto": "Raja SP. (2025, 31 de julio). *AI-driven development life cycle: Reimagining software engineering*. AWS DevOps Blog.",
+      "url": "https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/",
+      "etiqueta": "aws.amazon.com"
+    }
+  ],
+  "libro": "Capítulo 2, página 28, y capítulo 5, página 133."
+}

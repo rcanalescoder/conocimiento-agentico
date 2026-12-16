@@ -1,0 +1,46 @@
+{
+  "id": "CAP-0340",
+  "definicion": "A note-linking pilot asks the same question before and after the notes are linked and compares the time, the clarifications needed and the effort of maintaining the links.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "How it is set up",
+      "parrafos": [
+        "Before adopting an organisation based on linked notes in every project, it is tried in one. A real question is chosen, put to the agent with the notes unlinked, and repeated after linking them. The comparison covers how long it took to reach a good answer, how many clarifications were needed and how much it costs to maintain the links. It counts as a failure if the agent cites a rule that has already been replaced."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Where the limit of 200 comes from",
+      "parrafos": [
+        "The question is which file the limit of 200 balls in the brick-breaking game comes from. With the notes unlinked, the agent sees the figure in the code and does not know where it was agreed or which test protects it. With the notes linked it follows a short route: the project map leads to the requirements folder, the card for the limit says which maximum was approved and who ratified it, and a verification field leads to the test.",
+        "A good answer finds the card and its test, cites the revision and warns that the reason for the figure is missing, which will have to be asked of whoever ratified it. It must not fill in that reason with a guess."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Choose a question that has already caused problems",
+      "texto": "Use a real case, such as a limit that someone almost changed. Write down the correct answer before testing, so that you can judge the agent."
+    },
+    {
+      "titulo": "Measure what matters to you",
+      "texto": "Record the time to the answer, the questions that had to be clarified and the time spent maintaining the links. If you measure none of these, the pilot cannot tell you whether it pays off."
+    },
+    {
+      "titulo": "Compare with and without help",
+      "texto": "If you want to measure rigorously, solve the same task with the context loaded and without it, with the same tests, and record the results of each case.",
+      "pieza": "P-127",
+      "aparte": "The prompt compares tokens and passing tests; add the time and the clarifications yourself if you are interested in them."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0208",
+    "CAP-0178",
+    "CAP-0204",
+    "CAP-0345"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 16, page 320 (Spanish edition).",
+  "huella": "ea7a7033c4bc5929"
+}

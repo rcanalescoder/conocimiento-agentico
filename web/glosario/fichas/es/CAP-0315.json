@@ -1,0 +1,82 @@
+{
+  "id": "CAP-0315",
+  "definicion": "Tres imágenes para el mismo objetivo: que una comprobación automática impida que un cambio avance aunque el agente genere el código de otra manera cada vez. La jaula es el conjunto de verjas, el trinquete evita retroceder en lo aprobado y la verja es la comprobación que bloquea.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "Qué hace cada pieza",
+      "columnas": [
+        "Pieza",
+        "Qué es",
+        "Cuándo falla"
+      ],
+      "filas": [
+        [
+          "Verja",
+          "Una comprobación ejecutable que la política de integración obliga a superar antes de aceptar un cambio",
+          "No es obligatoria, o la prueba no comprueba lo que importa"
+        ],
+        [
+          "Trinquete",
+          "El mecanismo que protege cada comportamiento aprobado: solo cambia mediante una decisión explícita que actualiza a la vez la especificación y su prueba",
+          "Alguien cambia el valor esperado de una prueba sin esa decisión"
+        ],
+        [
+          "Jaula determinista",
+          "El conjunto de verjas que limita lo que puede avanzar, aunque la generación del modelo sea probabilística",
+          "Una verja que se puede saltar"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El tope de bolas vuelve a 201",
+      "parrafos": [
+        "El agente abre una petición de cambio con la multibola y todas las pruebas pasan. Más tarde, sin que nadie lo pida, sube el tope de bolas a 201. La prueba que vigila el límite (con 199 bolas, tienen que quedar 200) falla. Si la integración continua ejecuta esa prueba como comprobación obligatoria y la rama está protegida, el cambio no se puede integrar mientras falle. Si de verdad hace falta subir el tope, alguien decide el cambio, se modifica la especificación y la prueba en la misma decisión, y la verja vuelve a quedar en verde.",
+        "Otro fallo posible es que el agente suba un último *commit* tras la aprobación. Si la plataforma conserva la aprobación anterior, puede entrar código que nadie ha revisado ni probado. Para evitarlo se protege la rama principal, se exige la integración continua en verde sobre el último *commit* y se descartan las aprobaciones previas cada vez que llega uno nuevo."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Una verja solo comprueba lo que alguien supo indicar en la prueba: si todas las bolas nuevas salen del mismo punto, una prueba que solo las cuenta pasa en verde. Además, una comprobación escrita en un documento, sin un programa que la aplique ni permisos que impidan saltársela, protege menos."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Monta una orden que dé por bueno un cambio",
+      "texto": "Pide una única orden que compruebe que pasan las pruebas, que las pruebas y los casos aprobados siguen igual y que no queda nada sin guardar. Hace falta ejecutarla en la integración continua y marcarla como obligatoria en la plataforma del repositorio.",
+      "pieza": "P-043"
+    },
+    {
+      "titulo": "Escribe la política de integración",
+      "texto": "La petición crea un fichero con qué pruebas son obligatorias, qué rutas exigen revisión de una persona y qué cambios detienen el trabajo. El agente solo te indica qué opciones de protección de rama activar; las activas tú en la plataforma.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Protege lo ya ratificado",
+      "texto": "Si un cambio toca una prueba aprobada, el agente debe parar y enseñarte qué cambiaría. Esa petición es una instrucción; para impedir que se la salte hace falta además una protección que bloquee la integración.",
+      "pieza": "P-105"
+    },
+    {
+      "titulo": "Comprueba que la prueba muerde",
+      "texto": "Cambia a mano el valor que vigila (sube el tope una unidad), ejecuta la prueba y confirma que falla antes de fiarte de ella. Después deshaz el cambio.",
+      "pieza": "P-071"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0041",
+    "CAP-0116",
+    "CAP-0067",
+    "CAP-0298"
+  ],
+  "fuentes": [
+    {
+      "texto": "Winters, T., Manshreck, T. y Wright, H. (2020). *Software engineering at Google: Lessons learned from programming over time*. O'Reilly.",
+      "url": "https://abseil.io/resources/swe-book",
+      "etiqueta": "abseil.io"
+    }
+  ],
+  "libro": "Capítulo 21, página 356, y página 10."
+}

@@ -1,0 +1,78 @@
+{
+  "id": "CAP-0289",
+  "definicion": "A *greenfield* project starts without previous code, although it may have requirements, contracts and decisions already made; a *brownfield* one works on a system that already exists and is in use, and the agent has to understand and respect what is there before changing it.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "What falls to the agent in each case",
+      "columnas": [
+        "",
+        "Greenfield",
+        "Brownfield"
+      ],
+      "filas": [
+        [
+          "Starting point",
+          "There is no previous code to keep",
+          "A system that works and is in use"
+        ],
+        [
+          "Decisions",
+          "The agent decides on its own the details nobody has fixed",
+          "The existing code has to be understood, what it does respected and dependencies resolved that do not usually appear in the prompt"
+        ],
+        [
+          "Difficulty for the agent",
+          "It has less code to interpret, but must respect the agreed requirements and constraints",
+          "A small change may affect behaviours nobody has told it about"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "From the first Arkanoid to the game that already exists",
+      "parrafos": [
+        "The first Arkanoid prompt is greenfield: there is no previous code and the model chooses the board, the speed and the scoring because nobody has fixed them. When it is later asked to add levels and a multiball brick, the game already exists and the agent has to interpret what it generated itself, with no document saying which behaviours to keep.",
+        "In a project like this it is best to start by recovering the rules: ask the agent to extract from the code the rules it applies, to separate what has been checked from what will need to be asked, and let the people on the project decide afterwards which ones stay and which were an oversight. The assumptions and the coverage of any existing tests also need to be reviewed."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Vilas Boas and others (2026) describe the case of an experienced engineer who worked with four agents on an existing product, using a specification-driven workflow. They knew the system well, knew what the output should be and checked it as they went. Someone arriving without that knowledge has to rebuild it before assigning changes to agents."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Start with the specification of what already exists",
+      "texto": "Ask for a proposal with the current observable behaviour, with what has been checked kept separate from what has been inferred, and the doubts written as questions. Review it with someone who knows the system before accepting it.",
+      "pieza": "P-001"
+    },
+    {
+      "titulo": "Record the current behaviour before touching a module without tests",
+      "texto": "Ask for characterisation tests with repeatable inputs that record what the module produces today. Mark them as a description of current behaviour, not as ratified rules, and if an output looks like a defect, note it as a question instead of correcting it.",
+      "pieza": "P-002"
+    },
+    {
+      "titulo": "Ask about the overlaps with existing rules",
+      "texto": "Before implementing something new on a live system, ask for the list of decisions that remain open when it is combined with what is already there, and what the code would do if nothing is decided.",
+      "pieza": "P-003"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0126",
+    "CAP-0299",
+    "CAP-0307",
+    "CAP-0275"
+  ],
+  "fuentes": [
+    {
+      "texto": "Vilas Boas, M., Pinto, G., Monteiro, E. R., Carida, V. F. and Ribeiro, D. (2026). *One developer is all you need: A case study of an AI-augmented one-person squad in a brownfield enterprise* [Preprint, version 2]. arXiv.",
+      "url": "https://arxiv.org/abs/2605.18461v2",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Chapter 2, pages 28 and 41 (Spanish edition).",
+  "huella": "b219f4de1e19101c"
+}

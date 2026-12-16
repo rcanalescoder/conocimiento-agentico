@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0182",
+  "definicion": "Cada cambio se encarga al agente en una rama de Git y una carpeta propias, con permisos limitados a las rutas que necesita y un tope de gasto, y con cada intento anotado en un registro fuera de la conversación. Estos límites reducen el alcance de un error y el registro ayuda a retomar el trabajo si algo se interrumpe.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Tres límites que se refuerzan entre sí",
+      "parrafos": [
+        "Una rama de Git es una línea de trabajo separada de la versión aceptada del proyecto, de modo que los cambios en curso no la afectan hasta que alguien los integra. La carpeta propia del cambio guarda sus papeles (propuesta, tareas, relevo). Los permisos por ruta indican qué ficheros puede leer, editar o no tocar sin preguntar. El presupuesto fija cuánto puede gastar la ejecución. Cada uno limita un riesgo distinto, y juntos reducen el daño posible si el agente se equivoca.",
+        "Estos límites tienen que funcionar aunque el modelo no los respete. Si el agente edita directamente dentro de una carpeta acotada, hacen falta barreras que no dependan de que él las siga. Una instrucción escrita en CLAUDE.md orienta, pero no impide; una regla de permisos o un hook sí actúan, siempre que estén configurados y cubran la vía que se use."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La multibola en su propia rama",
+      "parrafos": [
+        "El cambio de la multibola se lleva en una rama propia y su carpeta changes/multibola/. En los ajustes del proyecto, los ficheros de specs/ y la constitución del proyecto están marcados para pedir confirmación antes de editarse, y la lectura del fichero de secretos .env está denegada.",
+        "El agente trabaja dentro de esa rama, y cada intento queda anotado con la tarea, la versión, la operación, la evidencia y el siguiente paso. Si la sesión se corta, quien la retome mira el registro y sabe si un intento no llegó a empezar, quedó pendiente o terminó sin que llegase la respuesta."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Esto se plantea como requisito de una aplicación de SDD que aún se construye, no como algo que ya traiga Claude Code configurado. Un hook solo vigila las ediciones hechas con las herramientas de edición: si el agente cambia un fichero con una orden de terminal, no se entera, y por eso conviene repetir la comprobación en la integración continua."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Protege lo que el agente no debe cambiar sin preguntarte",
+      "texto": "Configura un bloqueo para la edición de las pruebas ratificadas, los casos y la configuración de despliegue, y una comprobación automática antes de cada commit que detecte también cambios hechos mediante scripts. Esa petición recuerda también que publicar o borrar nunca va sin tu sí expreso.",
+      "pieza": "P-037"
+    },
+    {
+      "titulo": "Deniega el acceso a los secretos también a los subagentes",
+      "texto": "Pide que la sesión y sus subagentes no puedan leer los ficheros de credenciales, y comprueba además el acceso por la terminal y por servidores MCP. La regla escrita en CLAUDE.md solo recuerda la restricción; la hace efectiva el permiso, en las vías que realmente cubre.",
+      "pieza": "P-087"
+    },
+    {
+      "titulo": "Pon un tope a cada ejecución sin vigilancia",
+      "texto": "Fija límites de turnos y de coste cuando lances el agente en modo no interactivo y revisa qué quedó hecho al alcanzarlos."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0171",
+    "CAP-0162",
+    "CAP-0187",
+    "CAP-0152"
+  ],
+  "fuentes": [],
+  "libro": "Apéndice B, página 425."
+}

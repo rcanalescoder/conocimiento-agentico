@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0064",
+  "definicion": "Antes de confiar en un modelo para programar, se le encarga una tarea pequeña que le obligue a leer ficheros, editarlos y ejecutar las pruebas. Contestar bien en un chat no demuestra que sepa hacer ese recorrido.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Dónde falla un modelo que habla bien",
+      "parrafos": [
+        "Cuando pides a un agente que lea un fichero, el programa que lo rodea (el harness) envía al modelo tu encargo junto con la descripción de sus herramientas. El modelo propone una llamada a la herramienta de lectura, el harness aplica los permisos, abre el fichero y devuelve el contenido. Un modelo puede responder muy bien en un chat y fallar en este ciclo, por ejemplo escribiendo la llamada como texto corriente o pidiendo una ruta que no existe.",
+        "Esto importa sobre todo al probar modelos de otras empresas o modelos abiertos que se ejecutan en tu propio equipo. La posición de un modelo en una clasificación no sustituye la prueba con el modelo, el harness y la configuración que vas a usar."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un modelo abierto corrige la multibola",
+      "parrafos": [
+        "En una prueba con un modelo abierto de nueve mil millones de parámetros, servido con Ollama en un Mac, se le encargó corregir la función de multibola del juego de romper ladrillos, a la que se había preparado un fallo con el límite. En el primer intento el modelo no encontró los ficheros y terminó sin corregir nada. En el segundo se le dieron las rutas exactas: leyó los dos ficheros, editó la función y ejecutó las pruebas, que pasaron las cuatro.",
+        "Al revisar el cambio apareció algo que las pruebas no habían detectado: además de corregir el límite, el modelo había añadido un redondeo hacia abajo que nadie le había pedido. Con números enteros no cambia el resultado, pero es una decisión suya. Ante ese cambio no pedido, se le podría pedir que retirase el redondeo y volviese a ejecutar las pruebas."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Pasar el ciclo con una tarea pequeña indica que el modelo maneja las herramientas, no que rinda igual en cambios grandes. Y el resultado de una prueba concreta, con un equipo y unas rutas concretas, no se extiende a otras configuraciones."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Elige una tarea pequeña con fallo conocido",
+      "texto": "Escoge un cambio ya resuelto en tu proyecto, con pocas pruebas, y encárgaselo al modelo nuevo. Mira si lee los ficheros correctos, si edita y si ejecuta las pruebas. Si no encuentra los ficheros, repite dándole las rutas antes de descartarlo."
+    },
+    {
+      "titulo": "Repite el cambio y compara entornos",
+      "texto": "Parte del mismo commit anterior a la corrección, repite el encargo en el entorno habitual y con el modelo alternativo, y compara resultados con los mismos verificadores. Esta petición pide registrar bastante más que una prueba rápida: entorno, ayudas necesarias y diferencias.",
+      "pieza": "P-099"
+    },
+    {
+      "titulo": "Revisa el cambio aunque las pruebas pasen",
+      "texto": "Lee los cambios del código antes de aceptarlos y fíjate en lo que el agente haya añadido sin que se lo pidieras. La skill resume los cambios sin confirmar y señala riesgos; los archivos que Git todavía no sigue no aparecen en ese resumen.",
+      "pieza": "S-resumen-cambios"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0258",
+    "CAP-0286",
+    "CAP-0133",
+    "CAP-0100"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 15, página 306."
+}

@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0314",
+  "definicion": "Variante de la especificación como fuente en la que un fichero estructurado de reglas, revisado por el equipo, alimenta un generador propio y determinista que produce el código. Con las mismas reglas, la misma versión del generador y el mismo entorno, el resultado es el mismo.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una comisión de transferencia que no cambia entre intentos",
+      "parrafos": [
+        "Una tarifa bancaria puede combinar varios factores: por ejemplo, el importe transferido, el canal utilizado y el tipo de operación. Además, puede haber tramos, exenciones y reglas de redondeo. Si se encarga al agente una nueva función cada vez que cambia la tarifa, sus distintas respuestas pueden introducir diferencias.",
+        "Con esta variante, el agente ayuda a pasar la nota de tarifas a un fichero de tablas y reglas (en YAML, JSON o una hoja exportada), una persona de negocio lo revisa y un generador pequeño, un programa sin inteligencia artificial, lo convierte en código. Cuando cambia una tarifa, se edita el fichero, se vuelve a generar y se comprueba el resultado. El generador se revisa y se prueba como cualquier otro programa del proyecto."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Cómo se comprueba",
+      "parrafos": [
+        "Se reconstruye la salida desde cero en un entorno limpio y se compara con la que hay en el repositorio. La comparación no admite término medio: si el generador produce un fichero distinto del guardado, hay una divergencia. Si la integración continua está configurada para exigir esta comparación y detener el cambio cuando falla, la integración se detiene mientras se revisan las fuentes, la versión del generador, el entorno, las entradas externas y las posibles ediciones manuales. La diferencia de bytes no dice por sí sola cuál de esas causas la produjo.",
+        "Esta forma de trabajar encaja con módulos cuyas reglas deben poder justificarse y verificarse, también por personas, como el cálculo de comisiones o la tabla de puntuaciones del juego. Si el módulo es muy sencillo, quizá ni siquiera haga falta un generador."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Que el generador dé siempre el mismo resultado no impide que una operación real saque a la luz un caso que nadie previó. Cuando ocurra, hay que volver a quien conoce la tarifa, acordar el importe correcto y guardarlo como ejemplo junto a la nueva versión de la regla. El autor lo plantea como respuesta a la objeción de Kent Beck sobre el precio de abstraer."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide el generador y el fichero de reglas, no el código",
+      "texto": "Antes de que el agente toque el cálculo, pídele que escriba un fichero legible de tablas y reglas y, después, un generador pequeño que lo lea. Así la revisión se hace sobre las reglas y no sobre el código."
+    },
+    {
+      "titulo": "Regenera y compara antes de integrar",
+      "texto": "Cuando cambie el fichero o el generador, regenera en una carpeta temporal y lista qué ficheros difieren de los del repositorio. La skill se detiene y espera tu decisión en las diferencias que no hayas pedido.",
+      "pieza": "S-regenerar"
+    },
+    {
+      "titulo": "No edites a mano la salida",
+      "texto": "Indica al agente que cualquier cambio entra por las reglas o por el generador. Como es una instrucción y no un bloqueo, la comparación de la integración continua es lo que detecta una edición manual.",
+      "pieza": "P-133"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0310",
+    "CAP-0324",
+    "CAP-0313",
+    "CAP-0128"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 7, página 181."
+}

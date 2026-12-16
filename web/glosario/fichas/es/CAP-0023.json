@@ -1,0 +1,61 @@
+{
+  "id": "CAP-0023",
+  "definicion": "Un contrato de interfaz es el acuerdo que dice qué datos intercambian dos partes que se comunican, qué responde cada una y qué errores pueden darse. Se escribe antes de implementar para que las dos partes y sus pruebas partan del mismo texto.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué fija un contrato",
+      "parrafos": [
+        "Cuando dos partes de un sistema hablan entre sí, falta un acuerdo además de las reglas de negocio. Un contrato de interfaz recoge las operaciones que se ofrecen, los campos que se envían y su tipo, las respuestas posibles y los errores. Suele escribirse en un formato que una herramienta puede procesar, como OpenAPI para llamadas entre programas o AsyncAPI para mensajes.",
+        "La parte que ofrece el servicio se llama proveedor y la que lo usa, consumidor. Con el contrato escrito, el consumidor comprueba que envía los campos acordados y que sabe procesar la respuesta, y el proveedor comprueba su implementación contra los mismos ejemplos. Si el servicio todavía no existe, un servidor simulado puede responder según el contrato."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El límite diario de una transferencia",
+      "parrafos": [
+        "Un servicio de transferencias ofrece la operación /transfers/limit. Recibe el importe, lo ya transferido hoy y el límite diario, y devuelve si la transferencia se acepta y cuánto queda disponible. Con una transferencia de 500 euros y 1.000 ya transferidos en el día, el contrato dice que se acepta y que quedan 4.500.",
+        "El límite ratificado es 6.000. Si se acuerda bajarlo a 3.000, cambia también el contrato, y hay que revisar la entrada, la respuesta y las pruebas de los consumidores que seguían usando 6.000. Dejar que cada llamada elija su propio límite, en cambio, alteraría la regla del negocio, no solo el formato.",
+        "Una respuesta puede cumplir el esquema y aun así vulnerar el límite: por eso el contrato fija la forma y las pruebas de contrato comprueban además que el proveedor real responde lo que el consumidor necesita."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Un contrato no basta por sí solo",
+      "parrafos": [
+        "La validación del esquema detecta un campo que falta o un tipo equivocado, pero no que el cálculo sea correcto. Y un servidor simulado puede seguir respondiendo bien aunque el proveedor real haya cambiado. Para eso están las pruebas de contrato y, para el flujo entero con los demás sistemas, las de integración."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Acuerda el contrato antes de implementar",
+      "texto": "Si el cambio expone o consume un servicio, describe primero operaciones, campos, respuestas y errores, y pide al agente que implemente a partir de ese texto. Incluye lo que ocurre cuando el servicio no está disponible.",
+      "pieza": "P-034",
+      "aparte": "La petición se ocupa del fallo de un servicio: pide definir la respuesta acordada, añadir un cortacircuitos (una pausa automática tras varios errores seguidos) con tiempo de espera y reintento y registrar cada activación. La definición de las operaciones, los campos y el formato del contrato hay que pedirla aparte."
+    },
+    {
+      "titulo": "Escribe las condiciones de cada operación",
+      "texto": "En las funciones que no pueden fallar, pide que se escriba qué debe cumplirse antes de llamarlas y qué debe cumplirse al terminar, que se busque una implementación incorrecta que cumpla esas condiciones y que ninguna se debilite para que el código pase.",
+      "pieza": "P-030"
+    },
+    {
+      "titulo": "Revisa los contratos cuando cambie una regla",
+      "texto": "Cuando se ratifique un valor que aparece en el contrato, como un límite, busca qué entradas, respuestas y pruebas de los consumidores dependen de él antes de dar el cambio por cerrado."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0025",
+    "CAP-0223",
+    "CAP-0222",
+    "CAP-0224"
+  ],
+  "fuentes": [
+    {
+      "texto": "Fielding, R., Nottingham, M. y Reschke, J. (Eds.). (2022). *HTTP semantics* (RFC 9110). RFC Editor.",
+      "url": "https://doi.org/10.17487/RFC9110",
+      "etiqueta": "doi.org"
+    }
+  ],
+  "libro": "Capítulos 3 y 4, páginas 53 y 99."
+}

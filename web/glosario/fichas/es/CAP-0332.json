@@ -1,0 +1,80 @@
+{
+  "id": "CAP-0332",
+  "definicion": "Una nota puede guardarse como Markdown con cabecera YAML, como JSON, en una base de datos local o en herramientas de requisitos; cada forma gana algo y cuesta algo distinto.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cuatro maneras de guardar lo mismo",
+      "parrafos": [
+        "La explicación de una regla y sus datos (identificador, estado, relaciones) pueden vivir de varias formas. La más sencilla para empezar es un fichero Markdown con una cabecera YAML: la persona y el agente leen el texto, y Git revisa texto y datos en el mismo cambio. A cambio hace falta un programa que lea la cabecera, un validador de esquema y una forma de resolver los enlaces. Las otras opciones sirven a otras necesidades:"
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Opciones para representar las notas",
+      "columnas": [
+        "Opción",
+        "Qué aporta",
+        "Qué cuesta"
+      ],
+      "filas": [
+        [
+          "Markdown con cabecera YAML y esquema",
+          "Se lee como documento y se revisa con Git",
+          "Parser, validador, resolución de enlaces e índices; puede haber conflictos"
+        ],
+        [
+          "JSON con JSON Schema",
+          "Intercambio estructurado; el validador comprueba tipos y restricciones",
+          "No define por sí solo el negocio ni la autoridad, y el texto largo queda en valores"
+        ],
+        [
+          "Base de datos local",
+          "Consultas, índices y transacciones; SQLite funciona dentro del programa",
+          "Modelo, migraciones y recuperación; deja de ser un documento revisable"
+        ],
+        [
+          "StrictDoc, Doorstop o Sphinx-Needs",
+          "Requisitos con identidad, relaciones y vistas",
+          "Formatos y entornos propios; sus ideas se pueden adoptar sin instalarlos"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Qué elegir para empezar",
+      "parrafos": [
+        "Un equipo tiene cuarenta reglas del proyecto de seguros y quiere enlazarlas con sus pruebas. Pasarlas a una base de datos le daría consultas rápidas, pero tendría que diseñar el modelo y ya no podría revisar una regla como un texto en una solicitud de cambio. Empieza con Markdown y cabecera YAML, abre la prueba desde cada requisito y reserva la base de datos para los índices o el estado de la aplicación, que se pueden reconstruir.",
+        "Si más adelante otro equipo necesita importar esas reglas, existe ReqIF, un formato estándar para intercambiar requisitos con sus atributos y relaciones. Antes de enviar nada conviene comprobar qué conserva la herramienta de destino al importar, como el estado o los vínculos."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Prueba con Markdown y cabecera",
+      "texto": "Para un primer piloto basta con notas Markdown con cabecera YAML. Convierte una sola regla que ya haya dado problemas y comprueba que desde ella se abre su prueba."
+    },
+    {
+      "titulo": "Comprueba qué se pierde al exportar",
+      "texto": "Si vas a intercambiar requisitos con otra herramienta, importa dos o tres de ejemplo y mira si llegan el estado y los vínculos. Un requisito sin sus relaciones pierde parte de su valor."
+    },
+    {
+      "titulo": "Reserva la base de datos para lo derivado",
+      "texto": "Si necesitas consultas rápidas, guarda en una base local los índices y el estado operativo, y deja el texto de los requisitos en ficheros revisables."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0334",
+    "CAP-0262",
+    "CAP-0266",
+    "CAP-0325"
+  ],
+  "fuentes": [
+    {
+      "texto": "OMG (2016). *Requirements Interchange Format, version 1.2*.",
+      "url": "https://www.omg.org/spec/ReqIF/1.2",
+      "etiqueta": "OMG"
+    }
+  ],
+  "libro": "Capítulo 16, página 325."
+}

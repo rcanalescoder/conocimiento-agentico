@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0274",
+  "definicion": "OpenSpec's openspec/config.yaml file declares the schema of a change's documents, the project's shared context and the rules the assistant will receive when preparing them. It gives each proposal the team's conventions from the outset.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What goes in it",
+      "parrafos": [
+        "The file has three parts. The schema names the type of documents generated for each change. The context describes the project in a few lines: the technology and particularities that the assistant should always keep in mind. The rules are divided by document type, so different things can be required of the specifications, the design and the tasks.",
+        "All of this is text that reaches the assistant when it prepares the documents. Whether it has followed it has to be checked afterwards, with validation and review of the change."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The conventions of the brick-breaking game",
+      "parrafos": [
+        "The team building the game writes three things in config.yaml. In the context, that the game uses Canvas and ES2022, that the physics is calculated without touching the DOM and that the random number generator takes a seed. In the specification rules, that each requirement carries a verifiable scenario and an identifier of the form FR-NNN. In those for the tasks, that candidate tests are written before the code and that ratified ones are not touched without human approval. In those for the design, that every new dependency requires an ADR.",
+        "When the agent later prepares the multiball change, it receives those conditions when it creates the documents. You have to check whether it has followed them: for example, validation or review can detect a requirement without a scenario, and a person must check whether the new dependency has its decision recorded."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "It guides, it does not protect",
+      "parrafos": [
+        "config.yaml does not grant permissions or protect paths: a rule that says “do not touch ratified tests” is text that the agent can read and not obey. Real blocks have to be added outside OpenSpec, as explained in the entry on this file's limits."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write a short, checkable context",
+      "texto": "Ask it to describe in a few lines what the product is, what technology it is built with and where the code, the tests and the specification are. Review what information is worth including in the context. The prompt also asks for start and stop scripts to be prepared if they are needed.",
+      "pieza": "P-018"
+    },
+    {
+      "titulo": "Ask for changes as deltas per capability",
+      "texto": "Each change should mark every requirement as added, modified, removed or renamed and give it at least one scenario. This is the format that the config.yaml rules on specifications aim at.",
+      "pieza": "P-117"
+    },
+    {
+      "titulo": "Check whether the context helps",
+      "texto": "Solve the same task with the context loaded and without it, with the same tests, and compare how many pass and how many tokens are used. The prompt speaks of a skill, so adapt it for the configuration file.",
+      "pieza": "P-127"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0238",
+    "CAP-0242",
+    "CAP-0271",
+    "CAP-0153"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 13, page 284 (Spanish edition).",
+  "huella": "6bfabc33af043b40"
+}

@@ -1,0 +1,64 @@
+{
+  "id": "CAP-0281",
+  "definicion": "La complejidad esencial es la del propio problema: decidir qué debe hacer el programa. La accidental es la que añade la forma de construirlo. Los agentes abaratan buena parte de la segunda; la primera sigue exigiendo que alguien piense y se ponga de acuerdo.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Dos tipos de dificultad",
+      "parrafos": [
+        "Fred Brooks, en un artículo de 1987, distinguió las dificultades propias del problema de las que añaden los medios con los que se programa. Un agente reduce mucho estas últimas, porque escribe en segundos lo que a una persona le llevaría un rato. Las del problema no desaparecen: alguien tiene que haber decidido qué se quiere antes de que el código pueda ser correcto."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Qué cambia al pasar de triplicar a duplicar",
+      "parrafos": [
+        "Supón que el ladrillo multibola pasa de triplicar a duplicar, con el mismo tope de 200 bolas. El agente puede cambiar el cálculo en segundos. Lo que no puede hacer por su cuenta es decidir qué significa duplicar cuando hay 199 bolas, o si se duplican todas las bolas o solo la que rompe el ladrillo.",
+        "Esa decisión es la parte esencial. Una vez tomada, por ejemplo que el resultado sea el menor de dos veces las bolas actuales y 200, el agente la convierte en código y en pruebas, y las comprobaciones pueden verificar que con 2 bolas quedan 4 y con 199 quedan 200."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Pensar sin cerrarlo todo de antemano",
+      "parrafos": [
+        "Hay que abstraer, es decir, describir lo que el sistema debe hacer antes de verlo funcionar, y eso es difícil porque muchas preguntas aparecen mientras se construye. Hasta que se juega una partida con 150 bolas en pantalla cuesta saber si la persona que juega puede seguirlas. Lo razonable es empezar con una regla preliminar y corregirla con lo aprendido, evitando tanto improvisarlo todo como intentar cerrar cada detalle por adelantado hasta quedar paralizado.",
+        "Kent Beck planteó esta misma idea a comienzos de 2026 frente a las descripciones de SDD que piden escribir la especificación entera antes de implementar: si se hace así, se da por hecho que al construir no se aprenderá nada que obligue a cambiarla."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pregunta qué decisiones quedan sin tomar antes de pedir el código",
+      "texto": "Antes de implementar algo nuevo, pide la lista de lo que la especificación no resuelve al combinarlo con las reglas que ya existen, con lo que haría el código si nadie decide nada. Esas preguntas son la parte esencial, y las respondes tú.",
+      "pieza": "P-003"
+    },
+    {
+      "titulo": "Sustituye las palabras sin medida por una cifra",
+      "texto": "Cuando un requisito diga «rápido» o «adecuado», pide una cifra, y si un valor cambia el comportamiento, dale nombre y sitio en la especificación. Es una decisión que solo puede tomar quien conoce el producto.",
+      "pieza": "P-025"
+    },
+    {
+      "titulo": "Escribe una regla preliminar y revísala cuando veas el programa funcionando",
+      "texto": "Empieza con una versión corta de la regla, deja que el agente construya y ajusta el texto con lo que aparezca al jugar, como el número de bolas que se puede seguir en pantalla. Así aprendes durante la construcción sin dejarlo todo abierto."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0300",
+    "CAP-0293",
+    "CAP-0305",
+    "CAP-0307"
+  ],
+  "fuentes": [
+    {
+      "texto": "Brooks, F. P., Jr. (1987). No silver bullet — Essence and accidents of software engineering. *Computer*, 20(4), 10–19.",
+      "url": "https://doi.org/10.1109/MC.1987.1663532",
+      "etiqueta": "doi.org"
+    },
+    {
+      "texto": "Fowler, M. (2026, 8 de enero). *Fragments: January 8*. martinfowler.com.",
+      "url": "https://martinfowler.com/fragments/2026-01-08.html",
+      "etiqueta": "martinfowler.com"
+    }
+  ],
+  "libro": "Capítulo 3, página 65."
+}

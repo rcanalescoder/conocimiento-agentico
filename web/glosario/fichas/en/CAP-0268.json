@@ -1,0 +1,66 @@
+{
+  "id": "CAP-0268",
+  "definicion": "A helper subagent is an assistant to which the main Claude Code session delegates. It is described in a small project file that says which model it uses and which tools it may touch, it works in its own context and it returns a summary to the main session.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it brings and what it costs",
+      "parrafos": [
+        "A subagent reads everything that is needed in its own context and returns a short answer to the main session, so the main session does not carry the material that was read. Because its file sets the model and the tools, a reading task can be given a cheap model and have its permission to edit removed, while the main session, with a more capable model, decides and writes the changes. The project's permission rules also say whether the agent may launch subagents and which commands none of them may run.",
+        "Delegating is not free. Each subagent returns a summary that loses detail and adds its own loop of calls to the model, with more latency. Anthropic published a guide for those building agents that recommends keeping them for three situations: when the main agent's context grows so much that its performance measurably worsens, when there are independent tasks that can run in parallel with a clean context, and when a single agent chooses tools poorly or receives instructions that clash with each other."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Reviewing fees at a bank",
+      "parrafos": [
+        "At a bank, the fees team has to review how the rate for urgent transfers is applied. Before touching anything, they need to know what happens with real complaints, which means reading thousands of lines of logs and the anonymised transactions of the last quarter. That work suits a subagent: it reads all that material in its own context and returns a short list of the cases where the fee charged does not match the agreed rate. The main session decides on the change without having loaded a single line of the logs.",
+        "If the change meant reviewing fees on accounts, transfers and cards, and each area had its own module and tests, three subagents could review one area each. It would not be worth it, however, to split by topic a job that shares data: one for the fee and another for the daily limit of the same order would have to pass information to each other about the same transaction, and every handover would lose something."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "When the subagent fails",
+      "parrafos": [
+        "If the cheap subagent returns something useless, you need a rule that says when the work is repeated with a more capable model and who authorises it. It can be kept in the project's policy, next to the list of permitted models."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask it to justify each subagent",
+      "texto": "Before launching one, the agent should tell you what it needs it for, with which tools and whether it could do it in the same session at lower cost. The prompt limits simultaneous ones to two and requires those that only explore not to edit, but those conditions are only an instruction, not a block.",
+      "pieza": "P-085"
+    },
+    {
+      "titulo": "Measure whether it pays off before making it permanent",
+      "texto": "Run five to ten real tasks with the subagent and without it, twice each, and compare result, time and consumption. The prompt asks for a table and for the tasks whose result changes to be pointed out.",
+      "pieza": "P-086"
+    },
+    {
+      "titulo": "Assign the model according to the task",
+      "texto": "Ask for planning and decisions to be done with the session's model, for mechanical tasks to be delegated to the cheapest one that will do, and for the plan to say which model will be used for each part.",
+      "pieza": "P-084"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0194",
+    "CAP-0200",
+    "CAP-0218",
+    "CAP-0192"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic. (n.d.-f). *Create custom subagents*.",
+      "url": "https://code.claude.com/docs/en/sub-agents",
+      "etiqueta": "code.claude.com"
+    },
+    {
+      "texto": "Anthropic. (2026c, 22 October). *Building agents: When to fold subagents into your main agent loop*. Claude.",
+      "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "etiqueta": "claude.com"
+    }
+  ],
+  "libro": "Chapter 10, page 227 (Spanish edition).",
+  "huella": "e9d5e8dc6b7df951"
+}

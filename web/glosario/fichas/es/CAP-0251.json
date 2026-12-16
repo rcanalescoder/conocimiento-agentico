@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0251",
+  "definicion": "La orden /goal de Claude Code fija una condición de cierre y el agente sigue trabajando hasta que se cumple o encuentra un motivo para detenerse. Un modelo pequeño juzga solo leyendo la conversación, por lo que la condición debe nombrar una orden cuya salida quede escrita en ella.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Quién decide que se ha terminado",
+      "parrafos": [
+        "Tras cada turno, un modelo pequeño lee la conversación y decide si la condición se cumple. Si no, el agente continúa; si ve que no puede alcanzarla, se detiene. Ese modelo no ejecuta pruebas ni abre ficheros: solo ve lo que haya quedado escrito. Por eso una condición como «que funcione» no sirve, y una como «que las pruebas de colisiones terminen sin fallos, con su salida a la vista» sí, porque la orden deja un resultado que el juez puede leer.",
+        "La orden no establece por sí sola etapas ni pausas de revisión. Si se usa desde el principio para construir una funcionalidad, el agente puede avanzar sin las revisiones intermedias que el equipo esperaba."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El mismo objetivo, antes y después",
+      "parrafos": [
+        "En el juego de ladrillos, la condición de cierre es que el juego compile, pasen el linter y las pruebas, pueda abrirse en el navegador, se hayan observado los casos de la multibola y el README esté actualizado. Lanzada al principio, antes de revisar nada, el agente implementó la multibola, el README y un script de navegador en un solo turno de unos nueve minutos, saltándose las revisiones intermedias que el equipo quería hacer.",
+        "Colocada al final, cuando el trabajo ya se había hecho por incrementos revisados, cumple su papel: el agente ejecuta lo que falte, deja la salida de cada orden en la conversación y dice si la condición se cumple o qué falta."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Disponibilidad",
+      "parrafos": [
+        "Es una orden de Claude Code cuya disponibilidad depende de la versión. Para ejecuciones no interactivas, existen límites de turnos y de presupuesto aparte, que cortan el trabajo pero no definen cuándo está bien hecho."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe la condición con la orden que la demuestra",
+      "texto": "Pide al agente que, si la condición no dice con qué orden se comprueba, te proponga una antes de empezar y que no la dé por cumplida hasta que su salida aparezca en la conversación.",
+      "pieza": "P-094"
+    },
+    {
+      "titulo": "Constrúyelo por etapas y deja /goal para el cierre",
+      "texto": "Parte el trabajo en unidades pequeñas, cada una con algo que puedas probar al terminar, y reserva la condición automática para confirmar que no falta nada.",
+      "pieza": "P-024"
+    },
+    {
+      "titulo": "Comprueba por tu cuenta lo que no pueda ver el juez",
+      "texto": "Que un modelo dé la condición por cumplida es una revisión asistida. Revisa tú el diff y deja que la verja de integración compruebe el commit con una orden que no dependa del agente.",
+      "pieza": "P-043"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0150",
+    "CAP-0171",
+    "CAP-0209",
+    "CAP-0038"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic. (s. f.). *Keep Claude working toward a goal*.",
+      "url": "https://code.claude.com/docs/en/goal",
+      "etiqueta": "code.claude.com"
+    }
+  ],
+  "libro": "Capítulo 3, página 51, y capítulo 10, página 232."
+}

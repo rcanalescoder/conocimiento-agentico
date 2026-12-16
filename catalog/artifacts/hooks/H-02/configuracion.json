@@ -1,5 +1,10 @@
 {
   "evento": "PreToolUse",
-  "matcher": "Edit|Write",
-  "orden": ".claude/hooks/proteger-ratificado.py"
+  "matcher": "Edit|Write|NotebookEdit",
+  "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/proteger-ratificado.mjs\"",
+  "siFalla": "block",
+  "programa": {
+    "fichero": "proteger-ratificado.mjs",
+    "huella": "sha256:8e0ac4ff941f09e64e51dad96405ba1f81b12077d032dd70d55adb8122ba1a7e"
+  }
 }

@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0182",
+  "definicion": "Each change is assigned to the agent in its own Git branch and folder, with permissions limited to the paths it needs and a spending cap, and with every attempt noted in a log kept outside the conversation. These limits reduce the reach of a mistake, and the log helps to resume the work if something is interrupted.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Three limits that reinforce each other",
+      "parrafos": [
+        "A Git branch is a line of work separate from the accepted version of the project, so that changes in progress do not affect it until someone merges them. The change's own folder holds its papers (proposal, tasks, handover). The per-path permissions say which files it may read, edit or not touch without asking. The budget sets how much the run may spend. Each limits a different risk, and together they reduce the possible damage if the agent gets something wrong.",
+        "These limits have to work even if the model does not respect them. If the agent edits directly inside a bounded folder, you need barriers that do not depend on it following them. An instruction written in CLAUDE.md guides but does not prevent; a permission rule or a hook does act, as long as they are configured and cover the route that is used."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Multiball in its own branch",
+      "parrafos": [
+        "The multiball change is carried in its own branch and its folder changes/multiball/. In the project settings, the files in specs/ and the project constitution are marked to ask for confirmation before being edited, and reading the secrets file .env is denied.",
+        "The agent works inside that branch, and each attempt is noted with the task, the version, the operation, the evidence and the next step. If the session is cut off, whoever resumes looks at the log and knows whether an attempt never started, was left pending, or finished without the reply arriving."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "This is framed as a requirement for an SDD application that is still being built, not as something Claude Code already comes configured with. A hook only watches the edits made with the editing tools: if the agent changes a file with a terminal command, it does not notice, and that is why it is worth repeating the check in continuous integration."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Protect what the agent must not change without asking you",
+      "texto": "Set up a block on editing the ratified tests, the cases and the deployment configuration, and an automatic check before each commit that also detects changes made through scripts. That prompt also reminds the agent that publishing or deleting never goes ahead without your explicit yes.",
+      "pieza": "P-037"
+    },
+    {
+      "titulo": "Deny access to secrets to subagents as well",
+      "texto": "Ask that the session and its subagents cannot read the credential files, and also check access through the terminal and through MCP servers. The rule written in CLAUDE.md only reminds of the restriction; the permission is what makes it effective, on the routes it actually covers.",
+      "pieza": "P-087"
+    },
+    {
+      "titulo": "Put a cap on every unattended run",
+      "texto": "Set limits on turns and on cost when you launch the agent in non-interactive mode, and review what was left done when they are reached."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0171",
+    "CAP-0162",
+    "CAP-0187",
+    "CAP-0152"
+  ],
+  "fuentes": [],
+  "libro": "Appendix B, page 425 (Spanish edition).",
+  "huella": "1ad840b0f609e5a2"
+}

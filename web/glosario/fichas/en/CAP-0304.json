@@ -1,0 +1,71 @@
+{
+  "id": "CAP-0304",
+  "definicion": "A sensor is any check that looks at what the agent has already done and sends back a signal it can use to correct itself: static analysis, tests, logs or a second agent that reviews.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Two kinds of sensors",
+      "parrafos": [
+        "A computational sensor is a program that applies a written check: a linter, an automated test, a rule that counts forbidden imports. It is usually fast and gives the same verdict for the same change, as long as the test does not depend on chance or on the computer it runs on. An inferential sensor is a model that judges, and it is used for what calls for judgement, although it is more expensive and may give different answers on two readings. Birgitta Böckeler observes that computational ones reliably detect structural matters, such as duplicated code, complexity, missing coverage or departures from the architecture.",
+        "No sensor of either kind reliably detects a wrong diagnosis or a misunderstood instruction. If nobody said clearly what was wanted, there is nothing the sensor can compare the result against."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Two sensors for a brick-breaking game",
+      "parrafos": [
+        "In the game, the physics logic must not depend on the screen. That boundary is written as a rule that a tool checks (dependency-cruiser in a JavaScript project, ArchUnit in a Java one): no file in the physics folder may import anything from the interface folder. Continuous integration, the automatic process that runs the checks on every change, counts how many forbidden imports there are."
+      ],
+      "codigo": "Rule: no file in src/physics/ imports anything from src/ui/\nForbidden imports: ==0==  →  integration continues\nForbidden imports: ==1==  →  integration stops",
+      "despues": [
+        "If the agent takes the shortcut of making the physics read the screen canvas directly, the counter goes up to one and the change is stopped even though all the multiball tests are still green.",
+        "The second sensor watches performance: with 200 balls on screen, no frame may take longer than 16 milliseconds on a reference machine. Until the machine, the browser, the recorded game and the way of measuring are pinned down, that threshold is only a draft. Once they are fixed, continuous integration can measure it the same way every time."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Each sensor watches only what it measures. The imports one does not see a boundary that is crossed through a global variable or an intermediate module: for that you need another rule or a specific test."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Turn an architecture rule into a check that counts violations",
+      "texto": "Write down which modules may not import which, and have continuous integration count the violations, so that a single one keeps the change out. It only works if you have continuous integration configured and a tool that reads imports; the prompt does not take care of that setup, so ask for it first if you are missing it.",
+      "pieza": "P-076"
+    },
+    {
+      "titulo": "Fix how a performance threshold is measured before demanding it",
+      "texto": "For each performance requirement, specify the load, the environment, the metric and the threshold, and add a test that fails if it is exceeded. If the machine where the check runs is not a valid reference, it is worth knowing that before trusting the figure.",
+      "pieza": "P-077"
+    },
+    {
+      "titulo": "Take out of the instructions what a sensor already watches",
+      "texto": "If a linter or a test detects a style or structure rule in seconds, remove it from the agent's instructions file and let the code watch it. The file becomes shorter and focused on what guides the work. Agreed business rules still need their tests."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0290",
+    "CAP-0298",
+    "CAP-0306",
+    "CAP-0276"
+  ],
+  "fuentes": [
+    {
+      "texto": "Böckeler, B. (2026a, 2 April). *Harness engineering for coding agent users*. martinfowler.com.",
+      "url": "https://martinfowler.com/articles/harness-engineering.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Böckeler, B. (2026b, 27 May). *Maintainability sensors for coding agents*. martinfowler.com.",
+      "url": "https://martinfowler.com/articles/sensors-for-coding-agents.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Ford, N., Parsons, R. and Kua, P. (2017). *Building evolutionary architectures: Support constant change*. O’Reilly Media."
+    }
+  ],
+  "libro": "Chapter 8, page 218 (Spanish edition).",
+  "huella": "0fcee123a8cd18d3"
+}

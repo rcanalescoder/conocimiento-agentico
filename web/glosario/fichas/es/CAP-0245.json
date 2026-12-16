@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0245",
+  "definicion": "BMAD es un método que organiza el trabajo como un equipo de agentes con papeles definidos y que parte los documentos de requisitos por épicas, de modo que cada historia llegue al agente que programa con el contexto que necesita.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Papeles y troceado",
+      "parrafos": [
+        "BMAD asigna a distintos agentes las funciones de análisis, producto, arquitectura y programación. Divide los documentos extensos en partes y prepara cada historia con los requisitos, las decisiones técnicas y los criterios de prueba que necesita quien la implemente.",
+        "A cambio, es de los marcos que más proceso imponen. Conviene mirarlo como una fuente de ideas (dividir, dar a cada agente solo lo suyo) y no tanto como un procedimiento que haya que adoptar entero."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El agente de la multibola con solo lo suyo",
+      "parrafos": [
+        "En el juego de ladrillos, el agente que implementa la multibola recibiría el requisito FR-002 (cuántas bolas se crean cuando se pasa del tope) y la regla de arquitectura que separa la física de la pantalla. No tendría que leer los requisitos de puntuación ni los de niveles. Menos contexto irrelevante significa menos distracciones y menos gasto, y deja la decisión de qué entra en cada historia en manos de quien trocea el documento."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Roles, no autoridad",
+      "parrafos": [
+        "Que un agente haga de arquitecto no lo convierte en quien ratifica las decisiones. Quién aprueba cada regla y qué pruebas protegen lo aprobado sigue siendo una decisión del equipo, como con cualquier otro método."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Parte el encargo en unidades con su contexto",
+      "texto": "Antes de una tarea larga, pide unidades pequeñas indicando para cada una qué se verá al terminar, qué requisitos cubre, qué ficheros toca y cómo se comprueba. Si se delega en un subagente, debe recibir eso mismo, lo que queda fuera y un tope de llamadas.",
+      "pieza": "P-024"
+    },
+    {
+      "titulo": "Carga las reglas solo donde hacen falta",
+      "texto": "Separa las reglas generales de las que valen para una zona del proyecto, y pide que se te diga qué ficheros de reglas se han tenido en cuenta al terminar.",
+      "pieza": "P-111"
+    },
+    {
+      "titulo": "Revisa lo que cada papel entrega",
+      "texto": "Si usas agentes distintos para redactar y para implementar, pide al que revisa que no arregle nada y que deje una lista con fichero, línea y motivo. Así los papeles no se mezclan.",
+      "pieza": "P-064"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0142",
+    "CAP-0098",
+    "CAP-0195",
+    "CAP-0173"
+  ],
+  "fuentes": [
+    {
+      "texto": "BMad Code. (s. f.). *BMAD-METHOD: Breakthrough method for agile AI-driven development* [Repositorio de código]. GitHub.",
+      "url": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "etiqueta": "github.com"
+    }
+  ],
+  "libro": "Capítulo 14, página 296."
+}

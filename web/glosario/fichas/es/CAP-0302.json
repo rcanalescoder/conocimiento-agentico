@@ -1,0 +1,91 @@
+{
+  "id": "CAP-0302",
+  "definicion": "Un requisito estructurado es una obligación del sistema escrita con una plantilla fija y con un identificador. Separa el suceso que la activa, el estado en que se aplica y la respuesta que se puede observar, y así es más fácil notar que dos personas la están leyendo de manera distinta.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Una frase que nadie puede comprobar",
+      "parrafos": [
+        "Sin plantilla, una regla del juego podría quedar escrita como «el ladrillo multibola debe comportarse de forma razonable y no romper la partida». Cada lector entiende algo distinto y ninguna prueba puede decidir si se cumple. Un requisito estructurado obliga a decir qué suceso dispara la regla, en qué situación y qué resultado se puede contar.",
+        "La plantilla más usada aquí se llama EARS (*Easy Approach to Requirements Syntax*). Se propuso en Rolls-Royce para los requisitos de los motores aeronáuticos. Ofrece cinco patrones que se pueden combinar:"
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "columnas": [
+        "Patrón",
+        "Ejemplo en el Arkanoid"
+      ],
+      "filas": [
+        [
+          "Ubicuo (se aplica siempre)",
+          "EL SISTEMA DEBERÁ producir la misma puntuación con la misma versión, estado inicial, generador, semilla, entradas y condiciones de simulación."
+        ],
+        [
+          "Dirigido por evento",
+          "CUANDO se destruya un multiplicador-x3, EL SISTEMA DEBERÁ triplicar las bolas activas, sin pasar de 200."
+        ],
+        [
+          "Dirigido por estado",
+          "MIENTRAS haya 200 bolas activas, EL SISTEMA NO DEBERÁ crear más."
+        ],
+        [
+          "Comportamiento no deseado",
+          "SI triplicar superara el límite, ENTONCES EL SISTEMA DEBERÁ crear solo las bolas que quepan."
+        ],
+        [
+          "Opcional",
+          "DONDE la variante incluya bonus de velocidad, EL SISTEMA DEBERÁ aplicarlo una vez por ladrillo."
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El ladrillo multiplicador",
+      "parrafos": [
+        "El requisito FR-001 de la multibola, con el tope de bolas nombrado como valor propio (FR-002, MAX_BALLS = 200):"
+      ],
+      "codigo": "FR-001  CUANDO se destruya un ladrillo multiplicador-x3,\n        EL SISTEMA DEBERÁ dejar ==min(3 × n, 200)== bolas activas,\n        donde n es el número de bolas activas antes del impacto.",
+      "despues": [
+        "La fórmula `min(3 × n, 200)` significa «el menor de los dos números»: el triple de las bolas o 200. Con este texto se puede comprobar la regla sin leer el código: con dos bolas en juego quedan seis, y con 199 quedan 200. «Bola activa» tiene su propia definición (una bola en juego que no ha caído por debajo de la pala), de modo que todos hablan de lo mismo. Separar el detonante, el estado y la respuesta obliga a rellenar huecos que una frase libre suele ocultar, y le da al agente piezas más fáciles de convertir en preguntas y pruebas candidatas. La decisión de si la regla es la adecuada sigue siendo de una persona."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Cada requisito ratificado puede guardarse en un fichero propio dentro de `specs/`, con una cabecera que indica su identificador, su estado, su versión, quién lo decide y lo ratificó, la petición de la que sale y los casos, decisiones y pruebas que lo acompañan. La regla va debajo, escrita con EARS."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide los requisitos con identificador y plantilla",
+      "texto": "Pide que cada requisito lleve su identificador, siga una plantilla EARS y use los términos del glosario, sin elegir tecnología. Léelos tú antes de aceptarlos: la plantilla ordena la regla, pero no decide si es la correcta.",
+      "pieza": "S-requisitos"
+    },
+    {
+      "titulo": "Pon una medida a cada requisito de calidad",
+      "texto": "Pide que cada requisito de calidad (rendimiento, seguridad, accesibilidad) tenga una condición observable y una comprobación; si usa una magnitud, que fije la medida, el umbral y el entorno.",
+      "pieza": "P-049"
+    },
+    {
+      "titulo": "Guarda cada requisito en su fichero con su cabecera",
+      "texto": "Pide que cree la estructura de carpetas con la especificación y guarde cada requisito en un fichero propio de `specs/`. La petición crea además otras carpetas del método, así que léela antes de ejecutarla.",
+      "pieza": "P-017"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0300",
+    "CAP-0305",
+    "CAP-0292",
+    "CAP-0293"
+  ],
+  "fuentes": [
+    {
+      "texto": "Mavin, A., Wilkinson, P., Harwood, A. y Novak, M. (2009). *Easy approach to requirements syntax (EARS)*. En 2009 17th IEEE International Requirements Engineering Conference (pp. 317–322). IEEE.",
+      "url": "https://doi.org/10.1109/RE.2009.9",
+      "etiqueta": "IEEE RE 2009"
+    }
+  ],
+  "libro": "Capítulo 3, páginas 51, 57, 66 y 68; capítulo 4, páginas 113, 117 y 120."
+}

@@ -1,5 +1,9 @@
 {
   "evento": "SessionStart",
   "matcher": "",
-  "orden": "cat docs/constitucion.md docs/relevo.md"
+  "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/inicio.mjs\"",
+  "programa": {
+    "fichero": "inicio.mjs",
+    "huella": "sha256:41d554586dc6cfc34eadf24748c9a756328aa90536ce8650720fd0cf72926f71"
+  }
 }

@@ -1,0 +1,92 @@
+{
+  "id": "CAP-0291",
+  "definicion": "Un hook es una orden que el entorno ejecuta de forma automática cuando ocurre un evento, como terminar una edición. Automatiza cuándo se ejecutan las pruebas, pero no decide qué deben comprobar: eso lo fija la especificación.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué tiene un hook y qué le falta",
+      "parrafos": [
+        "Cada hook combina tres cosas: un evento, que dice qué acaba de ocurrir; un filtro (en Claude Code, *matcher*), que limita los casos en que actúa; y una acción. Al abrir la sesión puede recuperar un resumen del trabajo anterior. Después de cada edición puede aplicar el formato y ejecutar una prueba. Antes de usar una herramienta, puede bloquear la edición de un fichero protegido terminando con el código de salida 2, y el motivo le llega al agente.",
+        "La diferencia con una skill está en lo que la pone en marcha: la skill ofrece un procedimiento que el agente puede aplicar, y el hook responde a un evento configurado y solo actúa dentro del evento, el filtro, los permisos y el alcance definidos."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Qué aporta cada pieza y qué no hace",
+      "columnas": [
+        "Pieza",
+        "Qué aporta",
+        "Qué no hace"
+      ],
+      "filas": [
+        [
+          "CLAUDE.md",
+          "Instrucciones del proyecto que se cargan en la sesión",
+          "Obligar: el agente puede perder una regla"
+        ],
+        [
+          "Skill",
+          "Un procedimiento que el agente puede seguir",
+          "Obligar al agente a seguirlo"
+        ],
+        [
+          "Hook",
+          "Ejecutar una acción cuando ocurre un evento",
+          "Decidir qué debe comprobar la prueba que lanza"
+        ],
+        [
+          "Especificación",
+          "Qué comportamiento se ha acordado, con sus reglas y ejemplos",
+          "Ejecutarse sola: necesita pruebas y algo que las lance"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un hook que lanza las pruebas tras cada edición",
+      "parrafos": [
+        "El equipo que construye el juego configura en `.claude/settings.json` un hook que, cada vez que el agente usa la herramienta `Edit`, ejecuta las pruebas:"
+      ],
+      "codigo": "\"hooks\": {\n  \"PostToolUse\": [\n    { \"matcher\": \"==Edit==\",\n      \"hooks\": [ { \"type\": \"command\", \"command\": \"npm test\" } ] }\n  ]\n}",
+      "despues": [
+        "Mientras esté configurado, el hook lanza `npm test` después de cada uso de `Edit`. Para crear ficheros enteros el agente usa otra herramienta, `Write`, que habría que añadir al filtro. Los hooks no vienen activados por defecto. Lo que no puede hacer es juzgar la prueba. Si la de la multibola solo verifica que no salta ningún error, el hook la ejecutará igual y saldrá en verde. Qué debe comprobar cada prueba lo decide la especificación, y para que el resultado impida integrar un cambio hace falta una política conectada a él, una verja."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Un hook que vigila las herramientas de edición no ve una orden como `sed` lanzada desde la terminal. Lo que deba cumplirse siempre necesita permisos del sistema o aislamiento, además del hook."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Lanza las pruebas rápidas tras cada edición",
+      "texto": "Pide que, tras editar el código, el agente pase el formateador y las pruebas rápidas. La petición solo se lo dice al agente; para que ocurra de forma automática hay que configurar el hook en el proyecto.",
+      "pieza": "P-039"
+    },
+    {
+      "titulo": "Revisa qué comprueba cada prueba que el hook ejecuta",
+      "texto": "Pide una revisión de las pruebas con la regla delante, que señale aserciones vacías, pruebas omitidas y valores esperados copiados del propio código.",
+      "pieza": "P-008"
+    },
+    {
+      "titulo": "Saca los valores esperados de la especificación",
+      "texto": "Pide que cada prueba compruebe una cosa a través del comportamiento visible y que su valor esperado salga de la regla acordada, nunca de ejecutar el código. La petición menciona la guía de pruebas del proyecto; si no tienes una, quita esa frase.",
+      "pieza": "P-007"
+    },
+    {
+      "titulo": "Haz que la integración rechace lo que falle",
+      "texto": "Una comprobación que corre en cada pull request y falla ante una prueba rota o desaparecida convierte el resultado en verja. Para que bloquee de verdad, la protección de la rama principal debe estar activada en tu repositorio.",
+      "pieza": "P-043"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0290",
+    "CAP-0278",
+    "CAP-0298",
+    "CAP-0286"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 2, páginas 36 y 38."
+}

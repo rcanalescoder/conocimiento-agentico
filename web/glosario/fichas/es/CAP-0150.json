@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0150",
+  "definicion": "La orden /goal de Claude Code fija una condición de cierre y deja que el agente siga trabajando hasta cumplirla. Conviene reservarla para el final, para comprobar que no falta nada, y no lanzarla antes de las etapas que quieres revisar una a una.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué hace y qué mira",
+      "parrafos": [
+        "Con /goal escribes una condición, por ejemplo «termina cuando pasen las pruebas y el juego se abra en el navegador», y el agente itera hasta que un verificador juzga que se cumple o hasta que encuentra un motivo para parar. Ese verificador es un modelo que solo lee la conversación: no ejecuta nada ni abre ficheros. Por eso cada criterio de la condición tiene que corresponder a una orden cuya salida quede escrita en ella, como el resultado de las pruebas. La frase «he terminado» del agente no cuenta como prueba.",
+        "La condición también conviene distinguirla del propósito del proyecto. El propósito dice para qué existe el proyecto y sirve para decidir si una petición encaja. El objetivo de /goal es un resultado operativo que se puede dar por alcanzado."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El mismo /goal, antes y después",
+      "parrafos": [
+        "Al construir un clon del juego de los ladrillos con Claude Code, la condición era que el juego compilase, pasaran el linter y las pruebas, se abriera en el navegador, se hubieran observado los casos de multibola y estuviera actualizado el README. Se lanzó primero antes de empezar las etapas. El agente implementó la multibola, el README y un script de navegador en un único turno de algo más de nueve minutos y se saltó todas las revisiones intermedias que se querían hacer una a una.",
+        "Cuando el trabajo se hizo por incrementos revisados y la condición se dejó para el final, /goal cumplió su función: comprobar que lo pedido estaba hecho, ejecutar lo que faltara, dejar su salida en la conversación y decir si se cumplía o qué faltaba."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Un ensayo, no una garantía",
+      "parrafos": [
+        "El episodio sale de un ensayo con una versión concreta de Claude Code. Cómo se comporte /goal en otra versión puede ser distinto, así que conviene consultar la documentación oficial y repetir la comprobación en tu proyecto."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Construye por etapas y deja /goal para el cierre",
+      "texto": "Revisa cada incremento antes de pasar al siguiente. Cuando todos estén hechos, lanza /goal con la condición de cierre del encargo completo."
+    },
+    {
+      "titulo": "Escribe cada criterio como una orden",
+      "texto": "Si la condición de cierre no dice con qué orden se comprueba, pide al agente que te proponga una antes de empezar y que no dé nada por cumplido hasta que su salida aparezca en la conversación.",
+      "pieza": "P-094"
+    },
+    {
+      "titulo": "Repasa lo que quedó abierto",
+      "texto": "Antes de dar la tarea por terminada, pide la lista de tareas abiertas y un repaso punto por punto de lo que pediste: qué está hecho, qué falta y qué no se ha podido comprobar.",
+      "pieza": "P-041"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0251",
+    "CAP-0195",
+    "CAP-0171",
+    "CAP-0143"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic (s. f.). *Keep Claude working toward a goal*.",
+      "url": "https://code.claude.com/docs/en/goal",
+      "etiqueta": "code.claude.com"
+    }
+  ],
+  "libro": "Capítulos 3 y 10, páginas 51 y 248."
+}

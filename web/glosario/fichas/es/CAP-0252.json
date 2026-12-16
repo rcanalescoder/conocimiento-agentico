@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0252",
+  "definicion": "La orden /init de Claude Code lee el código del proyecto y prepara el CLAUDE.md, el fichero de instrucciones que se carga al empezar cada sesión. Si el fichero ya existe, revisa y propone mejoras sin sobrescribirlo.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué prepara y cuándo conviene lanzarla",
+      "parrafos": [
+        "Un CLAUDE.md explica cómo se trabaja en el repositorio: qué es el producto, cómo está organizado, qué tecnología usa y qué órdenes hay para instalar, arrancar, compilar, pasar el linter y ejecutar las pruebas. /init lo redacta mirando el proyecto, por ejemplo leyendo las órdenes reales de package.json y cómo se reparten src/ y tests/. Conviene ejecutarla cuando exista código del que pueda extraer información. Si el proyecto ya está en marcha, puede hacerse al comenzar a trabajar con el agente; si las reglas hacen falta desde el primer momento, se puede escribir un CLAUDE.md mínimo antes de generar código.",
+        "El resultado hay que leerlo y comprobarlo. Debe recoger el propósito, la estructura, la tecnología y los comandos verdaderos. Cuando se ejecuta de nuevo, Claude Code revisa el fichero y propone mejoras con lo que encuentra en el código."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un fichero que el equipo no ha tecleado",
+      "parrafos": [
+        "Con la primera versión del juego de ladrillos ya en el repositorio, el equipo ejecuta /init. El CLAUDE.md que sale recoge la arquitectura (la lógica del juego separada del navegador), las órdenes reales de package.json, una trampa de la versión de Node al ejecutar las pruebas y la prohibición de git push, que leyó en los permisos. El equipo lo revisa línea a línea y lo guarda en Git.",
+        "La especificación funcional de la multibola no va ahí, sino en un documento aparte. El CLAUDE.md explica cómo trabajar, no qué construir."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "El fichero también se lee y se paga",
+      "parrafos": [
+        "Todo lo que se añade al fichero forma parte del contexto de cada sesión. Es preferible reservarlo para reglas que el equipo revisa de verdad y llevar los detalles de uso ocasional a skills o especificaciones."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Lanza /init con código ya escrito",
+      "texto": "Para que lea la estructura y las órdenes reales, ejecútalo cuando el proyecto ya tenga una primera versión. Después abre el CLAUDE.md y comprueba cada comando antes de fiarte de él."
+    },
+    {
+      "titulo": "Que cada regla tenga respaldo en el repositorio",
+      "texto": "Pide al agente que revise el CLAUDE.md y señale qué instrucciones no están respaldadas por una especificación, una decisión, una prueba o la guía de pruebas, y dónde guardarlas para poder reconstruirlo sin ellas.",
+      "pieza": "P-098"
+    },
+    {
+      "titulo": "Mantenlo breve y con alcance",
+      "texto": "Describe el producto, la tecnología y dónde está cada cosa, y separa las reglas globales, las del proyecto y las que solo valen para ciertas tareas. La petición incluye también scripts de arranque y parada; quédate con lo que necesites.",
+      "pieza": "P-018"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0145",
+    "CAP-0153",
+    "CAP-0253",
+    "CAP-0261"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 3, página 51."
+}

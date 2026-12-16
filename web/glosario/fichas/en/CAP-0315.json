@@ -1,0 +1,83 @@
+{
+  "id": "CAP-0315",
+  "definicion": "Three images for the same goal: that an automatic check stops a change from moving forward even if the agent generates the code differently each time. The cage is the set of gates, the ratchet prevents going back on what has been approved, and the gate is the check that blocks.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "What each piece does",
+      "columnas": [
+        "Piece",
+        "What it is",
+        "When it fails"
+      ],
+      "filas": [
+        [
+          "Gate",
+          "An executable check that the integration policy requires to pass before a change is accepted",
+          "It is not mandatory, or the test does not check what matters"
+        ],
+        [
+          "Ratchet",
+          "The mechanism that protects each approved behaviour: it changes only through an explicit decision that updates the specification and its test at the same time",
+          "Someone changes a test's expected value without that decision"
+        ],
+        [
+          "Deterministic cage",
+          "The set of gates that limits what can move forward, even if the model's generation is probabilistic",
+          "A gate that can be bypassed"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The ball cap goes back up to 201",
+      "parrafos": [
+        "The agent opens a change proposal with multiball and all the tests pass. Later, without anyone asking, it raises the ball cap to 201. The test that watches the limit (with 199 balls, 200 must remain) fails. If continuous integration runs that test as a mandatory check and the branch is protected, the change cannot be merged while it fails. If the cap really does need to go up, someone decides the change, the specification and the test are modified in the same decision, and the gate goes green again.",
+        "Another possible failure is that the agent pushes a last *commit* after the approval. If the platform keeps the earlier approval, code that nobody has reviewed or tested can get in. To avoid it, the main branch is protected, continuous integration is required to be green on the latest *commit*, and earlier approvals are dismissed each time a new one arrives."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "A gate only checks what someone knew how to put in the test: if all the new balls come out from the same point, a test that only counts them passes green. Also, a check written in a document, with no program to apply it and no permissions to stop it being skipped, protects less."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Set up a command that vouches for a change",
+      "texto": "Ask for a single command that checks that the tests pass, that the approved tests and cases remain unchanged and that nothing is left uncommitted. It has to run in continuous integration and be marked as mandatory on the repository platform.",
+      "pieza": "P-043"
+    },
+    {
+      "titulo": "Write the integration policy",
+      "texto": "The prompt creates a file with which tests are mandatory, which paths require review by a person and which changes stop the work. The agent only tells you which branch protection options to turn on; you turn them on in the platform.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Protect what is already ratified",
+      "texto": "If a change touches an approved test, the agent must stop and show you what would change. That prompt is an instruction; to stop it being skipped you also need a protection that blocks the merge.",
+      "pieza": "P-105"
+    },
+    {
+      "titulo": "Check that the test bites",
+      "texto": "Change by hand the value it watches (raise the cap by one), run the test and confirm that it fails before relying on it. Then undo the change.",
+      "pieza": "P-071"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0041",
+    "CAP-0116",
+    "CAP-0067",
+    "CAP-0298"
+  ],
+  "fuentes": [
+    {
+      "texto": "Winters, T., Manshreck, T. and Wright, H. (2020). *Software engineering at Google: Lessons learned from programming over time*. O'Reilly.",
+      "url": "https://abseil.io/resources/swe-book",
+      "etiqueta": "abseil.io"
+    }
+  ],
+  "libro": "Chapter 21, page 356, and page 10 (Spanish edition).",
+  "huella": "6f6e208481d66cfa"
+}

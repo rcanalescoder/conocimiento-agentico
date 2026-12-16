@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0158",
+  "definicion": "A rule given to the agent for two situations when clarifying a requirement: if two areas interpret it differently, it stops and asks someone with authority to decide before going on, even if there is an order to finish; and if information is missing, it does not invent it to make the document look complete.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Two temptations it avoids",
+      "parrafos": [
+        "When a specification contains a gap or two people understand it differently, an agent in a hurry tends to take the quickest way out: choose one of the readings, or write whatever seems reasonable into the gap. The document ends up complete and consistent, and the decision is still not taken by whoever should take it. The error appears later, in the code, with an appearance of agreement that nobody gave.",
+        "The rule changes that in two respects. Faced with disagreement, the agent stops and demands an owner of the decision, that is, a person or an area that answers for that rule. And faced with a gap, it does not fill it: it leaves it marked with the specific question. This holds even when there is an order to finish, because finishing with an invented answer filling the gap is not finishing."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The daily limit and the scheduled transfer",
+      "parrafos": [
+        "In a banking application a daily limit on transfers is requested. On reviewing it, the agent finds two readings. The operations area understands that a scheduled transfer counts on the day it is executed. The risk area understands that it counts on the day it is scheduled. The prompt does not settle it and the delivery date is tight.",
+        "The agent chooses neither. It notes both readings with who defends each, leaves the requirement marked as pending clarification, asks who can decide it and does not go on with anything that depends on that decision. When the person responsible answers, the answer is written next to the requirement. A noted answer is not yet a ratified requirement: that happens when the right person approves it."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "It is an instruction",
+      "parrafos": [
+        "The agent may not follow it, especially in a long session. What really matters (that a rule does not become ratified without a person) is checked with a control in the repository, such as mandatory review."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Use a skill that clarifies before planning",
+      "texto": "The clarify skill lists the decisions the specification does not settle, asks one at a time and waits for your answer before going on. If two sources disagree, it records both and takes the decision to whoever it belongs to. It also notes the answers and leaves open questions marked; it chooses no alternative and writes no code.",
+      "pieza": "S-aclarar"
+    },
+    {
+      "titulo": "Write the answers into the specification",
+      "texto": "Ask for the answers not to stay in the chat: for them to be noted as decisions in the specification and for each question to be copied with its answer into the change note.",
+      "pieza": "P-050"
+    },
+    {
+      "titulo": "Name the owner of each rule",
+      "texto": "Note who answers for each business rule, so that the agent knows to whom to take a disagreement. Without that name, the question ends up with whoever happens to be typing in the chat."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0002",
+    "CAP-0009",
+    "CAP-0084",
+    "CAP-0136"
+  ],
+  "fuentes": [],
+  "libro": "Appendix A, page 390 (Spanish edition).",
+  "huella": "f15e1e0e4e01e455"
+}

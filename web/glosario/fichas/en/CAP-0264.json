@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0264",
+  "definicion": "Jenkins is an open-source automation server that watches a repository and launches the tasks you tell it to, such as building the project, running the tests or generating reports. It does on your own computer or server the work that GitHub Actions does on GitHub's.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it does and what it needs",
+      "parrafos": [
+        "Continuous integration needs a machine to run on and a component that watches the repository to know when to start. Jenkins plays both roles. You configure an event that triggers it, such as the arrival of a commit, and it then launches the build and the tests. This way you no longer depend on someone remembering to do it after every change.",
+        "In a local setup, GitHub remains the remote and Jenkins reads it with its own read-only credential, kept in its credential store and not in the repository. In this setup, the home computer cannot be reached from outside, so Jenkins asks every few minutes whether there are new commits. Each run is configured to use a fresh Docker container, and the steps of ci.yml move to a Jenkinsfile inside the repository."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Two computers and an integration server",
+      "parrafos": [
+        "Someone works on the brick-breaking game on a laptop and on a desktop computer, and wants the tests to run without using up GitHub minutes. They install Jenkins on the desktop, which acts as the integration server, and both computers push their changes to the same remote.",
+        "One day they push a change from the laptop while the desktop is switched off. The change waits on the remote, untested, until the desktop is switched on again and Jenkins asks whether there are new commits. That is the difference from GitHub's servers, which are always available."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Its configuration is part of the protection",
+      "parrafos": [
+        "The Jenkinsfile is just another file in the repository, and an agent that edits it can remove the test step without anyone noticing. Jenkins's configuration should stay in its own volume, with permissions that the agent lacks, and changes to the Jenkinsfile should go through review, like those to .github/workflows/."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the complete setup, step by step",
+      "texto": "The prompt asks the agent to check Docker, start Jenkins in a container, create a read credential, write the Jenkinsfile and configure periodic polling of the remote. It includes two environments with human approval before production and asks the agent to wait for your permission before creating credentials, opening ports or modifying files outside the project.",
+      "pieza": "P-045"
+    },
+    {
+      "titulo": "Check who can change the integration policy",
+      "texto": "Ask for the mandatory tests and the changes that stop the work to be kept in a policy file and for the CI to evaluate it on the candidate commit. The prompt tells you which branch protection to switch on in the platform, and you do that part yourself.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Check the integration from start to finish",
+      "texto": "A single command that accepts a change only if the tests pass, if the approved tests are unchanged and if nothing is left uncommitted in Git can be used as a step in the Jenkinsfile.",
+      "pieza": "P-043"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0113",
+    "CAP-0263",
+    "CAP-0221",
+    "CAP-0116"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 6, page 151 (Spanish edition).",
+  "huella": "54e4a4213af5b585"
+}

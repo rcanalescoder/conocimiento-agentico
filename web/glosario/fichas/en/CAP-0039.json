@@ -1,0 +1,88 @@
+{
+  "id": "CAP-0039",
+  "definicion": "A computational check is run by a program and, with the same inputs, always gives the same verdict: it is quick and cheap. An inferential one is made by a model that judges, and it is useful for what calls for judgement, but it is more expensive and its answer is probabilistic.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Two ways of looking at an agent's result",
+      "parrafos": [
+        "When an agent delivers a change, there are controls that act after it has worked: these are the sensors (static analysis, tests, logs, another agent that reviews). Birgitta Böckeler, in an April 2026 text on how a coding agent is surrounded, distinguishes two kinds according to who gives the verdict, and those two kinds are what are called here computational and inferential.",
+        "Böckeler points out that automatic controls are useful for detecting structural problems, such as forbidden dependencies, while those that use a model can help review matters that require judgement. If the brief does not clearly express what is wanted, neither of the two can reliably reconstruct that intention."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "columnas": [
+        "",
+        "Computational",
+        "Inferential"
+      ],
+      "filas": [
+        [
+          "Who decides",
+          "A program",
+          "A language model"
+        ],
+        [
+          "Verdict when repeated",
+          "The same with the same code, inputs and environment",
+          "May vary between runs"
+        ],
+        [
+          "Cost",
+          "Low; it can be run on every change",
+          "High in time and money"
+        ],
+        [
+          "Useful for",
+          "Tests, static analysis, dependency rules, contracts",
+          "Judging whether a test checks what matters, or whether a change respects the intention"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "What is shared out in the brick game",
+      "parrafos": [
+        "A design rule says that nothing in the physics folder may import the screen folder. A program that counts the forbidden imports checks it on every change and always gives the same result: it is computational. The test that counts how many balls remain after breaking a ×3 brick is too.",
+        "Deciding whether that test checks what really matters about the game calls for a different kind of look. It can be assigned to another agent in a clean session, and its opinion works as a warning, but another run might think differently. It is inferential. With that split, the mechanical work goes to the computational sensors and the AI reviewer is kept for judgement."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Hand to a program everything that can be counted",
+      "texto": "Ask for the formatter and the quick tests to run after each edit, without disabling any rule to make it pass. This is the kind of check that should be repeated on every change.",
+      "pieza": "P-039"
+    },
+    {
+      "titulo": "Ask for a reviewer who marks what CI would catch",
+      "texto": "Request a review that fixes nothing, with file, line and reason, and that marks which findings continuous integration would detect. What it does not detect can become a new computational check.",
+      "pieza": "P-064"
+    },
+    {
+      "titulo": "Do not confuse an opinion with a verdict",
+      "texto": "A model's review can uncover errors, but it does not always give the same result. Use it as a warning and not as a mandatory condition for merging."
+    },
+    {
+      "titulo": "Watch for flaky tests",
+      "texto": "If a test gives different results on the same commit, it is flaky and you need to investigate which conditions have changed. Pin versions and seeds and mark it as flaky instead of rerunning it until it comes out green.",
+      "pieza": "P-075"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0290",
+    "CAP-0304",
+    "CAP-0041",
+    "CAP-0071"
+  ],
+  "fuentes": [
+    {
+      "texto": "Böckeler, B. (2026). *Harness engineering for coding agent users*.",
+      "url": "https://martinfowler.com/articles/harness-engineering.html",
+      "etiqueta": "martinfowler.com"
+    }
+  ],
+  "libro": "Chapter 10, page 218 (Spanish edition).",
+  "huella": "f1a4c2a279bb4abc"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "CAP-0316",
+  "definicion": "A small notation designed to describe one specific field rather than to serve any program, such as tariffs, test scenarios or the messages between two systems. Its reduced vocabulary lets people who do not program read and review it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why a small language",
+      "parrafos": [
+        "A general-purpose language lets you write almost anything, and so it is hard to review for someone who knows the business but does not program. A domain-specific language, or DSL, limits what can be said to what belongs to one field and, with that, makes it possible for a business person to check that the text describes what they want. A program can also process it with fixed rules, which makes it useful as input to a generator."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A multiball scenario in Gherkin",
+      "parrafos": [
+        "Gherkin is a DSL with very few reserved words for describing behaviours with examples. This is how the multiball edge case would look:"
+      ],
+      "codigo": "Scenario: multiball respects the cap\n  Given there are ==199== balls in play\n  When the brick that triples is broken\n  Then ==200== balls remain in play",
+      "despues": [
+        "Whoever designs the game can read and correct it without knowing how to program, and a tool can turn it into an executable test. The same applies to other fields: a notation for tariffs that a business person reviews, or one for the messages exchanged between two systems."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "The author of the book considers, as his own interpretation, that small DSLs gave better results than general UML in the model-driven approach. This does not mean that every DSL is a good idea: building your own has a cost and only pays off if many similar pieces will use it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write the rules as scenarios",
+      "texto": "Ask the agent for scenarios with Given, When and Then for each rule, and to note down the questions the specification does not answer. Review them yourself before turning them into tests.",
+      "pieza": "P-028"
+    },
+    {
+      "titulo": "Choose a small notation for what repeats",
+      "texto": "If you have many pieces with the same shape (tariffs, messages between systems), prefer a reduced, validatable notation to describing everything in prose or with general diagrams."
+    },
+    {
+      "titulo": "Bring the examples together in one place",
+      "texto": "If a rule has examples scattered across the specification, the scenarios and the tests, ask for a table that compares them to see which ones give different results. The prompt does not decide which is correct: you do.",
+      "pieza": "P-011"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0052",
+    "CAP-0308",
+    "CAP-0324",
+    "CAP-0011"
+  ],
+  "fuentes": [
+    {
+      "texto": "Cucumber (n.d.). *Gherkin reference*.",
+      "url": "https://cucumber.io/docs/gherkin/reference/",
+      "etiqueta": "cucumber.io"
+    }
+  ],
+  "libro": "Chapters 4 and 5, pages 90 and 130 (Spanish edition).",
+  "huella": "b39b2d9ec5bd213d"
+}

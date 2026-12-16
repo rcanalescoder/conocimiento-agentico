@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0343",
+  "definicion": "Regenerar un índice derivado es una prueba: se borra un índice que se reconstruye a partir de las notas y se comprueba que vuelve a salir igual sin modificar requisitos, decisiones ni estados.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué es derivado y qué no",
+      "parrafos": [
+        "Un índice, un grafo o una vista pueden construirse a partir de los artefactos de referencia y de la definición de la vista, que sí se conserva. Si se declaran derivados, no hace falta guardar su resultado. Una nota índice escrita a mano o un Canvas, en cambio, son trabajo propio y hay que guardarlos. Mientras no se haya probado que un índice se regenera, llamarlo «derivado» es solo una suposición."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Borrar el mapa de capacidades",
+      "parrafos": [
+        "En el proyecto de los ladrillos hay un índice que agrupa los requisitos por capacidad. Se declara derivado y se anota con qué orden se genera. Para probarlo, el equipo lo borra, lanza la generación y revisa dos cosas: que el índice reaparece con el mismo contenido y que Git no muestra cambios en los requisitos, las decisiones ni los estados de las notas.",
+        "Si la generación fallara, habría que averiguar la causa y corregirla. Si además fuera necesario añadir información a mano que no está en las fuentes, habría que conservar esa información o incorporarla al proceso de generación."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "La prueba solo vale con el generador configurado y versionado. Un proceso que nadie ha ejecutado desde hace meses puede haber dejado de funcionar."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Declara qué se puede perder",
+      "texto": "Anota qué índices y vistas son derivados y con qué orden se reconstruyen. Lo que no pueda reconstruirse se guarda."
+    },
+    {
+      "titulo": "Borra uno y regenéralo",
+      "texto": "Haz la prueba con un índice real, en una rama. Después de regenerar, revisa el diff: solo debe cambiar lo derivado."
+    },
+    {
+      "titulo": "Repite la prueba tras tocar el generador",
+      "texto": "Cuando cambies el esquema o el generador, repite la regeneración. Un cambio inocente puede alterar el resultado."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0348",
+    "CAP-0336",
+    "CAP-0333",
+    "CAP-0345"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 17, página 332."
+}

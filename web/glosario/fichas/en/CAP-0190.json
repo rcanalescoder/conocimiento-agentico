@@ -1,0 +1,80 @@
+{
+  "id": "CAP-0190",
+  "definicion": "The runtime is the program that runs the agent's loop, such as Claude Code. The full environment, sometimes called the harness, is broader: it adds what context each task receives, what tools it has, what is checked before the result is accepted and what gets recorded.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Two scopes for the same word",
+      "parrafos": [
+        "In the narrow sense, the runtime calls the model, gives it tools to read, edit and run commands, and applies the permission rules before each action. In the broad sense, the environment includes everything that surrounds the agent in a project, and much of it does not come with the tool, because each project sets its own rules. An application can rely on an existing runtime and save itself writing the loop, but the rest of the environment it has to organise itself.",
+        "Claude Code is not the only runtime. Codex, from OpenAI, is similar because it also brings together the loop, the tools and the controls in a single product, and Gemini CLI, from Google, works from the terminal. Deep Agents, from LangChain, is a library with which an application builds its own agent. If you switch from one to another, you have to check which tools it brings, how it returns outputs, how it manages permissions, how much it costs and how long it takes."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Who decides what",
+      "columnas": [
+        "What the runtime does",
+        "What the project fixes"
+      ],
+      "filas": [
+        [
+          "Calls the model it has configured",
+          "Which model to use for each job"
+        ],
+        [
+          "Provides tools and applies permissions",
+          "What the agent may touch and which commands are forbidden"
+        ],
+        [
+          "Reports consumption",
+          "How much may be spent and whether subagents are launched"
+        ],
+        [
+          "Keeps the conversation",
+          "Where decisions are stored so that they are not lost when the conversation is compacted"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A runtime change with the same model",
+      "parrafos": [
+        "In the spring of 2026, many users noticed for weeks that Claude Code reasoned worse and forgot what it had decided shortly before. Anthropic attributed the problem to several changes in the environment: the default reasoning level had been reduced, a bug prevented reasoning from being kept between turns, and an instruction favoured shorter answers. Anyone using the model directly through the API did not suffer those failures, because they were in the program that surrounds it.",
+        "To detect something like this in your project, you have to note the runtime version and the model with each measurement. If in the brick game a task that used to take a few rounds starts taking many, that record lets you know whether the model, the program or your configuration changed."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Note the environment of each task",
+      "texto": "When closing each task, ask the agent to note the Claude Code version, the model, the subagents launched and the attempts needed until the tests were green.",
+      "pieza": "P-095"
+    },
+    {
+      "titulo": "Compare at the start with the last entry",
+      "texto": "Ask the agent to compare the version and the model with those in the handover. If they do not match, ask it to warn you and repeat a task already recorded before continuing, to compare its result and its consumption.",
+      "pieza": "P-096"
+    },
+    {
+      "titulo": "Find out which instructions arrive from outside the project",
+      "texto": "The runtime can load instruction files from higher-level folders. Ask it to list those it finds with their path and to point out those that are not from this project or clash with the repository's CLAUDE.md. That prompt only reads and does not modify anything.",
+      "pieza": "P-082"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0149",
+    "CAP-0152",
+    "CAP-0154",
+    "CAP-0157"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic (2026). *An update on Claude Code quality reports*.",
+      "url": "https://www.anthropic.com/research/april-23-postmortem",
+      "etiqueta": "anthropic.com"
+    }
+  ],
+  "libro": "Chapter 10, pages 222, 224, 225 and 233 (Spanish edition).",
+  "huella": "85692e1f60ec4d6c"
+}

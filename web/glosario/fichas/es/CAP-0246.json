@@ -1,0 +1,58 @@
+{
+  "id": "CAP-0246",
+  "definicion": "Obsidian es una aplicación de notas que trabaja sobre ficheros Markdown de una carpeta, llamada vault. Permite consultar y relacionar los ficheros del proyecto (enlaces, enlaces entrantes, propiedades, grafo) sin convertirse en la autoridad del proyecto: la referencia siguen siendo los ficheros versionados en Git.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Una vista, no la fuente",
+      "parrafos": [
+        "Cada nota es un archivo de texto del repositorio. Obsidian los abre, muestra los enlaces entrantes (backlinks) y las propiedades y dibuja un grafo de qué notas se enlazan, pero el significado de cada relación (dependencia, decisión, verificación, sustitución) lo dan los tipos que defina el esquema del proyecto, porque el grafo solo muestra que existe un enlace. Lo que consideramos fuente es lo que llamamos artefacto canónico, el fichero que el proyecto reconoce como referencia (la especificación, una decisión de arquitectura, una nota de intención); las vistas, los índices y los grafos se reconstruyen a partir de él y no heredan su autoridad.",
+        "La prueba de que Obsidian no se ha vuelto imprescindible es trabajar sin tenerlo instalado: las notas deben seguir siendo legibles y editables como Markdown, validarse, versionarse con Git y superar la integración continua. Si se usa solo Markdown estándar, cualquier editor o agente las lee; los extras propios (wikilinks, incrustaciones, lienzos Canvas) son cómodos para consultar, siempre que las reglas del proyecto sigan legibles fuera de él."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Recuperar una decisión de otro proyecto",
+      "parrafos": [
+        "El agente encuentra, en un proyecto anterior del banco, una decisión que parece servir para el actual. Antes de adoptarla conviene abrir la nota, ver por qué se tomó y consultar qué pasó al aplicarla. Con el vault, se enlaza la incidencia con su proyecto y se siguen los backlinks y las plantillas para ver qué apunta a cada decisión y qué problemas quedaron abiertos. Al empezar otro proyecto, se recupera la solución con sus referencias y se comprueban las bibliotecas, las versiones y las condiciones antes de adaptarla."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Dos vaults distintos",
+      "parrafos": [
+        "En un proyecto, el vault coincide con la raíz del repositorio compartido y versionado. El vault personal que agrega notas de varios proyectos sirve para consultar y relacionar aprendizajes, pero no define el estado de esos proyectos ni interviene en su integración continua."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Abre el vault sobre el repositorio",
+      "texto": "Usa la raíz del repositorio como carpeta de Obsidian y deja fuera de Git su estado personal. Así las personas, los agentes y los scripts leen los mismos ficheros."
+    },
+    {
+      "titulo": "Consulta las decisiones antes de cambiar el diseño",
+      "texto": "Pide que el agente lea las decisiones de arquitectura antes de tocar el diseño y que, si su propuesta contradice una o añade una pieza nueva, se detenga y redacte una nueva decisión.",
+      "pieza": "P-031"
+    },
+    {
+      "titulo": "Enlaza lo que depende de otra cosa",
+      "texto": "Si un cambio depende de otra propuesta o de una decisión, pide que se enlacen desde el documento del cambio y que se te avise si alguna ha cambiado desde que se escribió. La petición está escrita para los ficheros de OpenSpec, y debes adaptar los nombres a los de tu proyecto.",
+      "pieza": "P-122"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0204",
+    "CAP-0191",
+    "CAP-0016",
+    "CAP-0292"
+  ],
+  "fuentes": [
+    {
+      "texto": "Obsidian. (s. f.). *Obsidian Help*.",
+      "url": "https://obsidian.md/help/",
+      "etiqueta": "obsidian.md"
+    }
+  ],
+  "libro": "Capítulo 17, página 327."
+}

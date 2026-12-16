@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0282",
+  "definicion": "A project's instructions, such as a CLAUDE.md, guide how the agent works. The specification records what has been agreed that the program should do. It is best to keep them in separate places and link them.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What each place holds",
+      "parrafos": [
+        "A CLAUDE.md (or AGENTS.md, its equivalent in other agents) holds the project's vision, its code conventions, its folder structure, its prohibitions and the commands it uses, such as the one that runs the tests. Skills explain how to do a specific task, in that project or in several. With both, the agent works more consistently, but we still have to say what the program should do. A CLAUDE.md can also contain requirements; the problem is that there they get mixed in with the working rules, and it is hard to tell which ones have been agreed.",
+        "What the game should do needs other artefacts that record what happens when a multiball brick is broken, how the score is calculated, which behaviour is still in force after a change, what decision was taken and why, and what evidence shows today that it is met."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Why storing more in the context is not enough",
+      "parrafos": [
+        "Claude Code keeps conversations and lets you reopen them, but a new session, or one belonging to another person on the team, does not recover all the agreements or know which ones still hold. And if everything goes into CLAUDE.md, the agent has more to read, contradictions appear and it becomes harder to know which file has authority over each decision. That is why it is best to keep that file short and to make sure every instruction can be put into practice."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "How many balls can be on screen",
+      "parrafos": [
+        "You ask the agent how many balls can be on screen and it answers 200. It may have read that in the specification, worked it out from the code or simply guessed. Ask it which file it took the answer from.",
+        "If it read it in the specification, there is an agreement you can look up. If it took it from the code, you know what the program does today, but not whether someone decided it or whether it is an oversight. In that case, the team decides the limit and writes it in the specification, and the CLAUDE.md only says where it is."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the source of each rule",
+      "texto": "Pick two or three rules with a concrete value, ask the agent about them and request the file and line each answer comes from. Any that exist only in the code are waiting for someone to agree them."
+    },
+    {
+      "titulo": "Check which CLAUDE.md instructions have no backing",
+      "texto": "Ask the agent to point out every instruction that has no file backing it, whether a specification, a recorded decision, a test or the testing guide, and to propose where to keep it so that the CLAUDE.md could be rebuilt without it. A simple convention, such as the language of the comments, can stay in the CLAUDE.md.",
+      "pieza": "P-098"
+    },
+    {
+      "titulo": "Keep the CLAUDE.md short and give reasons",
+      "texto": "Write each rule with a clear action, its reason and the conditions that limit it, and review from time to time the ones that no longer fit the project. Say where the requirements and the approved decisions are, so they can be consulted when there are discrepancies.",
+      "pieza": "P-055"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0300",
+    "CAP-0145",
+    "CAP-0291",
+    "CAP-0126"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 2, pages 40 and 44 (Spanish edition).",
+  "huella": "5a3479f8a8c7b836"
+}

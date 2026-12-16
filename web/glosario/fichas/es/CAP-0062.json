@@ -1,0 +1,58 @@
+{
+  "id": "CAP-0062",
+  "definicion": "El oráculo de una prueba es el criterio externo que decide qué resultado se considera correcto. Para una prueba de una regla acordada, se obtiene de una referencia independiente de la salida del programa: copiar esa salida como resultado esperado no permite saber si es correcta.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "La comisión de una transferencia urgente",
+      "parrafos": [
+        "Una función calcula la comisión de una transferencia urgente. Con la tarifa vigente, la comisión es de 3 euros, y así lo dice el documento de tarifas que ha aceptado el responsable del producto. Ese documento es el oráculo, y la prueba lo expresa como el resultado esperado: con una transferencia urgente, la función debe devolver 3.",
+        "Si el agente que escribe el código cambia mal la fórmula y la función devuelve 2,5, la prueba falla y se ve el error. Pero si el agente fija el valor esperado ejecutando primero el código y copiando lo que sale, la prueba comprueba que el código coincide consigo mismo. Pasaría igualmente con la fórmula equivocada."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "De dónde sale y quién puede cambiarlo",
+      "parrafos": [
+        "El oráculo sale de la especificación, no del código. En el juego de romper ladrillos, el tope de 200 bolas es un oráculo ratificado: lo aceptó una persona como parte de la regla. Si una prueba falla, lo normal es arreglar el código. Si el agente prefiere subir el valor esperado de 200 a 250 para que vuelva a salir verde, está cambiando la referencia y no resolviendo nada, y por eso un oráculo ratificado solo cambia con una nueva ratificación.",
+        "El término viene de las pruebas de software y lo estudian Barr y sus colegas en un repaso del llamado «problema del oráculo»: no siempre es fácil saber qué resultado es el correcto. En los casos sencillos basta con un valor exacto. En otros, la referencia es una propiedad o la decisión de una persona."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Las pruebas de caracterización, que guardan lo que el código hace hoy antes de tocarlo, copian deliberadamente la salida del programa. Por eso se marcan como descripción del comportamiento actual y no como regla ratificada."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe el resultado esperado antes de ver el código",
+      "texto": "Parte del resultado que habéis acordado, pide la prueba y comprueba que falla por el motivo esperado contra el código anterior. Solo después se implementa el cambio.",
+      "pieza": "P-035"
+    },
+    {
+      "titulo": "Pide que los valores salgan de la especificación",
+      "texto": "Al encargar pruebas, indica que los resultados esperados se sacan de la regla y no de ejecutar el código. Si el proyecto tiene una guía de pruebas, que el agente la siga.",
+      "pieza": "P-007"
+    },
+    {
+      "titulo": "Exige permiso para tocar un valor ratificado",
+      "texto": "Pide al agente que pare y te enseñe qué cambiaría antes de modificar una prueba aprobada. Es una instrucción: para que no pueda saltársela hace falta además proteger esas pruebas en el repositorio o en la integración continua.",
+      "pieza": "P-105"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0298",
+    "CAP-0030",
+    "CAP-0080"
+  ],
+  "fuentes": [
+    {
+      "texto": "Barr, E. T., Harman, M., McMinn, P., Shahbaz, M. y Yoo, S. (2015). The oracle problem in software testing: A survey. *IEEE Transactions on Software Engineering*, 41(5), 507–525.",
+      "url": "https://doi.org/10.1109/TSE.2014.2372785",
+      "etiqueta": "doi.org"
+    }
+  ],
+  "libro": "Páginas 10 (términos iniciales), 82 (capítulo 4), 181 (capítulo 7) y 355 (capítulo 21)."
+}

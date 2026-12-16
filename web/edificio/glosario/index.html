@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'">
+  <title>Glosario del catálogo SDD · hardMent</title>
+  <link rel="icon" href="../recursos/favicon-hardment.svg">
+  <link rel="stylesheet" href="../recursos/fonts/fonts.css">
+  <link rel="stylesheet" href="glosario.css">
+</head>
+<body>
+  <a class="salto" href="#contenido" data-t="salto">Saltar al contenido</a>
+
+  <!-- hardment:cabecera -->
+
+  <section class="local">
+    <h1 data-t="titulo">Glosario</h1>
+    <nav class="barra-local" aria-label="Catálogo del libro SDD" data-t-label="barra">
+      <a href="../" data-t="explorar" data-idioma>Explorar</a>
+      <a href="./" aria-current="page" data-t="titulo" data-idioma data-portada>Glosario</a>
+      <a href="../guia/" data-t="guia" data-idioma>Guía explicada</a>
+    </nav>
+    <p class="entradilla" data-t="entradilla">Cada ficha explica un término con un ejemplo y propone formas de aplicarlo en tu proyecto. Las peticiones en verde se pueden copiar y dar a tu agente.</p>
+  </section>
+
+  <main class="glosario" id="contenido">
+    <nav class="indice" aria-label="Términos" data-t-label="terminos">
+      <label class="filtro"><span class="oculto" data-t="buscar">Buscar un término</span><input type="search" data-filtro autocomplete="off" spellcheck="false"></label>
+      <div class="lista" data-lista></div>
+      <p class="sin-resultados" data-nada hidden></p>
+    </nav>
+    <div class="panel" data-panel aria-live="polite"><p class="cargando" data-t="cargando">Cargando las fichas…</p></div>
+  </main>
+
+  <script src="glosario.js"></script>
+
+  <!-- hardment:pie -->
+</body>
+</html>

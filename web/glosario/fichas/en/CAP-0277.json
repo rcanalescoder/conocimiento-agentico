@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0277",
+  "definicion": "An aggregate is a group of objects that share some rules and that are only modified through one of them, the root. This gives a single place that checks that the rules are still met after each change.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The problem it solves",
+      "parrafos": [
+        "If two balls hit the same brick in the same frame, there are two steps that have to happen together: removing the brick from the board and adding its points. It has already been agreed that a brick scores only once. If the program removes the brick and is interrupted before recording the reward, the game is left unbalanced. If each ball processes the impact on its own, the points are collected twice."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The game as the root",
+      "parrafos": [
+        "The solution from domain-driven design (DDD) is to mark out a consistency boundary, that is, to decide which objects have to agree with one another at every moment, and to force every change to go through just one of them. In the game, that root would be the game itself. The balls do not delete bricks or add points on their own: they report the impact and the game resolves it in a single step.",
+        "With ball-1 and ball-3 hitting the same brick, the game resolves the first impact in one go, removing the brick and adding its points, and the second finds nothing left to score. For that to be so, the code has to do the two steps as one and handle impacts one at a time; having a root gives the place to do it, but does not do it by itself. The next diagram shows it with an example brick (L17)."
+      ],
+      "codigo": "impact(ball-1, brick-L17)  →  game: removes L17 and adds ==50== points\nimpact(ball-3, brick-L17)  →  game: L17 is already gone, ==0== points"
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "In a small game you do not need to model everything from the start. You can begin with the ball, the brick and the game, and create an aggregate when a specific failure, such as double scoring, calls for it. Maintaining the model also takes time."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for an aggregate only when a failure or a requirement justifies it",
+      "texto": "When requesting the domain model, ask it to group in an aggregate what shares the same rule, to name its root and to write the rule it protects. The prompt already says that aggregates should not be added without a requirement or a failure that justifies them. It mentions the files docs/glossary.md and docs/domain-model.md: if they do not exist, create them or remove those references.",
+      "pieza": "P-010"
+    },
+    {
+      "titulo": "Before the code, write the rule that the root must protect",
+      "texto": "A sentence such as “a brick scores only once, even if several balls hit it at the same time” is enough for the agent to know what cannot be split between several objects. Leave that sentence in the specification, next to the requirement."
+    },
+    {
+      "titulo": "Prepare the case of two simultaneous impacts",
+      "texto": "Ask for a table of edge cases that includes two balls hitting the same brick in the same frame, with the expected result, and confirm yourself the doubtful ones before the tests are written.",
+      "pieza": "P-029"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0285",
+    "CAP-0294",
+    "CAP-0300",
+    "CAP-0298"
+  ],
+  "fuentes": [
+    {
+      "texto": "Evans, E. (2003). *Domain-driven design: Tackling complexity in the heart of software*. Addison-Wesley."
+    },
+    {
+      "texto": "Vernon, V. (2013). *Implementing domain-driven design*. Addison-Wesley."
+    }
+  ],
+  "libro": "Chapter 3, page 74 (Spanish edition).",
+  "huella": "7a5d9b78d52f4df5"
+}

@@ -1,0 +1,86 @@
+{
+  "id": "CAP-0297",
+  "definicion": "Developing with the help of AI and building a product that has a model inside are two different things. In the second case the product performs inference (it queries the model while it runs), and its answers also have to be evaluated, along with how it behaves when given inputs designed to fool it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Two situations with the same name",
+      "parrafos": [
+        "A game like Arkanoid can be built with the help of an agent, but when someone plays it no model is involved: the AI wrote the code and the finished product does not use it. An assistant that interprets what the user types is another case, because the model is part of the product and responds every time someone consults it. In both we speak of “AI development”, and what has to be checked is different."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "What changes when the model goes inside the product",
+      "columnas": [
+        "",
+        "AI helps to build",
+        "AI is inside the product"
+      ],
+      "filas": [
+        [
+          "Where the model acts",
+          "When writing the code; the finished product does not use it",
+          "While the product runs, on every query"
+        ],
+        [
+          "What has to be checked",
+          "That the code meets the specification",
+          "That, plus the model's answers and its behaviour when given inputs designed to fool it"
+        ],
+        [
+          "How it is checked",
+          "With the project's tests",
+          "With tests for the logic around the model and a separate evaluation suite for whatever depends on it"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "An assistant that classifies queries",
+      "parrafos": [
+        "A product includes an assistant that classifies the queries people type. The usual tests can use test doubles (pieces that stand in for the real one with controlled responses) to check the logic around the model, but those doubles prove nothing about how the real model classifies.",
+        "For that, an evaluation suite is prepared with fixed inputs and criteria that people have reviewed. It is run with the real model, and the version, the inputs and the acceptance criterion are noted down. The result is usually a percentage of correct answers compared with a minimum, and it only speaks for the cases the suite contains. Even so, it warns you before publishing if a change of model or *prompt* (the text used to give it the task) makes the hit rate worse."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Some systems may be considered high-risk under the European AI Act, for example those that form part of a medical device that must be assessed by an external body. If the team does not know which rules the system applies or where they came from, it will struggle to justify the documentation in an audit."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Separate what tests the logic from what depends on the model",
+      "texto": "With the model replaced by controlled responses, check what your program does with each response. The model's behaviour is evaluated separately, with the real model."
+    },
+    {
+      "titulo": "Prepare an evaluation suite with fixed inputs",
+      "texto": "Gather representative inputs and an acceptance criterion reviewed by people, and repeat the suite every time you change model or modify the *prompt*. Note down the version, inputs and results."
+    },
+    {
+      "titulo": "Add inputs designed to fool the assistant",
+      "texto": "Include in the evaluation cases prepared to divert its behaviour and review how it responds."
+    },
+    {
+      "titulo": "Note which rules the system applies and where they came from",
+      "texto": "If the product is in a regulated field, keep for each rule the prompt or the decision it comes from, so that you can explain it when asked."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0298",
+    "CAP-0306",
+    "CAP-0276",
+    "CAP-0307"
+  ],
+  "fuentes": [
+    {
+      "texto": "European Parliament and Council of the European Union. (2024). *Regulation (EU) 2024/1689 of 13 June 2024 (Artificial Intelligence Act)*. Official Journal of the European Union, L, 12 July 2024.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/esp",
+      "etiqueta": "eur-lex.europa.eu"
+    }
+  ],
+  "libro": "Chapter 2, page 29; chapter 4, page 88; chapter 5, page 133 (Spanish edition).",
+  "huella": "d6cefa6a76764d26"
+}

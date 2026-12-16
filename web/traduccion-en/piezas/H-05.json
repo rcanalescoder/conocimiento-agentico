@@ -1,4 +1,5 @@
 {
   "id": "H-05",
-  "orden": ".claude/hooks/pending-strict.sh"
+  "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/pending-strict.mjs\"",
+  "programa": "pending-strict.mjs"
 }

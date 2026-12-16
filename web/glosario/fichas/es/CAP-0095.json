@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0095",
+  "definicion": "Antes de dar un encargo por terminado, el agente repasa punto por punto lo que se le pidió y dice qué está hecho, qué falta y qué no ha podido comprobar. Así el cierre no depende de una impresión general de que ya está.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué pide el repaso",
+      "parrafos": [
+        "Un encargo largo se compone de muchas peticiones pequeñas, y es fácil que el agente resuelva lo más visible y deje alguna a medias. El repaso final pide recorrer la lista original y declarar qué está hecho, qué queda pendiente y qué no se ha podido comprobar. Este último grupo importa porque separa lo que se ha verificado de lo que solo se supone."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Después de la petición de arranque",
+      "parrafos": [
+        "Supón que pides la estructura de carpetas, un cuaderno de bitácora, los scripts arrancar y parar y tres skills (comprobar dependencias, detectar vulnerabilidades y documentar). Al terminar, el repaso podría decir que están hechas las carpetas, el cuaderno y los scripts, que falta la skill de detectar vulnerabilidades y que no se ha podido comprobar la cuota restante porque no se puede calcular.",
+        "Con esa respuesta sabes qué reclamar y qué mirar tú. Una respuesta como «todo listo» no te lo dice."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Contrastar el repaso con algo que no sea el relato del agente",
+      "parrafos": [
+        "El repaso lo escribe el propio agente, y puede equivocarse al contar lo que hizo. Un estudio sobre agentes de programación (Smyth et al., 2026) encontró que en el 67,9 % de las ejecuciones se dejó sin abrir algún fichero que debía revisarse, y que en el 80,4 % de esas ejecuciones incompletas el informe no lo reflejaba. Por eso conviene contrastar la afirmación con la lista de lo que se debía revisar frente a la transcripción, o con las pruebas que cubren cada requisito."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide el repaso antes de aceptar el cierre",
+      "texto": "Añade a las instrucciones que, antes de decir que ha terminado, el agente revise punto por punto la petición y la lista de tareas y diga qué está hecho, qué falta y qué no ha podido comprobar.",
+      "pieza": "P-041"
+    },
+    {
+      "titulo": "Haz que declare qué ha abierto de verdad",
+      "texto": "En una revisión, pide la lista de ficheros que debía revisar con una marca de cuáles abrió. Si usó subagentes, compárala con la que les encargó antes de repetir sus conclusiones.",
+      "pieza": "P-093"
+    },
+    {
+      "titulo": "Exige una condición que se pueda comprobar",
+      "texto": "Antes de empezar, pide una condición de terminado con la orden que la demuestra, y no la des por cumplida hasta ver su salida.",
+      "pieza": "P-094"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0032",
+    "CAP-0091",
+    "CAP-0059",
+    "CAP-0105"
+  ],
+  "fuentes": [
+    {
+      "texto": "Smyth, N., Mantilla-Ramos, Y.-J., Tikeng Notsawo, P. J., Helbling, S., Tosato, A., Merzouk, M. A., Dziri, N., Gidel, G. y Tosato, T. (2026). *Quantifying overclaiming propensity in frontier LLM agents* [Preprint].",
+      "url": "https://arxiv.org/abs/2609.20812",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Capítulo 2, página 40."
+}

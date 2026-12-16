@@ -1,0 +1,85 @@
+{
+  "id": "CAP-0083",
+  "definicion": "Es el estado de una operación contra un servicio externo cuya respuesta se ha perdido: no se sabe si llegó a producir su efecto. Hay que anotarla así y comprobar qué ocurrió antes de repetirla, porque repetir a ciegas puede duplicar el efecto.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué no basta con reintentar",
+      "parrafos": [
+        "Cuando se envía una orden a otro sistema y la conexión se corta antes de recibir la respuesta, caben varias posibilidades: que la orden no llegara, que llegara y se ejecutara sin que se recibiera la confirmación, o que siga en curso. Desde fuera no se distingue entre ellas. Si se reintenta sin más, en el segundo caso la operación se hace dos veces.",
+        "La forma de reducir el riesgo es doble. Una operación es idempotente cuando repetirla produce el mismo efecto que hacerla una vez, y para que un reintento sea seguro el servicio que la recibe debe reconocer la misma referencia y no aplicarla otra vez. Mientras eso no se pueda dar por hecho, se anota que el efecto es desconocido (unknown) y se consulta qué ocurrió."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una orden de transferencia sin respuesta",
+      "parrafos": [
+        "En una prueba del banco se envía una orden de transferencia al simulador del servicio de pagos y la conexión se corta antes de que llegue la respuesta. La bitácora guarda la referencia de la orden. Antes de reenviarla, se consulta en el simulador: si ya está registrada, se recupera su resultado y no se vuelve a enviar.",
+        "Mientras no se sepa con certeza, el intento queda pendiente. La tabla recoge las tres salidas posibles."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Qué hacer según lo que se encuentre",
+      "columnas": [
+        "Lo que se averigua",
+        "Estado del intento",
+        "Decisión"
+      ],
+      "filas": [
+        [
+          "El servicio confirma de forma fiable que la orden no se ejecutó ni sigue en curso",
+          "Sin efecto",
+          "Se puede valorar el reintento; para que la misma referencia evite duplicados, el servicio debe reconocerla y garantizar ese comportamiento"
+        ],
+        [
+          "La orden está registrada",
+          "Efecto producido, respuesta perdida",
+          "Se recupera el resultado y no se reenvía"
+        ],
+        [
+          "No se puede consultar todavía",
+          "Efecto desconocido",
+          "El intento queda pendiente; no se da por anulado"
+        ]
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Una respuesta tardía no es un segundo intento",
+      "parrafos": [
+        "Si la respuesta del primer intento llega después del reintento, se trata como un duplicado y su efecto no se aplica otra vez. Lo mismo vale para una notificación de resultado que llega dos veces."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Anota cada operación externa antes de lanzarla",
+      "texto": "Guarda su referencia y su clave de repetición fuera de la conversación, para poder consultarla si se pierde la respuesta. Deja fuera del registro los secretos y el razonamiento privado del modelo."
+    },
+    {
+      "titulo": "Consulta antes de repetir",
+      "texto": "Cuando una sesión se corte justo después de pedir algo con efectos, como crear un commit, comprueba el estado real (el historial de Git, el servicio) antes de decidir. Pide al agente que lo haga y no que reintente."
+    },
+    {
+      "titulo": "Define en el contrato qué pasa cuando el servicio falla",
+      "texto": "Escribe la respuesta acordada, un cortacircuitos con tiempo de espera y reintento, y registra cada activación.",
+      "pieza": "P-034",
+      "aparte": "La petición no trata el efecto desconocido: sirve para el fallo del servicio. La consulta y el reconocimiento de la misma referencia hay que pedirlos aparte."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0092",
+    "CAP-0117",
+    "CAP-0017",
+    "CAP-0023"
+  ],
+  "fuentes": [
+    {
+      "texto": "Fielding, R., Nottingham, M. y Reschke, J. (Eds.). (2022). *HTTP semantics* (RFC 9110). RFC Editor.",
+      "url": "https://doi.org/10.17487/RFC9110",
+      "etiqueta": "doi.org"
+    }
+  ],
+  "libro": "Capítulo 18 y apéndice B, páginas 342, 428 y 436."
+}

@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0230",
+  "definicion": "CODEOWNERS es un fichero de GitHub, que suele guardarse en `.github/`, donde se asignan responsables de revisión a cada carpeta o fichero del repositorio. Por sí solo no obliga a nadie a aprobar nada: necesita una regla de rama que exija esa revisión.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Quién tiene que mirar cada parte",
+      "parrafos": [
+        "No todos los ficheros tienen el mismo riesgo. Una especificación ratificada, una prueba protegida o el flujo de la CI deberían cambiar solo con la aprobación de quien responde de ellos. CODEOWNERS dice quién es esa persona o equipo. GitHub consulta los responsables definidos en la rama de destino, así que si la misma solicitud propone cambiar el fichero, ese cambio lo aprueban los responsables que figuran ahora.",
+        "Para que sirva, hay que configurar además la rama principal con una regla o ruleset que exija la revisión de los responsables, descarte las aprobaciones obsoletas y pida que pasen las comprobaciones de la CI. También se protegen los ficheros de CI, los validadores y la política, para que un candidato no pueda dejar sin efecto la protección sin que nadie lo note. La cuenta del agente no debe poder aprobar ni saltarse esas condiciones."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Las reglas del Arkanoid con dos equipos",
+      "parrafos": [
+        "En el proyecto del juego, `/specs/`, `/cases/` y las pruebas de dientes tienen como responsables al equipo de reglas. La constitución, `.claude/`, `.github/`, `scripts/` y los ficheros de dependencias y de configuración de linters pertenecen al equipo de plataforma."
+      ],
+      "codigo": "# .github/CODEOWNERS\n/specs/             @arkanoid/reglas\n/tests/dientes/     @arkanoid/reglas\n/.github/           @arkanoid/plataforma\n/.claude/           @arkanoid/plataforma",
+      "despues": [
+        "Si el agente propone una pull request que cambia una especificación, GitHub pide la revisión del equipo de reglas y la rama no deja integrar sin ella. Para probar la configuración hacen falta dos cuentas con los permisos reales del proyecto."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "En un proyecto individual sin revisor independiente, documenta qué revisa el desarrollador y configura la CI y la protección de la rama. Una skill da instrucciones al agente; un hook local puede bloquear una acción, pero también puede quedar sin ejecutar o eludirse."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Protege lo ratificado con revisión y no solo con una petición",
+      "texto": "Dile al agente que las pruebas y la constitución ratificadas no se cambian sin tu permiso. Para reforzar esa regla, añade CODEOWNERS y configura la protección de la rama para exigir la revisión de los responsables, sin conceder al agente permisos para saltársela.",
+      "pieza": "P-105"
+    },
+    {
+      "titulo": "Escribe qué rutas exigen revisión humana",
+      "texto": "Declara en la política de integración qué rutas necesitan revisión de una persona y qué cambios detienen siempre el trabajo, y haz que la CI lo compruebe sobre el commit candidato.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Pon bajo responsable también la propia protección",
+      "texto": "Los ficheros de CI, los validadores y el propio CODEOWNERS deben tener responsables, o un cambio podría retirarlos sin que nadie lo vea."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0122",
+    "CAP-0088",
+    "CAP-0081",
+    "CAP-0022"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 11, página 254, y apéndice C, página 484."
+}

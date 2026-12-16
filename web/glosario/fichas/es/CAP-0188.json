@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0188",
+  "definicion": "Al ahorrar contexto se puede recortar o resumir lo que lee el agente, pero hay dos cosas que deben llegarle enteras: el requisito que va a cumplir y el código que va a modificar. Todo lo demás admite recorte.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué se puede perder sin daño y qué no",
+      "parrafos": [
+        "Un trabajo midió qué ocurre al darle menos texto al modelo (Sam-Bodden, 2026). El estudio comparó distintas cantidades de contexto en 70 tareas de SWE-bench Verified que exigían cambios en varios ficheros. Al conservar íntegra la parte que debía editarse y reducir el resto, el modelo resolvió al menos tantas tareas como con los ficheros completos y pasó de usar unos 94.000 tokens por tarea a unos 19.000. Un token es un trozo de texto, la unidad con la que se mide y se cobra el uso.",
+        "Cuando, en cambio, se sustituyó el código por resúmenes en lenguaje natural, el modelo acertó 4 de 45 preguntas sobre su comportamiento, frente a 27 con el código original. De ahí sale la regla que se propone: el requisito y el código que se va a tocar llegan completos, sin resumir, y se recorta lo que rodea."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una tarea con la multibola",
+      "parrafos": [
+        "El agente va a corregir la regla que limita las bolas a 200. Recibe entero el requisito FR-002, tal como está vigente, y entera la función que calcula cuántas bolas aparecen. Del resto de ficheros del juego, el dibujo en pantalla o el sonido, solo le llegan las partes que usan esa función.",
+        "Supón que en lugar del requisito completo se le diera un resumen que dijera «hay un tope de bolas» sin la cifra. El agente podría fijar un valor distinto sin darse cuenta de que contradice lo ratificado. Con el texto íntegro delante, la cifra y sus condiciones están a la vista."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Los números salen de una medición concreta con un modelo y un banco de tareas determinados. Indican una dirección, no un ahorro que vayas a obtener tú; mide el efecto en tu propio repositorio."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Entrega el requisito vigente entero",
+      "texto": "Pide al agente que lea completo el requisito que va a cambiar y que no lo sustituya por un resumen. Que parta de la raíz de la especificación y del dominio afectado, y que amplíe la lectura solo cuando una dependencia del cambio lo justifique, anotando por qué.",
+      "pieza": "P-058"
+    },
+    {
+      "titulo": "Recorta las salidas de las órdenes",
+      "texto": "Cuando el agente ejecute las pruebas o la construcción, que se quede con los fallos y las líneas que los explican. Así se reduce el texto que entra en la conversación, aunque conviene conservar la salida completa cuando haga falta para investigar un fallo.",
+      "pieza": "P-090"
+    },
+    {
+      "titulo": "Busca antes de abrir ficheros enteros",
+      "texto": "Que el agente use búsquedas para localizar lo que necesita y no abra históricos, cachés ni carpetas generadas. Esta petición también pide guardar registros largos en un fichero y cambiar de sesión al terminar una tanda.",
+      "pieza": "P-020"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0173",
+    "CAP-0134",
+    "CAP-0203",
+    "CAP-0153"
+  ],
+  "fuentes": [
+    {
+      "texto": "Sam-Bodden, B. (2026). *What context does a coding agent actually need to act?*",
+      "url": "https://arxiv.org/abs/2607.09691",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Capítulo 9, página 201."
+}

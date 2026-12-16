@@ -1,0 +1,84 @@
+{
+  "id": "CAP-0235",
+  "definicion": "Steering is the name Kiro gives to the project's persistent context: a set of Markdown files, stored in .kiro/steering/, that tell the agent which product is being built, with what technology and how the repository is organised.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What the files hold and when they are included",
+      "parrafos": [
+        "Kiro spreads the project's general rules over several files, unlike a single constitution. The three foundational ones are usually product.md (the purpose and the domain), tech.md (the technology and its constraints) and structure.md (how the repository is organised). As well as deciding what each file says, you have to decide when it is included in what the agent receives."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "The four inclusion modes",
+      "columnas": [
+        "Mode",
+        "When the file is included",
+        "Who decides"
+      ],
+      "filas": [
+        [
+          "Always",
+          "In every task; it suits general principles.",
+          "The configuration"
+        ],
+        [
+          "Conditional",
+          "Only if the work touches paths that match a pattern, such as tests/ or src/api/.",
+          "The path pattern"
+        ],
+        [
+          "On request",
+          "When someone mentions it in the conversation.",
+          "The person"
+        ],
+        [
+          "Automatic",
+          "When its description matches the prompt.",
+          "The agent"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Brick-breaking rules spread by scope",
+      "parrafos": [
+        "The team puts the game's technical foundations in the always mode: it is drawn on a Canvas, the simulation is kept apart from the screen, the time step is constant, there is only one scoring authority and tests come first. The conventions for writing tests, on the other hand, it makes conditional on tests/, so that they only take up space when work happens there. When multiball is requested, the agent receives the full technical foundations, and the testing conventions only when it touches that directory."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "They are instructions, not controls",
+      "parrafos": [
+        "Each file has its own scope and all of them can still be edited. A rule may not be loaded in a given interaction, may go out of date or may change without enough review. If a rule affects the architecture, security or testing, it is worth versioning it, reviewing its changes and not relying only on the agent remembering it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Spread the rules by scope",
+      "texto": "Separate what always applies from what matters only in one area of the project, and ask the agent to tell you, when it finishes, which rule files it took into account. That list helps you review which rules the agent says it considered.",
+      "pieza": "P-111"
+    },
+    {
+      "titulo": "Describe product, technology and structure in a few lines",
+      "texto": "Write what the product is, what it is built with and where the code, the tests and the specification are. The prompt also adds start and stop scripts and rules about where to keep preferences, so you can keep only the part you need.",
+      "pieza": "P-018"
+    },
+    {
+      "titulo": "Now and then, review what is no longer useful",
+      "texto": "Ask for each rule to state its reason and the conditions in which it applies, and go through the ones that no longer fit the project. An old rule that clashes with the code can mislead the agent more than it helps.",
+      "pieza": "P-055"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0237",
+    "CAP-0153",
+    "CAP-0145",
+    "CAP-0022"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 12, page 269 (Spanish edition).",
+  "huella": "26c19c61cca0589c"
+}

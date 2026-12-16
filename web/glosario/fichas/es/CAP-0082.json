@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0082",
+  "definicion": "Es el acuerdo por el que una aplicación habla con el agente solo mediante cuatro operaciones (leer, proponer, editar y ejecutar) y anota en cada uso el modelo, la versión, la configuración y el coste. Así se busca concentrar en un adaptador las diferencias entre agentes y conservar los artefactos y las comprobaciones del proyecto al cambiar de proveedor o de modelo.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué problema resuelve",
+      "parrafos": [
+        "Una aplicación que trabaja con un agente depende de él en muchos sitios: cómo le pide que lea, qué cambios puede proponer, qué órdenes le deja ejecutar. Si cada uno de esos puntos está escrito para un programa concreto, sustituirlo (por ejemplo, Claude Code por Codex, o por un agente montado con una biblioteca como Deep Agents) obliga a revisar todo.",
+        "Con un contrato estable de pocas operaciones, la traducción a cada programa queda en un adaptador, y la adaptación se concentra ahí. Como cada invocación registra con qué modelo, versión y configuración se hizo y cuánto costó, también se puede comparar qué cambia al sustituir una pieza."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Repetir la multibola con otro modelo",
+      "parrafos": [
+        "Saber que el cambio es posible no dice cómo se comporta el proyecto cuando se hace. Para comprobarlo se toma un cambio ya conocido, la multibola del juego de ladrillos, con sus especificaciones y sus pruebas, y se repite desde el mismo commit con otro modelo o sin el servicio habitual.",
+        "El entorno se reconstruye desde el repositorio y el candidato que salga debe superar por sí mismo los mismos verificadores que el original, en vez de aceptarse porque lo diga el agente. Después hay que volver a comprobar el contexto, los permisos, las herramientas y los verificadores con el nuevo entorno. Las especificaciones, las decisiones, las pruebas protegidas y la trazabilidad son ficheros del repositorio, así que sobreviven al cambio y siguen mandando; el CLAUDE.md es una guía para un agente concreto y debería poder reconstruirse a partir de ellos."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Es un diseño, no una herramienta disponible",
+      "parrafos": [
+        "El contrato de capacidades es un requisito de una aplicación de SDD que se plantea construir: sus operaciones y su registro están descritos como lo que deberá hacer, y la prueba de portabilidad que lo respalda todavía hay que ejecutarla en cada proyecto."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Registra con qué trabajas en cada tarea",
+      "texto": "Al cerrar cada tarea, anota la versión del agente, el modelo, cuántos subagentes se lanzaron y cuántos intentos hicieron falta. Sin ese registro no hay con qué comparar después de un cambio.",
+      "pieza": "P-095"
+    },
+    {
+      "titulo": "Repite una tarea conocida cuando algo cambie",
+      "texto": "Al empezar, pide que compare la versión y el modelo con los de la última anotación y, si no coinciden, que te avise antes de seguir y repita una tarea ya anotada para comparar resultado y consumo.",
+      "pieza": "P-096"
+    },
+    {
+      "titulo": "Haz que CLAUDE.md se pueda reconstruir",
+      "texto": "Pide que cada instrucción del fichero esté respaldada por un fichero del repositorio, para que cambiar de agente no pierda reglas que solo vivían en él.",
+      "pieza": "P-098"
+    },
+    {
+      "titulo": "Ensaya la portabilidad con un cambio cerrado",
+      "texto": "Reconstruye el entorno solo desde el repositorio y repite un cambio ya terminado con el modelo alternativo, con los mismos verificadores.",
+      "pieza": "P-099",
+      "aparte": "La petición pide repetir el encargo cuatro veces en total (dos en cada entorno) y necesita que dispongas de un modelo alternativo."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0258",
+    "CAP-0133",
+    "CAP-0201",
+    "CAP-0190"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 15 y apéndice B, páginas 308, 434 y 435."
+}

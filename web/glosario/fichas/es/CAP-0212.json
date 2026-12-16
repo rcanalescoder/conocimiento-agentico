@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0212",
+  "definicion": "Agent OS es una propuesta de código abierto centrada en las convenciones de un equipo, que su documentación llama estándares. Su orden más conocida pide al agente que las descubra en el código que ya existe y las proponga como ficheros breves que las personas revisan.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Descubrir las convenciones en lugar de escribirlas",
+      "parrafos": [
+        "Lo habitual es que alguien escriba las normas del proyecto a mano: cómo se nombran los ficheros, cómo se tratan los errores, qué estructura sigue cada módulo. Agent OS recorre el camino contrario. Un agente lee el código existente, detecta lo que el equipo hace de forma repetida sin haberlo puesto por escrito y lo presenta como una propuesta de ficheros breves, que el equipo revisa y acepta o corrige.",
+        "Otra de sus órdenes añade a cada tarea solo las convenciones que le afectan, apoyándose en un índice, en lugar de cargarlas todas en el contexto. Según su autor, Brian Casel, Agent OS deja la planificación y el reparto de tareas a los propios agentes y se centra en las convenciones del equipo."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Poner por escrito lo que el equipo hacía sin decirlo",
+      "parrafos": [
+        "Una pequeña empresa lleva años manteniendo un programa de facturación. Quien llega nuevo al proyecto no sabe qué se espera al añadir un módulo, y el agente tampoco, así que cada cambio sale con un estilo distinto. Se ejecuta la orden de descubrimiento y el agente propone, por ejemplo, un fichero sobre cómo se nombran y se organizan los módulos y otro sobre cómo se devuelven los errores.",
+        "El equipo lee cada fichero y lo compara con lo que quiere para el futuro. Alguno refleja una buena práctica que merece quedar escrita. Otro puede recoger un hábito que el equipo prefiere abandonar, y entonces no se acepta tal cual. Las convenciones aprobadas se cargan después en cada tarea solo cuando afectan al código que se va a tocar."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Úsalo en un proyecto heredado para poner por escrito lo implícito",
+      "texto": "Pide al agente que proponga las convenciones que observa y revísalas una a una, porque describen lo que el código hace hoy y no necesariamente lo que debería hacer."
+    },
+    {
+      "titulo": "Carga cada convención solo donde afecta",
+      "texto": "Separa las reglas generales, que se cargan siempre, de las de una zona del proyecto, que solo entran cuando se tocan sus rutas. Así el contexto no se llena de instrucciones que no vienen al caso.",
+      "pieza": "P-111"
+    },
+    {
+      "titulo": "No confundas una convención observada con una regla ratificada",
+      "texto": "Si una convención es en realidad una decisión del negocio, escríbela como requisito y ratifícala. Un fichero de convenciones propuesto por un agente no sustituye a la especificación."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0131",
+    "CAP-0137",
+    "CAP-0124",
+    "CAP-0261"
+  ],
+  "fuentes": [
+    {
+      "texto": "Casel, B. (2026, 20 de enero). *Agent OS v3: Leaner and more aligned for 2026* [Discusión]. GitHub.",
+      "url": "https://github.com/buildermethods/agent-os/discussions/310",
+      "etiqueta": "GitHub"
+    }
+  ],
+  "libro": "Capítulo 14, página 296."
+}

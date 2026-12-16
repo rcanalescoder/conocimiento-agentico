@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0247",
+  "definicion": "Ollama y LM Studio son dos programas gratuitos que descargan modelos abiertos y los ejecutan en tu propio equipo. Con Ollama se puede usar Claude Code, de modo que el agente trabaje con un modelo que no es de Anthropic.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cómo se conecta un modelo local",
+      "parrafos": [
+        "Cada vez que Claude Code necesita al modelo, envía una llamada a una dirección de Internet, que por defecto es la de los servidores de Anthropic, con unas credenciales y el nombre del modelo. En su fichero de ajustes se pueden cambiar esa dirección y esas credenciales, y elegir qué modelo atiende la sesión principal, los subagentes y las tareas de fondo. Al otro lado puede responder cualquier servicio que entienda las llamadas en el mismo formato, y con Ollama o LM Studio ese servicio es un programa de tu máquina.",
+        "Hacen falta un ordenador con memoria suficiente y un modelo capaz de usar herramientas. Ollama recomienda reservar un contexto grande, así que conviene consultar su documentación actual. Ollama también ofrece modelos que se ejecutan en sus servidores (los que llevan la etiqueta :cloud): con ellos, el código sale del equipo aunque la orden parezca local."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El juego de ladrillos sin proveedor habitual",
+      "parrafos": [
+        "Un equipo quiere saber si podría seguir trabajando cuando el proveedor habitual no responda. Configura Claude Code para que use un modelo local, repite una tarea ya terminada del juego (la regla de la multibola) y pasa las mismas pruebas. Antes de empezar comprueba qué modelo atiende cada categoría de trabajo: si alguna sigue yendo a un modelo de Anthropic, parte del encargo seguiría saliendo del equipo sin que se vea en la conversación.",
+        "Aun con el modelo en local, algunos datos pueden salir a Internet, porque el agente puede ejecutar órdenes que consulten la red o cargar servidores MCP remotos. Prometer que el código no sale del equipo exige otro ensayo, con el modelo y las dependencias ya descargados y las conexiones salientes cortadas, anotando qué partes del encargo siguen funcionando sin red."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Sin garantías",
+      "parrafos": [
+        "Claude Code está pensado para los modelos de Anthropic. Con otros pueden fallar las llamadas a herramientas, el cálculo del contexto que queda o el aprovechamiento de la caché, así que cada combinación necesita su ensayo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Averigua qué modelo atiende cada tarea",
+      "texto": "Pide que, al trabajar con un modelo que no sea de Anthropic, el agente lea la configuración y te diga qué modelo atiende la sesión principal, los subagentes y las tareas de fondo, y que te avise antes de empezar si alguno sigue siendo de Anthropic sin que lo hayas pedido.",
+      "pieza": "P-097"
+    },
+    {
+      "titulo": "Ensaya con un encargo ya cerrado",
+      "texto": "Repite una tarea terminada con el modelo alternativo, desde el mismo commit, con los mismos verificadores y anotando las diferencias. La petición pide varias repeticiones por entorno, así que cuenta con tiempo y con un equipo capaz.",
+      "pieza": "P-099"
+    },
+    {
+      "titulo": "Anota con qué se hizo cada tarea",
+      "texto": "Pide que, al cerrar cada tarea, se registre la versión de Claude Code, el modelo, los subagentes lanzados y los intentos necesarios. Sin ese registro, no podrás comparar el modelo local con el habitual.",
+      "pieza": "P-095"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0133",
+    "CAP-0255",
+    "CAP-0256",
+    "CAP-0157"
+  ],
+  "fuentes": [
+    {
+      "texto": "Ollama. (s. f.). *Claude Code*. Recuperado el 11 de noviembre de 2026.",
+      "url": "https://docs.ollama.com/integrations/claude-code",
+      "etiqueta": "docs.ollama.com"
+    }
+  ],
+  "libro": "Capítulo 15, páginas 304, 305 y 306."
+}

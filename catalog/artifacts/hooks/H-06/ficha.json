@@ -8,27 +8,34 @@
     "en": "Write the handover before compaction"
   },
   "descripcion": {
-    "es": "Antes de que se resuma la conversación, deja escrito en el relevo qué se estaba haciendo, para no perderlo.",
-    "en": "Before the conversation is summarised, records in the handover what was being done, so it is not lost."
+    "es": "Antes de que se resuma la conversación, anota la rama, el último commit, los ficheros sin guardar y las tareas abiertas. H-01 lo lee al abrir la sesión siguiente.",
+    "en": "Before the conversation is summarised, notes down the branch, the last commit, the uncommitted files and the open tasks. H-01 reads it when the next session opens."
   },
-  "version": "1.0",
-  "huella": "sha256:d56a1ab1237d86d5510f3bebae19c379ba3ca7f0cf8282e48180283d935e2371",
+  "version": "2.0",
+  "huella": "sha256:fb7f5a2ff31857f9f104fd3a7e8ea353914310b3b8ba01a84fadbd145841e1b9",
   "archivo": "configuracion.json",
-  "versionAnterior": null,
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:d56a1ab1237d86d5510f3bebae19c379ba3ca7f0cf8282e48180283d935e2371"
+  },
   "hook": {
     "evento": "PreCompact",
     "matcher": "",
-    "orden": ".claude/hooks/anotar-relevo.sh"
+    "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/anotar-relevo.mjs\"",
+    "programa": {
+      "fichero": "anotar-relevo.mjs",
+      "huella": "sha256:83ea56fb1fbb5c278198a2736069392583efbb0e478a3745e6a2ec8d2b48c7cc"
+    }
   },
-  "incompleto": true,
+  "incompleto": false,
   "capacidades": [],
   "capacidadesPropuestas": [
     "CAP-0184",
     "CAP-0185"
   ],
   "aplicabilidad": {
-    "es": "Sin restricciones conocidas",
-    "en": "No known restrictions"
+    "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
+    "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
   },
   "relaciones": [],
   "procedencia": {

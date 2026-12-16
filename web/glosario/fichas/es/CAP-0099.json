@@ -1,0 +1,68 @@
+{
+  "id": "CAP-0099",
+  "definicion": "Un expediente del cambio es la carpeta de un cambio concreto que reúne su motivo, el diseño, las tareas y los deltas. Se mantiene aparte de la especificación vigente y pasa al archivo cuando el cambio se integra.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué reúne",
+      "parrafos": [
+        "Un cambio sobre un proyecto incluye más que código: tiene un motivo, a veces un diseño, una lista de tareas y una descripción de cómo se modifican las reglas. Cuando todo eso vive repartido entre conversaciones y ficheros sueltos, cuesta revisarlo y más aún recordar luego por qué se hizo.",
+        "El expediente lo agrupa en una carpeta propia. Los deltas describen solo la diferencia con la especificación vigente, sin reproducirla entera, de modo que no hace falta comparar dos versiones completas para ver qué cambia. La especificación vigente permanece en otra carpeta, y así se puede revisar la propuesta junto a la regla que quiere modificar."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La multibola en OpenSpec",
+      "parrafos": [
+        "En OpenSpec, una herramienta pensada para agentes, la especificación vigente está en openspec/specs/, organizada por capacidades como potenciadores o puntuación. La propuesta de la multibola vive en su propia carpeta de openspec/changes/ hasta que termina:",
+        "El motivo está en proposal.md, el diseño en design.md, las tareas en tasks.md y los deltas en la subcarpeta specs/. Quien revisa lee la propuesta junto a las reglas vigentes que toca. Cuando el cambio se integra, se validan los deltas, se incorporan a la especificación vigente y el expediente pasa al archivo, donde queda como historial. Quien prepara el siguiente cambio consulta specs/, que ya recoge lo que se incorporó."
+      ],
+      "codigo": "openspec/\n  specs/                 especificación vigente\n  changes/\n    add-multibola/\n      proposal.md        el motivo\n      design.md          el diseño\n      tasks.md           las tareas\n      specs/             los deltas de la propuesta\n    archive/             expedientes de cambios ya integrados"
+    },
+    {
+      "tipo": "nota",
+      "titulo": "La forma depende de la herramienta",
+      "parrafos": [
+        "Los nombres de ficheros y carpetas son los de OpenSpec. El proyecto preparado para Claude Code adopta la misma separación entre lo vigente y lo propuesto, pero con sus propias plantillas, y una aplicación de SDD tendría que definir las suyas. Con una política estricta, el cambio se archiva solo cuando entra en la rama principal."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Guarda el plan en la carpeta del cambio",
+      "texto": "Pide que el plan se escriba como fichero en la carpeta del cambio antes de la primera edición y no se borre al terminar. Al cerrar, el agente compara el diff con el plan y declara los ficheros tocados que no estaban en él.",
+      "pieza": "P-054"
+    },
+    {
+      "titulo": "Escribe el cambio como delta dentro del expediente",
+      "texto": "Marca cada requisito como añadido, modificado, eliminado o renombrado, con un escenario como mínimo, y copia entero el requisito modificado.",
+      "pieza": "P-117"
+    },
+    {
+      "titulo": "Enlaza lo que depende de otra propuesta",
+      "texto": "Pide que las decisiones y las propuestas de las que depende el cambio se enlacen desde su propuesta y que el agente avise si alguna ha cambiado.",
+      "pieza": "P-122",
+      "aparte": "La petición nombra proposal.md, que es el fichero de OpenSpec; adapta el nombre si tu proyecto usa otro."
+    },
+    {
+      "titulo": "Archiva el expediente al integrar",
+      "texto": "Cuando se ratifiquen los deltas, pide llevarlos a la especificación vigente y archivar la carpeta, comprobando antes que no han cambiado desde la ratificación.",
+      "pieza": "S-incorporar-cambio",
+      "aparte": "La skill usa los nombres de ficheros del proyecto preparado (propuesta.md, deltas.md), no los de OpenSpec."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0090",
+    "CAP-0238",
+    "CAP-0301",
+    "CAP-0146"
+  ],
+  "fuentes": [
+    {
+      "texto": "OpenSpec. (s. f.). *OpenSpec documentation*.",
+      "url": "https://openspec.dev/docs/",
+      "etiqueta": "openspec.dev"
+    }
+  ],
+  "libro": "Capítulos 3, 9, 13 y 16 y apéndices B y C, páginas 59, 199, 283, 288, 321, 424, 431 y 458."
+}

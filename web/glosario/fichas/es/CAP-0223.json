@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0223",
+  "definicion": "OpenAPI es un formato para describir una API HTTP: qué operaciones ofrece, qué datos espera y qué devuelve. Permite acordar el contrato entre quien ofrece un servicio y quienes lo usan antes de implementarlo, y preparar a partir de él una estructura de código y de pruebas.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Un acuerdo que una herramienta puede leer",
+      "parrafos": [
+        "Igual que con los escenarios en Gherkin, el equipo escribe un acuerdo en un formato que se puede procesar. En un enfoque API-first, ese contrato se pacta antes de implementar tanto al proveedor como a sus consumidores. Su nombre original era Swagger; al pasar la especificación a la Fundación Linux se llamó OpenAPI, y Swagger quedó para la familia de herramientas que se desarrolló en torno a ella.",
+        "Con el contrato se puede levantar un servidor simulado, un doble que devuelve las respuestas previstas sin implementar todavía la lógica real, y se puede validar el esquema para detectar que falta un campo o que un tipo no es el correcto. Una prueba de contrato envía al proveedor real los ejemplos acordados, y la prueba de integración recorre el flujo entero. Un doble puede seguir respondiendo bien aunque el proveedor real haya cambiado."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El límite diario de una transferencia",
+      "parrafos": [
+        "El servicio de transferencias de un banco ofrece la operación `/transfers/limit`, que recibe el importe, lo ya transferido hoy y el límite, y devuelve si se acepta y cuánto queda disponible. Una parte del contrato fija el límite ratificado:"
+      ],
+      "codigo": "LimitCheck:\n  type: object\n  required: [amount, transferredToday, dailyLimit]\n  properties:\n    amount: { type: number, minimum: 0.01 }\n    dailyLimit: { type: number, enum: [==6000==] }",
+      "despues": [
+        "Con una transferencia de 500 euros y 1.000 ya transferidos ese día, la respuesta esperada sería que se acepta y que quedan 4.500. Para que el servicio simulado responda así hay que configurar esa respuesta o implementar el cálculo: el esquema mostrado no lo hace. Si se acuerda bajar el límite a 3.000, cambia también el contrato y hay que revisar la entrada, la respuesta y las pruebas de los consumidores que siguen usando 6.000. En producción, el servidor podría aplicar ese límite sin pedirlo al cliente. Aquí se incluye para ilustrar cómo un esquema restringe un valor de entrada; detectar consumidores desactualizados requiere además comprobar sus peticiones o contratos."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Una respuesta puede cumplir el esquema y vulnerar la regla de negocio. El contrato describe la forma de los mensajes, y que el cálculo del límite sea correcto lo comprueban las pruebas del proveedor."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Acuerda el contrato antes de que nadie implemente",
+      "texto": "Escribe primero operaciones, campos, límites y respuestas de error, y revísalo con quien consumirá el servicio. Pide al agente que prepare la estructura de código y de pruebas a partir de él."
+    },
+    {
+      "titulo": "Define qué responde el contrato cuando una operación se desactiva",
+      "texto": "Para cada operación crítica, pide una propuesta de interruptor de emergencia con su respuesta, sus excepciones y quién puede activarlo, y una prueba de contrato que compruebe esa respuesta. La petición también pide registrar cada activación y desactivación, separar el interruptor manual del cortacircuitos automático y dejar pendientes las decisiones que falten.",
+      "pieza": "P-012"
+    },
+    {
+      "titulo": "Cambia el contrato sin romper a los consumidores",
+      "texto": "Añade campos nuevos sin quitar los antiguos, publica una versión nueva si el cambio es incompatible y ensaya la vuelta atrás.",
+      "pieza": "P-047"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0023",
+    "CAP-0222",
+    "CAP-0265",
+    "CAP-0127"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 4, páginas 98 a 101."
+}

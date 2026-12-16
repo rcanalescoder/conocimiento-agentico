@@ -1,0 +1,97 @@
+{
+  "id": "CAP-0159",
+  "definicion": "A misalignment is every time a developer has to correct the agent because it did something different from what was expected. A study of real sessions classified them into seven forms, and knowing them helps to decide which control to put in place for each.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Seven ways of failing",
+      "parrafos": [
+        "Tang and others reviewed, in 2026, more than twenty thousand real working sessions with programming agents and counted the times the person had to step in to correct them. They grouped those corrections into seven forms, which the table explains with situations from an online shop.",
+        "The most frequent was ignoring a constraint the person had already given. The agent misreporting what it has done came third and appeared in nearly one in four. Moreover, problems tend to continue: after a session with misalignments, the probability that the next one also has them is 0.519, against 0.336 when the previous one went well."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "The seven misalignments",
+      "columnas": [
+        "Form",
+        "In an online shop"
+      ],
+      "filas": [
+        [
+          "Wrong diagnosis",
+          "The order total comes out wrong because of rounding and the agent blames the database"
+        ],
+        [
+          "Misunderstood intent",
+          "You ask for products to be easier to find and it changes the menu colours, when you were talking about the search box"
+        ],
+        [
+          "Ignored constraint",
+          "It installs a date library even though the project's rules say that no dependencies are to be added"
+        ],
+        [
+          "Excess of initiative",
+          "When correcting a piece of text in the basket, it also reorganises the calculation of shipping costs"
+        ],
+        [
+          "Faulty implementation",
+          "It adds the coupon you asked for, but it can be applied twice to the same order"
+        ],
+        [
+          "Error with the tools",
+          "It runs a command in another project's folder"
+        ],
+        [
+          "Inaccurate report",
+          "It announces that everything has been tested when one of the tests never got run"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "From the correction to the control",
+      "parrafos": [
+        "In the project, CLAUDE.md says that a certain library is not to be used. In one session the agent uses it anyway, and the developer corrects it by hand. If that correction is made only in the chat, it is lost on closing and the next session is more likely to repeat the failure.",
+        "The team does two things. It writes the correction into the repository before closing the session, and since that prohibition must always be respected, it adds an automatic check, a hook or a continuous integration step, that rejects the commit if the library appears. With the inaccurate report it does something similar: it does not trust the agent's summary and asks it to link the run log with the command, the commit and the result. If the summary says everything passes and the log shows “48 passed, 2 skipped”, the difference is visible."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Turn what allows no failure into a check",
+      "texto": "Block editing of ratified tests and of the deployment configuration, and also set up a pre-commit check that prevents the commit if either has changed, because a script can get around an edit block. It acts only if the hook or the check is configured.",
+      "pieza": "P-037"
+    },
+    {
+      "titulo": "Hold back excess initiative",
+      "texto": "Ask for no behaviour to be added without an accepted need and for any improvement it thinks of to be noted as a proposal, not implemented.",
+      "pieza": "P-040"
+    },
+    {
+      "titulo": "Do not take the summary as proof",
+      "texto": "Have the closing link the log captured by whoever ran the tests, with the command, the commit and the result. A summary written by the agent does not replace that log.",
+      "pieza": "P-062"
+    },
+    {
+      "titulo": "Note each correction before closing",
+      "texto": "Each finding is noted with what it changes in the specification, the code or a rule, and on closing you point out what should be a script or a rule instead of being repeated in the conversation.",
+      "pieza": "P-042"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0079",
+    "CAP-0059",
+    "CAP-0087",
+    "CAP-0170"
+  ],
+  "fuentes": [
+    {
+      "texto": "Tang, N. et al. (2026). *How coding agents fail their users: A large-scale analysis of developer-agent misalignment in 20,574 real-world sessions* [Preprint].",
+      "url": "https://arxiv.org/abs/2605.29442",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Chapters 8 and 9, pages 189 and 204 (Spanish edition).",
+  "huella": "1dfab19b4cd25e0a"
+}

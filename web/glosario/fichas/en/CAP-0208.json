@@ -1,0 +1,80 @@
+{
+  "id": "CAP-0208",
+  "definicion": "A comparative pilot repeats real changes with and without the tool to be evaluated, with the same model and the same budget and alternating the order. It serves to decide, with data, whether adopting it is worthwhile.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "How it is set up",
+      "parrafos": [
+        "To know whether a tool improves the work, trying it once is not enough: the second attempt already knows the solution and comes out better. That is why you start from the same commit and apply the same verifiers to both alternatives, alternate which goes first and, if on the second pass the team already knows the solution, note that circumstance.",
+        "You measure separately how much it costs to set up each alternative and how much work it takes to maintain, and also how much time passes from the first commit of a branch until it is merged and how much of that interval is spent waiting for a review. Rejected or abandoned changes are noted, with the reason."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "What is kept the same and what is measured",
+      "columnas": [
+        "Kept the same",
+        "Measured in each trial"
+      ],
+      "filas": [
+        [
+          "The starting commit and the verifiers",
+          "Tokens, time and attempts per accepted change"
+        ],
+        [
+          "The model, the budget and the initial context",
+          "The number of times the tool interrupts the person"
+        ],
+        [
+          "The acceptance criteria",
+          "How many times the agent's report does not match the tests"
+        ],
+        [
+          "An alternating order between the two ways of working",
+          "Rejected or abandoned changes, and why"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Four changes in the brick game",
+      "parrafos": [
+        "The pilot planned to evaluate an SDD application repeats four changes in the game, one of each type: multiball, raising the x3 brick's score from 50 to 75 base points, fixing a scoring bug and changing the colour of a brick. Each is done with the project prepared for Claude Code and with the application, at least twice in each case.",
+        "The results would decide the thresholds for cost and interruptions that are still pending. The pilot has been designed but has not yet been run. It might turn out, for example, that the application helps to recover the current rule and that, even so, fixing a small scoring error by hand costs less."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "A different comparison to know what to delegate",
+      "parrafos": [
+        "To decide which changes are worth assigning to the agent, equivalent tasks would be prepared, some with an agent and others without, and the minutes that another person spends understanding and reviewing each proposal would be added up. A few days later, someone who had not made the change would have to locate the rule, explain why that solution was chosen and make a small modification without the agent's help."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Start with a small comparison",
+      "texto": "Solve the same task with the skill or the rule loaded and without it, with the same tests, and compare how many pass and how many tokens are spent in each case.",
+      "pieza": "P-127"
+    },
+    {
+      "titulo": "Record the environment of each trial",
+      "texto": "Note the agent version, the model and the attempts until the tests are green, so that two trials can be compared.",
+      "pieza": "P-095"
+    },
+    {
+      "titulo": "Alternate the order and note what was already known",
+      "texto": "If one alternative always goes first, the second benefits from what was learned. Alternate which one starts and note when the team already knew the solution."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0207",
+    "CAP-0258",
+    "CAP-0178",
+    "CAP-0132"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 15, 16 and 21 and appendix C, pages 305, 310, 311, 354, 443, 445 and 446 (Spanish edition).",
+  "huella": "923dec65881cd240"
+}

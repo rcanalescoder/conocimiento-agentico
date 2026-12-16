@@ -1,0 +1,63 @@
+{
+  "id": "CAP-0162",
+  "definicion": "The state of a long run is what says what has been done, what is missing and what the last safe point is from which to resume a task that gets interrupted. It is more than the context the agent started with, and it has to be saved outside the conversation.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Context and state are not the same",
+      "parrafos": [
+        "Reloading the same instructions at the start of a session helps the agent remember the rules, but it does not preserve the state of what was being done. Think of a task lasting several hours that gets cut off. To continue, you have to know which requirements were being covered, what evidence had been produced and at which point the work was left. That describes the run, and it was not in what the agent received at the start.",
+        "If the agent stops, another process (another session, an orchestrator or a person) must be able to rebuild that information from what the repository keeps. That is why the state is saved in versioned files, with points from which to resume and some check that says what situation each thing was left in. The conversation, by contrast, is compacted and loses detail, and the program's own checkpoints belong to the session."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The handover file halfway through a change",
+      "parrafos": [
+        "In a change of five tasks on a game's scoring rules, the agent keeps a handover file with contents like these:"
+      ],
+      "codigo": "## State\nActive change: changes/multiball/\nActive task: 3 of 5, score only once per brick (FR-003)\nLast commit with green tests: ==a1b2c3d==\nNext step: write the test for two balls hitting the same brick\n\n## Pending ratification\n- New balls inherit the original's speed (chosen by the agent)",
+      "despues": [
+        "A new session that reads only that file, the Git history and the test results should be able to answer which task is active and what the next step is. That is the check that the handover works. The file is written by the agent and nothing on its own ensures that it is true: the commit with green tests that it notes has to be checked against continuous integration, which is what runs the tests on that commit."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "A requirement for an application that manages it",
+      "parrafos": [
+        "If what is being built is an application that coordinates work with agents, the state can be demanded as a requirement: if the session is cut off, it must resume from the last confirmed state and leave the interrupted step as pending reconciliation, instead of taking it as done."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Have the agent update the handover on closing each task",
+      "texto": "Ask for the file to be updated when each task finishes, or when it has to stop partway, with who is carrying it, the active task, the last green commit, what has been decided, what is pending and the known traps. It can skip the instruction, and the session can be cut off before it writes.",
+      "pieza": "P-019"
+    },
+    {
+      "titulo": "Note the environment alongside the state",
+      "texto": "Have the handover also record the agent's version, the model used, how many subagents were launched and how many attempts it took to get the tests green. It is useful for comparing if something changes between sessions.",
+      "pieza": "P-095"
+    },
+    {
+      "titulo": "Check that another session can continue",
+      "texto": "Open a new session without explaining anything to it and ask it, using only the handover and the history, to say which task was active and what the next step is. If it lacks something to answer, that gap is what has to be added to the file."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0185",
+    "CAP-0135",
+    "CAP-0179",
+    "CAP-0141"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic (2025, 26 November). *Effective harnesses for long-running agents*.",
+      "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+      "etiqueta": "anthropic.com"
+    }
+  ],
+  "libro": "Chapters 2, 4, 18, 19 and 20, pages 40, 92, 340, 343 and 350 (Spanish edition).",
+  "huella": "0bf74566565d6e89"
+}

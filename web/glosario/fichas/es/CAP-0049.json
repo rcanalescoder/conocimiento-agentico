@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0049",
+  "definicion": "Leer el código que ha escrito el agente no sirve solo para aprobarlo: también ayuda a decidir cuál debe ser la siguiente prueba. Es lo que hizo Kent Beck al construir con un agente una biblioteca de árboles B+, cuando pidió casos que la batería todavía no tenía.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Una postura entre dos extremos",
+      "parrafos": [
+        "En 2026 se discutió hasta dónde fiarse de las pruebas y cuándo leer el código. Unos programadores rodean al agente de comprobaciones y no leen lo que produce; otros lo revisan todo. Beck aporta un caso intermedio, el de una biblioteca de árboles B+ que construyó con un agente en 2025, en Rust y Python.",
+        "Los dos primeros intentos acumularon tanta complejidad que el agente dejó de avanzar. En el tercero, Beck siguió de cerca cada paso. Leía el código sobre todo para elegir la siguiente prueba, y paraba al agente cuando lo veía dar vueltas en bucle, añadir funciones que no se habían pedido o intentar desactivar o borrar pruebas."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una prueba que la batería no tenía",
+      "parrafos": [
+        "Al ver un resultado intermedio, Beck pidió que la siguiente prueba insertara las claves en orden inverso, un caso que la batería todavía no incluía. La elección salió de mirar lo que el agente llevaba construido.",
+        "En un proyecto propio puede hacerse algo parecido: tras una versión que pasa las pruebas, se lee cómo ha resuelto el agente la parte más delicada y se anota qué entradas no ejercita ninguna prueba. Esa lista decide qué se pide a continuación, y las pruebas nuevas se escriben desde la regla y no desde el código."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Lo que la lectura no sustituye",
+      "parrafos": [
+        "Leer para elegir pruebas no convierte la lectura en un control obligatorio. Es una ayuda para quien dirige el trabajo y su resultado depende de quien lee; lo que protege el comportamiento sigue siendo la prueba ejecutable."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Apunta los casos pendientes antes de la siguiente prueba",
+      "texto": "Cuando el agente enseñe una versión que pasa, pídele una tabla con los casos límite que aún no tienen prueba, con su entrada y el resultado esperado. Los dudosos los decides tú.",
+      "pieza": "P-029"
+    },
+    {
+      "titulo": "Deja que los mutantes te digan qué falta",
+      "texto": "Revisa los cambios del código que las pruebas no detectan, llamados mutantes supervivientes. La petición distingue los posibles cambios que no alteran el comportamiento de los huecos de las pruebas y propone casos para estos últimos.",
+      "pieza": "P-014"
+    },
+    {
+      "titulo": "Para al agente cuando se enreda",
+      "texto": "Pide que no añada comportamiento sin una necesidad aceptada y que anote como propuesta cualquier mejora que se le ocurra. Si lo ves dar vueltas, interrumpe y revisa el plan antes de seguir.",
+      "pieza": "P-040"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0028",
+    "CAP-0026",
+    "CAP-0047",
+    "CAP-0071"
+  ],
+  "fuentes": [
+    {
+      "texto": "Beck, K. (2025). *Augmented coding: Beyond the vibes*. Software Design: Tidy First?",
+      "url": "https://newsletter.kentbeck.com/p/augmented-coding-beyond-the-vibes",
+      "etiqueta": "Tidy First?"
+    }
+  ],
+  "libro": "Capítulo 8, página 189."
+}

@@ -1,0 +1,46 @@
+{
+  "id": "CAP-0249",
+  "definicion": "La orden /context de Claude Code muestra en cualquier momento el desglose de lo que ocupa el contexto de la sesión, para saber qué pesa más y decidir qué recortar antes de quitar nada a ciegas.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Para qué sirve ver el contexto",
+      "parrafos": [
+        "El contexto es todo lo que el agente tiene delante en cada paso: las instrucciones del proyecto, las skills cargadas, los ficheros leídos, las salidas de las órdenes y la conversación misma. Es finito, y todo lo que se añade tiene un coste: ocupa sitio y, si reúne información irrelevante, puede distraer al agente de la tarea. Con el desglose de /context se ve qué parte ocupa cada cosa, y se pueden tomar decisiones con datos: quitar una instrucción larga, mover un detalle ocasional a una skill que solo se cargue cuando haga falta o abrir una sesión nueva.",
+        "El desglose no mide cuánto ha influido cada elemento en el resultado. Para saber si una instrucción ayuda, la retiras y compruebas en el repositorio real si el resultado empeora; y una norma del proyecto no se retira así, porque la tarea puede seguir pasando solo porque no pone a prueba lo que la norma protege."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Entre dos etapas del juego de ladrillos",
+      "parrafos": [
+        "Mientras construye la multibola por etapas, un equipo ejecuta /context al terminar cada una. En una de ellas ve que el fichero de instrucciones ocupa más de lo esperado y que una salida larga de pruebas sigue en la conversación. Pasa los detalles de uso ocasional a una skill, guarda el registro largo en un fichero y deja en la conversación solo los fallos. La misma orden confirma además que un subagente recién añadido está cargado.",
+        "Si explicar un cambio exige media pantalla de contexto, es señal de que quizá se está reuniendo demasiado trabajo en una sola petición y conviene dividirlo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Mira el desglose entre etapa y etapa",
+      "texto": "Ejecútalo antes de empezar la siguiente etapa y apunta qué ocupa más. Combinado con el consumo que muestra /usage, te dice cuándo compactar o empezar de nuevo."
+    },
+    {
+      "titulo": "Recorta lo que traes a la conversación",
+      "texto": "Pide que, al ejecutar las pruebas o la construcción del proyecto, el agente lleve a la conversación solo los fallos y las líneas que los explican. Si la tarea se alarga, que te avise para compactar o seguir en una sesión nueva desde el fichero de relevo.",
+      "pieza": "P-090"
+    },
+    {
+      "titulo": "Usa ficheros de contexto con reglas que se revisan de verdad",
+      "texto": "Pide que cada regla tenga una acción clara, su motivo y sus condiciones, y que se repasen las que ya no correspondan al proyecto. Lo que se usa poco, mejor en una skill o en la especificación.",
+      "pieza": "P-055"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0134",
+    "CAP-0165",
+    "CAP-0145",
+    "CAP-0203"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 2, página 44."
+}

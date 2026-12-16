@@ -1,0 +1,78 @@
+{
+  "id": "CAP-0293",
+  "definicion": "Entre lo que alguien pide y lo que se construye hay una interpretación. La IA puede proponerla y plantear las dudas, pero quien decide qué significa la petición es una persona, y esa decisión, la ratificación, fija su significado para una versión concreta.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Quién propone y quién decide",
+      "parrafos": [
+        "La IA es buena interpretando: separa objetivos, restricciones y dudas, detecta contradicciones con reglas que ya existen y formula preguntas. Lo que no debe hacer es responderlas por su cuenta. Quien conoce el juego decide, y esa decisión deja claro qué significa la petición para una versión concreta.",
+        "La persona ratifica en dos momentos. La ratificación de la intención llega antes de construir y fija qué significa la petición. La de la construcción llega después de verificar y antes de integrar, cuando alguien que ha leído el cambio acepta que el código y las pruebas corresponden a lo que se ratificó. Cuando se habla solo de ratificar, se refiere a la primera."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "columnas": [
+        "Quién",
+        "Qué hace",
+        "En el juego de romper ladrillos"
+      ],
+      "filas": [
+        [
+          "El modelo",
+          "Propone una interpretación, un plan o un cambio",
+          "Pregunta si se triplican todas las bolas o solo la que rompe el ladrillo"
+        ],
+        [
+          "La persona",
+          "Ratifica el significado y, después, la construcción",
+          "Decide que se triplican las bolas activas sin pasar de 200"
+        ],
+        [
+          "Las verjas (comprobaciones automáticas)",
+          "Deciden de forma automática lo que se puede comprobar",
+          "Las pruebas de la regla pasan o fallan en la CI"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La duda de la multibola",
+      "parrafos": [
+        "Alguien pide un ladrillo que multiplique las bolas. El agente lee la petición y la contrasta con las reglas existentes. En lugar de elegir, devuelve la pregunta de si se triplican todas las bolas o solo la que rompe el ladrillo. Quien diseña el juego responde: se triplican las bolas activas, sin pasar de 200.",
+        "Con esa respuesta, la regla se escribe como requisito (FR-001 y FR-002) y las pruebas pueden construirse a partir de ella: con dos bolas quedan seis, y con 199 quedan 200. La decisión pasa de ser algo que el agente supuso a ser una referencia que cualquiera puede consultar."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Aprobar y ratificar no son sinónimos. Una propuesta puede estar aprobada para que se siga estudiando sin ser todavía una regla ratificada."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide que el agente enumere lo que la petición deja sin decidir",
+      "texto": "Antes de planificar, que busque lo que la petición o la especificación no resuelven y te lo pregunte. Contesta tú; no le dejes elegir.",
+      "pieza": "S-aclarar"
+    },
+    {
+      "titulo": "Si le delegas una decisión, deja constancia de que sigue pendiente",
+      "texto": "Pide que elija la opción que recomiende, la registre con las alternativas y la marque como pendiente de ratificar. El agente sigue solo con lo que no dependa de ella, y la ratificas tú después.",
+      "pieza": "P-032"
+    },
+    {
+      "titulo": "Escribe la respuesta en la especificación, no solo en el chat",
+      "texto": "Cada pregunta con su respuesta debe quedar en la especificación como una decisión y copiarse en la nota del cambio, para que no dependa de lo que recuerde la sesión.",
+      "pieza": "P-050"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0292",
+    "CAP-0300",
+    "CAP-0303",
+    "CAP-0306"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 5, página 133."
+}

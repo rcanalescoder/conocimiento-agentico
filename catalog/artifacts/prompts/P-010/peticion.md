@@ -1,4 +1,4 @@
-Propón el modelo de dominio de la funcionalidad en docs/modelo-dominio.md, con los términos de docs/glosario.md.
+Propón el modelo de dominio de la funcionalidad en docs/modelo-dominio.md, con los términos de docs/glosario.md. Si falta alguno de los dos ficheros, créalo.
 
 Para cada concepto, di si es una entidad (tiene identidad y la conserva aunque cambien sus datos) o un objeto valor (solo cuentan sus valores y se sustituye en vez de modificarse), y explica por qué.
 

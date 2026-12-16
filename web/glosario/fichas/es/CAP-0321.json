@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0321",
+  "definicion": "Código que se escribe deprisa para explorar un comportamiento incierto y que se tira antes de integrar nada en el producto. Permite cierta improvisación, a cambio de no convertirlo en la base del proyecto.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "Probar cómo se siente la multibola en una tarde",
+      "parrafos": [
+        "Antes de fijar la regla de la multibola, el equipo quiere ver cómo se siente que, al romper un ladrillo, se multipliquen las bolas en pantalla. Pide al agente un juego de romper ladrillos en un solo fichero HTML, con pala, bola y ladrillos, y va ajustando lo que ve. No hay especificación ni pruebas, y no hacen falta: la pregunta es si la idea funciona, no cómo se construirá bien.",
+        "Cuando la duda está resuelta, se anotan los aprendizajes (qué funcionó, qué se descartó, qué casos raros salieron) y el código se tira. La versión que va a evolucionar se construye después con especificación y pruebas."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Dónde está la frontera",
+      "parrafos": [
+        "Este modo de trabajar, pidiendo ajustes sucesivos sin leer apenas el código, es rápido y sirve para explorar. La línea que no conviene cruzar es la de integrar ese código tal cual. Cuando el producto debe evolucionar, hay que distinguir lo que se pidió de lo que supuso el modelo durante la generación, y en un prototipo esa diferencia no queda registrada. Piskala, en su marco de desarrollo basado en especificaciones, deja fuera los prototipos y los cambios pequeños, y el autor del libro coincide en lo primero y no en lo segundo: en un producto que ya trabaja con especificación, dejar los cambios pequeños sin ella abre un hueco por donde el código empieza a divergir."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Un prototipo no tiene por qué ser un spike. El spike descartable es la variante con una rama marcada, un plazo corto y un cierre explícito; el prototipo desechable puede ser cualquier experimento rápido que se tire."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Di desde el principio que el código se tirará",
+      "texto": "Pide al agente que lo trate como un experimento y escríbelo en el nombre de la carpeta o la rama. Así nadie lo confunde después con el código del producto."
+    },
+    {
+      "titulo": "Apunta lo aprendido antes de borrar",
+      "texto": "Guarda qué funcionó, qué se descartó y qué casos raros aparecieron. Eso es lo que sí pasa a la especificación; el código no."
+    },
+    {
+      "titulo": "Entra por la puerta normal al construir la versión real",
+      "texto": "Cuando sepas qué quieres, registra la petición, aclara las dudas y especifica el cambio como cualquier otro, con sus pruebas."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0327",
+    "CAP-0307",
+    "CAP-0312",
+    "CAP-0054"
+  ],
+  "fuentes": [
+    {
+      "texto": "Piskala, D. B. (2026). *Spec-driven development: From code to contract in the age of AI coding assistants* [Preprint].",
+      "url": "https://arxiv.org/abs/2602.00180",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Capítulos 2 y 21, páginas 29 y 355."
+}

@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0347",
+  "definicion": "Un vault personal agregado reúne accesos a varios proyectos para que una persona consulte y relacione lo aprendido. Las reglas reconocidas por cada equipo permanecen en su repositorio, y las comprobaciones automáticas del proyecto no dependen de esa carpeta personal.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Dos tipos de vault",
+      "parrafos": [
+        "En cada proyecto, el vault coincide con la raíz del repositorio compartido y versionado. El vault agregado es otra carpeta, personal, que reúne accesos a los repositorios de varios proyectos. Sirve para buscar un aprendizaje de otro proyecto y relacionarlo con el actual, pero lo que ahí se vea no define el estado de ningún proyecto: lo canónico sigue en cada repositorio y la CI de cada proyecto no depende de esta carpeta."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Aprendizajes de dos proyectos",
+      "parrafos": [
+        "Carlos trabaja en el juego de los ladrillos y en un proyecto de facturación. En su vault personal enlaza el repositorio de cada uno. Busca «límite» y encuentra la regla de las 200 bolas y una nota de facturación sobre importes máximos. Los relaciona en una nota suya, que vive en su vault, y decide proponer una convención común. Lo propondrá como cambio revisado en cada repositorio, con la procedencia, y no lo escribirá a través del vault."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Obsidian desaconseja los enlaces simbólicos por el riesgo de corrupción y pérdida de datos al sincronizar. El enlace personal no se versiona, porque la clonación del repositorio tiene que funcionar sin él."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Mantén tus notas fuera de los repositorios",
+      "texto": "Guarda tus relaciones personales en el vault agregado. Lo que deba valer para el equipo se propone como cambio en el repositorio del proyecto."
+    },
+    {
+      "titulo": "Empieza con el catálogo",
+      "texto": "Un catálogo de proyectos y aprendizajes puede bastar para llegar a las fuentes, y se guarda en un repositorio propio que cada proyecto consulta sin escribir en él."
+    },
+    {
+      "titulo": "No lo uses en la CI",
+      "texto": "Comprueba que ninguna verificación del proyecto lee tu vault personal. Si la CI lo necesita, la información tenía que estar en el repositorio."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0330",
+    "CAP-0130",
+    "CAP-0345",
+    "CAP-0336"
+  ],
+  "fuentes": [
+    {
+      "texto": "Obsidian (s. f.). Symbolic links and junctions. Obsidian Help.",
+      "url": "https://obsidian.md/help/symlinks",
+      "etiqueta": "Obsidian Help"
+    }
+  ],
+  "libro": "Capítulo 17, página 327."
+}

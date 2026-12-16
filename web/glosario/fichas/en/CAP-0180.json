@@ -1,0 +1,57 @@
+{
+  "id": "CAP-0180",
+  "definicion": "Structured-Prompt-Driven Development treats the prompt, that is, the text used to give the agent the work, as one more file of the repository. It is written with seven fixed sections, called the REASONS canvas, and reviewed before code is generated.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it proposes and where it comes from",
+      "parrafos": [
+        "It is a method that Thoughtworks uses in its own IT department (Zhang and Xia, 2026). It starts from a simple observation: the prompt written to ask for a change tends to get lost in the conversation, and with it goes the why of what was built. If the prompt is saved in a versioned, structured file, the why stays in the repository and can be reviewed like any other document.",
+        "The seven sections of the canvas are requirements, entities, approach, structure, operations, norms and safeguards, whose initials spell the word REASONS in English. The prompt is reviewed before the code is generated, not afterwards."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "When a multiball rule changes",
+      "parrafos": [
+        "Suppose the multiball prompt is saved in the repository with its seven sections. If the requirement changes, for example because the cap of 200 balls becomes a different figure, the method asks you to update the prompt first and the code afterwards. The order matters because the prompt remains the description of what is wanted.",
+        "If, on the other hand, a refactoring changes the code without the requirement changing, a command carries that change back to the prompt so that it keeps describing what is there. This way the prompt and the code do not drift apart without anyone deciding it."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "How it is similar to working with specifications and how it differs",
+      "parrafos": [
+        "It is similar in that it takes the why out of the conversation and leaves it in a versioned file. It differs in that it is closer to the prompt than to the specification: it describes how to ask the agent for the work, whereas the approved specification, with its tests, fixes what the product must meet and is protected by checks. It may suit a team that already works with long prompts and wants to organise and review them before they reach the model."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Save the prompt of a change as a file in the repository",
+      "texto": "Save the prompt in the change folder and review it before generating code. When the requirement changes, update that text first."
+    },
+    {
+      "titulo": "Review the brief before generating anything",
+      "texto": "Ask another person to read the seven sections and check that they do not contradict a current requirement. Reviewing a text costs less than reviewing the code that would have come out of it."
+    },
+    {
+      "titulo": "Send back to the prompt the changes you made in the code",
+      "texto": "After a refactoring, have the agent update the prompt so that it describes what the code does now, and review the difference before accepting it."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0146",
+    "CAP-0153",
+    "CAP-0161"
+  ],
+  "fuentes": [
+    {
+      "texto": "Zhang, W. and Xia, J. J. (2026). *Structured-prompt-driven development (SPDD)*.",
+      "url": "https://martinfowler.com/articles/structured-prompt-driven/",
+      "etiqueta": "martinfowler.com"
+    }
+  ],
+  "libro": "Chapter 14, page 297 (Spanish edition).",
+  "huella": "9ef57b5d21bed299"
+}

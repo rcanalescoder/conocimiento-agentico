@@ -15,9 +15,9 @@
   // app.js vuelve a ponerlos al arrancar.
   window.CASA_CATALOGO = {
     general: { explorar: './', libroCat: './', otro: '../conocimiento-agentico/equipo/', equipoCat: '../conocimiento-agentico/equipo/',
-      guia: 'guia/', agentes: '../conocimiento-agentico/agentes.html' },
+      guia: 'guia/', glosario: 'glosario/', agentes: '../conocimiento-agentico/agentes.html' },
     equipo: { explorar: './', libroCat: '../../catalogosdd/', otro: '../../catalogosdd/', equipoCat: './',
-      guia: '../../catalogosdd/guia/', agentes: '../agentes.html' }
+      guia: '../../catalogosdd/guia/', glosario: '../../catalogosdd/glosario/', agentes: '../agentes.html' }
   };
   window.ponEnlaces = function (esEquipo) {
     if (esEquipo === undefined) esEquipo = /\/equipo\//.test(location.pathname);
@@ -71,6 +71,7 @@
         if (e.descripcion && x.descripcion) x.descripcion = bi(x.descripcion, e.descripcion);
         if (e.contenido) x.contenidoEn = e.contenido;
         if (e.orden && x.hook) x.hook = Object.assign({}, x.hook, { orden: e.orden });
+        if (e.programa && x.programa) x.programa = Object.assign({}, x.programa, e.programa);
         if (e.aplicabilidad && x.aplicabilidad) x.aplicabilidad = bi(x.aplicabilidad, e.aplicabilidad);
         if (e.motivoExcepcion && x.decision && x.decision.excepcion && x.decision.excepcion.motivo)
           x.decision = Object.assign({}, x.decision, { excepcion: Object.assign({}, x.decision.excepcion, { motivo: bi(x.decision.excepcion.motivo, e.motivoExcepcion) }) });

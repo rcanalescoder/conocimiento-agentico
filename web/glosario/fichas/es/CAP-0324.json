@@ -1,0 +1,50 @@
+{
+  "id": "CAP-0324",
+  "definicion": "Fichero legible de tablas y reglas, escrito entre la petición y el código, que una persona de negocio revisa antes de que se toque el cálculo y que un generador puede procesar. Suele estar en YAML, JSON o una hoja exportada.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "El balance en PDF frente al balance en Excel",
+      "parrafos": [
+        "Para preparar un balance, una persona puede pedir a un modelo que entregue directamente el resultado, pero le costará comprobar de dónde sale cada cifra. También puede pedir una hoja de cálculo con los datos y las fórmulas a la vista: una vez revisadas, el programa recalcula el balance al cambiar los datos.",
+        "La representación intermedia aplica esa idea al software. Antes de tocar el código de un cálculo, como la comisión de una transferencia, se pide al agente un fichero con las tablas de tramos y las reglas de exención, en un formato que una persona de negocio pueda leer sin programar. Esa persona revisa el fichero, y después un generador lo convierte en código. Quien sabe de tarifas revisa tarifas, no código."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué ventajas aporta y qué exige",
+      "parrafos": [
+        "El fichero separa dos decisiones que se mezclan cuando el agente reescribe la función: qué dice la regla y cómo se programa. La primera se revisa en el fichero, y la segunda queda en manos de un programa que se prueba como cualquier otro. Para que dos ejecuciones den el mismo resultado hay que fijar también la versión del generador y el entorno en que se ejecuta."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "No es lo mismo que un modelo de MDA ni exige ninguna herramienta de esa familia: basta un formato sencillo, un esquema contra el que validarlo y un generador pequeño del equipo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide el fichero antes que el cálculo",
+      "texto": "Cuando una regla tenga tramos, exenciones o redondeos, pide al agente que escriba primero las tablas y las reglas en un formato que lea alguien sin programar, y que no toque el cálculo hasta que lo apruebes."
+    },
+    {
+      "titulo": "Dale nombre y sitio a cada valor",
+      "texto": "Los máximos, límites y umbrales tienen que figurar en el fichero con un nombre y no estar sueltos en el código. La petición lo pide para que un valor que cambia el comportamiento no quede escondido.",
+      "pieza": "P-025"
+    },
+    {
+      "titulo": "Valida el fichero antes de generar",
+      "texto": "Comprueba que el fichero cumple su esquema y no tiene cambios pendientes de aprobar antes de pedir el código. Sin esa validación, un error del fichero se traslada al código generado."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0314",
+    "CAP-0316",
+    "CAP-0310",
+    "CAP-0329"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 5, página 131."
+}

@@ -1,5 +1,9 @@
 {
   "evento": "Stop",
   "matcher": "",
-  "orden": ".claude/hooks/pendientes-estricto.sh"
+  "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/pendientes-estricto.mjs\"",
+  "programa": {
+    "fichero": "pendientes-estricto.mjs",
+    "huella": "sha256:892a0d0a0359725297bbe34492d3822829cd3bb3828234880825e3eb2fb04408"
+  }
 }

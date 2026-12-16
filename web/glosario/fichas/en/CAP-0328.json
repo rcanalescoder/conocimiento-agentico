@@ -1,0 +1,58 @@
+{
+  "id": "CAP-0328",
+  "definicion": "Rules that turn one model into another, and templates (texts with gaps that the generator fills in), which together produce the code. They are the pieces a modelling tool prepares for a specific architecture.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "How they work together",
+      "parrafos": [
+        "The team can use an editor to prepare the models and then apply transformations and templates adapted to how the application is organised. These rules may come with the tool or be written by the team itself. Transformations convert a model into another that is closer to the technology, such as moving from the platform-independent design to a platform-specific one. Templates are the texts with gaps: the generator fills each gap with the names and attributes from the model and writes the resulting file."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "One class for each entity in the game",
+      "parrafos": [
+        "A JavaScript class template has gaps for the name, the attributes and their types. The game model says there is a ball with a position, a speed and a radius. The generator fills the template with that data and writes the ball class. It does the same for the paddle and the brick, and also for the state machine of the game (ready, playing, paused, level cleared and over).",
+        "The template knows nothing about bouncing or multiball. It leaves gaps in the code for them, and that part is written by hand or with the agent, in the places the generator respects."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "A template is valid for one specific architecture. If the project changes the way it organises its classes, the templates have to change too, and that upkeep is part of the cost of using generators."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Move repeated conventions into the template",
+      "texto": "If an architectural convention repeats in every module, ask the agent to propose it as part of the generator and to tell you which files would change on regenerating. Review that list before accepting.",
+      "pieza": "P-135"
+    },
+    {
+      "titulo": "Do not edit what comes out of the template",
+      "texto": "Changes should go into the model or the template, followed by regenerating. If nothing prevents it automatically, someone will end up editing the output.",
+      "pieza": "P-133"
+    },
+    {
+      "titulo": "Count the cost of maintaining them",
+      "texto": "Before writing your own templates, check how many similar modules will use them. With a single piece, writing it by hand usually costs less."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0308",
+    "CAP-0318",
+    "CAP-0314",
+    "CAP-0024"
+  ],
+  "fuentes": [
+    {
+      "texto": "OMG (Object Management Group) (2014). *MDA guide revision 2.0*.",
+      "url": "https://www.omg.org/mda/",
+      "etiqueta": "OMG"
+    }
+  ],
+  "libro": "Chapter 5, page 128 (Spanish edition).",
+  "huella": "871f17a7acab48a3"
+}

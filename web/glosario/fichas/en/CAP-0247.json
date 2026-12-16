@@ -1,0 +1,61 @@
+{
+  "id": "CAP-0247",
+  "definicion": "Ollama and LM Studio are two free programs that download open models and run them on your own computer. Claude Code can be used with Ollama, so that the agent works with a model that is not from Anthropic.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "How a local model is connected",
+      "parrafos": [
+        "Each time Claude Code needs the model, it sends a call to an Internet address, which by default is that of Anthropic's servers, with some credentials and the name of the model. In its settings file you can change that address and those credentials, and choose which model serves the main session, the subagents and the background tasks. At the other end, any service that understands calls in the same format can respond, and with Ollama or LM Studio that service is a program on your machine.",
+        "You need a computer with enough memory and a model able to use tools. Ollama recommends reserving a large context, so it is worth checking its current documentation. Ollama also offers models that run on its servers (those tagged :cloud): with them, the code leaves the computer even though the command looks local."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The brick-breaking game without the usual provider",
+      "parrafos": [
+        "A team wants to know whether it could keep working when the usual provider does not respond. It configures Claude Code to use a local model, repeats a task already finished in the game (the multiball rule) and runs the same tests. Before starting, it checks which model serves each category of work: if any still goes to an Anthropic model, part of the brief would still leave the computer without that being visible in the conversation.",
+        "Even with the model running locally, some data may still go out to the Internet, because the agent can run commands that query the network or load remote MCP servers. Promising that the code does not leave the computer takes another trial, with the model and the dependencies already downloaded and outgoing connections cut, noting which parts of the brief still work without a network."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "No guarantees",
+      "parrafos": [
+        "Claude Code is designed for Anthropic's models. With others, tool calls, the calculation of the remaining context or the use of the cache may fail, so each combination needs its own trial."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Find out which model serves each task",
+      "texto": "Ask the agent, when working with a model that is not from Anthropic, to read the configuration and tell you which model serves the main session, the subagents and the background tasks, and to warn you before starting if any of them is still an Anthropic model that you did not ask for.",
+      "pieza": "P-097"
+    },
+    {
+      "titulo": "Rehearse with a brief that is already closed",
+      "texto": "Repeat a finished task with the alternative model, from the same commit, with the same verifiers, noting the differences. The prompt asks for several repetitions per environment, so allow for time and a capable machine.",
+      "pieza": "P-099"
+    },
+    {
+      "titulo": "Note what each task was done with",
+      "texto": "Ask for the Claude Code version, the model, the subagents launched and the attempts needed to be recorded when each task is closed. Without that record, you will not be able to compare the local model with the usual one.",
+      "pieza": "P-095"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0133",
+    "CAP-0255",
+    "CAP-0256",
+    "CAP-0157"
+  ],
+  "fuentes": [
+    {
+      "texto": "Ollama. (n.d.). *Claude Code*. Accessed 11 November 2026.",
+      "url": "https://docs.ollama.com/integrations/claude-code",
+      "etiqueta": "docs.ollama.com"
+    }
+  ],
+  "libro": "Chapter 15, pages 304, 305 and 306 (Spanish edition).",
+  "huella": "a5b8d4f25e9e0108"
+}

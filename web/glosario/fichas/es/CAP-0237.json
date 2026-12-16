@@ -1,0 +1,104 @@
+{
+  "id": "CAP-0237",
+  "definicion": "Kiro es un entorno de desarrollo de AWS con un agente integrado. Puede desarrollar una petición en requisitos, diseño y tareas, con pausas de aprobación entre documentos o con una revisión conjunta al final, según la modalidad elegida. Añade además contexto persistente (steering), automatismos del editor (hooks) y pruebas generadas a partir de los requisitos.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué guarda y cómo se recorre",
+      "parrafos": [
+        "En la carpeta .kiro/ cada funcionalidad tiene su carpeta en specs/ con tres documentos: requirements.md (qué debe hacer, con historias y requisitos escritos según el patrón EARS, que usa palabras como CUANDO o EL SISTEMA DEBERÁ), design.md (interfaces, datos y decisiones técnicas) y tasks.md (el trabajo concreto). El contexto general va en steering/ y los automatismos en hooks/. Al crear una funcionalidad eliges por dónde empezar y cuándo revisas, y la autonomía del agente para tocar ficheros se ajusta aparte.",
+        "Spec Correctness, disponible en el IDE, extrae propiedades de los requisitos EARS, genera pruebas a partir de ellas y las ejecuta contra la implementación. Las propiedades propuestas conviene revisarlas antes de darlas por buenas."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Formas de crear una funcionalidad",
+      "columnas": [
+        "Modalidad",
+        "Cómo avanza",
+        "Cuándo encaja"
+      ],
+      "filas": [
+        [
+          "Requirements-First",
+          "Empieza por el comportamiento esperado y pide aprobación tras los requisitos, el diseño y las tareas.",
+          "Cuando hay que discutir qué debe hacer el sistema"
+        ],
+        [
+          "Design-First",
+          "Parte de una arquitectura o de restricciones técnicas y de ahí saca los requisitos.",
+          "Cuando la solución técnica viene marcada de antemano"
+        ],
+        [
+          "Quick Spec",
+          "Genera requisitos, diseño y tareas de una pasada y se revisa todo al final.",
+          "Cambios pequeños y bien entendidos"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Requisitos de la multibola con aprobación",
+      "parrafos": [
+        "Si eliges empezar por los requisitos con pausas de revisión, Kiro puede preparar primero requirements.md con un requisito como este y esperar tu aprobación antes de pasar al diseño:"
+      ],
+      "codigo": "FR-001 (evento): CUANDO se destruya un multiplicador-x3 con n bolas activas,\nEL SISTEMA DEBERÁ dejar ==min(3 × n, MAX_BALLS)== bolas.",
+      "despues": [
+        "Si en el diseño se descubre que falta un requisito, lo correcto es volver a requirements.md. Cuando el código está escrito, un hook puede ejecutar las pruebas cada vez que se guarda un fichero, y el ritmo de aprobaciones puede cambiarse sin tocar los documentos."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Qué no hace por sí mismo",
+      "parrafos": [
+        "Las aprobaciones detienen el flujo dentro de Kiro, los hooks ejecutan lo que se les configure y Spec Correctness propone propiedades. Ninguna de estas ayudas impide por sí sola que un commit se integre; para eso hacen falta pruebas obligatorias en la integración continua y una rama protegida."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Exige requisitos en EARS y aprobación antes del diseño",
+      "texto": "Pide los requisitos con historias y criterios de aceptación, incluidos los casos límite y los errores, y que el agente se detenga a preguntarte antes de pasar al diseño.",
+      "pieza": "P-107"
+    },
+    {
+      "titulo": "Que el diseño respete lo aprobado",
+      "texto": "Con los requisitos aprobados, pide un diseño que no resuelva por su cuenta lo que falte: si descubre un hueco, debe avisarte y volver a los requisitos.",
+      "pieza": "P-108"
+    },
+    {
+      "titulo": "Ata cada aprobación a una versión",
+      "texto": "Pide que se guarde quién aprobó cada documento, cuándo y sobre qué commit, y que se te avise si el documento cambia después. Sin ese registro, una aprobación se queda sin referencia cuando el texto se modifica.",
+      "pieza": "P-114"
+    },
+    {
+      "titulo": "Deja la decisión de integrar a la CI",
+      "texto": "Pide una política de integración con pruebas obligatorias y un paso de CI que la evalúe sobre el commit candidato. La petición también te explica qué protección de rama activar en la plataforma, y esa protección es lo que la hace obligatoria.",
+      "pieza": "P-068"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0235",
+    "CAP-0012",
+    "CAP-0144",
+    "CAP-0116"
+  ],
+  "fuentes": [
+    {
+      "texto": "Kiro. (s. f.). *Specs*. Kiro Docs.",
+      "url": "https://kiro.dev/docs/specs/",
+      "etiqueta": "kiro.dev"
+    },
+    {
+      "texto": "Kiro. (s. f.). *Feature specs*. Kiro Docs.",
+      "url": "https://kiro.dev/docs/specs/feature-specs/",
+      "etiqueta": "kiro.dev"
+    },
+    {
+      "texto": "Kiro. (s. f.). *Hooks*. Kiro Docs.",
+      "url": "https://kiro.dev/docs/hooks/",
+      "etiqueta": "kiro.dev"
+    }
+  ],
+  "libro": "Capítulo 12, páginas 267, 278 y 279."
+}

@@ -1,1 +1,1 @@
-Si un cambio toca la constitución o una prueba ratificada, para y enséñame qué cambia antes de seguir. No cambies el valor esperado de una prueba para que pase.
+La constitución y las pruebas que ya están ratificadas no se cambian ni se quitan sin mi permiso: si un cambio las toca, para, enséñame qué cambiaría y espera mi respuesta. No cambies el valor esperado de una prueba para que pase. Añadir pruebas nuevas no necesita permiso.

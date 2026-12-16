@@ -1,0 +1,46 @@
+{
+  "id": "CAP-0219",
+  "definicion": "Una cola de integración pone en fila los cambios que quieren entrar en la rama principal y prueba cada uno sobre el anterior, de modo que dos cambios que pasaban por separado no se rompan al juntarse.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Probar los cambios en el orden en que entran",
+      "parrafos": [
+        "Una verja de integración comprueba cada cambio antes de aceptarlo. Con una sola persona trabajando eso basta, pero cuando varias personas o agentes proponen cambios a la vez aparece un hueco: cada uno puede haber pasado las pruebas contra la versión que tenía delante y, aun así, el resultado de combinarlos fallar. La cola resuelve el hueco: el primero se prueba sobre la rama principal, el segundo sobre la rama principal más el primero, y así sucesivamente.",
+        "La idea se popularizó con el bot Bors, del proyecto Rust, que probaba cada integración antes de tocar la rama principal. Hoy GitHub y GitLab ofrecen colas parecidas de serie. Como toda verja, solo bloquea si la política del repositorio la hace obligatoria."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dos cambios de la tienda que chocan al juntarse",
+      "parrafos": [
+        "Dos agentes trabajan a la vez en una tienda en línea. Uno pone un tope del 30 % al descuento del carrito y, de paso, cambia el nombre de la función que lo calcula. El otro añade un cupón nuevo que llama a esa función por el nombre de antes. Cada propuesta, probada por separado contra la rama principal, pasa todas las pruebas.",
+        "Con la cola, el primer cambio entra. El segundo se prueba ya sobre la rama que lo incluye y falla, porque la función que busca el cupón ya no se llama así. Quien lo propuso lo corrige antes de que llegue a la rama principal. Sin cola, el fallo habría aparecido después de integrar los dos, con la rama principal ya rota."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe qué se exige para integrar y haz que lo evalúe la CI",
+      "texto": "Define qué pruebas son obligatorias, qué rutas exigen la revisión de una persona y qué cambios detienen el trabajo, y haz que un paso de la CI lo compruebe sobre el commit candidato. Después revisa qué opciones de protección de la rama debes activar en tu plataforma.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Prepara una única orden que dé el cambio por bueno",
+      "texto": "La misma comprobación que usas en local debe ejecutarse en cada propuesta, incluida la de que no desaparezca ninguna prueba que ya existía en la rama principal.",
+      "pieza": "P-043"
+    },
+    {
+      "titulo": "Activa la cola solo cuando haya varios cambios a la vez",
+      "texto": "Si trabajas solo, una rama protegida con comprobaciones obligatorias puede bastar. La cola compensa cuando proponen cambios varias personas o agentes en paralelo."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0116",
+    "CAP-0122",
+    "CAP-0113",
+    "CAP-0097"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 8, página 184."
+}

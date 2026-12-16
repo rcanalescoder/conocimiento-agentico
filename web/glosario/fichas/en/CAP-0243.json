@@ -1,0 +1,79 @@
+{
+  "id": "CAP-0243",
+  "definicion": "The operating matrix is a table for comparing tools by their mechanisms. For each step of the workflow it summarises what it produces, who judges it, what operation it can block and what risk is run.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it is for",
+      "parrafos": [
+        "Two tools can look very alike in what is visible and differ in what happens when something goes wrong. The matrix forces you to look at each step through the same five columns: the step itself, the main output, who judges (a person, a model, a program), what it can stop and the associated risk. That way you can tell a pause inside the tool, which a person can lift, from a merge block, which exists only if the repository demands it."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "An extract from the OpenSpec matrix",
+      "columnas": [
+        "Step",
+        "Main output",
+        "Who judges",
+        "What it can stop",
+        "Risk"
+      ],
+      "filas": [
+        [
+          "Human review",
+          "Approval of intent and scenarios",
+          "Person",
+          "Only if the process demands it",
+          "Hasty approval"
+        ],
+        [
+          "Strict validation",
+          "Report and exit code",
+          "Program",
+          "Not on its own; yes in CI",
+          "Confusing correct form with correct behaviour"
+        ],
+        [
+          "Change verification report",
+          "Report on completeness and coherence",
+          "Model",
+          "No",
+          "Taking the report for evidence"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Reading a row with the brick-breaking game",
+      "parrafos": [
+        "With multiball, strict validation checks that every requirement has a scenario, and it does so in the same way every time it runs. The matrix is a reminder that this result does not show that 200 is the right cap. To prevent a change that fails validation from being merged, the validation must run in continuous integration and the branch must be protected so as to require its result. The verification report is prepared by a model, and the matrix notes the risk of taking it for a test."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Fill one in for your own process",
+      "texto": "Write down each step you follow with your agent and answer the five columns. The steps where nothing can stop an error are the ones that need a new check."
+    },
+    {
+      "titulo": "Mark what CI would catch and what it would not",
+      "texto": "Ask a reviewer who corrects nothing to leave a list of findings with file, line and reason, and to point out which ones continuous integration would catch. Whatever it would not catch is a candidate for a new check.",
+      "pieza": "P-064"
+    },
+    {
+      "titulo": "Turn a column into a real block",
+      "texto": "If a step should block and does not, ask for a merge policy that demands it on the candidate commit. The prompt tells you which branch protection to turn on so that it is enforced.",
+      "pieza": "P-068"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0215",
+    "CAP-0259",
+    "CAP-0305",
+    "CAP-0116"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 11 and 13, pages 262 and 290 (Spanish edition).",
+  "huella": "7a2652d20acda952"
+}

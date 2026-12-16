@@ -38,11 +38,11 @@ Reglas generales:
     "dimensiones": 14,
     "capacidades": 348,
     "conPieza": 105,                    // capacidades con alguna pieza enlazada por el libro o por el equipo
-    "conPiezaPropuesta": 18,            // capacidades cuyo único enlace es una propuesta nuestra, sin revisar
-    "sinPieza": 225,                    // huecos. conPieza + conPiezaPropuesta + sinPieza = capacidades
-    "peticiones": 137,                  // sin contar la de arranque (P-000)
+    "conPiezaPropuesta": 19,            // capacidades cuyo único enlace es una propuesta nuestra, sin revisar
+    "sinPieza": 224,                    // huecos. conPieza + conPiezaPropuesta + sinPieza = capacidades
+    "peticiones": 138,                  // sin contar la de arranque (P-000)
     "skills": 34,
-    "hooks": 7,
+    "hooks": 8,
     "adr": 0,
     "enElArranque": 25,                 // capacidades que cubre la petición de arranque
     "propias": 0                        // piezas y capacidades con origen "equipo"
@@ -109,10 +109,14 @@ Una capacidad es un **hueco** cuando `piezas` y `piezasPropuestas` están vacía
   "grupo": "Peticiones para …",         // solo peticiones: el grupo del catálogo del libro
   "version": "1.0",
   "huella": "sha256:…",                 // del contenido, byte a byte
-  "contenido": "…",                     // el texto nativo: la petición, el SKILL.md entero, la configuración del hook
+  "contenido": "…",                     // el texto nativo: la petición, el SKILL.md entero, la configuración del hook (con la huella de su programa)
   "fichero": "artifacts/prompts/P-006/peticion.md",   // ruta dentro de catalogo.zip
   "versionAnterior": null,              // { "version": "1.0", "huella": "sha256:…" } si cambió desde la edición base
-  "hook": null,                         // en hooks: { "evento": "SessionStart", "matcher": "", "orden": "cat …" }
+  "hook": null,                         // en hooks: { "evento", "matcher", "orden", "siFalla": "block" (opcional: si el programa falla, se bloquea),
+                                        //   "programa": { "fichero": "inicio.mjs", "huella": "sha256:…" } }. Es lo mismo que dice configuracion.json
+  "programa": {                         // solo en los hooks que traen el programa que ejecutan; va en la misma carpeta del zip
+    "fichero": "artifacts/hooks/H-01/inicio.mjs", "huella": "sha256:…", "contenido": "…"
+  },
   "incompleto": false,                  // true en los hooks de los que solo tenemos la configuración, sin su código
   "capacidades": ["CAP-0001"],          // obligatorio al menos una entre esta lista y la siguiente
   "capacidadesPropuestas": [],

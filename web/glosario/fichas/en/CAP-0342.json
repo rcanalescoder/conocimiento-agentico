@@ -1,0 +1,66 @@
+{
+  "id": "CAP-0342",
+  "definicion": "Retrieval-augmented generation (RAG) gives the assistant passages retrieved from the sources to help it answer. GraphRAG can add an index of elements and relations in order to retrieve connected information.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What they do",
+      "parrafos": [
+        "When there are hundreds of notes, you do not hand them all to the assistant. A search tool locates the relevant passages in the authorised projects and the assistant answers by citing them: that is RAG, a term introduced by Lewis and his team in 2020 which also works with a keyword search. To find notes that use other words, you can use a model such as Sentence-BERT, which turns each sentence into a series of numbers that are used to locate expressions with a similar meaning. Even so, you have to open the note to see whether it is about the same thing. When the question requires following relations, GraphRAG also consults an index of connected elements and of how they are connected."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Reversing a transaction or cancelling an entry",
+      "parrafos": [
+        "One team searches for “reverse a transaction”, but the other project wrote “cancel an entry”. A literal search does not find it. A search by meaning might find the bank’s permissions note. The assistant brings into the conversation the decision about supervisors and the test that rejected the manager’s request, and leaves open the question of the employee who is the account holder.",
+        "The Obsidian graph lets you follow those links by hand. To query them with GraphRAG you would have to prepare the index and connect it to the assistant."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "For a first exercise, the catalogue of projects is enough. If the decision and the test can be found with it, it is already possible to discuss what to adopt."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Start with the catalogue",
+      "texto": "First try whether the catalogue of projects takes you to the right note. Add a search tool or an index only if it is not enough."
+    },
+    {
+      "titulo": "Ask for cited passages",
+      "texto": "Tell the assistant to answer only with the retrieved passages and to cite the file for each claim, or to say that it found no support."
+    },
+    {
+      "titulo": "Limit the projects that can be consulted",
+      "texto": "Allow search only in the authorised projects and leave out notes with personal data that the task does not need."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0130",
+    "CAP-0345",
+    "CAP-0134",
+    "CAP-0204"
+  ],
+  "fuentes": [
+    {
+      "texto": "Lewis, P. et al. (2020). *Retrieval-augmented generation for knowledge-intensive NLP tasks*. NeurIPS 33.",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "etiqueta": "arXiv"
+    },
+    {
+      "texto": "Reimers, N. and Gurevych, I. (2019). *Sentence-BERT: Sentence embeddings using Siamese BERT-networks*. EMNLP-IJCNLP.",
+      "url": "https://aclanthology.org/D19-1410/",
+      "etiqueta": "ACL Anthology"
+    },
+    {
+      "texto": "Microsoft (n.d.). *Local search*. GraphRAG.",
+      "url": "https://microsoft.github.io/graphrag/query/local_search/",
+      "etiqueta": "GraphRAG"
+    }
+  ],
+  "libro": "Chapter 17, page 334 (Spanish edition).",
+  "huella": "117161097c328b52"
+}

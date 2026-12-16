@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0327",
+  "definicion": "Exploración en una rama desechable, marcada y con un plazo corto, para descubrir cómo debería funcionar algo cuando todavía no se sabe qué se quiere. Su código no se integra nunca tal cual: se recogen los aprendizajes y se construye la versión definitiva por el camino normal.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "La pantalla de récords que aún no se sabe cómo ha de verse",
+      "parrafos": [
+        "En el juego de romper ladrillos, nadie tiene claro cómo debería ser la pantalla de récords. Abrir ahora una especificación detallada sería escribir sobre algo que se va a tirar. En su lugar, el equipo abre una rama marcada como *spike*, pide al agente varias maneras de mostrarlo y se da un plazo corto para decidir.",
+        "Cuando entienden el problema, anotan lo que funcionó, lo que descartaron y los casos raros que salieron. Cierran la rama sin integrar su código y abren la especificación de la pantalla con lo aprendido. La multibola, en cambio, sigue en la rama principal con su especificación, porque su regla ya está clara."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "La frontera",
+      "parrafos": [
+        "El método de especificaciones no prohíbe explorar. Lo que exige es que el código de la rama exploratoria no llegue nunca a la rama principal tal cual. Después de despejar la incógnita, la versión definitiva entra por la puerta normal (registrar la petición, aclarar dudas y proponer el cambio) y queda gobernada por especificaciones y pruebas."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Es la variante con rama y cierre explícitos del prototipo desechable. Si la exploración se alarga sin resolver su incertidumbre, conviene parar y reducir la pregunta, en lugar de seguir añadiendo código a la rama."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Marca la rama y fija un plazo",
+      "texto": "Llama a la rama de forma que se vea que es una exploración (por ejemplo, con el prefijo spike/) y decide de antemano cuándo se cierra. El agente puede trabajar con libertad dentro de ese límite."
+    },
+    {
+      "titulo": "Registra la petición al salir",
+      "texto": "Cuando sepas qué quieres, deja escrito quién lo pide y qué problema resuelve antes de proponer nada.",
+      "pieza": "S-registrar-intencion"
+    },
+    {
+      "titulo": "Prepara la propuesta definitiva como cualquier cambio",
+      "texto": "Con los aprendizajes en la mano, plantea el cambio como una propuesta aislada con su motivo, alcance y deltas, sin tocar lo que ya está aprobado.",
+      "pieza": "S-proponer-cambio"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0321",
+    "CAP-0313",
+    "CAP-0312",
+    "CAP-0054"
+  ],
+  "fuentes": [],
+  "libro": "Página 182."
+}

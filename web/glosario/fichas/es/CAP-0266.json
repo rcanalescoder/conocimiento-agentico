@@ -1,0 +1,70 @@
+{
+  "id": "CAP-0266",
+  "definicion": "StrictDoc, Doorstop y Sphinx-Needs son tres herramientas que mantienen los requisitos como ficheros del proyecto, cada uno con su identidad y sus relaciones con otros elementos. A esa práctica se la llama requirements-as-code: requisitos que el equipo puede versionar, revisar y procesar.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Tres maneras de guardar el mismo tipo de información",
+      "parrafos": [
+        "Una nota de requisito que solo tiene texto se lee bien, pero cuesta saber de dónde viene, qué decisión la respalda, qué pruebas la comprueban o si todavía vale. Estas herramientas añaden esos datos mínimos, un identificador y los enlaces con otros elementos, y permiten consultar las relaciones sin depender de recordar nombres o ubicaciones de ficheros.",
+        "Cada una lo resuelve a su manera. StrictDoc utiliza su propia sintaxis, llamada SDoc, y documenta una entrada Markdown experimental. Doorstop crea los requisitos en YAML por defecto y admite Markdown con una cabecera YAML. Sphinx-Needs permite describir y relacionar los elementos dentro de la documentación que se genera con Sphinx. Usan formatos y entornos propios."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un requisito enlazado con su decisión y su prueba",
+      "parrafos": [
+        "En el juego de los ladrillos, el requisito FR-001 dice que al romper un ladrillo x3 se triplican las bolas. Su ficha lleva un identificador, enlaza con la decisión que fijó el máximo de 200 bolas y con el caso que debe comprobarlo.",
+        "Una vista reúne esos enlaces, y quien revisa puede ir de la regla a su decisión y a su prueba, o ver qué requisitos no tienen prueba todavía. Esa consulta es lo que las tres herramientas ilustran, y se puede conseguir con ficheros Markdown y una cabecera YAML sin instalar ninguna de ellas."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "La herramienta no ratifica",
+      "parrafos": [
+        "Tener los requisitos en ficheros enlazados no dice quién los ha aceptado. La autoridad de cada requisito depende de quién haya aceptado esa versión, y para integrar un cambio hace falta saber qué revisión se ratificó, quién puede cambiarla y qué evidencia corresponde al commit que se pretende integrar."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide requisitos con valores medibles y con nombre",
+      "texto": "Si aparece una palabra sin medida, como rápido o adecuado, que el agente proponga una cifra. Y si un valor cambia el comportamiento, como un máximo, que tenga nombre y sitio en la especificación y no quede suelto en el código. Es lo que hace útil un requisito con identidad.",
+      "pieza": "P-025"
+    },
+    {
+      "titulo": "Guarda quién aprobó cada documento",
+      "texto": "Pide que se anote quién aprobó cada documento de requisitos, la fecha y el commit, y que se te avise si se modifica después. La petición está escrita para los documentos requirements.md, design.md y tasks.md, así que tendrás que adaptarla a los ficheros de tu proyecto.",
+      "pieza": "P-114"
+    },
+    {
+      "titulo": "Cambia especificación y código en el mismo candidato",
+      "texto": "Si el agente cambia un comportamiento especificado, debe actualizar o citar el cambio ratificado en el mismo candidato. Se justifica que no hace falta editarla cuando se trata de una refactorización. La petición solo funciona si alguien revisa esa justificación.",
+      "pieza": "P-060"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0013",
+    "CAP-0262",
+    "CAP-0325",
+    "CAP-0302"
+  ],
+  "fuentes": [
+    {
+      "texto": "Doorstop. (s. f.). *Item reference*.",
+      "url": "https://doorstop.readthedocs.io/en/latest/reference/item.html",
+      "etiqueta": "doorstop.readthedocs.io"
+    },
+    {
+      "texto": "Sphinx-Needs. (s. f.). *Sphinx-Needs documentation*.",
+      "url": "https://sphinx-needs.readthedocs.io/en/latest/",
+      "etiqueta": "sphinx-needs.readthedocs.io"
+    },
+    {
+      "texto": "StrictDoc. (s. f.). *StrictDoc user guide*.",
+      "url": "https://strictdoc.readthedocs.io/en/stable/stable/docs/strictdoc_01_user_guide.sdoc.html",
+      "etiqueta": "strictdoc.readthedocs.io"
+    }
+  ],
+  "libro": "Capítulo 17, página 324."
+}

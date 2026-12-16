@@ -1,0 +1,56 @@
+{
+  "id": "CAP-0054",
+  "definicion": "Reparto de papeles al probar con un agente: el agente explora la aplicación y escribe las pruebas de lo que descubre, y las herramientas de siempre las ejecutan de la misma forma en cada cambio.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Dos tareas distintas",
+      "parrafos": [
+        "Un agente que tiene acceso a un navegador puede jugar una partida, probar combinaciones raras y contarte lo que ha visto. Esa exploración sirve para encontrar fallos, pero no se puede repetir igual: dos ejecuciones pueden hacer cosas distintas, cada una gasta tokens (la unidad en la que se mide el consumo de un modelo) y el veredicto depende de cómo interprete el agente lo que ve.",
+        "Para vigilar lo que ya funciona hace falta lo contrario: el mismo recorrido, la misma comprobación y el mismo resultado en cada cambio, sin que nadie tenga que mirar. Por eso se separan las tareas. El agente explora y, cuando algo merece protegerse, escribe la prueba. Después la ejecutan herramientas deterministas dentro de la integración continua, el proceso automático que lanza las pruebas cada vez que alguien propone un cambio."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Del recorrido a la prueba fija",
+      "parrafos": [
+        "En el juego de romper ladrillos, el agente abre el navegador, mueve la pala hasta que la bola rompe el ladrillo multiplicador y observa que en pantalla hay tres bolas. Esa sesión es exploración.",
+        "Como el comportamiento importa, el agente escribe una prueba de extremo a extremo con una herramienta de automatización de navegadores, como Playwright, que arranca una partida, hace ese recorrido y comprueba que aparecen tres bolas. Una vez escrita la prueba, una herramienta puede repetir ese recorrido y comprobar si aparecen tres bolas. Para que se lance en cada cambio hay que configurarla en la integración continua.",
+        "Escribir y mantener este tipo de pruebas era lo que las hacía caras: llevaban tiempo y se rompían cuando cambiaba un botón o un identificador. Que sea el agente quien las escriba y las arregle reduce justo ese coste."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "El agente propone y escribe, pero alguien tiene que leer qué comprueba la prueba antes de aceptarla. Una prueba que solo verifica que no hay errores parecería proteger algo que no protege."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide una exploración sin arreglos",
+      "texto": "Pide al agente que juegue o recorra la aplicación y te cuente qué ha visto, con los pasos para repetirlo. Que no corrija nada en esa sesión: cada arreglo es un encargo aparte, con su prueba."
+    },
+    {
+      "titulo": "Convierte lo importante en una prueba que se repita",
+      "texto": "Cuando la exploración descubra un comportamiento que quieres conservar, pide que lo escriba como prueba con el valor esperado sacado de la regla acordada. Lo que no merezca protección puede quedarse en la exploración.",
+      "pieza": "P-007"
+    },
+    {
+      "titulo": "Ejecuta la batería en cada integración",
+      "texto": "Pide una orden única que lance todas las pruebas y configúrala en la integración continua de tu repositorio. Sin esa configuración las pruebas solo se ejecutan cuando alguien se acuerda. La petición propuesta pide más que la ejecución: también vigila que no desaparezcan pruebas ni cambien las aprobadas.",
+      "pieza": "P-043"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0067",
+    "CAP-0065",
+    "CAP-0113"
+  ],
+  "fuentes": [
+    {
+      "texto": "Crispin, L. y Gregory, J. (2009). *Agile testing: A practical guide for testers and agile teams*. Addison-Wesley."
+    }
+  ],
+  "libro": "Capítulo 4, páginas 89 y 91."
+}

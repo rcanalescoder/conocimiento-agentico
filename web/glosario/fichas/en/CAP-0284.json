@@ -1,0 +1,95 @@
+{
+  "id": "CAP-0284",
+  "definicion": "If what you agree with the agent is saved in project files, any session or person can consult it and part of it can be checked automatically. In a chat, the agreement stays in that conversation.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "How to save agreements and check them",
+      "columnas": [
+        "Chat problem",
+        "What tackles it",
+        "Where it is"
+      ],
+      "filas": [
+        [
+          "The context gets scattered",
+          "CLAUDE.md as a map, and folders for intents, specifications and decisions",
+          "CLAUDE.md, intentions/, specs/, adr/"
+        ],
+        [
+          "The agent decides what we have not clarified",
+          "Skills that ask before writing, and requirements with an identifier and cases",
+          ".claude/skills/, specs/, cases/"
+        ],
+        [
+          "Part of the brief is left unfinished",
+          "A definition of done, the change's task list and a hook that checks what is pending at the end",
+          "CLAUDE.md, changes/, .claude/settings.json"
+        ],
+        [
+          "When a session is interrupted, the state of the work is lost",
+          "A handover file and hooks for start, end and compaction",
+          "docs/handover.md, .claude/settings.json"
+        ],
+        [
+          "What is not seen may go unreviewed",
+          "Security and quality rules in hooks, linter and CI, and an independent reviewer",
+          ".claude/settings.json, .claude/agents/, CI"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Text that is followed and checks that are run",
+      "parrafos": [
+        "A CLAUDE.md or a skill is text, and it works as long as the agent reads it and follows it. Command hooks and continuous integration steps run programmed checks without the agent having to remember the instruction. To block a change, the check must cover the action and the policy must require that it passes.",
+        "A complete setup has six pieces: the project map with its templates, the skills, the permissions and hooks on critical files, a read-only reviewer subagent, the state and handover of sessions, and continuous integration with owners and a protected branch."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A task of several hours that gets interrupted",
+      "parrafos": [
+        "A long task is cut off halfway by a usage limit. If everything was only in the chat, you have to find out what was done, what is missing and where to continue from. With this setup, the task's state is saved in a file, docs/handover.md, and the agent updates it. Hooks (commands that run on their own) can be configured to read it at the start and remind the agent of it at the end. After a sudden cut it may be out of date, so it is best to update it midway through a long task too.",
+        "Whoever picks the work up, whether another session or another person, can start from that file instead of from the conversation. Reloading the same instructions at the start of a session helps recall the rules, but on its own it does not preserve the state of a long run."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Setting up this structure requires being comfortable with the terminal, with Git and with Claude Code's configuration files, and keeping the pieces up to date in every project. Branch protection is configured separately, in GitHub. Start with the project map and add the rest when you need it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Start with a short map of the project",
+      "texto": "Write in a few lines what the product is, what technology it is built with and where the code, the tests and the specification are. Leave the detail in other files. The prompt also prepares two scripts to start and stop the application.",
+      "pieza": "P-018"
+    },
+    {
+      "titulo": "Fix how a task is shown to be finished",
+      "texto": "Before starting, agree a condition that can be checked, for example that the collision tests finish without failures, and do not treat it as met until its output appears in the conversation.",
+      "pieza": "P-094"
+    },
+    {
+      "titulo": "Let another agent review without touching anything",
+      "texto": "Open a new session, without permission to write, and ask it for a list of findings. That way the one that generated the code is not the only one that evaluates it.",
+      "pieza": "P-064"
+    },
+    {
+      "titulo": "Make integration reject whatever fails",
+      "texto": "Configure continuous integration to run all the tests on every pull request and to fail if a test that existed disappears. When an old test has to be removed, do it with a review and write down the reason. For the failure to block the change, also protect the main branch.",
+      "pieza": "P-043"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0303",
+    "CAP-0145",
+    "CAP-0290",
+    "CAP-0276"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 1, pages 21 and 22; chapter 19, page 347 (Spanish edition).",
+  "huella": "d0bec4452d8d996b"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0118",
+  "definicion": "El control de versiones guarda el historial del proyecto en commits, que son instantáneas con un mensaje, un autor y un identificador único. Sirve para saber qué cambió, quién lo hizo y recuperar estados anteriores.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Del commit a la rama",
+      "parrafos": [
+        "Una carpeta de trabajo no recuerda lo que ha cambiado. Al convertirla en un repositorio de Git, cada cambio coherente se guarda en un commit, y comparando dos commits se ve qué se modificó. Para trabajar en paralelo existen las ramas: líneas de trabajo que parten de un punto de la historia y avanzan con sus propios commits sin afectar a las demás.",
+        "La rama principal (main) contiene la versión integrada y aceptada del proyecto, y suele protegerse para que nada entre sin revisión ni comprobaciones. La propuesta de integrar una rama en otra se presenta como pull request, donde se reúnen el diff, la conversación, las aprobaciones y los resultados de la integración continua. Abrirla no fusiona nada: deja el cambio a la vista para que el equipo lo revise."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Volver a la versión que funcionaba",
+      "parrafos": [
+        "Lo habitual es etiquetar cada versión que se entrega, y una etiqueta es un nombre, como v1.2.0, que se asigna a un commit para poder localizarlo. Se publica la versión v1.3.0 y la multibola empieza a fallar. No hace falta buscar entre cientos de commits cuál era el último bueno: v1.2.0 señala lo que se entregó y se probó.",
+        "Para volver a desplegarla, el paquete construido desde ese commit debe seguir guardado o poder construirse de nuevo, y el procedimiento de despliegue tiene que estar preparado de antemano. Git conserva la historia, pero no hace el despliegue."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Qué no se arregla borrando",
+      "parrafos": [
+        "Cualquier fichero puede acabar en un commit, también el que guarda una clave. Si se sube una clave y se borra en el commit siguiente, sigue en la historia y cualquiera que descargue el repositorio puede recuperarla: hay que revocarla y sustituirla. Y cuando el agente hace push, entra con tu credencial y publica en tu nombre."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Guarda cada cambio coherente en su commit y en su rama",
+      "texto": "Trabaja en una rama por cambio y deja en la principal solo lo que ha pasado las comprobaciones. Revisa con git status y git diff antes de guardar."
+    },
+    {
+      "titulo": "Numera y etiqueta cada versión que entregas",
+      "texto": "Al terminar un cambio, pide que compare lo que ofrece el programa con la versión anterior, elija el número con versionado semántico, lo ponga en el mismo commit y cree la etiqueta de Git. La petición también pide mostrar la versión al arrancar y en los registros, y consultar si hay dudas sobre la compatibilidad.",
+      "pieza": "P-046"
+    },
+    {
+      "titulo": "Mantén las claves fuera del repositorio",
+      "texto": "Pide que no lea ficheros de credenciales y que pase el escaneo de secretos antes de guardar. Añade a .gitignore el fichero antes de que Git lo conozca.",
+      "pieza": "P-038",
+      "aparte": "La petición cubre la lectura y el escaneo; el .gitignore y la protección de push de la plataforma los configuras tú, y esta última solo actúa si está activada."
+    },
+    {
+      "titulo": "No dejes que publique sin tu permiso",
+      "texto": "Pide que el agente no cree remotos ni publique nada sin que se lo autorices, porque hace push con tu credencial.",
+      "pieza": "P-037",
+      "aparte": "La petición también protege pruebas y despliegue y pide una comprobación antes de cada commit: léela entera antes de usarla."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0111",
+    "CAP-0122",
+    "CAP-0225",
+    "CAP-0119"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 6, páginas 141, 142, 144 y 147."
+}

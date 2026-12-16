@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0214",
+  "definicion": "SonarQube is a tool that analyses code without running it and brings together in a single report probable bugs, security problems, duplicated code, complexity and test coverage. It keeps the project's history and applies a quality gate that decides whether a change meets the agreed level.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it adds to a linter",
+      "parrafos": [
+        "A linter checks the code against the rules the team has switched on, usually focuses on one language and answers straight away, while you write or in continuous integration. SonarQube plays at a different level. It gathers quality and security warnings together with measures such as duplication, complexity and coverage. It can also take in results from external tools, keep the project's history and assess new code against the agreed thresholds.",
+        "That is why they are used together: the linter gives the quick answer while you write, and SonarQube offers the overall picture and decides whether the change reaches the agreed level. That gate only blocks integration if the repository's policy requires its result; installed but not required, it is just one more report."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "What the coverage report brings into view",
+      "parrafos": [
+        "In the brick-breaking game, a test calls the function that calculates the number of balls with 2 balls and a maximum of 200, and does not check what it returns. It raises coverage just as a good test would, and it would keep passing even if the function returned 4. An agent has also added, on its own initiative, a points bonus that nobody asked for, and no test goes through that code.",
+        "The coverage report, whether from SonarQube or from the testing tool, points out which parts fall outside the tests; to know what they do, you have to read the code. A decision is made on each one: if the behaviour is wanted, it goes into the specification and gets its own test; if not, it is removed. The report cannot say whether the tests check something meaningful. That is why a minimum coverage figure is a useful threshold but does not replace reviewing what each test verifies."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the quality gate to be mandatory",
+      "texto": "Write the integration policy with the tests and the gate result that are mandatory, have CI evaluate it on the candidate commit and switch on branch protection so that it cannot be skipped. Check on the platform which options are yours to switch on.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Use the report to find behaviour nobody asked for",
+      "texto": "Ask the agent to point out which code no test covers and what it does. In each case, decide whether it goes into the specification or is removed."
+    },
+    {
+      "titulo": "Treat the measures as signals to investigate",
+      "texto": "Ask for a closing report with complexity and warnings, stating the period and the method. It helps you decide what to look at more closely; it does not make a change good.",
+      "pieza": "P-066"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0241",
+    "CAP-0060",
+    "CAP-0116",
+    "CAP-0032"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 4 and 6, pages 82 and 155 (Spanish edition).",
+  "huella": "0faa6d4af65d1c03"
+}

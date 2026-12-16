@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0275",
+  "definicion": "Un accidente de implementación es un comportamiento que aparece al programar o generar el código y que nadie llegó a acordar, como la velocidad exacta a la que rebota la bola.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "De dónde salen",
+      "parrafos": [
+        "Una petición corta deja muchas cosas sin decir. Si encargas un juego de romper ladrillos sin más detalles, alguien tiene que elegir a qué velocidad sale la bola, cuántos puntos vale cada ladrillo o qué pasa si se toca una esquina. Lo elige el agente mientras escribe. Algunas de esas elecciones serán buenas y otras no, pero todas quedan en el código sin que conste quién las tomó.",
+        "El problema aparece después. Mirando solo el código no se distingue lo que pidió una persona de lo que apareció durante la generación, y la conversación en la que se pidió no sirve de referencia cuando se cierra la sesión."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La velocidad que nadie pidió",
+      "parrafos": [
+        "En la primera versión, la bola acelera un poco cada diez rebotes. Nadie lo pidió: el agente lo añadió porque muchos juegos parecidos lo hacen. A los jugadores les gusta, y con el tiempo todo el mundo da por hecho que el juego es así.",
+        "Meses después se pide ordenar el código de la bola. El agente no encuentra ninguna regla que hable de acelerar, lo toma por un resto sin uso y lo quita. Las pruebas siguen en verde, porque ninguna comprobaba la aceleración, y las primeras quejas llegan de los jugadores. Si alguien hubiera revisado aquella decisión a tiempo, hoy sería una regla escrita con su prueba, o se habría quitado a propósito."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Con un prototipo desechable se puede tolerar cierta improvisación. Cuando el producto tiene que evolucionar, hace falta separar lo que se pidió de lo que supuso el modelo, y en ámbitos con obligaciones de documentación, como una aplicación médica, no saber de qué condiciones depende una decisión puede traer consecuencias legales."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide al agente la lista de decisiones que tomó por su cuenta",
+      "texto": "Después de una primera entrega, pídele que enumere los valores y reglas que eligió sin que se los pidieras, cada uno con el lugar del código donde está. Tú decides cuáles quedan, cuáles cambian y cuáles hay que escribir en la especificación."
+    },
+    {
+      "titulo": "Da nombre y sitio en la especificación a los valores que cambian el comportamiento",
+      "texto": "Si un máximo, un límite o una velocidad afecta a cómo se juega, escríbelo en la especificación en lugar de dejarlo suelto en el código, y pide una cifra cuando aparezca una palabra sin medida como «rápido».",
+      "pieza": "P-025"
+    },
+    {
+      "titulo": "Revisa los casos límite antes de las pruebas",
+      "texto": "Haz que el agente prepare una tabla con cada caso límite, su entrada y el resultado esperado, y que marque los dudosos para que tú los decidas. Así las decisiones difíciles se toman a la vista, en lugar de resolverse sin avisar durante la implementación.",
+      "pieza": "P-029"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0289",
+    "CAP-0292",
+    "CAP-0300",
+    "CAP-0307"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 2, página 29."
+}

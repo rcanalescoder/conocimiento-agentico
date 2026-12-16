@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0121",
+  "definicion": "Es el texto base que una plataforma como GitHub muestra en cada pull request. Pide enumerar lo que el cambio afecta y ninguna prueba comprueba, y adjuntar una captura o una grabación corta para quien revisa.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué se queda fuera de las comprobaciones",
+      "parrafos": [
+        "Una pull request es la propuesta de integrar una rama en otra: reúne el diff, la conversación, las aprobaciones y los resultados de la integración continua. Cuando todas las comprobaciones pasan, el resultado dice que ese commit superó lo que estaba configurado, sin garantizar otra cosa. Puede haber aspectos que las pruebas del proyecto no comprueben, como si un color se distingue bien en la pantalla o si la respuesta de un control resulta adecuada.",
+        "La plantilla (un fichero en .github/pull_request_template.md) convierte esa laguna en una pregunta que se contesta en cada propuesta. Quien abre el cambio enumera lo que no está comprobado y adjunta lo que necesite una persona para juzgarlo. Es la parte de la nota de cierre pensada para quien revisa."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El color del ladrillo x3",
+      "parrafos": [
+        "Se pide cambiar el color del ladrillo x3 del juego. Las pruebas comprueban reglas, como que se triplican las bolas hasta el tope de 200, y todas pasan, pero ninguna sabe si el color nuevo se distingue sobre el fondo.",
+        "La plantilla pide al agente que, antes de solicitar la integración, enumere lo que el cambio afecta y ninguna prueba comprueba, en este caso el aspecto del ladrillo, y que adjunte una captura. Quien revisa abre la imagen, juzga el color y aprueba o pide otro. Que el tope correcto sea 200 lo decidió quien ratificó la regla, y eso la integración continua tampoco lo revisa."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Una plantilla no obliga",
+      "parrafos": [
+        "El texto base se muestra, pero que alguien lo rellene bien no lo comprueba nadie. Que la revisión y las pruebas sean obligatorias depende de las reglas del repositorio, como la protección de la rama principal."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Añade la plantilla al repositorio",
+      "texto": "Crea el fichero de plantilla con una sección para lo que el cambio afecta y ninguna prueba comprueba, y otra para la captura o la grabación. La petición ayuda a preparar esa información antes de solicitar la integración; crear la plantilla hay que pedirlo aparte.",
+      "pieza": "P-081"
+    },
+    {
+      "titulo": "Añade preguntas para quien revisa",
+      "texto": "Pide que la nota incluya qué comportamiento cambió, en qué requisito y en qué parte del código, y dos o tres preguntas que quien revise deba saber responder.",
+      "pieza": "P-063"
+    },
+    {
+      "titulo": "Haz obligatoria la revisión",
+      "texto": "Para que el verde de la integración continua cuente, protege la rama principal y exige la aprobación de una persona autorizada.",
+      "pieza": "P-068",
+      "aparte": "La petición escribe una política de integración y te dice qué opciones activar en la plataforma, pero esas opciones las activas tú."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0122",
+    "CAP-0100",
+    "CAP-0113",
+    "CAP-0032"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 6 y 8 y apéndice C, páginas 144, 191 y 485."
+}

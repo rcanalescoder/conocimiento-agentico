@@ -1,1 +1,1 @@
-No empieces una tarea que no cumpla la definición de listo. Si falta algo, pregunta en lugar de suponer.
+No empieces una tarea que no cumpla la definición de listo. Si falta algo, pregunta en lugar de suponer. Si dejo una duda abierta a propósito y te pido seguir, esa duda no impide empezar: anota en el plan la duda y mi decisión, y haz la parte que no depende de ella. El resto de la definición se sigue cumpliendo.

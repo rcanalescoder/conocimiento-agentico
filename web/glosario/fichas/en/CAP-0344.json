@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0344",
+  "definicion": "Reviewing a collection of notes looks for orphan pages, broken links, old sources, gaps and possible contradictions, using the model for what requires reading and a deterministic validator for schema and references.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What is reviewed and who does it",
+      "parrafos": [
+        "In Karpathy’s proposal, *lint* is the name given to a review entrusted to the language model. It can point out orphan pages (nobody links to them), broken links, old sources, gaps and possible contradictions. In SDD, an application will also need a deterministic validator, a program that always gives the same result, to check the schema and that the linked identifiers exist. The two complement each other: the validator checks the mechanical side and reading is reserved for what requires understanding the text."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Two broken links and a contradiction",
+      "parrafos": [
+        "After a month of work, the team asks the agent to review the notes of the insurance project. The validator flags two links to identifiers that no longer exist. The agent, reading, finds that one note says claims are cancelled after thirty days and another says fifteen, and that nobody links to a note about an old procedure. None of those decisions is the agent’s: it lists them, and the person responsible decides which one holds and what is archived."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "If decided_by points to a target that exists but explains a different decision, only someone who reads what it says will notice. The validator cannot judge that."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Run the validator first",
+      "texto": "Before asking the model for a reading, run the schema validator and fix the mechanical problems. That leaves the model to deal with what requires understanding the text."
+    },
+    {
+      "titulo": "Ask for a review with no changes",
+      "texto": "Ask the agent to list orphans, broken links and contradictions without modifying anything. You decide what gets corrected."
+    },
+    {
+      "titulo": "Check the sources",
+      "texto": "Check that the sources of the pages are still in place and that the date they were collected is not too old for what is claimed."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0337",
+    "CAP-0345",
+    "CAP-0334",
+    "CAP-0343"
+  ],
+  "fuentes": [
+    {
+      "texto": "Karpathy, A. (2026, 4 April). *LLM Wiki* [Gist]. GitHub.",
+      "url": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
+      "etiqueta": "GitHub Gist"
+    }
+  ],
+  "libro": "Chapter 16, page 316 (Spanish edition).",
+  "huella": "7761334985d86665"
+}

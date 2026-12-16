@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0065",
+  "definicion": "Checking the application by playing it or using it as a person would, with an agent that drives a browser. It uncovers usage failures that automated tests, written from the rules, do not pick up.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What the person using the application sees",
+      "parrafos": [
+        "Automated tests check what someone thought of checking. If nobody wrote a case for a certain player gesture, no test will watch for it. An agent with access to a browser can start the application, play a game, try odd combinations and report what it has seen. That exploration does not replace tests, because it cannot be repeated in the same way and it is not cheap, but it finds things the tests do not see.",
+        "Claude Code includes skills, that is, procedures the agent can follow, for this purpose. One of them starts the game and tests it as a person would, and another builds it and runs it to check that the change does what it should. Their names and how they work may change, so it is worth looking at the current documentation."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A quick tap of the space bar",
+      "parrafos": [
+        "In a test with the brick-breaking game project, all 44 tests passed in green and the linter reported no errors. A session was also launched in which the agent played using a headless browser. It found a bug that none of the 44 tests saw: a quick tap of the space bar did not launch the ball. It was confirmed by hand.",
+        "The agent explained the bug without fixing it, as it should. Fixing it is a new prompt that the developer decides on, with its own test. The second skill, the verification one, took more than eight minutes, won a game with a bot and said what it had not been able to see: more than three balls on screen at once."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "The fact that the agent has not seen a bug does not prove that none exists, and what it discovers by playing only protects the project once it becomes a test that is repeated."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for a game and a report, without fixes",
+      "texto": "After a change, ask the agent to use the application as a person would, with normal cases, intermediate values and limits, and to tell you what it has seen and what it has not been able to check. It should not fix anything."
+    },
+    {
+      "titulo": "Confirm the bug by hand",
+      "texto": "Before commissioning the fix, reproduce the bug yourself. That way you know it is not a wrong interpretation by the agent."
+    },
+    {
+      "titulo": "Make visible what no test covers",
+      "texto": "Before asking for the merge, ask for a list of what the change affects and no test checks, such as how the screen looks, with a screenshot or a short recording for whoever reviews it.",
+      "pieza": "P-081"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0054",
+    "CAP-0066",
+    "CAP-0032"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 4, pages 89 and 90; chapter 10, page 248 (Spanish edition).",
+  "huella": "052bf8caf7722a1a"
+}

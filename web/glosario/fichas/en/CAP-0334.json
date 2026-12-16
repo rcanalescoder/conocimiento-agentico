@@ -1,0 +1,56 @@
+{
+  "id": "CAP-0334",
+  "definicion": "*Front matter* is a block of YAML fields at the start of a note, between two lines of three dashes. It keeps the note’s identity and state in the same file as the text that explains it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Data and explanation in a single file",
+      "parrafos": [
+        "Whoever reads a note needs to understand the rule or the decision. The program that processes it needs to know which one it is, what state it is in and what it is related to. Keeping both in the same Markdown file lets them be reviewed in a single Git change. At the top goes the block of fields delimited by three dashes; below it, the text that is read and discussed. Obsidian shows those fields as properties."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The header of a ball rule",
+      "parrafos": [
+        "The rule that triples the balls in the brick-breaking game could start like this:"
+      ],
+      "codigo": "---\nschema_version: 1\nid: FR-001\nstatus: ratified\nversion: 2\nowner: rules-owner\nratified_by: rules-owner\nratified_at: 2026-03-14\ncapability: power-ups\nrelations:\n  derives_from: [INT-0002]\n  decided_by: [ADR-002, ADR-003]\n  verified_by: [tests/multiball.test.js]\nartifact_type: requirement\n---",
+      "despues": [
+        "`schema_version` says which version of the schema applies and `artifact_type` declares that the note is a requirement. `id` stays the same even if the file’s name or location changes. `version`, `owner`, `ratified_by` and `ratified_at` show the accepted version, who is responsible for the rule, who accepted it and on what date. Inside `relations`, each key shows what role the link plays: which intent it derives from, which decisions explain it and which tests check it.",
+        "Git knows who wrote each line, which will often be the agent. These fields declare who accepted the meaning, and to take them as valid you need an approval recorded outside the agent’s reach: writing a name and a date in the note approves nothing."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "A formatter leaves the note well presented, but it does not see that a value is wrong, such as writing a date in the `schema_version` field, which requires a number. That check is done by the schema validator."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Start with few fields",
+      "texto": "Define identifier, type, state and relations, and add fields only when some program or person needs them. Every new field is one more thing to validate."
+    },
+    {
+      "titulo": "Validate the form before reviewing the substance",
+      "texto": "Ask the agent to run the validator and fix the structural errors before handing you the change. You keep the questions about the content.",
+      "pieza": "P-118",
+      "aparte": "The prompt names the OpenSpec validator; if you use another tool, give the agent the command for yours."
+    },
+    {
+      "titulo": "Do not rest authority on the field",
+      "texto": "A note saying `ratified_by` does not prove that anyone ratified it. Check that the recorded approval exists for that version before relying on the rule."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0332",
+    "CAP-0335",
+    "CAP-0089",
+    "CAP-0013"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 16, page 320 (Spanish edition).",
+  "huella": "9758c4315d221052"
+}

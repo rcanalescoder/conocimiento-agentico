@@ -1,0 +1,58 @@
+{
+  "id": "CAP-0257",
+  "definicion": "Playwright, Cypress y Selenium son herramientas que abren un navegador, recorren una aplicación web como lo haría una persona y comprueban lo que aparece en pantalla. Se usan para las pruebas funcionales de extremo a extremo.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué hacen y por qué se abandonaban",
+      "parrafos": [
+        "Una prueba de extremo a extremo recorre la aplicación completa, desde la pantalla hasta donde llegue el sistema, en vez de comprobar una función aislada. Selenium automatiza navegadores desde mediados de los años dos mil, y Cypress y Playwright, más recientes, son opciones habituales hoy. Con las tres se puede escribir el recorrido como un guion que se ejecuta de nuevo en cada prueba.",
+        "Durante años estas pruebas salieron caras: escribirlas llevaba tiempo y se rompían cada vez que cambiaba un botón o un identificador, de modo que muchos equipos acababan abandonándolas. Por eso, en la pirámide de coste de pruebas, ocupan la cima: son pocas, porque son más lentas y frágiles que las unitarias y las de integración."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La multibola vista desde el navegador",
+      "parrafos": [
+        "En el juego de los ladrillos, una prueba con Playwright arranca una partida, mueve la pala hasta que la bola rompe el ladrillo multiplicador y comprueba que en pantalla hay tres bolas. El recorrido y la comprobación son los mismos en cada ejecución, y la integración continua puede lanzarla en cada cambio sin que nadie la mire.",
+        "Un agente con acceso al navegador, por ejemplo mediante un servidor MCP de Playwright, hace algo distinto: juega, prueba combinaciones raras y cuenta qué ha visto. Esa exploración es útil, pero dos ejecuciones pueden hacer cosas diferentes, cuesta tokens cada vez y el veredicto depende de cómo interprete lo que ve. Si descubre algo importante, ese recorrido pasa a ser una prueba más de la batería."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Reparto entre agente y herramienta",
+      "parrafos": [
+        "El reparto que defiende el texto consultado es que el agente escriba y mantenga estas pruebas, que era lo que las encarecía, y que las herramientas de siempre las ejecuten de forma determinista. Es una propuesta de trabajo, no una regla de estas herramientas, y ninguna de las tres sustituye a las pruebas unitarias de la base."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Reproduce un fallo con una prueba antes de arreglarlo",
+      "texto": "Cuando aparezca un fallo visible en la aplicación, pide primero una prueba que lo reproduzca y que falle por ese motivo, y después la corrección. La prueba se queda en la batería. La petición no decide si esa prueba es de navegador o más pequeña, así que indica el nivel que prefieres.",
+      "pieza": "P-072"
+    },
+    {
+      "titulo": "Comprueba que la prueba nueva puede fallar",
+      "texto": "Antes de fiarte de una prueba de navegador, cambia a mano en el código de la aplicación el valor que vigila, ejecútala y confirma que falla. Después deshaz el cambio.",
+      "pieza": "P-071"
+    },
+    {
+      "titulo": "Descarta pruebas que no comprueban nada",
+      "texto": "Un guion que abre la página y no verifica ningún resultado pasa siempre. Pide que no se escriban pruebas sin comprobación y que se señalen las que ya existan, mirando antes si la comprobación está en una función auxiliar.",
+      "pieza": "P-065"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0054",
+    "CAP-0067",
+    "CAP-0260",
+    "CAP-0113"
+  ],
+  "fuentes": [
+    {
+      "texto": "Crispin, L. y Gregory, J. (2009). *Agile testing: A practical guide for testers and agile teams*. Addison-Wesley."
+    }
+  ],
+  "libro": "Capítulo 4, páginas 89 y 90."
+}

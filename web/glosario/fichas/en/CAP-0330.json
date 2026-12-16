@@ -1,0 +1,63 @@
+{
+  "id": "CAP-0330",
+  "definicion": "A symbolic link lets you open, from your personal Obsidian folder, the notes kept in another repository. When you open or change them you are working on the original files, with no copies made.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it is and what it is for",
+      "parrafos": [
+        "When each project has its own repository, the notes of one cannot be seen from the other. One option is to open a personal folder in Obsidian (the *aggregated vault*) and put in it one symbolic link for each repository you want to consult. A symbolic link is a shortcut at the file-system level: the folder seems to contain the notes, but they are those of the original repository. There are no copies to fall out of date."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Consulting retail banking from business banking",
+      "parrafos": [
+        "Ana is starting the business banking project and knows that the retail banking one decided who could cancel an entry. On macOS she creates the link once:"
+      ],
+      "codigo": "ln -s \"/Users/ana/projects/retail-banking\" \"/Users/ana/second-brain/retail-banking\"",
+      "despues": [
+        "From her personal folder she opens the permissions note, sees the graph of relations with the test that rejected the manager’s request, and decides what to take into the new project. Whatever she adopts she will propose as a change in the business banking repository, with its provenance; the link has only served her for looking."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "The link does not protect the target file: anyone who writes through it changes the original repository. If the agent only has to consult, give it read access to that path. Obsidian advises against symbolic links because of the risk of corruption and data loss, especially when syncing, and so the link is a personal convenience that is not versioned and that nobody on the team is required to have."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Make the target read-only",
+      "texto": "Before an agent works with the linked folder, check that its permissions on the source repository are read-only. That way the link serves for consulting and does not open a route for editing other people’s notes."
+    },
+    {
+      "titulo": "Do not version the link",
+      "texto": "Keep the link out of Git and check that the repository can be cloned and works without it. If anything in the project depended on that shortcut, a colleague could not reproduce the work."
+    },
+    {
+      "titulo": "Ask for the origin of each finding",
+      "texto": "When the agent brings something from another project, ask it to state the project, the revision and the file it comes from, and to warn you if any source is missing. That note gains no authority in the new project until someone ratifies it."
+    },
+    {
+      "titulo": "Start with the catalogue",
+      "texto": "If for now you only need to reach the same sources, a catalogue of projects with their locations is enough and needs no symbolic links. Leave them for when consulting by hand is worth the effort."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0347",
+    "CAP-0130",
+    "CAP-0246",
+    "CAP-0345"
+  ],
+  "fuentes": [
+    {
+      "texto": "Obsidian (n.d.). Symbolic links and junctions. Obsidian Help.",
+      "url": "https://obsidian.md/help/symlinks",
+      "etiqueta": "Obsidian Help"
+    }
+  ],
+  "libro": "Chapter 17, page 333 (Spanish edition).",
+  "huella": "78fc0b9fb1c2cdda"
+}

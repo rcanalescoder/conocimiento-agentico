@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0189",
+  "definicion": "When an outside party asks for a justification of how an algorithm works, it is not enough for the agent to explain it by reading the code that day. What is needed is an explanation written beforehand, reviewed by a person, that does not depend on how the agent words it at that moment.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Explaining is not the same as justifying",
+      "parrafos": [
+        "A system can work perfectly and still be impossible to defend. You can always ask the agent to explain it, but its explanation comes from reading the code, and if you ask on another day it may come out differently. An audit needs exactly the opposite: a text that already existed, that someone with responsibility has reviewed and that can be shown as it is.",
+        "That changes who maintains it. The people who decide the rules of the system are business users, and the artefacts that the AI reads are not enough for them to justify those rules. Besides the specifications, the team may need user guides of a manageable size and higher-level documents so that management can decide without going into the technical details."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Why it triples and does not double",
+      "parrafos": [
+        "In the brick-breaking game, the x3 brick triples the balls, with a maximum of 200. Months later, someone asks why it triples and does not double. If the rule was only agreed by word of mouth in a meeting, whoever programmed it did so as they remembered it and nobody can explain it.",
+        "With the rule written in a requirement and the decision recorded next to it, the answer exists before the question arrives: it is in a versioned file, with the review of whoever ratified it. If the reason was never noted down, the honest thing is to say that it is missing and to ask that person, not to ask the agent to reconstruct it."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "A text written in advance can become out of date if the rule changes. Review each explanation whenever the requirement it refers to is modified."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write documentation for someone who has not read the code",
+      "texto": "When a change affects what users see or what whoever maintains the system needs to know, update the documentation in the same commit, with what changes and an example of use. Copying the agent's working notes is not enough.",
+      "pieza": "P-061"
+    },
+    {
+      "titulo": "Record the design decisions",
+      "texto": "Ask the agent to read the decision records (ADRs) before changing the design and, if its proposal contradicts one or adds a new piece to the system, to stop and draft an ADR for a person to review.",
+      "pieza": "P-031"
+    },
+    {
+      "titulo": "Ask for a note for the reviewer",
+      "texto": "When closing a change, ask the agent to write down which behaviour changed, in which requirement and in which part of the code, with questions that the reviewer must be able to answer. The prompt says that the change is not considered closed until they have been answered.",
+      "pieza": "P-063"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0174",
+    "CAP-0016",
+    "CAP-0013",
+    "CAP-0183"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 2, page 45 (Spanish edition).",
+  "huella": "8647f5b1efcae2d3"
+}

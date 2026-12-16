@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0172",
+  "definicion": "Claude Code keeps its own notes about the project on each person's machine. This automatic memory is personal: it does not travel with the repository, so anything the team needs to share has to be written in versioned files of the project.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Four places where what the agent knows can live",
+      "parrafos": [
+        "An agent works with several kinds of memory, and each has a different reach. The conversation serves the task in hand and is lost or summarised when the session ends. The CLAUDE.md file and the project rules say how to work. Claude Code's automatic memory relies on an index called MEMORY.md, which is stored in the ~/.claude/projects/ folder of the computer of whoever uses the tool. And the decisions, requirements and their tests are the shared memory of the project, which lives in files of the repository.",
+        "The practical difference is who can read each one. What the agent learns on its own on one computer never reaches the other people on the team, whereas what is in the repository is visible to anyone who downloads it."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Two people, one multiball change",
+      "parrafos": [
+        "Two colleagues are working on the multiball change. Halfway through, it is decided that the new balls inherit the speed of the original ball. The agent chose this, and the person responsible for the rules still has to ratify it.",
+        "If that decision only stays in what the agent remembers on one colleague's computer, the next day the other colleague's session does not know it exists. To avoid this, the decision is noted in docs/handover.md, in the section for items pending ratification, together with the active task and the last commit with green tests. Any session, from anyone, starts by reading that file."
+      ],
+      "codigo": "## Pending ratification\n- New balls ==inherit the speed== of the original ball.\n  Chosen by the agent; the person responsible for the\n  rules still has to ratify it."
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Automatic memory can help a person pick up their own work again, but it does not replace the handover or the requirements. Where it is stored and how it is consulted may vary between versions; the /memory command lets you see and edit what has been loaded, and the official Claude Code documentation explains the current detail."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Move to the repository what others need to know",
+      "texto": "Ask the agent to update the handover file at the end of each task with who is carrying the change, the active task, what has been decided and what remains. If the session is cut off without warning, the handover keeps what was noted up to the last update; some of the work and of the later decisions may be missing.",
+      "pieza": "P-019"
+    },
+    {
+      "titulo": "Record findings as rules or scripts",
+      "texto": "When the agent discovers a limit, a defect or a decision that had not been foreseen, ask it to note it down together with what it changes in the specification, the code or a rule, instead of leaving it in the conversation or in its memory.",
+      "pieza": "P-042"
+    },
+    {
+      "titulo": "Look from time to time at what your agent has saved",
+      "texto": "Use /memory to open what Claude Code has loaded for your project. If something should be known to the whole team, write it in a file of the repository and remove it from the personal memory."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0185",
+    "CAP-0135",
+    "CAP-0183",
+    "CAP-0145"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 16, page 318 (Spanish edition).",
+  "huella": "119f49306f248cb8"
+}

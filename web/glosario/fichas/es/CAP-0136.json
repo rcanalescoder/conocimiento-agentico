@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0136",
+  "definicion": "Una instrucción que pide al agente que, cada vez que necesite que decidas algo, te explique con palabras sencillas qué hace cada opción antes de preguntarte. Así eliges sabiendo qué cambia, aunque no conozcas el vocabulario técnico.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "El problema que resuelve",
+      "parrafos": [
+        "Un agente que construye una aplicación se encuentra a menudo con decisiones que la petición no resolvía: qué tecnología usar, qué hacer en un caso raro, en qué orden aplicar dos reglas. Si te lo plantea con nombres técnicos (monolito o servicios, bloqueo optimista o pesimista) y no los conoces, tienes dos salidas malas: responder lo primero que suene bien o contestar «lo que tú veas». En los dos casos la decisión la ha tomado el agente, solo que con tu firma puesta.",
+        "Pedirle de antemano que explique cada opción cambia la conversación. Ya no pregunta cuál eliges, sino qué quieres que ocurra, y te lo cuenta con consecuencias que puedas imaginar. La misma instrucción sirve de salvaguarda cuando delegas: si le dices que decida él, tiene que anotar la opción elegida con las alternativas y dejarla pendiente de que la ratifiques."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un límite diario en las transferencias",
+      "parrafos": [
+        "En una aplicación bancaria pides un límite diario para las transferencias. El agente detecta que la petición no dice si la comisión cuenta para ese límite y te lo plantea. Sin explicación, la consulta sería solo si incluye la comisión en el cómputo del límite, y probablemente contestarías que sí por no complicarte.",
+        "Con la instrucción activa te escribe algo así: «Si la comisión cuenta, un cliente que lleva casi todo el límite gastado no podrá enviar una cantidad que por sí sola cabría, porque la comisión la haría pasar. Si no cuenta, esa transferencia se acepta y el total que sale de la cuenta puede superar el límite al sumar las comisiones. Recomiendo la primera, porque el límite se entiende como lo máximo que sale de la cuenta».",
+        "Con esa explicación puedes elegir, o decir que prefieres consultarlo con quien responde de las reglas del banco. El agente apunta tu respuesta junto a la regla y, si le has pedido que decida él, la marca como pendiente de ratificar."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Una instrucción, no un control",
+      "parrafos": [
+        "La explicación depende de que el agente siga la instrucción y de que la redacte con acierto. Pedirla no te ahorra comprobar que las consecuencias que describe son las reales, sobre todo en decisiones que afectan a dinero, datos personales o reglas de negocio."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide la explicación de cada opción",
+      "texto": "Incluye en las instrucciones del proyecto que, ante una decisión, el agente explique en lenguaje corriente qué hace cada opción y cuál recomienda. La petición añade además qué debe hacer si le delegas la decisión: elegir la que recomiende, anotarla con las alternativas y no presentarla como aprobada por ti.",
+      "pieza": "P-032"
+    },
+    {
+      "titulo": "Pide un ejemplo de lo que cambia con cada opción",
+      "texto": "Si una explicación sigue sin dejarte claro qué ocurriría, pide un caso concreto para cada respuesta posible, con números pequeños. La skill de aclarar hace algo parecido, pero va más lejos que esta recomendación: lista todas las decisiones abiertas, pregunta de una en una y se detiene hasta que respondes.",
+      "pieza": "S-aclarar"
+    },
+    {
+      "titulo": "Guarda la respuesta donde la leerá la próxima sesión",
+      "texto": "Una decisión contestada solo en el chat puede quedar fuera del contexto de una sesión posterior. Pide que la respuesta se escriba en la especificación o en la nota del cambio, junto con la pregunta que la motivó.",
+      "pieza": "P-050"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0009",
+    "CAP-0084",
+    "CAP-0002",
+    "CAP-0089"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 2, página 40."
+}

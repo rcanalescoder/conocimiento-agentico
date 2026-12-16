@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0064",
+  "definicion": "Before trusting a model to program, you give it a small task that forces it to read files, edit them and run the tests. Answering well in a chat does not show that it can go through that whole loop.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Where a model that talks well fails",
+      "parrafos": [
+        "When you ask an agent to read a file, the program around it (the harness) sends the model your brief together with a description of its tools. The model proposes a call to the read tool, the harness applies the permissions, opens the file and returns the contents. A model can answer very well in a chat and still fail in this loop, for example by writing the call as ordinary text or by asking for a path that does not exist.",
+        "This matters above all when you try models from other companies or open models that run on your own machine. A model's position in a ranking is no substitute for testing the model, the harness and the configuration you are going to use."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "An open model fixes the multiball",
+      "parrafos": [
+        "In a test with an open model of nine billion parameters, served with Ollama on a Mac, it was asked to fix the multiball function of the brick-breaking game, in which a bug had been prepared in the limit. On the first attempt the model did not find the files and finished without fixing anything. On the second it was given the exact paths: it read the two files, edited the function and ran the tests, and all four passed.",
+        "When the change was reviewed, something appeared that the tests had not detected: besides fixing the limit, the model had added a rounding down that nobody had asked for. With whole numbers it does not change the result, but it is a decision of its own. Faced with that unrequested change, you could ask it to remove the rounding and run the tests again."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Getting through the loop with a small task shows that the model handles the tools, not that it performs as well on large changes. And the result of one specific test, with one machine and one set of paths, does not carry over to other configurations."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Choose a small task with a known bug",
+      "texto": "Pick a change you have already resolved in your project, with few tests, and give it to the new model. See whether it reads the right files, whether it edits and whether it runs the tests. If it does not find the files, repeat it giving it the paths before discarding the model."
+    },
+    {
+      "titulo": "Repeat the change and compare environments",
+      "texto": "Start from the same commit before the fix, repeat the brief in your usual environment and with the alternative model, and compare results with the same verifiers. This prompt asks you to record quite a lot more than a quick test: environment, help needed and differences.",
+      "pieza": "P-099"
+    },
+    {
+      "titulo": "Review the change even if the tests pass",
+      "texto": "Read the code changes before accepting them and look at what the agent has added without your asking. The skill summarises uncommitted changes and points out risks; files that Git does not yet track do not appear in that summary.",
+      "pieza": "S-resumen-cambios"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0258",
+    "CAP-0286",
+    "CAP-0133",
+    "CAP-0100"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 15, page 306 (Spanish edition).",
+  "huella": "16fe6a4cbd0b2a08"
+}

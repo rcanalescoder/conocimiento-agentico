@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0231",
+  "definicion": "Spec Kit puede encadenar sus pasos en un flujo que se lanza con una sola orden, specify workflow run speckit. El flujo escribe la especificación, el plan, las tareas y el código seguidos, y se detiene dos veces para que una persona apruebe o rechace el documento que acaba de salir.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué hace y dónde se detiene",
+      "parrafos": [
+        "En el recorrido normal de Spec Kit escribes tú cada comando (especificar, planificar, dividir en tareas, implementar) y decides en cada paso si sigues. El flujo automático recorre esos mismos pasos uno detrás de otro, sin que tengas que teclearlos. Para que el agente no avance sobre un documento que nadie ha leído, se para al terminar la especificación (spec.md) y al terminar el plan (plan.md), y espera a que una persona la apruebe o la rechace.",
+        "Después de la segunda parada, el flujo sigue hasta el final sin volver a preguntar. Si el plan se aprueba con prisa, la lista de tareas y el código ya no pasan por una pausa humana. Conviene saberlo antes de lanzarlo con un cambio delicado."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La multibola, con una parada a mitad",
+      "parrafos": [
+        "En el juego de romper ladrillos queremos un ladrillo que triplique las bolas activas sin pasar de 200. Lanzamos el flujo con esa petición. Claude escribe spec.md, y el flujo se detiene a preguntar si aprobamos la especificación. Durante el trabajo surge una duda: qué ocurre cuando tres veces las bolas actuales supera el tope. Respondemos que solo se crean las bolas hasta llegar a 200, y esa respuesta queda escrita en spec.md antes de continuar. Al aprobar, el flujo prepara el plan y se vuelve a parar.",
+        "Si un paso falla a mitad de camino, no hace falta empezar de nuevo. Spec Kit anota en la carpeta .specify/workflows/runs/ qué pasos de esa ejecución ha terminado, con un identificador por ejecución, y la orden specify workflow resume retoma desde el paso pendiente."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Una parada no es una protección",
+      "parrafos": [
+        "La pausa depende de que el flujo esté configurado así y de que quien aprueba lea de verdad el documento. Nada en ella impide que se apruebe un texto que contradice una regla anterior, ni que el código final incumpla lo aprobado. Las pruebas y las comprobaciones configuradas en la integración continua pueden detectar algunos incumplimientos, pero su alcance depende de lo que se haya preparado."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Lee la especificación antes de aprobarla",
+      "texto": "Antes de aprobar la especificación, revisa sus requisitos y los casos que hayan quedado abiertos. Cuando también existan el plan y la lista de tareas, pide una revisión de los tres documentos sin modificarlos: qué requisito no tiene tarea, qué tarea no responde a ningún requisito y qué término se usa con dos sentidos.",
+      "pieza": "P-103"
+    },
+    {
+      "titulo": "Anota qué versión aprobaste",
+      "texto": "Guarda en el repositorio quién aprobó cada documento, cuándo y sobre qué commit, y pide que se te avise si el documento cambia después. La petición está escrita con los nombres de los documentos de Kiro (requirements.md, design.md y tasks.md); en Spec Kit son spec.md, plan.md y tasks.md, y conviene cambiarlos al pegarla.",
+      "pieza": "P-114"
+    },
+    {
+      "titulo": "Deja que la integración decida si el resultado vale",
+      "texto": "Aunque el flujo termine con el código escrito, que el cambio entre en la rama principal debe depender de pruebas ejecutadas sobre ese mismo commit. Esa petición pide además un fichero de política y un paso en la CI, y te indica qué protección de rama tienes que activar; sin esa protección, el paso no obliga a nada.",
+      "pieza": "P-068"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0234",
+    "CAP-0088",
+    "CAP-0089",
+    "CAP-0116"
+  ],
+  "fuentes": [
+    {
+      "texto": "GitHub. (s. f.). *GitHub Spec Kit*.",
+      "url": "https://github.github.io/spec-kit/",
+      "etiqueta": "github.github.io"
+    }
+  ],
+  "libro": "Capítulo 11, página 256."
+}

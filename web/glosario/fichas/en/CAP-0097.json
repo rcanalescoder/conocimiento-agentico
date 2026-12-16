@@ -1,0 +1,58 @@
+{
+  "id": "CAP-0097",
+  "definicion": "When two changes in progress affect the same rule, the one that arrives second must review its expectations and its cases against the rule that has already been merged before it is merged. The order in which the branches arrive cannot decide which behaviour is left.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "A conflict that Git does not see",
+      "parrafos": [
+        "Git detects the clash when two branches modify the same lines. If each person has touched a different file, it joins them without warning, and you can end up with a program whose tests say one thing and whose rules say another. It is a conflict of meaning, not of text.",
+        "To detect it, each change can state which version of the specification it is written against. Before merging, you have to check whether any affected rule or any of its dependencies has changed, and resolve the impact. After the first change is merged, the second reviews its cases and its tests against the new rule."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Two changes to the x3 brick",
+      "parrafos": [
+        "Two people are working at the same time. One fixes a bug by which an x3 brick scores twice if two balls hit it in the same frame, and prepares a test in which the two impacts must award the current 50 points only once. The other proposes that the brick go from 50 to 75 base points, and the person responsible for the rules ratifies it. That change is merged first.",
+        "When the first person is about to merge theirs, their test still expects 50. They look at the two rules: FR-003 still says that the brick scores only once, and what changed is the amount, which FR-006 records. In the version that brings both pieces of work together, two impacts on that brick award 75 base points once, plus the speed bonus that applies (FR-007), also once.",
+        "With that expectation justified, the affected cases are reviewed and the tests are run on the candidate that will actually go in. If the two proposals had given different amounts for FR-006, you would have had to go back to the person responsible for the rules."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "If there are many changes in parallel",
+      "parrafos": [
+        "When several teams touch the same capability, or there are dozens of small changes to ratify, sending everything through the same window clogs the process. One way out is to group the high-risk ratifications by capability with a clear owner and to keep a fast track for cosmetic changes that do not alter rules."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write each change as a delta against a specific version",
+      "texto": "Ask that each change say what it adds, modifies or removes, and that it be clear which version it was written against. That way, if that version changes, the agent can warn you before merging.",
+      "pieza": "P-117",
+      "aparte": "The prompt asks for the delta with its scenarios, but not for the starting version to be stated: add that to the brief yourself."
+    },
+    {
+      "titulo": "Review the second change against the rule already merged",
+      "texto": "Before merging a change, ask it to compare the current base with the one that was reviewed when it was ratified. If an affected rule has changed, you have to resolve the impact and ratify again what changed.",
+      "pieza": "S-incorporar-cambio"
+    },
+    {
+      "titulo": "Test the candidate that will go in, not the isolated branch",
+      "texto": "Make the checks run on the commit that will actually be merged and make the approval apply to that same commit.",
+      "pieza": "P-068",
+      "aparte": "The prompt writes an integration policy and a continuous integration step; you switch on the branch protection on the platform."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0090",
+    "CAP-0196",
+    "CAP-0219",
+    "CAP-0089"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 3, appendix B and glossary, pages 57, 58, 433 and 490 (Spanish edition).",
+  "huella": "19a46a1053ca3187"
+}

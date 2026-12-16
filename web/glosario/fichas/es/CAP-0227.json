@@ -1,0 +1,45 @@
+{
+  "id": "CAP-0227",
+  "definicion": "Deep Agents, de LangChain, es una biblioteca de código abierto, para Python y JavaScript, con la que una aplicación monta su propio agente sin escribir desde cero el bucle que lo hace funcionar. Se usa con modelos de distintos proveedores.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "El runtime como biblioteca, sin atarse a un proveedor",
+      "parrafos": [
+        "Claude Code y Codex son productos completos que se manejan desde la terminal. Deep Agents se usa de otra manera: es código que una aplicación incorpora para construir su agente. Trae resuelto lo que Claude Code lleva dentro, como una lista de tareas para planificar, herramientas para leer y escribir ficheros, subagentes con su propio contexto y un resumen del historial cuando este crece.",
+        "Como funciona con modelos de distintos proveedores, es la alternativa para una aplicación que no quiere depender de un solo proveedor. Lo que la biblioteca no aporta son las reglas del proyecto: qué contexto recibe cada tarea, qué se comprueba antes de aceptar un cambio y qué queda registrado siguen decidiéndolo la aplicación y sus responsables."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Cambiar de agente sin cambiar de proyecto",
+      "parrafos": [
+        "Una aplicación de SDD se diseña para hablar con el agente a través de un contrato estable, con pocas operaciones: leer, proponer, editar y ejecutar. Un adaptador traduce ese contrato a cada programa. Si un día hay que sustituir Claude Code por Codex o por un agente montado con Deep Agents, la adaptación queda concentrada en ese adaptador.",
+        "Aun así, hay que volver a comprobar el contexto, los permisos, las herramientas y los verificadores en el nuevo entorno. Las especificaciones, las decisiones registradas y las pruebas protegidas viven en el repositorio y sobreviven al cambio. El CLAUDE.md, en cambio, es una guía para un agente concreto y debería poder reconstruirse a partir de esos ficheros."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Prueba el cambio de agente con un cambio ya cerrado",
+      "texto": "Repite la multibola, o el cambio cerrado que tengas, con el agente alternativo desde el mismo commit y con los mismos verificadores, y anota qué ayuda necesitó cada entorno. La petición plantea al menos dos repeticiones por entorno y un registro detallado de las diferencias.",
+      "pieza": "P-099"
+    },
+    {
+      "titulo": "Compara por coste y calidad del mismo cambio aceptado",
+      "texto": "Las especificaciones y los criterios de aceptación del repositorio son la regla de medir, no la impresión de cada agente."
+    },
+    {
+      "titulo": "Decide qué tendrá que organizar tu aplicación",
+      "texto": "Aprovechar un runtime existente ahorra escribir el bucle, pero las decisiones sobre intención, alcance, contexto, gasto y verja siguen siendo tuyas."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0213",
+    "CAP-0217",
+    "CAP-0258",
+    "CAP-0157"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10, página 223."
+}

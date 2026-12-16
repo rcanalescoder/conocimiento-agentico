@@ -1,0 +1,61 @@
+{
+  "id": "CAP-0338",
+  "definicion": "En un Zettelkasten, cada ficha recoge una sola idea con una referencia estable, y la misma ficha puede enlazarse desde varios sitios sin copiarse.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "De dónde viene",
+      "parrafos": [
+        "Zettelkasten significa «caja de fichas». Niklas Luhmann reunió unas 90.000 fichas numeradas y enlazadas, que utilizó al escribir más de cincuenta libros y cuatrocientos artículos. Las referencias le permitían recuperar relaciones entre temas sin cambiar la numeración. En SDD se puede aplicar esa identidad estable a las decisiones y enlazarlas con el diseño y las pruebas."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una decisión, dos lectores",
+      "parrafos": [
+        "En el banco, quien diseña la pantalla necesita saber a quién ofrecer el botón de anulación. Quien prueba los permisos necesita saber qué debe hacer el servicio si un gestor envía la petición por otro medio. Las dos respuestas salen de la misma decisión sobre los supervisores.",
+        "Se escribe una ficha para esa decisión y se enlaza desde el diseño de la pantalla y desde la prueba. No hay dos explicaciones que puedan contradecirse. Y cuando cambie la regla, quien la modifique sabrá qué otras notas debe revisar, porque están enlazadas a esa ficha."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué tamaño debe tener una ficha",
+      "parrafos": [
+        "Cada nota debe tratar un asunto que se pueda revisar, enlazar o sustituir por separado. Si es demasiado fragmentada, pierde el contexto necesario para entenderla. Si mezcla varios asuntos, cambiar una decisión obliga a arrastrar las demás. El tamaño no se fija contando palabras: depende de que la nota conserve el contexto necesario para entender el asunto que trata."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Convierte una regla en ficha",
+      "texto": "Elige una regla que ya haya dado problemas y escríbela como nota propia, con su identificador, su cabecera y un enlace a la prueba que la comprueba."
+    },
+    {
+      "titulo": "Enlaza en lugar de repetir",
+      "texto": "Cuando una decisión aparezca en dos documentos, deja la explicación en uno y enlaza desde el otro. Si ves la misma explicación copiada, unifícala."
+    },
+    {
+      "titulo": "Revisa de vez en cuando el tamaño",
+      "texto": "Divide la nota que reúna decisiones sin relación y fusiona las que solo explican una misma regla, dejando constancia del traslado."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0345",
+    "CAP-0334",
+    "CAP-0335",
+    "CAP-0337"
+  ],
+  "fuentes": [
+    {
+      "texto": "Niklas Luhmann-Archiv (s. f.). *Zettelkasten*. Universität Bielefeld.",
+      "url": "https://niklas-luhmann-archiv.de/nachlass/zettelkasten",
+      "etiqueta": "Luhmann-Archiv"
+    },
+    {
+      "texto": "Löning, M. (2022). *Findbuch: Nachlass Niklas Luhmann*.",
+      "url": "https://niklas-luhmann-archiv.de/assets/NL-Findbuch.pdf",
+      "etiqueta": "Findbuch"
+    }
+  ],
+  "libro": "Capítulo 16, página 314."
+}

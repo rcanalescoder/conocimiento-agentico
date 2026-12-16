@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0335",
+  "definicion": "An identifier such as FR-001 only identifies a requirement within its own repository, so when you mix knowledge from several projects you must also say which project each piece comes from.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The same code, two different rules",
+      "parrafos": [
+        "Each project numbers its requirements in its own way. FR-001 may be the ball rule in one repository and a billing rule in another. While you work inside one, the confusion does not arise. When an assistant, a person or a catalogue gathers notes from several projects, an identifier without a project is ambiguous, and it is easy to end up citing the wrong rule."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Two FR-001s in the conversation",
+      "parrafos": [
+        "A business banking team asks the agent to retrieve from other projects what they say about entries. The agent brings back “FR-001: only a supervisor can cancel an entry”, but that FR-001 comes from retail banking. In the business project, FR-001 is something else. If the answer did not name the project, someone might take as in force here a rule that is only in force there.",
+        "With the full identity, the citation becomes project, identifier and revision, for example “retail-banking, FR-001, revision 2”, and the reader knows which repository to go to and which version was looked at."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What is worth keeping",
+      "parrafos": [
+        "The catalogue of projects and the indexes distinguish each item by its project as well as its identifier. Each card describes one piece and points to its location and to the last known revision. The catalogue gathers those references without moving the code, the images or the tests that document what happened, and it can be rebuilt."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Always cite project and revision",
+      "texto": "When you bring a rule from another repository, write the project name, the identifier and the revision or the commit. If the agent gives you only the identifier, ask for the rest."
+    },
+    {
+      "titulo": "Prefix identifiers in indexes",
+      "texto": "In any index that gathers several projects, include a column for the project. It is easier to do this from the start than to fix ambiguous citations later."
+    },
+    {
+      "titulo": "Import through a reviewed change",
+      "texto": "If a rule from another project must hold in yours, bring it as a change of your own, with its provenance, and give it an identifier from the receiving project. The original note remains the one in the other repository."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0130",
+    "CAP-0110",
+    "CAP-0345",
+    "CAP-0334"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 16, page 314 (Spanish edition).",
+  "huella": "21a4181767184146"
+}

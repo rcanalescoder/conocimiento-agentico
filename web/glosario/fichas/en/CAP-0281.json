@@ -1,0 +1,65 @@
+{
+  "id": "CAP-0281",
+  "definicion": "Essential complexity is that of the problem itself: deciding what the program must do. Accidental complexity is what the way of building it adds. Agents make a good part of the second cheaper; the first still requires someone to think and to reach agreement.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Two kinds of difficulty",
+      "parrafos": [
+        "Fred Brooks, in a 1987 paper, distinguished the difficulties of the problem itself from those added by the means used to program. An agent greatly reduces the latter, because it writes in seconds what would take a person a while. Those of the problem do not go away: someone has to have decided what is wanted before the code can be correct."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "What changes when going from tripling to doubling",
+      "parrafos": [
+        "Suppose the multiball brick goes from tripling to doubling, with the same cap of 200 balls. The agent can change the calculation in seconds. What it cannot do on its own is decide what doubling means when there are 199 balls, or whether all the balls are doubled or only the one that breaks the brick.",
+        "That decision is the essential part. Once it is taken, for example that the result is the lesser of twice the current balls and 200, the agent turns it into code and tests, and the checks can verify that with 2 balls there are 4 and with 199 there are 200."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Thinking without settling everything in advance",
+      "parrafos": [
+        "You have to abstract, that is, describe what the system must do before seeing it work, and that is hard because many questions appear while building. Until you play a game with 150 balls on screen, it is hard to know whether the player can follow them. The sensible thing is to start with a preliminary rule and correct it with what you learn, avoiding both improvising everything and trying to settle every detail in advance until you are paralysed.",
+        "Kent Beck raised this same idea in early 2026 in response to descriptions of SDD that call for writing the whole specification before implementing: if it is done that way, it is assumed that nothing will be learned during construction that forces it to change."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask which decisions are still open before requesting the code",
+      "texto": "Before implementing something new, ask for the list of what the specification does not settle when it is combined with the rules that already exist, together with what the code would do if nobody decides anything. Those questions are the essential part, and you answer them.",
+      "pieza": "P-003"
+    },
+    {
+      "titulo": "Replace words without a measure with a figure",
+      "texto": "When a requirement says “fast” or “adequate”, ask for a figure, and if a value changes the behaviour, give it a name and a place in the specification. It is a decision that only someone who knows the product can take.",
+      "pieza": "P-025"
+    },
+    {
+      "titulo": "Write a preliminary rule and revise it once you see the program running",
+      "texto": "Start with a short version of the rule, let the agent build and adjust the text with what appears when you play, such as the number of balls you can follow on screen. That way you learn during construction without leaving everything open."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0300",
+    "CAP-0293",
+    "CAP-0305",
+    "CAP-0307"
+  ],
+  "fuentes": [
+    {
+      "texto": "Brooks, F. P., Jr. (1987). No silver bullet — Essence and accidents of software engineering. *Computer*, 20(4), 10–19.",
+      "url": "https://doi.org/10.1109/MC.1987.1663532",
+      "etiqueta": "doi.org"
+    },
+    {
+      "texto": "Fowler, M. (2026, 8 January). *Fragments: January 8*. martinfowler.com.",
+      "url": "https://martinfowler.com/fragments/2026-01-08.html",
+      "etiqueta": "martinfowler.com"
+    }
+  ],
+  "libro": "Chapter 3, page 65 (Spanish edition).",
+  "huella": "ae1b9b22f96a2d1c"
+}

@@ -8,27 +8,35 @@
     "en": "Protect what has been ratified"
   },
   "descripcion": {
-    "es": "Antes de editar, pregunta si el cambio toca especificaciones, casos o pruebas ya aprobadas, y bloquea si el inventario de pruebas protegidas está roto.",
-    "en": "Before an edit, asks if the change touches approved specifications, cases or tests, and blocks if the inventory of protected tests is broken."
+    "es": "Antes de editar, te pregunta si el cambio toca especificaciones, casos o pruebas ya ratificados, y bloquea si la lista de pruebas protegidas está rota. Las pruebas nuevas se crean sin preguntar. No ve las órdenes de terminal: para eso está H-08.",
+    "en": "Before an edit, asks you if the change touches specifications, cases or tests that are already ratified, and blocks if the list of protected tests is broken. New tests are created without asking. It does not see terminal commands: H-08 does that."
   },
-  "version": "1.0",
-  "huella": "sha256:140534db6530afa836838dbb19f2316d8bbe23dc2684d63355820c4bd135c0d5",
+  "version": "2.0",
+  "huella": "sha256:c1a8edc2b3cd14ddf45b3bbd921ba5c0a36e1b3fe25e3ba199717cbbd2e2bcef",
   "archivo": "configuracion.json",
-  "versionAnterior": null,
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:140534db6530afa836838dbb19f2316d8bbe23dc2684d63355820c4bd135c0d5"
+  },
   "hook": {
     "evento": "PreToolUse",
-    "matcher": "Edit|Write",
-    "orden": ".claude/hooks/proteger-ratificado.py"
+    "matcher": "Edit|Write|NotebookEdit",
+    "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/proteger-ratificado.mjs\"",
+    "siFalla": "block",
+    "programa": {
+      "fichero": "proteger-ratificado.mjs",
+      "huella": "sha256:8e0ac4ff941f09e64e51dad96405ba1f81b12077d032dd70d55adb8122ba1a7e"
+    }
   },
-  "incompleto": true,
+  "incompleto": false,
   "capacidades": [],
   "capacidadesPropuestas": [
     "CAP-0168",
     "CAP-0087"
   ],
   "aplicabilidad": {
-    "es": "Sin restricciones conocidas",
-    "en": "No known restrictions"
+    "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente. Para que bloquee también cuando el programa no arranca, hace falta Claude Code 2.1.295 o posterior.",
+    "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent. For it to block as well when the program does not start, you need Claude Code 2.1.295 or later."
   },
   "relaciones": [],
   "procedencia": {

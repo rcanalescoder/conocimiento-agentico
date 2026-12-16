@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0309",
+  "definicion": "A way of working with specifications in which the approved specification has authority over behaviour. Each change is documented in it first, and with that reference the code is modified or regenerated and the result is checked. If the two disagree, the specification wins.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What sets this position apart",
+      "parrafos": [
+        "In Birgitta Böckeler's analysis of tools such as Kiro, Spec Kit and Tessl, three positions appear: the specification only at the start, the specification maintained alongside the code, and the specification as the single source. The anchored one is the middle position. The specification is kept and updated as the feature evolves, and both a person and an agent can edit the code, which also happens in the first position. The difference lies in what is done when specification and code disagree: it is resolved explicitly and what the team approved prevails, instead of letting the code win without anyone having decided it."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A cap that drops from 200 to 150",
+      "parrafos": [
+        "The team wants to add multiball to the brick-breaking game. First it approves requirements FR-001 and FR-002 (each ball becomes three, without exceeding 200 in play) and prepares examples and properties from them. Only then does it ask the agent to change the module.",
+        "Later, the agent proposes a limit of 150 balls. The specification says 200, so an example such as “199 balls become 200” or the full property fails, and if that test runs as a mandatory check and the branch is protected, the platform prevents the change from being merged while it fails. Someone decides whether the code was wrong or whether FR-002 has to change. Whatever is decided is recorded in the specification or in an architecture decision record (ADR), so the discrepancy is not settled silently."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What it costs and how failures show up",
+      "parrafos": [
+        "The price is maintaining two artefacts and checking that they still correspond. To detect drift, examples and tests are taken from the specification and run on every change, but those tests only protect the part of the relationship that they observe. If the team stops maintaining that correspondence, the project can slide towards specification first without having decided to. This position is proposed for most of the system, combined with rule-generated modules where that makes sense."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Change the specification before the code",
+      "texto": "Ask the agent to frame each change as a modification of the current specification (what it adds, what it changes and what it removes) instead of rewriting the whole thing. That way each decision keeps its reason and a fix that existed only in the code is not lost.",
+      "pieza": "P-027"
+    },
+    {
+      "titulo": "Require both to change in the same candidate",
+      "texto": "If a change alters a specified behaviour, the specification or the ratified change that backs it has to appear in the same candidate. For this to be enforced automatically it has to be configured in continuous integration; the prompt only tells the agent what is expected.",
+      "pieza": "P-060"
+    },
+    {
+      "titulo": "Compare what was done with what was agreed before reviewing",
+      "texto": "When the tasks are done, ask for a comparison between the implementation and the approved changes: which requirements have neither code nor a test, and which code does not answer to any requirement. The prompt asks it not to fix anything, so the decisions stay with you.",
+      "pieza": "P-120"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0313",
+    "CAP-0312",
+    "CAP-0310",
+    "CAP-0315"
+  ],
+  "fuentes": [
+    {
+      "texto": "Böckeler, B. (2025). *Understanding spec-driven development: Kiro, spec-kit, and Tessl*.",
+      "url": "https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html",
+      "etiqueta": "martinfowler.com"
+    }
+  ],
+  "libro": "Chapter 7, pages 174 and 176, and page 432 (Spanish edition).",
+  "huella": "a3bcfedefe766aef"
+}

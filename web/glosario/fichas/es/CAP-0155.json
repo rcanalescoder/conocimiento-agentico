@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0155",
+  "definicion": "Claude Code guarda cada sesión en un fichero de tu máquina y lo borra a los treinta días, salvo que cambies el ajuste correspondiente. Para poder revisar más tarde qué leyó y qué decidió el agente, al cerrar un cambio se conserva una copia de esa sesión, sin secretos, junto al registro de las pruebas.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué se guarda y por qué se copia",
+      "parrafos": [
+        "El fichero de sesión contiene los mensajes, las herramientas que usó el agente y los ficheros que tocó. Es lo más parecido a una grabación de cómo llegó a un resultado, y por eso sirve cuando algo sale mal y quieres saber qué leyó y qué decidió antes de equivocarse. El problema es que vive en la carpeta de datos del programa, fuera del repositorio, y la limpieza automática lo elimina pasado ese plazo. El ajuste que lo controla se llama cleanupPeriodDays; como las opciones cambian, conviene confirmarlo en la documentación de la versión que uses.",
+        "La copia que se guarda al cerrar un cambio va al repositorio, junto al registro de las pruebas y la nota de cierre. Antes de guardarla hay que retirarle los secretos: el agente puede haber leído un fichero con claves o haber visto una contraseña en una salida de terminal, y todo eso queda en la sesión. Las decisiones que el agente tomó sin que nadie las hubiera ratificado se listan aparte en la nota de cierre, para que quien revisa no tenga que descubrirlas leyendo el diff."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un fallo que aparece tres semanas después",
+      "parrafos": [
+        "Un cambio en una tienda en línea modifica cómo se calculan los gastos de envío. Se integra, y semanas más tarde un cliente detecta que los envíos a las islas se cobran mal. Alguien pregunta qué datos tenía el agente cuando decidió tratarlos como el resto del país, y si preguntó o supuso.",
+        "Si el cierre guardó una copia de la sesión, se abre y se ve que el agente leyó la tabla de tarifas, no encontró las islas y siguió adelante sin preguntar. Esa decisión figuraba entre las no ratificadas de la nota. Sin copia, el fichero podría haberse borrado por la limpieza automática, y habría que recurrir a otras evidencias disponibles, como el diff y el resumen del agente."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Una copia no es una prueba",
+      "parrafos": [
+        "La sesión dice lo que el agente leyó y afirmó, no si el resultado es correcto. Para eso están el registro de las pruebas y su ejecución sobre el commit. Y si la copia contiene datos personales o secretos que no se retiraron, guardarla en el repositorio crea un riesgo nuevo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Guarda la copia al cerrar cada cambio",
+      "texto": "Haz que el cierre incluya una copia de la sesión junto al registro de las pruebas, y repasa su contenido antes de guardarla para quitar claves, contraseñas y datos personales."
+    },
+    {
+      "titulo": "Enlaza el registro real de la ejecución",
+      "texto": "Pide al agente que deje en la nota de cierre el registro capturado por quien ejecuta las pruebas, con el comando, el commit y el resultado, retirando secretos. Esta petición cubre el registro de las pruebas; la copia de la sesión se guarda además.",
+      "pieza": "P-062"
+    },
+    {
+      "titulo": "Lista aparte lo que decidió sin permiso",
+      "texto": "Pide que lo que el agente decida sin que lo hayas pedido se apunte como supuesto para que puedas revisarlo, y al cerrar pasa esa lista a una sección propia de la nota. La petición cubre el registro de los supuestos; la sección de la nota la añades tú a tu plantilla de cierre.",
+      "pieza": "P-032"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0185",
+    "CAP-0092",
+    "CAP-0059",
+    "CAP-0109"
+  ],
+  "fuentes": [],
+  "libro": "Apéndice C, página 461."
+}

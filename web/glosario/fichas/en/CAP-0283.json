@@ -1,0 +1,142 @@
+{
+  "id": "CAP-0283",
+  "definicion": "The sixteen elements of the lifecycle with agents run from E-01, the starting point, to E-16, learning. Numbering them lets you go through a project element by element and see which ones have a piece that deals with them and which ones are left unattended.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "The sixteen elements",
+      "columnas": [
+        "No.",
+        "Element",
+        "What is decided or written down"
+      ],
+      "filas": [
+        [
+          "E-01",
+          "Starting point",
+          "Whether the work starts from scratch or on existing code that was never specified"
+        ],
+        [
+          "E-02",
+          "Need and origin",
+          "Who asked for what, when and in what words"
+        ],
+        [
+          "E-03",
+          "Interpretation and ratification",
+          "What the prompt means, accepted by a person for a specific version"
+        ],
+        [
+          "E-04",
+          "Specification",
+          "Requirements, criteria, examples and contracts, versioned"
+        ],
+        [
+          "E-05",
+          "Non-functional requirements and compliance",
+          "Performance, security, accessibility and the standards to meet"
+        ],
+        [
+          "E-06",
+          "Design and architecture decisions",
+          "Decisions with their reasons, and the interface"
+        ],
+        [
+          "E-07",
+          "Context and continuity",
+          "What the agent receives at the start and where the work was left"
+        ],
+        [
+          "E-08",
+          "Plan and tasks",
+          "Small tasks, with the requirements they cover and their check"
+        ],
+        [
+          "E-09",
+          "Scope, permissions and security",
+          "What the agent may do without asking and when it must stop"
+        ],
+        [
+          "E-10",
+          "Construction",
+          "The agent writes, runs and corrects"
+        ],
+        [
+          "E-11",
+          "Review",
+          "A critical reading by a person or by another agent"
+        ],
+        [
+          "E-12",
+          "Verification",
+          "Tests, properties, contracts, architecture rules and security analysis"
+        ],
+        [
+          "E-13",
+          "Integration",
+          "Whether the change goes into the shared version"
+        ],
+        [
+          "E-14",
+          "Delivery and deployment",
+          "What is published and how to go back to the previous version"
+        ],
+        [
+          "E-15",
+          "Operation and real use",
+          "Incidents, metrics and support requests"
+        ],
+        [
+          "E-16",
+          "Learning",
+          "What each failure leaves in the project's rules, tests or hooks"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Going through a project with the list",
+      "parrafos": [
+        "A team working with Claude Code goes through the list and notes, for each element, which piece covers it. Context and continuity (E-07) are covered by the CLAUDE.md file, the handover between sessions and the session hooks; integration (E-13), by continuous integration, branch protection and the CODEOWNERS file (which says who is responsible for each part; branch protection can require their review); operation and real use (E-15), by no piece at all, because nobody collects what happens to the program once it is running.",
+        "That last row is the useful information. An element with no piece does not mean something is wrong, but it does mean the agent has nothing to guide it there and depends on someone doing it by hand."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Each element relates to the specifications in a different way. Some create them or check that they are met, others use them as input or reference, and others prepare the agent's work or publish the program without deciding what the game should do."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Go through your project with the list and note what covers each element",
+      "texto": "For each element, write what covers it: a skill, a file, continuous integration, a permission. The gaps are the elements where things currently depend on someone's memory. You do not need to cover them all at once: start with the ones that have already given you trouble."
+    },
+    {
+      "titulo": "Leave the context and the state in files in the repository",
+      "texto": "An agent does not remember the previous session and only knows what the project hands it at the start. When it comes back, have it begin by reading the state and the active task; if it has to stop halfway, have it write down what was decided, what remains and the known traps.",
+      "pieza": "P-019"
+    },
+    {
+      "titulo": "Record every prompt with its origin from day one",
+      "texto": "If you have nothing yet for E-02, start by noting who asks for each change and in what words. It is the cheapest of the sixteen, and it is what later lets you check whether what was built answers the request.",
+      "pieza": "S-registrar-intencion"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0280",
+    "CAP-0288",
+    "CAP-0295",
+    "CAP-0299"
+  ],
+  "fuentes": [
+    {
+      "texto": "Raja SP. (2025, 31 July). *AI-driven development life cycle: Reimagining software engineering*. AWS DevOps Blog.",
+      "url": "https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/",
+      "etiqueta": "aws.amazon.com"
+    }
+  ],
+  "libro": "Appendix C, page 491 (the elements are described in chapter 5) (Spanish edition).",
+  "huella": "da8a8bf8bee7faf4"
+}

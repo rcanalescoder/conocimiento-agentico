@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0240",
+  "definicion": "Instalar un programa y preparar un proyecto con él son dos pasos distintos. Si se mantienen separados, instalar la herramienta no modifica ningún repositorio, y los ficheros se añaden a uno solo cuando una persona lo elige y puede revisar lo que cambia.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Dos momentos con efectos distintos",
+      "parrafos": [
+        "Instalar una herramienta deja un programa en el equipo, útil para cualquier proyecto. Prepararla en un repositorio concreto, en cambio, añade ficheros: plantillas, carpetas de trabajo, reglas para el agente. Si ambos pasos se mezclan, la persona que solo quería probar el programa puede encontrarse con carpetas nuevas en un repositorio que no era el que tenía en mente, o con cambios suyos pendientes mezclados con los de la herramienta.",
+        "Las tres herramientas del oficio que se recorren con el juego de ladrillos (Spec Kit, Kiro y OpenSpec) separan los dos momentos. Por eso, la aplicación de desarrollo con especificaciones que se plantea como proyecto final tiene el requisito de hacer lo mismo: separar la instalación del programa de la preparación de un proyecto y no tocar ningún repositorio hasta que la persona elija uno. Cuando la persona elige un repositorio que ya existe, se conservan sus cambios previos y no se confirman como parte de la preparación."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Spec Kit en dos tiempos",
+      "parrafos": [
+        "Para usar Spec Kit con el juego de ladrillos, primero se instala la herramienta de terminal, Specify CLI, con un gestor de paquetes. Ese paso no cambia ningún repositorio. Más tarde, ya en la raíz del proyecto, se ejecuta la inicialización con la integración de Claude. Es entonces cuando aparecen en el repositorio la carpeta .specify/ con plantillas, scripts y memoria, y las skills del agente, sin tocar el código fuente de src/.",
+        "Como esa inicialización añade ficheros a un repositorio existente, el equipo revisa los cambios y los guarda en Git con un commit propio, de modo que luego se distingan de su trabajo. Si algo no convence, basta con descartarlos."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Una regla de diseño, no una garantía",
+      "parrafos": [
+        "Que una herramienta separe los dos pasos no significa que lo haga bien en todas sus órdenes. Mira el estado de Git antes y después de inicializar para ver qué ficheros ha añadido."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Guarda tu trabajo antes de inicializar nada",
+      "texto": "Confirma o aparta los cambios que tengas pendientes antes de ejecutar la preparación de un proyecto, para que lo que añada la herramienta se pueda distinguir y deshacer."
+    },
+    {
+      "titulo": "Revisa y versiona lo que añade la inicialización",
+      "texto": "Mira la lista de ficheros nuevos, lee qué hace cada carpeta y guárdalos en un commit propio. Si el repositorio es importante, prueba antes en una copia de trabajo aparte."
+    },
+    {
+      "titulo": "Pide a un agente que enseñe antes de cambiar",
+      "texto": "Si encargas a un agente comparar tu proyecto con un catálogo de reglas o de herramientas, indícale que no modifique nada y que te presente lo que podrías adoptar, para decidirlo tú."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0234",
+    "CAP-0238",
+    "CAP-0237",
+    "CAP-0226"
+  ],
+  "fuentes": [],
+  "libro": "Apéndice de requisitos, página 420."
+}

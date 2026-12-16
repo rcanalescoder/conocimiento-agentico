@@ -1,0 +1,82 @@
+{
+  "id": "CAP-0325",
+  "definicion": "Práctica de mantener los requisitos en ficheros que el equipo puede versionar, revisar y procesar, con un identificador, relaciones con las decisiones y las pruebas, y vistas que se pueden consultar. La autoridad de cada requisito depende de quién aceptó esa versión.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "Del requisito suelto a la ficha enlazada",
+      "parrafos": [
+        "En el juego de romper ladrillos, el requisito FR-002 dice que la multibola no pasa de 200 bolas. Si es solo una frase en un documento, cuesta saber de dónde viene, qué decisión la respalda, qué prueba la comprueba y si sigue vigente. Si es un fichero con unos pocos datos de cabecera, la ficha puede enlazar con su decisión de diseño y con el caso «199 bolas pasan a 200» que debe comprobarla.",
+        "Con esos enlaces, una vista puede reunir todos los requisitos y mostrar cuáles no tienen caso o cuáles dependen de una decisión que cambió. Nadie tiene que acordarse de los nombres ni de las ubicaciones de los ficheros."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Tres herramientas que lo resuelven de forma distinta",
+      "columnas": [
+        "Herramienta",
+        "Cómo guarda los requisitos"
+      ],
+      "filas": [
+        [
+          "StrictDoc",
+          "Con su propia sintaxis, SDoc, y una entrada Markdown todavía experimental"
+        ],
+        [
+          "Doorstop",
+          "En ficheros YAML por defecto, o en Markdown con una cabecera YAML"
+        ],
+        [
+          "Sphinx-Needs",
+          "Como elementos relacionados dentro de la documentación generada con Sphinx"
+        ]
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Adoptar esta práctica no obliga a instalar ninguno de esos productos. Un proyecto puede mantener su propio esquema de ficheros. Sea cual sea la herramienta, para aceptar un cambio hay que saber qué revisión se ratificó, quién puede cambiarla y qué evidencia corresponde al *commit* que se pretende integrar. Las herramientas pueden evolucionar; conviene mirar su documentación oficial antes de elegir."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Guarda cada requisito en su fichero con cabecera",
+      "texto": "La petición crea los ficheros con identificador, estado, versión, quién decide y quién ratificó, y los casos y decisiones relacionados. Hace bastante más que eso (crea carpetas del proyecto y añade reglas al fichero de contexto), así que léela entera antes de lanzarla.",
+      "pieza": "P-017"
+    },
+    {
+      "titulo": "Enlaza las decisiones y dependencias",
+      "texto": "Si un cambio depende de otra propuesta o de una decisión registrada, que el agente los enlace desde el cambio y te avise si alguno ha cambiado desde que se escribió.",
+      "pieza": "P-122"
+    },
+    {
+      "titulo": "Prueba las herramientas con un requisito",
+      "texto": "Antes de comprometerte con una, pasa a ella un requisito real, por ejemplo el tope de bolas, y comprueba si puedes consultar sus enlaces y versionarlo en Git."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0013",
+    "CAP-0302",
+    "CAP-0292",
+    "CAP-0090"
+  ],
+  "fuentes": [
+    {
+      "texto": "Doorstop (s. f.). *Item reference*.",
+      "url": "https://doorstop.readthedocs.io/en/latest/reference/item.html",
+      "etiqueta": "doorstop.readthedocs.io"
+    },
+    {
+      "texto": "StrictDoc (s. f.). *StrictDoc user guide*.",
+      "url": "https://strictdoc.readthedocs.io/en/stable/stable/docs/strictdoc_01_user_guide.sdoc.html",
+      "etiqueta": "strictdoc.readthedocs.io"
+    },
+    {
+      "texto": "Sphinx-Needs (s. f.). *Sphinx-Needs documentation*.",
+      "url": "https://sphinx-needs.readthedocs.io/en/latest/",
+      "etiqueta": "sphinx-needs.readthedocs.io"
+    }
+  ],
+  "libro": "Capítulo 17, página 324."
+}

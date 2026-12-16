@@ -1,0 +1,88 @@
+{
+  "id": "CAP-0286",
+  "definicion": "The agent's environment is the software and configuration that organise its work: the tools it can use, the state kept between steps, the permissions and the checks on the result. Designing and improving it is called *harness engineering*.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What surrounds the model",
+      "parrafos": [
+        "When an agent is asked to fix a bug, what happens depends on more than the language model. The model proposes steps, the tools return information about what happens when they run, and the environment keeps that exchange going: it applies the configured limits and decides whether the agent continues, stops or asks a person for a decision.",
+        "Taking Claude as an example, Claude is the model and Claude Code is the program that surrounds it. The program gives it tools to read and edit files or run commands, prepares its context and controls the execution. Each project adapts that program to its way of working with an instructions file (CLAUDE.md), skills (reusable procedures), hooks (commands that run when an event occurs, such as finishing an edit), subagents and MCP servers."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Fixing the ball's bounce",
+      "parrafos": [
+        "In the brick-breaking game, someone asks for the ball's bounce to be fixed. To do that, the agent needs to find the ratified version of the rule in the specification, read the code that implements it, change it in a permitted place, observe the test results and note down what remains in case the session is interrupted.",
+        "Each of those steps depends on a part of the environment: the instructions and the reading tools make it possible to reach the rule, the permissions fix where writing is allowed, running the tests returns the observation, and a file in the repository keeps the state. In Arkanoid, the permitted place may be the game code, with the already ratified tests and the deployment configuration out of reach.",
+        "If the environment applies those limits, the change reaches review contained and with a trace of what was done. If everything depends on the agent remembering an instruction, a lapse may end in a change in the wrong place."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What the program does not save for you",
+      "parrafos": [
+        "Claude Code summarises the conversation when it compacts it, lets you resume a previous session and keeps checkpoints so that file edits can be undone (files modified only through terminal commands are left out). None of that replaces the repository: the summary leaves things out and the checkpoints are tied to the session. That is why it is best to save in project files what has been decided, where to carry on from and which command to run to know whether what has been done works."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "The name. *Harness* was already used for a testing environment (SQLite documents its *Test Harness* that way). For agents there are documented uses from Anthropic in late 2025, from Mitchell Hashimoto in early 2026 and from OpenAI shortly afterwards, but it is not known who used it first."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Fix what the agent may not touch without your permission",
+      "texto": "Decide what it can edit on its own (the game code, for example) and what needs your approval (ratified tests, deployment configuration). The prompt asks the agent for this; for it to be enforced even if the agent forgets the instruction, the permissions must also be declared in the project's configuration.",
+      "pieza": "P-037"
+    },
+    {
+      "titulo": "Keep the state outside the conversation",
+      "texto": "Ask the agent to read the state and the active task at the start and, if it has to stop, to write down what was decided and what remains. For it to always update this without waiting for you to ask, add that rule to CLAUDE.md.",
+      "pieza": "P-019"
+    },
+    {
+      "titulo": "Check which instructions it really receives",
+      "texto": "Ask for a list of the instruction files that apply to the working folder, including those in parent folders and in your user settings, and point out any that clash with the repository's. It changes nothing, so you can do it today.",
+      "pieza": "P-082"
+    },
+    {
+      "titulo": "Note which environment each task was done in",
+      "texto": "When closing a task, write in the handover file the version of the tool, the model, the subagents launched and the attempts it took to get the tests green. It is useful for comparing environments when a result changes and you do not know why.",
+      "pieza": "P-095"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0290",
+    "CAP-0284",
+    "CAP-0282",
+    "CAP-0278"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic. (2025, 26 November). *Effective harnesses for long-running agents*.",
+      "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+      "etiqueta": "anthropic.com"
+    },
+    {
+      "texto": "Böckeler, B. (2026, 2 April). *Harness engineering for coding agent users*. martinfowler.com.",
+      "url": "https://martinfowler.com/articles/harness-engineering.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Hashimoto, M. (2026, 5 February). *My AI adoption journey*.",
+      "url": "https://mitchellh.com/writing/my-ai-adoption-journey",
+      "etiqueta": "mitchellh.com"
+    },
+    {
+      "texto": "Lopopolo, R. (2026, 11 February). *Harness engineering: Leveraging Codex in an agent-first world*. OpenAI.",
+      "url": "https://openai.com/index/harness-engineering/",
+      "etiqueta": "openai.com"
+    }
+  ],
+  "libro": "Chapter 10, pages 216 and 217 (Spanish edition).",
+  "huella": "7ebc8acf937a154a"
+}

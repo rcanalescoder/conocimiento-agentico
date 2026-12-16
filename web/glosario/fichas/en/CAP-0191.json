@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0191",
+  "definicion": "The agent reaches the rule and its test by following links between notes: CLAUDE.md takes it to the requirements folder, the requirement card says who ratified it, and from there the link leads to the test that checks it. This way it can locate the related files without opening the whole folder.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "A folder of notes and a short map",
+      "parrafos": [
+        "Bober proposes a folder of ordinary Markdown files, separated by topic, and a short CLAUDE.md that explains to the agent how to move through it (Bober, 2026). Markdown is a simple text format that any editor can open. What the linked route adds is that each note declares its relationships with others, for example in a header with an identifier and a list of links, so that the agent does not have to search blindly or read the entire folder.",
+        "For the route to be reliable, each note must deal with one subject that can be reviewed, linked or replaced separately. The multiball rule and the limit of 200 can go in different notes because they change separately."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "From CLAUDE.md to the test",
+      "parrafos": [
+        "On a Monday you pick up the multiball work that another session left half done. The agent sees the limit of 200 balls in the code, but does not know where it was agreed or what protects it, and it might raise it to make the screen look better. With linked notes it follows this path:",
+        "CLAUDE.md points it to the requirements folder. Card FR-002 says what maximum was approved and who ratified it. A field of that card, verified_by, says where the test that checks the rule is. The agent can follow that link and consult both the rule and its test."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "How to tell whether it works",
+      "parrafos": [
+        "Before accepting this organisation, you test it in a pilot project, asking the same question before and after linking the notes. For the limit of 200, a good answer finds FR-002 and its test, cites the review and warns that the reason is missing. You compare the time and the clarifications that were needed against the effort of maintaining the links, and citing a rule that has already been replaced counts as a failure."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Make CLAUDE.md a short map",
+      "texto": "Say where each thing is (intentions, requirements, decisions, cases) and how to follow the relationships, and ask the agent not to load the entire folder. Keep in that file too the rules the team genuinely reviews.",
+      "pieza": "P-018"
+    },
+    {
+      "titulo": "Link each change to its decisions",
+      "texto": "If a change depends on another proposal or on a decision record, link it from the proposal and ask the agent to warn you if the linked item has changed since it was written.",
+      "pieza": "P-122"
+    },
+    {
+      "titulo": "Test the route with a real question",
+      "texto": "Ask a question about your project before and after linking, and note how many files the agent opened, how long it took and whether it cited a rule that had already been replaced."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0145",
+    "CAP-0175",
+    "CAP-0013",
+    "CAP-0173"
+  ],
+  "fuentes": [
+    {
+      "texto": "Bober [@Bober_smart] (2026). *Claude Second Brain & Folder Workflow: The Complete Guide*.",
+      "url": "https://x.com/Bober_smart/status/2078784709253841039",
+      "etiqueta": "X"
+    }
+  ],
+  "libro": "Chapter 16, page 317 (Spanish edition).",
+  "huella": "39b81c9009afc56f"
+}

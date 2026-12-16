@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0061",
+  "definicion": "Un control de la integración continua puede detectar algunas pruebas omitidas añadidas sin la marca «motivo:» en la misma línea. Para impedir la integración, el control tiene que estar configurado como obligatorio.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Una excepción que deja rastro",
+      "parrafos": [
+        "Omitir una prueba (marcarla para que no se ejecute) es la forma más sencilla de que el resultado pase a verde sin arreglar nada. A veces hay una razón legítima, como una regla todavía sin acordar, pero sin una explicación escrita nadie sabrá después si la omisión es provisional o un olvido.",
+        "Un script de la integración continua puede exigir que la misma línea que omite la prueba lleve un comentario con la palabra «motivo:». Compara el texto del cambio en la carpeta de pruebas con la rama principal: si encuentra una línea añadida con `.skip(` que no contiene esa marca, falla y muestra la línea. Un segundo control del mismo script falla si se borra un fichero de pruebas que existía en la rama principal."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una prueba de rendimiento que todavía no puede exigirse",
+      "parrafos": [
+        "En el juego de romper ladrillos, la prueba de rendimiento comprueba que el dibujado de 200 bolas tarda menos de 16 ms por fotograma. Mientras la ficha de calidad no fije el escenario ni cómo se mide, el equipo decide omitirla. Con el motivo en la misma línea, el script la acepta:"
+      ],
+      "codigo": "it.skip(\"mantiene 16 ms por fotograma con 200 bolas\", () => { // ==motivo:== escenario sin acordar en la ficha de calidad",
+      "despues": [
+        "Si alguien omite otra prueba sin escribir el motivo, o la escribe pero sin la marca, el script rechaza el cambio. Lo que no puede hacer es juzgar si el motivo es bueno: eso lo lee quien revisa la propuesta de cambio."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "El script solo actúa si está en la integración continua y la rama principal exige su resultado. Además, el agente tiene que conocer la convención antes de que se la exijan: debe estar en la guía de pruebas y en el fichero de instrucciones del proyecto."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide la lista de pruebas omitidas con su motivo",
+      "texto": "Pide al agente que revise las pruebas con la guía y la regla correspondiente, y que señale las que estén omitidas, tengan aserciones vacías o usen valores copiados del código. Después decide cuáles deben reactivarse.",
+      "pieza": "P-008"
+    },
+    {
+      "titulo": "Escribe la convención en la guía de pruebas",
+      "texto": "Añade a la guía de pruebas y al fichero de instrucciones la regla de que toda prueba omitida lleva «motivo:» en su línea. Así el agente la conoce antes de que el script la aplique."
+    },
+    {
+      "titulo": "Automatiza el control en la integración continua",
+      "texto": "Pide un script que falle si se añade una prueba omitida sin motivo o se borra un fichero de pruebas, y revisa tú su funcionamiento. Después hay que activar en el repositorio que esa comprobación sea obligatoria para integrar."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0071",
+    "CAP-0079",
+    "CAP-0116"
+  ],
+  "fuentes": [],
+  "libro": "Apéndice C, páginas 477 y 483."
+}

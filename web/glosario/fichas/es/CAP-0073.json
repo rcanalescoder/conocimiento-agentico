@@ -1,0 +1,73 @@
+{
+  "id": "CAP-0073",
+  "definicion": "Una prueba intermitente es la que unas veces pasa y otras falla sin que cambie el código. El equipo de OpenAI contó que toleraba algunas de ellas, pero esa tolerancia depende de su ritmo de trabajo y no debe copiarse sin decidirlo.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Una decisión que se explica por su contexto",
+      "parrafos": [
+        "Al contar cómo construyeron con agentes un producto de alrededor de un millón de líneas, el equipo de OpenAI explicó que usaban pocas verjas bloqueantes en la integración y que trataban con más tolerancia algunos fallos intermitentes. Integraban muchos cambios cada día, y con ese volumen un bloqueo por un fallo que desaparece al repetir la prueba frena a todo el equipo. Sus autores sitúan expresamente la decisión en ese ritmo.",
+        "Esa práctica es una respuesta a una situación concreta, y el criterio que se saca de ella es el contrario a la copia automática. Si el proyecto tiene menos cambios, o reglas que no admiten error, importar la tolerancia supone aceptar un riesgo sin haberlo decidido."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Dos situaciones distintas",
+      "columnas": [
+        "",
+        "Muchos cambios al día",
+        "Proyecto pequeño con reglas estrictas"
+      ],
+      "filas": [
+        [
+          "Qué cuesta un bloqueo falso",
+          "Frena a todo el equipo, porque se acumulan cambios esperando.",
+          "Retrasa un cambio concreto, que alguien puede investigar."
+        ],
+        [
+          "Qué cuesta dejar pasar un fallo real",
+          "Es un riesgo que el equipo asume de forma expresa.",
+          "Puede romper una regla que no admite error, como el tope de 200 bolas."
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una prueba que a veces falla en el juego",
+      "parrafos": [
+        "En el juego de romper ladrillos, la prueba del tope de 200 bolas falla de vez en cuando sobre el mismo commit. En un equipo con mucho volumen, repetir hasta que salga en verde podría ser razonable. Para esta regla no lo es: un verde repetido puede ocultar un fallo real del tope.",
+        "El equipo decide por escrito qué asume. Las pruebas de la regla del tope siguen siendo bloqueantes. Para encontrar la causa fija las versiones y la semilla de todo lo aleatorio, y si el resultado sigue siendo distinto marca la prueba como inestable y conserva todos los resultados del diagnóstico."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe qué riesgo aceptas y en qué rutas",
+      "texto": "Redacta qué riesgo aceptas ante pruebas intermitentes y en qué rutas exiges controles estrictos. La petición también crea una política de integración, añade una comprobación de la CI sobre el commit candidato y te indica qué protección de rama activar.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Marca la inestable y no repitas hasta el verde",
+      "texto": "Pide al agente que fije versiones y semillas y, si una prueba da resultados distintos sobre el mismo commit, que la marque como inestable y te avise. Puede repetir para diagnosticar, pero conservando todos los resultados.",
+      "pieza": "P-075"
+    },
+    {
+      "titulo": "Decide qué reglas no admiten excepción",
+      "texto": "Lista las reglas cuyo fallo no puedes permitirte, como el tope de 200 bolas, y exige que sus pruebas bloqueen la integración. Para que bloqueen hay que configurar la integración continua y proteger la rama."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0115",
+    "CAP-0116",
+    "CAP-0286",
+    "CAP-0315"
+  ],
+  "fuentes": [
+    {
+      "texto": "Lopopolo, R. (2026, 11 de febrero). *Harness engineering: Leveraging Codex in an agent-first world*. OpenAI.",
+      "url": "https://openai.com/index/harness-engineering/",
+      "etiqueta": "openai.com"
+    }
+  ],
+  "libro": "Capítulo 10, página 220."
+}

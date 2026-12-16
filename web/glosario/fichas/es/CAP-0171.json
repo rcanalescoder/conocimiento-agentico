@@ -1,0 +1,67 @@
+{
+  "id": "CAP-0171",
+  "definicion": "Un agente trabaja en bucle: lee, edita, ejecuta y vuelve a empezar hasta dar la tarea por terminada. Los topes de turnos y de coste de ese bucle los aplica el programa que lo ejecuta, no el modelo, y por eso se fijan al lanzar la tarea.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Quién pone el freno",
+      "parrafos": [
+        "En cada vuelta del bucle el agente decide qué paso da: abrir un fichero, cambiar una línea, lanzar las pruebas. Esa decisión la toma el modelo, pero el contador de vueltas y el del gasto los lleva el programa que ejecuta el bucle, que en Claude Code se llama runtime. Si dejáramos el freno en manos del modelo, dependería de que él mismo decidiera parar; con el tope en el programa, la ejecución se detiene aunque el modelo quisiera seguir.",
+        "Un turno es una de esas vueltas. El coste se mide en dinero estimado de uso de la interfaz de programación (la API), y esa estimación no coincide con la cuota semanal de una suscripción, que es la que enseña la orden /usage. Conviene no confundir los dos números: uno acota una ejecución concreta y la otra marca cuánto te queda para el resto de la semana."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un arreglo de la multibola sin nadie delante",
+      "parrafos": [
+        "En el juego de romper ladrillos hay que corregir que, con 199 bolas en juego, el ladrillo x3 haga superar el tope de 200. Quieres lanzar el arreglo por la noche, sin sesión abierta, y que el agente no pueda gastar sin medida si se atasca con una prueba que no pasa.",
+        "Para esa ejecución no interactiva se indican los dos límites al lanzarla. N y X son los valores que elijas tú para esa tarea:"
+      ],
+      "codigo": "claude -p \"Corrige la regla del tope de 200 bolas\" \\\n  --max-turns ==N== --max-budget-usd ==X==",
+      "despues": [
+        "Si el agente alcanza uno de los dos límites, la ejecución se corta. Eso no significa que haya fallado ni que haya terminado, así que por la mañana toca comparar lo hecho con el encargo entero: qué cambios están, qué pruebas pasan y qué falta."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Un límite no define el éxito. Pararse a tiempo evita un gasto sin control, pero no dice si la tarea está bien hecha. Los nombres y el funcionamiento exacto de las opciones pueden cambiar, así que comprueba la documentación oficial de tu versión antes de apoyarte en ellos."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pon un tope de turnos y de coste a cada ejecución sin vigilancia",
+      "texto": "Si lanzas el agente en modo no interactivo, indica siempre los dos límites en la propia orden. Elige valores que correspondan al tamaño de la tarea y ajústalos después de ver cuántas vueltas necesitó una similar."
+    },
+    {
+      "titulo": "Estima el gasto antes de una tarea grande",
+      "texto": "Pide al agente una estimación de llamadas y subagentes y compárala con lo que muestre /usage. Es una orientación, porque la relación entre los tokens y los límites del plan no está documentada con detalle. La petición indica al agente que espere tu visto bueno antes de empezar.",
+      "pieza": "P-088"
+    },
+    {
+      "titulo": "Revisa lo que quedó hecho cuando salte el límite",
+      "texto": "Al cortarse, la tarea puede estar a medias. Pide la lista de tareas abiertas y contrasta lo entregado con lo que pediste antes de lanzar otra ejecución con más margen.",
+      "pieza": "P-041"
+    },
+    {
+      "titulo": "Limita los subagentes en paralelo",
+      "texto": "Cada subagente gasta de la misma cuota que la sesión principal. Exige que te cuente para qué lo necesita y no permitas más de dos a la vez sin consultarte. Esta petición pide además que los subagentes devuelvan resultados breves.",
+      "pieza": "P-085"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0199",
+    "CAP-0150",
+    "CAP-0182",
+    "CAP-0156"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic (2026). *Building agents: When to fold subagents into your main agent loop*.",
+      "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "etiqueta": "claude.com"
+    }
+  ],
+  "libro": "Capítulo 10, página 230."
+}

@@ -1,0 +1,87 @@
+{
+  "id": "CAP-0255",
+  "definicion": "OpenRouter permite acceder desde una misma cuenta a modelos de distintas empresas. Al conectarlo con Claude Code, puedes probar esos modelos sin cambiar el programa que usas para trabajar en tu proyecto.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué cambia y qué no",
+      "parrafos": [
+        "Claude Code envía sus peticiones a una dirección que se puede cambiar en su fichero de ajustes. Si esa dirección apunta a OpenRouter, el servicio recibe cada llamada y la reenvía a la empresa que sirve el modelo elegido (OpenAI, Google, DeepSeek o la propia Anthropic, entre otras). El programa y el proyecto siguen en tu equipo, pero el modelo se ejecuta fuera, de modo que el código viaja a OpenRouter y a esa empresa.",
+        "La suscripción de Anthropic no cuenta por esta ruta: las llamadas se pagan con el saldo de la cuenta de OpenRouter. Conviene compararla con las otras dos formas de salir del proveedor habitual:"
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Dónde se ejecuta el modelo",
+      "columnas": [
+        "Opción",
+        "Dónde corre el modelo",
+        "Quién ve el código"
+      ],
+      "filas": [
+        [
+          "Ollama o LM Studio",
+          "En tu propio equipo, con modelos abiertos",
+          "En principio nadie más, salvo que uses modelos de sus servidores en la nube o el agente consulte Internet"
+        ],
+        [
+          "OpenRouter",
+          "En la empresa que sirve el modelo elegido",
+          "OpenRouter y esa empresa"
+        ],
+        [
+          "Pasarela propia",
+          "En los proveedores que decida tu organización",
+          "Tu servidor y los proveedores a los que reenvíe"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Probar el mismo encargo con un modelo de otra empresa",
+      "parrafos": [
+        "Un equipo quiere saber si podría seguir trabajando con la regla de la multibola (las bolas se triplican sin pasar de 200) cuando su proveedor habitual no esté disponible. Crea una cuenta en OpenRouter, le pone un límite de gasto a la clave y la guarda en el fichero de ajustes locales de Claude Code, que se mantiene fuera de Git porque lleva la clave dentro.",
+        "En ese fichero cambia la dirección de Anthropic por la de OpenRouter, deja vacía la clave de Anthropic y escribe el identificador del modelo elegido, con la forma proveedor/modelo, en cada categoría con la que Claude Code pide un modelo, incluida la de los subagentes. Con /status comprueba qué ruta se está usando y después pide el encargo completo, con lectura, edición y ejecución de pruebas.",
+        "Si dejó alguna categoría sin cambiar, parte del trabajo podría seguir usando un modelo de Anthropic sin que se notara en la conversación. Una pregunta en el chat no sirve como prueba, porque un modelo puede contestar bien y fallar al llamar a las herramientas."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Otros modelos, otro riesgo",
+      "parrafos": [
+        "Claude Code está pensado para los modelos de Anthropic, y OpenRouter solo garantiza esa integración con el proveedor directo de Anthropic. Con otros modelos pueden fallar las llamadas a herramientas, el cálculo del contexto restante o el aprovechamiento de la caché, y solo un ensayo con tu configuración lo dice."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Comprueba qué modelo atiende cada parte",
+      "texto": "Antes de empezar, pide al agente que lea la configuración y te diga qué modelo usa la sesión principal, cuál los subagentes y cuál las tareas de fondo, y que te avise si alguno sigue siendo de Anthropic sin que lo hayas pedido.",
+      "pieza": "P-097"
+    },
+    {
+      "titulo": "Estima el gasto antes de una tarea grande",
+      "texto": "Como las llamadas se pagan con saldo, pide una estimación de llamadas y subagentes y espera tu visto bueno. La petición da una orientación, no la cifra exacta de la cuota, así que pon también el límite de gasto en la clave.",
+      "pieza": "P-088"
+    },
+    {
+      "titulo": "Repite el encargo con el otro modelo",
+      "texto": "Reconstruye el entorno desde el repositorio, parte del mismo commit anterior al cambio y repite el encargo al menos dos veces en el entorno habitual y otras dos con el modelo alternativo. Pasa los mismos verificadores y anota los datos que pide la petición para cada entorno.",
+      "pieza": "P-099"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0247",
+    "CAP-0256",
+    "CAP-0218",
+    "CAP-0258"
+  ],
+  "fuentes": [
+    {
+      "texto": "OpenRouter. (s. f.). *Claude Code integration*.",
+      "url": "https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration",
+      "etiqueta": "openrouter.ai"
+    }
+  ],
+  "libro": "Capítulo 15, página 304."
+}

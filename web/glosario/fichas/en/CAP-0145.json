@@ -1,0 +1,73 @@
+{
+  "id": "CAP-0145",
+  "definicion": "CLAUDE.md is the file the agent reads at the start of every session. Used as a map, it contains the rules that always apply and says where everything is; long procedures and the rules for a particular area live in other files, linked from it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it contains and what it does not",
+      "parrafos": [
+        "Everything written in CLAUDE.md is loaded in every session, whether it is needed or not. If the requirements or the testing guide are copied into it, they are paid for in every task, including those that do not need them, and the file grows until nobody reads all of it. As a map, it does the opposite: it describes the product in a few lines, lists the folders with one sentence each and gives a few rules that apply to any task. The detail is kept elsewhere and the agent opens it when it needs it.",
+        "The split has three levels. General rules go in CLAUDE.md. A rule that affects only the tests folder goes in a rules file with that scope, and a long procedure, such as preparing the table of edge cases, goes in a skill. With that criterion, CLAUDE.md stays short and every piece has a place."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The map of an Arkanoid clone",
+      "parrafos": [
+        "In the brick-breaking game project, the file starts with a line of description and the technology, and continues with a “where everything is” list:"
+      ],
+      "codigo": "# Project: Arkanoid\nBrowser clone (HTML5 Canvas and JavaScript).\n\nWhere everything is:\n- docs/constitution.md: principles every plan must respect\n- docs/glossary.md: domain terms; use those names\n- specs/: current requirements; they take precedence over the code\n- tests/: ratified tests; not edited without approval\n- adr/: architecture decisions\n\nGeneral rules:\n- ==Read the specification before changing a behaviour==",
+      "despues": [
+        "A colleague who joins finds, in the same map the agent consults, where the project's principles are. And when someone asks the agent not to use a function of more than forty lines, the sentence in CLAUDE.md explains the criterion, but the one that enforces it is the linter (the program that checks code without running it) or continuous integration, because the agent can skip an instruction."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Which file the session actually loads",
+      "parrafos": [
+        "Claude Code also reads the CLAUDE.md files in the folders above. Before taking the file as good, it is worth checking with the /memory command which ones are loaded, leaving out those that do not belong to the project, and looking with /context at how much room it takes up in the context. The details of these commands and settings may change, so consult the official documentation."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write a short map and link to the long material",
+      "texto": "Ask the agent to describe the product in a few lines, say where the code, the tests and the specification are, and leave each long procedure in a separate file that it points to. If a change you ask for alters these rules, it should ask you before updating them. The prompt also asks for start and stop scripts to be prepared when they are needed.",
+      "pieza": "P-018"
+    },
+    {
+      "titulo": "Separate the rules by scope",
+      "texto": "Move to files of their own the rules that apply only in one area, such as those for the tests, so that they are loaded when those paths are touched. Ask the agent to tell you, when it finishes, which rules files it took into account.",
+      "pieza": "P-111"
+    },
+    {
+      "titulo": "Remove what the repository does not back up",
+      "texto": "Go through each instruction in CLAUDE.md and check whether there is a file that supports it: a specification, a decision or a test. For those with no backing, ask for a proposal on where to keep them.",
+      "pieza": "P-098"
+    },
+    {
+      "titulo": "Put a control where the rule allows no failure",
+      "texto": "If a rule must always be met, leave the sentence in CLAUDE.md and add the control: a linter, a hook or a check in continuous integration. Those controls act only if they are configured."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0153",
+    "CAP-0165",
+    "CAP-0137",
+    "CAP-0261"
+  ],
+  "fuentes": [
+    {
+      "texto": "Lopopolo, R. (2026). *Harness engineering: Leveraging Codex in an agent-first world*. OpenAI.",
+      "url": "https://openai.com/index/harness-engineering/",
+      "etiqueta": "openai.com"
+    },
+    {
+      "texto": "Gloaguen, T. et al. (2026). *Evaluating AGENTS.md: Are repository-level context files helpful for coding agents?* [Preprint].",
+      "url": "https://arxiv.org/abs/2602.11988",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Chapters 2, 9, 10 and 17 and appendix C, pages 30, 31, 39, 194, 199, 200, 202, 245, 329, 448 and 449 (Spanish edition).",
+  "huella": "912e1dd7b20c6c8a"
+}

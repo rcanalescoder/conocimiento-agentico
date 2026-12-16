@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0226",
+  "definicion": "A separate working copy, which Git calls a worktree, is an independent folder with its own branch that shares the same repository. It lets several agents edit at the same time without stepping on each other's files.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "A place to work without disturbing anyone",
+      "parrafos": [
+        "When several agents work in parallel, each one needs its own branch and its own working copy. If they all edited the same folder, an agent would find, halfway through its task, files that another had changed. With one worktree per agent, the changes stay isolated and are brought together afterwards, at integration, where conflicts are resolved.",
+        "Isolation prevents interference while editing, but it does not tell you whether the result works. That is why, when each branch wants to enter the main one, its changes are tested as a candidate. Nor does it make parallel work free: each subagent starts with its own context and draws on the same quota as the main session."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Two agents, two branches",
+      "parrafos": [
+        "In an online shop, one agent implements the basket discount calculation and another the sending of the invoice by email. Each works on its own branch and in its own separate folder, and neither sees the other's half-finished files.",
+        "When the first finishes, it presents its proposal and, after passing the checks, it goes into the main branch. The second updates its branch with that change and tests again. If both touched the same lines, someone resolves the conflict before merging, and the resolution is also reviewed and tested."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Limit how many agents run at once",
+      "texto": "Each parallel agent uses up quota and can generate conflicts. Ask for each one to be justified and for no more than two to be launched without your permission.",
+      "pieza": "P-085"
+    },
+    {
+      "titulo": "Require the same gate on every branch",
+      "texto": "A single command must accept each change, whichever branch it is on, and CI has to run it on every pull request.",
+      "pieza": "P-043"
+    },
+    {
+      "titulo": "Split the work into small, independent changes",
+      "texto": "If two tasks need to modify the same module, it is safer to do them one after the other."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0225",
+    "CAP-0176",
+    "CAP-0182",
+    "CAP-0097"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 6, page 146 (Spanish edition).",
+  "huella": "c014f409d27bcb8f"
+}

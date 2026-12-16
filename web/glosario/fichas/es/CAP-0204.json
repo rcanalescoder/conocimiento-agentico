@@ -1,0 +1,86 @@
+{
+  "id": "CAP-0204",
+  "definicion": "Es la forma de conservar las decisiones, patrones y pruebas difíciles de cada proyecto identificados y enlazados, de modo que se puedan recuperar y reutilizar sin juntar todos los proyectos en un repositorio.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Del conocimiento disperso al enlazado",
+      "parrafos": [
+        "En proyectos distintos pueden repetirse problemas y decisiones. Con la experiencia descubre que ciertas decisiones reaparecen: seguridad, estructura cliente-servidor, bibliotecas, idioma del código, documentación o forma de revisar. Ese conocimiento casi nunca está en un solo sitio: queda repartido entre la memoria de las personas, cientos de documentos, varios proyectos y el historial de Git. En un proyecto con agentes se acumula además en conversaciones, especificaciones, incidencias, ADR, pruebas y código.",
+        "Si esas piezas no tienen identidad ni relaciones explícitas, cada sesión tiene que rehacer el mapa del sistema. Enlazarlas consiste en guardar cada aprendizaje en un lugar identificable, con lo necesario para recuperarlo y reutilizarlo."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Niveles de conocimiento que se conservan",
+      "columnas": [
+        "Nivel",
+        "Ejemplo",
+        "Para qué sirve al reutilizar"
+      ],
+      "filas": [
+        [
+          "Material concreto",
+          "Archivos de estilos, componentes, código, documentos y pruebas en una versión identificada",
+          "Recuperar la pieza exacta; la ficha no sustituye al archivo que describe"
+        ],
+        [
+          "Decisión de un proyecto",
+          "Arquitectura elegida, problema que resolvía, alternativas y límites",
+          "Comprobar si la decisión sigue encajando en el proyecto receptor"
+        ],
+        [
+          "Aprendizaje o procedimiento",
+          "Cómo revisar una excepción de requisitos o mantener un criterio visual",
+          "Adaptar una forma de trabajar conservando contexto y procedencia"
+        ],
+        [
+          "Catálogo y relaciones",
+          "Proyectos, ubicaciones, fichas, decisiones y recursos que contienen",
+          "Localizar candidatos sin leer todos los repositorios en cada petición"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El mismo identificador en dos proyectos",
+      "parrafos": [
+        "Un equipo quiere aprovechar en una aplicación de seguros cómo un proyecto bancario definió sus requisitos. En los dos repositorios hay un FR-001, pero designan reglas distintas. Para no confundirlos, cada elemento se identifica también por su proyecto.",
+        "La ficha del aprendizaje explica la pieza y señala dónde encontrarla: el código, las imágenes y la evidencia se quedan donde están. El catálogo reúne esas referencias y la revisión conocida de cada una. Con eso, el agente llega a la decisión y a su motivo sin abrir los dos repositorios enteros, y una persona decide qué se adapta."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Qué hay que probar antes de fiarse",
+      "parrafos": [
+        "Antes de dar por buena esta organización se prueba en un proyecto piloto, haciendo las mismas preguntas antes y después de enlazar las notas. Cuando hay cientos de notas, además, una búsqueda por palabras puede no encontrar lo que otro equipo escribió con otras, y hay que abrir el resultado para comprobar que habla de lo mismo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Apunta cada decisión o hallazgo con lo que cambia",
+      "texto": "Registra el defecto, el límite o la decisión no prevista con su efecto en la especificación, el código o una regla, y qué debería ser un script o una regla en vez de repetirse en la conversación.",
+      "pieza": "P-042"
+    },
+    {
+      "titulo": "Registra las decisiones con sus alternativas",
+      "texto": "Escribe un ADR cuando una propuesta contradiga una decisión o añada una pieza nueva, y léelos antes de cambiar el diseño.",
+      "pieza": "P-031"
+    },
+    {
+      "titulo": "Enlaza lo que depende de otra decisión",
+      "texto": "Pide que el cambio enlace las propuestas y los ADR de los que depende y que avise si alguno ha cambiado desde que se escribió.",
+      "pieza": "P-122",
+      "aparte": "La petición se refiere a proposal.md, un fichero de OpenSpec; adáptala al nombre que use tu proyecto."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0130",
+    "CAP-0197",
+    "CAP-0345",
+    "CAP-0331"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 16, 18 y 21 y apéndices A y C, páginas 313, 315, 316, 317, 332, 334, 358, 383, 390, 450 y 452."
+}

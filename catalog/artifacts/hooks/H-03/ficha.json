@@ -8,27 +8,34 @@
     "en": "Check after editing"
   },
   "descripcion": {
-    "es": "Después de cada edición da formato y comprueba el fichero tocado, para que el error aparezca en el momento y no al final.",
-    "en": "After each edit, formats and checks the file that changed, so errors appear at once and not at the end."
+    "es": "Después de editar código, le da formato, lo revisa y pasa las pruebas del proyecto, para que el fallo aparezca en el momento y no al final. Viene preparado para JavaScript y TypeScript, y no ve lo que se cambia desde la terminal. El formato y la revisión solo se hacen si el proyecto ya tiene Prettier y ESLint.",
+    "en": "After code is edited, formats it, checks it and runs the project tests, so that failures appear at once and not at the end. It comes set up for JavaScript and TypeScript, and does not see what is changed from the terminal. Formatting and checking only happen if the project already has Prettier and ESLint."
   },
-  "version": "1.0",
-  "huella": "sha256:f82fae9358e00a8fea52d51348051017e349c23743fdbd70a0362f90c59b1b4f",
+  "version": "2.0",
+  "huella": "sha256:d3299d0d27175125eb5cb1a53da17f86e216628a612500d20072a207440c53ec",
   "archivo": "configuracion.json",
-  "versionAnterior": null,
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:f82fae9358e00a8fea52d51348051017e349c23743fdbd70a0362f90c59b1b4f"
+  },
   "hook": {
     "evento": "PostToolUse",
     "matcher": "Edit|Write",
-    "orden": ".claude/hooks/tras-editar.sh"
+    "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/tras-editar.mjs\"",
+    "programa": {
+      "fichero": "tras-editar.mjs",
+      "huella": "sha256:9d90083050912044d3512760dceb3fd90874424479c0a7607cbb71c67a8ef8eb"
+    }
   },
-  "incompleto": true,
+  "incompleto": false,
   "capacidades": [],
   "capacidadesPropuestas": [
     "CAP-0077",
     "CAP-0169"
   ],
   "aplicabilidad": {
-    "es": "Sin restricciones conocidas",
-    "en": "No known restrictions"
+    "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
+    "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
   },
   "relaciones": [],
   "procedencia": {

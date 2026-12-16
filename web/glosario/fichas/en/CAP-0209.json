@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0209",
+  "definicion": "These are two options of Claude Code's non-interactive command (`claude -p`): `--max-turns` limits how many turns, that is, how many rounds of the agent's loop, a run can chain together, and `--max-budget-usd` sets a spending cap calculated as an estimate of the API cost.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What they limit and what they do not",
+      "parrafos": [
+        "When someone works with the agent in a conversation, that person decides whether to carry on. In a non-interactive run, by contrast, a program or a script launches the brief and nobody is watching while it proceeds. If the agent gets stuck, it can go round in circles for a long time and spend along the way. The two options put a ceiling on that: one by number of turns and the other by estimated amount.",
+        "Neither says whether the work went well. Reaching the limit only means that the run has stopped, not that the brief is finished or that what was done up to that point is correct. Nor should the amount be confused with the plan's weekly quota, which you consult with `/usage`: the budget cap is an estimate of the API cost and is not equivalent to that quota."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A night-time brief with a cap",
+      "parrafos": [
+        "A team has a list of failing tests after updating a library and decides to leave the agent trying to fix them overnight, with a script that launches `claude -p` with a maximum number of turns and a maximum budget. Nobody is in front of it.",
+        "The next morning, the run has stopped because it reached one of the two limits. The first thing the team does is review what had been completed and what was still missing with respect to the brief, and not accept the changes just because the process has finished. Some tests may be fixed and others not, or one may have been “fixed” by touching what it should not have; this is checked by reviewing the changes and running the tests."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "The budget and the expected result have to be declared separately: the limit bounds the spending, but does not replace the closing condition. The specific options and their behaviour may change between versions, so it is best to look them up in the official Claude Code documentation."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Estimate the spend before launching a big task",
+      "texto": "Ask the agent to calculate how many calls and subagents it will need and compare that with what `/usage` shows. With that guide you decide the value of the limits instead of putting in the first one that occurs to you. The agent does not know your exact quota, so what it gives you is an approximation.",
+      "pieza": "P-088"
+    },
+    {
+      "titulo": "Review point by point what was done when the limit was reached",
+      "texto": "When the run stops, compare what was delivered with what you asked for: what is done, what is missing and what could not be checked. If what remains pending still has no owner, note it as a task or postpone it with a reason.",
+      "pieza": "P-041"
+    },
+    {
+      "titulo": "Do not launch several agents at once without knowing what they spend",
+      "texto": "If the brief is split among subagents, their calls also consume resources and can increase the spend. Limit how many can run in parallel and ask them to return short results.",
+      "pieza": "P-085"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0273",
+    "CAP-0199",
+    "CAP-0171",
+    "CAP-0251"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 10, page 239 (Spanish edition).",
+  "huella": "5be3e6986c93946c"
+}

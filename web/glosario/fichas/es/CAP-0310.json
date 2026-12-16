@@ -1,0 +1,64 @@
+{
+  "id": "CAP-0310",
+  "definicion": "Variante extrema del método en la que la especificación, y no el código, es lo que se edita: para cambiar el sistema se modifica la fuente y se reconstruye la salida. Si alguien toca el código a mano, la siguiente reconstrucción lo sobrescribe o lo delata.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué cambia respecto a mantener código y especificación",
+      "parrafos": [
+        "En la especificación anclada se editan las dos cosas y manda la especificación cuando discrepan. En la especificación como fuente (*spec-as-source*, en la clasificación de Böckeler) la salida deja de editarse: para cambiar el sistema se toca la especificación o los artefactos que sirven de fuente y se reconstruye. Para que funcione, la reconstrucción tiene que partir de las fuentes y del proceso autorizados. Aun así, que la salida coincida con la regenerada no demuestra que el código conserve todo el significado de la especificación."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Dos formas de producir la salida",
+      "parrafos": [
+        "Un generador tradicional transforma una fuente estructurada con reglas fijas y, con la misma entrada, devuelve el mismo código, como un compilador. Un agente parte de un paquete versionado más amplio (la especificación en lenguaje natural, los casos, los contratos, las decisiones, las pruebas, las políticas y el contexto permitido) y puede devolver un código distinto en cada ejecución. A lo primero corresponde la fuente por reglas, que tiene su propia ficha, y a lo segundo la regeneración gobernada por especificaciones. Pueden convivir en el mismo repositorio, cada una en las capas que le interesan."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Cuándo un módulo da el paso",
+      "parrafos": [
+        "En el juego de romper ladrillos, el módulo de puntuación está acotado, sus reglas son estables y nadie necesita ajustarlo a mano. El equipo identifica qué ficheros salen de la especificación, comprueba que puede reconstruirlos de forma repetible, detecta cualquier edición manual y mantiene pruebas que protejan lo que se observa desde fuera. A partir de ahí, quien quiera cambiar un detalle de puntos tiene que pasar por la especificación.",
+        "En cambio, lo que ocurre cuando cae la última bola se queda en la especificación anclada, porque sus transiciones y casos límite no están descritos en la notación elegida."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "El autor del libro considera la especificación como fuente en su sentido completo un objetivo que perseguir, pero irrealizable hoy en proyectos reales: cada regeneración consume tokens, tiempo de cómputo y atención de quien revisa, y los agentes no siempre hacen exactamente lo que se les pide. Por eso propone aplicarla por módulos y con reglas fijas, no a todo el sistema."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pasa a este régimen módulo a módulo",
+      "texto": "Elige un módulo acotado y comprueba tres cosas: que sabes qué ficheros salen de la especificación, que puedes reconstruirlos igual en un entorno limpio y que tienes pruebas del comportamiento visible. Si falta alguna, el módulo sigue siendo anclado."
+    },
+    {
+      "titulo": "Prohíbe editar a mano lo generado",
+      "texto": "Pide al agente que no toque los ficheros generados y que proponga cualquier cambio en la fuente o en el generador. Como es solo una instrucción, conviene que la integración continua reconstruya la salida y falle si difiere de la guardada.",
+      "pieza": "P-133"
+    },
+    {
+      "titulo": "Compara la reconstrucción con lo guardado",
+      "texto": "Cuando cambie la fuente o el generador, regenera en una carpeta temporal y lista qué ficheros difieren de los del repositorio antes de aplicar nada. La skill también te deja decidir si el cambio va al modelo, al generador o se descarta.",
+      "pieza": "S-regenerar"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0309",
+    "CAP-0314",
+    "CAP-0313",
+    "CAP-0128"
+  ],
+  "fuentes": [
+    {
+      "texto": "Böckeler, B. (2025). *Understanding spec-driven development: Kiro, spec-kit, and Tessl*.",
+      "url": "https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html",
+      "etiqueta": "martinfowler.com"
+    }
+  ],
+  "libro": "Capítulo 5, página 132, y capítulo 7, página 174."
+}

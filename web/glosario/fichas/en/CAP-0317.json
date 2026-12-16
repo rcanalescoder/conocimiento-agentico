@@ -1,0 +1,63 @@
+{
+  "id": "CAP-0317",
+  "definicion": "A warning about what a code generator produces: repetitive structure, such as entities, services and management screens, and not the logic specific to a product, such as the multiball rule. That part has to be programmed and tested separately.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "A generator that does not know what a multiball is",
+      "parrafos": [
+        "Structura is a web editor for domain models. You draw the classes, the typed properties, their constraints (a maximum size, a minimum value) and the associations, and a program without artificial intelligence generates a service or some screens. For a management system with many similar entities, that saves a lot of work.",
+        "For the brick-breaking game it is not as useful. The rule that each ball becomes three without going past 200 does not fit in that model, so it would have to be programmed and tested by hand. The generator can write the ball class and its attributes, but not what happens when the special brick is broken."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What split is normal",
+      "parrafos": [
+        "ZenWave SDK, the generator from another proposal, produces around 80% of the structure and leaves the remaining 20% of business logic to the agent, according to its authors' description, and only for one specific stack (Spring Boot with Java and Kotlin). On other stacks the method still works, but the agent writes all the code. The exact proportion depends on the product and the tool, and it is worth checking it in the current documentation."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Before adopting a generator, check with your real case which part is left out. The part that is left out is the one that tests and reviews have to cover most carefully, because nobody has generated it repeatably."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Find out what fits before generating",
+      "texto": "Ask the agent to separate the data and constraints that the model expresses from the behaviour that will have to be written and tested apart, including the calculation and the order of the rules.",
+      "pieza": "P-131"
+    },
+    {
+      "titulo": "Propose the model with the rule left out",
+      "texto": "If the project has a generator and the change adds or modifies entities, the skill proposes the model and points out which part of the feature is left to be programmed. It also validates the model and waits for a person's approval before generating.",
+      "pieza": "S-modelo-dominio"
+    },
+    {
+      "titulo": "Test the part the generator does not cover",
+      "texto": "For the specific logic, write edge cases and properties with values taken from the rule, not from the code. It is the part where a failure will not be caught by any validation of the model."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0308",
+    "CAP-0318",
+    "CAP-0314",
+    "CAP-0024"
+  ],
+  "fuentes": [
+    {
+      "texto": "Metadev (2026). *Structura: Metadev's new tool for modern domain modeling*.",
+      "url": "https://metadev.pro/resources/media/2026-01-20-the-origin-structura/",
+      "etiqueta": "metadev.pro"
+    },
+    {
+      "texto": "Structura (n.d.). *Documentation*.",
+      "url": "https://structura.tools/docs",
+      "etiqueta": "structura.tools"
+    }
+  ],
+  "libro": "Chapter 14, page 299 (Spanish edition).",
+  "huella": "75de5cee8ec43164"
+}

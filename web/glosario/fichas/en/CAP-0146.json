@@ -1,0 +1,61 @@
+{
+  "id": "CAP-0146",
+  "definicion": "An artefact chain is the sequence of documents saved in the repository in which each one comes from the previous one and feeds the next: first what is wanted is written down, then how it will be done and finally which tasks have to be carried out.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "One document per decision",
+      "parrafos": [
+        "When a feature is asked of an agent in a single sentence, it decides on its own what has to be met, how it is built and in which order the work is done, all mixed together and at once in its context. An artefact chain separates those decisions into different documents, each with its own moment and its own reader. They can be reviewed one by one, they are kept alongside the code and Git preserves their history, so you can see who changed a rule, when and with which implementation.",
+        "GitHub Spec Kit, a specification tool, works this way. Its basic sequence runs from the constitution (the project's principles) to the specification, the plan and the tasks, and then to the implementation. Each command reads what the previous one left: the plan is prepared from the specification and consults the constitution, and the tasks break the plan down. Other tools organise their artefacts differently, and what matters is that each document is the input of the next step and not a separate text."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A discount in the basket",
+      "parrafos": [
+        "An online shop wants the third unit of the same product to be half price. The behaviour is written in the specification (spec.md): when it applies, to which unit and what happens if the customer removes one from the basket. Whoever reads it can find missing rules before they exist in code.",
+        "The plan (plan.md) translates that into a solution: which module calculates the price and how it will be checked. The tasks (tasks.md) split it into small units, each concrete enough to be implemented and tested. A read-only check that compares the three documents can detect that the rule about removing a unit has no task, and report it without touching anything.",
+        "If someone edits spec.md later and nobody updates plan.md and tasks.md, the chain breaks: the documents below no longer answer to those above."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "The chain ratifies nothing",
+      "parrafos": [
+        "That each document feeds the next does not guarantee that its content is correct or that a person has approved it. These documents are editable files, and review and protection of the most important ones have to be added in the repository."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Save the plan before editing and compare it on closing",
+      "texto": "Ask for the plan to be saved in the change folder before the first edit and, on closing, compared with what was touched. Ask it to declare any file the plan did not mention. The prompt says that an undeclared change must not be merged, but a check has to be configured to block it.",
+      "pieza": "P-054"
+    },
+    {
+      "titulo": "Review the documents without modifying them",
+      "texto": "Ask an agent to read the specification, plan and tasks without touching any file and to tell you which requirement has no task, which task answers to no requirement and which term is used with two meanings. The prompt is written for Spec Kit's names and can be adapted to others.",
+      "pieza": "P-103"
+    },
+    {
+      "titulo": "Implement by tasks and mark progress",
+      "texto": "Have the agent follow the tasks in order and tick each one off when it finishes. If a task forces a change to a requirement, it must stop and update the document above first, so that the chain stays consistent.",
+      "pieza": "P-119"
+    },
+    {
+      "titulo": "Check at the end that everything reached code and tests",
+      "texto": "After implementing, ask for what was done to be compared with the changes and the tasks, and for a report on requirements with no code or test and on code that answers to none. Having it correct nothing prevents the agent from fixing the problem without you seeing it.",
+      "pieza": "P-120"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0270",
+    "CAP-0093",
+    "CAP-0234",
+    "CAP-0238"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 11, page 260 (Spanish edition).",
+  "huella": "e47b9b0bea873a98"
+}

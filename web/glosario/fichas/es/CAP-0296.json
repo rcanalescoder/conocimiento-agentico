@@ -1,0 +1,61 @@
+{
+  "id": "CAP-0296",
+  "definicion": "Pedirlo todo de golpe (*one-shot*) es encargar la tarea entera en una sola petición y quedarse con el primer resultado, sin volver a revisar, aclarar ni corregir. Vale para una demostración; deja de valer cuando el producto tiene que crecer.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué se obtiene y qué queda sin decir",
+      "parrafos": [
+        "Un proyecto que empieza de cero, sin código anterior que respetar, se llama *greenfield*, y es el terreno más cómodo para un modelo, porque puede decidir muchos detalles a su manera. En un sistema que ya existe y está en uso (*brownfield*) el agente tiene que entender lo que hay, respetarlo y resolver dependencias que seguramente la petición no menciona, y acertar a la primera es mucho más difícil.",
+        "En el primer caso, el resultado de una sola petición llega en segundos: un lienzo de dibujo, el bucle del juego, las colisiones y una interfaz con la que ya se puede jugar. Lo que no llega es la lista de decisiones que el modelo tomó por su cuenta: el tamaño del tablero y la disposición de los ladrillos, la velocidad inicial y los ángulos de rebote, el punto de salida de la bola, la puntuación, los colores, los mensajes y los controles, y el orden en que se resuelven varios eventos a la vez. Todas están en el código, pero sin la conversación no se sabe cuáles salieron de la petición y cuáles aparecieron al implementar sin que nadie las pidiera. A estas últimas se las llama accidentes de implementación."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Del primer encargo al segundo",
+      "parrafos": [
+        "Se pide un Arkanoid en una sola petición:"
+      ],
+      "codigo": "Construye un juego tipo Arkanoid en un solo HTML: una pala con\nteclado, una bola, una rejilla de ladrillos, victoria al destruirlos\ny derrota si la bola cae. Debe funcionar directamente en el navegador.",
+      "despues": [
+        "El resultado sirve como demostración. Después llega el segundo encargo: «añade varios niveles y un ladrillo multibola». El agente tiene que deducir del código lo que hizo la primera vez y resolver situaciones nuevas, como el tope de bolas o dos choques a la vez. Si al hacerlo cambia la velocidad o el rebote, nadie sabrá decirle si eso estaba acordado o salió así por casualidad.",
+        "La conversación permite pedir modificaciones, pero para comprobarlas hace falta una referencia que siga disponible cuando se cierre la sesión."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Con un prototipo que se va a tirar se puede improvisar. Cuando el producto debe evolucionar, hay que distinguir lo que se pidió de lo que supuso el modelo, y en ámbitos como una aplicación médica no saber de qué condiciones depende una decisión sería inaceptable."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Separa lo que pediste de lo que decidió el modelo",
+      "texto": "Si ya tienes un resultado hecho de golpe, pide que describa el comportamiento que observa en el código y las pruebas, distinguiendo lo comprobado de lo deducido y dejando como pregunta lo que no sepa. Después decides qué conservas.",
+      "pieza": "P-001"
+    },
+    {
+      "titulo": "Fija el comportamiento actual antes de pedir el siguiente cambio",
+      "texto": "Si el módulo no tiene pruebas, pide que escriba pruebas con entradas repetibles y guarde lo que produce hoy, sin cambiar el código. Así, el segundo encargo tiene algo contra lo que compararse.",
+      "pieza": "P-002"
+    },
+    {
+      "titulo": "Decide los casos límite antes de ampliar",
+      "texto": "Antes de pedir los niveles o la multibola, haz que el agente prepare una tabla con los casos límite de la regla, su entrada y el resultado esperado, marcando los dudosos. Tú confirmas los dudosos antes de que se escriban las pruebas.",
+      "pieza": "P-029"
+    },
+    {
+      "titulo": "Reserva este modo para lo que vas a tirar",
+      "texto": "Pedirlo todo de golpe es una buena forma de explorar una idea o de enseñar una demostración. Si el resultado va a seguir adelante, trátalo como un borrador."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0307",
+    "CAP-0303",
+    "CAP-0289",
+    "CAP-0300"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 2, página 27."
+}

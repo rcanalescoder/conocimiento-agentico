@@ -1,0 +1,62 @@
+{
+  "id": "CAP-0069",
+  "definicion": "Refactoring is improving how code is organised without changing its result. With a test that pins down the behaviour, that test tells you whether the reorganisation has preserved it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The last step of the TDD cycle",
+      "parrafos": [
+        "In test-driven development (TDD) you first write a test that fails, then the minimum code that makes it pass, and only then do you refactor. Doing it in this order makes sense because the test already exists: if, when you move or rename parts of the code, some result changes, the test fails and you know that the reorganisation has not been neutral.",
+        "A programming agent can reorganise code easily, and for that very reason it is worth watching that it does not change the behaviour along the way. In his book on small tidyings made before a change, Kent Beck proposes reviewing separately the changes that reorganise the code and those that change what it does, because when mixed they force you to review everything as if everything had changed."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Extracting the value of the cap from the function",
+      "parrafos": [
+        "In the brick-breaking game, the function that calculates multiball mixes the tripling of the balls and the limit of 200 in a single line. The agent reorganises it: it separates the tripling calculation from the application of the cap and gives a name to the value 200. The function's result must not change.",
+        "The test that already existed checks that with 2 balls you get 6 and that with 199 you get 200. It is run after the reorganisation and passes. If the agent had accidentally left out the cap, the second check would have failed and the error would have appeared at once. The test preserves the behaviour it checks. If the reorganisation forces you to adapt it, you have to review that it still checks the same thing and follow the approval procedure for ratified tests."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "The same idea applies to specifications: over time they accumulate repetition and need to be reorganised without changing their meaning. If they are in prose, you will have to review them and run the scenarios again. The test only protects what it checks, so refactoring code without tests has no such safety net."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Check that there is a test before reorganising",
+      "texto": "If the code you want to clean up has no tests, first ask for characterisation tests with repeatable inputs. Without tests that cover the behaviour, an accidental change can go unnoticed.",
+      "pieza": "P-002"
+    },
+    {
+      "titulo": "Run the tests after every edit",
+      "texto": "Ask the agent to run the formatter and the fast tests after every edit, and not to disable a rule to make it pass. The prompt also asks it to keep files and functions small. If you configure these checks as a hook, they will run automatically according to that configuration; as a prompt, they depend on the agent following it.",
+      "pieza": "P-039"
+    },
+    {
+      "titulo": "Separate the cleanup from behaviour changes",
+      "texto": "Ask for refactorings in a separate change and do not let the agent touch approved tests during them. That way, whoever reviews knows that if a test fails, something has changed that should not have.",
+      "pieza": "P-105"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0029",
+    "CAP-0067",
+    "CAP-0077"
+  ],
+  "fuentes": [
+    {
+      "texto": "Fowler, M. (2018). *Refactoring: Improving the design of existing code* (2nd ed.). Addison-Wesley."
+    },
+    {
+      "texto": "Beck, K. (2023). *Tidy first? A personal exercise in empirical software design*. O’Reilly.",
+      "url": "https://www.oreilly.com/library/view/tidy-first/9781098151232/",
+      "etiqueta": "oreilly.com"
+    }
+  ],
+  "libro": "Chapter 3, page 62; chapter 4, pages 79 and 81 (Spanish edition).",
+  "huella": "728387a53877a394"
+}

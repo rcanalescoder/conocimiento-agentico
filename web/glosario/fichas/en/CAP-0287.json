@@ -1,0 +1,116 @@
+{
+  "id": "CAP-0287",
+  "definicion": "Several recent studies on coding agents put numbers on specific risks: redoing work when requirements change, tests that check nothing, vulnerabilities in generated code and context files that do not help. Each figure comes with the limits of its study.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Four risks with a number",
+      "parrafos": [
+        "An assertion is the line in a test that compares the result obtained with the expected one. A *pull request* is the change proposal sent so that others can review it before merging it. With those two terms, the table summarises what each study measured and what to bear in mind when reading its figure."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "columnas": [
+        "Risk",
+        "What was studied",
+        "Result",
+        "Limit"
+      ],
+      "filas": [
+        [
+          "A requirement that arrives late",
+          "3,553 sessions with agents (Jiang and others)",
+          "With a new requirement halfway through, the agent redid about twice as many lines as in comparable sessions without that twist",
+          "It observes a correlation; it does not prove this is the only cause"
+        ],
+        [
+          "Tests that check nothing",
+          "86,156 changes to test files, spread over 33,596 pull requests from five agents (Banik and others)",
+          "80.2% had weak assertions or no explicit one",
+          "They classify isolated patches, and the check may be in a helper function"
+        ],
+        [
+          "Vulnerabilities",
+          "200 applications generated with agents and already deployed, chosen from 9,041 collected (Deng, Fan and Meng)",
+          "91% had at least one vulnerability",
+          "It is an audit of 200 applications, not of all those collected"
+        ],
+        [
+          "Context file",
+          "Repository instruction files, such as AGENTS.md (Gloaguen and others)",
+          "It may add little, increase the cost or harm some tasks",
+          "No figure is given; it has to be checked in your own project"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A test that passes without checking the rule",
+      "parrafos": [
+        "Multiball triples the balls in play. One test activates multiball and only verifies that no error is thrown; another checks that, starting from one ball, there are three in play:"
+      ],
+      "codigo": "// It only checks that there is no error\ntest(\"multiball\", () => {\n  const game = createGame({ balls: 1 });\n  expect(() => activateMultiball(game)).not.toThrow();\n});\n\n// It checks the result of the rule\ntest(\"multiball triples\", () => {\n  const game = createGame({ balls: 1 });\n  activateMultiball(game);\n  expect(game.balls.length).toBe(==3==);\n});",
+      "despues": [
+        "The first one passes even if multiball is programmed wrongly, because it does not look at how many balls there are. The second fails if they are not tripled. When reviewing, it is worth reading which result each test checks and, if it hands that check to a helper function, opening that function too."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "The four studies are cited as preprints, that is, texts circulated before their final publication. The figures give an idea of where to put controls; they do not replace measuring in your own project."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Clear up doubts before the agent touches files",
+      "texto": "Ask it to list the decisions the specification does not settle when the new functionality is combined with the existing rules, and to wait for your answer before writing code. It is the way to reduce the risk of a requirement that appears halfway through the work.",
+      "pieza": "P-003"
+    },
+    {
+      "titulo": "Do not count a test that checks nothing",
+      "texto": "Ask the agent to point out, and not count as a test, any that checks no result or compares a value with itself. If the check is not in plain sight, have it look in the helper functions first.",
+      "pieza": "P-065"
+    },
+    {
+      "titulo": "Treat security as a requirement of every task",
+      "texto": "Ask for static analysis with security rules and a review of dependencies in every task. The analysis only runs if it is configured in the project or in continuous integration, and it is worth taking extra care with the first modules, which the agent will copy later.",
+      "pieza": "P-052"
+    },
+    {
+      "titulo": "Remove a doubtful instruction and see whether the result gets worse",
+      "texto": "If you do not know whether an explanation in the context file is useful, remove it and check in the real repository whether the result changes. A project rule should not be removed this way, because the task may keep passing only because it does not test what that rule protects."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0298",
+    "CAP-0276",
+    "CAP-0303",
+    "CAP-0282"
+  ],
+  "fuentes": [
+    {
+      "texto": "Jiang, B. et al. (2026). *Requirements after the first edit: Mining late requirement emergence and rework in real-world coding-agent sessions* [Preprint].",
+      "url": "https://arxiv.org/abs/2609.03028",
+      "etiqueta": "arXiv"
+    },
+    {
+      "texto": "Banik, D., Chowdhury, K. and Shamim, S. I. (2026). *All smoke, no alarm: Oracle signals in agent-authored test code* [Preprint].",
+      "url": "https://arxiv.org/abs/2606.18168",
+      "etiqueta": "arXiv"
+    },
+    {
+      "texto": "Deng, J., Fan, Z. and Meng, R. (2026). *Understanding the (in)security of vibe-coded applications* [Preprint].",
+      "url": "https://arxiv.org/abs/2606.23130",
+      "etiqueta": "arXiv"
+    },
+    {
+      "texto": "Gloaguen, T. et al. (2026). *Evaluating AGENTS.md: Are repository-level context files helpful for coding agents?* [Preprint].",
+      "url": "https://arxiv.org/abs/2602.11988",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Chapter 21, page 357 (Spanish edition).",
+  "huella": "8fa0a9833d6e2200"
+}

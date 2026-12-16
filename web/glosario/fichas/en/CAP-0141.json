@@ -1,0 +1,62 @@
+{
+  "id": "CAP-0141",
+  "definicion": "The orchestrator is the process that coordinates a long run: it decides the order of the steps, prepares what each one needs and, if something is interrupted, recovers the saved state so that work can continue from a safe point.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it is responsible for",
+      "parrafos": [
+        "When a task lasts several hours and is cut off, knowing what was done, what is missing and where the work stopped takes more than remembering what the agent read at the start. That information is called the state of the run, and someone has to save it outside the conversation and read it back. The orchestrator plays that role, and in practice it is usually an agent or a program.",
+        "For it to be able to recover the work, the repository must keep which requirements were being covered, what evidence had been produced and which was the last safe point to resume from. The orchestrator reads that data and hands out the remaining steps, with just the right context for each."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A basket change that gets interrupted",
+      "parrafos": [
+        "Suppose you add a quantity discount to an online shop and organise it in three steps: analyse the pricing rules, implement the calculation and review the result. An orchestrator notes after each step what finished and with which commit, and saves the output of the tests.",
+        "Halfway through the implementation the session's quota runs out. The next day the orchestrator consults the saved state and sees that the analysis is closed, that the implementation got as far as a specific task and that the last commit with green tests comes before an unchecked edit. It resumes from that commit, not from the beginning or from wherever the agent remembers.",
+        "If, on the other hand, the state existed only in the conversation, the new session would have to rebuild it by reading the code and guessing what was finished."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Who checks the work",
+      "parrafos": [
+        "In a study with a specification workflow and approval gates, interrupted work could be picked up again, but the agent coordinating the phases judged its own checks. It detected undeclared changes in 11 of 247 blocks of work and stopped the work in only 4. That is why it is better for the orchestrator to coordinate while independent automatic checks evaluate the change, without replacing the review of what those checks do not cover."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Leave the state in a file in the repository",
+      "texto": "Ask the agent to update, when it finishes each task, a handover file with the active task, the last commit with green tests, what has been decided and what is pending. It is what an orchestrator, human or automatic, needs in order to pick up again. It works only if the agent follows the instruction, and the session can be cut off before it writes.",
+      "pieza": "P-019"
+    },
+    {
+      "titulo": "Make the verdict independent of the coordinator",
+      "texto": "Define in a file which tests are mandatory and which changes always stop the work, and have continuous integration evaluate it on the candidate commit. The prompt also tells you which branch protection options to switch on; without them, the merge step blocks nothing.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Save the plan and compare it with the result",
+      "texto": "If the plan is left in a file before the first edit, whoever coordinates can compare what was planned with what was touched on closing, and require an explanation for any file the plan did not mention.",
+      "pieza": "P-054"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0162",
+    "CAP-0185",
+    "CAP-0142",
+    "CAP-0192"
+  ],
+  "fuentes": [
+    {
+      "texto": "Abdo, R. F. and Brom, P. C. (2026). *A gated spec-driven workflow: An audit-trail study of coding-agent work* [Preprint].",
+      "url": "https://arxiv.org/abs/2611.05094",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Chapter 2, page 41 (Spanish edition).",
+  "huella": "f29c305b8e1cb986"
+}

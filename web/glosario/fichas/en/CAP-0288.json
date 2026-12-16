@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0288",
+  "definicion": "The construction phase is the part of the lifecycle in which the agent writes the code, runs the tests and corrects, in cycles of seconds or minutes. What is expected of it is a contained change, tied to the tasks and the requirements it claims to meet.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What changes compared with programming by hand",
+      "parrafos": [
+        "This is the part of the work that has changed most with agents. An agent repeats the cycle of writing, running and correcting at a speed at which you cannot review every line as it happens. That is why the focus is on what is expected as a result: a small change that can be linked to a task and to the requirements it claims to meet, and not a rewrite of half the project.",
+        "Critical reading and reproducible checks are separate phases (review and verification) and are done after building."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "What a contained change is",
+      "parrafos": [
+        "The prompt is to change the special brick from tripling to doubling the balls. The agent receives a task that cites requirement FR-001 and modifies the multiball calculation. A contained change is one that matches that list: it touches the calculation, its test and, if needed, the text of the requirement.",
+        "If the modified files include the scoring logic or the drawing of the board, which nobody asked to touch, the change is no longer the one that was requested, even if the tests pass. To see that, you have to compare what was touched with what the task said."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "A plan saved as a file before the first edit serves for that comparison, but only if someone makes it. And an automatic check after every edit acts only if the project has it configured, for example through a hook."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Split the work into small units, each with its check",
+      "texto": "Before a long task, ask for it to be divided into units. For each one: what you will see when it is done, which requirements it covers, which files it touches and how it is checked. At the end of each unit there should be something you can try.",
+      "pieza": "P-024"
+    },
+    {
+      "titulo": "Have the agent check after every edit",
+      "texto": "Ask it to run the formatter and the quick tests after every edit to the code. For that to happen without you having to remember each time, it has to be configured as a project hook.",
+      "pieza": "P-039"
+    },
+    {
+      "titulo": "Save the plan and compare the diff with it at the end",
+      "texto": "Ask for the plan to be saved as a file before the first edit and, when closing, for the agent to compare the changes with that plan and declare any file touched that was not foreseen. The prompt says that an undeclared change is not merged, but that is only enforced if integration has a check for it.",
+      "pieza": "P-054"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0283",
+    "CAP-0280",
+    "CAP-0276",
+    "CAP-0304"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 5, page 135 (Spanish edition).",
+  "huella": "aa151046980e8802"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0175",
+  "definicion": "Es una petición al agente para que, de cada afirmación que haga sobre el proyecto, diga de qué fichero la saca. Si no encuentra respaldo, tiene que reconocerlo en lugar de rellenar el hueco con una suposición razonable.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "El hueco que se rellena solo",
+      "parrafos": [
+        "Un modelo está acostumbrado a dar respuestas completas. Si le preguntas por qué una regla es como es y la razón no está escrita, lo normal es que invente una explicación verosímil. Suena bien y puede ser falsa. Obligarle a citar el fichero de cada afirmación cambia lo que se le pide: ya no se trata de explicar, sino de señalar dónde está escrito, y la ausencia de fuente pasa a ser una respuesta aceptable.",
+        "Esto funciona si el proyecto guarda su conocimiento en ficheros que se puedan citar. Si los requisitos, las decisiones y las pruebas están en notas enlazadas, el agente tiene dónde mirar y quien revisa puede abrir cada fichero que se menciona."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El límite de 200 bolas",
+      "parrafos": [
+        "Un lunes retomas la multibola que otra sesión dejó a medias y preguntas al agente por qué el máximo es 200. Él abre la ficha del requisito FR-002, que dice qué máximo se aprobó y quién lo ratificó, y la prueba que lo protege. Hasta ahí cita ficheros.",
+        "Cuando pasa al motivo de la cifra, no hay ningún registro de decisión que lo explique. Con esta regla, el agente responde que no consta por qué se eligió 200 y que habría que preguntárselo a quien lo ratificó. Sin ella, podría haber dicho que 200 se escogió para que el juego no se ralentice, algo que quizá nadie decidió."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Que el agente cite un fichero no prueba que lo haya entendido bien. Abre las fuentes que importen y comprueba que dicen lo que afirma, sobre todo si la regla pudo ser sustituida por otra posterior."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide la fuente de cada afirmación",
+      "texto": "Añade a tus preguntas una condición: cada dato va con su fichero y, cuando no haya respaldo, el agente dice «no consta». Comprueba que lo cumple haciéndole una pregunta cuya respuesta sabes que no está escrita."
+    },
+    {
+      "titulo": "Separa lo comprobado de lo supuesto",
+      "texto": "Cuando analice código o documentos, que distinga lo que ha verificado de lo que deduce y que formule como pregunta lo que no sabe, sin presentarlo como acuerdo.",
+      "pieza": "P-001"
+    },
+    {
+      "titulo": "Apunta lo que falta como pregunta pendiente",
+      "texto": "Si falta el motivo de una decisión, regístralo como duda para la persona que la ratificó, y no lo cierres con una explicación del agente. Cuando se conteste, escribe la respuesta como decisión.",
+      "pieza": "P-050"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0174",
+    "CAP-0191",
+    "CAP-0161",
+    "CAP-0183"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 16, página 318."
+}

@@ -1,0 +1,84 @@
+{
+  "id": "CAP-0053",
+  "definicion": "La evidencia real procede de ejecutar la comprobación contra el servicio, el componente o el modelo reales. Lo que solo ha pasado contra un doble (un mock, un servidor simulado) es otra cosa, y hay que anotarlo aparte para no darlo por verificado.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué prueba un doble y qué no",
+      "parrafos": [
+        "Un doble de prueba es una pieza que sustituye a otra: un servidor simulado que devuelve respuestas previstas, un repositorio en memoria, un mock con expectativas. Acelera las pruebas y permite trabajar cuando el servicio real no está disponible. Lo que demuestra es que el código se comporta bien con lo que el doble contesta, y esa respuesta puede seguir siendo la misma aunque el proveedor real haya cambiado.",
+        "Los agentes recurren a los dobles con frecuencia. En un estudio de Hora y Robbes (2026) sobre 1,2 millones de commits de 2025, los agentes añadían mocks en el 36 % de los commits que tocaban pruebas, frente al 26 % de las personas. El estudio no analiza si esos mocks estaban bien puestos o escondían atajos."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Cómo registrar lo que se ha verificado",
+      "columnas": [
+        "Se ejecutó contra",
+        "Qué acredita",
+        "Qué falta"
+      ],
+      "filas": [
+        [
+          "Un doble",
+          "La lógica del código con las respuestas previstas",
+          "Que el proveedor real responda igual"
+        ],
+        [
+          "El servicio o componente real",
+          "Que ambos se entienden hoy, con esa versión",
+          "Los casos que la prueba no incluye"
+        ],
+        [
+          "El modelo de lenguaje real",
+          "El comportamiento de esa versión, con esas entradas y ese criterio de aceptación",
+          "Otras versiones del modelo u otras entradas"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un servicio de transferencias simulado",
+      "parrafos": [
+        "La aplicación cliente aún no puede llamar al servicio de transferencias, que no está desplegado, y usa uno simulado según el contrato: con una transferencia de 500 euros y 1.000 ya transferidos en el día, responde que se acepta y quedan 4.500 disponibles. Las pruebas del cliente pasan.",
+        "El informe de la tarea debe decir «verificado contra un servidor simulado» y no «verificado». Cuando el servicio exista, una prueba de contrato envía al proveedor real los mismos ejemplos acordados para ver si responde lo que el cliente necesita. Solo entonces ese resultado se anota como contra el real, con su versión."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Deja una prueba con los componentes reales por cada regla",
+      "texto": "Pide al agente que sustituya por dobles solo el tiempo, el azar, la red, el disco y el dibujado en pantalla, y que deje al menos una prueba con los componentes reales por cada regla que pruebe con dobles. La skill también propone propiedades para cada requisito EARS y espera a que una persona las ratifique antes de escribir sus pruebas.",
+      "pieza": "S-escribir-pruebas"
+    },
+    {
+      "titulo": "Que el informe enlace el registro de la ejecución",
+      "texto": "Al cerrar una tarea, pide el registro capturado por quien ejecutó las pruebas, con el comando, el commit y el resultado. Un resumen redactado por el agente no debe presentarse como prueba independiente.",
+      "pieza": "P-062"
+    },
+    {
+      "titulo": "Lista lo que ninguna prueba comprueba",
+      "texto": "Antes de integrar, que el agente enumere lo que el cambio afecta y no cubre ninguna prueba, para que una persona decida cómo revisarlo.",
+      "pieza": "P-081"
+    },
+    {
+      "titulo": "Exige la salida de la orden",
+      "texto": "Para dar una tarea por terminada, fija una orden concreta que lo demuestre y no la des por cumplida hasta que su salida aparezca en la conversación.",
+      "pieza": "P-094"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0048",
+    "CAP-0035",
+    "CAP-0032",
+    "CAP-0033"
+  ],
+  "fuentes": [
+    {
+      "texto": "Hora, A. y Robbes, R. (2026). *Are coding agents generating over-mocked tests? An empirical study* [Preprint].",
+      "url": "https://arxiv.org/abs/2602.00409",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Capítulo 4, página 87; apéndice A, página 408."
+}

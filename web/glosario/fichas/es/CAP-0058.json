@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0058",
+  "definicion": "Cuando un revisor, sea persona o agente, señala una y otra vez el mismo tipo de fallo, esa comprobación se convierte en una regla automática de la integración continua y deja de depender de que alguien se acuerde de mirarla.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "De revisar a comprobar",
+      "parrafos": [
+        "Un revisor puede ser un agente al que se le da una lista de cosas que buscar en las pruebas de otro agente: pruebas sin aserciones (la línea que compara el resultado con el valor esperado), valores copiados de la salida del propio código, pruebas omitidas. Su lista de hallazgos sirve, pero tiene un coste: cada revisión gasta modelo y sus observaciones pueden estar equivocadas, así que una persona las repasa.",
+        "Si un mismo hallazgo aparece revisión tras revisión, conviene estudiar si puede reconocerse mediante una comprobación automática. Entonces compensa pasarlo a un programa que lo detecte siempre igual, como un linter (una herramienta que revisa el código sin ejecutarlo) o un script de la integración continua, y quitarlo de la lista del revisor. El revisor queda libre para lo que exige juicio."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Pruebas que no comprueban nada",
+      "parrafos": [
+        "El revisor de pruebas del juego de romper ladrillos señala, por ejemplo, una prueba que llama a multiballCount(2, 200) y no comprueba lo que devuelve. Sigue pasando aunque la función devuelva 4 en lugar de 6.",
+        "Tras varias revisiones con el mismo hallazgo, el equipo añade al linter una regla que exige al menos una aserción en cada prueba. La próxima vez la integración continua rechaza el cambio sin que el revisor haya intervenido, y la comprobación sale de su lista.",
+        "Para decidir qué hallazgos pasan a reglas, conviene que el revisor marque cada uno según lo que habría detectado la integración continua. Los que esta no detecta son los candidatos."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "La regla solo protege si está configurada en la integración continua y la rama principal exige su resultado. Además, solo se pueden automatizar los hallazgos que un programa reconoce con claridad; la valoración de si una prueba comprueba lo que de verdad importa sigue necesitando a una persona."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide al revisor que marque qué detectaría la CI",
+      "texto": "Al revisar, pide una lista con fichero, línea y motivo, y una marca en cada hallazgo que indique si la integración continua lo habría detectado. El revisor no corrige nada.",
+      "pieza": "P-064"
+    },
+    {
+      "titulo": "Apunta qué debería ser un script",
+      "texto": "Al cerrar cada cambio, anota los hallazgos que se han repetido y cuáles deberían ser un script o una regla en lugar de volver a la conversación.",
+      "pieza": "P-042"
+    },
+    {
+      "titulo": "Lleva el aprendizaje a su sitio",
+      "texto": "Cuando tengas anotado un aprendizaje, pide al agente que proponga dónde aplicarlo: una regla, un hook, una comprobación de la CI o una skill. La skill espera tu aprobación para cada destino antes de hacer los cambios y registrar el resultado.",
+      "pieza": "S-aplicar-aprendizaje"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0071",
+    "CAP-0197",
+    "CAP-0113",
+    "CAP-0034"
+  ],
+  "fuentes": [],
+  "libro": "Apéndice C, página 471."
+}

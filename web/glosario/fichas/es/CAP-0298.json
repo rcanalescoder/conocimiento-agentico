@@ -1,0 +1,101 @@
+{
+  "id": "CAP-0298",
+  "definicion": "La prueba comprueba cómo se comporta el programa en un caso concreto. Para decidir si el resultado es correcto usa un criterio, que se llama oráculo. El registro de lo que ocurrió al ejecutarla sirve de evidencia.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "Del caso al resultado de la prueba",
+      "columnas": [
+        "",
+        "Qué es",
+        "Cómo falla"
+      ],
+      "filas": [
+        [
+          "Caso",
+          "Una situación de partida y una acción: con dos bolas en juego, se rompe un ladrillo x3.",
+          "No pone a prueba la regla que se quiere comprobar."
+        ],
+        [
+          "Prueba",
+          "Ejecuta el caso y observa qué ocurre. Suele ser código, pero también se puede hacer a mano.",
+          "No comprueba nada o está desactivada."
+        ],
+        [
+          "Oráculo",
+          "El criterio con el que se juzga el resultado: un valor exacto (quedan seis bolas), una propiedad (nunca hay más de 200) o lo que decide una persona.",
+          "Se ha copiado de lo que devuelve el programa."
+        ],
+        [
+          "Evidencia",
+          "El registro de qué se ejecutó, sobre qué versión del código y con qué resultado.",
+          "No se sabe a qué versión corresponde, o lo ha redactado el agente en lugar de salir de la ejecución."
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un ejemplo",
+      "parrafos": [
+        "La regla dice que al romper un ladrillo x3 se triplican las bolas, sin pasar nunca de 200. Esta es su prueba:"
+      ],
+      "codigo": "test(\"triplica todas las bolas sin superar el límite\", () => {\n  expect(multiballCount(2, 200)).toBe(==6==);\n  expect(multiballCount(199, 200)).toBe(==200==);\n});",
+      "despues": [
+        "La primera comprobación dice que, si había 2 bolas y el límite es 200, deben quedar 6. La segunda parte de 199. La regla da los dos valores esperados: el triple de 2 es 6, y el triple de 199 pasa del límite, así que se queda en 200. Esos valores son el oráculo de esta prueba. Si los copias de la salida del programa, puedes dar por bueno un cálculo que ya era incorrecto.",
+        "Cuando la prueba pasa, respalda el cálculo para esas dos entradas. No dice si el juego llama a esa función con el límite correcto: para saberlo hace falta otra prueba, la que rompe el ladrillo en una partida."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué pasa cuando el código lo escribe un agente",
+      "parrafos": [
+        "Un agente al que le pides que las pruebas pasen puede conseguirlo sin arreglar el programa: rebaja lo que comprueba la prueba, cambia el valor esperado por el que sale o desactiva el caso que falla. La prueba vuelve a pasar y el error sigue ahí. Si además el mismo agente escribe la prueba y el código, conviene que alguien revise de dónde sale cada valor esperado."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Saca el valor esperado de la regla",
+      "texto": "Pide al agente que te enseñe las pruebas tal como se van a ejecutar y comprueba que cada resultado esperado sale de la regla acordada. Si la regla deja una duda, resuélvela antes de fijar el valor.",
+      "pieza": "P-008"
+    },
+    {
+      "titulo": "Comprueba que la prueba falla cuando debe",
+      "texto": "Cambia un momento la función para que aplique el límite que recibe más uno. Deja la prueba como está y mira si falla la comprobación de las 199 bolas, que ahora debería recibir 201. Deshaz el cambio y vuelve a ejecutarla.",
+      "pieza": "P-071"
+    },
+    {
+      "titulo": "Protege las pruebas que ya has aprobado",
+      "texto": "Si el agente propone cambiar una prueba aprobada, pídele que te enseñe qué quiere tocar y por qué. Antes de aceptar, comprueba si la prueba tenía un error o si ha cambiado la regla. La petición le dice al agente que pare; para que no pueda saltárselo hace falta además la protección del repositorio.",
+      "pieza": "P-105"
+    },
+    {
+      "titulo": "Guarda el registro de la ejecución",
+      "texto": "Conserva el registro que deja quien ejecuta las pruebas, junto con la orden y la versión del código que se probó (el *commit*). Un resumen escrito por el agente puede ayudarte a entenderlo, pero no sustituye a ese registro.",
+      "pieza": "P-062"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0030",
+    "CAP-0079",
+    "CAP-0032",
+    "CAP-0306"
+  ],
+  "fuentes": [
+    {
+      "texto": "Barr, E. T. y otros (2015). *The oracle problem in software testing: A survey*.",
+      "url": "https://doi.org/10.1109/TSE.2014.2372785",
+      "etiqueta": "IEEE TSE 41(5)"
+    },
+    {
+      "texto": "Amodei, D. y otros (2016). *Concrete problems in AI safety*.",
+      "url": "https://arxiv.org/abs/1606.06565",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Capítulos 3 y 4, páginas 53 y 81.",
+  "revision": {
+    "estilo": "Codex, 2026-12-16",
+    "contenido": "Codex, 2026-12-16"
+  }
+}

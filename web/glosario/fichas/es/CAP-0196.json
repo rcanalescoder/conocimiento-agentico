@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0196",
+  "definicion": "Cuando varias personas trabajan en un mismo cambio, comparten un expediente, cada una lleva su rama y solo quien coordina actualiza el relevo común. Así, al retomar el trabajo, el estado refleja el conjunto y no solo lo que dijo la última sesión.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Un relevo para cada cambio",
+      "parrafos": [
+        "El relevo es un fichero donde el agente anota el estado del trabajo: quién lo lleva, la tarea activa, el último commit con las pruebas en verde, qué se decidió y qué queda pendiente. Si hay dos cambios en marcha en copias distintas del repositorio, ambas modifican la misma ruta, docs/relevo.md, y al integrarlas chocarían. Una dirá que la tarea activa es corregir la puntuación y la otra, que toca revisar el valor del ladrillo. Las dos afirmaciones son ciertas, y por eso el relevo de cada cambio se guarda en su propio expediente, en changes/<cambio>/relevo.md, con quién lo lleva, en qué versión trabaja, qué decisión espera y cuál es el siguiente paso.",
+        "En esa variante, docs/relevo.md conserva solo las instrucciones comunes para encontrar los expedientes, y al abrir una sesión se indica el cambio que se va a llevar. Hay que adaptar los hooks para que lean y escriban en el expediente elegido."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dos compañeros en la multibola",
+      "parrafos": [
+        "Dos personas llevan tareas del mismo cambio de la multibola. Comparten el expediente y acuerdan quién mantiene el relevo. Cada una trabaja en su rama y deja el resultado de su tarea y la evidencia en su propuesta de integración.",
+        "Solo la sesión de quien coordina el cambio actualiza el relevo común al incorporar cada contribución. Así, el último agente que termina no da por concluido el trabajo de los demás, y quien retome el conjunto al día siguiente ve el estado de todas las tareas aunque no haya visto ninguna conversación."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "El relevo puede contener errores, por lo que conviene contrastarlo. Si la integración continua está configurada para ejecutar las pruebas sobre ese commit, su resultado permite comprobar si pasaron en ese entorno."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Elige quién mantiene el relevo común",
+      "texto": "Acordad al empezar quién coordina el cambio y que solo esa sesión lo actualice cuando se incorpore cada contribución. Las demás dejan su resultado y su evidencia en su propuesta."
+    },
+    {
+      "titulo": "Que el agente actualice el relevo al cerrar cada tarea",
+      "texto": "La sesión puede cortarse sin aviso, por ejemplo al agotarse el cupo. Si el relevo se actualiza tarea a tarea, quien continúe dispone al menos de lo que quedó anotado en la última actualización. Esta petición asume un único fichero de relevo; en la variante por expediente hay que adaptarla.",
+      "pieza": "P-019"
+    },
+    {
+      "titulo": "Prueba el relevo con una sesión nueva",
+      "texto": "Abre una sesión que lea solo el relevo, el historial de Git y el resultado de las pruebas, y pregúntale cuál es la tarea activa y el siguiente paso. Si no acierta, el relevo no sirve todavía."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0185",
+    "CAP-0179",
+    "CAP-0135",
+    "CAP-0187"
+  ],
+  "fuentes": [],
+  "libro": "Apéndice C, página 476."
+}

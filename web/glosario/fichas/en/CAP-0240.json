@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0240",
+  "definicion": "Installing a program and setting up a project with it are two different steps. If they are kept apart, installing the tool does not modify any repository, and files are added to a single one only when a person chooses it and can review what changes.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Two moments with different effects",
+      "parrafos": [
+        "Installing a tool leaves a program on the computer, useful for any project. Setting it up in a specific repository, on the other hand, adds files: templates, working folders, rules for the agent. If the two steps are mixed, someone who only wanted to try the program may find new folders in a repository they did not have in mind, or find their own pending changes mixed with the tool's.",
+        "The three tools explored using the brick-breaking game (Spec Kit, Kiro and OpenSpec) separate the two moments. For that reason, the specification-driven development application proposed as the final project has a requirement to do the same: separate the installation of the program from the setting up of a project, and not touch any repository until the person chooses one. When the person chooses a repository that already exists, their previous changes are kept and are not committed as part of the setup."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Spec Kit in two steps",
+      "parrafos": [
+        "To use Spec Kit with the brick-breaking game, you first install the terminal tool, Specify CLI, with a package manager. That step changes no repository. Later, at the root of the project, you run the initialisation with the Claude integration. Only then do the .specify/ folder, with templates, scripts and memory, and the agent's skills appear in the repository, without touching the source code in src/.",
+        "Because that initialisation adds files to an existing repository, the team reviews the changes and saves them in Git in a commit of their own, so that they can later be told apart from its own work. If the team is not happy with the changes, it can discard them."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "A design rule, not a guarantee",
+      "parrafos": [
+        "A tool separating the two steps does not mean it does so well in all of its commands. Look at the Git status before and after initialising to see which files it has added."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Save your work before initialising anything",
+      "texto": "Commit or set aside any pending changes before running a project's setup, so that what the tool adds can be told apart and undone."
+    },
+    {
+      "titulo": "Review and version what the initialisation adds",
+      "texto": "Look at the list of new files, read what each folder does and save them in a commit of their own. If the repository matters, try first on a separate working copy."
+    },
+    {
+      "titulo": "Ask an agent to show you before changing anything",
+      "texto": "If you ask an agent to compare your project with a catalogue of rules or tools, tell it not to modify anything and to present what you could adopt, so that you decide."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0234",
+    "CAP-0238",
+    "CAP-0237",
+    "CAP-0226"
+  ],
+  "fuentes": [],
+  "libro": "Requirements appendix, page 420 (Spanish edition).",
+  "huella": "3d28ec1c42b7a23a"
+}

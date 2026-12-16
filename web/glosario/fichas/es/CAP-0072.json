@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0072",
+  "definicion": "Función de Kiro, el editor de AWS para trabajar con especificaciones, que extrae propiedades de los requisitos, las convierte en pruebas ejecutables y las lanza contra la implementación.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "De los requisitos a las propiedades",
+      "parrafos": [
+        "Una prueba de propiedades enuncia una regla general («el resultado nunca pasa de 200») en lugar de listar casos concretos, y una herramienta genera muchas entradas para buscar alguna que la rompa. En Kiro, Spec Correctness parte de los requisitos escritos en EARS (una plantilla que separa evento, condición y respuesta) de una especificación de funcionalidad, extrae de ellos propiedades, genera las pruebas y las ejecuta contra la implementación.",
+        "Su ventaja es que explora valores que pueden faltar en los ejemplos escritos a mano. Su límite está en quién decide: el equipo revisa los requisitos y las propiedades propuestas antes de usarlas, ratifica las que quiere proteger y controla sus cambios, igual que con los resultados esperados de cualquier otra prueba. Solo está disponible en el editor (IDE) de Kiro, no en su línea de comandos."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El tope de la multibola",
+      "parrafos": [
+        "Un requisito de la multibola dice que, cuando se destruya un ladrillo multiplicador x3 con n bolas activas, el sistema debe dejar el menor de 3 × n y 200. Las propiedades que el equipo esperaría encontrar entre las propuestas son del estilo: el resultado nunca supera 200; el resultado nunca es menor que n; si n es 66 o menos, el resultado es el triple.",
+        "El equipo lee la lista y descarta una propiedad que no corresponde a la regla. Las demás las ratifica, y a partir de ese momento las pruebas generadas protegen el requisito. Si el agente quisiera suavizar una propiedad para que el código pase, tendría que pedirlo como un cambio de la regla."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Ni las aprobaciones de Kiro ni sus hooks ni Spec Correctness impiden por sí solos que un cambio se integre. Para exigir esas comprobaciones hay que ejecutarlas sobre el commit candidato en la integración continua y configurar la protección de la rama para que requiera su resultado. Kiro cambia con frecuencia: consulta su documentación oficial."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Revisa las propiedades propuestas antes de aceptarlas",
+      "texto": "Lee cada propiedad con el requisito delante: tiene que salir de una frase del requisito y no añadir reglas nuevas. Las que decidas proteger se tratan como resultados esperados ratificados."
+    },
+    {
+      "titulo": "Pide propiedades también sin Kiro",
+      "texto": "Si no usas ese editor, pide a tu agente que lea los requisitos sin abrir el código, busque entradas en los límites y escriba cada propiedad citando la frase del requisito de la que sale. Que fije la semilla y, si hay contraejemplo, te lo enseñe sin tocar el código.",
+      "pieza": "P-013"
+    },
+    {
+      "titulo": "Protege lo ratificado en la integración continua",
+      "texto": "Haz que cambiar una prueba aprobada exija tu permiso y que la integración continua ejecute las pruebas sobre el commit candidato. La petición es una instrucción; la protección real se configura en el repositorio.",
+      "pieza": "P-105"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0031",
+    "CAP-0237",
+    "CAP-0116"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 12, página 267."
+}

@@ -1,0 +1,77 @@
+{
+  "id": "CAP-0289",
+  "definicion": "Un proyecto *greenfield* empieza sin código anterior, aunque puede tener requisitos, contratos y decisiones ya tomadas; uno *brownfield* trabaja sobre un sistema que ya existe y está en uso, y el agente tiene que entender y respetar lo que hay antes de cambiarlo.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "Qué le toca al agente en cada caso",
+      "columnas": [
+        "",
+        "Greenfield",
+        "Brownfield"
+      ],
+      "filas": [
+        [
+          "Punto de partida",
+          "No hay código anterior que conservar",
+          "Un sistema que funciona y se usa"
+        ],
+        [
+          "Decisiones",
+          "El agente decide por su cuenta los detalles que nadie ha fijado",
+          "Hay que entender el código existente, respetar lo que hace y resolver dependencias que no suelen aparecer en la petición"
+        ],
+        [
+          "Dificultad para el agente",
+          "Tiene menos código que interpretar, pero debe respetar los requisitos y las restricciones acordadas",
+          "Un cambio pequeño puede afectar a comportamientos que nadie le ha contado"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Del primer Arkanoid al juego que ya existe",
+      "parrafos": [
+        "La primera petición del Arkanoid es greenfield: no hay código anterior y el modelo elige tablero, velocidad y puntuación porque nadie los ha fijado. Cuando después se le pide añadir niveles y un ladrillo multibola, el juego ya existe y el agente debe interpretar lo que él mismo generó, sin ningún documento que diga qué comportamientos conservar.",
+        "En un proyecto así conviene empezar por recuperar las reglas: pedir al agente que extraiga del código las reglas que aplica, que separe lo comprobado de lo que habrá que preguntar y que las personas del proyecto decidan después cuáles se mantienen y cuáles eran un descuido. También hay que revisar los supuestos y la cobertura de las pruebas que ya existan."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Vilas Boas y otros (2026) cuentan el caso de un ingeniero experimentado que trabajó con cuatro agentes sobre un producto existente, con un flujo guiado por especificaciones. Conocía bien el sistema, sabía qué debía salir y lo comprobaba sobre la marcha. Quien llega sin ese conocimiento tiene que reconstruirlo antes de encargar cambios a los agentes."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Empieza por la especificación de lo que ya existe",
+      "texto": "Pide una propuesta con el comportamiento observable actual, con lo comprobado separado de lo deducido y las dudas escritas como preguntas. Revísala con quien conoce el sistema antes de darla por buena.",
+      "pieza": "P-001"
+    },
+    {
+      "titulo": "Fija el comportamiento actual antes de tocar un módulo sin pruebas",
+      "texto": "Pide pruebas de caracterización con entradas repetibles que guarden lo que el módulo produce hoy. Márcalas como descripción del comportamiento actual, no como reglas ratificadas, y si una salida parece un defecto, anótala como pregunta en lugar de corregirla.",
+      "pieza": "P-002"
+    },
+    {
+      "titulo": "Pregunta por los cruces con las reglas existentes",
+      "texto": "Antes de implementar algo nuevo sobre un sistema vivo, pide la lista de decisiones que quedan abiertas al combinarlo con lo que ya está, y qué haría el código si no se decide nada.",
+      "pieza": "P-003"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0126",
+    "CAP-0299",
+    "CAP-0307",
+    "CAP-0275"
+  ],
+  "fuentes": [
+    {
+      "texto": "Vilas Boas, M., Pinto, G., Monteiro, E. R., Carida, V. F. y Ribeiro, D. (2026). *One developer is all you need: A case study of an AI-augmented one-person squad in a brownfield enterprise* [Preprint, versión 2]. arXiv.",
+      "url": "https://arxiv.org/abs/2605.18461v2",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Capítulo 2, páginas 28 y 41."
+}

@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0334",
+  "definicion": "El *frontmatter* es un bloque de campos YAML al principio de una nota, entre dos líneas de tres guiones. Guarda en el mismo fichero la identidad y el estado de la nota junto al texto que la explica.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Datos y explicación en un solo fichero",
+      "parrafos": [
+        "Quien lee una nota necesita entender la regla o la decisión. El programa que la procesa necesita saber cuál es, en qué estado está y con qué se relaciona. Guardar ambas cosas en el mismo fichero Markdown permite revisarlas en un mismo cambio de Git. Arriba va el bloque de campos delimitado por tres guiones; debajo, el texto que se lee y se discute. Obsidian muestra esos campos como propiedades."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La cabecera de una regla de las bolas",
+      "parrafos": [
+        "La regla que triplica las bolas del juego de los ladrillos podría empezar así:"
+      ],
+      "codigo": "---\nschema_version: 1\nid: FR-001\nstatus: ratified\nversion: 2\nowner: responsable-reglas\nratified_by: responsable-reglas\nratified_at: 2026-03-14\ncapability: potenciadores\nrelations:\n  derives_from: [INT-0002]\n  decided_by: [ADR-002, ADR-003]\n  verified_by: [tests/multibola.test.js]\nartifact_type: requirement\n---",
+      "despues": [
+        "`schema_version` dice qué versión del esquema se aplica y `artifact_type` declara que la nota es un requisito. `id` se mantiene aunque cambie el nombre o la ubicación del fichero. `version`, `owner`, `ratified_by` y `ratified_at` indican la versión aceptada, quién responde de la regla, quién la aceptó y en qué fecha. Dentro de `relations`, cada clave indica qué papel cumple el vínculo: de qué intención deriva, qué decisiones la explican y qué pruebas la comprueban.",
+        "Git sabe quién escribió cada línea, que a menudo será el agente. Estos campos declaran quién aceptó el significado, y para darlos por buenos hace falta una aprobación registrada fuera del alcance del agente: escribir un nombre y una fecha en la nota no aprueba nada."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Un formateador deja la nota bien presentada, pero no ve que un valor sea incorrecto, como escribir una fecha en el campo `schema_version`, que exige un número. Esa comprobación la hace el validador del esquema."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Empieza con pocos campos",
+      "texto": "Define identificador, tipo, estado y relaciones, y añade campos solo cuando algún programa o persona los necesite. Cada campo nuevo es algo más que validar."
+    },
+    {
+      "titulo": "Valida la forma antes de revisar el fondo",
+      "texto": "Pide al agente que ejecute el validador y corrija los errores de estructura antes de pasarte el cambio. Tú te quedas con las dudas sobre el contenido.",
+      "pieza": "P-118",
+      "aparte": "La petición nombra el validador de OpenSpec; si usas otra herramienta, indícale la orden de la tuya."
+    },
+    {
+      "titulo": "No fíes la autoridad al campo",
+      "texto": "Que una nota diga `ratified_by` no prueba que alguien la ratificara. Comprueba que existe la aprobación registrada para esa versión antes de apoyarte en la regla."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0332",
+    "CAP-0335",
+    "CAP-0089",
+    "CAP-0013"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 16, página 320."
+}

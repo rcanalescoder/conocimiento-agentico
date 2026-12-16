@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0211",
+  "definicion": "`/run` and `/verify` are two skills included in Claude Code. The first starts the application and tries it out as a person would; the second builds the project and runs it to check that the change does what it should. Neither of them ratifies a rule or fixes what it finds.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Test by playing, not only with tests",
+      "parrafos": [
+        "Automated tests check what someone thought to write. With `/run`, the agent uses the application as a user would and can find faults that no test covered. With `/verify`, the agent builds and runs the project to see whether the change works, and it can say what it was unable to observe.",
+        "What each of them reports is an observation, not a repeatable verdict: an agent that plays does not run exactly the same game twice. That makes them good for finding problems, but the decision to accept the change still belongs to the integration gate and to the person who reviews it. It is also worth telling `/verify` apart from OpenSpec's `/opsx:verify`, which compares the implementation with the artefacts of the change."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A fault that the 44 tests did not see",
+      "parrafos": [
+        "In the multiball walkthrough, the project already had 44 green tests. `/run` was launched and the agent played using a headless browser. It found that a quick tap of the space bar did not launch the ball, which was confirmed by hand afterwards.",
+        "`/run` explained the fault without fixing it, which is as it should be: fixing it is a new prompt and the developer decides it. `/verify`, for its part, took more than eight minutes, won a game with a bot, warned about what it could not see (more than three balls on screen) and left a project-specific `verify` skill in `.claude/skills/`. That skill was reviewed like any other file before being included in the commit."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Try the application by playing it after the automated tests",
+      "texto": "When the tests pass, run `/run` and look at the cases the tests do not cover, such as the controls or several simultaneous hits. Keep what the agent observed alongside the test output."
+    },
+    {
+      "titulo": "List what no test checks",
+      "texto": "Before asking for integration, have the agent list what the change affects that no test covers, and attach whatever a person needs to review it, such as a screenshot or a short recording.",
+      "pieza": "P-081"
+    },
+    {
+      "titulo": "Turn every fault found into a new prompt",
+      "texto": "If the agent finds a fault and does not fix it, ask it first to write a test that reproduces the fault and fails for that reason. Then fix it and keep the test in the test suite.",
+      "pieza": "P-072"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0065",
+    "CAP-0066",
+    "CAP-0067",
+    "CAP-0116"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 10, page 240 (Spanish edition).",
+  "huella": "a794feca4aa71579"
+}

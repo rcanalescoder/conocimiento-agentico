@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0215",
+  "definicion": "Spec Kit's analysis is the `/speckit-analyze` command, which compares the specification, the plan and the tasks of a feature to find what does not fit between them. It is read-only: it warns about problems and does not modify any document.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Comparing three documents with one another",
+      "parrafos": [
+        "Spec Kit works on each feature with three files: `spec.md` says what is wanted, `plan.md` decides how it will be built and `tasks.md` divides it into steps. It is easy for them to drift apart without anyone noticing. The analysis reads them together and points out a requirement that has no matching task, a technical decision that is incompatible with the specification, or a task that does not answer to any requested behaviour.",
+        "It is run between generating the tasks and implementing, which is the moment when correcting a mismatch still costs little. Another command, `/speckit-converge`, does a similar comparison after implementing, between the code and the three documents; if it finds pending work, it adds it to `tasks.md` so that it can be implemented again, and it does not fix the code on its own either."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A multiball requirement with no task",
+      "parrafos": [
+        "A team has written the multiball specification, and one of its requirements is that the count must never exceed 200 balls. The plan decides where the count is calculated and the tasks share out the work, but none of them mentions the cap. When the analysis is run, it points this out as a requirement with no task.",
+        "With that warning, a person decides whether to add the task or to correct the specification. The analysis does not resolve the mismatch, it only brings it into view. Nor does it check that the content of the documents is correct: a badly framed requirement with a consistent task and plan would pass without a warning."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Review the three documents without changing anything before implementing",
+      "texto": "Ask for the review as a read-only pass: requirements without a task, tasks without a requirement, terms used with two meanings and contradictions with the constitution, ordered by severity. You decide what gets corrected and where.",
+      "pieza": "P-103"
+    },
+    {
+      "titulo": "Check the plan against the constitution",
+      "texto": "Have the agent go through each principle of the constitution and say whether the plan complies with it. If something is not met, it should explain why it is needed and which simpler alternative it discarded, and wait for your approval.",
+      "pieza": "P-102"
+    },
+    {
+      "titulo": "Repeat the comparison after implementing",
+      "texto": "When the code is done, check it against the documents again. Whatever is missing is noted as a task and implemented again with your review."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0234",
+    "CAP-0270",
+    "CAP-0042",
+    "CAP-0070"
+  ],
+  "fuentes": [
+    {
+      "texto": "GitHub. (n.d.). *GitHub Spec Kit*.",
+      "url": "https://github.github.io/spec-kit/",
+      "etiqueta": "github.github.io"
+    }
+  ],
+  "libro": "Chapter 11, page 256 (Spanish edition).",
+  "huella": "1b1114066f2b05f0"
+}

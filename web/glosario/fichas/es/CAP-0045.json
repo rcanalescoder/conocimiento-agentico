@@ -1,0 +1,76 @@
+{
+  "id": "CAP-0045",
+  "definicion": "Son cuatro comprobaciones que conviene considerar cuando aplican a la regla que se prueba: operaciones simultáneas sobre el mismo recurso, reintentos tras un fallo parcial, acceso indebido de otro usuario o empresa y comportamientos heredados que un cliente pueda estar usando.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué estas cuatro",
+      "parrafos": [
+        "Las pruebas de una regla suelen cubrir los valores de entrada y los límites. Estas cuatro miran otro tipo de fallo: el que no depende del valor, sino de las circunstancias en que llega la petición. Si el agente solo prueba lo que la regla dice, es fácil que ninguna de ellas aparezca, y se añaden cuando aplican a la regla de que se trate."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "columnas": [
+        "Comprobación",
+        "Qué se prueba",
+        "En una aplicación bancaria"
+      ],
+      "filas": [
+        [
+          "Concurrencia",
+          "Dos operaciones a la vez sobre el mismo recurso",
+          "Dos transferencias simultáneas sobre una cuenta que solo tiene saldo para una"
+        ],
+        [
+          "Reintentos",
+          "Un tiempo de espera o un fallo parcial seguido de un reintento",
+          "La orden llega dos veces porque el primer intento no se confirmó"
+        ],
+        [
+          "Acceso de otro usuario",
+          "Que alguien ajeno no pueda ver ni cambiar datos de otra persona o empresa",
+          "Una empresa pide los movimientos de otra"
+        ],
+        [
+          "Comportamiento heredado",
+          "Lo que el sistema ya hace y algún cliente puede usar",
+          "Un formato de respuesta que otros programas ya consumen"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una orden que llega dos veces",
+      "parrafos": [
+        "Se informa de que, cuando una orden llega dos veces por un reintento, el total del día sube dos veces. El programa incumple entonces la regla de que cada orden cuente una sola vez.",
+        "La prueba nueva reproduce esa orden doble y espera que cuente una sola vez. Antes de corregir, se escribe qué hace hoy el programa, qué debería hacer y qué no debe cambiar; aquí, que los 2 euros de comisión de la transferencia urgente deben quedar igual. Con la prueba en rojo por el motivo esperado, se corrige el código y se deja la prueba en la batería."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Incluye las cuatro al preparar los casos de una regla",
+      "texto": "Cuando pidas la tabla de casos límite, revisa cuáles de las cuatro comprobaciones aplican a la regla y pide que se añadan los casos correspondientes.",
+      "pieza": "S-casos-limite"
+    },
+    {
+      "titulo": "Reproduce el fallo antes de arreglarlo",
+      "texto": "Si un reintento o una operación simultánea ha roto algo, pide al agente que describa qué ocurre, qué debería ocurrir y qué debe mantenerse. Tras tu confirmación, debe escribir la prueba que reproduce el fallo, mostrar que falla por el motivo correcto y corregir el código.",
+      "pieza": "S-corregir-fallo"
+    },
+    {
+      "titulo": "Fija el comportamiento actual antes de tocarlo",
+      "texto": "Para lo que un cliente pueda estar usando, pide primero pruebas que guarden lo que el sistema hace hoy, marcadas como descripción y no como regla.",
+      "pieza": "P-002"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0026",
+    "CAP-0035",
+    "CAP-0067",
+    "CAP-0054"
+  ],
+  "fuentes": [],
+  "libro": "Apéndice A, página 396."
+}

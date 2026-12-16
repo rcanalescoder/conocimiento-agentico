@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0256",
+  "definicion": "Una pasarela propia, como LiteLLM, es un servidor de la organización por el que pasan las llamadas de los agentes a los modelos. Decide a qué proveedores se envía cada una y lleva el registro de uso.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué aporta un servidor intermedio",
+      "parrafos": [
+        "Claude Code puede hablar con cualquier servicio que entienda sus llamadas en el mismo formato que la API de Anthropic, y la dirección a la que las envía se cambia en sus ajustes. Si esa dirección es la de un servidor que administra la propia organización, todas las peticiones de todos los equipos pasan por un único punto. Ese punto elige el proveedor de cada una y anota quién ha usado qué.",
+        "La diferencia con un servicio externo como OpenRouter está en quién gestiona el intermediario. Con una pasarela propia la organización decide las reglas de reparto y conserva el registro de uso, y a cambio tiene que montar y mantener ese servidor."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un equipo que reparte sus modelos desde un solo sitio",
+      "parrafos": [
+        "Una empresa tiene varios equipos que construyen aplicaciones con agentes, entre ellas el juego de los ladrillos con su regla de multibola. Quiere reservar los modelos más capaces para las tareas que lo necesitan, como diseñar o cambiar reglas ratificadas, y usar otros más baratos para buscar en el código o pasar pruebas.",
+        "En lugar de repartir una clave de cada proveedor a cada persona, administra una pasarela. Los ajustes de Claude Code de cada equipo apuntan a ella, y desde ahí se decide a qué proveedor va la sesión principal, cuál los subagentes y cuál las tareas de fondo. El reparto se decide en un solo sitio, y el registro de uso de la pasarela recoge las llamadas de todos los equipos."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Lo que no resuelve por sí sola",
+      "parrafos": [
+        "La pasarela decide a dónde van las llamadas, pero el código sigue saliendo hacia los proveedores que ella elija. Los modelos que no sean de Anthropic necesitan además su propio ensayo con Claude Code, porque pueden fallar las llamadas a herramientas o el aprovechamiento de la caché."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Define qué modelo hace cada tarea",
+      "texto": "Antes de configurar el reparto, decide con el agente qué modelo planifica y qué modelo se queda con las tareas mecánicas, y pide que lo diga en el plan. Esa petición ordena el trabajo, pero no configura la pasarela: el reparto real se ajusta en sus ajustes.",
+      "pieza": "P-084"
+    },
+    {
+      "titulo": "Anota qué modelo hizo cada cosa",
+      "texto": "Pide que al cerrar cada tarea el agente deje en el fichero de relevo la versión de Claude Code, el modelo usado, los subagentes lanzados y los intentos hasta tener las pruebas en verde. Ese relevo puede complementar el registro de uso de la pasarela y ayudar a relacionar las llamadas con el trabajo realizado.",
+      "pieza": "P-095"
+    },
+    {
+      "titulo": "Mantén las claves fuera del alcance del agente",
+      "texto": "Si las credenciales de la pasarela están en el proyecto, pide que se deniegue su lectura a la sesión y a los subagentes. La regla de CLAUDE.md solo lo recuerda y el permiso lo hace efectivo en las vías que cubre, de modo que comprueba también el acceso mediante shell y MCP.",
+      "pieza": "P-087"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0255",
+    "CAP-0247",
+    "CAP-0268",
+    "CAP-0200"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 15, página 304."
+}

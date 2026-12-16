@@ -1,0 +1,79 @@
+{
+  "id": "CAP-0208",
+  "definicion": "Un piloto comparativo repite cambios reales con y sin la herramienta que se quiere evaluar, con el mismo modelo y el mismo presupuesto y alternando el orden. Sirve para decidir con datos si compensa adoptarla.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cómo se plantea",
+      "parrafos": [
+        "Para saber si una herramienta mejora el trabajo no basta con probarla una vez: el segundo intento ya conoce la solución y sale mejor. Por eso se parte del mismo commit y se aplican los mismos verificadores a las dos alternativas, se alterna cuál va primero y, si en la segunda pasada el equipo ya conoce la solución, se anota esa circunstancia.",
+        "Se mide por separado cuánto cuesta preparar cada alternativa y cuánto trabajo da mantenerla, y también cuánto tiempo pasa desde el primer commit de una rama hasta su integración y cuánto de ese intervalo espera una revisión. Se anotan los cambios rechazados o abandonados y el motivo."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Qué se mantiene igual y qué se mide",
+      "columnas": [
+        "Se mantiene igual",
+        "Se mide en cada ensayo"
+      ],
+      "filas": [
+        [
+          "El commit de partida y los verificadores",
+          "Tokens, tiempo e intentos por cambio aceptado"
+        ],
+        [
+          "El modelo, el presupuesto y el contexto inicial",
+          "Las veces que la herramienta interrumpe a la persona"
+        ],
+        [
+          "Los criterios de aceptación",
+          "Cuántas veces el informe del agente no coincide con las pruebas"
+        ],
+        [
+          "Un orden alternado entre las dos formas de trabajar",
+          "Cambios rechazados o abandonados, y por qué"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Cuatro cambios del juego de ladrillos",
+      "parrafos": [
+        "El piloto previsto para evaluar una aplicación de SDD repite cuatro cambios del juego, uno de cada tipo: la multibola, la subida de 50 a 75 puntos base del ladrillo x3, la corrección de un fallo de puntuación y el cambio de color de un ladrillo. Cada uno se hace con el proyecto preparado para Claude Code y con la aplicación, al menos dos veces en cada caso.",
+        "Los resultados decidirían los umbrales de coste y de interrupciones que quedan pendientes. El piloto está planteado, pero todavía no se ha ejecutado. Podría salir, por ejemplo, que la aplicación ayude a recuperar la regla vigente y que, aun así, corregir una puntuación pequeña a mano cueste menos."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Una comparación distinta para saber qué delegar",
+      "parrafos": [
+        "Para decidir qué cambios compensa encargar al agente se prepararían tareas equivalentes, unas con agente y otras sin él, y se sumarían los minutos que otra persona dedica a entender y revisar cada propuesta. Unos días después alguien que no hubiera hecho el cambio tendría que localizar la regla, explicar por qué se eligió esa solución y hacer una modificación pequeña sin ayuda del agente."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Empieza con una comparación pequeña",
+      "texto": "Resuelve la misma tarea con la skill o la regla cargada y sin ella, con las mismas pruebas, y compara cuántas pasan y cuántos tokens se gastan en cada caso.",
+      "pieza": "P-127"
+    },
+    {
+      "titulo": "Registra el entorno de cada ensayo",
+      "texto": "Anota la versión del agente, el modelo y los intentos hasta tener las pruebas en verde, para que dos ensayos se puedan comparar.",
+      "pieza": "P-095"
+    },
+    {
+      "titulo": "Alterna el orden y anota lo que ya se sabía",
+      "texto": "Si una alternativa va siempre primero, la segunda se beneficia de lo aprendido. Alterna cuál empieza y apunta cuándo el equipo ya conocía la solución."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0207",
+    "CAP-0258",
+    "CAP-0178",
+    "CAP-0132"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 15, 16 y 21 y apéndice C, páginas 305, 310, 311, 354, 443, 445 y 446."
+}

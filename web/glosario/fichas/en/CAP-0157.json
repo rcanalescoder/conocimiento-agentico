@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0157",
+  "definicion": "It is the situation of someone who builds their way of developing on a single model provider and is at its mercy if that provider withdraws a model, raises the price or suspends the service. It is worth knowing which pieces can be replaced and having tried an alternative before it is needed.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "A real case of withdrawal",
+      "parrafos": [
+        "On 12 June 2026, a few days after Anthropic released its Fable model, the United States Government ordered it, for reasons of national security, to block access to that model for anyone without US nationality, whether inside or outside the country. To comply with the order, the company suspended access for all its customers. Access was restored later, but during that time anyone who had built their way of working on that model was left without it from one day to the next.",
+        "The reasons for having to switch are usually more ordinary: a price rise, the withdrawal of a model or an outage of the service. With a subscription you pay a fixed fee with usage limits, and with the API you pay for every token, so if the provider changes the terms, the same work can cost much more. An organisation that builds all its software with a single provider has no way of avoiding these changes."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "What can be changed without redoing everything",
+      "parrafos": [
+        "A team works with Claude Code as its agent. Claude Code sends every request to the model at an Internet address which, by default, is that of the provider's servers, along with the credentials and the model name. In its settings file, the address and the credentials can be changed, and you can choose which model is used for the main session, for the subagents and for background tasks. At the other end, any service that understands those calls in the same format can respond.",
+        "If one day the usual model stops being available, the team can redirect the agent to another provider, to a gateway or to a model running on its own machine, and reserve the most capable models for what needs them. What does not change is the repository: the specifications, the tests and the handover stay where they were. If the team had already tried that alternative on a closed task, it knows what to expect. If not, it finds out in the middle of the emergency."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "An alternative model is not identical",
+      "parrafos": [
+        "Another model may reason worse, fit less in memory or use tools less well, and some local model services send the code off the machine even though they appear not to. Changing model means repeating the checks and reviewing where the code travels."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Note which model serves each task",
+      "texto": "Before working with a model other than the usual one, ask the agent to read the configuration and tell you which model serves the main session, which the subagents and which the background tasks. If any is still the previous provider's without your having asked for it, it should warn you before starting.",
+      "pieza": "P-097"
+    },
+    {
+      "titulo": "Test the alternative on a change that is already closed",
+      "texto": "Repeat a finished task with another model, rebuilding the environment from the repository alone and running the same verifiers. The prompt is long and asks for repetitions, so it is best kept for a bounded change.",
+      "pieza": "P-099"
+    },
+    {
+      "titulo": "Decide in writing which data may leave",
+      "texto": "Before sending your code to an intermediary service or to another company, note which projects may use it and which may not. Some services forward every call to a third party."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0133",
+    "CAP-0247",
+    "CAP-0255",
+    "CAP-0256"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic (2026, 12 June). *Statement on the directive to suspend Fable 5 access*.",
+      "url": "https://www.anthropic.com/news/fable-mythos-access",
+      "etiqueta": "anthropic.com"
+    }
+  ],
+  "libro": "Chapters 10 and 15, pages 224 and 303 (Spanish edition).",
+  "huella": "2d4704527038e768"
+}

@@ -1,0 +1,81 @@
+{
+  "id": "CAP-0120",
+  "definicion": "Antes de transformar datos de forma que no se pueda deshacer, se acuerdan la compatibilidad entre versiones y el camino de vuelta atrás. El código y los datos deben cambiar de manera coordinada y la vuelta atrás se ensaya antes de desplegar.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué los datos complican la vuelta atrás",
+      "parrafos": [
+        "Volver a una versión anterior del programa es sencillo mientras el programa no guarde nada. Con datos guardados, la versión antigua tiene que seguir entendiendo los datos que la nueva ha dejado. Si una versión cambia la estructura de la base de datos, el despliegue incluye scripts de migración: programas que transforman los datos existentes para adaptarlos al esquema nuevo.",
+        "Algunas migraciones destruyen información, como eliminar una columna o fusionar dos tablas, y no hay un script inverso que devuelva la base de datos exactamente a como estaba. Por eso conviene escribirlas por pasos: primero se añade lo nuevo sin quitar lo viejo, después se despliega el código que usa la estructura nueva y, solo cuando ninguna versión en marcha depende de la antigua, una migración posterior la retira."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La divisa en la tabla de cuentas",
+      "parrafos": [
+        "En un banco, la tabla de cuentas guarda en su esquema 1 el titular y el saldo. Más adelante se quiere guardar también la divisa, y una migración añade esa columna: es el esquema 2. La base de datos lleva una pequeña tabla, por ejemplo schema_version, con el número de versión, una descripción y la fecha de cada cambio, y cada versión del programa declara qué esquemas admite."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Qué esquema admite cada versión del programa",
+      "columnas": [
+        "Versión del programa",
+        "Esquema que admite",
+        "Qué ocurre"
+      ],
+      "filas": [
+        [
+          "1.4",
+          "Solo el 1",
+          "No sabe nada de la divisa"
+        ],
+        [
+          "1.5",
+          "El 1 y el 2",
+          "Escribe la divisa, pero tolera que la columna no exista"
+        ],
+        [
+          "1.6",
+          "Solo el 2",
+          "Se detiene al arrancar si la base sigue en el esquema 1, con un mensaje que dice qué migración falta"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Cómo se vuelve atrás",
+      "parrafos": [
+        "Con el esquema 2 ya aplicado, desde la 1.6 se puede volver a la 1.5, porque admite los dos esquemas. Volver a la 1.4 exigiría antes devolver los datos al esquema 1.",
+        "Por eso la vuelta atrás se ensaya antes de desplegar y no el día que hace falta: se despliega la versión nueva, se vuelve a la etiqueta anterior y se comprueba que arranca con los datos ya migrados. Antes de aplicar la migración se hace una copia de los datos y se anota cuánto se tarda en restaurarla, y si la migración destruye información sin remedio, se avisa antes y se espera la decisión de una persona."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide cambios que añadan antes de quitar",
+      "texto": "Cuando un cambio toque el esquema de datos, pide que lo nuevo se añada sin quitar lo viejo y que el código funcione con los dos esquemas. Lo antiguo se retira en una versión posterior, cuando se vea que nadie lo usa.",
+      "pieza": "P-047"
+    },
+    {
+      "titulo": "Haz que el programa compruebe la versión de los datos al arrancar",
+      "texto": "Pide que cada migración sea un fichero versionado, que se anote en la tabla de versiones y que el código declare qué esquemas admite y se detenga con un mensaje claro si no coincide.",
+      "pieza": "S-versiones-coordinadas",
+      "aparte": "La skill también asigna números de versión del programa y reglas para servicios; léela entera antes de adoptarla."
+    },
+    {
+      "titulo": "Ensaya la vuelta atrás con datos migrados",
+      "texto": "Pide que se escriban los pasos y se prueben en un entorno de pruebas, y que haga una copia antes de migrar con el tiempo de restauración. La posibilidad de volver atrás depende de que la versión anterior sea compatible con los datos migrados o de que exista un procedimiento de recuperación adecuado.",
+      "pieza": "P-047"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0117",
+    "CAP-0232",
+    "CAP-0111",
+    "CAP-0035"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 6 y apéndices A y B, páginas 167, 168, 407 y 427."
+}

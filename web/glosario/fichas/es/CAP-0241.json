@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0241",
+  "definicion": "Un linter es un programa que analiza el código sin ejecutarlo y señala errores probables y reglas incumplidas, indicando el fichero y la línea. Se puede lanzar en el editor, en el equipo o en la integración continua, y devuelve un aviso o un error según cómo se haya configurado.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué mira y qué no",
+      "parrafos": [
+        "Un linter no es un formateador, ni un compilador, ni una prueba de comportamiento. Lee el código y lo contrasta con un conjunto de reglas: de estilo (nombres, comillas, longitud de las funciones), de errores probables (una variable declarada y nunca usada, una comparación que siempre da lo mismo, una promesa cuyo error no se recoge) y de construcciones que el equipo ha decidido prohibir. Cada lenguaje tiene los suyos, como ESLint para JavaScript y TypeScript, Ruff o Pylint para Python o Checkstyle para Java.",
+        "Las reglas se guardan en un fichero del repositorio, por ejemplo eslint.config.js. Se parte de un conjunto recomendado y se añade o se desactiva lo que haga falta, decidiendo para cada regla si incumplirla es un aviso o un error. Algunas se corrigen solas con una opción como --fix. El nombre viene de lint, un programa de los laboratorios Bell para revisar código en C, llamado así por la pelusa de la ropa: defectos pequeños que no impiden funcionar pero mejor quitar."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Que el juego no use Math.random",
+      "parrafos": [
+        "En el juego de romper ladrillos las pruebas dependen de un generador de números con semilla, para que cada ejecución sea repetible. El equipo lo escribe en el CLAUDE.md, pero el agente puede olvidar la frase en una sesión larga. Para que no dependa de su memoria, añaden una regla del linter que prohíbe llamar a Math.random en la lógica del juego.",
+        "Si el agente la usa de todos modos, el linter le señala el fichero y la línea exactos, tanto en el editor como en la integración continua. Si esa comprobación es obligatoria y la rama principal está protegida, un cambio con esa llamada no puede integrarse."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Frente a SonarQube",
+      "parrafos": [
+        "SonarQube también analiza el código sin ejecutarlo y muchas de sus reglas se parecen a las de un linter, pero reúne en un solo informe calidad, seguridad, duplicados, complejidad, cobertura y los resultados de linters externos. Un linter suele centrarse en un lenguaje y responder rápido en el editor; ambos aplican las reglas que haya configurado el equipo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Convierte en regla del linter lo que no quieres que se olvide",
+      "texto": "Si una convención es mecánica (no usar una función, no importar de cierta carpeta), una regla que falle avisa con fichero y línea. Una frase en un fichero de instrucciones depende de que el agente la lea y la recuerde."
+    },
+    {
+      "titulo": "Pasa la comprobación tras cada edición y no la apagues",
+      "texto": "Pide que, después de editar, el agente ejecute el formateador y las pruebas rápidas, y que no desactive una regla para que el resultado pase. La petición también propone límites de tamaño para los ficheros y las funciones.",
+      "pieza": "P-039"
+    },
+    {
+      "titulo": "Haz que el linter sea una condición de la integración",
+      "texto": "Añádelo a la CI como paso obligatorio sobre el commit candidato. Esa petición pide además una política de integración y te dice qué protección de rama activar; sin esa protección, un fallo del linter no impide integrar.",
+      "pieza": "P-068"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0021",
+    "CAP-0214",
+    "CAP-0113",
+    "CAP-0077"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 6, página 153."
+}

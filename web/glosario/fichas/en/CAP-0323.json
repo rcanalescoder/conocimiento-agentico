@@ -1,0 +1,63 @@
+{
+  "id": "CAP-0323",
+  "definicion": "When all the tasks in a batch are done, deriving the task list again from the approved specification, looking at the current code and tests, in a clean session. If the list comes out empty, that review has found no pending tasks; traceability and tests still have to be checked.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it is for",
+      "parrafos": [
+        "Tasks are derived from the specification before code is written. Once they are finished, nothing ensures that the set covers everything that was agreed: a badly cut task, a forgotten branch or a requirement that was left out go unnoticed because the board is empty. Asking for the derivation again, now with the written code in front of it, turns the question into a check: if the list comes out empty, the traceability between requirements, code and tests is reviewed; if possible gaps appear, they are studied before the batch is closed."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Multiball when there are already 200 balls",
+      "parrafos": [
+        "An agent finishes the multiball tasks. All of them are marked as done and the tests pass. In a clean session it is asked to derive the tasks again from the approved requirements, looking at the current code. The list comes out with one pending task: no test covers what happens when a multiball arrives and there are already 200 balls in play.",
+        "That gap is sent back before closing. If the list had come out empty, a traceability table would be requested, with each requirement, the code that implements it and the test that covers it. This is an illustrative case; the 200-ball rule is the game's real one."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "An empty list means that this review has found nothing uncovered, not that the system is correct. Nor does it replace the tests or review by a person."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Close the batch with a fresh derivation",
+      "texto": "When everything is marked as done, open a clean session and ask for a task list from the approved specification, with the current code and tests in front of it. If anything remains, go back to work before closing."
+    },
+    {
+      "titulo": "Compare what was done with what was agreed",
+      "texto": "The prompt asks to cross-check the implementation against the approved changes and the tasks: which requirements have neither code nor a test and which code does not answer to any, without fixing anything.",
+      "pieza": "P-120"
+    },
+    {
+      "titulo": "Use the skill when the tasks are closed",
+      "texto": "The skill first reviews the form (identifiers, scenarios, requirements noted on each task) and then cross-checks what was done against what was asked. It is not used while tasks remain open.",
+      "pieza": "S-contrastar"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0042",
+    "CAP-0319",
+    "CAP-0060",
+    "CAP-0013"
+  ],
+  "fuentes": [
+    {
+      "texto": "ZenWave 360 (n.d.). *Two Loops: Model-driven development with agents*. ZenWave 360 Docs.",
+      "url": "https://www.zenwave360.io/docs/ai-assisted-model-driven-development/",
+      "etiqueta": "zenwave360.io"
+    },
+    {
+      "texto": "García Sainz-Aja, I. (2026). *Spec-driven development Two Loops: Agentic away from keyboard loop*.",
+      "url": "https://ivangsa.com/articles/sdd-two-loops-agentic-away-from-keyboard-loop/",
+      "etiqueta": "ivangsa.com"
+    }
+  ],
+  "libro": "Page 357 (Spanish edition).",
+  "huella": "4dffbd5d736e875d"
+}

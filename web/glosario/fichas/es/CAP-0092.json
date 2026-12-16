@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0092",
+  "definicion": "Es un registro persistente, fuera de la conversación, que anota cada intento de una ejecución con sus efectos y su resultado. Sirve para continuar desde un punto seguro o conciliar el estado cuando se interrumpe el trabajo o se pierde una respuesta.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué añade a Git",
+      "parrafos": [
+        "Un commit identifica una versión del proyecto, pero no dice qué se intentó para llegar a ella. Si una ejecución se interrumpe a mitad, hace falta saber en qué petición estaba el agente y hasta dónde llegó. La bitácora guarda eso: qué se pidió, con qué versión de las instrucciones y del contexto, qué operación se intentó, qué cambió y qué dijeron las comprobaciones.",
+        "Se puede empezar a mano, con un cuaderno en la raíz del proyecto donde se apunta cada cambio pedido con su fecha, las palabras de la persona y lo que se decidió, y también lo que el agente decidió por su cuenta, como supuesto, para poder revisarlo. Una aplicación que automatice el trabajo tendrá que llevarla ella misma, además de coordinar varios procesos y recuperarse de un fallo."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una sesión cortada en mitad de un commit",
+      "parrafos": [
+        "Se le pide al agente que cree un commit y la sesión se cierra justo después. Al volver, nadie sabe si el commit llegó a crearse. Con el registro del intento (la tarea, el commit de partida y la operación pedida) se sabe qué se estaba haciendo, y el historial de Git dice si el commit existe.",
+        "Si existe, se continúa desde ahí. Si no, se repite la operación con la certeza de que no se duplica. Sin la anotación, habría que reconstruirlo con lo que recuerde la conversación."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué no debe contener",
+      "parrafos": [
+        "La bitácora no guarda secretos, como claves o contraseñas, ni el razonamiento privado del modelo. Cuando el contenido es voluminoso, se puede conservar una huella (hash) para identificarlo y comprobar una copia; la huella no permite recuperar el contenido."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Empieza con un cuaderno en la raíz",
+      "texto": "Pide al agente que lleve un cuaderno con la fecha, tus palabras y lo que se decide en cada cambio, y que apunte aparte lo que decida por su cuenta como supuesto.",
+      "pieza": "P-019",
+      "aparte": "Esta petición guarda el estado para retomar en otra sesión. El cuaderno de cambios con tus palabras forma parte de la [petición de arranque](#arranque)."
+    },
+    {
+      "titulo": "Anota el intento antes de ejecutarlo",
+      "texto": "Antes de una operación con efectos, apunta la tarea, el intento, la versión de partida y la operación; después, el resultado. Es lo que permite conciliar el estado tras un corte."
+    },
+    {
+      "titulo": "Cierra cada tarea con una nota que enlace la evidencia",
+      "texto": "Pide que enlace el registro capturado, el comando, el commit candidato y el resultado, y que no presente como prueba de ejecución una salida redactada por el propio agente.",
+      "pieza": "P-062"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0083",
+    "CAP-0185",
+    "CAP-0115",
+    "CAP-0099"
+  ],
+  "fuentes": [
+    {
+      "texto": "Casserini, M., Facchini, A. y Ferrario, A. (2026). *Beyond the «diff»: Addressing agentic entropy in agentic software development* [Trabajo de posición, HCXAI Workshop, CHI 2026]. arXiv.",
+      "url": "https://arxiv.org/abs/2604.16323v2",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Capítulos 2, 9, 18 y 20 y apéndice B, páginas 39, 200, 335, 341, 350 y 425."
+}

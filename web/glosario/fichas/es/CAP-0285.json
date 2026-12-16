@@ -1,0 +1,84 @@
+{
+  "id": "CAP-0285",
+  "definicion": "Una entidad es un objeto del modelo con identidad propia: sigue siendo el mismo aunque cambien sus datos, y por eso hace falta un identificador que permita distinguirlo de otro igual.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "El problema que resuelve",
+      "parrafos": [
+        "En un juego con multibola hay varias bolas en pantalla, y dos de ellas pueden coincidir un instante en posición y velocidad. Si el programa no puede distinguirlas, tampoco puede saber cuál golpeó un ladrillo, y eso importa porque el premio depende de la velocidad de esa bola concreta. La solución del modelado de dominio (DDD, diseño guiado por el dominio) es dar a la bola una identidad: un identificador que se conserva mientras la bola exista."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Bola-2 sigue siendo bola-2",
+      "parrafos": [
+        "Las bolas de la multibola llevan cada una su identificador: bola-1, bola-2, bola-3. Cuando bola-2 rebota en la pala cambia de dirección, y cuando se mueve cambia de posición, pero sigue siendo bola-2. Cualquier regla que hable de «la bola que golpeó el ladrillo» puede apoyarse en ese identificador."
+      ],
+      "codigo": "bola-1  posición (120, 340)   velocidad 4\nbola-2  posición (120, 340)   velocidad 4   ← mismos datos que bola-1, pero ==otra bola==\nbola-3  posición (300, 80)    velocidad 6",
+      "despues": [
+        "Las dos primeras tienen los mismos datos en este instante y no se pueden confundir. Eso es lo que distingue a una entidad: sus datos pueden coincidir con los de otra y seguir siendo cosas distintas."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Entidad y objeto valor, en el mismo juego",
+      "columnas": [
+        "",
+        "Entidad",
+        "Objeto valor"
+      ],
+      "filas": [
+        [
+          "Cómo se reconoce",
+          "Por su identificador",
+          "Por sus valores, con su unidad si son cantidades"
+        ],
+        [
+          "Qué pasa si cambian sus datos",
+          "Es la misma",
+          "Es otro valor"
+        ],
+        [
+          "Ejemplo",
+          "Una bola, con su identificador",
+          "La posición (120, 340)"
+        ]
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "El modelo que se le pide al agente conviene que diga cómo se identifica cada entidad. Si queda sin escribir, cada cambio puede resolverlo de una manera distinta."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide un modelo de dominio que diga qué cosas son entidades",
+      "texto": "Antes de escribir código, pide al agente un documento donde cada concepto aparezca como entidad o como objeto valor, con la razón y con la forma de identificar cada entidad. Así la diferencia queda escrita y no se decide de nuevo en cada cambio. La petición menciona los ficheros docs/glosario.md y docs/modelo-dominio.md: si no existen en tu proyecto, créalos antes o quita esas referencias.",
+      "pieza": "P-010"
+    },
+    {
+      "titulo": "Usa en el código los mismos nombres que en la especificación",
+      "texto": "Mantén un glosario con los términos del dominio y pide que se usen los mismos nombres en la especificación, los escenarios y el código. Si una misma cosa se llama de dos maneras, el agente puede tratarla como dos conceptos.",
+      "pieza": "P-021"
+    },
+    {
+      "titulo": "Comprueba con dos objetos de datos idénticos",
+      "texto": "Al revisar las pruebas, mira si hay alguna con dos entidades que comparten todos sus datos menos el identificador. Es un caso útil para ver si el código las confunde."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0294",
+    "CAP-0277",
+    "CAP-0300",
+    "CAP-0279"
+  ],
+  "fuentes": [
+    {
+      "texto": "Evans, E. (2003). *Domain-driven design: Tackling complexity in the heart of software*. Addison-Wesley."
+    }
+  ],
+  "libro": "Capítulo 3, páginas 72 y 73."
+}

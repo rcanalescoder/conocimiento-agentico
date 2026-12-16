@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0275",
+  "definicion": "An implementation accident is a behaviour that appears when the code is written or generated and that nobody ever agreed, such as the exact speed at which the ball bounces.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Where they come from",
+      "parrafos": [
+        "A short prompt leaves a lot unsaid. If you ask for a brick-breaking game with no further details, someone has to choose what speed the ball starts at, how many points each brick is worth or what happens if a corner is hit. The agent chooses as it writes. Some of those choices will be good and others not, but they all end up in the code with no record of who made them.",
+        "The problem appears later. Looking only at the code, you cannot tell what a person asked for from what appeared during generation, and the conversation in which it was asked is no use as a reference once the session is closed."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The speed nobody asked for",
+      "parrafos": [
+        "In the first version, the ball speeds up a little every ten bounces. Nobody asked for it: the agent added it because many similar games do. Players like it, and in time everyone takes it for granted that the game is like that.",
+        "Months later, someone asks for the ball code to be tidied up. The agent finds no rule that mentions speeding up, takes it for an unused leftover and removes it. The tests stay green, because none of them checked the acceleration, and the first complaints come from the players. Had someone reviewed that decision in time, today it would be a written rule with its test, or it would have been removed on purpose."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "With a throwaway prototype, a certain amount of improvisation can be tolerated. When the product has to evolve, you need to separate what was asked for from what the model assumed, and in fields with documentation obligations, such as a medical application, not knowing what conditions a decision depends on can have legal consequences."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask the agent for the list of decisions it took on its own",
+      "texto": "After a first delivery, ask it to list the values and rules it chose without being asked, each with the place in the code where it is. You decide which stay, which change and which have to be written into the specification."
+    },
+    {
+      "titulo": "Give a name and a place in the specification to the values that change the behaviour",
+      "texto": "If a maximum, a limit or a speed affects how the game is played, write it in the specification instead of leaving it loose in the code, and ask for a figure when a word without a measure such as “fast” appears.",
+      "pieza": "P-025"
+    },
+    {
+      "titulo": "Review the edge cases before the tests",
+      "texto": "Have the agent prepare a table with each edge case, its input and the expected result, and mark the doubtful ones for you to decide. That way the difficult decisions are taken in plain view, instead of being settled without notice during implementation.",
+      "pieza": "P-029"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0289",
+    "CAP-0292",
+    "CAP-0300",
+    "CAP-0307"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 2, page 29 (Spanish edition).",
+  "huella": "d3d16fe88acd7217"
+}

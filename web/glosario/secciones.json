@@ -1,0 +1,172 @@
+{
+ "_orden": [
+  "fundamentos-y-vocabulario",
+  "que-se-pide",
+  "como-se-organiza",
+  "como-se-comprueba",
+  "como-se-protege",
+  "seguridad",
+  "como-se-cambia",
+  "integrar-y-entregar",
+  "usarla-y-mantenerla",
+  "como-trabaja-el-agente",
+  "coste-y-aprendizaje",
+  "espectro-y-variantes-del-metodo",
+  "herramientas-del-oficio",
+  "conocimiento-entre-proyectos"
+ ],
+ "fundamentos-y-vocabulario": {
+  "color": "#17365d",
+  "es": {
+   "nombre": "Fundamentos y vocabulario",
+   "que": "Las palabras que aparecen en todo lo demás."
+  },
+  "en": {
+   "nombre": "Foundations and vocabulary",
+   "que": "The words that appear in everything else."
+  }
+ },
+ "que-se-pide": {
+  "color": "#34407f",
+  "es": {
+   "nombre": "Qué se pide",
+   "que": "Cómo contarle al agente lo que quieres y dejarlo escrito."
+  },
+  "en": {
+   "nombre": "What is asked for",
+   "que": "How to tell the agent what you want and get it in writing."
+  }
+ },
+ "como-se-organiza": {
+  "color": "#753863",
+  "es": {
+   "nombre": "Cómo se organiza",
+   "que": "Las partes de la aplicación y las decisiones que las explican."
+  },
+  "en": {
+   "nombre": "How it is organised",
+   "que": "The parts of the application and the decisions behind them."
+  }
+ },
+ "como-se-comprueba": {
+  "color": "#0b7575",
+  "es": {
+   "nombre": "Cómo se comprueba",
+   "que": "Pruebas, casos y evidencias para saber si hace lo acordado."
+  },
+  "en": {
+   "nombre": "How it is checked",
+   "que": "Tests, cases and evidence that show whether it does what was agreed."
+  }
+ },
+ "como-se-protege": {
+  "color": "#c2412d",
+  "es": {
+   "nombre": "Cómo se protege",
+   "que": "Lo que impide cambiar sin permiso algo que ya aprobaste."
+  },
+  "en": {
+   "nombre": "How it is protected",
+   "que": "What stops something you approved from being changed without permission."
+  }
+ },
+ "seguridad": {
+  "color": "#b8326e",
+  "es": {
+   "nombre": "Seguridad",
+   "que": "Claves, dependencias y datos que conviene vigilar."
+  },
+  "en": {
+   "nombre": "Security",
+   "que": "Keys, dependencies and data worth watching."
+  }
+ },
+ "como-se-cambia": {
+  "color": "#9c6100",
+  "es": {
+   "nombre": "Cómo se cambia",
+   "que": "Cambios pequeños, con su motivo y su rastro."
+  },
+  "en": {
+   "nombre": "How it changes",
+   "que": "Small changes, each with its reason and its trail."
+  }
+ },
+ "integrar-y-entregar": {
+  "color": "#7d6b12",
+  "es": {
+   "nombre": "Integrar y entregar",
+   "que": "Cómo llega un cambio a la versión que usa la gente."
+  },
+  "en": {
+   "nombre": "Integrating and delivering",
+   "que": "How a change reaches the version people use."
+  }
+ },
+ "usarla-y-mantenerla": {
+  "color": "#2f6f95",
+  "es": {
+   "nombre": "Usarla y mantenerla",
+   "que": "Arrancar, medir y entender la aplicación con el tiempo."
+  },
+  "en": {
+   "nombre": "Using and maintaining it",
+   "que": "Starting, measuring and understanding the application over time."
+  }
+ },
+ "como-trabaja-el-agente": {
+  "color": "#4f5fd1",
+  "es": {
+   "nombre": "Cómo trabaja el agente",
+   "que": "Contexto, memoria, permisos y reparto del trabajo."
+  },
+  "en": {
+   "nombre": "How the agent works",
+   "que": "Context, memory, permissions and how work is shared out."
+  }
+ },
+ "coste-y-aprendizaje": {
+  "color": "#9a5a2e",
+  "es": {
+   "nombre": "Coste y aprendizaje",
+   "que": "En qué se va el gasto y qué se aprende de cada tanda."
+  },
+  "en": {
+   "nombre": "Cost and learning",
+   "que": "Where the money goes and what each batch teaches you."
+  }
+ },
+ "espectro-y-variantes-del-metodo": {
+  "color": "#6f5f87",
+  "es": {
+   "nombre": "Variantes del método",
+   "que": "Cuánta especificación necesita cada caso y quién propone cada enfoque."
+  },
+  "en": {
+   "nombre": "Variants of the method",
+   "que": "How much specification each case needs and who proposes each approach."
+  }
+ },
+ "herramientas-del-oficio": {
+  "color": "#4a647d",
+  "es": {
+   "nombre": "Herramientas",
+   "que": "Los programas y órdenes con los que se hace este trabajo."
+  },
+  "en": {
+   "nombre": "Tools",
+   "que": "The programs and commands used to do this work."
+  }
+ },
+ "conocimiento-entre-proyectos": {
+  "color": "#4d6b57",
+  "es": {
+   "nombre": "Conocimiento entre proyectos",
+   "que": "Lo que se puede llevar de un proyecto al siguiente."
+  },
+  "en": {
+   "nombre": "Knowledge across projects",
+   "que": "What can be carried from one project to the next."
+  }
+ }
+}

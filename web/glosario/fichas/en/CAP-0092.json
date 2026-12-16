@@ -1,0 +1,61 @@
+{
+  "id": "CAP-0092",
+  "definicion": "A persistent record, kept outside the conversation, that notes each attempt of a run with its effects and its result. It lets you continue from a safe point or reconcile the state when the work is interrupted or a response is lost.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it adds to Git",
+      "parrafos": [
+        "A commit identifies a version of the project, but it does not say what was attempted to reach it. If a run is interrupted halfway, you need to know which prompt the agent was on and how far it got. The logbook keeps that: what was asked, with which version of the instructions and the context, which operation was attempted, what changed and what the checks said.",
+        "You can start by hand, with a notebook in the project root where you note each requested change with its date, the person's words and what was decided, and also what the agent decided on its own, as an assumption, so that it can be reviewed. An application that automates the work will have to keep it itself, as well as coordinating several processes and recovering from a failure."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A session cut off in the middle of a commit",
+      "parrafos": [
+        "The agent is asked to create a commit and the session closes right afterwards. On coming back, nobody knows whether the commit was created. With the record of the attempt (the task, the starting commit and the requested operation) you know what was being done, and the Git history says whether the commit exists.",
+        "If it exists, you continue from there. If not, the operation is repeated with the certainty that nothing is duplicated. Without the note, you would have to reconstruct it from whatever the conversation remembers."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What it must not contain",
+      "parrafos": [
+        "The logbook does not store secrets, such as keys or passwords, or the model's private reasoning. When the content is bulky, you can keep a hash to identify it and to check a copy; the hash does not let you recover the content."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Start with a notebook in the root",
+      "texto": "Ask the agent to keep a notebook with the date, your words and what is decided in each change, and to note separately, as an assumption, whatever it decides on its own.",
+      "pieza": "P-019",
+      "aparte": "This prompt saves the state so that work can be picked up in another session. The notebook of changes with your words is part of the [starter prompt](#arranque)."
+    },
+    {
+      "titulo": "Note the attempt before running it",
+      "texto": "Before an operation with effects, note the task, the attempt, the starting version and the operation; afterwards, the result. That is what lets you reconcile the state after an interruption."
+    },
+    {
+      "titulo": "Close each task with a note that links the evidence",
+      "texto": "Ask it to link the captured log, the command, the candidate commit and the result, and not to present as proof of execution an output written by the agent itself.",
+      "pieza": "P-062"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0083",
+    "CAP-0185",
+    "CAP-0115",
+    "CAP-0099"
+  ],
+  "fuentes": [
+    {
+      "texto": "Casserini, M., Facchini, A. and Ferrario, A. (2026). *Beyond the “diff”: Addressing agentic entropy in agentic software development* [Position paper, HCXAI Workshop, CHI 2026]. arXiv.",
+      "url": "https://arxiv.org/abs/2604.16323v2",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Chapters 2, 9, 18 and 20 and appendix B, pages 39, 200, 335, 341, 350 and 425 (Spanish edition).",
+  "huella": "9c01ce9c5d69e2e5"
+}

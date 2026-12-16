@@ -1,0 +1,108 @@
+{
+  "id": "CAP-0132",
+  "definicion": "Es una lista numerada de 38 pasos de uso de una aplicación de SDD, de USO-01 a USO-38 y desde instalarla hasta entregar el trabajo. Sirve como base para diseñar la aplicación y para comprobar después qué pasos cubre.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué es y para qué se numera",
+      "parrafos": [
+        "El recorrido describe, paso a paso, lo que hará una persona y lo que deberá hacer la aplicación en cada momento. Los identificadores USO-nn permiten citar un paso desde un requisito y enlazarlo con las vistas, los ficheros y las operaciones que se diseñen. Cuando haya una implementación, servirán para registrar qué pasos están cubiertos y comprobados y cuáles siguen pendientes.",
+        "Los pasos están agrupados en nueve fases, que son el orden natural de trabajo con un proyecto:"
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Las fases del recorrido",
+      "columnas": [
+        "Fase",
+        "Pasos",
+        "Qué se resuelve"
+      ],
+      "filas": [
+        [
+          "1. Instalar la aplicación",
+          "USO-01 a USO-03",
+          "Un paquete único, la comprobación de lo que necesita y la separación entre instalar y preparar un proyecto"
+        ],
+        [
+          "2. Arrancar y volver al trabajo",
+          "USO-04 a USO-06",
+          "Interfaz propia sobre los ficheros del repositorio y retomar una sesión sin releer la conversación"
+        ],
+        [
+          "3. Definir un nuevo proyecto",
+          "USO-07 a USO-10",
+          "Elegir carpeta o repositorio y escribir el propósito con las propias palabras"
+        ],
+        [
+          "4. Definir la arquitectura",
+          "USO-11 a USO-14",
+          "Proponer una base tecnológica con alternativas y ratificarla"
+        ],
+        [
+          "5. Definir el modo de utilización",
+          "USO-15 a USO-17",
+          "Modo guiado o automático, rigor según el riesgo y límites de gasto"
+        ],
+        [
+          "6. Usar skills y comandos",
+          "USO-18 a USO-21",
+          "Mostrar de dónde procede cada mecanismo del entorno del agente e incorporar skills de forma controlada"
+        ],
+        [
+          "7. Definir la intención y encargar el cambio",
+          "USO-22 a USO-27",
+          "Formular la intención, analizarla y ratificar"
+        ],
+        [
+          "8. Ver el proyecto en pantalla",
+          "USO-28 a USO-31",
+          "Navegar desde la intención hasta las pruebas y la evidencia"
+        ],
+        [
+          "9. Validar, integrar y entregar",
+          "USO-32 a USO-38",
+          "Pruebas, revisión, integración y entrega"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dos pasos y un requisito que remite a ellos",
+      "parrafos": [
+        "Por ejemplo, USO-25 describe cómo la aplicación registraría la versión de un cambio aprobada por una persona y avisaría si un cambio posterior invalida esa aprobación. USO-17 contempla fijar de antemano límites de consumo, tiempo e intentos.",
+        "Los requisitos citan el paso del que proceden. El que pide que la aplicación hable con el agente mediante un contrato de capacidades remite a USO-05, y el que pide comprobar qué llegó a ejecutarse antes de reintentar una operación tras un corte remite a USO-38."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Es un diseño, no un producto",
+      "parrafos": [
+        "El recorrido es la especificación de una aplicación que se plantea construir, no la descripción de una que exista. Quien no piense construir ninguna puede usar el mismo método con las carencias de su proyecto: escribir cada una como requisito con prioridad y hacer un piloto pequeño para ver si compensa resolverla."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe el recorrido de tu proyecto como pasos numerados",
+      "texto": "Describe qué hace la persona y qué debe hacer el sistema en cada paso, de principio a fin. Dale un identificador a cada uno para poder citarlo."
+    },
+    {
+      "titulo": "Cita el paso desde cada requisito",
+      "texto": "Redacta cada requisito con su paso de procedencia y con la comprobación que dirá si se cumple. La petición ayuda a concretar términos sin medida, como «rápido», pero el enlace con el paso y la comprobación hay que pedirlos aparte.",
+      "pieza": "P-025"
+    },
+    {
+      "titulo": "Lleva la cuenta de lo cubierto",
+      "texto": "Anota qué pasos están implementados y comprobados y cuáles siguen pendientes, para ver el avance sin releer todo."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0243",
+    "CAP-0146",
+    "CAP-0208",
+    "CAP-0302"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 20 y apéndice B, páginas 350, 351 y 419."
+}

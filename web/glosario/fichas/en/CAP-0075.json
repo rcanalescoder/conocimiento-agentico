@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0075",
+  "definicion": "You can tell the agent that, when a requested change alters the rules the project started with, it should ask whether you want to update them before going on. Since it is an instruction, it is worth checking that the agent follows it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What the starting rules are",
+      "parrafos": [
+        "When a project starts, a set of working rules is fixed that the agent will read in every session: how the project is organised, which technology is used, what it must ask before doing something and where changes are recorded. They are usually kept in an instructions file in the repository, such as CLAUDE.md.",
+        "Over time, a new request can clash with one of those rules without anyone noticing. If the agent follows it to the letter, it does not do what you asked; if it ignores it, the rules stop being what they claim to be. The starter prompt therefore includes an instruction: if a requested change alters the given rules, the agent asks whether they should be updated."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A library in a project with no dependencies",
+      "parrafos": [
+        "The brick-breaking game started with the rule that it is written in JavaScript without dependencies, with the physics done by hand, and that the tests are run with npm test. Weeks later, you ask for every bounce to make a sound.",
+        "To play sound, a library is convenient, which contradicts the rule. The agent neither installs it nor stays silent: it asks whether you want to update the rule to allow that dependency. If you say yes, the instructions file is changed in the same change and the reason is on record. If you say no, another solution is found within the rule.",
+        "In both cases the instructions still describe how the project is really worked on."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "It is an instruction, not a block",
+      "parrafos": [
+        "A prompt guides the agent but does not oblige it, and in a long session it may forget to ask. The rules that really matter are best checked with a program, such as a hook or continuous integration, so as not to depend on its memory."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Include the question in the project's instructions",
+      "texto": "Add to CLAUDE.md a line saying that, if a requested change contradicts the general rules, the agent must ask before going on. After pasting the starter prompt, read what the agent has saved, because that is what it will read in every session.",
+      "aparte": "The [starter prompt](#arranque) already includes this instruction."
+    },
+    {
+      "titulo": "Protect what must not change without your permission",
+      "texto": "For the project's constitution and the ratified tests, ask the agent to stop, show you what it would change and wait for your answer. The prompt covers those two cases, not every rule in the instructions file.",
+      "pieza": "P-105"
+    },
+    {
+      "titulo": "Change the rule in writing and in the same change",
+      "texto": "When you answer yes, ask for the new rule to be written in the instructions file next to the code that needs it, with the reason, so that no old rules are left contradicting the code."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0145",
+    "CAP-0153",
+    "CAP-0154",
+    "CAP-0076"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 2, page 39 (Spanish edition).",
+  "huella": "5733a620a4fb5292"
+}

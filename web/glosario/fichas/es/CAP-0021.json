@@ -1,0 +1,66 @@
+{
+  "id": "CAP-0021",
+  "definicion": "Un linter es un programa que revisa el código sin ejecutarlo entero. Configurado para limitar el tamaño de las funciones y de los ficheros y su complejidad, ayuda a detectar algunos problemas que dificultan entender y cambiar el código.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué problema resuelve",
+      "parrafos": [
+        "Una función de 120 líneas puede pasar todas las pruebas y costar mucho de modificar en la tarea siguiente. Las pruebas dicen si el programa se comporta como se acordó, pero no si será fácil de entender y de cambiar dentro de un mes. Para eso se fijan límites objetivos y se encarga a una herramienta que los compruebe en cada cambio.",
+        "Los límites habituales son tres: las líneas que puede tener una función, las que puede tener un fichero y la complejidad ciclomática, que es el número de caminos independientes que recorre una función según las decisiones que contenga (cada condición o bucle añade uno)."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Los límites del juego de ladrillos",
+      "parrafos": [
+        "En el proyecto del juego de romper ladrillos, el fichero de instrucciones fija, a modo de ejemplo, funciones de hasta 40 líneas, ficheros de hasta 180 y una complejidad ciclomática de hasta 10. El linter lo comprueba con las reglas max-lines-per-function, max-lines y complexity de ESLint, y la integración continua (el proceso automático que ejecuta las comprobaciones en cada cambio) falla si algún fichero del candidato supera esos límites.",
+        "Cuando el agente añade la multibola en una función demasiado larga, no hace falta que nadie lo advierta ni que el agente recuerde la instrucción: el linter señala el fichero y la línea, y el agente la divide antes de dar el cambio por terminado."
+      ],
+      "codigo": "Instrucción: funciones de hasta ==40== líneas, ficheros de hasta ==180==, complejidad ciclomática de hasta ==10==.\nComprobación: max-lines-per-function, max-lines y complexity (ESLint) en cada cambio."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Por qué un linter y no solo una instrucción",
+      "parrafos": [
+        "Un fichero de instrucciones orienta al agente, pero no le obliga: en una sesión larga puede saltarse una norma. Por eso las reglas de estilo y de estructura que un programa puede detectar en segundos se pasan a un linter, y el fichero de instrucciones queda para lo que exige criterio. Lo mismo ocurre con las reglas de arquitectura, como qué módulo puede llamar a cuál: escritas como reglas ejecutables, fallan en cuanto un cambio cruza la frontera, aunque el agente haya olvidado la instrucción."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Fija límites de tamaño y complejidad en el proyecto",
+      "texto": "Elige valores razonables para tu lenguaje, activa en el linter las reglas correspondientes y haz que la integración continua falle cuando se superen. Los números del ejemplo son orientativos: ajústalos a tu código.",
+      "pieza": "P-039",
+      "aparte": "La petición pide mantener pequeños los ficheros y las funciones y ejecutar el formateador y las pruebas rápidas tras cada edición; configurar el linter y la integración continua hay que pedirlo aparte. La comprobación solo será obligatoria si la rama principal está protegida para exigirla."
+    },
+    {
+      "titulo": "Convierte las reglas de arquitectura en comprobaciones",
+      "texto": "Escribe como regla ejecutable qué módulos no pueden importar a cuáles y haz que la integración continua cuente las infracciones. Para impedir que entre un cambio con infracciones, configura la comprobación para que falle y protege la rama principal para exigirla.",
+      "pieza": "P-076"
+    },
+    {
+      "titulo": "Pide que no se desactive una regla para que pase",
+      "texto": "Añade a las instrucciones que, si un límite estorba, el agente lo diga en vez de apagar la regla. Revisa en el cambio que no se haya tocado la configuración del linter sin que lo pidieras."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0019",
+    "CAP-0077",
+    "CAP-0241",
+    "CAP-0113"
+  ],
+  "fuentes": [
+    {
+      "texto": "Böckeler, B. (2026). *Maintainability sensors for coding agents*. martinfowler.com.",
+      "url": "https://martinfowler.com/articles/sensors-for-coding-agents.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Lopopolo, R. (2026). *Harness engineering: Leveraging Codex in an agent-first world*. OpenAI.",
+      "url": "https://openai.com/index/harness-engineering/",
+      "etiqueta": "openai.com"
+    }
+  ],
+  "libro": "Capítulos 3, 8, 9 y 10 y apéndice C, páginas 77, 185, 209, 219 y 450."
+}

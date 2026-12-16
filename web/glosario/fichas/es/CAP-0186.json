@@ -1,0 +1,81 @@
+{
+  "id": "CAP-0186",
+  "definicion": "En un proyecto con agentes conviene dejar claro, para cada tipo de documento, qué puede hacer el agente, qué debe ratificar una persona y qué comprueba un programa. Sin ese reparto, cada actor da por hecho que otro se ocupa de lo que le toca.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Un reparto por representación",
+      "parrafos": [
+        "El proyecto se guarda en cuatro representaciones: la intención de quien pidió el trabajo, la especificación vigente, las comprobaciones con su evidencia y la implementación, que es el código y su comportamiento al ejecutarse. Cada una se trata de forma distinta. El agente puede preparar y proponer mucho, pero no puede ocupar el sitio de quien ratifica ni el de quien comprueba. Los programas no interpretan el significado, pero sí vigilan lo que se puede verificar mecánicamente."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Quién hace qué",
+      "columnas": [
+        "Representación",
+        "El agente puede",
+        "La persona ratifica",
+        "El programa comprueba"
+      ],
+      "filas": [
+        [
+          "Intención",
+          "Resumir, preguntar y proponer",
+          "Problema, alcance y prioridad",
+          "Esquema e identificadores"
+        ],
+        [
+          "Especificación",
+          "Redactar deltas y escenarios",
+          "Requisitos y cambios",
+          "Forma, referencias y reglas codificadas"
+        ],
+        [
+          "Comprobaciones y evidencia",
+          "Proponer casos y pruebas candidatas",
+          "Oráculo y excepciones",
+          "Ejecutar controles y registrar resultados sobre una versión identificada"
+        ],
+        [
+          "Implementación",
+          "Modificar o generar dentro de rutas permitidas",
+          "Aceptar el cambio",
+          "Construcción, pruebas y políticas sobre el diff"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una regla de puntuación",
+      "parrafos": [
+        "Alguien pide que el ladrillo x3 dé más puntos. El agente resume la petición y pregunta lo que falta, sin decidir. La persona responsable del marcador ratifica el cambio de la regla. El programa comprueba que la ficha tiene un identificador válido y que las referencias existen. Después, el agente propone casos y pruebas, la persona decide qué resultado es el correcto, que es el oráculo de la prueba, y la integración continua ejecuta los controles sobre ese commit.",
+        "Si el agente pudiera ratificar por su cuenta, podría elegir en silencio la interpretación que más facilite superar las pruebas. Una persona ratifica la nueva norma y después se actualizan las comprobaciones."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe el reparto en las reglas del proyecto",
+      "texto": "Apunta en CLAUDE.md qué decisiones pertenecen a una persona y cuáles puede tomar el agente, y comprueba que se cumple. Si una norma debe vincular al agente de verdad, apóyala en un permiso o un control."
+    },
+    {
+      "titulo": "Marca lo que decide el agente como pendiente",
+      "texto": "Si delegas una decisión, que el agente la registre con las alternativas como pendiente de ratificar y siga solo con tareas que no dependan de ella.",
+      "pieza": "P-032"
+    },
+    {
+      "titulo": "Liga cada aprobación a una versión",
+      "texto": "Guarda quién aprobó cada documento, cuándo y con qué commit, y pide al agente que te avise si lo modifica después. Esta petición está escrita para herramientas que producen requirements.md, design.md y tasks.md, por lo que tendrás que adaptarla a tus ficheros.",
+      "pieza": "P-114"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0192",
+    "CAP-0187",
+    "CAP-0056",
+    "CAP-0062"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 18, página 340."
+}

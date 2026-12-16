@@ -1,0 +1,72 @@
+{
+  "id": "CAP-0051",
+  "definicion": "Una aplicación que muestra un proyecto con sus requisitos, decisiones, cambios y pruebas debe señalar, con una explicación, los enlaces que apuntan a algo inexistente, los identificadores duplicados y las relaciones incompatibles. Son errores de estructura, y un programa puede detectarlos sin juzgar el contenido.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Estructura primero, contenido después",
+      "parrafos": [
+        "En un proyecto con muchas piezas enlazadas (un requisito, la decisión de diseño que lo explica, el cambio que lo implementa, las pruebas y su resultado) es fácil que alguna conexión quede rota. El requisito de la aplicación que organice ese recorrido es que esos fallos se vean, con una explicación de qué ocurre, y no que desaparezcan en silencio o que dejen una pantalla vacía.",
+        "Estos fallos son de forma. Que un enlace apunte a un identificador que no existe se comprueba sin entender nada del negocio. Decidir si el requisito está bien redactado o si la decisión es acertada sigue necesitando a una persona, y conviene que revise eso con la estructura ya limpia."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "columnas": [
+        "Error",
+        "Qué ocurre",
+        "Qué debe mostrar la pantalla"
+      ],
+      "filas": [
+        [
+          "Destino inexistente",
+          "Un enlace apunta a un identificador que no está en el proyecto",
+          "Qué elemento contiene el enlace y qué identificador no se encuentra"
+        ],
+        [
+          "Identificador duplicado",
+          "Dos elementos distintos usan el mismo identificador",
+          "Los dos elementos y dónde están"
+        ],
+        [
+          "Relación incompatible",
+          "Dos elementos se relacionan de una manera que sus tipos o estados no admiten",
+          "Qué relación es y por qué no encaja"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Recorrer un requisito del juego",
+      "parrafos": [
+        "La persona abre el requisito de la reproducibilidad de la puntuación y sigue el recorrido hacia la decisión que fija el orden de los impactos, el cambio que la aplicó y las pruebas con su resultado. Si el enlace al registro de decisiones apunta a un número que no existe porque se renumeró, la pantalla lo marca y dice qué enlace falla, en lugar de mostrar el hueco como si no hubiera nada.",
+        "Si dos requisitos distintos se han llamado FR-003 al fusionar dos ramas, la aplicación lo señala antes de que alguien dé por buena una trazabilidad que mezcla dos reglas. Y si una tarea declara cubrir un requisito ajeno al cambio, la aplicación puede señalarlo para que una persona revise si la relación es correcta."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Valida la forma antes de revisar el fondo",
+      "texto": "Si usas OpenSpec, pide que ejecute la validación estricta y corrija los errores de estructura antes de pedirte la revisión, y que te diga qué decisiones de contenido quedan para ti.",
+      "pieza": "P-118"
+    },
+    {
+      "titulo": "Pide un cruce sin cambios",
+      "texto": "Que se revise la especificación, el plan y las tareas sin tocar ningún fichero, y se indique qué requisito no tiene tarea, qué tarea no responde a ningún requisito y qué término se usa con dos significados.",
+      "pieza": "P-103"
+    },
+    {
+      "titulo": "Enlaza cada cambio con sus decisiones",
+      "texto": "Si un cambio depende de otra propuesta o de una decisión de arquitectura, que se enlace desde la propuesta y que el agente avise si alguna ha cambiado después de escribirse.",
+      "pieza": "P-122"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0271",
+    "CAP-0056",
+    "CAP-0013",
+    "CAP-0070"
+  ],
+  "fuentes": [],
+  "libro": "Apéndice B, página 426."
+}

@@ -1,0 +1,56 @@
+{
+  "id": "CAP-0121",
+  "definicion": "It is the default text that a platform such as GitHub shows in every pull request. It asks for a list of what the change affects that no test checks, and for a screenshot or a short recording for the reviewer.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What the checks leave out",
+      "parrafos": [
+        "A pull request is a proposal to merge one branch into another: it brings together the diff, the conversation, the approvals and the results of continuous integration. When all the checks pass, the result says that this commit met what had been configured, and nothing more. There may be aspects that the project's tests do not check, such as whether a colour stands out clearly on the screen or whether a control responds in a suitable way.",
+        "The template (a file at .github/pull_request_template.md) turns that gap into a question answered in every proposal. Whoever opens the change lists what has not been checked and attaches whatever a person needs in order to judge it. It is the part of the closing note meant for the reviewer."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The colour of the x3 brick",
+      "parrafos": [
+        "Someone asks to change the colour of the game's x3 brick. The tests check rules, such as the balls being tripled up to the cap of 200, and they all pass, but none of them knows whether the new colour stands out against the background.",
+        "The template asks the agent, before requesting the merge, to list what the change affects that no test checks, here the look of the brick, and to attach a screenshot. The reviewer opens the image, judges the colour and either approves or asks for another. That 200 is the right cap was decided by whoever ratified the rule, and continuous integration does not review that either."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "A template does not enforce anything",
+      "parrafos": [
+        "The template is shown, but nobody checks that someone fills it in properly. Whether review and tests are mandatory depends on the repository's rules, such as protection of the main branch."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Add the template to the repository",
+      "texto": "Create the template file with one section for what the change affects that no test checks, and another for the screenshot or the recording. The prompt helps to prepare that information before the merge is requested; creating the template has to be asked for separately.",
+      "pieza": "P-081"
+    },
+    {
+      "titulo": "Add questions for the reviewer",
+      "texto": "Ask for the note to include which behaviour changed, in which requirement and in which part of the code, plus two or three questions that the reviewer should be able to answer.",
+      "pieza": "P-063"
+    },
+    {
+      "titulo": "Make review mandatory",
+      "texto": "For the green of continuous integration to count, protect the main branch and require approval from an authorised person.",
+      "pieza": "P-068",
+      "aparte": "The prompt writes an integration policy and tells you which options to switch on in the platform, but you are the one who switches them on."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0122",
+    "CAP-0100",
+    "CAP-0113",
+    "CAP-0032"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 6 and 8 and appendix C, pages 144, 191 and 485 (Spanish edition).",
+  "huella": "1fdbaedb7706e810"
+}

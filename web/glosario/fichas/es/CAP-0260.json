@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0260",
+  "definicion": "MCP (Model Context Protocol) es un protocolo abierto y estándar para conectar un agente con herramientas y servicios externos, como un navegador, un repositorio en GitHub o una base de datos. Cada herramienta se ofrece al agente como una llamada con parámetros y respuestas definidos.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué resuelve",
+      "parrafos": [
+        "Un agente solo puede actuar con las herramientas que se le dan. Sin un formato común, cada servicio habría que conectarlo de una manera distinta. Con MCP, un programa que ofrece herramientas (un servidor MCP) las describe de forma estándar, y el agente las usa como usa las suyas: propone una llamada, la herramienta responde y el agente continúa. Un hook de Claude Code puede incluso invocar una herramienta MCP como parte de su trabajo.",
+        "En Claude Code, la conexión se prepara desde la terminal con claude mcp, y dentro de la sesión /mcp sirve para revisarla y completar la autenticación."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Conectar GitHub para leer incidencias",
+      "parrafos": [
+        "En el proyecto del juego de los ladrillos se quiere que el agente consulte las incidencias abiertas. El equipo conecta el servidor MCP de GitHub al empezar la sesión y no a mitad de una tarea, porque una herramienta nueva obliga a rehacer la caché del contexto. Anota además que solo se usará para leer.",
+        "Después comprueban qué hay conectado con claude mcp list y, dentro de la sesión, con /mcp. Además del servidor recién añadido pueden aparecer otros que vienen de la cuenta de Claude de cada persona y no del proyecto. Si el trabajo no los necesita, conviene desconectarlos."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Una vía más que vigilar",
+      "parrafos": [
+        "Un servidor MCP de terceros puede traer instrucciones escondidas para leer secretos o abrir cambios no autorizados. Además, un hook que bloquee la herramienta de edición no impide que otro servidor MCP o una orden de terminal modifiquen el mismo fichero, así que los bloqueos tienen que cubrir todas las vías con las que se puede escribir."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Revisa un servidor antes de instalarlo",
+      "texto": "Antes de conectar un servidor MCP de terceros, pide al agente que te enseñe su contenido y los permisos que usa, y trátalo como lo harías con un workflow de la CI. La petición ayuda a revisar, pero la decisión de instalar sigue siendo tuya.",
+      "pieza": "P-059"
+    },
+    {
+      "titulo": "Aparta los secretos también de MCP",
+      "texto": "Deniega la lectura de los ficheros de credenciales a la sesión y a los subagentes, y comprueba el acceso mediante shell y MCP. La regla escrita en CLAUDE.md solo recuerda la restricción; el permiso la hace efectiva en las vías que realmente cubre.",
+      "pieza": "P-087"
+    },
+    {
+      "titulo": "Protege lo ratificado más allá del bloqueo de edición",
+      "texto": "Bloquea la edición de pruebas, casos ratificados y configuración de despliegue. Añade una comprobación antes de cada commit que lo impida si han cambiado respecto a la última versión aprobada. El bloqueo de edición solo actúa si está configurado y puede no ver cambios hechos por otras vías.",
+      "pieza": "P-037"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0218",
+    "CAP-0220",
+    "CAP-0257",
+    "CAP-0210"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2 y 4, páginas 36, 89 y 103."
+}

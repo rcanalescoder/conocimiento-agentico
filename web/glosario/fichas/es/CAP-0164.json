@@ -1,0 +1,62 @@
+{
+  "id": "CAP-0164",
+  "definicion": "Consiste en apuntar, junto a cada regla del fichero de contexto del agente, el fallo que la motivó. Así, quien limpie el fichero meses después sabe si ese problema sigue vivo o si la regla puede borrarse.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué crecen estos ficheros",
+      "parrafos": [
+        "Lo aprendido en cada corrección suele terminar como una regla más en el fichero de contexto, el CLAUDE.md o el AGENTS.md que el agente lee al empezar. Un estudio siguió 247.694 instrucciones en los ficheros de 1.867 repositorios y observó que crecen más del triple a lo largo de su vida y que solo dejan de crecer cuando alguien los reescribe entero. Las reglas más antiguas son las que menos se borran, porque el equipo ya no recuerda por qué están.",
+        "Un fichero largo tiene un coste: se carga en cada sesión, ocupa contexto y, según otros trabajos, puede aportar poco o perjudicar algunas tareas. Anotar el motivo de cada regla puede ayudar a revisar las instrucciones antiguas cuando ya no se recuerda por qué se añadieron. En un experimento con ficheros preparados, en los que se sabía de antemano qué reglas sobraban, apuntar junto a cada regla el fallo que la motivó eliminó el 99,3 % del crecimiento sobrante."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una regla con su motivo",
+      "parrafos": [
+        "En el juego de romper ladrillos, el fichero tiene una regla que dice «no actualices la posición de las bolas fuera del bucle principal». Escrita así, dentro de un año nadie sabrá si sigue haciendo falta. Con el fallo al lado queda de otra manera:"
+      ],
+      "codigo": "- No actualices la posición de las bolas fuera del bucle principal.\n  ==Motivo: la bola se movía al doble de velocidad en pantallas de 120 Hz.==",
+      "despues": [
+        "Quien limpie el fichero puede ahora comprobar si ese problema sigue existiendo, por ejemplo con una prueba que lo reproduzca. Si ya no puede ocurrir, borra la regla. Si sigue vivo, la conserva sabiendo por qué."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Qué no demuestra",
+      "parrafos": [
+        "La cifra del 99,3 % sale de un experimento con ficheros preparados, no de proyectos reales con reglas dudosas. Sirve como indicio de que la costumbre es barata y útil, no como promesa de cuánto adelgazará tu fichero. Y una regla que protege algo importante, como una norma ratificada, no se borra solo porque la tarea siga pasando sin ella."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe el motivo al añadir la regla",
+      "texto": "Pide que cada regla nueva lleve una acción clara, su motivo y las condiciones que la limitan, y que se registre qué fallo la motivó. Después revisa las que ya no correspondan al proyecto.",
+      "pieza": "P-055"
+    },
+    {
+      "titulo": "Apunta los hallazgos en un sitio aparte",
+      "texto": "Cada defecto o decisión imprevista se anota con lo que cambia en la especificación, el código o una regla. Al cerrar, señala qué debería ser un script o una regla en lugar de repetirse en la conversación.",
+      "pieza": "P-042"
+    },
+    {
+      "titulo": "Revisa el fichero con fecha",
+      "texto": "Reserva un momento, por ejemplo al cerrar una tanda de trabajo, para recorrer las reglas y mirar cuáles tienen un motivo vigente. Las que no tienen motivo se piden al equipo antes de borrarlas."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0165",
+    "CAP-0145",
+    "CAP-0058",
+    "CAP-0197"
+  ],
+  "fuentes": [
+    {
+      "texto": "Chakrabarti, K. (2026). *Why does CLAUDE.md keep growing? Catastrophic remembering in agentic coding* [Preprint].",
+      "url": "https://arxiv.org/abs/2608.11095",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Capítulo 9, páginas 206 y 210."
+}

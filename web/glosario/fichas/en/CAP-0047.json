@@ -1,0 +1,64 @@
+{
+  "id": "CAP-0047",
+  "definicion": "The gorge is the image of a narrow pass that the code must cross in full: it has to clear all the checks one after another before coming out, and the agent cannot skip any. It is a way of trusting the code without reading every line.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "A position and its reply",
+      "parrafos": [
+        "Robert C. Martin wrote in 2026 that he does not review the code his agents write. He surrounds them with very strict checks (unit tests, behaviour tests, quality procedures, metrics, mutation tests, coverage) and lets the code that comes out be whatever has passed through all of them. Two days later he qualified this by saying that clean code still matters, because an agent gets tangled in tangled code just as a person does.",
+        "Grady Booch replied that he reviews all the generated code: coverage and metrics give him confidence about functionality, but not about vulnerabilities, dead code or missed chances to simplify. The proposal resembles a gate in that it relies on mandatory controls that the agent cannot sidestep, although those controls do not require reading every line."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A change that crosses everything and leaves something unexamined",
+      "parrafos": [
+        "An agent adds recurring transfers to a banking application. The change passes the unit tests, the scenarios, the coverage and the mutants, so it crosses the gorge. None of those controls examines whether a person without permission can schedule transfers from someone else's account, so that defect is not stopped.",
+        "Two studies point in that direction. In the security tasks of Wu and others (2026), passing the functional tests was not enough to pass the security ones. Banik and others (2026) found weak assertions, or none explicit, in 80.2% of the test changes examined. The study classifies isolated changes and a check may sit in a helper function. The gorge only stops what its controls recognise."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Note what the gorge does not look at",
+      "texto": "Before asking for the merge, have the agent list what the change affects and no test checks, and attach what a person needs in order to review it.",
+      "pieza": "P-081"
+    },
+    {
+      "titulo": "Reject tests that check nothing",
+      "texto": "Ask the agent to point out the tests that check no result or compare a value with itself, after looking at whether the check is in a helper function.",
+      "pieza": "P-065"
+    },
+    {
+      "titulo": "Look for gaps with mutants",
+      "texto": "Ask for an analysis of the surviving mutants: for each one, the rule it affects and the test that would detect it. The prompt classifies the results but changes nothing, and a person decides what to add.",
+      "pieza": "P-014"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0315",
+    "CAP-0041",
+    "CAP-0028",
+    "CAP-0032"
+  ],
+  "fuentes": [
+    {
+      "texto": "Martin, R. C. (2026). *My current strategy is to not read any of the code written by my agents* [Post on X].",
+      "url": "https://x.com/unclebobmartin/status/2080257779395154409",
+      "etiqueta": "X"
+    },
+    {
+      "texto": "Banik, D., Chowdhury, K. and Shamim, S. I. (2026). *All smoke, no alarm: Oracle signals in agent-authored test code* [Preprint].",
+      "url": "https://arxiv.org/abs/2606.18168",
+      "etiqueta": "arXiv"
+    },
+    {
+      "texto": "Wu, T. et al. (2026). *Last Secure Code Benchmark: Is the code you vibe secure?*",
+      "url": "https://arxiv.org/abs/2610.14766",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Chapter 8, page 189 (Spanish edition).",
+  "huella": "9bc76c7ecbb4cd06"
+}

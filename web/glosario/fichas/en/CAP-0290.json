@@ -1,0 +1,103 @@
+{
+  "id": "CAP-0290",
+  "subtitulo": "Harness engineering",
+  "definicion": "Guides steer the agent before it works (rules, documentation, specification, tools) and sensors check what it has done and send back a signal it can use to correct itself (tests, static analysis, a reviewing agent).",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Two kinds of controls",
+      "parrafos": [
+        "In April 2026, Birgitta Böckeler published on martinfowler.com a model for organising everything that surrounds a coding agent. According to Fowler, designing that environment is the skill that becomes central. Guides act beforehand and can be texts, such as principles or reference documentation, or tools the agent consults while writing, for example a language server that tells it where a function is defined. Sensors act afterwards and look at the result.",
+        "Both can be computational, that is, deterministic and fast, or inferential, when a model does the judging. You need both. Without guides, the agent corrects what the tests detect, but may make the same mistake again in the next task. Without sensors, you do not know whether it has followed the rules."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "How the pieces of the method are divided",
+      "columnas": [
+        "",
+        "Guides",
+        "Sensors"
+      ],
+      "filas": [
+        [
+          "When they act",
+          "Before the agent works",
+          "When the result already exists"
+        ],
+        [
+          "Examples",
+          "The specification, the context file, skills",
+          "Tests, static analysis (programs that review code without running it), gates (checks that stop a change from being merged) and a reviewing agent"
+        ],
+        [
+          "What they detect or prevent",
+          "They steer: they say what is wanted and how to work",
+          "Computational: structural matters (duplicates, complexity, missing coverage, departures from the architecture). Inferential: what calls for judgement, at higher cost and with a probabilistic result"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A small example",
+      "parrafos": [
+        "In the brick-breaking game there is a rule: there can never be more than 200 balls. Writing it in the specification is a guide, because the agent reads it before touching multiball. The test that breaks an x3 brick with 199 balls in play is a sensor: if the agent gets it wrong, the test fails, and with that result the agent can correct it."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Architecture rules move from instruction to control",
+      "parrafos": [
+        "OpenAI has described how it built a product of around a million lines with agents. The context file the agents read was short and pointed to the versioned documentation in the repository, and several programs checked that the links were still alive and that the documentation had not fallen behind the code.",
+        "Architecture rules, such as which module may call which, stopped depending on the agent remembering them: they became linters (programs that review code without running it) and structural tests that fail as soon as a change breaks the boundary. Three practices can be drawn from that experience: a context file that is a short index, scripts that watch that the documentation does not go stale, and architecture rules turned into sensors."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Sensors are poor at detecting a wrong diagnosis or a misunderstood instruction. A test may uncover some consequence, but only if someone wrote down beforehand which result was expected."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Hand to a sensor whatever a program can check",
+      "texto": "If a rule in the context file concerns format, dependencies or structure, check whether a linter or a test could watch it in seconds. If so, remove it from the text and let the code check it, so that the file keeps only the business decisions and what no sensor knows how to review."
+    },
+    {
+      "titulo": "Run checks after every edit",
+      "texto": "Ask the agent to run the formatter and the quick tests after every change, and not to disable a rule to make it pass. The prompt also proposes a maximum size for files and functions: adjust it to your project.",
+      "pieza": "P-039"
+    },
+    {
+      "titulo": "Keep review by another agent for what calls for judgement",
+      "texto": "Open it in a new session with no permission to write. It is useful for what a program cannot assess, but it costs more and is not deterministic. Ask it for a list with file, line and reason, and note which findings continuous integration would also have caught.",
+      "pieza": "P-064"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0304",
+    "CAP-0286",
+    "CAP-0315",
+    "CAP-0145"
+  ],
+  "fuentes": [
+    {
+      "texto": "Böckeler, B. (2026, 2 April). *Harness engineering for coding agent users*. martinfowler.com.",
+      "url": "https://martinfowler.com/articles/harness-engineering.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Böckeler, B. (2026, 27 May). *Maintainability sensors for coding agents*. martinfowler.com.",
+      "url": "https://martinfowler.com/articles/sensors-for-coding-agents.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Lopopolo, R. (2026, 11 February). *Harness engineering: Leveraging Codex in an agent-first world*. OpenAI.",
+      "url": "https://openai.com/index/harness-engineering/",
+      "etiqueta": "openai.com"
+    }
+  ],
+  "libro": "Chapter 1, page 21; chapter 10, page 218; chapter 21, page 357 (Spanish edition).",
+  "huella": "85d24244f35258bc"
+}

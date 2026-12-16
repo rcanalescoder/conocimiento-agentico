@@ -69,7 +69,12 @@ export function construye(catalogo, { avisa = () => {} } = {}) {
     // La orden de un hook, con los nombres de fichero en inglés (la pone aplicar-nombres.mjs)
     if (p.tipo === 'hook' && campos.orden) {
       if (huellas[p.id] && huellas[p.id] !== p.huella) avisa(`el hook ${p.id} ha cambiado desde que se tradujo: su orden se queda en castellano`);
-      else x.orden = campos.orden;
+      else {
+        x.orden = campos.orden;
+        const programa = campos.programa && lee(path.join(AQUI, 'programas', campos.programa));
+        if (programa) x.programa = { fichero: campos.programa, contenido: programa };
+        else if (p.programa) avisa(`el hook ${p.id} no tiene su programa en inglés`);
+      }
     }
     if (Object.keys(x).length) salida.piezas[p.id] = x;
   }
@@ -98,7 +103,7 @@ export function apuntaHuellas(catalogos) {
   const f = path.join(AQUI, 'huellas.json');
   const h = leeJson(f) || {};
   for (const cat of catalogos) for (const p of cat.piezas)
-    if (fs.existsSync(path.join(AQUI, 'piezas', p.id + '.md'))) h[p.id] = p.huella;
+    if (['.md', ...(p.tipo === 'hook' ? ['.json'] : [])].some(x => fs.existsSync(path.join(AQUI, 'piezas', p.id + x)))) h[p.id] = p.huella;
   fs.writeFileSync(f, JSON.stringify(Object.fromEntries(Object.entries(h).sort()), null, 1) + '\n');
   return Object.keys(h).length;
 }

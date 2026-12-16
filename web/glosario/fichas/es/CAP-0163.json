@@ -1,0 +1,63 @@
+{
+  "id": "CAP-0163",
+  "definicion": "Un hook de Claude Code se compone de tres piezas: un evento, que indica qué acaba de ocurrir en la sesión; un filtro, que limita los casos en los que debe actuar; y una acción, que es lo que se ejecuta. Entender las tres permite leer cualquier hook y saber cuándo se dispara.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué es cada pieza",
+      "parrafos": [
+        "Un hook es una orden que Claude Code ejecuta por su cuenta en un momento fijado de antemano. El evento es ese momento: al abrir la sesión (SessionStart), justo antes de usar una herramienta (PreToolUse) o justo después (PostToolUse), por ejemplo. El filtro, llamado matcher en la configuración, descarta los casos que no interesan; así, un hook puede atender solo a la herramienta que edita ficheros. La acción es lo que se pone en marcha, que casi siempre será un comando, aunque también puede ser otra cosa, como una petición a un servicio web o un subagente.",
+        "Una skill es distinta, porque contiene instrucciones que el agente sigue cuando decide usarlas. El hook no espera esa decisión: si ocurre el evento y el filtro coincide, la acción se ejecuta. Fuera de esos casos no hace nada. Si la acción necesita varios pasos, lo más cómodo es escribirlos en un script del proyecto y que el hook lo llame."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Lanzar las pruebas tras cada edición",
+      "parrafos": [
+        "Un equipo que construye juegos en 2D quiere que, cada vez que el agente modifica un fichero, se compruebe que las pruebas siguen pasando. La configuración, simplificada, se guarda en .claude/settings.json:"
+      ],
+      "codigo": "\"hooks\": {\n  \"==PostToolUse==\": [\n    { \"matcher\": \"==Edit==\",\n      \"hooks\": [ { \"type\": \"command\", \"command\": \"==npm test==\" } ]\n    }\n  ]\n}",
+      "despues": [
+        "El evento es PostToolUse, la edición ya hecha. El filtro la limita a la herramienta Edit. La acción lanza npm test. Cada vez que el agente termina de usar la herramienta Edit, se ejecutan las pruebas, aunque no se le haya pedido. Las modificaciones realizadas por otras herramientas no quedan cubiertas por este filtro.",
+        "Hay un límite que conviene tener presente: el hook automatiza cuándo se ejecutan las pruebas, pero no decide si están bien planteadas ni si comprueban lo que importa. Para eso hace falta una especificación, y para que el resultado bloquee una integración hace falta una política conectada a él."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "No vienen activados",
+      "parrafos": [
+        "Los hooks no se activan por defecto, y tampoco hacen segura cualquier acción futura. El equipo tiene que definirlos y revisar sus permisos. Su formato y los eventos disponibles pueden cambiar, así que se consultan en la documentación oficial."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Elige primero el evento",
+      "texto": "Antes de escribir el hook, decide qué momento te interesa: abrir la sesión para cargar el estado, antes de una edición para bloquear una ruta protegida, o después para comprobar el resultado. Después estrecha con el filtro y escribe la acción."
+    },
+    {
+      "titulo": "Comprueba tras cada edición",
+      "texto": "La petición pide al agente que pase el formateador y las pruebas rápidas tras cada edición y que mantenga los ficheros y funciones pequeños. Sola es una instrucción; un hook con el evento y el filtro adecuados la convierte en algo que se ejecuta sin depender de su memoria.",
+      "pieza": "P-039"
+    },
+    {
+      "titulo": "Bloquea lo que no debe cambiar",
+      "texto": "Para impedir la edición de pruebas ratificadas o de la configuración de despliegue, usa un hook antes de la herramienta que escribe. La petición avisa de que un script puede saltarse ese bloqueo, así que añade una comprobación previa al commit.",
+      "pieza": "P-037"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0085",
+    "CAP-0167",
+    "CAP-0168",
+    "CAP-0170"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic (s. f.). *Hooks reference*.",
+      "url": "https://code.claude.com/docs/en/hooks",
+      "etiqueta": "code.claude.com"
+    }
+  ],
+  "libro": "Capítulo 2, páginas 36 y 37."
+}

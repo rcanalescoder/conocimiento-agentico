@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0347",
+  "definicion": "An aggregated personal vault gathers access to several projects so that a person can consult and relate what has been learned. The rules recognised by each team stay in its repository, and the project’s automatic checks do not depend on that personal folder.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Two kinds of vault",
+      "parrafos": [
+        "In each project, the vault is the root of the shared, versioned repository. The aggregated vault is another folder, a personal one, that gathers access to the repositories of several projects. It is useful for looking up something learned in another project and relating it to the current one, but what is seen there does not define the state of any project: the canonical material stays in each repository and each project’s CI does not depend on this folder."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Lessons from two projects",
+      "parrafos": [
+        "Carlos works on the brick-breaking game and on a billing project. In his personal vault he links the repository of each. He searches for “limit” and finds the rule of the 200 balls and a billing note about maximum amounts. He relates them in a note of his own, which lives in his vault, and decides to propose a common convention. He will propose it as a reviewed change in each repository, with its provenance, and will not write it through the vault."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Obsidian advises against symbolic links because of the risk of corruption and data loss when syncing. The personal link is not versioned, because cloning the repository has to work without it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Keep your notes outside the repositories",
+      "texto": "Store your personal relations in the aggregated vault. Whatever should hold for the team is proposed as a change in the project’s repository."
+    },
+    {
+      "titulo": "Start with the catalogue",
+      "texto": "A catalogue of projects and lessons may be enough to reach the sources, and it is kept in a repository of its own that each project consults without writing to it."
+    },
+    {
+      "titulo": "Do not use it in CI",
+      "texto": "Check that no verification in the project reads your personal vault. If the CI needs it, the information had to be in the repository."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0330",
+    "CAP-0130",
+    "CAP-0345",
+    "CAP-0336"
+  ],
+  "fuentes": [
+    {
+      "texto": "Obsidian (n.d.). Symbolic links and junctions. Obsidian Help.",
+      "url": "https://obsidian.md/help/symlinks",
+      "etiqueta": "Obsidian Help"
+    }
+  ],
+  "libro": "Chapter 17, page 327 (Spanish edition).",
+  "huella": "ed3c1d0e22966b15"
+}

@@ -1,0 +1,65 @@
+{
+  "id": "CAP-0342",
+  "definicion": "La generación aumentada por recuperación (RAG) proporciona al asistente pasajes recuperados de las fuentes para ayudarle a responder. GraphRAG puede añadir un índice de elementos y relaciones para recuperar información conectada.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué hacen",
+      "parrafos": [
+        "Cuando hay cientos de notas, no se las pasa todas al asistente. Un buscador localiza los pasajes pertinentes de los proyectos autorizados y el asistente responde citándolos: eso es RAG, término que introdujeron Lewis y su equipo en 2020 y que funciona también con una búsqueda por palabras. Para encontrar notas con otras palabras se puede usar un modelo como Sentence-BERT, que convierte cada frase en una serie de números con la que se localizan expresiones de significado parecido. Aun así, hay que abrir la nota para ver si habla de lo mismo. Cuando la pregunta exige seguir relaciones, GraphRAG consulta además un índice de elementos conectados y de cómo lo están."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Revertir un movimiento o anular un apunte",
+      "parrafos": [
+        "Un equipo busca «revertir un movimiento», pero el otro proyecto escribió «anular un apunte». Una búsqueda literal no lo encuentra. Una búsqueda por significado podría encontrar la nota de permisos del banco. El asistente trae a la conversación la decisión sobre los supervisores y la prueba que rechazaba la petición del gestor, y deja abierta la pregunta del empleado que es titular de la cuenta.",
+        "El grafo de Obsidian permite recorrer esos enlaces a mano. Para consultarlos con GraphRAG habría que preparar el índice y conectarlo al asistente."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Para un primer ejercicio basta con el catálogo de proyectos. Si con él se encuentran la decisión y la prueba, ya se puede discutir qué adoptar."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Empieza por el catálogo",
+      "texto": "Prueba primero si el catálogo de proyectos te lleva a la nota correcta. Añade buscador o índice solo si no basta."
+    },
+    {
+      "titulo": "Pide pasajes citados",
+      "texto": "Indica al asistente que responda solo con los pasajes recuperados y que cite el fichero de cada afirmación o diga que no encontró respaldo."
+    },
+    {
+      "titulo": "Limita los proyectos consultables",
+      "texto": "Permite la búsqueda solo en los proyectos autorizados y deja fuera notas con datos de personas que la tarea no necesite."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0130",
+    "CAP-0345",
+    "CAP-0134",
+    "CAP-0204"
+  ],
+  "fuentes": [
+    {
+      "texto": "Lewis, P. y otros (2020). *Retrieval-augmented generation for knowledge-intensive NLP tasks*. NeurIPS 33.",
+      "url": "https://arxiv.org/abs/2005.11401",
+      "etiqueta": "arXiv"
+    },
+    {
+      "texto": "Reimers, N. y Gurevych, I. (2019). *Sentence-BERT: Sentence embeddings using Siamese BERT-networks*. EMNLP-IJCNLP.",
+      "url": "https://aclanthology.org/D19-1410/",
+      "etiqueta": "ACL Anthology"
+    },
+    {
+      "texto": "Microsoft (s. f.). *Local search*. GraphRAG.",
+      "url": "https://microsoft.github.io/graphrag/query/local_search/",
+      "etiqueta": "GraphRAG"
+    }
+  ],
+  "libro": "Capítulo 17, página 334."
+}

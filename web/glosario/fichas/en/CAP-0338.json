@@ -1,0 +1,62 @@
+{
+  "id": "CAP-0338",
+  "definicion": "In a Zettelkasten, each card holds a single idea with a stable reference, and the same card can be linked from several places without being copied.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Where it comes from",
+      "parrafos": [
+        "Zettelkasten means “box of cards”. Niklas Luhmann gathered some 90,000 numbered and linked cards, which he used when writing more than fifty books and four hundred articles. The references allowed him to recover relations between topics without changing the numbering. In SDD that stable identity can be applied to decisions and linked with the design and the tests."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "One decision, two readers",
+      "parrafos": [
+        "At the bank, whoever designs the screen needs to know to whom to offer the cancel button. Whoever tests the permissions needs to know what the service should do if a manager sends the request by another route. Both answers come from the same decision about supervisors.",
+        "One card is written for that decision and linked from the screen design and from the test. There are not two explanations that could contradict each other. And when the rule changes, whoever changes it will know which other notes to review, because they are linked to that card."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "How big a card should be",
+      "parrafos": [
+        "Each note should deal with one matter that can be reviewed, linked or replaced separately. If it is too fragmented, it loses the context needed to understand it. If it mixes several matters, changing one decision drags the others along. Size is not set by counting words: it depends on the note keeping the context needed to understand the matter it deals with."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Turn a rule into a card",
+      "texto": "Choose a rule that has already caused trouble and write it as a note of its own, with its identifier, its header and a link to the test that checks it."
+    },
+    {
+      "titulo": "Link instead of repeating",
+      "texto": "When a decision appears in two documents, leave the explanation in one and link to it from the other. If you see the same explanation copied, merge it."
+    },
+    {
+      "titulo": "Review the size from time to time",
+      "texto": "Split the note that gathers unrelated decisions and merge those that only explain one rule, leaving a record of the move."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0345",
+    "CAP-0334",
+    "CAP-0335",
+    "CAP-0337"
+  ],
+  "fuentes": [
+    {
+      "texto": "Niklas Luhmann-Archiv (n.d.). *Zettelkasten*. Universität Bielefeld.",
+      "url": "https://niklas-luhmann-archiv.de/nachlass/zettelkasten",
+      "etiqueta": "Luhmann-Archiv"
+    },
+    {
+      "texto": "Löning, M. (2022). *Findbuch: Nachlass Niklas Luhmann*.",
+      "url": "https://niklas-luhmann-archiv.de/assets/NL-Findbuch.pdf",
+      "etiqueta": "Findbuch"
+    }
+  ],
+  "libro": "Chapter 16, page 314 (Spanish edition).",
+  "huella": "66fda45426ab6c10"
+}

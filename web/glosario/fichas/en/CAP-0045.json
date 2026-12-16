@@ -1,0 +1,77 @@
+{
+  "id": "CAP-0045",
+  "definicion": "These are four checks worth considering when they apply to the rule being tested: simultaneous operations on the same resource, retries after a partial failure, improper access by another user or company, and existing behaviours that a client may be relying on.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why these four",
+      "parrafos": [
+        "The tests for a rule usually cover the input values and the limits. These four look at another kind of failure: the one that does not depend on the value but on the circumstances in which the request arrives. If the agent only tests what the rule says, it is easy for none of them to appear, and they are added when they apply to the rule in question."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "columnas": [
+        "Check",
+        "What is tested",
+        "In a banking application"
+      ],
+      "filas": [
+        [
+          "Concurrency",
+          "Two operations at once on the same resource",
+          "Two simultaneous transfers on an account that only has balance for one"
+        ],
+        [
+          "Retries",
+          "A timeout or a partial failure followed by a retry",
+          "The order arrives twice because the first attempt was not confirmed"
+        ],
+        [
+          "Access by another user",
+          "That an outsider cannot see or change another person's or company's data",
+          "One company asks for another's movements"
+        ],
+        [
+          "Existing behaviour",
+          "What the system already does and some client may use",
+          "A response format that other programs already consume"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "An order that arrives twice",
+      "parrafos": [
+        "It is reported that, when an order arrives twice because of a retry, the day's total goes up twice. The program then breaks the rule that each order counts only once.",
+        "The new test reproduces that double order and expects it to count only once. Before correcting, it is written down what the program does today, what it should do and what must not change; here, that the €2 commission on the urgent transfer must stay the same. With the test red for the expected reason, the code is corrected and the test is left in the test suite."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Include all four when preparing the cases for a rule",
+      "texto": "When you ask for the table of edge cases, review which of the four checks apply to the rule and ask for the corresponding cases to be added.",
+      "pieza": "S-casos-limite"
+    },
+    {
+      "titulo": "Reproduce the failure before fixing it",
+      "texto": "If a retry or a simultaneous operation has broken something, ask the agent to describe what happens, what should happen and what must be kept. After your confirmation, it must write the test that reproduces the failure, show that it fails for the right reason and correct the code.",
+      "pieza": "S-corregir-fallo"
+    },
+    {
+      "titulo": "Fix the current behaviour before touching it",
+      "texto": "For what a client may be using, first ask for tests that save what the system does today, marked as a description and not as a rule.",
+      "pieza": "P-002"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0026",
+    "CAP-0035",
+    "CAP-0067",
+    "CAP-0054"
+  ],
+  "fuentes": [],
+  "libro": "Appendix A, page 396 (Spanish edition).",
+  "huella": "b5a06bdfcab1027e"
+}

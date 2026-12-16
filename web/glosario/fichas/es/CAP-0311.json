@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0311",
+  "definicion": "Idea de Sean Grove según la cual el código es una proyección con pérdida de la especificación, porque no conserva el porqué de las decisiones. De ahí la propuesta de mantener la especificación viva, versionada y legible para personas de negocio.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "El tope de 200 que nadie sabe de dónde viene",
+      "parrafos": [
+        "Un proyecto lleva un año con una constante de 200 en el código de la multibola. Un compañero nuevo ve que el rendimiento baja con tantas bolas y se pregunta si puede bajarlo a 100. El código le dice que el límite existe, pero no por qué: si responde a una regla de diseño del juego, a un acuerdo con quien lo diseñó o a una limitación de las máquinas en que se probó.",
+        "Si el límite figura en una especificación versionada, con la decisión y su motivo, el compañero puede decidir con información. Si solo está en el código, lo más que puede hacer es adivinar, y el agente al que se lo encargue hará lo mismo."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué propone y qué se toma de ahí",
+      "parrafos": [
+        "La imagen procede de la charla *The new code* de Sean Grove (2025). Sostiene que el código aporta solo una parte del valor del trabajo de un programador (entre el 10 y el 20 por ciento, según su estimación) y que, como proyección de la especificación, deja fuera las intenciones y las razones. No hace falta aceptar la tesis entera para aprovecharla; se retienen dos ideas prácticas. La primera es mantener la especificación viva y versionada en un lenguaje que personas de negocio también puedan discutir. La segunda es que la ratificación sea el momento explícito en que el texto pasa de borrador a acuerdo.",
+        "Se parece a lo que se pide en el registro de decisiones de arquitectura (ADR), que guarda la solución elegida con su motivo, aunque la especificación fija el comportamiento y el ADR conserva el porqué."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Es una metáfora para explicar por qué conviene conservar la especificación, no una medición. La cifra de Grove es su estimación en una charla, y aquí no se ha comprobado."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Guarda el motivo junto a cada regla",
+      "texto": "Al redactar un requisito, da nombre y sitio en la especificación a los valores que cambian el comportamiento, como el tope de bolas. Registra también el motivo de la regla y quién la ratificó.",
+      "pieza": "P-025"
+    },
+    {
+      "titulo": "Registra quién aprobó qué versión",
+      "texto": "Pide al agente que guarde, cuando apruebes un documento, quién lo aprobó, la fecha y el commit, y que te avise si después lo modifica. Así la ratificación es un momento concreto y no una impresión.",
+      "pieza": "P-114"
+    },
+    {
+      "titulo": "Cambia la especificación con los deltas",
+      "texto": "Plantear cada cambio como una modificación de la especificación vigente evita que un arreglo quede solo en el código, donde se olvida y pierde su porqué.",
+      "pieza": "P-027"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0292",
+    "CAP-0293",
+    "CAP-0309",
+    "CAP-0016"
+  ],
+  "fuentes": [
+    {
+      "texto": "Grove, S. (2025). *The new code* [Vídeo]. AI Engineer.",
+      "url": "https://www.youtube.com/watch?v=8rABwKRsec4",
+      "etiqueta": "YouTube"
+    }
+  ],
+  "libro": "Capítulo 9, página 193."
+}

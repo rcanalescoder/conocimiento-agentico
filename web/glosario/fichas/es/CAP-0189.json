@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0189",
+  "definicion": "Cuando alguien externo pide justificar cómo funciona un algoritmo, no basta con que el agente lo explique leyendo el código ese día. Hace falta una explicación escrita antes, revisada por una persona, que no dependa de cómo la redacte el agente en ese momento.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Explicar no es lo mismo que justificar",
+      "parrafos": [
+        "Un sistema puede funcionar a la perfección y, aun así, resultar imposible de defender. Siempre se puede pedir al agente que lo explique, pero su explicación sale de leer el código, y si se le pide otro día puede salir distinta. Una auditoría necesita justo lo contrario: un texto que ya existía, que alguien con responsabilidad ha revisado y que se pueda enseñar tal cual.",
+        "Eso cambia quién lo mantiene. Quienes deciden las reglas del sistema son usuarios de negocio, y para justificarlas no les bastan los artefactos que lee la IA. Además de las especificaciones, el equipo puede necesitar guías de usuario de un tamaño manejable y documentos de más alto nivel para que la dirección decida sin entrar en los detalles técnicos."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Por qué triplica y no duplica",
+      "parrafos": [
+        "En el juego de romper ladrillos, el ladrillo x3 triplica las bolas, con un máximo de 200. Meses después, alguien pregunta por qué se triplica y no se duplica. Si la regla solo se acordó de palabra en una reunión, quien la programó lo hizo como la recordaba y nadie sabe explicarlo.",
+        "Con la regla escrita en un requisito y la decisión recogida junto a él, la respuesta ya existe antes de que llegue la pregunta: está en un fichero versionado, con la revisión de quien la ratificó. Si el motivo nunca se anotó, lo honesto es decir que falta y preguntárselo a esa persona, no pedirle al agente que lo reconstruya."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "El texto escrito de antemano puede quedar anticuado si cambia la regla. Revisa cada explicación cuando se modifique el requisito al que se refiere."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe documentación para quien no ha leído el código",
+      "texto": "Cuando un cambio afecte a lo que ven las personas usuarias o a lo que necesita saber quien mantiene el sistema, actualiza en el mismo commit la documentación, con qué cambia y un ejemplo de uso. No sirve copiar las notas de trabajo del agente.",
+      "pieza": "P-061"
+    },
+    {
+      "titulo": "Registra las decisiones de diseño",
+      "texto": "Pide que el agente lea los registros de decisiones (ADR) antes de cambiar el diseño y que, si su propuesta contradice uno o añade una pieza nueva al sistema, se detenga y redacte un ADR para que lo revise una persona.",
+      "pieza": "P-031"
+    },
+    {
+      "titulo": "Pide una nota para quien revisa",
+      "texto": "Al cerrar un cambio, que el agente deje por escrito qué comportamiento cambió, en qué requisito y en qué parte del código, con preguntas que quien revise deba saber contestar. La petición indica que el cambio no se dé por cerrado hasta que se hayan contestado.",
+      "pieza": "P-063"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0174",
+    "CAP-0016",
+    "CAP-0013",
+    "CAP-0183"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 2, página 45."
+}

@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0318",
+  "definicion": "A description of what can be written in a model: which kinds of element it admits (classes, attributes, associations, states) and which it does not. It is called a metamodel, and what does not fit in it, the generator cannot produce.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "The game's model says what exists; the metamodel says what can be said",
+      "parrafos": [
+        "The model of the brick-breaking game says that the paddle, the ball and the brick exist, and that a game goes through several states. Above it is the metamodel, which says that a model can have classes, attributes, associations and states. With that, the generator can write the structure of the game and the change from one state to another.",
+        "Class and state diagrams, on their own, do not describe how multiball is calculated. To generate that operation, it would also have to be expressed in a notation that the generator could process, such as an action language. If it is not described, that part will have to be completed and tested separately; the same applies to the bounce or to drawing the brick."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Who defines it and why it matters",
+      "parrafos": [
+        "When adopting a model-driven approach you have to decide who defines the metamodel, how the transformations are carried out and who has authority over the output. If the metamodel is narrow, the model will not be able to express a constraint and whoever uses it will end up leaving it in a comment, where nobody checks it. That is why it is worth having the generator warn when something cannot be expressed, instead of ignoring it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask what the model admits before modelling",
+      "texto": "Ask the agent to tell you which part of the feature fits in the model and which part is behaviour to be programmed separately.",
+      "pieza": "P-131"
+    },
+    {
+      "titulo": "Validate the model before generating",
+      "texto": "If the generator uses per-property constraints (decorators, in some tools), the prompt asks for the errors to be fixed and for you to be told when a constraint cannot be expressed, instead of leaving it as a comment.",
+      "pieza": "P-132"
+    },
+    {
+      "titulo": "Point out the gaps the generator leaves",
+      "texto": "Note which operations come out empty and who is responsible for completing them. Those operations are the ones that need tests of their own."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0308",
+    "CAP-0328",
+    "CAP-0317",
+    "CAP-0329"
+  ],
+  "fuentes": [
+    {
+      "texto": "OMG (Object Management Group) (2014). *MDA guide revision 2.0*.",
+      "url": "https://www.omg.org/mda/",
+      "etiqueta": "OMG"
+    }
+  ],
+  "libro": "Chapter 5, page 128 (Spanish edition).",
+  "huella": "d70ff987ae33d700"
+}

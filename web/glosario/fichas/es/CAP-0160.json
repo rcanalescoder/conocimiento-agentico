@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0160",
+  "definicion": "Una skill es un procedimiento reutilizable que el agente puede cargar, y su campo de descripción dice cuándo hacerlo. Con ese texto se decide para qué tareas se activa la skill y para cuáles no, de modo que escribirlo bien forma parte de diseñarla.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué el agente lee la descripción",
+      "parrafos": [
+        "Una skill se guarda en un fichero SKILL.md con un nombre, una descripción y el proceso que debe seguir el agente. Se puede pedir escribiendo su nombre con una barra, o dejar que Claude Code la elija. En el segundo caso, el criterio que tiene a mano es la descripción: es lo que lee para decidir si la tarea que tiene delante pide esa skill.",
+        "Una descripción vaga, como «Ayuda a programar», no orienta al agente porque sirve para cualquier tarea. Una descripción que dice cuándo usarla, como «Usar cuando se pida un juego tipo Arkanoid o similar», le permite reconocer que debe cargarla ante la petición «hazme un clon de Arkanoid», aunque nadie la mencione. Las skills del proyecto de referencia añaden una frase de exclusión, «No usar cuando», que manda cada caso límite a la skill correcta."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La skill de aclarar y sus fronteras",
+      "parrafos": [
+        "La skill que se encarga de preguntar lo que una petición deja sin decidir tiene esta descripción: «Encontrar lo que una petición o una especificación deja sin decidir y preguntarlo antes de planificar. Usar cuando llegue una funcionalidad nueva o cuando un requisito lleve la marca [NECESITA ACLARACIÓN]». Dice qué hace y en qué momentos entra.",
+        "Junto a ella va la frontera: no se usa cuando la duda es el resultado esperado de un caso concreto, que va a otra skill, ni cuando la regla ya está ratificada y se quiere cambiar. Con esas dos líneas, quien lee la skill (el agente o una persona) sabe a qué otra skill pertenece cada duda parecida."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Que el agente elija no significa que acierte",
+      "parrafos": [
+        "La descripción orienta la elección, pero el agente decide si aplica la skill y el resultado hay que comprobarlo igualmente. Una skill que no se activa cuando debía no avisa de que falta, así que conviene probarla con peticiones reales."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe cuándo usarla y cuándo no",
+      "texto": "Redacta la descripción con un verbo y una situación («usar cuando…») y añade una línea con los casos vecinos que deben ir a otra skill. Evita frases que valgan para cualquier tarea."
+    },
+    {
+      "titulo": "Convierte las peticiones repetidas en skills",
+      "texto": "Si pides lo mismo en varias sesiones, propón convertirlo en una skill y revisa el borrador con una descripción que diga cuándo debe usarse. La skill que se propone aquí también da versión a cada skill, la prueba con y sin ella y revisa las de terceros, así que supone más trabajo que redactar un texto.",
+      "pieza": "S-mantener-skills"
+    },
+    {
+      "titulo": "Prueba si se activa con peticiones reales",
+      "texto": "Prepara unas cuantas frases que deberían activarla y otras parecidas que no, y comprueba qué hace el agente con cada una. Ajusta la descripción hasta que el reparto sea el que quieres."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0138",
+    "CAP-0140",
+    "CAP-0152",
+    "CAP-0145"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 2 y apéndice C, páginas 33 y 457."
+}

@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0010",
+  "definicion": "Una demostración consiste en enseñar el programa funcionando a quien lo pidió, en cuanto exista y aunque esté sin pulir. Lo que se aprende al verlo vuelve a la historia como criterio nuevo o corregido, ratificado y versionado como los demás.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué comprueba una demostración",
+      "parrafos": [
+        "Las pruebas automáticas confirman que el código cumple los criterios de aceptación, es decir, las condiciones que se acordaron para dar una historia por buena. La demostración responde a otra cuestión: si esos criterios eran los adecuados. Un programa puede pasar todas sus pruebas y, aun así, no ser lo que la persona necesitaba.",
+        "Con un agente, una versión que funciona puede existir en cuestión de horas, de modo que no hay motivo para esperar a que acabe el ciclo de trabajo (en Scrum, un periodo de pocas semanas que termina con una demostración). Se pueden hacer varias por semana. El orden no cambia: conversar, acordar los criterios, construir, enseñar y volver a conversar."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La multibola vista por quien juega",
+      "parrafos": [
+        "En el juego de romper ladrillos, la historia dice que al romper un ladrillo x3 se triplican las bolas sin pasar de 200. El agente la implementa y las pruebas pasan. Lo que ninguna prueba sabe es si ver tantas bolas a la vez resulta emocionante o agobiante, y eso solo lo dice quien juega.",
+        "Supón que se enseña la versión a esa persona y comenta que, con muchas bolas, pierde de vista la pala. Esa observación no se arregla tocando el código por su cuenta: se escribe en la historia como un criterio nuevo, se ratifica y se guarda con su número de versión. En la vuelta siguiente el agente lee la historia ya corregida y trabaja a partir de ella.",
+        "Así la especificación recoge también lo que se ha aprendido al enseñar el juego, y no solo lo que se pensó antes de construirlo."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Las ideas que surgen en la demostración",
+      "parrafos": [
+        "Es normal que al ver el programa alguien proponga añadidos, o que al equipo o al agente se le ocurran. Mientras no haya una necesidad aceptada, se anotan como historias candidatas y se llevan a la siguiente conversación, donde decide quien usará el programa."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Enseña la versión en cuanto funcione",
+      "texto": "No esperes al final del ciclo ni a tenerla pulida. Una versión mínima que se pueda probar ya permite ver si los criterios acordados eran los adecuados, y corregir antes de que se acumule más trabajo encima."
+    },
+    {
+      "titulo": "Escribe lo que salga de la demostración como cambio",
+      "texto": "Anota cada observación como un criterio nuevo o corregido de la historia, con su motivo, y ratifícalo antes de pedir nada al agente. Si solo se arregla en el código, la próxima sesión lo olvida.",
+      "pieza": "P-027"
+    },
+    {
+      "titulo": "Pide al agente que anote lo que se le ocurra sin construirlo",
+      "texto": "Añade a las instrucciones del proyecto una regla que le impida implementar comportamiento sin autorizar y le pida dejar sus ideas como propuestas. Es una instrucción, no un bloqueo: el agente puede no seguirla, y conviene comprobar en la revisión que no ha añadido nada por su cuenta."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0001",
+    "CAP-0090",
+    "CAP-0089",
+    "CAP-0094"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 3, páginas 71 y 72."
+}

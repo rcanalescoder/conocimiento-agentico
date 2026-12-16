@@ -151,6 +151,9 @@
       return { caras, arriba: tapa };
     }
 
+    // en un lienzo grande los rótulos crecen con él y los nombres de planta se escriben enteros
+    const aumento = () => ancho > 900 ? Math.min(1.7, Math.max(1, alto / 650)) : 1;
+    const hondoRotulo = () => ancho > 900 ? 226 * aumento() : 168;
     function texto(t, x, y, o) {
       o = o || {};
       ctx.font = `${o.peso || 700} ${o.tam || 12}px Manrope, system-ui, sans-serif`;
@@ -205,19 +208,20 @@
 
       // etiquetas de planta con línea guía
       if (estado.vista === 'edificio' && ancho >= 560) {
-        const xEt = Math.max(8, Math.min(...etiquetas.map(e => e.x)) - 168);
+        const xEt = Math.max(8, Math.min(...etiquetas.map(e => e.x)) - hondoRotulo());
+        const u = aumento();
         let ultimoY = -Infinity;
         for (const e of etiquetas.slice().reverse()) {
-          let ey = e.y; if (ey < ultimoY + 19) ey = ultimoY + 19;
+          let ey = e.y; if (ey < ultimoY + 19 * u) ey = ultimoY + 19 * u;
           ultimoY = ey;
           ctx.globalAlpha = e.atenua ? 0.35 : 1;
           ctx.strokeStyle = claro(e.p.color, 0.3); ctx.lineWidth = 1;
-          ctx.beginPath(); ctx.moveTo(xEt + 150, ey); ctx.lineTo(e.x - 4, e.y); ctx.stroke();
-          ctx.fillStyle = e.p.color; ctx.fillRect(xEt, ey - 8, 3, 16);
-          const t = e.p.etiqueta.length > 24 ? e.p.etiqueta.slice(0, 23) + '…' : e.p.etiqueta;
-          texto(t, xEt + 8, ey, { alinea: 'left', tam: e.p.tipo === 'base' ? 12.5 : 11.5, peso: e.p.tipo === 'base' ? 800 : 700, color: e.p.tipo === 'base' ? '#10233f' : oscuro(e.p.color, 0.35), halo: 'rgba(255,255,255,.9)' });
+          ctx.beginPath(); ctx.moveTo(xEt + hondoRotulo() - 18, ey); ctx.lineTo(e.x - 4, e.y); ctx.stroke();
+          ctx.fillStyle = e.p.color; ctx.fillRect(xEt, ey - 8 * u, 3 * u, 16 * u);
+          const t = ancho <= 900 && e.p.etiqueta.length > 24 ? e.p.etiqueta.slice(0, 23) + '…' : e.p.etiqueta;
+          texto(t, xEt + 8 * u, ey, { alinea: 'left', tam: (e.p.tipo === 'base' ? 12.5 : 11.5) * u, peso: e.p.tipo === 'base' ? 800 : 700, color: e.p.tipo === 'base' ? '#10233f' : oscuro(e.p.color, 0.35), halo: 'rgba(255,255,255,.9)' });
           const w = ctx.measureText(t).width;
-          zonas.push({ tipo: 'planta', id: e.p.id, poly: [[xEt, ey - 10], [xEt + 12 + w, ey - 10], [xEt + 12 + w, ey + 10], [xEt, ey + 10]] });
+          zonas.push({ tipo: 'planta', id: e.p.id, poly: [[xEt, ey - 10 * u], [xEt + 12 * u + w, ey - 10 * u], [xEt + 12 * u + w, ey + 10 * u], [xEt, ey + 10 * u]] });
           ctx.globalAlpha = 1;
         }
       }
@@ -245,7 +249,7 @@
         etq.push([m, c]);
         if (!atenua) zs.push(r);
       });
-      etq.forEach(([m, c]) => texto(m, c[0], c[1] - 16, { tam: 11.5, color: '#2b3850', halo: 'rgba(255,255,255,.92)' }));
+      etq.forEach(([m, c]) => texto(m, c[0], c[1] - 16, { tam: 11.5 * aumento(), color: '#2b3850', halo: 'rgba(255,255,255,.92)' }));
       if (!atenua) zs.forEach(r => r.caras.forEach(poly => zonas.push({ tipo: 'planta', id: p.id, poly })));
     }
 
@@ -298,11 +302,11 @@
         if (arriba && (sel || (estado.vista !== 'edificio' && !apagado))) {
           const c = centro(arriba);
           const max = Math.max(40, q.lado * cam.k * 1.35);
-          ctx.font = `700 ${sel ? 12 : 10.5}px Manrope, system-ui, sans-serif`;
+          ctx.font = `700 ${(sel ? 12 : 10.5) * aumento()}px Manrope, system-ui, sans-serif`;
           let t = b.nombre;
           if (!sel) while (t.length > 4 && ctx.measureText(t).width > max) t = t.slice(0, -2);
           if (t !== b.nombre) t = t.replace(/\s*\S?$/, '') + '…';
-          texto(t, c[0], c[1] + (sel ? -18 : q.lado * cam.k * 0.42 + 8), { tam: sel ? 12 : 10.5, color: '#0b1220', halo: 'rgba(255,255,255,.95)' });
+          texto(t, c[0], c[1] + (sel ? -18 : q.lado * cam.k * 0.42 + 8), { tam: (sel ? 12 : 10.5) * aumento(), color: '#0b1220', halo: 'rgba(255,255,255,.95)' });
         }
         if (!atenua && !apagado) caras.forEach(poly => zonas.push({ tipo: 'bloque', id: b.id, planta: p.id, poly }));
       }
@@ -324,7 +328,7 @@
           mny = Math.min(mny, syy - alto / 2); mxy = Math.max(mxy, syy - alto / 2);
         }
       }
-      const margenIzq = estado.vista === 'edificio' && ancho > 560 ? 175 : 16;
+      const margenIzq = estado.vista === 'edificio' && ancho > 560 ? hondoRotulo() + 7 : 16;
       const disponibleX = ancho - margenIzq - 24, disponibleY = alto - 56;
       const k = Math.min(disponibleX / (mxx - mnx), disponibleY / (mxy - mny));
       obj.k = k;

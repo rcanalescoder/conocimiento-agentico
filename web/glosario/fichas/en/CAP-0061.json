@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0061",
+  "definicion": "A continuous integration check can detect some skipped tests that are added without the mark “reason:” on the same line. To stop a change from being merged, the check has to be configured as mandatory.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "An exception that leaves a trace",
+      "parrafos": [
+        "Skipping a test (marking it so that it does not run) is the easiest way to turn the result green without fixing anything. Sometimes there is a legitimate reason, such as a rule that has not been agreed yet, but without a written explanation nobody will later know whether the skip is temporary or has simply been forgotten.",
+        "A continuous integration script can require that the same line that skips the test carries a comment with the word “reason:”. It compares the text of the change in the tests folder with the main branch: if it finds an added line with `.skip(` that does not contain that mark, it fails and shows the line. A second check in the same script fails if a test file that existed on the main branch is deleted."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A performance test that cannot be demanded yet",
+      "parrafos": [
+        "In the brick-breaking game, the performance test checks that drawing 200 balls takes less than 16 ms per frame. Until the quality sheet sets the scenario and how it is measured, the team decides to skip it. With the reason on the same line, the script accepts it:"
+      ],
+      "codigo": "it.skip(\"keeps 16 ms per frame with 200 balls\", () => { // ==reason:== scenario not yet agreed in the quality sheet",
+      "despues": [
+        "If someone skips another test without writing the reason, or writes it without the mark, the script rejects the change. What it cannot do is judge whether the reason is a good one: that is read by whoever reviews the pull request."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "The script only acts if it runs in continuous integration and the main branch requires its result. In addition, the agent has to know the convention before it is enforced: it must be in the testing guide and in the project's instructions file."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the list of skipped tests with their reasons",
+      "texto": "Ask the agent to review the tests against the guide and the relevant rule, and to point out those that are skipped, have empty assertions or use values copied from the code. Then you decide which ones should be switched back on.",
+      "pieza": "P-008"
+    },
+    {
+      "titulo": "Write the convention in the testing guide",
+      "texto": "Add to the testing guide and to the instructions file the rule that every skipped test carries “reason:” on its line. That way the agent knows it before the script enforces it."
+    },
+    {
+      "titulo": "Automate the check in continuous integration",
+      "texto": "Ask for a script that fails if a skipped test is added without a reason or a test file is deleted, and check yourself how it works. After that, you have to set up the repository so that this check is mandatory for merging."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0071",
+    "CAP-0079",
+    "CAP-0116"
+  ],
+  "fuentes": [],
+  "libro": "Appendix C, pages 477 and 483 (Spanish edition).",
+  "huella": "f8880ddcc62eaf7b"
+}

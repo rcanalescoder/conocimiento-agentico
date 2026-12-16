@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0217",
+  "definicion": "El Claude Agent SDK ofrece como biblioteca el mismo motor que usa Claude Code, para que otra aplicación pueda manejar al agente desde su propio código. Evita escribir el bucle del agente desde cero, pero el resto del entorno, como las reglas del proyecto, sigue siendo cosa de la aplicación.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Un runtime que se llama desde otro programa",
+      "parrafos": [
+        "Claude es el modelo y Claude Code es el programa que lo rodea: le da herramientas para leer y editar ficheros o ejecutar órdenes, le prepara el contexto y controla la ejecución. El SDK permite que una aplicación use ese mismo motor sin pasar por la terminal. Quien lo hace gana un runtime ya construido, con su bucle, sus herramientas y su aplicación de permisos.",
+        "Lo que el runtime no trae son las reglas de cada proyecto. La aplicación tendrá que decidir qué intención y qué decisiones se guardan en el repositorio, qué contexto recibe cada tarea, qué ficheros puede tocar el agente, qué modelo usa cada trabajo, cuánto puede gastar cada encargo y qué comprobaciones son obligatorias antes de aceptar un cambio. También debe separar quién propone, quién comprueba y quién autoriza."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una aplicación que gestiona especificaciones",
+      "parrafos": [
+        "Una aplicación que ayuda a un equipo a mantener sus especificaciones quiere ofrecer un botón para proponer un cambio con ayuda de un agente. En lugar de programar el bucle, usa el SDK. Al pulsarlo, lanza el agente sobre una carpeta acotada del repositorio y recoge lo que devuelve.",
+        "El agente puede proponer cambios, pero decidir si se escriben y si se aceptan corresponde a la aplicación y a las personas. Si el runtime edita directamente dentro de la carpeta, la aplicación necesita barreras que funcionen aunque el modelo no las respete. Y como el runtime cambia con las versiones, conviene anotar con cuál se hizo cada ensayo, porque los problemas de calidad que Anthropic reconoció en 2026 estaban en el programa que rodea al modelo y afectaron también al SDK, no a la API."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Anota versión y modelo en cada ensayo",
+      "texto": "Al cerrar cada tarea, registra la versión del runtime, el modelo, los subagentes lanzados y los intentos hasta tener las pruebas en verde. Sin ese registro no sabrás qué cambió cuando los resultados empeoren.",
+      "pieza": "P-095"
+    },
+    {
+      "titulo": "Decide el modelo de cada trabajo",
+      "texto": "Reserva el modelo caro para diseño, seguridad y cambios que tocan reglas ratificadas, y delega las tareas mecánicas en uno más barato.",
+      "pieza": "P-084"
+    },
+    {
+      "titulo": "Guarda fuera del runtime lo que debe sobrevivir",
+      "texto": "Las decisiones, la tarea activa y el último estado verificado van a ficheros del repositorio, porque la conversación pierde detalle al compactarse o retomarse.",
+      "pieza": "P-019"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0218",
+    "CAP-0190",
+    "CAP-0149",
+    "CAP-0201"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10, página 220."
+}

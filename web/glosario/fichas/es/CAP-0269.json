@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0269",
+  "definicion": "DMN (Decision Model and Notation) es un estándar del OMG para describir decisiones de negocio con tablas de decisión: cada fila combina unas condiciones con el resultado que producen. Las puede leer una persona de negocio y las puede ejecutar un programa.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "El problema que resuelven",
+      "parrafos": [
+        "Hay cálculos que cambian cuando cambia una regla de negocio, como una tarifa. Si cada vez se le pide a un agente que reescriba la función, puede producir un código distinto en cada intento, con matices que nadie ha pedido. Describir el cálculo como datos y reglas, en una notación con un significado preciso, separa lo que decide el negocio de lo que hace el programa.",
+        "Una tabla de decisión tiene una fila por caso. Las columnas de la izquierda recogen las condiciones (tipo de operación, importe, canal, perfil del cliente) y la de la derecha el resultado. DMN fija cómo se escriben esas tablas, y los motores de reglas que se usan en banca y seguros siguen una idea parecida."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La comisión de una transferencia",
+      "parrafos": [
+        "En un banco, la comisión de una transferencia depende del tipo de operación (ordinaria, urgente o internacional), del importe, del canal y del perfil del cliente, y sobre esa base se aplican tramos, exenciones y redondeos. Llega una nota con la tarifa nueva.",
+        "El modelo de lenguaje ayuda a pasar esa nota a tablas, una persona de negocio las revisa sin necesidad de saber programar, y un programa sin IA las convierte en código o las ejecuta. Con el mismo fichero, el generador escribe siempre el mismo código. Cuando cambia la tarifa, el cambio entra por las tablas y el generador no se toca."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "No hace falta adoptar el estándar entero",
+      "parrafos": [
+        "Para trabajar así no hace falta ninguna herramienta de desarrollo dirigido por modelos. Basta con pedir al agente un fichero con las tablas de tramos y las reglas de exención en un formato sencillo, como YAML, JSON o una hoja exportada, y un generador pequeño que lo lea. A esta forma de trabajar el texto la llama spec-as-source por reglas. El generador se revisa y se prueba como cualquier otro programa del proyecto."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Reúne primero todos los ejemplos de la regla",
+      "texto": "Antes de pasar una regla a tabla, pide al agente que busque los ejemplos de esa regla en especificación, escenarios, pruebas e incidencias y señale las entradas que dan resultados distintos según el sitio. La petición no modifica nada ni decide cuál es la correcta; eso lo decides tú.",
+      "pieza": "P-011"
+    },
+    {
+      "titulo": "Regenera el código desde la tabla y compáralo",
+      "texto": "Pide que regenere el módulo a partir de su paquete de especificación en una rama nueva, sin tocar pruebas, ejemplos ni contrato, y que compare la salida del módulo anterior con la del nuevo con las mismas entradas grabadas. Ese cotejo detecta cambios aunque las pruebas sigan en verde.",
+      "pieza": "P-067"
+    },
+    {
+      "titulo": "No edites a mano lo generado",
+      "texto": "Si el código sale de un generador, un cambio se propone en la tabla o en el generador y se vuelve a generar. La petición lo indica al agente, pero solo evita la edición manual si alguien lo comprueba o si hay un bloqueo configurado.",
+      "pieza": "P-133"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0128",
+    "CAP-0011",
+    "CAP-0317",
+    "CAP-0020"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 5, página 131."
+}

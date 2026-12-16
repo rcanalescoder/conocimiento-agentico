@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0072",
+  "definicion": "A feature of Kiro, AWS's editor for working with specifications, that extracts properties from the requirements, turns them into executable tests and runs them against the implementation.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "From requirements to properties",
+      "parrafos": [
+        "A property test states a general rule (“the result never exceeds 200”) instead of listing specific cases, and a tool generates many inputs to look for one that breaks it. In Kiro, Spec Correctness starts from the requirements written in EARS (a template that separates event, condition and response) in a feature specification, extracts properties from them, generates the tests and runs them against the implementation.",
+        "Its advantage is that it explores values that may be missing from hand-written examples. Its limit lies in who decides: the team reviews the requirements and the proposed properties before using them, ratifies the ones it wants to protect and controls their changes, just as with the expected results of any other test. It is only available in Kiro's editor (IDE), not in its command line."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The multiball cap",
+      "parrafos": [
+        "A multiball requirement says that, when an x3 multiplier brick is destroyed with n active balls, the system must leave the smaller of 3 × n and 200. The properties the team would expect to find among the proposals are along these lines: the result never exceeds 200; the result is never less than n; if n is 66 or less, the result is triple.",
+        "The team reads the list and discards a property that does not correspond to the rule. It ratifies the others, and from that moment the generated tests protect the requirement. If the agent wanted to soften a property so that the code passes, it would have to ask for it as a change to the rule."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Neither Kiro's approvals nor its hooks nor Spec Correctness on their own stop a change from being merged. To require those checks, you have to run them on the candidate commit in continuous integration and configure branch protection so that it requires their result. Kiro changes frequently: consult its official documentation."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Review the proposed properties before accepting them",
+      "texto": "Read each property with the requirement in front of you: it has to come from one sentence of the requirement and not add new rules. The ones you decide to protect are treated as ratified expected results."
+    },
+    {
+      "titulo": "Ask for properties without Kiro too",
+      "texto": "If you do not use that editor, ask your agent to read the requirements without opening the code, look for inputs at the boundaries and write each property quoting the sentence of the requirement it comes from. It should fix the seed and, if there is a counterexample, show it to you without touching the code.",
+      "pieza": "P-013"
+    },
+    {
+      "titulo": "Protect what is ratified in continuous integration",
+      "texto": "Make changing an approved test require your permission and have continuous integration run the tests on the candidate commit. The prompt is an instruction; the real protection is configured in the repository.",
+      "pieza": "P-105"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0031",
+    "CAP-0237",
+    "CAP-0116"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 12, page 267 (Spanish edition).",
+  "huella": "4cc833dd513a7ec8"
+}

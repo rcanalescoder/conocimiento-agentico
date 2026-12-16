@@ -1,0 +1,81 @@
+{
+  "id": "CAP-0307",
+  "definicion": "El *vibe coding* consiste en construir una aplicación pidiéndosela a un modelo en lenguaje natural, probarla y pedir cambios sin leer el código que genera. Las decisiones quedan en la conversación y en el propio código.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cómo se trabaja así",
+      "parrafos": [
+        "Andrej Karpathy, investigador en inteligencia artificial, acuñó la expresión en una publicación de febrero de 2025, donde contaba que aceptaba los cambios del modelo sin leer las diferencias del código. Gene Kim y Steve Yegge la convirtieron después en el título de un libro sobre cómo trabajar con agentes, con sus prácticas y sus riesgos. En mayo de 2026, Martin Fowler la definió en su web como la forma de construir una aplicación pidiéndosela a un modelo, probándola y pidiendo cambios sin mirar el código, algo que puede hacer también quien no sabe programar.",
+        "El ciclo es corto: describes lo que quieres, el agente genera el código, ejecutas la aplicación, ves qué ocurre y pides el siguiente ajuste. Conversar así ayuda a concretar lo que se quiere, pero si la intención no se escribe en ningún otro sitio solo queda recogida en esa conversación."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Cuándo conviene y cuándo deja de convenir",
+      "parrafos": [
+        "Para explorar una idea o montar un prototipo, esta forma de trabajar permite avanzar deprisa y con un proyecto pequeño se puede vivir con ella. Deja de convenir cuando el proyecto crece, cuando pasa a otras manos o cuando va a producción: las reglas quedan repartidas entre chats viejos y el propio código, el agente rellena por su cuenta los casos que nadie aclaró y un cambio pequeño puede romper algo que el día anterior funcionaba.",
+        "Deng, Fan y Meng (2026) auditaron 200 aplicaciones generadas con agentes que ya estaban desplegadas, y en el 91 % encontraron al menos una vulnerabilidad. Es un dato sobre ese conjunto de aplicaciones, no una medida general de la técnica."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un Arkanoid pedido en una sola frase",
+      "parrafos": [
+        "La primera petición es sencilla: un Arkanoid en un solo HTML, con una pala que se mueve con el teclado, una bola, una rejilla de ladrillos, victoria al destruirlos y derrota si la bola cae. En pocos segundos hay un juego que se puede jugar, y como no existe código anterior que respetar, el modelo decide a su manera el tamaño del tablero, la velocidad de la bola, los ángulos de rebote o la puntuación.",
+        "El código refleja esas decisiones, pero sin la conversación no sabríamos cuáles salieron de la petición y cuáles aparecieron durante la implementación sin que nadie las pidiera. Cuando llega el segundo mensaje («añade varios niveles y un ladrillo multibola»), el agente tiene que interpretar el código que él mismo generó, recordar la conversación y resolver casos que nadie planteó, como qué ocurre al llegar al tope de bolas. Si reescribe una parte, no hay ningún documento que le diga qué comportamientos debe conservar."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "La comparación con la ingeniería agéntica, en la que los programadores sí revisan lo que entrega el agente, está en la ficha *Agentic engineering*."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Usa el vibe coding para prototipos que puedas tirar",
+      "texto": "Si solo quieres ver una idea funcionando o enseñar una demo, pedirla de una vez es razonable. Decide desde el principio que ese código es desechable y no lo hagas crecer sin más: cuando el producto deba evolucionar, hará falta distinguir lo que pediste de lo que supuso el modelo."
+    },
+    {
+      "titulo": "Haz que el agente pregunte antes de ampliar",
+      "texto": "Antes de añadir una funcionalidad, pídele que enumere las decisiones que quedan abiertas al combinarla con las reglas que ya existen y que te entregue todas las preguntas juntas. Así eliges tú en lugar de descubrir después lo que eligió él.",
+      "pieza": "P-003"
+    },
+    {
+      "titulo": "Cuando el prototipo siga adelante, saca sus reglas del código",
+      "texto": "Pide al agente que proponga una especificación con el comportamiento que el programa tiene hoy, separando lo que ha comprobado de lo que deduce. Esa propuesta no vale como acuerdo hasta que tú la revises y la ratifiques.",
+      "pieza": "P-001"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0276",
+    "CAP-0303",
+    "CAP-0275",
+    "CAP-0300"
+  ],
+  "fuentes": [
+    {
+      "texto": "Karpathy, A. [@karpathy]. (2025, 2 de febrero). *There’s a new kind of coding I call “vibe coding”* [Publicación]. X.",
+      "url": "https://x.com/karpathy/status/1886192184808149383",
+      "etiqueta": "x.com"
+    },
+    {
+      "texto": "Fowler, M. (2026, 21 de mayo). *Vibe coding*. martinfowler.com.",
+      "url": "https://martinfowler.com/bliki/VibeCoding.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Kim, G. y Yegge, S. (2025). *Vibe coding: Building production-grade software with GenAI, chat, agents, and beyond*. IT Revolution Press.",
+      "url": "https://www.simonandschuster.com/books/Vibe-Coding/Gene-Kim/9781966280026",
+      "etiqueta": "IT Revolution Press"
+    },
+    {
+      "texto": "Deng, J., Fan, Z. y Meng, R. (2026). *Understanding the (in)security of vibe-coded applications* [Preprint]. arXiv.",
+      "url": "https://arxiv.org/abs/2606.23130",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Capítulo 1, página 21; capítulo 21, página 355."
+}

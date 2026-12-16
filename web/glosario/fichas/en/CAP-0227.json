@@ -1,0 +1,46 @@
+{
+  "id": "CAP-0227",
+  "definicion": "Deep Agents, from LangChain, is an open-source library, for Python and JavaScript, with which an application builds its own agent without writing from scratch the loop that makes it work. It is used with models from different providers.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The runtime as a library, without tying yourself to one provider",
+      "parrafos": [
+        "Claude Code and Codex are complete products that are used from the terminal. Deep Agents is used differently: it is code that an application incorporates to build its agent. It comes with what Claude Code has inside already solved, such as a task list for planning, tools for reading and writing files, subagents with their own context and a summary of the history when it grows.",
+        "Because it works with models from different providers, it is the alternative for an application that does not want to depend on a single provider. What the library does not provide are the project's rules: what context each task receives, what is checked before a change is accepted and what gets recorded remain decisions for the application and those responsible for it."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Changing agent without changing project",
+      "parrafos": [
+        "An SDD application is designed to talk to the agent through a stable contract, with few operations: read, propose, edit and run. An adapter translates that contract for each program. If one day Claude Code has to be replaced by Codex or by an agent built with Deep Agents, the adaptation is concentrated in that adapter.",
+        "Even so, the context, permissions, tools and verifiers have to be checked again in the new environment. The specifications, the recorded decisions and the protected tests live in the repository and survive the change. CLAUDE.md, on the other hand, is a guide for one particular agent and should be rebuildable from those files."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Test the change of agent with a change that is already closed",
+      "texto": "Repeat multiball, or whichever closed change you have, with the alternative agent from the same commit and with the same verifiers, and note down what help each environment needed. The prompt calls for at least two repetitions per environment and a detailed log of the differences.",
+      "pieza": "P-099"
+    },
+    {
+      "titulo": "Compare by cost and quality of the same accepted change",
+      "texto": "The repository's specifications and acceptance criteria are the yardstick, not each agent's impression."
+    },
+    {
+      "titulo": "Decide what your application will have to organise",
+      "texto": "Making use of an existing runtime saves you writing the loop, but decisions about intent, scope, context, spending and the gate remain yours."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0213",
+    "CAP-0217",
+    "CAP-0258",
+    "CAP-0157"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 10, page 223 (Spanish edition).",
+  "huella": "e5fd7e94123234c0"
+}

@@ -1,0 +1,79 @@
+{
+  "id": "CAP-0293",
+  "definicion": "Between what someone asks for and what is built there is an interpretation. The AI can propose it and raise the doubts, but the one who decides what the prompt means is a person, and that decision, the ratification, fixes its meaning for a specific version.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Who proposes and who decides",
+      "parrafos": [
+        "AI is good at interpreting: it separates goals, constraints and doubts, detects contradictions with rules that already exist and formulates questions. What it should not do is answer them on its own. The person who knows the game decides, and that decision makes clear what the prompt means for a specific version.",
+        "The person ratifies at two points. The ratification of the intent comes before building and fixes what the prompt means. The ratification of the construction comes after verifying and before merging, when someone who has read the change accepts that the code and the tests correspond to what was ratified. When we speak only of ratifying, we mean the first."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "columnas": [
+        "Who",
+        "What it does",
+        "In the brick-breaking game"
+      ],
+      "filas": [
+        [
+          "The model",
+          "Proposes an interpretation, a plan or a change",
+          "Asks whether all the balls are tripled or only the one that breaks the brick"
+        ],
+        [
+          "The person",
+          "Ratifies the meaning and, afterwards, the construction",
+          "Decides that the active balls are tripled without going over 200"
+        ],
+        [
+          "The gates (automatic checks)",
+          "Decide automatically whatever can be checked",
+          "The tests of the rule pass or fail in CI"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The multiball doubt",
+      "parrafos": [
+        "Someone asks for a brick that multiplies the balls. The agent reads the prompt and cross-checks it with the existing rules. Instead of choosing, it returns the question of whether all the balls are tripled or only the one that breaks the brick. The person designing the game answers: the active balls are tripled, without going over 200.",
+        "With that answer, the rule is written as a requirement (FR-001 and FR-002) and the tests can be built from it: with two balls there are six, and with 199 there are 200. The decision goes from being something the agent assumed to being a reference anyone can consult."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Approving and ratifying are not synonyms. A proposal may be approved so that it keeps being studied without yet being a ratified rule."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask the agent to list what the prompt leaves undecided",
+      "texto": "Before planning, have it look for what the prompt or the specification does not settle and ask you about it. You answer; do not let it choose.",
+      "pieza": "S-aclarar"
+    },
+    {
+      "titulo": "If you delegate a decision, record that it is still pending",
+      "texto": "Ask it to choose the option it recommends, record it with the alternatives and mark it as pending ratification. The agent continues only with what does not depend on it, and you ratify it afterwards.",
+      "pieza": "P-032"
+    },
+    {
+      "titulo": "Write the answer in the specification, not only in the chat",
+      "texto": "Each question with its answer should be recorded in the specification as a decision and copied into the change note, so that it does not depend on what the session remembers.",
+      "pieza": "P-050"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0292",
+    "CAP-0300",
+    "CAP-0303",
+    "CAP-0306"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 5, page 133 (Spanish edition).",
+  "huella": "f53b69033edea595"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0346",
+  "definicion": "When skills and scripts are copied into several projects, each copy can evolve separately. An SDD application could prepare their update for all the projects and let each one decide when to adopt it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The problem of copying pieces",
+      "parrafos": [
+        "A project with Claude Code carries skills, hooks and scripts of its own. If they are reused in other projects by copying them, each copy evolves on its own and nobody knows which version is the good one. The proposal is to provide those pieces already installed in each project and prepare their update for all projects at once, without forcing any of them to adopt it straight away."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A skill corrected in three projects",
+      "parrafos": [
+        "Three teams use the same skill for closing changes. A fault is corrected in the first. An SDD application would prepare, in the other two repositories, a proposal with the new version. One team is halfway through a change and leaves it pending; the other reviews it and accepts it. Each project keeps using the approved version until someone approves the new one."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "This is what an SDD application will have to do; the project prepared with Claude Code does not do it, and the copies are maintained by hand."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Record the version of each skill",
+      "texto": "Give each skill a version number and record, at the closing of each change, which one was followed. That way you will know which copy each project used.",
+      "pieza": "S-mantener-skills",
+      "aparte": "The skill does more than record versions: it compares the new one with the previous one, runs test cases and waits for a person’s approval."
+    },
+    {
+      "titulo": "Compare before adopting",
+      "texto": "When a skill changes, compare it with the approved version and ask to be told which instructions have changed. Do not use it in ratified changes until you approve it.",
+      "pieza": "P-129"
+    },
+    {
+      "titulo": "Keep an inventory",
+      "texto": "Make a list of the projects that use each piece and of the version they have. Without it you will not know whom to warn about a correction."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0138",
+    "CAP-0140",
+    "CAP-0130",
+    "CAP-0345"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 19, page 350 (Spanish edition).",
+  "huella": "ead3df8d9b469bba"
+}

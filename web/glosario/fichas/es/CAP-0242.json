@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0242",
+  "definicion": "El fichero config.yaml de OpenSpec orienta cómo se redactan los documentos de un cambio, con un contexto común y unas reglas para cada tipo de documento. No concede permisos al agente ni protege ninguna ruta del repositorio.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué puede y qué no puede hacer",
+      "parrafos": [
+        "En config.yaml se declaran el esquema de los artefactos, el contexto del proyecto y las reglas que recibe el asistente al preparar cada documento. Se puede pedir, por ejemplo, que cada requisito lleve un escenario verificable o que las pruebas candidatas se escriban antes de tocar la implementación. Es una forma cómoda de recordar convenciones en cada cambio.",
+        "Pero es una instrucción para el asistente y no un control. Nada en ese fichero evita que el agente edite el código, las pruebas u otros ficheros a los que tenga acceso, ni garantiza que haya seguido la regla. Cumplirla se comprueba después, con la validación y la revisión del cambio. Las listas de rutas permitidas por papel, la separación de responsabilidades y la protección de las pruebas ya ratificadas hay que añadirlas fuera de OpenSpec."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una regla que el agente puede saltarse",
+      "parrafos": [
+        "El equipo del juego de ladrillos escribe en la configuración de OpenSpec un contexto breve y dos reglas:"
+      ],
+      "codigo": "schema: spec-driven\ncontext: \"Arkanoid (Canvas/ES2022); física sin DOM; PRNG con semilla.\"\nrules:\n  specs: [\"Cada requisito lleva escenario verificable e ID FR-NNN.\"]\n  tasks: [\"Tests candidatos antes del código; ==no tocar tests ratificados sin aprobación humana==.\"]",
+      "despues": [
+        "La segunda regla recuerda al asistente lo que debe respetar al preparar las tareas, pero no impide que, durante la implementación, una prueba ratificada se edite. Para cerrar esa vía el equipo añade permisos que denieguen la edición de esas pruebas y una comprobación en la integración continua que falle si cambian sin aprobación."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Usa el fichero para convenciones, no para protecciones",
+      "texto": "Pon en config.yaml lo que ayude a redactar bien los documentos del cambio. Lo que debe cumplirse siempre vive en permisos, en la CI o en la protección de la rama."
+    },
+    {
+      "titulo": "Protege las pruebas aprobadas fuera de la configuración",
+      "texto": "Pide que las pruebas y reglas ratificadas no se cambien sin tu permiso y que se te enseñe qué cambiaría. Es una instrucción al agente: para hacerla obligatoria necesitas además permisos o protección en el repositorio.",
+      "pieza": "P-105"
+    },
+    {
+      "titulo": "Valida la forma y decide tú el fondo",
+      "texto": "Antes de revisar un cambio, ejecuta la validación estricta y corrige los errores de estructura. Esa petición usa la orden de OpenSpec, y comprueba la forma del cambio, no si el contenido es correcto.",
+      "pieza": "P-118"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0274",
+    "CAP-0238",
+    "CAP-0086",
+    "CAP-0122"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 13, página 292."
+}

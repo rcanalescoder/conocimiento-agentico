@@ -1,0 +1,61 @@
+{
+  "id": "CAP-0082",
+  "definicion": "The agreement by which an application talks to the agent only through four operations (read, propose, edit and run) and records the model, version, configuration and cost of each use. The aim is to concentrate the differences between agents in one adapter and to keep the project's artefacts and checks when changing provider or model.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What problem it solves",
+      "parrafos": [
+        "An application that works with an agent depends on it in many places: how it asks it to read, which changes it may propose, which commands it lets it run. If each of those points is written for one specific program, replacing it (for example, Claude Code with Codex, or with an agent built using a library such as Deep Agents) forces you to review everything.",
+        "With a stable contract of a few operations, the translation to each program stays in an adapter, and the adaptation is concentrated there. Since each invocation records which model, version and configuration it used and how much it cost, you can also compare what changes when a piece is replaced."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Repeating multiball with another model",
+      "parrafos": [
+        "Knowing that the change is possible does not tell you how the project behaves when it is made. To check it, you take an already known change, multiball in the brick-breaking game, with its specifications and its tests, and repeat it from the same commit with another model or without the usual service.",
+        "The environment is rebuilt from the repository, and the candidate that comes out must pass the same verifiers as the original by itself, instead of being accepted because the agent says so. After that you have to check again the context, the permissions, the tools and the verifiers with the new environment. The specifications, decisions, protected tests and traceability are files in the repository, so they survive the change and still govern; CLAUDE.md is a guide for one particular agent and should be rebuildable from them."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "It is a design, not an available tool",
+      "parrafos": [
+        "The capability contract is a requirement of an SDD application that is planned to be built: its operations and its record are described as what it will have to do, and the portability test that backs it still has to be run in each project."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Record what you work with on each task",
+      "texto": "When closing each task, note the agent's version, the model, how many subagents were launched and how many attempts were needed. Without that record there is nothing to compare against after a change.",
+      "pieza": "P-095"
+    },
+    {
+      "titulo": "Repeat a known task when something changes",
+      "texto": "When starting, ask it to compare the version and the model with those in the last entry and, if they do not match, to tell you before going on and to repeat an already recorded task to compare result and consumption.",
+      "pieza": "P-096"
+    },
+    {
+      "titulo": "Make CLAUDE.md rebuildable",
+      "texto": "Ask for each instruction in the file to be backed by a file in the repository, so that changing agent does not lose rules that only lived in it.",
+      "pieza": "P-098"
+    },
+    {
+      "titulo": "Rehearse portability with a closed change",
+      "texto": "Rebuild the environment from the repository alone and repeat an already finished change with the alternative model, with the same verifiers.",
+      "pieza": "P-099",
+      "aparte": "The prompt asks to repeat the brief four times in total (two in each environment) and requires you to have an alternative model available."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0258",
+    "CAP-0133",
+    "CAP-0201",
+    "CAP-0190"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 15 and appendix B, pages 308, 434 and 435 (Spanish edition).",
+  "huella": "a4c3fd599e5dd212"
+}

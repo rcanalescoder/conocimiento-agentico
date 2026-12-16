@@ -1,0 +1,87 @@
+{
+  "id": "CAP-0322",
+  "definicion": "Revisar las reglas en una vista breve (un diagrama de flujo, una secuencia por rama o una tabla de fronteras o de estados) antes de pedir la generación, para validar el comportamiento sin aprobar páginas de prosa sin leer.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "La tabla de fronteras de la multibola",
+      "parrafos": [
+        "Una especificación larga de la multibola puede aprobarse sin que nadie compruebe a fondo el tope de 200 bolas. Una tabla de fronteras lo pone a la vista: cada fila es una situación límite con su resultado esperado según la regla."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Bolas antes y después de romper el ladrillo que triplica",
+      "columnas": [
+        "Bolas antes",
+        "Bolas después",
+        "Qué comprueba"
+      ],
+      "filas": [
+        [
+          "0",
+          "0",
+          "Sin bolas no hay nada que triplicar"
+        ],
+        [
+          "66",
+          "198",
+          "Último valor que cabe sin tope"
+        ],
+        [
+          "67",
+          "200",
+          "Primer valor que el tope recorta"
+        ],
+        [
+          "199",
+          "200",
+          "Caso cercano al límite"
+        ],
+        [
+          "200",
+          "200",
+          "Ya está en el máximo"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué ve quien revisa",
+      "parrafos": [
+        "Quien conoce el juego mira la tabla y comprueba que el 66 da 198 y el 67 da 200, o descubre que esperaba otra cosa. Si la proyección revela una rama sin decidir, como qué ocurre cuando dos bolas chocan con el ladrillo multiplicador en el mismo instante, esa duda se apunta como pregunta antes de seguir. En una secuencia por rama se vería qué impacto se procesa primero y por qué el ladrillo puntúa una sola vez.",
+        "El método Two Loops hace de esta revisión una condición de paso: las personas revisan proyecciones (entre ellas, el código que genera un programa sin inteligencia artificial) y no prosa que escribió un modelo de lenguaje."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide una proyección antes de ratificar",
+      "texto": "Antes de aprobar una especificación larga o un modelo, pide una vista breve: diagrama de flujo o secuencia por rama, tabla de transiciones o tabla de fronteras. No hay una petición publicada con este texto; puedes dárselo al agente tal cual."
+    },
+    {
+      "titulo": "Convierte lo que descubras en preguntas",
+      "texto": "Si la proyección deja una rama sin decidir, pide que el agente la apunte como pendiente y no la resuelva por su cuenta. Las decisiones que delegues quedan marcadas como pendientes de ratificar.",
+      "pieza": "P-032"
+    },
+    {
+      "titulo": "Guarda qué versión aprobaste",
+      "texto": "Cuando des el visto bueno, que quede registrado quién lo dio, cuándo y sobre qué versión del documento. Si el agente modifica después uno de esos documentos, la petición le indica que avise de que la aprobación ya no vale.",
+      "pieza": "P-114"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0319",
+    "CAP-0293",
+    "CAP-0026",
+    "CAP-0329"
+  ],
+  "fuentes": [
+    {
+      "texto": "García Sainz-Aja, I. (2026). *Spec-driven development Two Loops: Model-driven human in the loop*.",
+      "url": "https://ivangsa.com/articles/sdd-two-loops-model-driven-human-in-the-loop/",
+      "etiqueta": "ivangsa.com"
+    }
+  ],
+  "libro": "Páginas 301, 357 y 383."
+}

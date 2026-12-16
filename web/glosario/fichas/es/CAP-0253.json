@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0253",
+  "definicion": "La orden /memory de Claude Code muestra y permite editar los ficheros CLAUDE.md que ha cargado la sesión y la memoria automática, para saber qué instrucciones recibe de verdad el agente.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Lo que llega al agente no siempre es lo que crees",
+      "parrafos": [
+        "Claude Code no carga solo el CLAUDE.md de tu proyecto. Puede incorporar los de las carpetas superiores hasta la raíz, uno personal y el que haya instalado una organización. Lo que se carga puede venir de carpetas ajenas al proyecto y contradecir sus reglas. /memory enseña la lista, y el ajuste claudeMdExcludes permite dejar fuera los que sobran, de modo que el agente trabaje solo con instrucciones que se hayan revisado.",
+        "Una regla orienta, no obliga. Por eso /memory sirve para comprobar que la regla ha llegado, no para garantizar que se cumpla."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un CLAUDE.md que nadie recordaba",
+      "parrafos": [
+        "El equipo del juego de ladrillos prepara el CLAUDE.md con /init y después ejecuta /memory. En la lista, además del fichero del proyecto, aparece el de una carpeta superior donde un compañero guardó preferencias de otro trabajo. El equipo lo deja fuera con claudeMdExcludes para que el agente solo vea instrucciones revisadas, y repite /memory para confirmar que el cambio ha surtido efecto."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Memoria automática",
+      "parrafos": [
+        "Además de los ficheros que escribe el equipo, Claude Code puede conservar memoria automática entre sesiones. /memory permite consultarla; para saber qué conserva y cómo, mira su documentación oficial."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Comprueba qué se ha cargado antes de empezar",
+      "texto": "Ejecuta /memory al principio de una tarea importante y compara la lista con lo que esperabas. Pide también al agente que busque los ficheros de instrucciones de esta carpeta y de las superiores, diga qué te pide cada uno y señale los que chocan con los del proyecto, sin modificar ninguno.",
+      "pieza": "P-082"
+    },
+    {
+      "titulo": "Lleva a reglas por ruta lo que solo afecta a una zona",
+      "texto": "Separa las reglas generales de las que solo valen al tocar ciertas rutas y pide que al terminar se te diga qué ficheros de reglas se han tenido en cuenta.",
+      "pieza": "P-111"
+    },
+    {
+      "titulo": "Revisa que el CLAUDE.md siga siendo reconstruible",
+      "texto": "Pide que se señale cada instrucción sin respaldo en un fichero del repositorio y se proponga dónde guardarla.",
+      "pieza": "P-098"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0172",
+    "CAP-0154",
+    "CAP-0261",
+    "CAP-0252"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic. (s. f.). *How Claude remembers your project*. Recuperado el 5 de noviembre de 2026.",
+      "url": "https://code.claude.com/docs/en/memory",
+      "etiqueta": "code.claude.com"
+    }
+  ],
+  "libro": "Capítulo 10, página 238."
+}

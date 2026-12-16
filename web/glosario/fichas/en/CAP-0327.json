@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0327",
+  "definicion": "An exploration on a disposable, marked branch with a short deadline, to find out how something should work when you do not yet know what you want. Its code is never merged as it stands: the lessons are collected and the final version is built by the normal route.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "The high-score screen whose look is not yet known",
+      "parrafos": [
+        "In the brick-breaking game, nobody is clear about what the high-score screen should look like. Opening a detailed specification now would mean writing about something that is going to be thrown away. Instead, the team opens a branch marked as a *spike*, asks the agent for several ways of showing it and gives itself a short deadline to decide.",
+        "When they understand the problem, they note what worked, what they discarded and the odd cases that came up. They close the branch without merging its code and open the screen's specification with what they learned. Multiball, by contrast, stays on the main branch with its specification, because its rule is already clear."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "The boundary",
+      "parrafos": [
+        "The specification method does not forbid exploring. What it demands is that the code from the exploratory branch never reaches the main branch as it stands. Once the unknown is cleared up, the final version goes through the normal door (record the request, clear up doubts and propose the change) and is governed by specifications and tests."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "It is the variant of the disposable prototype with an explicit branch and closure. If the exploration drags on without resolving its uncertainty, it is better to stop and narrow the question, rather than keep adding code to the branch."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Mark the branch and set a deadline",
+      "texto": "Name the branch so that it is clear it is an exploration (for example, with the prefix spike/) and decide in advance when it will be closed. The agent can work freely within that limit."
+    },
+    {
+      "titulo": "Record the request on the way out",
+      "texto": "When you know what you want, write down who is asking for it and what problem it solves before proposing anything.",
+      "pieza": "S-registrar-intencion"
+    },
+    {
+      "titulo": "Prepare the final proposal like any other change",
+      "texto": "With the lessons in hand, frame the change as an isolated proposal with its reason, scope and deltas, without touching what is already approved.",
+      "pieza": "S-proponer-cambio"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0321",
+    "CAP-0313",
+    "CAP-0312",
+    "CAP-0054"
+  ],
+  "fuentes": [],
+  "libro": "Page 182 (Spanish edition).",
+  "huella": "bf3476bc17371ea8"
+}

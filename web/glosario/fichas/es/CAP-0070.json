@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0070",
+  "definicion": "Revisión que se hace después de implementar, con ayuda de un modelo, para detectar qué trabajo queda pendiente respecto a lo acordado en la especificación, el plan y las tareas. Spec Kit la ofrece como un comando propio.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué hace y qué no hace",
+      "parrafos": [
+        "GitHub Spec Kit es una herramienta que organiza el trabajo en documentos: una especificación (spec.md), un plan (plan.md) y una lista de tareas (tasks.md). Una vez terminada la implementación, /speckit-converge revisa si el código responde a esos documentos. Si detecta trabajo pendiente, incorpora tareas a tasks.md para una nueva pasada de implementación; no modifica el código por sí mismo.",
+        "Es un control asistido por el modelo: puede descubrir huecos, pero su veredicto no es una prueba reproducible, porque otra ejecución podría señalar cosas distintas. Por eso no sustituye a la verja de integración, una comprobación determinista de la integración continua que puede impedir que un cambio avance. Como comando y flujo de una herramienta, conviene consultar su documentación vigente."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La multibola con Spec Kit",
+      "parrafos": [
+        "El equipo ha implementado la multibola del juego de romper ladrillos a partir de la especificación y las tareas de Spec Kit. Al terminar, ejecuta la revisión de convergencia. El modelo compara el código con los documentos y añade a tasks.md una tarea que había quedado sin hacer, por ejemplo un requisito que ninguna tarea cubría. Esa tarea vuelve a pasar por la implementación.",
+        "Aparte, la integración continua comprueba el mismo cambio de forma mecánica: puede fallar si spec.md conserva marcas NEEDS CLARIFICATION o si un requisito como FR-002 falta en tasks.md. Cada control ve cosas distintas. Para que la comprobación de la integración continua bloquee la incorporación del cambio, debe estar configurada como obligatoria y la rama debe exigir su resultado."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "El comando solo existe si usas Spec Kit. Sin esa herramienta se puede hacer algo parecido pidiendo a un agente que compare el código con los documentos del proyecto, con las mismas limitaciones."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Compara lo implementado con lo acordado",
+      "texto": "Cuando termines una implementación, pide al agente que compare el código con los cambios acordados y con la lista de tareas, y que diga qué requisitos no tienen código ni prueba. No debe corregir nada.",
+      "pieza": "P-120"
+    },
+    {
+      "titulo": "Revisa los documentos sin tocarlos",
+      "texto": "Si dudas de que los documentos estén al día, pide una revisión de solo lectura que señale requisitos sin tarea, tareas sin requisito y términos con dos significados.",
+      "pieza": "P-103"
+    },
+    {
+      "titulo": "Mantén la verja como control obligatorio",
+      "texto": "Una revisión asistida avisa, pero no impide integrar. Configura la integración continua para que las comprobaciones mecánicas sean obligatorias y protege la rama principal para que exija su resultado.",
+      "pieza": "P-043"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0234",
+    "CAP-0215",
+    "CAP-0091",
+    "CAP-0116"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 11, página 257."
+}

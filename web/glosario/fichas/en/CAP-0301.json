@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0301",
+  "definicion": "A change brings together the work needed to attend to a prompt and the checks by which it is accepted. If it alters an agreed behaviour, it also includes the new wording of the specification. It stays linked to the intent that motivated it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why separate the prompt from the change",
+      "parrafos": [
+        "What a person asks for is an intent. The change is what is done to resolve it, and one intent may need one change or several. Separating the two makes it possible to go back to the why, and it also helps with small prompts, which are frequent with an agent."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Two prompts, two different changes",
+      "parrafos": [
+        "With the prompt “make the background blue”, the first step is to check whether any rule or decision affects the background. If there is none, an implementation change is enough: check that it looks blue and run the relevant regression tests, the ones that verify that nothing that already worked has broken.",
+        "With the prompt “increase the initial lives from three to five”, the change includes a modification of the specification, formulated as a delta: it says what changes, how it was and how it ends up, with its reason and how to check it. “Improve the difficulty” does not count as a delta, because it says none of that. If another person proposes two lives from the same version, the two changes collide; that is why each delta states which version it was written against and, if that version has already changed, the process stops until someone decides."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "How much control each change receives depends on its scope, its risk and how easy it is to undo. The set of checks and reviews required for that reason is called an assurance profile."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Classify the change before starting",
+      "texto": "First see whether a text, a colour or a reorganisation of the code affects anything agreed. If it does not, a single commit with its tests is enough. If it touches a business rule, payments, identity or personal data, the specification changes first and a person reviews it.",
+      "pieza": "P-048"
+    },
+    {
+      "titulo": "Ask for each change to be a delta on the specification in force",
+      "texto": "It should say what it adds, what it modifies and what it removes, and why, without rewriting the whole specification. The prompt also asks for each prompt to be saved with its date and your words in project folders, so prepare those places beforehand.",
+      "pieza": "P-027"
+    },
+    {
+      "titulo": "Record the prompt before proposing the change",
+      "texto": "Write down who asks, in what words and what problem they want to solve. The change stays linked to that record.",
+      "pieza": "S-registrar-intencion"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0292",
+    "CAP-0293",
+    "CAP-0302",
+    "CAP-0283"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 3, page 54 (Spanish edition).",
+  "huella": "d7c2ebb5dc361f2f"
+}

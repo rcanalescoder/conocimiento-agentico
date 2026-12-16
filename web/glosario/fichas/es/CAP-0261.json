@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0261",
+  "definicion": "En .claude/rules/ se pueden guardar instrucciones para Claude Code y limitar algunas a ciertas rutas del proyecto. Permiten que una instrucción propia de una zona, como las pruebas, no tenga que cargarse en todas las tareas.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué separar las reglas",
+      "parrafos": [
+        "Claude Code lee al empezar un fichero de instrucciones, CLAUDE.md, con lo que debe saber del repositorio: cómo está organizado, qué órdenes se ejecutan, qué no tocar. Cuando ese fichero crece con normas que solo valen para una carpeta, todas las tareas cargan también las que no les afectan, y el agente tiene más texto que leer y más cosas que contradecir.",
+        "Una regla de .claude/rules/ lleva su alcance dentro, de modo que entra en juego al trabajar en esas rutas. En CLAUDE.md quedan solo las reglas que valen en cualquier tarea, y los procedimientos largos, como preparar una tabla de casos límite, tienen su sitio en una skill."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Las reglas de pruebas, solo para tests/",
+      "parrafos": [
+        "En el proyecto del juego de los ladrillos, el CLAUDE.md dice que la lógica del juego va separada del navegador y que no se hace git push. Hay además normas que solo importan al tocar las pruebas, como no desactivar una prueba para que pase. El equipo las lleva a una regla en .claude/rules/ con alcance sobre tests/.",
+        "Cuando el agente trabaja en src/, esa regla no ocupa su atención. Cuando abre un fichero de tests/, entra. Para comprobar qué ha cargado una sesión, el equipo ejecuta /memory, que lista los ficheros de instrucciones activos, y no se fía solo de que la regla exista."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Orientan, no bloquean",
+      "parrafos": [
+        "Una regla orienta al agente, pero no le impide hacer algo. Para lo que no admite fallo, como prohibir una función o acotar el tamaño de los ficheros, la regla explica el criterio y el bloqueo real lo aplican el linter, un hook o la integración continua, siempre que estén configurados."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Reparte las reglas por zonas",
+      "texto": "Pide al agente que separe las reglas generales, que se cargan siempre, de las de una zona, que entran al tocar sus rutas, y que al terminar te diga qué ficheros de reglas ha tenido en cuenta. Revisa el reparto antes de darlo por bueno.",
+      "pieza": "P-111"
+    },
+    {
+      "titulo": "Comprueba qué instrucciones llegan a la sesión",
+      "texto": "Pide un recuento de los CLAUDE.md de la carpeta, de las superiores y del ordenador o la organización, con una frase sobre lo que pide cada uno y los que chocan con el del repositorio. La petición solo lee y no modifica nada; para dejar fuera alguno hay que ajustar claudeMdExcludes.",
+      "pieza": "P-082"
+    },
+    {
+      "titulo": "Escribe cada regla con su motivo",
+      "texto": "Pide que cada regla lleve una acción clara, su motivo y las condiciones que la limitan, y que se anote qué fallo la motivó. Así sabrás más adelante cuáles revisar o retirar.",
+      "pieza": "P-055"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0145",
+    "CAP-0154",
+    "CAP-0253",
+    "CAP-0252"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10, página 238."
+}

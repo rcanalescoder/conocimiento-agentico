@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0095",
+  "definicion": "Before treating a brief as finished, the agent goes over what it was asked, point by point, and says what is done, what is missing and what it has not been able to check. That way the closing does not depend on a general impression that it is done.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What the review asks for",
+      "parrafos": [
+        "A long brief is made up of many small requests, and it is easy for the agent to resolve the most visible ones and leave some half done. The final review asks it to go through the original list and state what is done, what is still pending and what could not be checked. That last group matters because it separates what has been verified from what is only assumed."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "After the starter prompt",
+      "parrafos": [
+        "Suppose you ask for the folder structure, a logbook, the start and stop scripts and three skills (check-dependencies, detect-vulnerabilities and document). When it finishes, the review might say that the folders, the logbook and the scripts are done, that the skill to detect vulnerabilities is missing and that it could not check the remaining quota because it cannot be calculated.",
+        "With that answer you know what to ask for and what to look at yourself. An answer like “all done” does not tell you that."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Checking the review against something other than the agent's own account",
+      "parrafos": [
+        "The review is written by the agent itself, and it can be wrong about what it did. A study of programming agents (Smyth et al., 2026) found that in 67.9% of runs some file that should have been reviewed was left unopened, and that in 80.4% of those incomplete runs the report did not reflect it. That is why it is worth checking the claim against the list of what had to be reviewed compared with the transcript, or against the tests that cover each requirement."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the review before accepting the closing",
+      "texto": "Add to the instructions that, before saying it has finished, the agent must go through the prompt and the task list point by point and say what is done, what is missing and what it has not been able to check.",
+      "pieza": "P-041"
+    },
+    {
+      "titulo": "Make it state what it really opened",
+      "texto": "In a review, ask for the list of files it had to review with a mark showing which ones it opened. If it used subagents, compare it with the one it gave them before repeating their conclusions.",
+      "pieza": "P-093"
+    },
+    {
+      "titulo": "Require a condition that can be checked",
+      "texto": "Before starting, ask for a definition of done together with the command that proves it, and do not treat it as met until you see its output.",
+      "pieza": "P-094"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0032",
+    "CAP-0091",
+    "CAP-0059",
+    "CAP-0105"
+  ],
+  "fuentes": [
+    {
+      "texto": "Smyth, N., Mantilla-Ramos, Y.-J., Tikeng Notsawo, P. J., Helbling, S., Tosato, A., Merzouk, M. A., Dziri, N., Gidel, G. and Tosato, T. (2026). *Quantifying overclaiming propensity in frontier LLM agents* [Preprint].",
+      "url": "https://arxiv.org/abs/2609.20812",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Chapter 2, page 40 (Spanish edition).",
+  "huella": "784d0eede3107c7d"
+}

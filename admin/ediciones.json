@@ -34,6 +34,11 @@
       "huella": "sha256:d12c1f88ce4dd2701f7907b5a1587ef4d1121ea798cf18cf94f72bc442d14164",
       "sellada": "2026-12-14",
       "nota": "Añade dos skills como propuesta, escritas para el catálogo a partir de lo que explica el libro: datos-sensibles, que cubre la capacidad CAP-0109, y auditar-agente, para CAP-0110. Las dos se inspiran en piezas que Pedro (@PedroAeriaa) hizo para su equipo, y su ficha lo dice en el campo nuevo «reconocimiento». La skill seguridad propone además la capacidad CAP-0108 («Caso de abuso»), que no tenía ninguna pieza. Las piezas que el libro todavía no trae llevan la procedencia «catalogo». El texto y la huella de las demás piezas son los de la edición anterior (general 1.0.5, equipo 0.14.0)."
+    },
+    "1.0.7": {
+      "huella": "sha256:fe7b770fc0962c616ea80309f35ebbfe6b5b6377a96f1a0500b789a9f6a4323b",
+      "sellada": "2026-12-16",
+      "nota": "Los hooks traen el programa que ejecutan, en Node y sin bibliotecas, y hay uno nuevo que vigila la terminal, H-08. Nueva P-138, que pide al agente colocarlos y demostrar que actúan. Corregidas P-007, P-010, P-019, P-023, P-037, P-043, P-065 y P-105 (2.1) y la skill regenerar (1.2)."
     }
   },
   "equipo": {
@@ -109,6 +114,11 @@
       "huella": "sha256:fceb7001b30995300913397641d105779b282ac9c575105af678b695d99b336d",
       "sellada": "2026-12-14",
       "nota": "Parte del general 1.0.6: las skills datos-sensibles y auditar-agente, con su reconocimiento, y la skill seguridad propuesta también para CAP-0108. Las piezas propias del equipo no cambian."
+    },
+    "0.15.1": {
+      "huella": "sha256:6ebc318e48fdc2a615c3a405e620e324732c6319e20496b85d3fa9e746c117c0",
+      "sellada": "2026-12-16",
+      "nota": "Parte del general 1.0.7: hooks con su programa, H-08, P-138 y nueve piezas corregidas. Las piezas propias del equipo no cambian."
     }
   }
 }

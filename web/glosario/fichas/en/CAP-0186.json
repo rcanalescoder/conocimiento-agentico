@@ -1,0 +1,82 @@
+{
+  "id": "CAP-0186",
+  "definicion": "In a project with agents, it is best to make clear, for each type of document, what the agent may do, what a person must ratify and what a program checks. Without that split, each actor assumes that someone else is taking care of what falls to it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "A split by representation",
+      "parrafos": [
+        "The project is kept in four representations: the intention of whoever asked for the work, the current specification, the checks with their evidence, and the implementation, which is the code and its behaviour when it runs. Each is treated differently. The agent can prepare and propose a great deal, but it cannot take the place of whoever ratifies or of whoever checks. Programs do not interpret meaning, but they do watch what can be verified mechanically."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Who does what",
+      "columnas": [
+        "Representation",
+        "The agent can",
+        "The person ratifies",
+        "The program checks"
+      ],
+      "filas": [
+        [
+          "Intention",
+          "Summarise, ask and propose",
+          "Problem, scope and priority",
+          "Schema and identifiers"
+        ],
+        [
+          "Specification",
+          "Draft deltas and scenarios",
+          "Requirements and changes",
+          "Form, references and coded rules"
+        ],
+        [
+          "Checks and evidence",
+          "Propose cases and candidate tests",
+          "Oracle and exceptions",
+          "Run controls and record results against an identified version"
+        ],
+        [
+          "Implementation",
+          "Modify or generate within permitted paths",
+          "Accept the change",
+          "Build, tests and policies on the diff"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A scoring rule",
+      "parrafos": [
+        "Someone asks for the x3 brick to give more points. The agent summarises the request and asks for what is missing, without deciding. The person responsible for the scoreboard ratifies the change of rule. The program checks that the card has a valid identifier and that the references exist. After that, the agent proposes cases and tests, the person decides which result is the correct one, which is the oracle of the test, and continuous integration runs the controls on that commit.",
+        "If the agent could ratify on its own, it might silently pick the interpretation that makes it easiest to pass the tests. A person ratifies the new rule and only then are the checks updated."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write the split into the project rules",
+      "texto": "Note in CLAUDE.md which decisions belong to a person and which the agent may take, and check that this is followed. If a rule must genuinely bind the agent, back it with a permission or a control."
+    },
+    {
+      "titulo": "Mark what the agent decides as pending",
+      "texto": "If you delegate a decision, ask the agent to record it with the alternatives as pending ratification and to continue only with tasks that do not depend on it.",
+      "pieza": "P-032"
+    },
+    {
+      "titulo": "Tie each approval to a version",
+      "texto": "Record who approved each document, when and with which commit, and ask the agent to warn you if it modifies it afterwards. This prompt is written for tools that produce requirements.md, design.md and tasks.md, so you will have to adapt it to your own files.",
+      "pieza": "P-114"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0192",
+    "CAP-0187",
+    "CAP-0056",
+    "CAP-0062"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 18, page 340 (Spanish edition).",
+  "huella": "0cd1fdf7b39e6fa2"
+}

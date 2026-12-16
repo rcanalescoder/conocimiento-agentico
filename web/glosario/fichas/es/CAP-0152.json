@@ -1,0 +1,103 @@
+{
+  "id": "CAP-0152",
+  "definicion": "Un repositorio puede configurar a un agente de programación por ocho vías: fichero de contexto, skills, subagentes, comandos, reglas, ajustes, hooks y servidores MCP. No hace falta usarlas todas el primer día, y cada una tiene un límite distinto de lo que puede garantizar.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué aporta cada vía",
+      "parrafos": [
+        "Un grupo de investigadores contó estas ocho vías en 2.853 repositorios de GitHub y miró cuáles se usaban. Casi todo se queda en el fichero de contexto, y las pocas skills que aparecen son texto estático, sin scripts ni comprobaciones automáticas detrás. Esa es la foto de lo que se hace hoy, no de lo que conviene hacer.",
+        "La tabla resume, con los nombres de Claude Code, para qué sirve cada vía y hasta dónde llega. Lo que la hace útil es la última columna: distingue lo que orienta al agente de lo que de verdad lo limita."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Las ocho vías y su límite",
+      "columnas": [
+        "Vía",
+        "Para qué sirve",
+        "Hasta dónde llega"
+      ],
+      "filas": [
+        [
+          "Fichero de contexto (CLAUDE.md)",
+          "Guarda las instrucciones generales del repositorio",
+          "Orienta; el agente puede no seguirlo"
+        ],
+        [
+          "Skills",
+          "Empaquetan un procedimiento para una clase de tareas",
+          "El agente decide si las aplica y no garantizan el resultado"
+        ],
+        [
+          "Subagentes",
+          "Dan a un agente auxiliar su propio contexto y herramientas",
+          "Separar agentes no asegura independencia"
+        ],
+        [
+          "Comandos",
+          "Órdenes que lanzas tú, nativas o definidas en el proyecto",
+          "Se ejecutan cuando las invocas"
+        ],
+        [
+          "Reglas (.claude/rules)",
+          "Instrucciones que solo valen en ciertas rutas",
+          "Orientan; no impiden"
+        ],
+        [
+          "Ajustes y permisos",
+          "Fijan qué puede leer, editar o ejecutar el agente",
+          "Solo cubren las vías que el permiso contempla"
+        ],
+        [
+          "Hooks",
+          "Acciones que se disparan ante un evento",
+          "Actúan solo si están configurados, y solo dentro de su evento y filtro"
+        ],
+        [
+          "Servidores MCP",
+          "Conectan fuentes y herramientas externas",
+          "Conectar no concede autoridad"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Empezar con una sola vía",
+      "parrafos": [
+        "Un equipo empieza una aplicación de gestión de facturas. El primer día crea un CLAUDE.md corto con la descripción del producto, las carpetas y tres reglas. No monta skills ni hooks. Cuando una regla como «no desactives una prueba para que pase» se incumple en dos sesiones seguidas, la lleva a un hook que bloquea la edición de las pruebas ya aprobadas. Cuando repite la misma petición en varias sesiones, propone convertirla en una skill.",
+        "Cada vía se añade en el momento en que un problema concreto la pide, y el equipo siempre sabe qué problema motivó cada una."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Empieza con un CLAUDE.md corto",
+      "texto": "Arranca con un fichero breve que describa el producto y apunte a las reglas que vas a usar, y añade más vías cuando un problema real lo justifique. La petición también pide preparar scripts de arranque y parada cuando sean necesarios.",
+      "pieza": "P-018"
+    },
+    {
+      "titulo": "Anota qué control pone cada vía",
+      "texto": "Para cada regla importante, apunta si la sostiene una instrucción, un hook, un permiso o la integración continua. Si solo la sostiene una instrucción, el agente puede saltársela."
+    },
+    {
+      "titulo": "Revisa lo que ya viene configurado",
+      "texto": "Pide al agente que liste los CLAUDE.md que carga desde esta carpeta y las superiores, con una frase sobre lo que pide cada uno, y que señale los que no son del proyecto o chocan entre sí. No debe modificar ninguno.",
+      "pieza": "P-082"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0138",
+    "CAP-0085",
+    "CAP-0268",
+    "CAP-0261"
+  ],
+  "fuentes": [
+    {
+      "texto": "Galster, M. y otros (2026). *Configuring agentic AI coding tools: An exploratory study*. AIware 2026. ACM.",
+      "url": "https://doi.org/10.1145/3805760.3814887",
+      "etiqueta": "ACM"
+    }
+  ],
+  "libro": "Capítulos 9 y 10, páginas 193 y 220."
+}

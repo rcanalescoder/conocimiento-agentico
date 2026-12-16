@@ -1,0 +1,58 @@
+{
+  "id": "CAP-0130",
+  "definicion": "Es un fichero con un enlace a los aprendizajes de cada proyecto. Permite consultar otros proyectos, y reutilizar sus decisiones, sin leer todos sus repositorios ni reunirlos en uno gigante.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Para qué sirve",
+      "parrafos": [
+        "Un encargo nuevo puede pedir recuperar el diseño visual de una web anterior, la tecnología de un proyecto bancario y la forma de definir requisitos de uno de seguros. Cada una de esas piezas está en un repositorio distinto, con las razones por las que se eligió. Sin un punto de entrada, hay que abrirlos uno a uno.",
+        "El catálogo es ese punto de entrada. Cada entrada da el nombre de un proyecto y un enlace autorizado a sus aprendizajes. Cada proyecto conserva su propio repositorio y sus ficheros, y el catálogo los reúne por referencia y con la revisión conocida de cada uno. Se puede reconstruir y guardar en un repositorio propio que los proyectos consulten sin poder escribir en él."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un proyecto nuevo que reutiliza dos antiguos",
+      "parrafos": [
+        "Al empezar una aplicación, la persona pide al agente que busque antecedentes sobre cómo se resolvieron los permisos en otros proyectos. El agente lee la pregunta, las reglas vigentes del proyecto actual y el catálogo, y sigue los enlaces solo a los proyectos pertinentes.",
+        "Con dos proyectos, el catálogo del banco lleva enseguida a la nota de permisos. El agente propone qué se puede aprovechar y qué habría que adaptar. Antes de trasladar ninguna regla al repositorio nuevo, una persona la revisa. La ficha de cada aprendizaje explica la pieza y dice dónde está, pero no sustituye al fichero original."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Cuidado con la identidad y el acceso",
+      "parrafos": [
+        "Un identificador como FR-001 puede designar requisitos distintos en dos repositorios, así que hay que indicar también el proyecto. Si el agente solo debe consultar los otros proyectos, se le da acceso de lectura. Un enlace simbólico personal puede ayudar a abrirlos juntos, pero conviene consultar las advertencias de Obsidian (la aplicación de notas) sobre sus limitaciones y riesgos antes de usarlo, y no convertirlo en un requisito del proyecto."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Crea el catálogo con un enlace por proyecto",
+      "texto": "Empieza con un fichero que liste cada proyecto, dónde están sus aprendizajes y quién puede consultarlos. No copies el contenido: enlaza."
+    },
+    {
+      "titulo": "Deja los aprendizajes apuntados donde el catálogo los alcance",
+      "texto": "Cada hallazgo, límite o decisión imprevista se apunta con lo que cambia en la especificación, en el código o en una regla.",
+      "pieza": "P-042"
+    },
+    {
+      "titulo": "Pide antecedentes con una pregunta concreta",
+      "texto": "Cuando haya una decisión abierta, pide al agente que busque en el catálogo cómo se resolvió algo parecido, que proponga qué aprovechar y que no cambie nada sin tu revisión."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0204",
+    "CAP-0330",
+    "CAP-0345",
+    "CAP-0197"
+  ],
+  "fuentes": [
+    {
+      "texto": "Obsidian. (s. f.). *Symbolic links and junctions*. Obsidian Help.",
+      "url": "https://obsidian.md/help/symlinks",
+      "etiqueta": "obsidian.md"
+    }
+  ],
+  "libro": "Capítulos 16 y 18 y apéndice A, páginas 314, 338 y 383."
+}

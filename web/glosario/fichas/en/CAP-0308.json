@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0308",
+  "definicion": "An approach that describes the system with models (drawings or structured files of classes, states and rules) and uses a program to generate part of the code from them. It pays off where the rules are stable and repeated, such as a table of rates, and gets in the way when there is only one small version to write.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "Two versions of the game with a single rule",
+      "parrafos": [
+        "A team has a brick-breaking game running in the browser and is asked for a desktop version. Besides adapting the graphics, the team has to keep the rules the same. If, when carrying multiball over, one version multiplies all the active balls and the other only the ball that hits the brick, each game will behave differently.",
+        "Model Driven Architecture (MDA) proposes writing that rule once, in a model that mentions no technology, and producing both versions from it. The model holds the classes (game, level, paddle, ball, brick), the states of the game and the rule that each ball becomes three without exceeding 200. A generator then adapts the model to each platform and writes the repetitive part of the code. If the rule changes, the model is corrected and both versions are generated again."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Which models it distinguishes and what it generates",
+      "parrafos": [
+        "MDA, a proposal from the Object Management Group (OMG) in the early 2000s, separates three levels according to how much technology they contain. The computation-independent model describes what is expected of the system in the vocabulary of the people who use it. The platform-independent model adds the design (classes, relationships, states) without choosing a technology. Finally, there is a model for each specific platform, from which the code is produced. The CIM, PIM and PSM entry explains them in detail.",
+        "A tool of this kind is usually an editor for drawing the models plus a set of transformations and templates prepared for a particular architecture. With them it writes the domain classes, the database access or the state machine, and leaves gaps for whatever the model does not describe. The bounce of the ball or the way a brick is drawn are written by hand in the places the generator respects."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Setting up the generator can cost more than writing the function. With a single version of the game, writing the multiball rule and its tests usually takes less time than preparing the model and its generator. The cost starts to pay off with more complex logic, several platforms or many pieces with the same shape, such as a bank's fee calculation. The author maintains, as his own interpretation, that MDA was little adopted because the tools were heavy and expensive, each vendor stored the models in its own way, and the model stopped reflecting the code as soon as the code was corrected by hand."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Separate what fits in the model from what is written apart",
+      "texto": "Before generating anything, ask the agent to classify the feature: which part is data and constraints that the model can express, and which part is behaviour, such as a calculation with limits, that will have to be programmed and tested separately. For example, you will need to check whether the chosen model can express the 200-ball rule or whether that part has to be programmed apart.",
+      "pieza": "P-131"
+    },
+    {
+      "titulo": "Fix the model, not the generated code",
+      "texto": "If something in the generated output has to change, the prompt asks for it to be proposed in the model or the generator and then generated again. That prompt is only an instruction to the agent: to stop it from being skipped you also need a check in continuous integration that compares what was generated with what the model produces.",
+      "pieza": "P-133"
+    },
+    {
+      "titulo": "Work out whether it pays off before building the generator",
+      "texto": "Count how many platforms or similar pieces you have and how many times the rule will change. If it is a single version and a stable rule, writing the function and its tests is usually enough. Generators you already use without calling them that, such as the one that creates a client's code from an OpenAPI contract, are a good sign of where it does pay off."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0279",
+    "CAP-0314",
+    "CAP-0317",
+    "CAP-0328"
+  ],
+  "fuentes": [
+    {
+      "texto": "OMG (Object Management Group) (2014). *MDA guide revision 2.0*.",
+      "url": "https://www.omg.org/mda/",
+      "etiqueta": "OMG"
+    }
+  ],
+  "libro": "Chapter 5, pages 125 and 130; chapter 21, page 356 (Spanish edition).",
+  "huella": "ac63a451948775bf"
+}

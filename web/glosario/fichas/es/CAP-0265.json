@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0265",
+  "definicion": "Un servidor simulado es un doble de un servicio que devuelve respuestas previstas sin implementar la lógica del sistema real. Se levanta a partir del contrato del servicio y permite desarrollar el cliente cuando el servicio real aún no existe, no está disponible o no conviene tocarlo.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "De dónde sale y para qué sirve",
+      "parrafos": [
+        "Cuando el contrato de un servicio está escrito, por ejemplo con OpenAPI, que describe sus rutas, los campos que recibe y las respuestas que devuelve, se puede arrancar con él un servidor que contesta lo que el contrato prevé. El equipo que consume el servicio ya puede comprobar que envía los campos acordados y que procesa una respuesta válida, y el equipo que lo implementa puede contrastar su trabajo con los mismos ejemplos.",
+        "Ese servidor tiene un límite claro. Responde lo que el contrato dice, no lo que hace el servicio real, de modo que puede seguir respondiendo bien aunque el proveedor haya cambiado. Por eso no sustituye a una prueba de contrato, que envía los ejemplos acordados al proveedor real, ni a una prueba de integración que recorra el flujo completo."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El límite diario de una transferencia",
+      "parrafos": [
+        "El servicio de transferencias de un banco tiene una operación que comprueba si un importe cabe en el límite diario: recibe el importe, lo ya transferido hoy y el límite, y devuelve si se acepta y cuánto queda disponible. El servicio todavía no está desplegado, pero el contrato ya está acordado.",
+        "El equipo de la aplicación del cliente levanta un servidor simulado con ese contrato. Cuando la aplicación envía una transferencia de 500 euros con 1.000 ya transferidos, el simulado devuelve que se acepta y que quedan 4.500 disponibles, con un límite de 6.000. La aplicación avanza sin esperar al servicio real. Cuando este exista, las pruebas de contrato dirán si responde de verdad lo que el simulado prometía."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Que el contrato diga también lo que falla",
+      "parrafos": [
+        "El contrato debería incluir la respuesta que recibe el consumidor si una operación queda fuera de servicio. Con esa respuesta, la aplicación puede avisar al usuario y mantener en marcha el resto de funciones, y el simulado puede reproducir ese caso."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Define qué responde el servicio cuando falla",
+      "texto": "Si tu sistema llama a otro servicio, pide que el contrato indique qué respuesta se da cuando falla. La petición también pide añadir un cortacircuitos con tiempo de espera y reintento y registrar cada activación. La respuesta definida en el contrato ayuda a preparar el caso de fallo del servidor simulado.",
+      "pieza": "P-034"
+    },
+    {
+      "titulo": "Mantén el contrato como acuerdo antes de implementar",
+      "texto": "Si acordáis cambiar un valor del contrato, como bajar el límite de 6.000 a 3.000, el simulado debe cambiar con él y los consumidores revisar sus pruebas. Pide al agente que no debilite una cláusula del contrato para que el código pase.",
+      "pieza": "P-030"
+    },
+    {
+      "titulo": "Decide la frontera antes de separar el servicio",
+      "texto": "Por defecto, la petición propone un monolito modular y solo plantea un servicio aparte con una decisión de arquitectura registrada si hay otro equipo, otro ritmo de entrega o una necesidad de escalado. Si el sistema consume un servicio separado, un servidor simulado puede ayudar a desarrollar el cliente.",
+      "pieza": "P-033"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0223",
+    "CAP-0224",
+    "CAP-0222",
+    "CAP-0017"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 4, páginas 100 y 101."
+}

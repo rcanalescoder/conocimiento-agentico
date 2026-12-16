@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0058",
+  "definicion": "When a reviewer, whether a person or an agent, points out the same type of failure again and again, that check becomes an automatic rule in continuous integration and no longer depends on someone remembering to look for it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "From reviewing to checking",
+      "parrafos": [
+        "A reviewer can be an agent that is given a list of things to look for in another agent's tests: tests without assertions (the line that compares the result with the expected value), values copied from the output of the code itself, skipped tests. Its list of findings is useful, but it has a cost: each review uses up model time and its observations may be wrong, so a person goes over them.",
+        "If the same finding appears review after review, it is worth studying whether it can be recognised by an automatic check. Then it pays to hand it to a program that always detects it in the same way, such as a linter (a tool that reviews code without running it) or a continuous integration script, and to remove it from the reviewer's list. The reviewer is left free for what needs judgement."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Tests that check nothing",
+      "parrafos": [
+        "The test reviewer for the brick-breaking game points out, for example, a test that calls multiballCount(2, 200) and does not check what it returns. It keeps passing even if the function returns 4 instead of 6.",
+        "After several reviews with the same finding, the team adds to the linter a rule that requires at least one assertion in each test. Next time continuous integration rejects the change without the reviewer having intervened, and the check leaves its list.",
+        "To decide which findings become rules, it helps for the reviewer to mark each one according to what continuous integration would have detected. Those that it does not detect are the candidates."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "The rule only protects if it is configured in continuous integration and the main branch requires its result. Also, only findings that a program recognises clearly can be automated; judging whether a test checks what really matters still needs a person."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask the reviewer to mark what CI would detect",
+      "texto": "When reviewing, ask for a list with file, line and reason, and a mark on each finding indicating whether continuous integration would have detected it. The reviewer fixes nothing.",
+      "pieza": "P-064"
+    },
+    {
+      "titulo": "Note what should become a script",
+      "texto": "When closing each change, note the findings that have been repeated and which of them should be a script or a rule instead of returning to the conversation.",
+      "pieza": "P-042"
+    },
+    {
+      "titulo": "Take the lesson to its place",
+      "texto": "When you have noted a lesson, ask the agent to propose where to apply it: a rule, a hook, a CI check or a skill. The skill waits for your approval for each destination before making the changes and recording the result.",
+      "pieza": "S-aplicar-aprendizaje"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0071",
+    "CAP-0197",
+    "CAP-0113",
+    "CAP-0034"
+  ],
+  "fuentes": [],
+  "libro": "Appendix C, page 471 (Spanish edition).",
+  "huella": "c049d6b468c83c18"
+}

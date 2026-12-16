@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0295",
+  "definicion": "La operación y el uso real son lo que ocurre cuando el programa está en manos de otras personas y aparecen cosas que ninguna prueba anticipó. Las incidencias, las métricas y las peticiones de soporte son la evidencia, y cada una se puede convertir en una intención nueva si se sabe a qué versión corresponde.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué se necesita para aprovechar lo que pasa en producción",
+      "parrafos": [
+        "Cuando un fallo llega por un correo de soporte o por un comentario de un jugador, la pregunta es dónde está el problema: en el código, en la especificación o en una necesidad que nadie había planteado. Para responderla hay que poder relacionar el incidente con la versión desplegada y con lo que esa versión decía cumplir. Conocer la versión es lo que permite mirar el código y los requisitos que tenía quien encontró el fallo."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dos incidencias del juego",
+      "parrafos": [
+        "Con el juego en manos de los jugadores aparecen dos quejas. En un portátil antiguo va lento cuando hay muchas bolas en pantalla, y una partida guardada no se recupera tras actualizar. Ninguna prueba las había previsto.",
+        "La primera podría ser un fallo del código, pero también una necesidad de rendimiento que no se había escrito: la especificación sí tiene un umbral de 16 milisegundos por fotograma con 200 bolas, pero solo en una máquina de referencia. La segunda apunta a cómo se guardan los datos entre versiones. Con cada queja anotada junto a la versión que tenía el jugador, el equipo puede decidir si abre una corrección o una intención nueva."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué apuntar de cada incidencia",
+      "parrafos": [
+        "Un agente que trabaja en el repositorio no ve el programa en marcha. Solo sabe lo que alguien le trae, y si la queja llega sin contexto tendrá que suponerlo. Conviene anotar las palabras de quien avisa, la versión que usaba, el dispositivo y el navegador, y lo que se pueda adjuntar, como una captura o el registro de errores. Con eso es mucho más fácil intentar reproducir la incidencia antes de decidir qué se hace con ella."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Registra cada queja o incidencia como una petición con su origen",
+      "texto": "Anota quién la trae, con qué palabras, de dónde sale y qué problema quiere resolver, antes de proponer ninguna solución. Esa skill no recoge por sí sola la versión ni el entorno: añádelos tú al registro cuando los conozcas.",
+      "pieza": "S-registrar-intencion"
+    },
+    {
+      "titulo": "Haz que la aplicación muestre su versión",
+      "texto": "Si quien se queja puede decirte qué versión tiene, la incidencia se puede relacionar con lo que esa versión prometía. La petición de versionado añade el número en el mismo commit y una etiqueta de Git, y pide que la aplicación lo muestre.",
+      "pieza": "P-046"
+    },
+    {
+      "titulo": "Convierte un requisito de rendimiento en una prueba con su entorno",
+      "texto": "Cuando una queja se parece a un requisito, como la lentitud con muchas bolas, fija la carga, el entorno, la métrica y el umbral, y añade una prueba que falle si se supera.",
+      "pieza": "P-077"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0283",
+    "CAP-0280",
+    "CAP-0292",
+    "CAP-0299"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 5, página 136, y capítulo 19, página 350."
+}

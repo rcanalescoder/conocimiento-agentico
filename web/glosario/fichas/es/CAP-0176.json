@@ -1,0 +1,79 @@
+{
+  "id": "CAP-0176",
+  "definicion": "Repartir una tarea entre varios agentes en paralelo puede compensar cuando las partes son suficientemente independientes. Si comparten reglas o datos, hay que valorar la coordinación necesaria y el detalle que puede perderse al resumir los resultados. Además hay que fijar qué ficheros puede tocar cada uno.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cuándo reparte bien y cuándo no",
+      "parrafos": [
+        "Un subagente es un agente auxiliar que la sesión principal lanza con su propio contexto, hace una parte del trabajo y devuelve un resumen. Esa vuelta tiene un precio: el resumen pierde detalle y el subagente añade su propio bucle de llamadas al modelo, con más latencia. La guía de Anthropic sobre construcción de agentes recomienda reservarlos para tres situaciones: cuando el contexto del agente principal crece tanto que su rendimiento empeora de forma medible, cuando hay tareas independientes que pueden ir en paralelo y cuando un solo agente no acierta al elegir herramientas o recibe instrucciones que chocan. En sus comparaciones con varios clientes, un único agente con skills solía responder mejor, y a menudo con menos coste y latencia por tarea (Anthropic, 2026).",
+        "El criterio para repartir en paralelo es la independencia: cada pieza con su módulo y sus pruebas. Por eso el reparto por temas funciona mal cuando el trabajo comparte datos."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Dos repartos de un mismo cambio en el banco de ejemplo",
+      "columnas": [
+        "",
+        "Se puede paralelizar",
+        "No compensa"
+      ],
+      "filas": [
+        [
+          "Reparto",
+          "Revisar comisiones en cuentas, en transferencias y en tarjetas, un subagente por área",
+          "Un subagente para la comisión y otro para el límite diario de la misma orden"
+        ],
+        [
+          "Por qué",
+          "Cada área tiene su propio módulo y sus propias pruebas",
+          "Los dos necesitan el mismo movimiento y tendrían que pasarse información sin parar"
+        ],
+        [
+          "Qué se arriesga",
+          "Poco: la sesión principal junta lo que encuentran",
+          "Perder detalle en cada traspaso"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dos subagentes en el juego de los ladrillos",
+      "parrafos": [
+        "Se podría pensar en un subagente para la física de la bola y otro para el marcador. Pero ambos dependen del momento en que se rompe un ladrillo, por lo que habría que coordinar esa regla y comprobar que los resultados de ambos encajan. En cambio, un subagente que solo lee los registros de varias partidas para localizar dónde falla el rebote encaja: esos registros ocupan mucho y a la sesión principal solo le interesa saber en qué momento falla. Ese subagente no necesita permiso de edición.",
+        "Con el reparto en paralelo conviene decidir antes qué puede tocar cada uno. Si dos agentes editan el mismo fichero, el resultado de uno puede pisar el del otro."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pregunta si compensa antes de delegar",
+      "texto": "Que el agente te cuente para qué necesita cada subagente, con qué herramientas y si podría hacerlo él mismo gastando menos. No permitas más de dos a la vez sin consultarte, porque comparten la cuota de la sesión principal.",
+      "pieza": "P-085"
+    },
+    {
+      "titulo": "Mide un subagente antes de dejarlo fijo",
+      "texto": "Ejecuta entre cinco y diez tareas reales con él y sin él, dos veces cada una, y compara el resultado, el tiempo y el consumo. Fíjate sobre todo en las tareas que cambian de resultado.",
+      "pieza": "P-086"
+    },
+    {
+      "titulo": "Declara el alcance de cada tarea",
+      "texto": "Guarda el plan en la carpeta del cambio antes de la primera edición y, al cerrar, pide que se declare cualquier fichero tocado que el plan no mencionaba. Un cambio no declarado no se integra.",
+      "pieza": "P-054"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0156",
+    "CAP-0194",
+    "CAP-0141",
+    "CAP-0199"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic (2026). *Building agents: When to fold subagents into your main agent loop*.",
+      "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "etiqueta": "claude.com"
+    }
+  ],
+  "libro": "Capítulo 10, página 228 y Apéndice A, página 401."
+}

@@ -1,0 +1,50 @@
+{
+  "id": "CAP-0066",
+  "definicion": "Comprobación breve que se lanza justo después de desplegar y ejercita las funciones esenciales de la aplicación ya en marcha. Si falla, es la señal para volver a la versión anterior.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué se comprueba y para qué",
+      "parrafos": [
+        "Las pruebas de la integración continua se ejecutan antes de publicar, sobre el código. La prueba de humo (smoke test, en inglés) se hace después de desplegar, contra la aplicación que ya está funcionando, y solo mira lo imprescindible: que arranca y que lo esencial responde. No busca fallos finos, sino confirmar enseguida que la publicación no ha dejado algo roto.",
+        "Se suma a otras señales de vigilancia. La comprobación de salud (health check) pide la página cada cierto tiempo y avisa si la aplicación deja de responder. El aviso por tasa de errores compara cuántas peticiones fallan antes y después de publicar y avisa si el porcentaje sube. La prueba de humo es la que ejercita funciones concretas, y su fallo es la señal para deshacer la publicación."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Publicar el juego y comprobar que se puede jugar",
+      "parrafos": [
+        "El juego de romper ladrillos se acaba de publicar en su dirección web. Un paso final del flujo de entrega abre la página, inicia una partida y comprueba que aparece la bola. Si la página carga pero el botón de empezar no hace nada, la comprobación de salud seguiría en verde, y la prueba de humo falla.",
+        "Con el fallo, el flujo vuelve a desplegar la última versión que se sabía buena. Eso es sencillo si cada versión se construyó una sola vez y se guardó con una identificación, por ejemplo la huella (el digest) del artefacto y su vínculo con el commit, además de una etiqueta legible: se vuelve a poner en marcha la versión guardada, sin reconstruirla."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "GitHub no trae un botón general para devolver la aplicación a la versión anterior, así que hay que preparar un flujo de reversión propio. Si la publicación tocó datos o esquemas, volver atrás exige además cuidar esos cambios."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Decide qué es esencial",
+      "texto": "Escribe en pocas líneas las funciones sin las cuales la aplicación no sirve, por ejemplo cargar la página, empezar una partida y ver la bola. La prueba de humo comprueba solo eso."
+    },
+    {
+      "titulo": "Ensaya la vuelta atrás antes de necesitarla",
+      "texto": "Pide al agente que escriba los pasos para volver a la versión anterior y que los ensaye en el entorno de pruebas. La petición también contempla compatibilidad de datos y copias antes de migrar, que irá más allá de la prueba de humo.",
+      "pieza": "P-047"
+    },
+    {
+      "titulo": "Conecta el fallo con la reversión",
+      "texto": "Si tu flujo de entrega permite automatizarlo, haz que el fallo de la prueba de humo dispare la reversión o, al menos, avise a una persona. Esto exige configurarlo en tu plataforma de entrega; no ocurre por sí solo."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0117",
+    "CAP-0113",
+    "CAP-0114"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 6, página 157."
+}

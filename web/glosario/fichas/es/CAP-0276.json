@@ -1,0 +1,104 @@
+{
+  "id": "CAP-0276",
+  "subtitulo": "Ingeniería agéntica",
+  "definicion": "Cuando un agente escribe código para el proyecto, los programadores revisan los cambios, deciden cuáles incorporar y siguen siendo responsables del funcionamiento del programa.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué es",
+      "parrafos": [
+        "En mayo de 2026, Martin Fowler publicó una entrada en la que distingue la ingeniería agéntica del *vibe coding*. En las dos formas de trabajar el código lo escribe un agente, y puede ser el mismo agente. Lo que cambia es el trabajo de las personas. La tabla exagera el contraste para que se vea; en la práctica hay grados intermedios:"
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "columnas": [
+        "",
+        "Vibe coding",
+        "Agentic engineering"
+      ],
+      "filas": [
+        [
+          "Quién mira el código",
+          "Apenas se lee: se prueba la aplicación y se piden cambios",
+          "Los programadores leen lo que entrega el agente y deciden si entra"
+        ],
+        [
+          "Quién puede hacerlo",
+          "También quien no sabe programar",
+          "Quien sabe juzgar lo que recibe"
+        ],
+        [
+          "Para qué sirve",
+          "Explorar una idea o montar un prototipo",
+          "Programas que crecen o van a producción"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un encargo, de principio a fin",
+      "parrafos": [
+        "En un juego de romper ladrillos hay una regla: al romper un ladrillo x3 se triplican las bolas, sin pasar nunca de 200. Alguien avisa de que con 199 bolas en juego aparecen más de 200, y le encargas el arreglo al agente.",
+        "Si tiene acceso al proyecto y permiso para ejecutar las pruebas, el agente busca el código de esa regla, escribe una prueba que reproduce el fallo, cambia el código, ejecuta las pruebas y, si alguna falla, lo vuelve a intentar. Ese ciclo de leer, editar, ejecutar y corregir es lo que le permite llevar una tarea entera sin que tú escribas una línea.",
+        "Tu parte va antes y después. Antes le dices qué debe cambiar, qué debe seguir funcionando y cómo se va a comprobar. Después lees lo que entrega y decides si se incorpora."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Guías y sensores",
+      "parrafos": [
+        "Fowler llama guías a las reglas, las especificaciones y los ejemplos que orientan al agente, y sensores a las comprobaciones que revisan su trabajo, como las pruebas automáticas y los controles de estilo. Cuando delegas un cambio, buena parte de tu trabajo consiste en preparar unas y otros."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Encarga cambios pequeños y acuerda cómo se comprueban",
+      "texto": "Antes de empezar, deja claro qué debe cambiar y qué debe seguir igual, y con qué orden se va a comprobar que está hecho. Cuanto más pequeño sea el cambio, más fácil te será revisarlo entero.",
+      "pieza": "P-094"
+    },
+    {
+      "titulo": "Deja las reglas del proyecto en el repositorio",
+      "texto": "Guarda en un fichero breve qué hace el producto, dónde están el código y las pruebas y qué reglas debe seguir el agente. Añade qué no puede tocar sin consultarte, por ejemplo una prueba ya aprobada.",
+      "pieza": "P-018",
+      "aparte": "Si el proyecto es nuevo, la [petición de arranque](#arranque) prepara todo esto en un solo paso."
+    },
+    {
+      "titulo": "Revisa tú el cambio antes de incorporarlo",
+      "texto": "Lee los cambios propuestos en el código (el *diff*) y comprueba que cada uno tiene relación con el encargo. Mira qué comprueban las pruebas y el resultado de ejecutarlas. Si hay una parte que no sabes explicar, pregunta antes de darla por buena. Si no sabes programar y la aplicación va a tener usuarios, busca a alguien que sepa, y enséñale el encargo, los cambios y el resultado de las pruebas.",
+      "pieza": "P-054"
+    },
+    {
+      "titulo": "Haz obligatoria la comprobación",
+      "texto": "Configura las pruebas para que se ejecuten en cada propuesta de cambio y protege la rama principal para que exija su resultado. Con esa protección activada y sin excepciones, el repositorio no deja incorporar un cambio si la comprobación falla o sigue pendiente.",
+      "pieza": "P-068"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0307",
+    "CAP-0290",
+    "CAP-0284",
+    "CAP-0303"
+  ],
+  "fuentes": [
+    {
+      "texto": "Fowler, M. (2026). *Agentic engineering*.",
+      "url": "https://martinfowler.com/bliki/AgenticEngineering.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Fowler, M. (2026). *Vibe coding*.",
+      "url": "https://martinfowler.com/bliki/VibeCoding.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Kim, G. y Yegge, S. (2025). *Vibe coding*. IT Revolution Press."
+    }
+  ],
+  "libro": "Capítulo 1, página 21.",
+  "revision": {
+    "estilo": "Codex, 2026-12-16",
+    "contenido": "Codex, 2026-12-16"
+  }
+}

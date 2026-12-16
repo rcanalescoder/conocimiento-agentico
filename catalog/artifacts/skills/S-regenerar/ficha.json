@@ -11,12 +11,12 @@
   "descripcion": {
     "es": "En una capa generada por reglas, regenerar la salida desde el modelo y el generador versionados y compararla con la del repositorio. Usar cuando cambie el modelo o el generador, y antes de cerrar un cambio que toque una capa generada."
   },
-  "version": "1.1",
-  "huella": "sha256:3af4a51c07f26ef3a06d5e4f83545793ec171b4e594caecafd6520b11ab3667d",
+  "version": "1.2",
+  "huella": "sha256:6c4d06a4a311eb085706fdf9082b4e5d85df3fc61d66b6052800004e120772a7",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:12eb955e1e5bdc22d511559b265b2b5cbf65767aadba50ae92220e17a43f4fb5"
+    "version": "1.1",
+    "huella": "sha256:3af4a51c07f26ef3a06d5e4f83545793ec171b4e594caecafd6520b11ab3667d"
   },
   "capacidades": [
     "CAP-0128"

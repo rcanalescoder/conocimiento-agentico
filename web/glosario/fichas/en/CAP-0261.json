@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0261",
+  "definicion": "In .claude/rules/ you can store instructions for Claude Code and restrict some of them to certain paths in the project. They mean that an instruction specific to one area, such as the tests, does not have to be loaded in every task.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why separate the rules",
+      "parrafos": [
+        "At the start, Claude Code reads an instructions file, CLAUDE.md, with what it needs to know about the repository: how it is organised, which commands are run, what not to touch. When that file grows with rules that only apply to one folder, every task also loads the ones that do not affect it, and the agent has more text to read and more things to contradict.",
+        "A rule in .claude/rules/ carries its scope with it, so it comes into play when working on those paths. CLAUDE.md keeps only the rules that apply to any task, and long procedures, such as preparing a table of edge cases, have their place in a skill."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Test rules, only for tests/",
+      "parrafos": [
+        "In the brick-breaking game project, CLAUDE.md says that the game logic is kept separate from the browser and that git push is not to be used. There are also rules that only matter when touching the tests, such as not disabling a test to make it pass. The team moves them to a rule in .claude/rules/ scoped to tests/.",
+        "When the agent works in src/, that rule does not take up its attention. When it opens a file in tests/, it comes into play. To check what a session has loaded, the team runs /memory, which lists the active instruction files, and they do not rely only on the rule existing."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "They guide, they do not block",
+      "parrafos": [
+        "A rule guides the agent but does not stop it from doing something. For what cannot be allowed to fail, such as forbidding a function or limiting the size of files, the rule explains the criterion and the real block is applied by the linter, a hook or continuous integration, as long as they are configured."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Divide the rules by area",
+      "texto": "Ask the agent to separate the general rules, which are always loaded, from those of an area, which come into play when its paths are touched, and to tell you at the end which rules files it took into account. Review the split before accepting it.",
+      "pieza": "P-111"
+    },
+    {
+      "titulo": "Check which instructions reach the session",
+      "texto": "Ask for a count of the CLAUDE.md files in the folder, in the folders above it and on the computer or in the organisation, with one sentence on what each asks for and which ones clash with the repository's. The prompt only reads and changes nothing; to leave one out you have to adjust claudeMdExcludes.",
+      "pieza": "P-082"
+    },
+    {
+      "titulo": "Write each rule with its reason",
+      "texto": "Ask for each rule to carry a clear action, its reason and the conditions that limit it, and for a note of the failure that prompted it. That way you will know later which ones to review or remove.",
+      "pieza": "P-055"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0145",
+    "CAP-0154",
+    "CAP-0253",
+    "CAP-0252"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 10, page 238 (Spanish edition).",
+  "huella": "72bbd5912b295d7c"
+}

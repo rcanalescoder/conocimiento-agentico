@@ -1,0 +1,85 @@
+{
+  "id": "CAP-0297",
+  "definicion": "Desarrollar con ayuda de IA y construir un producto que lleva un modelo dentro son dos cosas distintas. En el segundo caso el producto hace inferencia (consulta al modelo mientras funciona), y hay que evaluar además sus respuestas y cómo se comporta ante entradas preparadas para engañarlo.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Dos situaciones con el mismo nombre",
+      "parrafos": [
+        "Un juego como el Arkanoid se puede construir con ayuda de un agente, pero cuando alguien juega no interviene ningún modelo: la IA escribió el código y el producto terminado no la usa. Un asistente que interpreta lo que escribe el usuario es otro caso, porque el modelo forma parte del producto y responde cada vez que alguien lo consulta. En ambos se habla de «desarrollo con IA», y lo que hay que comprobar es distinto."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Qué cambia al meter el modelo en el producto",
+      "columnas": [
+        "",
+        "La IA ayuda a construir",
+        "La IA va dentro del producto"
+      ],
+      "filas": [
+        [
+          "Dónde actúa el modelo",
+          "Al escribir el código; el producto terminado no lo usa",
+          "Mientras el producto funciona, en cada consulta"
+        ],
+        [
+          "Qué hay que comprobar",
+          "Que el código cumple la especificación",
+          "Eso, más las respuestas del modelo y su comportamiento ante entradas preparadas para engañarlo"
+        ],
+        [
+          "Cómo se comprueba",
+          "Con las pruebas del proyecto",
+          "Con pruebas para la lógica que rodea al modelo y una batería de evaluación aparte para lo que depende de él"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un asistente que clasifica consultas",
+      "parrafos": [
+        "Un producto incluye un asistente que clasifica las consultas que escribe la gente. Las pruebas de siempre pueden usar dobles de prueba (piezas que sustituyen a la real con respuestas controladas) para comprobar la lógica que rodea al modelo, pero esos dobles no demuestran nada sobre cómo clasifica el modelo de verdad.",
+        "Para eso se prepara una batería de evaluación con entradas fijas y criterios que han revisado personas. Se ejecuta con el modelo real y se anotan la versión, las entradas y el criterio de aceptación. El resultado suele ser un porcentaje de aciertos que se compara con un mínimo, y solo habla de los casos que contiene la batería. Aun así, avisa antes de publicar si un cambio de modelo o de *prompt* (el texto con que se le encarga la tarea) empeora los aciertos."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Hay sistemas que pueden considerarse de alto riesgo según el Reglamento europeo de inteligencia artificial, por ejemplo los que forman parte de un producto sanitario que debe evaluar un organismo externo. Si el equipo no sabe qué reglas aplica el sistema ni de dónde salieron, le costará justificar la documentación en una auditoría."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Separa lo que prueba la lógica de lo que depende del modelo",
+      "texto": "Con el modelo sustituido por respuestas controladas, comprueba lo que hace tu programa con cada respuesta. El comportamiento del modelo se evalúa aparte, con el modelo real."
+    },
+    {
+      "titulo": "Prepara una batería de evaluación con entradas fijas",
+      "texto": "Reúne entradas representativas y un criterio de aceptación revisado por personas, y repite la batería cada vez que cambies de modelo o modifiques el *prompt*. Anota versión, entradas y resultados."
+    },
+    {
+      "titulo": "Añade entradas pensadas para engañar al asistente",
+      "texto": "Incluye en la evaluación casos preparados para desviar su comportamiento y revisa cómo responde."
+    },
+    {
+      "titulo": "Anota qué reglas aplica el sistema y de dónde salieron",
+      "texto": "Si el producto está en un ámbito regulado, guarda para cada regla la petición o la decisión de la que sale, de modo que puedas explicarla cuando te la pidan."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0298",
+    "CAP-0306",
+    "CAP-0276",
+    "CAP-0307"
+  ],
+  "fuentes": [
+    {
+      "texto": "Parlamento Europeo y Consejo de la Unión Europea. (2024). *Reglamento (UE) 2024/1689, de 13 de junio de 2024 (Reglamento de Inteligencia Artificial)*. Diario Oficial de la Unión Europea, L, 12 de julio de 2024.",
+      "url": "https://eur-lex.europa.eu/eli/reg/2024/1689/oj/esp",
+      "etiqueta": "eur-lex.europa.eu"
+    }
+  ],
+  "libro": "Capítulo 2, página 29; capítulo 4, página 88; capítulo 5, página 133."
+}

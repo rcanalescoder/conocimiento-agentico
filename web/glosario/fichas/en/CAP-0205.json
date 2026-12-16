@@ -1,0 +1,66 @@
+{
+  "id": "CAP-0205",
+  "definicion": "Checking with your AI means using the assistant to understand the concepts of what is being built, by asking it questions and checking its answers, instead of just copying the code it returns. In a short task studied with programmers, those who asked questions in order to understand learned more than those who just copied.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What the studies show",
+      "parrafos": [
+        "In a preliminary study by Shen and Tamkin (2026), 52 programmers worked with a Python library they did not know. The group with AI took about 23 minutes and scored 50% on a later quiz; the group without AI took about 25 minutes and scored around 65%. Among those who used AI, the ones who asked questions in order to understand got better results than those who just copied. The task was short and the study did not measure long-term learning.",
+        "Balepur and colleagues (2026) studied 54 students who built a variant of noughts and crosses. Half worked with an agent that proposed changes and the other half wrote the code with the help of generic snippets. The first group solved the initial task better, but answered questions about their code worse and did not get better results when they later extended the game without help. Within the group that used the agent, reviewing the changes file by file was associated with better understanding than accepting them all at once."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A note that forces you to understand multiball",
+      "parrafos": [
+        "When the agent finishes a multiball change, it delivers the diff and a summary, but with only that in view little is understood. It is asked to add to its note a part for the reviewer: which behaviour changed, in which requirement and in which part of the code, and two or three questions that the person has to be able to answer.",
+        "For example, the note says that FR-002 now limits the balls to 200 and that a life is lost only with the last ball, and asks what happens if the second-to-last ball is lost, or what would have to be touched to change the cap. Whoever ratifies the build answers before giving the go-ahead. This is an idea that the author puts forward on the basis of these two studies and that has not yet been validated in a formal study."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Scope of the conclusion",
+      "parrafos": [
+        "Both studies are preprints with specific, short tasks, carried out with students and programmers. They are useful for proposing a practice, not for claiming how much someone learns in a real project."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask before accepting what you cannot explain",
+      "texto": "If a change has a part that you could not explain, ask the assistant to explain it to you and compare its answer with the code. Do not accept it until you understand it."
+    },
+    {
+      "titulo": "Review the changes file by file",
+      "texto": "Instead of accepting them all at once, open each modified file and check that it has a connection to the brief. A tool that summarises the diff and points out missing tests helps, but does not replace reading it.",
+      "pieza": "S-resumen-cambios",
+      "aparte": "The prompt runs git diff HEAD, which does not include new untracked files; review them with git status."
+    },
+    {
+      "titulo": "Ask for a note with questions for the reviewer",
+      "texto": "Ask that each change closes with which behaviour changed, in which requirement and in which code, and with questions that have to be answered before it is considered closed.",
+      "pieza": "P-063"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0100",
+    "CAP-0193",
+    "CAP-0287",
+    "CAP-0136"
+  ],
+  "fuentes": [
+    {
+      "texto": "Shen, J. H. and Tamkin, A. (2026). *How AI impacts skill formation* [Preprint].",
+      "url": "https://arxiv.org/abs/2601.20245",
+      "etiqueta": "arXiv"
+    },
+    {
+      "texto": "Balepur, N., Baumler, C., Chen, V., Choi, E., Rudinger, R. and Boyd-Graber, J. (2026). *(Im)Paired programming: Coding agents improve productivity but harm understanding* [Preprint].",
+      "url": "https://arxiv.org/abs/2607.26375",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Chapter 9, page 205 (Spanish edition).",
+  "huella": "0cc30243b160dfd3"
+}

@@ -1,0 +1,85 @@
+{
+  "id": "CAP-0279",
+  "definicion": "CIM, PIM and PSM are three models of the same system that add technology decisions gradually: the first describes what it does without mentioning technology, the second designs without choosing a platform and the third makes the design concrete for a technology.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The problem they solve",
+      "parrafos": [
+        "Suppose the same game has to exist in the browser and as a desktop program. The rules of the game are the same, and what changes is how it is drawn, how the controls are read and where the data is stored. If everything is mixed in a single codebase, each version repeats the work and the rules can end up different. Model-driven architecture (MDA), proposed by the OMG group, separates what belongs to the game from what belongs to each platform in three levels."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "The three levels in the brick-breaking game",
+      "columnas": [
+        "",
+        "What it contains",
+        "Example"
+      ],
+      "filas": [
+        [
+          "CIM (computation-independent model)",
+          "What is expected of the system, in the vocabulary of whoever uses it and without technology",
+          "The ball bounces off walls and paddle; when it touches the special brick each ball becomes three, without going past 200; with the pause, on resuming everything is where it was"
+        ],
+        [
+          "PIM (platform-independent model)",
+          "Design decisions that do not force a choice of language or device",
+          "Classes Game, Level, Paddle, Ball and Brick, a state diagram (playing and paused) and the multiball operation: triple the active balls, without going past 200"
+        ],
+        [
+          "PSM (platform-specific model)",
+          "The PIM made concrete for a technology",
+          "In the browser, JavaScript classes, a Canvas board and the space bar as pause; on the desktop, C# or Java, another graphics library and a file for the best score"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "From the PIM to two platforms",
+      "parrafos": [
+        "With the PIM finished, each platform has its PSM. Paddle, Ball, Brick and the multiball rule arrive identical on both, because they come from the same PIM. What changes is how things are drawn, how the controls are read and how the data is stored, and none of those changes requires touching the rules of the game.",
+        "You can move from one level to the next by hand or with transformation rules (for example, that each PIM class becomes a JavaScript class with the same attributes). From the PSM to the code you usually get there with templates, which are texts with gaps that a generator fills in. If someone changes by hand the cap of 200 balls to 100 in the JavaScript, the tool that reads that code cannot know whether the rule of the game has changed, which lives in the PIM and also reaches the desktop, or whether it is an adjustment only for the browser."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "From the class and state diagrams a generator can write the structure of the game, but the multiball rule does not come out of those drawings: it has to be written separately, as an operation of the model, and you have to check that it reaches the code. Where business rules are stable and repeatable, as in a table of rates, generating the code deterministically can indeed save errors and arguments."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "First write the rules in the words of whoever knows the product",
+      "texto": "Before choosing technology, note down the rules as whoever knows the product tells them and put together a small glossary of the terms (paddle, ball, brick, level, life, multiball) so that everyone uses them with the same meaning.",
+      "pieza": "P-021"
+    },
+    {
+      "titulo": "Separate what fits in the model from what has to be written separately",
+      "texto": "Ask the agent to tell you which part of the functionality fits in the model, such as the data and its constraints, and which is behaviour that will have to be written and tested separately, such as a calculation with its limits or the order in which rules are applied.",
+      "pieza": "P-131"
+    },
+    {
+      "titulo": "If you generate code from a model, do not edit it by hand",
+      "texto": "Changes go to the model or the generator and the code is generated again, so the rule lives in a single place. This only applies if your project generates files from a model.",
+      "pieza": "P-133"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0308",
+    "CAP-0300",
+    "CAP-0305",
+    "CAP-0285"
+  ],
+  "fuentes": [
+    {
+      "texto": "OMG (Object Management Group). (2014). *MDA guide revision 2.0*.",
+      "url": "https://www.omg.org/mda/",
+      "etiqueta": "omg.org"
+    }
+  ],
+  "libro": "Chapter 5, page 125 (Spanish edition).",
+  "huella": "1d85457c85556bb0"
+}

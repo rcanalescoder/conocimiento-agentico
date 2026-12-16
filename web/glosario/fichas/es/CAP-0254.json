@@ -1,0 +1,58 @@
+{
+  "id": "CAP-0254",
+  "definicion": "/plan es una orden de Claude Code que pone la sesión en modo de planificación. En ese modo el agente lee el proyecto y propone qué haría, pero no edita ningún fichero hasta que la persona aprueba el plan.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Para qué sirve",
+      "parrafos": [
+        "Cuando un encargo deja decisiones abiertas, un agente con permiso para editar suele resolverlas por su cuenta y seguir adelante, y el lector se entera al revisar el código. El modo de planificación separa los dos momentos: primero el agente explora y presenta una propuesta, y solo después, con la propuesta aprobada, empieza a tocar ficheros.",
+        "Se escribe /plan seguido de la petición. Si la sesión ya estaba en modo plan, el texto que va detrás de la orden se ignora, así que la petición hay que escribirla como un mensaje normal."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Planificar la multibola antes de programarla",
+      "parrafos": [
+        "En el juego de los ladrillos hay que añadir la multibola: al romper un ladrillo x3 se triplican las bolas, con un máximo de 200. Quien lleva el proyecto escribe una orden como la siguiente y pide al agente que, antes de proponer nada, enumere las decisiones que aún están abiertas:"
+      ],
+      "codigo": "/plan describir la multibola y sus casos límite",
+      "despues": [
+        "El agente lee el código y devuelve, en lugar de cambios, una lista de preguntas sin resolver, como dónde nacen las bolas nuevas o qué pasa si se gana y se pierde en el mismo instante. También propone los casos límite (cero bolas, una, valores intermedios y el tope de 200) y un reparto del trabajo por ficheros.",
+        "La persona corrige lo que el agente había dado por supuesto, escribe en un mensaje las decisiones que ratifica y solo entonces aprueba el plan. Esas decisiones ya no las tendrá que adivinar el agente cuando escriba el código."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Un plan aprobado no es una especificación",
+      "parrafos": [
+        "Aprobar un plan permite que el agente empiece a editar, pero no convierte lo que dice en una regla ratificada del proyecto. Las reglas acordadas siguen necesitando su sitio en la especificación y su comprobación."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide que explore sin modificar nada",
+      "texto": "Antes de aprobar un plan, pide al agente que lea las especificaciones y el código afectado y te diga qué reglas existen y qué opciones ve. La petición le indica que no cree ni cambie ficheros, y el modo de planificación refuerza esa indicación durante la sesión.",
+      "pieza": "P-115"
+    },
+    {
+      "titulo": "Haz que las decisiones abiertas lleguen a ti",
+      "texto": "Si delegas una decisión en el agente, que te explique las opciones con palabras sencillas y deje la elegida anotada como pendiente de ratificar. Así sabes qué has aprobado tú y qué ha supuesto él.",
+      "pieza": "P-032"
+    },
+    {
+      "titulo": "Guarda el plan aprobado como fichero",
+      "texto": "Pide que el plan quede en la carpeta del cambio antes de la primera edición. Al cerrar, el agente compara lo que ha tocado con ese plan y declara cualquier fichero que el plan no mencionaba. La petición pide además que no se integre un cambio no declarado, y eso solo se cumple si alguien revisa esa comparación.",
+      "pieza": "P-054"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0252",
+    "CAP-0251",
+    "CAP-0218",
+    "CAP-0084"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10, página 238."
+}

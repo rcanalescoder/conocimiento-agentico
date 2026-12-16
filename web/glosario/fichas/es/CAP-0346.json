@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0346",
+  "definicion": "Cuando las skills y los scripts se copian en varios proyectos, cada copia puede evolucionar por separado. Una aplicación de SDD podría preparar su actualización para todos los proyectos y dejar que cada uno decida cuándo adoptarla.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "El problema de copiar piezas",
+      "parrafos": [
+        "Un proyecto con Claude Code lleva skills, hooks y scripts propios. Si se reutilizan en otros proyectos copiándolos, cada copia evoluciona por su cuenta y se pierde la pista de cuál es la versión buena. La propuesta es traer esas piezas montadas, es decir, ya instaladas en cada proyecto, y preparar su actualización para todos a la vez sin obligar a ninguno a adoptarla ya."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una skill corregida en tres proyectos",
+      "parrafos": [
+        "Tres equipos usan la misma skill de cierre de cambios. Un fallo se corrige en el primero. Una aplicación de SDD prepararía en los otros dos repositorios una propuesta con la versión nueva. Un equipo está a mitad de un cambio y la deja pendiente; el otro la revisa y la acepta. Cada proyecto sigue usando la versión aprobada hasta que alguien aprueba la nueva."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Esto es lo que tendrá que hacer una aplicación de SDD; el proyecto preparado con Claude Code no lo hace, y las copias se mantienen a mano."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Apunta la versión de cada skill",
+      "texto": "Da a cada skill un número de versión y anota en el cierre de cada cambio cuál se siguió. Así sabrás qué copia usó cada proyecto.",
+      "pieza": "S-mantener-skills",
+      "aparte": "La skill hace más que apuntar versiones: compara la nueva con la anterior, ejecuta casos de prueba y espera la aprobación de una persona."
+    },
+    {
+      "titulo": "Compara antes de adoptar",
+      "texto": "Cuando cambie una skill, compárala con la versión aprobada y pide que te digan qué instrucciones han cambiado. No la uses en cambios ratificados hasta aprobarla.",
+      "pieza": "P-129"
+    },
+    {
+      "titulo": "Lleva un inventario",
+      "texto": "Haz una lista de los proyectos que usan cada pieza y de la versión que tienen. Sin ella no sabrás a quién avisar de una corrección."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0138",
+    "CAP-0140",
+    "CAP-0130",
+    "CAP-0345"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 19, página 350."
+}

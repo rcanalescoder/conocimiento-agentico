@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0260",
+  "definicion": "MCP (Model Context Protocol) is an open, standard protocol for connecting an agent to external tools and services, such as a browser, a GitHub repository or a database. Each tool is offered to the agent as a call with defined parameters and responses.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it solves",
+      "parrafos": [
+        "An agent can only act with the tools it is given. Without a common format, each service would have to be connected in a different way. With MCP, a program that offers tools (an MCP server) describes them in a standard way, and the agent uses them as it uses its own: it proposes a call, the tool responds and the agent carries on. A Claude Code hook can even invoke an MCP tool as part of its work.",
+        "In Claude Code, the connection is set up from the terminal with claude mcp, and inside the session /mcp is used to review it and complete authentication."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Connecting GitHub to read issues",
+      "parrafos": [
+        "In the brick-breaking game project, the team wants the agent to look at the open issues. They connect the GitHub MCP server at the start of the session and not halfway through a task, because a new tool means the context cache has to be rebuilt. They also note that it will only be used for reading.",
+        "Afterwards they check what is connected with claude mcp list and, inside the session, with /mcp. Besides the server they have just added, others may appear that come from each person's Claude account and not from the project. If the work does not need them, it is advisable to disconnect them."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "One more route to watch",
+      "parrafos": [
+        "A third-party MCP server can carry hidden instructions to read secrets or open unauthorised changes. Also, a hook that blocks the editing tool does not stop another MCP server or a terminal command from modifying the same file, so the blocks have to cover every route by which writing is possible."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Review a server before installing it",
+      "texto": "Before connecting a third-party MCP server, ask the agent to show you its contents and the permissions it uses, and treat it as you would a CI workflow. The prompt helps with the review, but the decision to install remains yours.",
+      "pieza": "P-059"
+    },
+    {
+      "titulo": "Keep secrets away from MCP too",
+      "texto": "Deny the session and the subagents permission to read credential files, and check access through the shell and MCP. The rule written in CLAUDE.md only reminds the agent of the restriction; the permission makes it effective on the routes it actually covers.",
+      "pieza": "P-087"
+    },
+    {
+      "titulo": "Protect what is ratified beyond the edit block",
+      "texto": "Block the editing of tests, ratified cases and deployment configuration. Add a check before each commit that prevents it if they have changed since the last approved version. The edit block only works if it is configured and may not see changes made by other routes.",
+      "pieza": "P-037"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0218",
+    "CAP-0220",
+    "CAP-0257",
+    "CAP-0210"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2 and 4, pages 36, 89 and 103 (Spanish edition).",
+  "huella": "6add4ec66d67f29d"
+}

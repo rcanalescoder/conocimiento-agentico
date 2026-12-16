@@ -1,0 +1,54 @@
+// .claude/hooks/pendientes-estricto.mjs
+// No deja terminar al agente mientras el cambio en curso tenga tareas sin marcar.
+// Di cuál es el cambio al abrir la sesión:
+//   Mac y Linux:        SDD_CAMBIO=tope-de-recargo claude
+//   Windows PowerShell: $env:SDD_CAMBIO="tope-de-recargo"; claude
+// Sin esa variable no hace nada. Úsalo en lugar de pendientes.mjs, no a la vez.
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
+
+const cambio = (process.env.SDD_CAMBIO || '').trim();
+if (!cambio) process.exit(0);
+
+// La carpeta del proyecto en la que se trabaja. Si el agente ha pasado a otra copia del repositorio (un worktree), es esa.
+function raizDe(desde) {
+  const inicio = process.env.CLAUDE_PROJECT_DIR || process.cwd();
+  for (let d = desde || inicio; ; d = dirname(d)) {
+    if (d === inicio || existsSync(join(d, '.git'))) return d;
+    if (d === dirname(d)) return inicio;
+  }
+}
+
+let entrada = {};
+try { entrada = JSON.parse(readFileSync(0, 'utf8')); } catch { /* sin datos, se usa la carpeta donde empezó la sesión */ }
+const raiz = raizDe(entrada.cwd);
+
+// Devuelve el trabajo al agente. Si ya se le devolvió y no ha cerrado ninguna tarea, es que necesita algo de ti: puede parar.
+const memoria = join(tmpdir(), `pendientes-${String(entrada.session_id || 'sesion').replace(/[^\w-]/g, '')}.txt`);
+function seguir(cuantas, motivo) {
+  const antes = existsSync(memoria) ? Number(readFileSync(memoria, 'utf8')) : Infinity;
+  writeFileSync(memoria, String(cuantas));
+  if (entrada.stop_hook_active && cuantas >= antes) {
+    console.log(JSON.stringify({ systemMessage: `El agente ha parado sin terminar. ${motivo}` }));
+    process.exit(0);
+  }
+  console.log(JSON.stringify({ decision: 'block', reason: `${motivo} Termínalas. Si alguna depende de la persona, dile cuál y por qué; si se aplaza, la apunta ella en .claude/aplazamientos.txt.` }));
+  process.exit(0);
+}
+
+// Lo que tú dejas para más tarde, una línea por tarea: «tope-de-recargo: principio del texto de la tarea».
+// Está en .claude/, que H-02 y H-08 protegen: el agente no puede aplazarse tareas sin preguntarte.
+const aplazadas = join(raiz, '.claude/aplazamientos.txt');
+const permitidas = (existsSync(aplazadas) ? readFileSync(aplazadas, 'utf8').split(/\r?\n/) : [])
+  .filter((l) => l.startsWith(cambio + ':'))
+  .map((l) => l.slice(cambio.length + 1).trim())
+  .filter(Boolean);
+
+const tareas = join(raiz, 'changes', cambio, 'tareas.md');
+if (!existsSync(tareas)) seguir(1, `No existe changes/${cambio}/tareas.md, así que no se sabe qué tareas quedan.`);
+const abiertas = [...readFileSync(tareas, 'utf8').matchAll(/^\s*- \[ \]\s*(.+?)\s*$/gm)]
+  .map((m) => m[1])
+  .filter((t) => !permitidas.some((p) => t.startsWith(p)));
+
+if (abiertas.length) seguir(abiertas.length, `Tareas sin marcar en changes/${cambio}/tareas.md: ${abiertas.length} (${abiertas.slice(0, 5).join('; ')}).`);

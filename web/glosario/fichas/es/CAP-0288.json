@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0288",
+  "definicion": "La fase de construcción es la parte del ciclo en la que el agente escribe el código, ejecuta las pruebas y corrige en ciclos de segundos o minutos. Lo que se espera de ella es un cambio acotado, ligado a las tareas y a los requisitos que dice cumplir.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué cambia respecto a programar a mano",
+      "parrafos": [
+        "Es la parte del trabajo que más ha cambiado con los agentes. Un agente repite el ciclo de escribir, ejecutar y corregir a una velocidad a la que no se puede revisar cada línea mientras ocurre. Por eso se pone el foco en lo que se espera como resultado: un cambio pequeño, que se pueda enlazar con una tarea y con los requisitos que dice cumplir, y no una reescritura de medio proyecto.",
+        "La lectura con criterio y las comprobaciones reproducibles son fases distintas (la revisión y la verificación) y se hacen después de construir."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Qué es un cambio acotado",
+      "parrafos": [
+        "La petición es pasar el ladrillo especial de triplicar a duplicar las bolas. El agente recibe una tarea que cita el requisito FR-001 y modifica el cálculo de la multibola. Un cambio acotado es el que se reconoce en esa lista: toca el cálculo, su prueba y, si hace falta, el texto del requisito.",
+        "Si entre los ficheros modificados aparece la lógica de las puntuaciones o el dibujado del tablero, que nadie pidió tocar, el cambio ya no es el que se encargó, aunque las pruebas pasen. Para verlo hace falta comparar lo que se tocó con lo que decía la tarea."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Un plan guardado como fichero antes de la primera edición sirve para esa comparación, pero solo si alguien la hace. Y una comprobación automática después de cada edición actúa únicamente si el proyecto la tiene configurada, por ejemplo mediante un hook."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Parte el trabajo en unidades pequeñas con su comprobación",
+      "texto": "Antes de una tarea larga, pide que se divida en unidades. Para cada una, qué se verá cuando esté hecha, qué requisitos cubre, qué ficheros toca y cómo se comprueba. Al final de cada unidad debe quedar algo que puedas probar.",
+      "pieza": "P-024"
+    },
+    {
+      "titulo": "Que el agente compruebe después de cada edición",
+      "texto": "Pide que, tras cada edición del código, pase el formateador y ejecute las pruebas rápidas. Para que ocurra sin que lo recuerdes cada vez, hay que configurarlo como un hook del proyecto.",
+      "pieza": "P-039"
+    },
+    {
+      "titulo": "Guarda el plan y compara el diff con él al terminar",
+      "texto": "Pide que el plan quede como fichero antes de la primera edición y que, al cerrar, el agente compare los cambios con ese plan y declare cualquier fichero tocado que no estuviera previsto. La petición indica que un cambio no declarado no se integra, pero eso solo se hace cumplir si la integración tiene una comprobación para ello.",
+      "pieza": "P-054"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0283",
+    "CAP-0280",
+    "CAP-0276",
+    "CAP-0304"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 5, página 135."
+}

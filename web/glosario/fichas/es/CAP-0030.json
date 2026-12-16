@@ -1,0 +1,69 @@
+{
+  "id": "CAP-0030",
+  "definicion": "Una prueba con valor esperado compara lo que devuelve el programa con un resultado fijado de antemano a partir de la regla acordada. Si el código devuelve otra cosa, la prueba falla, y el valor no se cambia para que pase.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "De dónde sale el valor",
+      "parrafos": [
+        "El valor esperado es lo que la prueba da por correcto. Si sale de la regla que el equipo ha ratificado (la versión de la especificación que una persona responsable ha aceptado), la prueba protege esa regla. Si se obtiene ejecutando el código y copiando lo que devuelve, la prueba solo confirma que el programa hace lo que ya hacía, sea o no lo correcto.",
+        "Cuando el código lo escribe un agente conviene vigilar este punto con más cuidado. Un agente al que se le pide que las pruebas pasen puede conseguirlo cambiando el valor esperado por el que el programa devuelve, y el resultado en verde ya no significa nada. Por eso el valor se decide antes, a partir de la regla, y la persona que ratifica la regla es quien responde de él."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El límite diario de una transferencia",
+      "parrafos": [
+        "En una aplicación bancaria, una regla dice que una transferencia se acepta si lo enviado ese día más el importe no supera los 6.000 euros. Con 5.900 euros ya enviados, el equipo acuerda que 100,00 euros se aceptan y que 100,01 se rechazan. Esos resultados quedan escritos en la tabla de casos de la regla, antes de que nadie toque el código.",
+        "La prueba del caso de 100,01 euros espera el rechazo:"
+      ],
+      "codigo": "test('rechaza 100,01 con 5.900 ya enviados', () => {\n  const r = submitTransfer({ importe: 100.01, enviadoHoy: 5900 });\n  expect(r.estado).toBe(=='rechazada'==);\n});",
+      "despues": [
+        "Si el agente escribe el código con una comparación equivocada y acepta esa transferencia, la prueba falla y avisa de que algo no cumple la regla. El atajo sería que el agente cambiara el valor esperado a «aceptada»: la prueba pasaría y el defecto seguiría ahí. Por eso el valor esperado no debe poder modificarse sin que se abra antes un cambio de la regla."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Un caso aparte: pruebas de caracterización",
+      "parrafos": [
+        "Cuando un programa existente no tiene reglas escritas, se pueden guardar las salidas que da hoy, para detectar cambios. Esas pruebas sí copian lo que devuelve el código, y por eso se marcan como descripción del comportamiento actual y no como reglas ratificadas."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Fija los casos antes de las pruebas",
+      "texto": "Pide al agente una tabla con la entrada y el resultado esperado de cada caso límite de la regla, con los casos dudosos marcados. Decide tú los dudosos y no dejes que escriba pruebas hasta que la tabla esté confirmada.",
+      "pieza": "P-029"
+    },
+    {
+      "titulo": "Exige que el valor salga de la especificación",
+      "texto": "Incluye en las instrucciones del agente que cada prueba toma el valor esperado de la regla y no de ejecutar el programa, con la excepción de las pruebas de caracterización, que deben marcarse como tales.",
+      "pieza": "P-007"
+    },
+    {
+      "titulo": "Busca valores copiados del propio código",
+      "texto": "Antes de aceptar pruebas nuevas, pide una revisión que señale las aserciones vacías, las pruebas omitidas y los valores esperados que coinciden con lo que devuelve el código en lugar de con la regla.",
+      "pieza": "P-008"
+    },
+    {
+      "titulo": "Impide que se cambie el valor para que pase",
+      "texto": "La petición indica al agente que pare y te pregunte antes de tocar una prueba ratificada. No le impide técnicamente editarla: para controlar su incorporación hacen falta además la protección de la rama del repositorio y los controles correspondientes.",
+      "pieza": "P-105"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0062",
+    "CAP-0026",
+    "CAP-0079",
+    "CAP-0298"
+  ],
+  "fuentes": [
+    {
+      "texto": "Barr, E. T. y otros (2015). *The oracle problem in software testing: A survey*.",
+      "url": "https://doi.org/10.1109/TSE.2014.2372785",
+      "etiqueta": "IEEE TSE 41(5)"
+    }
+  ],
+  "libro": "Capítulo 2, página 39; capítulo 4, página 81; apéndice B, páginas 433 y 435."
+}

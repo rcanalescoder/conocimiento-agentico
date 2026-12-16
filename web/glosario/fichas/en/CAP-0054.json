@@ -1,0 +1,57 @@
+{
+  "id": "CAP-0054",
+  "definicion": "A division of roles when testing with an agent: the agent explores the application and writes the tests for what it discovers, and the usual tools run them in the same way on every change.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Two different tasks",
+      "parrafos": [
+        "An agent with access to a browser can play a game, try odd combinations and tell you what it has seen. That exploration is useful for finding failures, but it cannot be repeated exactly: two runs may do different things, each one spends tokens (the unit in which a model's consumption is measured) and the verdict depends on how the agent interprets what it sees.",
+        "To watch over what already works you need the opposite: the same route, the same check and the same result on every change, without anyone having to look. That is why the tasks are separated. The agent explores and, when something deserves protecting, writes the test. Then deterministic tools run it inside continuous integration, the automatic process that launches the tests every time someone proposes a change."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "From the route to the fixed test",
+      "parrafos": [
+        "In the brick-breaking game, the agent opens the browser, moves the paddle until the ball breaks the multiplier brick and observes that there are three balls on screen. That session is exploration.",
+        "Because the behaviour matters, the agent writes an end-to-end test with a browser automation tool, such as Playwright, that starts a game, follows that route and checks that three balls appear. Once the test is written, a tool can repeat that route and check whether three balls appear. For it to be launched on every change, it has to be configured in continuous integration.",
+        "Writing and maintaining this kind of test used to be what made them expensive: they took time and broke when a button or an identifier changed. Having the agent write and fix them reduces precisely that cost."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "The agent proposes and writes, but someone has to read what the test checks before accepting it. A test that only verifies that there are no errors would seem to protect something it does not protect."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for an exploration without fixes",
+      "texto": "Ask the agent to play or walk through the application and tell you what it has seen, with the steps to repeat it. It should not correct anything in that session: each fix is a separate brief, with its own test."
+    },
+    {
+      "titulo": "Turn what matters into a test that repeats",
+      "texto": "When the exploration uncovers a behaviour you want to keep, ask for it to be written as a test with the expected value taken from the agreed rule. What does not deserve protection can stay in the exploration.",
+      "pieza": "P-007"
+    },
+    {
+      "titulo": "Run the test suite on every integration",
+      "texto": "Ask for a single command that launches all the tests and configure it in your repository's continuous integration. Without that configuration, the tests only run when someone remembers. The proposed prompt asks for more than running them: it also watches that tests do not disappear and that approved ones do not change.",
+      "pieza": "P-043"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0067",
+    "CAP-0065",
+    "CAP-0113"
+  ],
+  "fuentes": [
+    {
+      "texto": "Crispin, L. and Gregory, J. (2009). *Agile testing: A practical guide for testers and agile teams*. Addison-Wesley."
+    }
+  ],
+  "libro": "Chapter 4, pages 89 and 91 (Spanish edition).",
+  "huella": "b4f580b76ed16262"
+}

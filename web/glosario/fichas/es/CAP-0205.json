@@ -1,0 +1,65 @@
+{
+  "id": "CAP-0205",
+  "definicion": "Contrastar con tu IA consiste en usar el asistente para entender los conceptos de lo que se construye, preguntándole y comprobando sus respuestas, en vez de limitarse a copiar el código que devuelve. En una tarea breve estudiada con programadores, quienes preguntaron para entender aprendieron más que quienes se limitaron a copiar.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué muestran los estudios",
+      "parrafos": [
+        "En un estudio preliminar de Shen y Tamkin (2026), 52 programadores trabajaron con una biblioteca de Python que no conocían. El grupo con IA tardó unos 23 minutos y obtuvo un 50 % en un cuestionario posterior; el grupo sin IA tardó unos 25 minutos y obtuvo alrededor de un 65 %. Entre quienes usaron IA, los que hicieron preguntas para entender obtuvieron mejores resultados que quienes se limitaron a copiar. La tarea fue corta y el estudio no midió el aprendizaje a largo plazo.",
+        "Balepur y sus colaboradores (2026) estudiaron a 54 estudiantes que construyeron una variante de las tres en raya. La mitad trabajó con un agente que proponía cambios y la otra mitad escribió el código con ayuda de fragmentos genéricos. El primer grupo resolvió mejor la tarea inicial, pero respondió peor a preguntas sobre su código y no obtuvo mejores resultados al ampliar después el juego sin ayuda. Dentro del grupo que usó el agente, revisar los cambios fichero a fichero se asoció con una mejor comprensión que aceptarlos todos de golpe."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una nota que obliga a entender la multibola",
+      "parrafos": [
+        "Cuando el agente termina un cambio de la multibola, entrega el diff y un resumen, pero con eso a la vista se entiende poco. Se le pide que añada a su nota una parte para quien revisa: qué comportamiento cambió, en qué requisito y en qué parte del código, y dos o tres preguntas que esa persona tenga que saber contestar.",
+        "Por ejemplo, la nota dice que FR-002 limita ahora las bolas a 200 y que la vida se pierde solo con la última bola, y pregunta qué ocurre si se pierde la penúltima o qué habría que tocar para cambiar el tope. Quien ratifica la construcción responde antes de dar el visto bueno. Es una idea que el autor plantea a partir de estos dos trabajos y que todavía no se ha validado en un estudio formal."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Alcance de la conclusión",
+      "parrafos": [
+        "Los dos estudios son preprints con tareas concretas y cortas, hechas con estudiantes y programadores. Sirven para plantear una práctica, no para afirmar cuánto aprende alguien en un proyecto real."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pregunta antes de aceptar lo que no sabes explicar",
+      "texto": "Si en un cambio hay una parte que no sabrías explicar, pide al asistente que te la explique y contrasta su respuesta con el código. No la des por buena hasta entenderla."
+    },
+    {
+      "titulo": "Revisa los cambios fichero a fichero",
+      "texto": "En lugar de aceptarlos todos de golpe, abre cada fichero modificado y comprueba que tiene relación con el encargo. Una herramienta que resuma el diff y señale pruebas ausentes ayuda, pero no sustituye a leerlo.",
+      "pieza": "S-resumen-cambios",
+      "aparte": "La petición ejecuta git diff HEAD, que no incluye los ficheros nuevos sin seguimiento; revísalos con git status."
+    },
+    {
+      "titulo": "Pide una nota con preguntas para quien revisa",
+      "texto": "Pide que cada cambio cierre con qué comportamiento cambió, en qué requisito y en qué código, y con preguntas que haya que contestar antes de darlo por cerrado.",
+      "pieza": "P-063"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0100",
+    "CAP-0193",
+    "CAP-0287",
+    "CAP-0136"
+  ],
+  "fuentes": [
+    {
+      "texto": "Shen, J. H. y Tamkin, A. (2026). *How AI impacts skill formation* [Preprint].",
+      "url": "https://arxiv.org/abs/2601.20245",
+      "etiqueta": "arXiv"
+    },
+    {
+      "texto": "Balepur, N., Baumler, C., Chen, V., Choi, E., Rudinger, R. y Boyd-Graber, J. (2026). *(Im)Paired programming: Coding agents improve productivity but harm understanding* [Preprint].",
+      "url": "https://arxiv.org/abs/2607.26375",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Capítulo 9, página 205."
+}

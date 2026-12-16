@@ -1,0 +1,81 @@
+{
+  "id": "CAP-0332",
+  "definicion": "A note can be stored as Markdown with a YAML header, as JSON, in a local database or in requirements tools; each form gains something and costs something different.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Four ways of storing the same thing",
+      "parrafos": [
+        "The explanation of a rule and its data (identifier, state, relations) can live in several forms. The simplest to start with is a Markdown file with a YAML header: the person and the agent read the text, and Git reviews text and data in the same change. In return you need a program that reads the header, a schema validator and a way of resolving links. The other options serve other needs:"
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Options for representing notes",
+      "columnas": [
+        "Option",
+        "What it offers",
+        "What it costs"
+      ],
+      "filas": [
+        [
+          "Markdown with a YAML header and a schema",
+          "Reads as a document and is reviewed with Git",
+          "Parser, validator, link resolution and indexes; conflicts are possible"
+        ],
+        [
+          "JSON with JSON Schema",
+          "Structured exchange; the validator checks types and constraints",
+          "It does not define the business or the authority by itself, and long text ends up inside values"
+        ],
+        [
+          "Local database",
+          "Queries, indexes and transactions; SQLite works inside the program",
+          "A model, migrations and recovery; it stops being a reviewable document"
+        ],
+        [
+          "StrictDoc, Doorstop or Sphinx-Needs",
+          "Requirements with identity, relations and views",
+          "Their own formats and environments; their ideas can be adopted without installing them"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "What to choose to start with",
+      "parrafos": [
+        "A team has forty rules for the insurance project and wants to link them to their tests. Moving them to a database would give fast queries, but the team would have to design the model and could no longer review a rule as text in a pull request. The team starts with Markdown and a YAML header, opens the test from each requirement, and keeps the database for the indexes or the application state, which can be rebuilt.",
+        "If another team later needs to import those rules, there is ReqIF, a standard format for exchanging requirements with their attributes and relations. Before sending anything it is worth checking what the destination tool keeps on import, such as the state or the links."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Try Markdown with a header",
+      "texto": "For a first pilot, Markdown notes with a YAML header are enough. Convert a single rule that has already caused trouble and check that its test opens from it."
+    },
+    {
+      "titulo": "Check what is lost on export",
+      "texto": "If you are going to exchange requirements with another tool, import two or three examples and see whether the state and the links arrive. A requirement without its relations loses part of its value."
+    },
+    {
+      "titulo": "Keep the database for what is derived",
+      "texto": "If you need fast queries, store the indexes and the operational state in a local database, and leave the text of the requirements in reviewable files."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0334",
+    "CAP-0262",
+    "CAP-0266",
+    "CAP-0325"
+  ],
+  "fuentes": [
+    {
+      "texto": "OMG (2016). *Requirements Interchange Format, version 1.2*.",
+      "url": "https://www.omg.org/spec/ReqIF/1.2",
+      "etiqueta": "OMG"
+    }
+  ],
+  "libro": "Chapter 16, page 325 (Spanish edition).",
+  "huella": "bca7a8c5961c9305"
+}

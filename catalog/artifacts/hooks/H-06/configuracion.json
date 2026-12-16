@@ -1,5 +1,9 @@
 {
   "evento": "PreCompact",
   "matcher": "",
-  "orden": ".claude/hooks/anotar-relevo.sh"
+  "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/anotar-relevo.mjs\"",
+  "programa": {
+    "fichero": "anotar-relevo.mjs",
+    "huella": "sha256:83ea56fb1fbb5c278198a2736069392583efbb0e478a3745e6a2ec8d2b48c7cc"
+  }
 }

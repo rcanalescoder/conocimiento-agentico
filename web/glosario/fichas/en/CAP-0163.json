@@ -1,0 +1,64 @@
+{
+  "id": "CAP-0163",
+  "definicion": "A Claude Code hook is made up of three pieces: an event, which indicates what has just happened in the session; a filter, which limits the cases in which it should act; and an action, which is what gets run. Understanding the three makes it possible to read any hook and know when it fires.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What each piece is",
+      "parrafos": [
+        "A hook is a command that Claude Code runs on its own at a moment fixed in advance. The event is that moment: on opening the session (SessionStart), just before using a tool (PreToolUse) or just after (PostToolUse), for example. The filter, called a matcher in the configuration, discards the cases that are not of interest; so a hook can respond only to the tool that edits files. The action is what gets started, which will almost always be a command, although it can also be something else, such as a request to a web service or a subagent.",
+        "A skill is different, because it contains instructions that the agent follows when it decides to use them. The hook does not wait for that decision: if the event occurs and the filter matches, the action runs. Outside those cases it does nothing. If the action needs several steps, the easiest thing is to write them in a project script and have the hook call it."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Running the tests after every edit",
+      "parrafos": [
+        "A team that builds 2D games wants, every time the agent modifies a file, to check that the tests still pass. The configuration, simplified, is kept in .claude/settings.json:"
+      ],
+      "codigo": "\"hooks\": {\n  \"==PostToolUse==\": [\n    { \"matcher\": \"==Edit==\",\n      \"hooks\": [ { \"type\": \"command\", \"command\": \"==npm test==\" } ]\n    }\n  ]\n}",
+      "despues": [
+        "The event is PostToolUse, the edit already made. The filter limits it to the Edit tool. The action runs npm test. Every time the agent finishes using the Edit tool, the tests are run, even though it was not asked to. Modifications made by other tools are not covered by this filter.",
+        "There is a limit worth keeping in mind: the hook automates when the tests are run, but it does not decide whether they are well designed or whether they check what matters. For that you need a specification, and for the result to block a merge you need a policy connected to it."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "They do not come switched on",
+      "parrafos": [
+        "Hooks are not activated by default, and neither do they make any future action safe. The team has to define them and review their permissions. Their format and the available events may change, so consult the official documentation."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Choose the event first",
+      "texto": "Before writing the hook, decide which moment interests you: opening the session to load the state, before an edit to block a protected path, or afterwards to check the result. Then narrow it with the filter and write the action."
+    },
+    {
+      "titulo": "Check after every edit",
+      "texto": "The prompt asks the agent to run the formatter and the quick tests after every edit and to keep files and functions small. On its own it is an instruction; a hook with the right event and filter turns it into something that runs without depending on the agent's memory.",
+      "pieza": "P-039"
+    },
+    {
+      "titulo": "Block what must not change",
+      "texto": "To prevent editing of ratified tests or of the deployment configuration, use a hook before the tool that writes. The prompt warns that a script can get around that block, so add a pre-commit check.",
+      "pieza": "P-037"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0085",
+    "CAP-0167",
+    "CAP-0168",
+    "CAP-0170"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic (n.d.). *Hooks reference*.",
+      "url": "https://code.claude.com/docs/en/hooks",
+      "etiqueta": "code.claude.com"
+    }
+  ],
+  "libro": "Chapter 2, pages 36 and 37 (Spanish edition).",
+  "huella": "7fecf208603cb545"
+}

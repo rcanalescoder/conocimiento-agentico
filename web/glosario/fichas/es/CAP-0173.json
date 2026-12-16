@@ -1,0 +1,84 @@
+{
+  "id": "CAP-0173",
+  "definicion": "Cada llamada del agente al modelo arrastra todo lo que tiene cargado, y eso cuesta dinero y puede distraerlo. Conviene mantener breve el fichero CLAUDE.md y abrir en cada tarea solo los requisitos, pruebas y decisiones que esa tarea necesita.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué sobrar también cuesta",
+      "parrafos": [
+        "El contexto es todo el texto que el modelo recibe en una llamada: las instrucciones, la conversación y los ficheros que ha abierto. Un modelo no trata igual todo ese texto. En entradas largas puede no encontrar un dato según el lugar donde esté (Liu y otros, 2024), y un estudio sobre ficheros de instrucciones de repositorios concluye que pueden aportar poco, aumentar el coste o perjudicar algunas tareas (Gloaguen y otros, 2026). Esto no significa que el fichero de proyecto sobre; significa que cada línea tiene que justificar el sitio que ocupa.",
+        "La solución que se propone consiste en repartir el conocimiento. Los requisitos, las pruebas, los registros de decisiones de arquitectura (ADR), que recogen las opciones consideradas y la decisión tomada y las notas de cada cambio viven en ficheros del repositorio. CLAUDE.md funciona como índice al arrancar la sesión, y el agente abre solo lo que necesita."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Qué va dónde en el juego de los ladrillos",
+      "columnas": [
+        "Dónde",
+        "Qué contiene",
+        "Cuándo entra en el contexto"
+      ],
+      "filas": [
+        [
+          "CLAUDE.md breve",
+          "Reglas que el equipo revisa de verdad y un mapa de carpetas",
+          "Siempre, al arrancar"
+        ],
+        [
+          "Requisito, pruebas y ADR",
+          "FR-002 (el tope de 200 bolas), sus pruebas y la decisión sobre el orden de impactos",
+          "Cuando la tarea es la multibola"
+        ],
+        [
+          "Detalle de uso ocasional",
+          "Procedimientos que solo hacen falta de vez en cuando",
+          "En una skill o una especificación, cuando se necesiten"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Recortar sin quitar a ciegas",
+      "parrafos": [
+        "Un equipo nota que las sesiones sobre la multibola cuestan más de lo esperado. Antes de borrar nada, ejecuta la orden /context de Claude Code, que muestra qué pesa más en la sesión, y descubre que una parte grande son instrucciones del fichero de proyecto que solo importan al preparar la versión final.",
+        "Las traslada a una skill, que se carga cuando hace falta. Después retira una instrucción cuya utilidad no está clara y repite una tarea real del repositorio para ver si el resultado empeora. Si no empeora, la instrucción se queda fuera; si empeora, vuelve."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe cada regla con su acción, su motivo y sus límites",
+      "texto": "Cuando una regla del fichero de contexto parezca anticuada frente al código, que el agente señale la discrepancia y proponga cómo reconciliarla en lugar de elegir en silencio. Revisa de vez en cuando las reglas que ya no corresponden al proyecto.",
+      "pieza": "P-055"
+    },
+    {
+      "titulo": "Reparte las reglas por zonas",
+      "texto": "Deja en el fichero general solo lo que vale siempre y pon las reglas de una zona, como las de pruebas, en un fichero que entre únicamente al tocar esas rutas.",
+      "pieza": "P-111"
+    },
+    {
+      "titulo": "Pide una retro de lo que sobró",
+      "texto": "Al cerrar una tanda larga, que el agente diga qué parte del contexto no hizo falta y qué órdenes devolvieron más salida de la necesaria. Cuando explicar un cambio exige media pantalla de contexto, es una señal para dividir el encargo.",
+      "pieza": "P-092"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0134",
+    "CAP-0165",
+    "CAP-0188",
+    "CAP-0145"
+  ],
+  "fuentes": [
+    {
+      "texto": "Liu, N. F. y otros (2024). *Lost in the middle: How language models use long contexts*.",
+      "url": "https://aclanthology.org/2024.tacl-1.9/",
+      "etiqueta": "TACL 12"
+    },
+    {
+      "texto": "Gloaguen, T. y otros (2026). *Evaluating AGENTS.md: Are repository-level context files helpful for coding agents?*",
+      "url": "https://arxiv.org/abs/2602.11988",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Capítulo 9, página 201."
+}

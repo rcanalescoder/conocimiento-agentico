@@ -1,0 +1,56 @@
+{
+  "id": "CAP-0230",
+  "definicion": "CODEOWNERS is a GitHub file, usually kept in `.github/`, where review owners are assigned to each folder or file in the repository. On its own it does not oblige anyone to approve anything: it needs a branch rule that requires that review.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Who has to look at each part",
+      "parrafos": [
+        "Not all files carry the same risk. A ratified specification, a protected test or the CI workflow should change only with the approval of whoever is responsible for them. CODEOWNERS says who that person or team is. GitHub consults the owners defined on the target branch, so if the same request proposes changing the file, that change is approved by the owners listed now.",
+        "For it to be of use, the main branch must also be configured with a rule or ruleset that requires review by the owners, dismisses stale approvals and requires the CI checks to pass. The CI files, the validators and the policy are also protected, so that a candidate cannot neutralise the protection without anyone noticing. The agent's account must not be able to approve or skip those conditions."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The Arkanoid rules with two teams",
+      "parrafos": [
+        "In the game project, `/specs/`, `/cases/` and the teeth tests have the rules team as their owners. The constitution, `.claude/`, `.github/`, `scripts/` and the dependency and linter configuration files belong to the platform team."
+      ],
+      "codigo": "# .github/CODEOWNERS\n/specs/             @arkanoid/rules\n/tests/teeth/       @arkanoid/rules\n/.github/           @arkanoid/platform\n/.claude/           @arkanoid/platform",
+      "despues": [
+        "If the agent proposes a pull request that changes a specification, GitHub asks for the rules team's review and the branch does not allow merging without it. To test the configuration you need two accounts with the project's real permissions."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "In an individual project with no independent reviewer, document what the developer reviews and configure CI and branch protection. A skill gives instructions to the agent; a local hook can block an action, but it can also go unrun or be bypassed."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Protect what is ratified with review and not only with a prompt",
+      "texto": "Tell the agent that the ratified tests and constitution are not changed without your permission. To reinforce that rule, add CODEOWNERS and configure branch protection to require review by the owners, without giving the agent permissions to skip it.",
+      "pieza": "P-105"
+    },
+    {
+      "titulo": "Write down which paths require human review",
+      "texto": "State in the integration policy which paths need review by a person and which changes always stop the work, and have CI check it on the candidate commit.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Put the protection itself under an owner too",
+      "texto": "The CI files, the validators and CODEOWNERS itself must have owners, or a change could remove them without anyone seeing."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0122",
+    "CAP-0088",
+    "CAP-0081",
+    "CAP-0022"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 11, page 254, and appendix C, page 484 (Spanish edition).",
+  "huella": "0be709f28059bab2"
+}

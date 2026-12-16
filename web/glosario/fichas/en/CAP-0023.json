@@ -1,0 +1,62 @@
+{
+  "id": "CAP-0023",
+  "definicion": "An interface contract is the agreement that says what data two communicating parties exchange, what each one answers and what errors can occur. It is written before implementing so that both parties and their tests start from the same text.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What a contract defines",
+      "parrafos": [
+        "When two parts of a system talk to each other, an agreement is missing beyond the business rules. An interface contract records the operations on offer, the fields sent and their type, the possible responses and the errors. It is usually written in a format that a tool can process, such as OpenAPI for calls between programs or AsyncAPI for messages.",
+        "The party that offers the service is called the provider and the one that uses it, the consumer. With the contract written down, the consumer checks that it sends the agreed fields and can process the response, and the provider checks its implementation against the same examples. If the service does not exist yet, a simulated server can respond according to the contract."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The daily limit on a transfer",
+      "parrafos": [
+        "A transfer service offers the operation /transfers/limit. It receives the amount, what has already been transferred today and the daily limit, and returns whether the transfer is accepted and how much remains available. For a transfer of €500 with €1,000 already transferred that day, the contract says it is accepted and that €4,500 remain.",
+        "The ratified limit is 6,000. If it is agreed to lower it to 3,000, the contract changes too, and the input, the response and the tests of the consumers that were still using 6,000 have to be reviewed. Letting each call choose its own limit, on the other hand, would alter the business rule, not just the format.",
+        "A response can match the schema and still break the limit: that is why the contract defines the shape and contract tests also check that the real provider responds with what the consumer needs."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "A contract is not enough on its own",
+      "parrafos": [
+        "Schema validation detects a missing field or a wrong type, but not that the calculation is correct. And a simulated server can keep responding correctly even though the real provider has changed. That is what contract tests are for and, for the whole flow with the other systems, integration tests."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Agree the contract before implementing",
+      "texto": "If the change exposes or consumes a service, first describe operations, fields, responses and errors, and ask the agent to implement from that text. Include what happens when the service is unavailable.",
+      "pieza": "P-034",
+      "aparte": "The prompt deals with a service failure: it asks to define the agreed response, add a circuit breaker (an automatic pause after several errors in a row) with a timeout and retry, and log each time it is triggered. Defining the operations, the fields and the contract format has to be requested separately."
+    },
+    {
+      "titulo": "Write the conditions of each operation",
+      "texto": "For functions that cannot be allowed to fail, ask for what must hold before calling them and what must hold when they finish to be written down, for an incorrect implementation that meets those conditions to be looked for, and for none of them to be weakened just to make the code pass.",
+      "pieza": "P-030"
+    },
+    {
+      "titulo": "Review the contracts when a rule changes",
+      "texto": "When a value that appears in the contract is ratified, such as a limit, look for which inputs, responses and consumer tests depend on it before treating the change as closed."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0025",
+    "CAP-0223",
+    "CAP-0222",
+    "CAP-0224"
+  ],
+  "fuentes": [
+    {
+      "texto": "Fielding, R., Nottingham, M. and Reschke, J. (Eds.). (2022). *HTTP semantics* (RFC 9110). RFC Editor.",
+      "url": "https://doi.org/10.17487/RFC9110",
+      "etiqueta": "doi.org"
+    }
+  ],
+  "libro": "Chapters 3 and 4, pages 53 and 99 (Spanish edition).",
+  "huella": "fade13e98465a90a"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0318",
+  "definicion": "Descripción de qué se puede escribir en un modelo: qué tipos de elemento admite (clases, atributos, asociaciones, estados) y cuáles no. Se llama metamodelo, y lo que no cabe en él, el generador no lo puede producir.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "El modelo del juego dice qué hay; el metamodelo, qué se puede decir",
+      "parrafos": [
+        "El modelo del juego de romper ladrillos dice que existen la pala, la bola y el ladrillo, y que una partida pasa por varios estados. Por encima está el metamodelo, que dice que un modelo puede tener clases, atributos, asociaciones y estados. Con eso, el generador puede escribir la estructura del juego y el cambio de un estado a otro.",
+        "Los diagramas de clases y estados, por sí solos, no describen cómo se calcula la multibola. Para generar esa operación haría falta expresarla también en una notación que el generador pudiera procesar, como un lenguaje de acciones. Si no está descrita, habrá que completar y probar esa parte por separado; lo mismo ocurre con el rebote o con el dibujo del ladrillo."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Quién lo define y por qué importa",
+      "parrafos": [
+        "Al adoptar un enfoque dirigido por modelos hay que decidir quién define el metamodelo, cómo se realizan las transformaciones y quién tiene autoridad sobre la salida. Si el metamodelo es estrecho, el modelo no podrá expresar una restricción y quien lo use acabará dejándola en un comentario, donde nadie la comprueba. Por eso conviene que el generador avise cuando algo no se puede expresar en lugar de ignorarlo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pregunta qué admite el modelo antes de modelar",
+      "texto": "Pide al agente que te diga qué parte de la funcionalidad cabe en el modelo y qué parte es comportamiento que se programa aparte.",
+      "pieza": "P-131"
+    },
+    {
+      "titulo": "Valida el modelo antes de generar",
+      "texto": "Si el generador usa restricciones por propiedad (decoradores, en algunas herramientas), la petición pide corregir los errores y avisarte cuando una restricción no se puede expresar, en vez de dejarla como comentario.",
+      "pieza": "P-132"
+    },
+    {
+      "titulo": "Señala los huecos que deja el generador",
+      "texto": "Apunta qué operaciones salen vacías y a quién le toca completarlas. Esas operaciones son las que necesitan pruebas propias."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0308",
+    "CAP-0328",
+    "CAP-0317",
+    "CAP-0329"
+  ],
+  "fuentes": [
+    {
+      "texto": "OMG (Object Management Group) (2014). *MDA guide revision 2.0*.",
+      "url": "https://www.omg.org/mda/",
+      "etiqueta": "OMG"
+    }
+  ],
+  "libro": "Capítulo 5, página 128."
+}

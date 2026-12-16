@@ -1,0 +1,141 @@
+{
+  "id": "CAP-0283",
+  "definicion": "Los dieciséis elementos del ciclo con agentes van del E-01, el punto de partida, al E-16, el aprendizaje. Numerarlos permite repasar un proyecto elemento por elemento y ver cuáles tienen alguna pieza que se ocupe de ellos y cuáles quedan sin atender.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "Los dieciséis elementos",
+      "columnas": [
+        "Nº",
+        "Elemento",
+        "Qué se decide o se deja escrito"
+      ],
+      "filas": [
+        [
+          "E-01",
+          "Punto de partida",
+          "Si se trabaja desde cero o sobre un código que existe y no se especificó"
+        ],
+        [
+          "E-02",
+          "Necesidad y origen",
+          "Quién pidió qué, cuándo y con qué palabras"
+        ],
+        [
+          "E-03",
+          "Interpretación y ratificación",
+          "Qué significa la petición, aceptado por una persona para una versión concreta"
+        ],
+        [
+          "E-04",
+          "Especificación",
+          "Requisitos, criterios, ejemplos y contratos, versionados"
+        ],
+        [
+          "E-05",
+          "Requisitos no funcionales y cumplimiento",
+          "Rendimiento, seguridad, accesibilidad y normas que cumplir"
+        ],
+        [
+          "E-06",
+          "Diseño y decisiones de arquitectura",
+          "Decisiones con su motivo, y la interfaz"
+        ],
+        [
+          "E-07",
+          "Contexto y continuidad",
+          "Lo que recibe el agente al empezar y dónde se quedó el trabajo"
+        ],
+        [
+          "E-08",
+          "Plan y tareas",
+          "Tareas pequeñas, con los requisitos que cubren y su comprobación"
+        ],
+        [
+          "E-09",
+          "Alcance, permisos y seguridad",
+          "Qué puede hacer el agente sin preguntar y cuándo debe parar"
+        ],
+        [
+          "E-10",
+          "Construcción",
+          "El agente escribe, ejecuta y corrige"
+        ],
+        [
+          "E-11",
+          "Revisión",
+          "Lectura con criterio por una persona o por otro agente"
+        ],
+        [
+          "E-12",
+          "Verificación",
+          "Pruebas, propiedades, contratos, reglas de arquitectura y análisis de seguridad"
+        ],
+        [
+          "E-13",
+          "Integración",
+          "Si el cambio entra en la versión común"
+        ],
+        [
+          "E-14",
+          "Entrega y despliegue",
+          "Qué se publica y cómo volver a la versión anterior"
+        ],
+        [
+          "E-15",
+          "Operación y uso real",
+          "Incidencias, métricas y peticiones de soporte"
+        ],
+        [
+          "E-16",
+          "Aprendizaje",
+          "Lo que cada fallo deja en las reglas, pruebas o hooks del proyecto"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Repasar un proyecto con la lista",
+      "parrafos": [
+        "Un equipo que trabaja con Claude Code recorre la lista y anota, para cada elemento, qué pieza lo cubre. El contexto y la continuidad (E-07) los cubren el fichero CLAUDE.md, el relevo entre sesiones y los hooks de sesión; la integración (E-13), la integración continua, la protección de la rama y el fichero CODEOWNERS (que dice quién responde de cada parte; la protección de la rama puede exigir su revisión); la operación y el uso real (E-15), ninguna pieza, porque nadie recoge lo que ocurre con el programa en marcha.",
+        "Esa última fila es la información útil. Un elemento sin pieza no significa que esté mal, pero sí que el agente no tiene nada que lo oriente ahí y que depende de que alguien lo haga a mano."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "La relación de cada elemento con las especificaciones varía. Unos las crean o comprueban que se cumplen, otros las usan como entrada o referencia y otros preparan el trabajo del agente o publican el programa sin decidir lo que debe hacer el juego."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Recorre tu proyecto con la lista y anota qué cubre cada elemento",
+      "texto": "Para cada elemento escribe qué lo cubre: una skill, un fichero, la integración continua, un permiso. Los huecos son los elementos donde hoy depende de la memoria de alguien. No hace falta cubrirlos todos a la vez: empieza por los que ya te han dado problemas."
+    },
+    {
+      "titulo": "Deja el contexto y el estado en ficheros del repositorio",
+      "texto": "Un agente no recuerda la sesión anterior y solo sabe lo que el proyecto le entrega al empezar. Al volver, que empiece por leer el estado y la tarea activa; si tiene que parar a medias, que deje escrito qué se decidió, qué queda y las trampas conocidas.",
+      "pieza": "P-019"
+    },
+    {
+      "titulo": "Registra cada petición con su origen desde el primer día",
+      "texto": "Si aún no tienes nada para E-02, empieza por apuntar quién pide cada cambio y con qué palabras. Es lo más barato de las dieciséis y es lo que luego permite comprobar si lo construido responde a la petición.",
+      "pieza": "S-registrar-intencion"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0280",
+    "CAP-0288",
+    "CAP-0295",
+    "CAP-0299"
+  ],
+  "fuentes": [
+    {
+      "texto": "Raja SP. (2025, 31 de julio). *AI-driven development life cycle: Reimagining software engineering*. AWS DevOps Blog.",
+      "url": "https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/",
+      "etiqueta": "aws.amazon.com"
+    }
+  ],
+  "libro": "Apéndice C, página 491 (los elementos se describen en el capítulo 5)."
+}

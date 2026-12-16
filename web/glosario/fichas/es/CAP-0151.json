@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0151",
+  "definicion": "Si el agente necesita herramientas externas conectadas mediante MCP (un protocolo para que el agente use servicios como el de GitHub), conviene conectarlas al empezar la sesión, no a mitad de una tarea, y usarlas solo para consultar. Añadir una herramienta a medio trabajo puede obligar a procesar de nuevo el contexto, que cuesta tiempo y dinero.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué importa el momento",
+      "parrafos": [
+        "El proveedor del modelo cobra más barata la parte del texto que se repite igual de una llamada a la siguiente. A esa parte inicial se le llama prefijo y se guarda en una caché. Si algo cambia dentro del prefijo, lo que viene detrás deja de aprovecharse y hay que procesarlo entero otra vez.",
+        "Conectar o desconectar un servidor MCP cuyas herramientas se cargan por completo en el prefijo es una de esas modificaciones. Con la carga diferida, que Claude Code usa por defecto en los modelos que la admiten, el agente recibe la definición de cada herramienta solo cuando la necesita y el prefijo no cambia. No conviene dar eso por hecho para cualquier modelo o versión, por lo que lo más seguro es hacer las conexiones antes de empezar."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Consultar incidencias de GitHub",
+      "parrafos": [
+        "Al empezar el trabajo con un proyecto, el equipo quiere que el agente pueda consultar las incidencias abiertas en GitHub. Prepara la conexión desde la terminal antes de abrir la tarea, dentro de la sesión revisa con /mcp que el servidor aparece conectado y completa la autenticación. Además anota en las instrucciones que esa herramienta se usa solo para leer.",
+        "Más tarde, a mitad de una tarea, el agente comenta que le vendría bien otro servidor. En lugar de conectarlo en ese momento, lo apunta en el fichero de relevo y lo propone al cerrar la tarea, antes de empezar la siguiente. En el ejercicio de referencia, la vuelta de revisión ni siquiera lo necesitó: la lista mostró solo conectores de la cuenta y no se añadió nada."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Instrucción y permiso",
+      "parrafos": [
+        "Decir que una herramienta solo se usa para leer es una instrucción para el agente. Para impedir las operaciones de escritura hay que limitar también los permisos con los que se conecta el servidor."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Decide las conexiones antes de abrir la tarea",
+      "texto": "Haz una lista de las fuentes externas que el trabajo puede necesitar y conéctalas al empezar la sesión. Si no hace falta ninguna, no conectes nada."
+    },
+    {
+      "titulo": "Aplaza los cambios al cierre de la tarea",
+      "texto": "Pide al agente que no te solicite otro modelo o un servidor nuevo a mitad de una tarea, salvo que esté bloqueado, y que lo apunte en el relevo para proponértelo al terminarla.",
+      "pieza": "P-091"
+    },
+    {
+      "titulo": "Revisa lo que conectas",
+      "texto": "Antes de conectar un servidor MCP de terceros, pide que te enseñen su contenido y los permisos que usa, y revísalo con el mismo cuidado que un cambio en la integración continua.",
+      "pieza": "P-059"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0198",
+    "CAP-0260",
+    "CAP-0133",
+    "CAP-0152"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic (s. f.). *Prompt caching*.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "etiqueta": "platform.claude.com"
+    }
+  ],
+  "libro": "Capítulo 10, página 243."
+}

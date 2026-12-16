@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0010",
+  "definicion": "A demonstration means showing the working program to the person who asked for it as soon as it exists, even if it is unpolished. What is learned from seeing it goes back into the story as a new or corrected criterion, ratified and versioned like the rest.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What a demonstration checks",
+      "parrafos": [
+        "Automated tests confirm that the code meets the acceptance criteria, that is, the conditions agreed for accepting a story. A demonstration answers a different question: whether those criteria were the right ones. A program can pass all its tests and still not be what the person needed.",
+        "With an agent, a working version can exist within hours, so there is no reason to wait for the work cycle to end (in Scrum, a period of a few weeks that finishes with a demonstration). Several can be held in a week. The order does not change: talk, agree the criteria, build, show and talk again."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Multiball as the player sees it",
+      "parrafos": [
+        "In the brick-breaking game, the story says that breaking an x3 brick triples the balls, up to a maximum of 200. The agent implements it and the tests pass. What no test knows is whether seeing so many balls at once feels exciting or overwhelming, and only the player can say that.",
+        "Suppose the version is shown to that person and they say that, with many balls, they lose sight of the paddle. That remark is not fixed by changing the code on your own: it is written into the story as a new criterion, ratified and saved with its version number. In the next round the agent reads the corrected story and works from it.",
+        "This way the specification also records what was learned from showing the game, and not only what was thought of before building it."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Ideas that come up in the demonstration",
+      "parrafos": [
+        "It is normal for someone to suggest additions when they see the program, or for the team or the agent to think of some. Until there is an accepted need, they are noted as candidate stories and taken to the next conversation, where the person who will use the program decides."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Show the version as soon as it works",
+      "texto": "Do not wait for the end of the cycle or for it to be polished. A minimal version that can be tried already shows whether the agreed criteria were the right ones, and lets you correct before more work piles up on top."
+    },
+    {
+      "titulo": "Write what comes out of the demonstration as a change",
+      "texto": "Note each observation as a new or corrected criterion of the story, with its reason, and ratify it before asking the agent for anything. If it is only fixed in the code, the next session forgets it.",
+      "pieza": "P-027"
+    },
+    {
+      "titulo": "Ask the agent to note its ideas without building them",
+      "texto": "Add to the project instructions a rule instructing it not to implement unauthorised behaviour and asks it to leave its ideas as proposals. It is an instruction, not a block: the agent may not follow it, so check in the review that it has not added anything on its own."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0001",
+    "CAP-0090",
+    "CAP-0089",
+    "CAP-0094"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 3, pages 71 and 72 (Spanish edition).",
+  "huella": "acf3320b5bb862cc"
+}

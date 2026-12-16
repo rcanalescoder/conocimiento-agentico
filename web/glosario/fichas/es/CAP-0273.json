@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0273",
+  "definicion": "claude -p es la forma de invocar Claude Code sin una sesión interactiva: se le pasa una petición, trabaja y devuelve su resultado. Con ella, un programa o un guion (el orquestador) define los pasos y las pausas del trabajo en lugar de una persona escribiendo en la conversación.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué cambia al sacar al agente de la conversación",
+      "parrafos": [
+        "En una sesión normal, la persona escribe, lee la respuesta y decide qué hacer a continuación. Con una invocación no interactiva, esa secuencia la fija el orquestador, que es el programa que coordina las fases: cuántas veces se llama al agente, con qué petición, en qué momento se detiene para pedir una aprobación y qué se hace con el resultado.",
+        "Como nadie vigila cada turno, conviene poner límites. Con claude -p --max-turns N --max-budget-usd X se acota el número de turnos y el presupuesto. Este último es una estimación del coste de API, distinta de la cuota semanal que muestra /usage. Cuando se alcanza un límite, hay que revisar qué se ha completado y qué falta respecto del encargo."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un guion con una pausa para aprobar",
+      "parrafos": [
+        "Para añadir la multibola al juego de los ladrillos, un guion lanza primero una invocación que redacta los casos límite y se detiene. Una persona los lee y ratifica la regla de que se triplican las bolas sin pasar de 200. Solo entonces el guion lanza la segunda invocación, la que implementa, con un tope de turnos y de presupuesto.",
+        "Al terminar, no basta con lo que el agente cuente de sí mismo. El resultado y el presupuesto gastado se declaran por separado, y las pruebas las ejecuta el programa y no el agente. La pausa entre las dos invocaciones es lo que mantiene una persona entre la regla y el código."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "El orquestador no es un juez",
+      "parrafos": [
+        "En un estudio con un flujo de puertas por artefacto, el orquestador, que era un agente, juzgaba sus propias comprobaciones: detectó cambios no declarados en una parte de los bloques de trabajo y solo detuvo el trabajo en algunos de esos casos. Si el orquestador es un guion y las comprobaciones son órdenes que ejecuta un programa, el agente no puede dar por buena su propia revisión."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Parte el encargo en unidades antes de automatizarlo",
+      "texto": "Pide que una tarea larga se divida en unidades pequeñas, cada una con lo que se verá, los requisitos que cubre, los ficheros que toca y cómo se comprueba. Cada unidad será una invocación del guion, con su propio límite.",
+      "pieza": "P-024"
+    },
+    {
+      "titulo": "Estima el gasto antes de lanzar una tanda",
+      "texto": "Pide una estimación de llamadas y subagentes y compárala con lo que marque /usage. La petición da una orientación, no la cuota exacta, y espera tu visto bueno antes de empezar.",
+      "pieza": "P-088"
+    },
+    {
+      "titulo": "Haz que las comprobaciones den el mismo veredicto cada vez",
+      "texto": "Fija las versiones del entorno y la semilla de lo aleatorio, y marca como inestable la prueba que da resultados distintos sobre el mismo commit. Esto ayuda a repetir las comprobaciones, aunque no elimina por sí solo todas las causas de variación.",
+      "pieza": "P-075"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0209",
+    "CAP-0231",
+    "CAP-0217",
+    "CAP-0251"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10, página 239."
+}

@@ -1,0 +1,73 @@
+{
+  "id": "CAP-0051",
+  "definicion": "An application that shows a project with its requirements, decisions, changes and tests must flag, with an explanation, links that point to something that does not exist, duplicate identifiers and incompatible relationships. These are structural errors, and a program can detect them without judging the content.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Structure first, content afterwards",
+      "parrafos": [
+        "In a project with many linked pieces (a requirement, the design decision that explains it, the change that implements it, the tests and their result) it is easy for some connection to break. The requirement on the application that organises that path is that such failures are visible, with an explanation of what is happening, and that they do not vanish silently or leave an empty screen.",
+        "These failures concern form. Whether a link points to an identifier that does not exist can be checked without understanding anything about the business. Deciding whether the requirement is well worded or the decision is a good one still needs a person, and it is better for them to review that once the structure is clean."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "columnas": [
+        "Error",
+        "What happens",
+        "What the screen must show"
+      ],
+      "filas": [
+        [
+          "Missing target",
+          "A link points to an identifier that is not in the project",
+          "Which element contains the link and which identifier cannot be found"
+        ],
+        [
+          "Duplicate identifier",
+          "Two different elements use the same identifier",
+          "Both elements and where they are"
+        ],
+        [
+          "Incompatible relationship",
+          "Two elements are related in a way that their types or states do not allow",
+          "Which relationship it is and why it does not fit"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Walking through a requirement of the game",
+      "parrafos": [
+        "The person opens the requirement for score reproducibility and follows the path to the decision that sets the order of impacts, the change that applied it and the tests with their result. If the link to the decision record points to a number that does not exist because it was renumbered, the screen marks it and says which link fails, instead of showing the gap as if there were nothing there.",
+        "If two different requirements have both been called FR-003 when merging two branches, the application flags it before anyone accepts a traceability that mixes two rules. And if a task declares that it covers a requirement unrelated to the change, the application can flag it so that a person reviews whether the relationship is correct."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Validate the form before reviewing the substance",
+      "texto": "If you use OpenSpec, ask it to run strict validation and fix the structural errors before asking you for the review, and to tell you which content decisions are left for you.",
+      "pieza": "P-118"
+    },
+    {
+      "titulo": "Ask for a cross-check without changes",
+      "texto": "Have the specification, the plan and the tasks reviewed without touching any file, and have it say which requirement has no task, which task answers to no requirement and which term is used with two meanings.",
+      "pieza": "P-103"
+    },
+    {
+      "titulo": "Link each change to its decisions",
+      "texto": "If a change depends on another proposal or on an architecture decision, have it linked from the proposal and have the agent warn if either has changed since it was written.",
+      "pieza": "P-122"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0271",
+    "CAP-0056",
+    "CAP-0013",
+    "CAP-0070"
+  ],
+  "fuentes": [],
+  "libro": "Appendix B, page 426 (Spanish edition).",
+  "huella": "c24cc239de654058"
+}

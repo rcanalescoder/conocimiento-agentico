@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0142",
+  "definicion": "Varios agentes trabajan a la vez y cada uno con un papel distinto, por ejemplo uno que analiza, otro que implementa y otro que revisa. Un orquestador los coordina y el reparto queda anotado para saber quién hizo cada cosa.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué repartir papeles",
+      "parrafos": [
+        "Un solo agente que lo hace todo escribe el código, escribe las pruebas y luego opina sobre si el resultado está bien, con lo cual acaba revisando su propio trabajo desde el mismo punto de vista con el que lo hizo. Repartir papeles pone a cada agente con un contexto limpio y una tarea acotada: el que analiza no necesita el código, y el que revisa no necesita haber visto cómo se escribió.",
+        "El reparto tiene un coste. Los agentes tienen que pasarse información, y cada traspaso puede perder detalle. Por eso compensa sobre todo cuando las piezas no dependen unas de otras, o cuando el papel exige independencia, como el de quien revisa. Y conviene decidir y dejar escrito quién propone, quién decide y qué modelo se usa en cada papel, porque de eso depende saber después quién hizo qué y con qué contexto."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una reserva con tres papeles",
+      "parrafos": [
+        "En una aplicación de reservas de pistas de pádel quieres que no se pueda reservar la misma pista a la misma hora dos veces. Un agente analista lee las reglas y escribe una lista de casos, entre ellos dos reservas casi simultáneas y una reserva que termina justo cuando empieza otra. Un agente implementador, que solo recibe esa lista y el código afectado, cambia el módulo de reservas. Un tercero, de solo lectura y con contexto limpio, revisa el cambio frente a las reglas y deja una lista con fichero, línea y motivo de cada hallazgo, sin corregir nada.",
+        "El orquestador reparte los encargos y recoge los resultados. Las pruebas se ejecutan sobre el commit, y quien revisa también examina los hallazgos antes de decidir si acepta el cambio. Al terminar queda anotado qué modelo y qué agente intervino en cada paso."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Cuándo no repartir",
+      "parrafos": [
+        "Dos agentes que trabajan sobre los mismos datos, por ejemplo uno en la comisión de una operación y otro en su límite diario, tendrían que pasarse información continuamente. En ese caso suele salir mejor un solo agente, o repartir por módulos que no se toquen."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Empieza por un revisor aparte",
+      "texto": "El papel que más se beneficia de la independencia es el del revisor. Pídele que no arregle nada y que entregue una lista con fichero, línea y motivo, indicando cuáles de sus hallazgos habría detectado la integración continua y cuáles no.",
+      "pieza": "P-064"
+    },
+    {
+      "titulo": "Lanza agentes solo cuando compense",
+      "texto": "Antes de crear un agente auxiliar, pide que te diga para qué lo necesita y si podría hacerlo en la misma sesión gastando menos. Los que solo exploran no editan, y la petición limita cuántos pueden correr a la vez sin consultarte.",
+      "pieza": "P-085"
+    },
+    {
+      "titulo": "Comprueba que el agente auxiliar aporta algo",
+      "texto": "Antes de dejar fijo un papel, prueba entre cinco y diez tareas reales con él y sin él, y compara resultado, tiempo y consumo. La petición pide repetir cada una dos veces, por lo que supone un coste que conviene tener en cuenta.",
+      "pieza": "P-086"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0141",
+    "CAP-0139",
+    "CAP-0192",
+    "CAP-0156"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 5, página 137."
+}

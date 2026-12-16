@@ -1,0 +1,84 @@
+{
+  "id": "CAP-0279",
+  "definicion": "CIM, PIM y PSM son tres modelos del mismo sistema que añaden decisiones tecnológicas poco a poco: el primero describe lo que hace sin mencionar tecnología, el segundo diseña sin elegir plataforma y el tercero concreta el diseño para una tecnología.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "El problema que resuelven",
+      "parrafos": [
+        "Supón que el mismo juego tiene que existir en el navegador y como programa de escritorio. Las reglas del juego son las mismas, y lo que cambia es cómo se dibuja, cómo se leen los controles y dónde se guardan los datos. Si todo está mezclado en un único código, cada versión repite el trabajo y las reglas pueden acabar distintas. La arquitectura dirigida por modelos (MDA, de las siglas en inglés), propuesta por el grupo OMG, separa lo que es del juego de lo que es de cada plataforma en tres niveles."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Los tres niveles en el juego de romper ladrillos",
+      "columnas": [
+        "",
+        "Qué contiene",
+        "Ejemplo"
+      ],
+      "filas": [
+        [
+          "CIM (modelo independiente de la computación)",
+          "Lo que se espera del sistema, con el vocabulario de quien lo usa y sin tecnología",
+          "La bola rebota en paredes y pala; al tocar el ladrillo especial cada bola se convierte en tres, sin pasar de 200; con la pausa, al volver todo sigue donde estaba"
+        ],
+        [
+          "PIM (modelo independiente de la plataforma)",
+          "Decisiones de diseño que no obligan a elegir lenguaje ni dispositivo",
+          "Clases Partida, Nivel, Pala, Bola y Ladrillo, un diagrama de estados (jugando y en pausa) y la operación multibola: el triple de las bolas activas, sin pasar de 200"
+        ],
+        [
+          "PSM (modelo específico de la plataforma)",
+          "El PIM concretado para una tecnología",
+          "En el navegador, clases de JavaScript, tablero en Canvas y la barra espaciadora como pausa; en escritorio, C# o Java, otra biblioteca gráfica y un fichero para la mejor puntuación"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Del PIM a dos plataformas",
+      "parrafos": [
+        "Con el PIM terminado, cada plataforma tiene su PSM. Pala, Bola, Ladrillo y la regla de la multibola llegan iguales a los dos, porque salen del mismo PIM. Cambia la forma de dibujar, de leer los controles y de guardar los datos, y para ninguno de esos cambios hace falta tocar las reglas del juego.",
+        "Se puede pasar de un nivel al siguiente a mano o con reglas de transformación (por ejemplo, que cada clase del PIM pase a ser una clase de JavaScript con los mismos atributos). Del PSM al código se suele llegar con plantillas, que son textos con huecos que un generador rellena. Si alguien cambia a mano el tope de 200 bolas por 100 en el JavaScript, la herramienta que lea ese código no puede saber si ha cambiado la regla del juego, que está en el PIM y llega también a escritorio, o si es un ajuste solo del navegador."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "De los diagramas de clases y de estados un generador puede escribir la estructura del juego, pero la regla de la multibola no sale de esos dibujos: hay que escribirla aparte, como operación del modelo, y comprobar que llega al código. Donde las reglas de negocio son estables y repetibles, como en una tabla de tarifas, generar el código de forma determinista sí puede ahorrar errores y discusiones."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe primero las reglas con palabras de quien conoce el producto",
+      "texto": "Antes de elegir tecnología, anota las reglas tal como las cuenta quien lo conoce y reúne un pequeño glosario con los términos (pala, bola, ladrillo, nivel, vida, multibola) para que todos los usen con el mismo significado.",
+      "pieza": "P-021"
+    },
+    {
+      "titulo": "Separa lo que cabe en el modelo de lo que hay que escribir aparte",
+      "texto": "Pide al agente que te diga qué parte de la funcionalidad cabe en el modelo, como los datos y sus restricciones, y cuál es comportamiento que habrá que escribir y probar por separado, como un cálculo con sus límites o el orden de aplicación de las reglas.",
+      "pieza": "P-131"
+    },
+    {
+      "titulo": "Si generas código desde un modelo, no lo edites a mano",
+      "texto": "Los cambios van al modelo o al generador y se vuelve a generar, así la regla vive en un solo sitio. Esto solo se aplica si tu proyecto genera ficheros desde un modelo.",
+      "pieza": "P-133"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0308",
+    "CAP-0300",
+    "CAP-0305",
+    "CAP-0285"
+  ],
+  "fuentes": [
+    {
+      "texto": "OMG (Object Management Group). (2014). *MDA guide revision 2.0*.",
+      "url": "https://www.omg.org/mda/",
+      "etiqueta": "omg.org"
+    }
+  ],
+  "libro": "Capítulo 5, página 125."
+}

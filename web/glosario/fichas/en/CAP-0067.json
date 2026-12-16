@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0067",
+  "definicion": "Tests that are repeated on every change with the checks we have already accepted, to warn straight away if something that used to work has stopped working.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What they watch over",
+      "parrafos": [
+        "A regression is a failure in something that worked before a change. It appears because touching one part of the program can affect another that nobody looked at. Regression tests do not look for new behaviour: they repeat paths and checks that had already been accepted, and they run automatically in continuous integration every time someone proposes a change. That way the team finds out within minutes what a new version has broken.",
+        "So that the effort of checking what is already built does not grow with every feature, it is worth automating them and running them on every integration. Their cost is uneven: people often talk about a pyramid, with many unit tests, which are fast and cheap, at the base, fewer integration tests in the middle and a few end-to-end tests, which are slow and more fragile, at the top."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A brick that scores twice",
+      "parrafos": [
+        "One of the rules of the brick-breaking game says that each destroyed brick scores only once. There is a test that has checked this for some time. When multiball is added, the agent changes how impacts are resolved and, without realising it, if two balls hit the same brick in the same frame, the score is added twice.",
+        "Nobody has asked to touch the scoring and nothing in the change mentions it. If the test includes the case of two impacts in the same frame, it will fail when run with the rest of the test suite. With continuous integration configured and the branch protected so that it requires its result, the change cannot be merged until the failure is fixed."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "A regression is not the same as drift, the distance that can grow between what is written and what the program does without any test failing. Regression tests only warn about what their checks manage to observe."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Automate the test suite and run it on every integration",
+      "texto": "Ask for a single command that runs all the tests and set it up in continuous integration. The proposed prompt does more: it also watches that tests do not disappear and that approved ones do not change.",
+      "pieza": "P-043"
+    },
+    {
+      "titulo": "Do not change the expected value to make it pass",
+      "texto": "When an old test fails, first decide whether the code has broken or whether the rule has really changed. Ask the agent to stop and show you what it wants to modify before touching approved tests, and protect those tests in the repository if you want the request not to be skippable.",
+      "pieza": "P-105"
+    },
+    {
+      "titulo": "Add to the test suite what you discover by exploring",
+      "texto": "When an exploration session finds a bug that matters, turn the path into a test that is repeated. That way, if the same path produces the failure again, the test can detect it when it runs."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0054",
+    "CAP-0113",
+    "CAP-0116"
+  ],
+  "fuentes": [
+    {
+      "texto": "Cohn, M. (2009). *Succeeding with agile: Software development using Scrum*. Addison-Wesley."
+    },
+    {
+      "texto": "Crispin, L. and Gregory, J. (2009). *Agile testing: A practical guide for testers and agile teams*. Addison-Wesley."
+    }
+  ],
+  "libro": "Chapter 1, page 24; chapter 4, pages 88 and 90; chapter 19, page 344 (Spanish edition).",
+  "huella": "180ce38a717fcf39"
+}

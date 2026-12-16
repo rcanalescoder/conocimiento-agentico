@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0265",
+  "definicion": "A mock server is a stand-in for a service that returns expected responses without implementing the real system's logic. It is started from the service's contract and lets you develop the client when the real service does not yet exist, is not available or should not be touched.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Where it comes from and what it is for",
+      "parrafos": [
+        "When a service's contract is written, for example with OpenAPI, which describes its routes, the fields it receives and the responses it returns, you can start a server from it that answers what the contract provides for. The team that consumes the service can already check that it sends the agreed fields and that it processes a valid response, and the team that implements the service can compare its work against the same examples.",
+        "That server has a clear limit. It answers what the contract says, not what the real service does, so it may keep answering correctly even though the provider has changed. For that reason it does not replace a contract test, which sends the agreed examples to the real provider, or an integration test that runs through the complete flow."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The daily limit of a transfer",
+      "parrafos": [
+        "A bank's transfer service has an operation that checks whether an amount fits within the daily limit: it receives the amount, what has already been transferred today and the limit, and returns whether it is accepted and how much remains available. The service is not deployed yet, but the contract has already been agreed.",
+        "The customer app's team starts a mock server with that contract. When the app sends a transfer of €500 with €1,000 already transferred, the mock returns that it is accepted and that €4,500 remains available, with a limit of €6,000. The app moves forward without waiting for the real service. When that exists, the contract tests will show whether it really responds as the mock promised."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "The contract should also say what fails",
+      "parrafos": [
+        "The contract should include the response the consumer receives if an operation is out of service. With that response, the app can warn the user and keep the other functions running, and the mock can reproduce that case."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Define what the service responds when it fails",
+      "texto": "If your system calls another service, ask for the contract to state what response is given when it fails. The prompt also asks for a circuit breaker with a timeout and retry and for each activation to be logged. The response defined in the contract helps to prepare the mock server's failure case.",
+      "pieza": "P-034"
+    },
+    {
+      "titulo": "Keep the contract as an agreement before implementing",
+      "texto": "If you agree to change a value in the contract, such as lowering the limit from €6,000 to €3,000, the mock must change with it and the consumers must review their tests. Ask the agent not to weaken a clause of the contract to make the code pass.",
+      "pieza": "P-030"
+    },
+    {
+      "titulo": "Decide the boundary before splitting off the service",
+      "texto": "By default, the prompt proposes a modular monolith and only suggests a separate service, with a recorded architecture decision, if there is another team, another delivery pace or a need to scale. If the system consumes a separate service, a mock server can help to develop the client.",
+      "pieza": "P-033"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0223",
+    "CAP-0224",
+    "CAP-0222",
+    "CAP-0017"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 4, pages 100 and 101 (Spanish edition).",
+  "huella": "e9c7c0aa2db0fc0b"
+}

@@ -1,0 +1,61 @@
+{
+  "id": "CAP-0231",
+  "definicion": "Spec Kit can chain its steps into a flow launched with a single command, specify workflow run speckit. The flow writes the specification, the plan, the tasks and the code in sequence, and stops twice so that a person can approve or reject the document that has just come out.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it does and where it stops",
+      "parrafos": [
+        "In Spec Kit's normal walkthrough you type each command yourself (specify, plan, split into tasks, implement) and decide at each step whether to carry on. The automatic flow goes through those same steps one after another, without you having to type them. So that the agent does not move forward on a document that nobody has read, it stops when the specification (spec.md) is finished and when the plan (plan.md) is finished, and waits for a person to approve or reject it.",
+        "After the second stop, the flow carries on to the end without asking again. If the plan is approved in a hurry, the task list and the code no longer go through a human pause. It is worth knowing this before launching it on a delicate change."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Multiball, with a stop halfway",
+      "parrafos": [
+        "In the brick-breaking game we want a brick that triples the active balls without going over 200. We launch the flow with that prompt. Claude writes spec.md, and the flow stops to ask whether we approve the specification. During the work a question arises: what happens when three times the current balls exceeds the cap. We answer that balls are only created until 200 is reached, and that answer is written into spec.md before continuing. When we approve, the flow prepares the plan and stops again.",
+        "If a step fails halfway, there is no need to start over. Spec Kit records in the .specify/workflows/runs/ folder which steps of that run have finished, with an identifier for each run, and the command specify workflow resume picks up from the pending step."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "A stop is not a protection",
+      "parrafos": [
+        "The pause depends on the flow being configured that way and on whoever approves actually reading the document. Nothing in it prevents a text that contradicts an earlier rule from being approved, or the final code from failing to meet what was approved. The tests and the checks configured in continuous integration can detect some breaches, but their reach depends on what has been prepared."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Read the specification before approving it",
+      "texto": "Before approving the specification, review its requirements and any cases that have been left open. Once the plan and the task list also exist, ask for a review of the three documents without modifying them: which requirement has no task, which task answers to no requirement and which term is used with two meanings.",
+      "pieza": "P-103"
+    },
+    {
+      "titulo": "Note which version you approved",
+      "texto": "Keep in the repository who approved each document, when and on which commit, and ask to be warned if the document changes afterwards. The prompt is written with the names of Kiro's documents (requirements.md, design.md and tasks.md); in Spec Kit they are spec.md, plan.md and tasks.md, and you should change them when pasting it.",
+      "pieza": "P-114"
+    },
+    {
+      "titulo": "Let integration decide whether the result is good enough",
+      "texto": "Even if the flow ends with the code written, whether the change enters the main branch must depend on tests run on that same commit. That prompt also asks for a policy file and a CI step, and tells you which branch protection you have to switch on; without that protection, the step obliges nothing.",
+      "pieza": "P-068"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0234",
+    "CAP-0088",
+    "CAP-0089",
+    "CAP-0116"
+  ],
+  "fuentes": [
+    {
+      "texto": "GitHub. (n.d.). *GitHub Spec Kit*.",
+      "url": "https://github.github.io/spec-kit/",
+      "etiqueta": "github.github.io"
+    }
+  ],
+  "libro": "Chapter 11, page 256 (Spanish edition).",
+  "huella": "e37030d799c2882a"
+}

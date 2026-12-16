@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0142",
+  "definicion": "Several agents work at the same time, each with a different role, for example one that analyses, another that implements and another that reviews. An orchestrator coordinates them and the split is noted down so that it is clear who did what.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why split the roles",
+      "parrafos": [
+        "A single agent that does everything writes the code, writes the tests and then gives its opinion on whether the result is right, so it ends up reviewing its own work from the same point of view it wrote it from. Splitting the roles gives each agent a clean context and a bounded task: the one that analyses does not need the code, and the one that reviews does not need to have seen how it was written.",
+        "The split has a cost. The agents have to pass information to one another, and each handover can lose detail. That is why it pays off mainly when the pieces do not depend on one another, or when the role demands independence, as the reviewer's does. It is also worth deciding, and writing down, who proposes, who decides and which model is used in each role, because that determines whether you can later tell who did what and with what context."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A booking with three roles",
+      "parrafos": [
+        "In a booking application for padel courts, you want it to be impossible to book the same court at the same time twice. An analyst agent reads the rules and writes a list of cases, including two almost simultaneous bookings and a booking that ends just as another begins. An implementer agent, which receives only that list and the affected code, changes the booking module. A third, read-only and with a clean context, reviews the change against the rules and leaves a list with the file, line and reason for each finding, without correcting anything.",
+        "The orchestrator hands out the briefs and collects the results. The tests run on the commit, and the reviewer also examines the findings before deciding whether to accept the change. When it finishes, a note is left of which model and which agent took part in each step."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "When not to split",
+      "parrafos": [
+        "Two agents working on the same data, for example one on the fee of an operation and another on its daily limit, would have to pass information back and forth constantly. In that case a single agent usually works out better, or the work can be split by modules that do not touch each other."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Start with a separate reviewer",
+      "texto": "The role that benefits most from independence is the reviewer's. Ask it not to fix anything and to hand over a list with file, line and reason, indicating which of its findings continuous integration would have caught and which it would not.",
+      "pieza": "P-064"
+    },
+    {
+      "titulo": "Launch agents only when it pays off",
+      "texto": "Before creating a helper agent, ask it to tell you what it needs it for and whether it could do the work in the same session while spending less. Those that only explore do not edit, and the prompt limits how many can run at once without asking you.",
+      "pieza": "P-085"
+    },
+    {
+      "titulo": "Check that the helper agent adds something",
+      "texto": "Before fixing a role, try five to ten real tasks with it and without it, and compare result, time and consumption. The prompt asks for each one to be repeated twice, so it carries a cost that is worth bearing in mind.",
+      "pieza": "P-086"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0141",
+    "CAP-0139",
+    "CAP-0192",
+    "CAP-0156"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 5, page 137 (Spanish edition).",
+  "huella": "0a0e3dc53b4b8181"
+}

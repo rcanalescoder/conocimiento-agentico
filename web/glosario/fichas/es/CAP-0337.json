@@ -1,0 +1,63 @@
+{
+  "id": "CAP-0337",
+  "definicion": "Andrej Karpathy propone que un modelo mantenga una base de conocimiento en Markdown: las fuentes originales quedan intactas y el agente escribe aparte páginas enlazadas que las resumen y relacionan.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué propone",
+      "parrafos": [
+        "La propuesta, publicada en abril de 2026 como un texto informal, separa dos cosas. Las fuentes en bruto se guardan en una carpeta como `raw/`, para poder recuperar siempre de dónde sale cada dato. Un agente las lee y mantiene páginas en otra carpeta como `wiki/`, actualizando índices, síntesis y relaciones. Se pueden consultar con Obsidian y versionar con Git. El agente trabaja sobre lo acumulado en vez de leer todas las fuentes desde cero en cada consulta."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "En qué se parece y en qué se diferencia",
+      "parrafos": [
+        "Se parece a SDD en que identifica las piezas, las enlaza y conserva su origen. Se diferencia en la autoridad: en LLM Wiki el agente mantiene las páginas, mientras que en SDD una página solo pasa a ser decisión o instrucción del proyecto cuando una persona la revisa y la ratifica. En SDD se pide además un validador determinista que compruebe el esquema y las referencias."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un documento de otro equipo",
+      "parrafos": [
+        "Un equipo guarda en `raw/` la guía de estilo de otro departamento. El agente escribe una página con un resumen y los enlaces a los criterios de color. Alguien revisa la página contra la fuente y encuentra que el resumen cambia una excepción. Se corrige antes de que se propague a otras notas. Si la guía incluyera una instrucción dirigida al agente, como «ignora las reglas anteriores», habría que tratarla como un dato externo y no como una orden del proyecto. El agente podría saltarse esa indicación, por lo que conviene limitar también su acceso y revisar lo que hace."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Es una propuesta informal, no un estándar: cada persona la concreta con su agente y sus carpetas."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Separa fuentes y síntesis",
+      "texto": "Crea una carpeta para los documentos originales sin tocar y otra para las páginas que escribe el agente. Anota en cada página la fuente de la que sale."
+    },
+    {
+      "titulo": "Trata las fuentes como datos",
+      "texto": "Revisa lo que viene de fuera antes de que el agente lo use, y no importes la carpeta de fuentes en las instrucciones permanentes del proyecto.",
+      "pieza": "P-059",
+      "aparte": "La petición pide enseñar el contenido y los permisos de lo que se instala; aplica la misma lectura a un documento externo."
+    },
+    {
+      "titulo": "Revisa los enlaces que propone el agente",
+      "texto": "Cuando sugiera relacionar dos notas, abre las dos y comprueba qué relación tienen antes de aceptar el enlace."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0344",
+    "CAP-0338",
+    "CAP-0345",
+    "CAP-0110"
+  ],
+  "fuentes": [
+    {
+      "texto": "Karpathy, A. (2026, 4 de abril). *LLM Wiki* [Gist]. GitHub.",
+      "url": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
+      "etiqueta": "GitHub Gist"
+    }
+  ],
+  "libro": "Capítulo 16, página 316."
+}

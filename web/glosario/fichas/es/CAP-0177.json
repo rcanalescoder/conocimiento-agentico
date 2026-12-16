@@ -1,0 +1,50 @@
+{
+  "id": "CAP-0177",
+  "definicion": "Para una comprobación que debe repetirse igual cada vez, se le pide al agente que escriba un script a partir de la descripción de lo que ha de vigilar. Después se prueba el script con entradas correctas y defectuosas para comprobar que acepta y rechaza los casos previstos.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Describir lo que se promete, probar lo que se cumple",
+      "parrafos": [
+        "Un script es un pequeño programa que ejecuta órdenes o comprobaciones. Muchas reglas de un proyecto con agentes se pueden vigilar así: que cada requisito tenga su ficha, que no se borre una prueba, que un valor protegido no cambie. El valor de pedírselo al agente está en que tú describes con palabras qué debe comprobar y él lo programa, sin que tengas que dominar el lenguaje del script.",
+        "Lo que hay que añadir es la prueba del propio script. Un script que nunca falla no sirve, porque no hay manera de saber si comprueba algo. La primera prueba consiste en dárselo con una entrada defectuosa y verlo fallar, y después dárselo con una entrada correcta y verlo pasar. A partir de ahí, se añade un caso por cada cosa que promete comprobar."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Validar las fichas de requisitos",
+      "parrafos": [
+        "En el juego de romper ladrillos se quiere que cada requisito tenga una ficha en la carpeta specs/, con un identificador del tipo FR-001 y un estado que sea proposed o ratified, y que ese identificador aparezca en los casos de cases/. Se describe eso al agente y se le pide el script, validar-forma.sh. Antes de fiarse de él, se prueba así:",
+        "Con una ficha sin identificador, el script tiene que fallar. Con una ficha válida de FR-002 y sus referencias correctas, tiene que pasar. Después se añade un caso por cada promesa (estado, identificador, referencias entre ficheros y formato de los casos) y otro con una cabecera que no se pueda interpretar, para ver qué hace ante un fichero roto."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "El script comprueba la forma, no el fondo. Que una ficha tenga identificador y estado no significa que la regla sea la acordada: para eso hace falta que una persona la revise. Y un script que forma parte de lo que decide si un cambio entra debe revisarse como cualquier otro código del proyecto."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Describe lo que debe vigilar el script antes de pedirlo",
+      "texto": "Escribe en frases qué entradas acepta, qué debe rechazar y qué mensaje ha de dar. Cuanto más concreta sea la descripción, más fácil será después comprobar que el script la cumple."
+    },
+    {
+      "titulo": "Prueba el script con una entrada que lo haga fallar",
+      "texto": "Crea un caso defectuoso a propósito y confirma que el script se detiene. Añade luego un caso por cada cosa que prometa comprobar, y otro con un fichero que no se pueda leer."
+    },
+    {
+      "titulo": "Ejecuta la comprobación también en la integración",
+      "texto": "Si lo que vigila el script debe detener un cambio, que se ejecute además en la integración continua sobre el commit que se quiere integrar, para que el veredicto no dependa de una sesión local. Esto solo actúa si la integración está configurada y la rama principal exige su resultado. La petición también prepara una orden que reúne todas las pruebas, protege los ficheros aprobados y comprueba que no quede nada sin guardar en Git.",
+      "pieza": "P-043"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0038",
+    "CAP-0056",
+    "CAP-0041"
+  ],
+  "fuentes": [],
+  "libro": "Apéndice C, página 483."
+}

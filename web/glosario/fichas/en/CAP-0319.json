@@ -1,0 +1,79 @@
+{
+  "id": "CAP-0319",
+  "definicion": "A ZenWave 360 method, proposed by Iván García Sainz-Aja, that separates two loops: one in which people shape short models and approve them, and another in which agents implement and verify autonomously from what has been approved.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The problem it wants to solve",
+      "parrafos": [
+        "Language models write Markdown faster than a person can read it. A long specification in prose ends up approved without being read, and the agent then takes it as indisputable truth. The method proposes changing what is reviewed: instead of scattered prose, short models in structured languages, from which projections are generated that a person can look at in full."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "The two loops",
+      "parrafos": [
+        "In the first loop (*Shape*), with the person in charge, the business flows, the bounded contexts of the domain and the interface contracts are written in text-based modelling languages and reviewed as projections: event flow diagrams, sequences per branch, state machines and the code that a generator without artificial intelligence produces in seconds.",
+        "Nothing passes to the second loop (*Implement & Verify*, autonomous) without clearing a gate with six conditions: that the model can be read and its references resolved without a language model, that the projections have been reviewed, that people have validated the test data, that the tasks are cut vertically by branch, that there is an approved baseline and that the generation compiles. The implementers read only that baseline, and a reviewer using a different model checks each slice against the model and the validated data."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A gap in the model during implementation",
+      "parrafos": [
+        "An implementer working on an approved model of bank transfers discovers that one situation is not covered: the model does not say what happens when a customer exceeds the daily limit halfway through an operation. The method does not let it fix this on its own, either by patching the code or by editing the model. It marks only that task as blocked and attaches a change proposal that points to the exact lines of the model and to the failing test.",
+        "The orchestrator carries on with the rest of the batch. When a person approves a new baseline, the blocked task is resumed. This is an invented case to illustrate how it works; the behaviour described is that of the method."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "It resembles working with approved specifications and tests in that the person decides and the agent executes, but it differs in that the structured model and the generator replace the specification in prose. Its limits are clear. The generator without artificial intelligence covers Spring Boot in Java and Kotlin; on other stacks the method works, but the agent writes all the code. Its orchestration tools are still at an early stage according to the text consulted, and it pays off in transactional or event-driven domains, not in a light prototype or in a game's physics."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Review projections, not pages of prose",
+      "texto": "Before approving a long specification, ask for a short view (a diagram per branch, a table of transitions or of boundaries) and validate the behaviour on it."
+    },
+    {
+      "titulo": "Review the baseline without touching it",
+      "texto": "Ask the agent to read the specification, the plan and the tasks without modifying any file and to point out which requirement has no task, which task does not correspond to any requirement and what contradicts the project's rules.",
+      "pieza": "P-103"
+    },
+    {
+      "titulo": "If something is missing from the model, block the task",
+      "texto": "Ask the agent not to cover the gaps on its own: to stop that task, state the affected lines and the failing test, and carry on with the others. There is no published piece for this; you can write it in the project's rules file."
+    },
+    {
+      "titulo": "Check the official documentation before adopting it",
+      "texto": "The method and its tools keep changing. Before setting it up, check in the ZenWave 360 documentation which stacks and languages the generator covers."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0322",
+    "CAP-0323",
+    "CAP-0308",
+    "CAP-0329"
+  ],
+  "fuentes": [
+    {
+      "texto": "García Sainz-Aja, I. (2026). *Spec-driven development Two Loops: Model-driven human in the loop*.",
+      "url": "https://ivangsa.com/articles/sdd-two-loops-model-driven-human-in-the-loop/",
+      "etiqueta": "ivangsa.com"
+    },
+    {
+      "texto": "García Sainz-Aja, I. (2026). *Spec-driven development Two Loops: Agentic away from keyboard loop*.",
+      "url": "https://ivangsa.com/articles/sdd-two-loops-agentic-away-from-keyboard-loop/",
+      "etiqueta": "ivangsa.com"
+    },
+    {
+      "texto": "ZenWave 360 (n.d.). *Two Loops: Model-driven development with agents*. ZenWave 360 Docs.",
+      "url": "https://www.zenwave360.io/docs/ai-assisted-model-driven-development/",
+      "etiqueta": "zenwave360.io"
+    }
+  ],
+  "libro": "Chapter 14, page 298 (Spanish edition).",
+  "huella": "55096a10ea734cb8"
+}

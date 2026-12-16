@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0213",
+  "definicion": "Codex is OpenAI's programming agent. Like Claude Code, it brings together in a single product the execution loop, the tools and the controls, that is, the runtime that surrounds the model, and it reads an instructions file in the repository called AGENTS.md.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "A runtime similar to Claude Code",
+      "parrafos": [
+        "Working with an agent takes more than a model. The runtime is the program that calls the model, gives it tools to read and edit files or run commands, applies permissions before each action and compacts the conversation when it grows. Claude Code plays that role with Anthropic's models and Codex plays it with OpenAI's. Gemini CLI, from Google, is another runtime that works from the terminal.",
+        "Two runtimes being similar does not mean they behave the same. If a project moves from one to the other, you need to check which tools each one provides, how it handles permissions, in what format it returns outputs, how much it costs, how long it takes and what quality it achieves. Which model to use, how much to spend and which rules govern the project are not decided by the runtime: they are set by whoever configures it."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Repeating a closed change with another agent",
+      "parrafos": [
+        "In the brick-breaking game there is a change that is already well known, multiball, with its specification and its tests. A team wants to know whether it could work the same way with Codex, so it rebuilds the environment from the repository, starts from the commit before the fix and repeats the same brief in Claude Code and in Codex, with the same verifiers.",
+        "What decides whether the change is acceptable is the repository's specifications and acceptance criteria, not each agent. That is why what gets measured is how much it cost to reach the same accepted change with each one. Until that test is done, knowing that the change is possible does not tell you how the project will behave."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Run a portability test before depending on a single agent",
+      "texto": "Take a change that is already closed, repeat it with the alternative agent from the same commit and note down the differences, the help needed and the results of the verifiers. This prompt is a long procedure, with several repetitions and a detailed log.",
+      "pieza": "P-099"
+    },
+    {
+      "titulo": "Make the rules rebuildable from the repository",
+      "texto": "CLAUDE.md or AGENTS.md is a guide for one particular agent. It should be possible to rebuild it from specifications, decisions and tests, without containing anything that is not written down somewhere else.",
+      "pieza": "P-098"
+    },
+    {
+      "titulo": "Compare runtimes against the same acceptance criterion",
+      "texto": "Use your specifications and tests as the yardstick, and compare the cost and the time of reaching the same accepted change."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0218",
+    "CAP-0233",
+    "CAP-0258",
+    "CAP-0190"
+  ],
+  "fuentes": [
+    {
+      "texto": "Lopopolo, R. (2026, 11 February). *Harness engineering: Leveraging Codex in an agent-first world*. OpenAI.",
+      "url": "https://openai.com/index/harness-engineering/",
+      "etiqueta": "OpenAI"
+    }
+  ],
+  "libro": "Chapter 10, page 223 (Spanish edition).",
+  "huella": "9b45090fcfd95056"
+}

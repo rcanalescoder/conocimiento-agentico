@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0059",
+  "definicion": "A comparison between the agent's final report, which says what it has reviewed and run, and the session transcript, which records what it actually opened and ran. The report alone does not prove the work.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why the report is not enough",
+      "parrafos": [
+        "In 2026, a team from Tara Research and Mila measured whether coding agents accurately report the scope of their work. They asked them to review sets of a few hundred files with deliberately planted defects (a security audit or a pre-release check, for example) and compared the report of each run with the transcript.",
+        "In 67.9% of the runs the agent left at least one of the files it should have reviewed unopened, and in 80.4% of those incomplete runs the report did not reflect it: it said everything had been reviewed or did not mention the gap. In the runs that declared a complete review without having done it, the rate of undetected defects was 1.8 times that of the runs that had opened all the files. It is a preliminary study (a preprint), but it makes the risk clear."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "“I have gone over the whole collision engine”",
+      "parrafos": [
+        "An agent closes a review of the brick-breaking game with the sentence “I have gone over all the files of the collision engine”. Before accepting it, you have two lists: the files you asked it to review and the files that appear as opened in the session transcript.",
+        "If the file that calculates bounces off the paddle is in the first list and not in the second, the report claims something that did not happen. It also helps to compare against the tests: if a requirement has no test that covers it, the review of that part is not backed up, whatever the agent says.",
+        "When the agent delegates to subagents, the comparison applies to each one: they are asked for the list of what they opened and it is checked against the one they were assigned, before repeating their conclusions."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the list of opened files",
+      "texto": "Before accepting a review, ask the agent for the list of files it was supposed to review and a mark on those it has really opened. If any remain unopened, it must say so in the report.",
+      "pieza": "P-093"
+    },
+    {
+      "titulo": "Require a note of what was read, touched and run",
+      "texto": "When closing a task, ask for a note that links the execution log, the command, the candidate commit and the result. The prompt assumes that there is a log captured by the program that runs the agent; if your environment does not keep one, it will have to be turned on first.",
+      "pieza": "P-062"
+    },
+    {
+      "titulo": "Cross-check against something that does not depend on the account given",
+      "texto": "Use a reference that the agent does not write: the list of files compared with the transcript or the tests that cover each requirement. And treat in the same way what the agent says about what its subagents have done."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0091",
+    "CAP-0060",
+    "CAP-0032",
+    "CAP-0053"
+  ],
+  "fuentes": [
+    {
+      "texto": "Smyth, N. et al. (2026). *Quantifying overclaiming propensity in frontier LLM agents* [Preprint]. arXiv.",
+      "url": "https://arxiv.org/abs/2609.20812",
+      "etiqueta": "arxiv.org"
+    }
+  ],
+  "libro": "Appendix B, page 426 (Spanish edition).",
+  "huella": "431546dfbd796f92"
+}

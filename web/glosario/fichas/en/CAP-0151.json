@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0151",
+  "definicion": "If the agent needs external tools connected through MCP (a protocol that lets the agent use services such as GitHub), it is best to connect them at the start of the session, not halfway through a task, and to use them only for reading. Adding a tool midway through the work may force the context to be processed again, which costs time and money.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why the timing matters",
+      "parrafos": [
+        "The model provider charges less for the part of the text that is repeated identically from one call to the next. That initial part is called the prefix and is kept in a cache. If something changes inside the prefix, everything that comes after it stops benefiting from the cache and has to be processed in full again.",
+        "Connecting or disconnecting an MCP server whose tools are loaded entirely into the prefix is one of those changes. With deferred loading, which Claude Code uses by default for the models that support it, the agent receives the definition of each tool only when it needs it and the prefix does not change. It is best not to take that for granted for every model or version, so the safest course is to make the connections before starting."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Looking up GitHub issues",
+      "parrafos": [
+        "When starting work on a project, the team wants the agent to be able to look up the open issues on GitHub. It sets up the connection from the terminal before opening the task, checks inside the session with /mcp that the server appears as connected and completes the authentication. It also notes in the instructions that this tool is used only for reading.",
+        "Later, halfway through a task, the agent remarks that another server would be useful. Instead of connecting it at that moment, it notes it in the handover file and proposes it when closing the task, before the next one begins. In the reference exercise, the review round did not even need it: the list showed only account connectors and nothing was added."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Instruction and permission",
+      "parrafos": [
+        "Saying that a tool is used only for reading is an instruction for the agent. To prevent write operations, the permissions with which the server is connected must also be restricted."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Decide the connections before opening the task",
+      "texto": "Make a list of the external sources the work may need and connect them at the start of the session. If none is needed, connect nothing."
+    },
+    {
+      "titulo": "Defer changes to the end of the task",
+      "texto": "Ask the agent not to request another model or a new server halfway through a task, unless it is blocked, and to note it in the handover so as to propose it to you when it finishes.",
+      "pieza": "P-091"
+    },
+    {
+      "titulo": "Review what you connect",
+      "texto": "Before connecting a third-party MCP server, ask to be shown its contents and the permissions it uses, and review it with the same care as a change to continuous integration.",
+      "pieza": "P-059"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0198",
+    "CAP-0260",
+    "CAP-0133",
+    "CAP-0152"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic (n.d.). *Prompt caching*.",
+      "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching",
+      "etiqueta": "platform.claude.com"
+    }
+  ],
+  "libro": "Chapter 10, page 243 (Spanish edition).",
+  "huella": "d8744d0ff60fca12"
+}

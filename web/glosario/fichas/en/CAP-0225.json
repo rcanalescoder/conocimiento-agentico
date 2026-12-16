@@ -1,0 +1,78 @@
+{
+  "id": "CAP-0225",
+  "definicion": "Git keeps a project's history as a series of commits, lets you work on parallel branches without touching the version the rest are using and lets you name a specific moment with a tag. With an agent that programs, it is the reference for knowing what changed, when and why, and the base on which the checks are applied.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "From the change in your folder to the main branch",
+      "parrafos": [
+        "At first, whoever programs works in a folder that keeps no history. With `git init` it becomes a repository, and each coherent change is saved in a commit, which nobody else sees while it exists only locally. To share it, a remote repository such as GitHub is used: it is downloaded with `git clone`, commits are published with `git push` and the team's are brought in with `git pull`. If two people modify the same lines, Git may ask someone to resolve the conflict before merging.",
+        "Branches are used to organise simultaneous work, although conflicts can also appear when their changes are brought together. A branch is a parallel line that starts from a point in the history and moves forward with its own commits. The main branch holds the integrated, accepted version, and for that reason it is usually protected. A proposal to merge one branch into another is presented as a pull request, which brings together the diff, the conversation, the approvals and the CI results."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Git's pieces and what they are for",
+      "columnas": [
+        "Piece",
+        "What it is",
+        "With an agent"
+      ],
+      "filas": [
+        [
+          "Commit",
+          "A coherent change saved in the history",
+          "Shows what the agent did, step by step"
+        ],
+        [
+          "Branch",
+          "A parallel line of work with its own commits",
+          "One is opened per task or per change"
+        ],
+        [
+          "Pull request",
+          "A proposal to merge one branch into another",
+          "Brings together the diff, the approvals and CI"
+        ],
+        [
+          "Tag",
+          "A fixed name that points to a commit, such as v1.2.0",
+          "Marks the delivered version so that you can go back to it"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Going back to what was delivered",
+      "parrafos": [
+        "The brick-breaking game is released with the tag v1.2.0. After v1.3.0 is released, multiball starts to fail. There is no need to search through hundreds of commits for the last one that worked, because v1.2.0 still points to what was delivered and tested.",
+        "To go back to that version, the package built from that commit has to still be stored or you must be able to rebuild it, and the deployment procedure must have been prepared in advance. Git allows a tag to be deleted or moved, so tags that have already been published are protected."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Open a branch per task and make integration depend on the gate",
+      "texto": "The agent generates and fixes on its branch and, when it finishes, presents a pull request. Configure branch protection so that it only allows merging when the mandatory checks pass."
+    },
+    {
+      "titulo": "Number and tag every version you deliver",
+      "texto": "Ask it to compare what the program does with the previous version, assign a number using semantic versioning, put it in the same commit and create the tag. The prompt also states that the application shows the version at start-up and in its logs. If there is doubt about compatibility, it should ask before choosing.",
+      "pieza": "P-046"
+    },
+    {
+      "titulo": "Keep the specification and the code in the same candidate",
+      "texto": "If a change alters a specified behaviour, it should cite or update the ratified change in the same set of commits, and justify why when that is not needed.",
+      "pieza": "P-060"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0118",
+    "CAP-0122",
+    "CAP-0121",
+    "CAP-0114"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 6, pages 142, 143 and 150 (Spanish edition).",
+  "huella": "22fabb8474b443be"
+}

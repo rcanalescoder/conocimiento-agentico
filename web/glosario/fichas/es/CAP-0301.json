@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0301",
+  "definicion": "Un cambio reúne el trabajo que hace falta para atender una petición y las comprobaciones con las que se acepta. Si altera un comportamiento acordado, incluye también la nueva redacción de la especificación. Queda enlazado a la intención que lo motivó.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué separar la petición del cambio",
+      "parrafos": [
+        "Lo que pide una persona es una intención. El cambio es lo que se hace para resolverla, y una intención puede necesitar uno o varios. Separar las dos cosas permite volver al porqué, y también ayuda con las peticiones pequeñas, que con un agente son frecuentes."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dos peticiones, dos cambios distintos",
+      "parrafos": [
+        "Con la petición «pon el fondo azul», lo primero es consultar si hay alguna regla o decisión que afecte al fondo. Si no la hay, basta un cambio de implementación: comprobar que se ve azul y ejecutar las pruebas de regresión pertinentes, las que verifican que no se ha roto nada de lo que ya funcionaba.",
+        "Con la petición «aumentar las vidas iniciales de tres a cinco», el cambio incluye una modificación de la especificación, formulada como un delta: dice qué cambia, cómo estaba y cómo queda, con su motivo y la forma de comprobarlo. «Mejorar la dificultad» no vale como delta, porque no dice nada de eso. Si otra persona propone dos vidas a partir de la misma versión, los dos cambios chocan; por eso cada delta indica sobre qué versión se escribió y, si esa versión ya ha cambiado, el proceso se detiene hasta que alguien decida."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Cuánto control recibe cada cambio depende de su alcance, de su riesgo y de lo fácil que sea deshacerlo. Al conjunto de comprobaciones y revisiones que se le exigen por ese motivo se le llama perfil de aseguramiento."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Clasifica el cambio antes de empezar",
+      "texto": "Mira primero si un texto, un color o una reorganización del código afecta a algo acordado. Si no afecta, basta un solo commit con sus pruebas. Si toca una regla de negocio, pagos, identidad o datos personales, la especificación cambia primero y la revisa una persona.",
+      "pieza": "P-048"
+    },
+    {
+      "titulo": "Pide que cada cambio sea un delta sobre la especificación vigente",
+      "texto": "Que diga qué añade, qué modifica y qué retira, y por qué, sin reescribir la especificación entera. La petición pide además guardar cada petición con su fecha y tus palabras en carpetas del proyecto, así que prepara esos sitios antes.",
+      "pieza": "P-027"
+    },
+    {
+      "titulo": "Registra la petición antes de proponer el cambio",
+      "texto": "Deja escrito quién pide, con qué palabras y qué problema quiere resolver. El cambio queda enlazado a ese registro.",
+      "pieza": "S-registrar-intencion"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0292",
+    "CAP-0293",
+    "CAP-0302",
+    "CAP-0283"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 3, página 54."
+}

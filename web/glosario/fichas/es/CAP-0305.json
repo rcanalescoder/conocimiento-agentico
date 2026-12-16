@@ -1,0 +1,82 @@
+{
+  "id": "CAP-0305",
+  "definicion": "El desarrollo basado en especificaciones (SDD, del inglés *spec-driven development*) trabaja con una especificación versionada que orienta la generación, la comprobación y la evolución del código. La expresión es anterior a los agentes de programación y desde 2025 se usa sobre todo con ellos.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "De dónde sale el nombre",
+      "parrafos": [
+        "*Specification-Driven Development* aparece ya en un trabajo académico de 2004 que combinaba el desarrollo guiado por pruebas con el diseño por contrato. En 2025 el término tomó un sentido nuevo alrededor de los agentes de programación: las especificaciones pasaron a usarse como artefactos que se conservan y orientan la generación de código. La charla «The New Code», de Sean Grove, y el análisis posterior de Birgitta Böckeler sobre Kiro, Spec Kit y Tessl extendieron ese uso.",
+        "En esa charla, Grove atribuye a escribir código entre un 10 y un 20 % del valor del trabajo de un programador. El resto está en entender qué hace falta y acordarlo, y buena parte de esas razones no se puede leer en el código."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dos cambios del Arkanoid con distinto rigor",
+      "parrafos": [
+        "El marco de Piskala deja fuera del SDD los prototipos y los cambios pequeños. Para un producto que ya trabaja con especificación, el criterio que se adopta es graduar el rigor en lugar de apagarlo, porque dejar fuera los cambios pequeños puede permitir que el código empiece a divergir.",
+        "Una regla en CLAUDE.md ajusta cuántas comprobaciones se pasan según el alcance del cambio y deja claro quién decide esa clasificación. Corregir el texto de un menú del Arkanoid se entrega sin ronda de revisión. Subir el tope de bolas modifica FR-002, y una persona revisa ese cambio antes de que nadie toque el código.",
+        "Las comprobaciones que se exijan después dependen del riesgo del cambio."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué debe contener y qué evitar",
+      "parrafos": [
+        "Piskala avisa de cuatro tropiezos: escribir tanto detalle que la especificación sale más cara que el código, no mantenerla al día, dedicar más tiempo a la herramienta que al producto y dar por bueno todo lo que pasa una comprobación automática. Si la especificación del Arkanoid empieza a llevar más tiempo que el propio juego, lo más probable es que haya absorbido detalles de implementación y toque recortarlos.",
+        "Agarwal y sus colegas observaron que muchas personas añaden a la especificación detalles de implementación, que pueden orientar al agente y también quedar anticuados cuando cambia el código. En la especificación va el comportamiento que se quiere conservar (la bola que toca el borde inferior resta una vida). Los detalles accidentales, como la biblioteca que dibuja el canvas, van a un ADR (el registro de una decisión de diseño y su motivo) o al código, salvo que formen parte de una restricción acordada o de un contrato externo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Clasifica el cambio antes de empezar",
+      "texto": "Si no toca el comportamiento (un texto, un color), se entrega en un solo commit con sus pruebas. Si toca una regla de negocio, pagos, identidad o datos personales, cambia primero la especificación y espera a que una persona la revise.",
+      "pieza": "P-048"
+    },
+    {
+      "titulo": "Deja en la especificación solo lo acordado",
+      "texto": "Describe el comportamiento y las restricciones aceptadas, y lleva a un ADR o al código los detalles accidentales de implementación.",
+      "pieza": "P-049"
+    },
+    {
+      "titulo": "Mantén la especificación y el código juntos",
+      "texto": "Cuando un cambio modifique un comportamiento especificado, pide que actualice o cite el cambio ratificado en el mismo candidato, o que justifique por qué no hace falta.",
+      "pieza": "P-060"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0300",
+    "CAP-0292",
+    "CAP-0302",
+    "CAP-0293"
+  ],
+  "fuentes": [
+    {
+      "texto": "Ostroff, J. S., Makalsky, D. y Paige, R. F. (2004). *Agile specification-driven development*. En Extreme Programming and Agile Processes in Software Engineering (XP 2004) (LNCS 3092, pp. 104–112). Springer.",
+      "url": "https://doi.org/10.1007/978-3-540-24853-8_12",
+      "etiqueta": "Springer"
+    },
+    {
+      "texto": "Böckeler, B. (2025, 15 de octubre). *Understanding spec-driven development: Kiro, spec-kit, and Tessl*. martinfowler.com.",
+      "url": "https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Grove, S. (2025, 11 de julio). *The new code* [Vídeo]. AI Engineer.",
+      "url": "https://www.youtube.com/watch?v=8rABwKRsec4",
+      "etiqueta": "youtube.com"
+    },
+    {
+      "texto": "Piskala, D. B. (2026). *Spec-driven development: From code to contract in the age of AI coding assistants* [Preprint].",
+      "url": "https://arxiv.org/abs/2602.00180",
+      "etiqueta": "arXiv"
+    },
+    {
+      "texto": "Agarwal, S., Singhal, A., Macvean, A., Vasilescu, B. y Breaux, T. (2026). *Spec-driven development as prescribed and as practiced* [Preprint].",
+      "url": "https://arxiv.org/abs/2608.25202",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Capítulo 9, página 193."
+}

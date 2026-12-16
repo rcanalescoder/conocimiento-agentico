@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0314",
+  "definicion": "A variant of specification as source in which a structured file of rules, reviewed by the team, feeds the team's own deterministic generator, which produces the code. With the same rules, the same generator version and the same environment, the result is the same.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "A transfer fee that does not change between attempts",
+      "parrafos": [
+        "A bank tariff can combine several factors: for example, the amount transferred, the channel used and the type of operation. There can also be bands, exemptions and rounding rules. If the agent is asked for a new function every time the tariff changes, its different answers can introduce differences.",
+        "With this variant, the agent helps turn the tariff note into a file of tables and rules (in YAML, JSON or an exported spreadsheet), a business person reviews it, and a small generator, a program without artificial intelligence, converts it into code. When a tariff changes, the file is edited, the code is generated again and the result is checked. The generator is reviewed and tested like any other program in the project."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "How it is checked",
+      "parrafos": [
+        "The output is rebuilt from scratch in a clean environment and compared with the one in the repository. The comparison allows no middle ground: if the generator produces a file different from the stored one, there is a divergence. If continuous integration is configured to require this comparison and to stop the change when it fails, integration stops while the sources, the generator version, the environment, the external inputs and any manual edits are reviewed. The byte difference does not say by itself which of those causes produced it.",
+        "This way of working suits modules whose rules must be justifiable and verifiable, including by people, such as fee calculation or the game's scoreboard. If the module is very simple, you may not even need a generator."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "The fact that the generator always gives the same result does not prevent a real operation from bringing to light a case nobody foresaw. When that happens, you have to go back to whoever knows the tariff, agree the correct amount and save it as an example alongside the new version of the rule. The author presents this as a response to Kent Beck's objection about the price of abstraction."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the generator and the rules file, not the code",
+      "texto": "Before the agent touches the calculation, ask it to write a readable file of tables and rules and then a small generator that reads it. That way the review is done on the rules and not on the code."
+    },
+    {
+      "titulo": "Regenerate and compare before merging",
+      "texto": "When the file or the generator changes, regenerate into a temporary folder and list which files differ from those in the repository. The skill stops and waits for your decision on any differences you did not ask for.",
+      "pieza": "S-regenerar"
+    },
+    {
+      "titulo": "Do not edit the output by hand",
+      "texto": "Tell the agent that every change goes in through the rules or the generator. Since this is an instruction and not a block, the continuous integration comparison is what detects a manual edit.",
+      "pieza": "P-133"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0310",
+    "CAP-0324",
+    "CAP-0313",
+    "CAP-0128"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 7, page 181 (Spanish edition).",
+  "huella": "e68d70c946faa5b4"
+}

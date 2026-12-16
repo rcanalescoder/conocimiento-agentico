@@ -1,0 +1,86 @@
+{
+  "id": "CAP-0333",
+  "definicion": "Un perfil común limita los extras propios de Obsidian y deja fuera de Git el estado personal, para que las notas se puedan leer con cualquier editor o agente sin perder información.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué un perfil",
+      "parrafos": [
+        "Obsidian entiende más cosas que el Markdown estándar: enlaces entre dobles corchetes (*wikilinks*), notas incrustadas, lienzos (*Canvas*), bloques de aviso (*callouts*) y referencias a un párrafo concreto. Son útiles para consultar, pero fuera de Obsidian no se comportan igual. El perfil común decide qué se permite en las notas del proyecto para que lo importante se lea en cualquier sitio."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Qué dice el perfil",
+      "columnas": [
+        "Regla",
+        "Para qué sirve"
+      ],
+      "filas": [
+        [
+          "Markdown y YAML simples para la información canónica",
+          "Cualquier editor, script o agente la lee"
+        ],
+        [
+          "Identificadores explícitos y enlaces Markdown o relaciones en la cabecera",
+          "El enlace sobrevive fuera de Obsidian"
+        ],
+        [
+          "Ninguna regla crítica solo en un Canvas o en un plugin",
+          "Lo esencial no depende de una herramienta"
+        ],
+        [
+          "Los ficheros de espacio de trabajo y el estado personal fuera de Git",
+          "Cada persona conserva sus preferencias sin ensuciar el repositorio"
+        ],
+        [
+          "Plugins de la comunidad auditados y aprobados",
+          "Cada plugin ejecuta código dentro de las notas"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una regla que no debía vivir en un lienzo",
+      "parrafos": [
+        "En el juego de los ladrillos, alguien dibuja en un Canvas la regla que limita las bolas, con flechas hacia los casos. Dentro de Obsidian queda clara. Una compañera abre el repositorio con otro editor y no ve el diagrama como tal, y el validador no encuentra la regla. La solución es escribir el requisito como nota Markdown con su identificador y conservar el lienzo como ayuda visual si contiene trabajo elaborado a mano."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Un lienzo o una nota índice escritos a mano contienen trabajo propio y hay que guardarlos. Lo que se puede descartar son las vistas derivadas, que se regeneran."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe en Markdown estándar lo canónico",
+      "texto": "Cuando dudes entre un enlace de dobles corchetes y uno Markdown con ruta relativa, usa el segundo para lo que el proyecto necesita conservar. El primero puede quedarse para tus notas personales."
+    },
+    {
+      "titulo": "Deja el estado personal fuera de Git",
+      "texto": "Añade al fichero de exclusiones de Git los ficheros de espacio de trabajo de Obsidian y comprueba con `git status` que no aparecen. Si el equipo comparte parte de la configuración, acordad cuál."
+    },
+    {
+      "titulo": "Aprueba los plugins entre todos",
+      "texto": "Antes de instalar un plugin de la comunidad, lee qué hace y decidid en equipo si se permite. Si el proyecto lo necesitara para una regla crítica, es señal de que esa regla debe vivir en Markdown.",
+      "pieza": "P-059",
+      "aparte": "La petición se refiere a skills, reglas y servidores de terceros; aplica la misma revisión a un plugin."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0336",
+    "CAP-0348",
+    "CAP-0246",
+    "CAP-0334"
+  ],
+  "fuentes": [
+    {
+      "texto": "Obsidian (s. f.). Internal links.",
+      "url": "https://help.obsidian.md/links",
+      "etiqueta": "Obsidian Help"
+    }
+  ],
+  "libro": "Capítulo 17, página 328."
+}

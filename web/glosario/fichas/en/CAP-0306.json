@@ -1,0 +1,77 @@
+{
+  "id": "CAP-0306",
+  "definicion": "Verifying means checking that the implementation meets what is specified. Validating means checking, with the people concerned and in their context of use, that the system satisfies the need that gave rise to the requirement.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "Two different checks",
+      "columnas": [
+        "",
+        "Verification",
+        "Validation"
+      ],
+      "filas": [
+        [
+          "What is checked",
+          "That the product meets what was specified",
+          "That the system satisfies the need in its intended use"
+        ],
+        [
+          "Against what",
+          "The specification",
+          "The people concerned and the real context"
+        ],
+        [
+          "How it is done",
+          "Tests, reviews, evidence of conformity",
+          "Observing the product in use and talking to the people who need it"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The daily transfer limit",
+      "parrafos": [
+        "The bank sets a limit of €6,000 a day. The code does what was asked: if the customer has already transferred €5,900 and wants to send another €200 from the app, the system rejects the order, and all the tests pass.",
+        "That same customer then goes into a branch and makes a €500 transfer at the counter, which does not reach the system until the evening. The app still sees room and lets the customer exceed the real limit. The program has done exactly what the specification said, so verification succeeds, but the bank has not stopped the limit from being exceeded, and validation fails.",
+        "The specification said that the limit is calculated from the operations recorded in the system, and it took for granted that every transfer goes through the same record instantly. If that does not happen in practice, either the branch process has to change or what is asked of the software has to be adjusted."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Reviewing the requirements document with the stakeholders is also a form of validation, but it does not replace watching the product in use. An Arkanoid can meet all its requirements and still be unplayable because the ball moves too fast."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Agree how each task will be checked",
+      "texto": "Before starting, set a condition that shows the task is done, for example that the collision tests finish without failures, and do not treat it as complete until you have seen the result. That gives you evidence to verify the task, although a single check rarely covers everything that was specified.",
+      "pieza": "P-094"
+    },
+    {
+      "titulo": "Note the assumption behind each important rule",
+      "texto": "Next to the rule, write what you are taking for granted, such as that all transfers go through the same record. When the assumption stops holding, you will know which rule to review."
+    },
+    {
+      "titulo": "Show what you are building to the people who will use it, early",
+      "texto": "Passing tests is not enough to know whether it solves the problem. Do not wait until you have finished: show a prototype to the people who need it and watch what they do, especially in cases that happen outside the code, such as branch operations or exceptions."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0298",
+    "CAP-0062",
+    "CAP-0003",
+    "CAP-0300"
+  ],
+  "fuentes": [
+    {
+      "texto": "NASA. (2023, 26 July). *2.4 Distinctions between product verification and product validation*. In *NASA Systems Engineering Handbook*.",
+      "url": "https://www.nasa.gov/reference/2-4-distinctions-between-product-verification-and-product-validation/",
+      "etiqueta": "nasa.gov"
+    }
+  ],
+  "libro": "Chapter 3, pages 61 to 63; chapter 5, page 135 (Spanish edition).",
+  "huella": "f924f9955d5b9d21"
+}

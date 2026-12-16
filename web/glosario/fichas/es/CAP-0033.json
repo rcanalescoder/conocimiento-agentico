@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0033",
+  "definicion": "Un argumento de aceptación organiza qué afirmaciones sostienen las evidencias de un cambio, bajo qué supuestos, para qué versión y con qué cuestiones pendientes. La notación GSN permite dibujarlo, pero no sustituye a que una persona decida si las evidencias son pertinentes.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Para qué sirve un argumento",
+      "parrafos": [
+        "Un cambio puede llegar con muchas pruebas en verde y aun así no estar claro qué demuestran. El argumento de aceptación pone en orden esa información. Empieza por la afirmación que se quiere sostener (por ejemplo, «ninguna transferencia supera el límite diario»), cuelga de ella las evidencias que la respaldan y anota en cada paso lo que se da por supuesto y lo que todavía no se ha comprobado.",
+        "La notación GSN (Goal Structuring Notation) es una forma gráfica de dibujar ese árbol de afirmaciones, evidencias y supuestos. Se plantea para los cambios de más riesgo; en uno pequeño bastan la prueba y su resultado."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Piezas del argumento",
+      "columnas": ["Pieza", "Qué recoge", "En el límite diario"],
+      "filas": [
+        ["Afirmación", "Lo que se quiere dejar sostenido", "Ninguna transferencia supera los 6.000 euros del día."],
+        ["Evidencia", "Resultados de ejecución, con su versión", "Las pruebas de 100,00 y 100,01 euros con 5.900 enviados, ejecutadas sobre un commit concreto."],
+        ["Supuesto", "Lo que se da por cierto sin probarlo aquí", "El servicio de movimientos informa bien de lo enviado hoy."],
+        ["Cuestión pendiente", "Lo que sigue abierto", "A qué día pertenece una orden que llega a medianoche."]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Qué cambia al aprobar el cambio",
+      "parrafos": [
+        "El equipo revisa el límite diario y las pruebas pasan. Quien lee solo el resultado ve verde. Quien lee el argumento ve además que la evidencia corresponde a la versión 2 de la regla, que se apoya en un servicio externo cuyo dato no se ha comprobado aquí y que la orden de medianoche no tiene respuesta.",
+        "Con eso la persona que aprueba puede tomar una decisión más ajustada: aceptar el cambio y anotar la cuestión pendiente como tarea, o pedir primero esa respuesta. El argumento no decide por ella; le enseña lo que sostiene la aceptación y lo que no."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe la afirmación en una frase",
+      "texto": "Antes de reunir evidencias, redacta qué quieres poder afirmar y para qué versión de la regla. Si no cabe en una frase, el cambio probablemente mezcla varias afirmaciones."
+    },
+    {
+      "titulo": "Enlaza cada evidencia con su ejecución",
+      "texto": "Junto a cada prueba cita el resultado concreto y el commit sobre el que se ejecutó. Un resultado de una versión anterior no acredita el candidato nuevo."
+    },
+    {
+      "titulo": "Deja visible lo que ninguna prueba comprueba",
+      "texto": "Pide al agente que enumere lo que el cambio afecta y no cubre ninguna prueba, con lo que necesita una persona para revisarlo. Esa lista alimenta las cuestiones pendientes del argumento.",
+      "pieza": "P-081"
+    },
+    {
+      "titulo": "Reserva el argumento para el riesgo alto",
+      "texto": "No hace falta dibujar uno por cada cambio. Úsalo cuando el daño de un error sea grande o cuando varias personas tengan que decidir sobre la misma evidencia."
+    }
+  ],
+  "relacionadas": ["CAP-0053", "CAP-0032", "CAP-0089", "CAP-0298"],
+  "fuentes": [],
+  "libro": "Apéndice B, página 425."
+}

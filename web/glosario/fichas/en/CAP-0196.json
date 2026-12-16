@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0196",
+  "definicion": "When several people work on the same change, they share a change record, each one carries their own branch and only the coordinator updates the common handover. That way, when the work is resumed, the status reflects the whole and not just what the last session said.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "One handover for each change",
+      "parrafos": [
+        "The handover is a file where the agent notes the state of the work: who is carrying it, the active task, the last commit with green tests, what was decided and what remains pending. If two changes are in progress in different copies of the repository, both modify the same path, docs/handover.md, and when they are merged they would clash. One will say that the active task is to fix the scoring and the other that the brick's value needs reviewing. Both statements are true, and that is why the handover for each change is kept in its own change record, in changes/<change>/handover.md, with who is carrying it, which version they are working on, which decision they are waiting for and what the next step is.",
+        "In that variant, docs/handover.md keeps only the common instructions for finding the change records, and when a session is opened it is told which change it is going to carry. The hooks have to be adapted so that they read from and write to the chosen change record."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Two colleagues on multiball",
+      "parrafos": [
+        "Two people carry tasks of the same multiball change. They share the change record and agree who maintains the handover. Each works on their own branch and leaves the result of their task and the evidence in their pull request.",
+        "Only the session of whoever coordinates the change updates the common handover as each contribution is incorporated. This way, the last agent to finish does not take the others' work as concluded, and whoever picks up the whole the next day sees the state of all the tasks even without having seen any conversation."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "The handover may contain errors, so it is best to check it. If continuous integration is configured to run the tests on that commit, its result makes it possible to check whether they passed in that environment."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Choose who maintains the common handover",
+      "texto": "Agree at the start who coordinates the change and that only that session updates it when each contribution is incorporated. The others leave their result and their evidence in their pull request."
+    },
+    {
+      "titulo": "Have the agent update the handover when closing each task",
+      "texto": "The session can be cut off without warning, for example when the quota runs out. If the handover is updated task by task, whoever continues has at least what was noted in the last update. This prompt assumes a single handover file; in the per-change-record variant it has to be adapted.",
+      "pieza": "P-019"
+    },
+    {
+      "titulo": "Test the handover with a new session",
+      "texto": "Open a session that reads only the handover, the Git history and the test results, and ask it what the active task and the next step are. If it gets it wrong, the handover is not yet good enough."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0185",
+    "CAP-0179",
+    "CAP-0135",
+    "CAP-0187"
+  ],
+  "fuentes": [],
+  "libro": "Appendix C, page 476 (Spanish edition).",
+  "huella": "9462fbe518463a4a"
+}

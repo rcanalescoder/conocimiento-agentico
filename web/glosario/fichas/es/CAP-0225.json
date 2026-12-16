@@ -1,0 +1,77 @@
+{
+  "id": "CAP-0225",
+  "definicion": "Git guarda la historia de un proyecto como una serie de commits, permite trabajar en ramas paralelas sin tocar la versión que usa el resto y deja poner nombre a un momento concreto con una etiqueta. Con un agente que programa, es la referencia para saber qué cambió, cuándo y por qué, y la base sobre la que se aplican las comprobaciones.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Del cambio en tu carpeta a la rama principal",
+      "parrafos": [
+        "Al principio, quien programa trabaja en una carpeta que no guarda historial. Con `git init` pasa a ser un repositorio y cada cambio coherente se guarda en un commit, que nadie más ve mientras esté solo en local. Para compartirlo se usa un repositorio remoto, como GitHub: se descarga con `git clone`, se publican commits con `git push` y se traen los del equipo con `git pull`. Si dos personas modifican las mismas líneas, Git puede pedir que alguien resuelva el conflicto antes de integrar.",
+        "Para organizar trabajos simultáneos se usan ramas, aunque al reunir sus cambios también pueden aparecer conflictos. Una rama es una línea paralela que parte de un punto de la historia y avanza con sus propios commits. La principal contiene la versión integrada y aceptada, y por eso suele protegerse. Una propuesta para integrar una rama en otra se presenta con una pull request, donde se reúnen el diff, la conversación, las aprobaciones y los resultados de la CI."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Piezas de Git y para qué sirven",
+      "columnas": [
+        "Pieza",
+        "Qué es",
+        "Con un agente"
+      ],
+      "filas": [
+        [
+          "Commit",
+          "Un cambio coherente guardado en la historia",
+          "Deja ver lo que hizo el agente, paso a paso"
+        ],
+        [
+          "Rama",
+          "Línea de trabajo paralela con sus propios commits",
+          "Se abre una por tarea o por cambio"
+        ],
+        [
+          "Pull request",
+          "Propuesta de integrar una rama en otra",
+          "Reúne el diff, las aprobaciones y la CI"
+        ],
+        [
+          "Etiqueta",
+          "Nombre fijo que apunta a un commit, como v1.2.0",
+          "Señala la versión entregada para poder volver a ella"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Volver a lo que se entregó",
+      "parrafos": [
+        "El juego de los ladrillos se publica con la etiqueta v1.2.0. Tras publicar la v1.3.0, la multibola empieza a fallar. No hace falta buscar entre cientos de commits cuál fue el último que funcionaba, porque v1.2.0 sigue apuntando a lo que se entregó y se probó.",
+        "Para volver a esa versión, el paquete construido desde ese commit tiene que seguir guardado o hay que poder reconstruirlo, y el procedimiento de despliegue debe estar preparado de antemano. Git permite borrar o mover una etiqueta, así que las ya publicadas se protegen."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Abre una rama por tarea y deja que la integración dependa de la verja",
+      "texto": "El agente genera y corrige en su rama y al terminar presenta una pull request. Configura la protección de la rama para que solo permita integrar cuando pasen las comprobaciones obligatorias."
+    },
+    {
+      "titulo": "Numera y etiqueta cada versión que entregues",
+      "texto": "Pide que compare lo que hace el programa con la versión anterior, asigne un número con versionado semántico, lo ponga en el mismo commit y cree la etiqueta. La petición también indica que la aplicación muestre la versión al arrancar y en sus registros. Si hay dudas sobre la compatibilidad, que pregunte antes de elegir.",
+      "pieza": "P-046"
+    },
+    {
+      "titulo": "Guarda especificación y código en el mismo candidato",
+      "texto": "Si un cambio altera un comportamiento especificado, que cite o actualice el cambio ratificado en el mismo conjunto de commits, y que justifique por qué cuando no haga falta.",
+      "pieza": "P-060"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0118",
+    "CAP-0122",
+    "CAP-0121",
+    "CAP-0114"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 6, páginas 142, 143 y 150."
+}

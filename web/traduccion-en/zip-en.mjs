@@ -85,7 +85,7 @@ version ${aviso.versionEn}. Before installing, activating or applying any piece:
   Its \`fichero\` fields give the paths of the Spanish package, not of this one: here the pieces are named as listed below.
 - \`catalogo-en.json\`: the English side of the index (titles, descriptions, capability names, text of the pieces), keyed by the same identifiers.
 - \`artifacts/prompts/<ID>/prompt.md\`: prompts, texts for asking an agent to do something. \`artifacts/skills/<ID>/SKILL.md\`: skills.
-  \`artifacts/hooks/<ID>/configuration.json\`: the configuration of the hooks (\`event\`, \`matcher\`, \`command\`). \`artifacts/adrs/<ID>/adr.md\`: decisions (ADRs).
+  \`artifacts/hooks/<ID>/configuration.json\`: the configuration of the hooks (\`event\`, \`matcher\`, \`command\`), with the program each one runs (\`.mjs\`) next to it. \`artifacts/adrs/<ID>/adr.md\`: decisions (ADRs).
   \`starter/P-000/prompt.md\`: the starter prompt.
 - Each piece has in \`catalogo.json\` its \`id\`, its \`version\`, its \`huella\` (checksum) and its provenance. A piece with \`origen: "equipo"\`
   belongs to the team; if it has \`adapta\`, it is the team's version of a book piece and, in this team, it is the one that applies.
@@ -111,6 +111,10 @@ Do not install or activate anything without the user's permission. When you have
 - Claude Code: \`.claude/skills/<name>/SKILL.md\`.
 - Codex and other agents: \`.agents/skills/<name>/SKILL.md\`, or the skills folder the project already uses. If you are not sure,
   ask the user where to put it before copying it.
+
+A hook is two things: the \`.mjs\` program, which goes in \`.claude/hooks/\`, and its configuration, which is added to \`.claude/settings.json\` without
+deleting what is already there: \`event\` is the key inside \`hooks\`. Copy \`onFailure\` too: without it, if the program does not start, the hook blocks nothing. Show the user the whole program before putting it in place, adapt the paths and the test command to their project, and
+check in a new session that it acts. Prompt P-138 explains how to do it and also works for other tools.
 
 Note in \`ruta\` the path where you left it:
 
@@ -151,7 +155,11 @@ export function zipIngles(id) {
     let texto = p.contenido;
     if (p.tipo === 'hook') {
       const h = JSON.parse(p.contenido);
-      const ingles = { event: h.evento, matcher: h.matcher, command: t.orden !== undefined ? t.orden : h.orden };
+      const ingles = { event: h.evento, matcher: h.matcher, command: t.orden !== undefined ? t.orden : h.orden, ...(h.siFalla ? { onFailure: h.siFalla } : {}) };
+      if (p.programa) {
+        const carpeta = p.fichero.slice(0, p.fichero.lastIndexOf('/') + 1);
+        entradas.push(t.programa ? { ruta: carpeta + t.programa.fichero, datos: Buffer.from(t.programa.contenido, 'utf8') } : { ruta: p.programa.fichero, datos: Buffer.from(p.programa.contenido, 'utf8') });
+      }
       if (t.orden !== undefined) traducidas++;
       texto = JSON.stringify(ingles, null, 2) + '\n';
     } else if (t.contenido !== undefined) {

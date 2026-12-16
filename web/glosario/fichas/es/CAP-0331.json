@@ -1,0 +1,79 @@
+{
+  "id": "CAP-0331",
+  "definicion": "Cada pieza del conocimiento enlazado (ficha, referencia cruzada, índice, nota de fuente, borrador y nota consolidada) tiene un equivalente en SDD con su propio estado y sus controles.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué se traduce a qué",
+      "parrafos": [
+        "Las tradiciones de notas, como el Zettelkasten o el segundo cerebro, hablan de fichas, referencias y borradores. En un proyecto con SDD esas mismas ideas se convierten en artefactos que tienen identificador, tipo y estado, y que un validador puede revisar. La tabla recoge la equivalencia. Las notas aportan identidad, enlaces y puntos de entrada; el proceso del proyecto conserva sus tipos, aprobaciones, versiones y controles de integración."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Del conocimiento enlazado a SDD",
+      "columnas": [
+        "Conocimiento enlazado",
+        "Equivalente en SDD"
+      ],
+      "filas": [
+        [
+          "Ficha con dirección",
+          "Artefacto con identificador estable"
+        ],
+        [
+          "Referencia cruzada",
+          "Relación con tipo (deriva de, se decide en, se verifica con)"
+        ],
+        [
+          "Índice o registro",
+          "Vista de capacidad, de cambio o mapa de contenido"
+        ],
+        [
+          "Nota de fuente",
+          "Evidencia y procedencia"
+        ],
+        [
+          "Borrador de entrada",
+          "Propuesta que aún no está vigente"
+        ],
+        [
+          "Nota consolidada",
+          "Intención, requisito o ADR ratificado"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Del borrador al requisito",
+      "parrafos": [
+        "Una persona del proyecto de banca de empresas escribe una nota con la pregunta del empleado que quiere anular un apunte de su propia cuenta. La pregunta queda abierta hasta que la responsable de las reglas aclare qué debe hacerse. Con la respuesta acordada, el equipo puede preparar un requisito y un caso de prueba para su revisión y ratificación.",
+        "El cambio de estado es lo que distingue las dos notas. El texto puede ser casi el mismo, pero solo la ratificada se puede citar como regla del proyecto."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Marca el estado de cada nota",
+      "texto": "Al crear una nota decide si es una propuesta o algo ratificado y anótalo en su cabecera. Quien la lea, sea una persona o un agente, sabrá si puede apoyarse en ella."
+    },
+    {
+      "titulo": "Prepara las propuestas aparte",
+      "texto": "Pide al agente que escriba lo nuevo como propuesta aislada, con su motivo y su alcance, sin tocar la especificación aprobada. La ratificación la haces tú.",
+      "pieza": "S-proponer-cambio",
+      "aparte": "La skill también prepara los cambios de la especificación con sus escenarios y deja anotada tu ratificación."
+    },
+    {
+      "titulo": "Guarda la procedencia de las fuentes",
+      "texto": "Cuando una nota resuma un documento externo, anota de dónde viene y cuándo lo recogiste. Será la evidencia con la que se revise el resumen más adelante."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0334",
+    "CAP-0335",
+    "CAP-0345",
+    "CAP-0293"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 16, página 325."
+}

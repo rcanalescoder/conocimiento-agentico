@@ -1,0 +1,56 @@
+{
+  "id": "CAP-0216",
+  "definicion": "in-toto es un marco abierto de la fundación CNCF para registrar y verificar evidencias firmadas sobre los pasos de la construcción de un programa y sus responsables. Cada paso deja una anotación firmada y una comprobación final verifica que la cadena completa coincide con lo previsto.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Una cadena de custodia para el software",
+      "parrafos": [
+        "Una lista de componentes (SBOM) dice qué hay dentro de un paquete, pero no demuestra que ese paquete sea el que salió de nuestra integración continua. SLSA añade un documento de procedencia que explica dónde, cuándo y cómo se produjo. in-toto va más lejos: define de antemano los pasos de la cadena y quién puede firmar cada uno.",
+        "Para usarlo, la organización escribe un fichero llamado layout con los pasos (por ejemplo, construir, pasar las pruebas y empaquetar) y los firmantes autorizados. Cada paso se ejecuta a través de in-toto, que anota qué ficheros entraron y cuáles salieron y lo firma. Al final, una verificación comprueba que todo coincide con el layout. El resultado se parece a la cadena de custodia de una prueba judicial: si alguien cambia algo entre la construcción y la publicación, las firmas no cuadran."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Del repositorio al paquete del juego",
+      "parrafos": [
+        "El juego de los ladrillos se publica como un paquete. El layout declara tres pasos: construir, pasar las pruebas y empaquetar, y cada uno lo firma la cuenta de la CI. Si alguien sustituye el paquete por otro antes de publicarlo, la verificación detecta que su huella no coincide con la salida registrada, siempre que compruebe el paquete que se va a publicar.",
+        "El agente no interviene en ese circuito: lo ejecuta y lo firma la CI, con credenciales que deben quedar protegidas del agente y de cualquier cambio no autorizado del flujo. Muchos equipos usan in-toto sin saberlo, porque el formato de procedencia de SLSA y las atestaciones que genera GitHub Actions siguen su formato."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Empieza comprobando qué genera ya tu integración continua",
+      "texto": "Mira si cada construcción produce una lista de componentes y un documento de procedencia, y si el paquete publicado puede verificarse contra ellos. Si falta algo, que el agente proponga los pasos sin tocar el flujo hasta que lo apruebes. La petición abarca también dependencias y vulnerabilidades, así que es más amplia que la cadena de firmas.",
+      "pieza": "P-044"
+    },
+    {
+      "titulo": "Protege las credenciales de firma",
+      "texto": "Las claves y credenciales con las que la CI firma cada paso tienen que quedar fuera del alcance del agente. Revisa quién puede cambiar el flujo de trabajo y exige revisión humana en esos cambios."
+    },
+    {
+      "titulo": "Verifica la firma y también la política",
+      "texto": "Una firma válida no basta si no se comprueba quién la produjo, qué artefacto identifica y qué política debía cumplir. Documenta quién decide qué riesgo se acepta."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0110",
+    "CAP-0104",
+    "CAP-0113",
+    "CAP-0107"
+  ],
+  "fuentes": [
+    {
+      "texto": "in-toto. (s. f.). *in-toto Attestation Framework specification* (documentación evolutiva; versión 1.2 indicada en la consulta).",
+      "url": "https://github.com/in-toto/attestation/blob/main/spec/README.md",
+      "etiqueta": "in-toto"
+    },
+    {
+      "texto": "SLSA. (s. f.). *SLSA specification* (versión 1.2).",
+      "url": "https://slsa.dev/spec/v1.2/",
+      "etiqueta": "slsa.dev"
+    }
+  ],
+  "libro": "Capítulo 6, página 162."
+}

@@ -1,0 +1,46 @@
+{
+  "id": "CAP-0211",
+  "definicion": "`/run` y `/verify` son dos skills incluidas en Claude Code. La primera arranca la aplicación y la prueba como lo haría una persona; la segunda construye el proyecto y lo ejecuta para comprobar que el cambio hace lo que debe. Ninguna de las dos ratifica una regla ni corrige lo que encuentra.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Probar jugando, no solo con pruebas",
+      "parrafos": [
+        "Las pruebas automáticas comprueban lo que alguien pensó en escribir. Con `/run`, el agente usa la aplicación como lo haría un usuario y puede dar con fallos que ninguna prueba cubría. Con `/verify`, el agente construye y ejecuta el proyecto para ver si el cambio funciona, y puede decir qué no ha podido observar.",
+        "Lo que cada una cuenta es una observación y no un veredicto repetible: un agente que juega no ejecuta dos veces exactamente la misma partida. Por eso sirven para encontrar problemas, pero la decisión de aceptar el cambio sigue en la verja de integración y en la persona que lo revisa. También hay que distinguir `/verify` de `/opsx:verify`, de OpenSpec, que compara la implementación con los artefactos del cambio."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un fallo que las 44 pruebas no veían",
+      "parrafos": [
+        "En el recorrido de la multibola, el proyecto ya tenía 44 pruebas en verde. Se lanzó `/run` y el agente jugó con un navegador sin ventana. Descubrió que un toque rápido de la barra espaciadora no sacaba la bola, algo que se confirmó a mano después.",
+        "`/run` explicó el fallo sin arreglarlo, que es lo que corresponde: corregirlo es una petición nueva y la decide el desarrollador. `/verify`, por su parte, tardó más de ocho minutos, ganó una partida con un bot, avisó de lo que no pudo ver (más de tres bolas en pantalla) y dejó en `.claude/skills/` una skill `verify` propia del proyecto. Esa skill se revisó como cualquier otro fichero antes de incluirla en el commit."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Prueba la aplicación jugando después de las pruebas automáticas",
+      "texto": "Cuando las pruebas pasen, ejecuta `/run` y fíjate en los casos que las pruebas no recorren, como los controles o varios impactos simultáneos. Guarda lo que el agente observó junto a la salida de las pruebas."
+    },
+    {
+      "titulo": "Enumera lo que ninguna prueba comprueba",
+      "texto": "Antes de pedir la integración, haz que el agente liste lo que el cambio afecta y que no cubre ninguna prueba, y que adjunte lo necesario para que una persona lo revise, como una captura o una grabación corta.",
+      "pieza": "P-081"
+    },
+    {
+      "titulo": "Convierte cada fallo hallado en una petición nueva",
+      "texto": "Si el agente encuentra un fallo y no lo arregla, pide que primero escriba una prueba que lo reproduzca y que falle por ese motivo. Después corrígelo y deja la prueba en la batería.",
+      "pieza": "P-072"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0065",
+    "CAP-0066",
+    "CAP-0067",
+    "CAP-0116"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10, página 240."
+}

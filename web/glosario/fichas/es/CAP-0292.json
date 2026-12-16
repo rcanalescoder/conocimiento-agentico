@@ -1,0 +1,80 @@
+{
+  "id": "CAP-0292",
+  "definicion": "La intención versionada es lo que se quiere del sistema, escrito en ficheros del repositorio y no solo en la conversación con el agente. Cada cambio de código se comprueba contra ese texto, y su historia queda guardada junto con la del código.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué no basta con la conversación",
+      "parrafos": [
+        "Al abrir una sesión nueva, el agente recuerda solo parte de lo que se decidió. Si la ventana de contexto (la memoria de trabajo limitada que el modelo puede leer de una vez) se llena o se mezclan intenciones distintas, aumentan las omisiones y las contradicciones. Guardar lo acordado en una especificación versionada, fuera del chat, y comprobar cada cambio contra ella hace que la especificación gobierne el cambio: cualquier comportamiento relevante tiene que corresponder a un requisito acordado y pasar comprobaciones que se puedan repetir antes de aceptarlo."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Dónde puede estar lo que se quiere",
+      "columnas": [
+        "Lugar",
+        "Qué guarda",
+        "Qué le falta"
+      ],
+      "filas": [
+        [
+          "La conversación",
+          "Las peticiones y las respuestas de una sesión",
+          "El agente recuerda solo parte al abrir otra"
+        ],
+        [
+          "El código existente",
+          "Lo que ocurre hoy",
+          "No tiene por qué ser lo que se quiso acordar"
+        ],
+        [
+          "Una lista de tareas",
+          "Qué hay que hacer",
+          "No dice cómo comprobar que está bien hecho"
+        ],
+        [
+          "La especificación versionada",
+          "Lo acordado, con su historia en Git",
+          "Hay que ratificarla: mientras no se ratifique una propuesta, sigue vigente la versión anterior"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "De triplicar a duplicar las bolas",
+      "parrafos": [
+        "Quien diseña el juego pide que el ladrillo especial deje de triplicar las bolas y pase a duplicarlas, porque quiere que su número crezca más despacio. El límite de 200 se mantiene. La petición se registra con su origen, el agente propone que «duplicar» signifique el doble de las bolas activas sin pasar de 200 y la persona responsable lo ratifica. El requisito FR-001 cambia de versión:"
+      ],
+      "codigo": "FR-001 antes:   CUANDO se destruya un ladrillo multiplicador,\n                EL SISTEMA DEBERÁ dejar min(==3== × n, 200) bolas activas.\nFR-001 después: CUANDO se destruya un ladrillo multiplicador,\n                EL SISTEMA DEBERÁ dejar min(==2== × n, 200) bolas activas.",
+      "despues": [
+        "La CI, que ejecuta las pruebas en cada cambio, comprueba que 2 bolas pasan a 4 y que 199 se quedan en 200. Como la especificación, las pruebas y el código son ficheros del mismo repositorio, Git conserva qué versión de FR-001 estaba vigente cuando se integró el cambio y contra cuál se pasaron las pruebas. Meses después, alguien puede reconstruir por qué el juego duplica las bolas sin depender de lo que quedó en una conversación."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Registra cada petición con su origen antes de proponer nada",
+      "texto": "Cuando llegue una petición, una incidencia o una queja, deja escrito quién la hace, con qué palabras, de dónde sale y qué problema quiere resolver. La skill lo hace como paso previo a cualquier propuesta.",
+      "pieza": "S-registrar-intencion"
+    },
+    {
+      "titulo": "Plantea cada cambio como una modificación de la especificación vigente",
+      "texto": "En lugar de reescribirla entera, el cambio dice qué añade, qué modifica y qué retira, y por qué. Así queda claro qué cambió entre una versión y otra.",
+      "pieza": "P-027"
+    },
+    {
+      "titulo": "Actualiza la especificación en el mismo cambio que el código",
+      "texto": "Si el cambio modifica un comportamiento especificado, pide que cite el cambio que ya ratificaste o que te proponga la nueva redacción, y que todo viaje en la misma entrega. Si no cambia nada de lo acordado, que explique por qué. Es una petición al agente; no impide que alguien lo olvide si no se comprueba en la integración.",
+      "pieza": "P-060"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0300",
+    "CAP-0293",
+    "CAP-0305",
+    "CAP-0303"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 1, página 23."
+}

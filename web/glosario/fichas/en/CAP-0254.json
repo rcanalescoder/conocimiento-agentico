@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0254",
+  "definicion": "/plan is a Claude Code command that puts the session into planning mode. In that mode the agent reads the project and proposes what it would do, but does not edit any file until the person approves the plan.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it is for",
+      "parrafos": [
+        "When a brief leaves decisions open, an agent with permission to edit tends to settle them on its own and carry on, and the reader finds out when reviewing the code. Planning mode separates the two moments: first the agent explores and presents a proposal, and only afterwards, with the proposal approved, does it start touching files.",
+        "You type /plan followed by the prompt. If the session was already in plan mode, the text after the command is ignored, so the prompt must be written as a normal message."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Planning multiball before programming it",
+      "parrafos": [
+        "In the brick-breaking game, multiball has to be added: when an x3 brick is broken, the balls triple, up to a maximum of 200. Whoever runs the project writes a command like the following and asks the agent, before proposing anything, to list the decisions that are still open:"
+      ],
+      "codigo": "/plan describe multiball and its edge cases",
+      "despues": [
+        "The agent reads the code and returns, instead of changes, a list of unresolved questions, such as where the new balls appear or what happens if the player wins and loses at the same instant. It also proposes the edge cases (zero balls, one, intermediate values and the cap of 200) and a split of the work by files.",
+        "The person corrects what the agent had taken for granted, writes in a message the decisions they ratify and only then approves the plan. The agent will no longer have to guess those decisions when it writes the code."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "An approved plan is not a specification",
+      "parrafos": [
+        "Approving a plan lets the agent start editing, but it does not turn what the plan says into a ratified rule of the project. The agreed rules still need their place in the specification and their check."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask it to explore without modifying anything",
+      "texto": "Before approving a plan, ask the agent to read the specifications and the affected code and to tell you which rules exist and which options it sees. The prompt tells it not to create or change files, and planning mode reinforces that instruction during the session.",
+      "pieza": "P-115"
+    },
+    {
+      "titulo": "Make sure the open decisions reach you",
+      "texto": "If you delegate a decision to the agent, it should explain the options in plain words and leave the chosen one noted as pending ratification. That way you know what you approved and what it assumed.",
+      "pieza": "P-032"
+    },
+    {
+      "titulo": "Save the approved plan as a file",
+      "texto": "Ask for the plan to be placed in the change folder before the first edit. When closing, the agent compares what it has touched with that plan and declares any file the plan did not mention. The prompt also asks that an undeclared change not be merged, and that is only enforced if someone reviews that comparison.",
+      "pieza": "P-054"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0252",
+    "CAP-0251",
+    "CAP-0218",
+    "CAP-0084"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 10, page 238 (Spanish edition).",
+  "huella": "21352232d6e08f25"
+}

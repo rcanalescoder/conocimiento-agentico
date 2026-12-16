@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0282",
+  "definicion": "Las instrucciones del proyecto, como un CLAUDE.md, orientan la forma de trabajar del agente. La especificación recoge lo que se ha acordado que haga el programa. Conviene guardarlas en sitios distintos y enlazarlas.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué guarda cada sitio",
+      "parrafos": [
+        "Un CLAUDE.md (o AGENTS.md, su equivalente en otros agentes) recoge la visión del proyecto, sus convenciones de código, su estructura de carpetas, sus prohibiciones y los comandos que usa, como el que ejecuta las pruebas. Las skills explican cómo hacer una tarea concreta, en ese proyecto o en varios. Con ambos, el agente trabaja de forma más consistente, pero todavía falta decir qué debe hacer el programa. Un CLAUDE.md puede contener también requisitos; el problema es que ahí se mezclan con las normas de trabajo y cuesta saber cuáles están acordados.",
+        "Lo que el juego debe hacer necesita otros artefactos donde quede escrito qué ocurre al romper un ladrillo multibola, cómo se calcula la puntuación, qué comportamiento sigue vigente después de un cambio, qué decisión se tomó y por qué, y qué evidencia demuestra hoy que se cumple."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Por qué no basta con guardar más cosas en el contexto",
+      "parrafos": [
+        "Claude Code conserva las conversaciones y permite reabrirlas, pero una sesión nueva, o la de otra persona del equipo, no recupera todos los acuerdos ni sabe cuáles siguen vigentes. Y si todo se guarda en CLAUDE.md, el agente tiene más que leer, aparecen contradicciones y cuesta más saber qué fichero tiene autoridad sobre cada decisión. Por eso conviene que ese fichero sea breve y que cada instrucción se pueda llevar a la práctica."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Cuántas bolas puede haber en pantalla",
+      "parrafos": [
+        "Le preguntas al agente cuántas bolas puede haber en pantalla y responde que 200. Puede haberlo leído en la especificación, haberlo deducido del código o suponerlo. Pídele que te diga de qué fichero lo ha sacado.",
+        "Si lo ha leído en la especificación, hay un acuerdo que puedes consultar. Si lo ha sacado del código, sabes lo que el programa hace hoy, pero no si alguien lo decidió o si es un descuido. En ese caso, el equipo decide el límite y lo escribe en la especificación, y el CLAUDE.md solo dice dónde está."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide la fuente de cada regla",
+      "texto": "Elige dos o tres reglas con un valor concreto, pregúntaselas al agente y pide el fichero y la línea de donde sale cada respuesta. Las que solo estén en el código están pendientes de que alguien las acuerde."
+    },
+    {
+      "titulo": "Revisa qué instrucciones del CLAUDE.md no tienen respaldo",
+      "texto": "Pide al agente que señale cada instrucción sin un fichero que la respalde, ya sea una especificación, una decisión registrada, una prueba o la guía de pruebas, y que proponga dónde guardarla para poder reconstruir el CLAUDE.md sin ella. Una convención sencilla, como el idioma de los comentarios, puede quedarse en el CLAUDE.md.",
+      "pieza": "P-098"
+    },
+    {
+      "titulo": "Mantén el CLAUDE.md corto y con motivo",
+      "texto": "Escribe cada regla con una acción clara, su motivo y las condiciones que la limitan, y revisa de vez en cuando las que ya no correspondan al proyecto. Indica dónde están los requisitos y las decisiones aprobadas, para consultarlos cuando haya discrepancias.",
+      "pieza": "P-055"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0300",
+    "CAP-0145",
+    "CAP-0291",
+    "CAP-0126"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 2, páginas 40 y 44."
+}

@@ -1,0 +1,85 @@
+{
+  "id": "CAP-0278",
+  "definicion": "What the agent can do without asking, which files it cannot touch and when it must stop are set by the project's configuration (permissions and hooks), not by the specification. The agent's own security is part of this: which secrets it has within reach, where it runs the code and which dependencies it adds.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The specification says what to do and the configuration says what is allowed",
+      "parrafos": [
+        "An agent is a model that can choose its own actions: editing a file, running the tests or installing a dependency. The specification describes what the product must do, but it does not stop the agent from touching a file it should not. That is decided by the configuration, which sorts each action into three answers according to the risk:"
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "columnas": [
+        "Rule",
+        "What it does",
+        "What it is usually assigned"
+      ],
+      "filas": [
+        [
+          "allow",
+          "Permits the action without asking",
+          "Reads, searches and local test runs"
+        ],
+        [
+          "ask",
+          "Stops until you respond",
+          "Editing the specification or protected tests, adding dependencies, sending changes to the remote"
+        ],
+        [
+          "deny",
+          "Blocks the action",
+          "Secrets, credentials, production environments and destructive deletions"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Letting it edit the game but not its tests or its secrets",
+      "parrafos": [
+        "In Arkanoid, the agent is allowed to edit the game code, but not the already ratified tests or the deployment configuration. Part of that policy is declared in the `.claude/settings.json` file, which is in Git and is reviewed like code:"
+      ],
+      "codigo": "{\n  \"permissions\": {\n    \"deny\": [\"Read(/==.env==)\", \"Read(/secrets/**)\"],\n    \"ask\": [\"Edit(/specs/**)\", \"Bash(npm install *)\"]\n  }\n}",
+      "despues": [
+        "These are only some rules: those for the ratified tests and the deployment are added in the same way. With these, the agent cannot open the secrets files with its reading tool and must ask before editing the specification or installing a package with `npm install`. There is a limit: a rule watches the tools it recognises, and a command launched from the terminal could get around it. That is why real secrets do not go in the repository, they are isolated with limited credentials and, where available, the system's isolation (*sandbox*) is used."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "The split needs balance. If everything asks for confirmation, you end up pressing accept without reading, and if nothing does, you hand over the keys to the repository."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Set what it cannot touch without your permission",
+      "texto": "Ask it to block the editing of ratified tests and deployment configuration, and not to publish, delete data or spend through the API without your express yes. The prompt tells the agent; for it to apply even if the agent forgets the instruction, also declare those rules in the permissions.",
+      "pieza": "P-037"
+    },
+    {
+      "titulo": "Keep secrets out of its reach",
+      "texto": "Deny reading of the credential files for the session and its subagents, and also check access through the terminal and through MCP. The rule in CLAUDE.md reminds the agent of the restriction; the permission only makes it effective on the routes it covers.",
+      "pieza": "P-087"
+    },
+    {
+      "titulo": "Review what comes from outside before installing it",
+      "texto": "Before installing a third-party skill, rules file or MCP server, ask it to show you its contents and the permissions it uses. External text that the agent reads can carry hidden instructions.",
+      "pieza": "P-059"
+    },
+    {
+      "titulo": "Calibrate the split with the actions you really use",
+      "texto": "Start with reads and local tests in allow, leave in ask what changes rules or dependencies and move the irreversible to deny. Adjust with use, without letting approval fatigue lead you to accept without looking."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0291",
+    "CAP-0286",
+    "CAP-0290",
+    "CAP-0282"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 5, page 134 (Spanish edition).",
+  "huella": "3d3434a3a853991d"
+}

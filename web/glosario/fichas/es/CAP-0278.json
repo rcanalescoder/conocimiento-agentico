@@ -1,0 +1,84 @@
+{
+  "id": "CAP-0278",
+  "definicion": "Qué puede hacer el agente sin preguntar, qué ficheros no puede tocar y cuándo debe parar lo fija la configuración del proyecto (permisos y hooks), no la especificación. La seguridad del propio agente forma parte de ello: qué secretos tiene a su alcance, dónde ejecuta el código y qué dependencias añade.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "La especificación dice qué hacer y la configuración, qué se permite",
+      "parrafos": [
+        "Un agente es un modelo que puede elegir sus propias acciones: editar un fichero, ejecutar las pruebas o instalar una dependencia. La especificación describe lo que debe hacer el producto, pero no impide que el agente toque un fichero que no debía. Eso lo decide la configuración, que reparte cada acción en tres respuestas según el riesgo:"
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "columnas": [
+        "Regla",
+        "Qué hace",
+        "Qué se le suele asignar"
+      ],
+      "filas": [
+        [
+          "allow",
+          "Permite la acción sin preguntar",
+          "Lecturas, búsquedas y ejecución local de las pruebas"
+        ],
+        [
+          "ask",
+          "Se detiene hasta que respondes",
+          "Editar la especificación o las pruebas protegidas, añadir dependencias, enviar cambios al remoto"
+        ],
+        [
+          "deny",
+          "Bloquea la acción",
+          "Secretos, credenciales, entornos de producción y borrados destructivos"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dejar editar el juego pero no sus pruebas ni sus secretos",
+      "parrafos": [
+        "En el Arkanoid se deja al agente editar el código del juego, pero no las pruebas ya ratificadas ni la configuración del despliegue. Parte de esa política se declara en el fichero `.claude/settings.json`, que está en Git y se revisa como el código:"
+      ],
+      "codigo": "{\n  \"permissions\": {\n    \"deny\": [\"Read(/==.env==)\", \"Read(/secrets/**)\"],\n    \"ask\": [\"Edit(/specs/**)\", \"Bash(npm install *)\"]\n  }\n}",
+      "despues": [
+        "Son solo algunas reglas: las de las pruebas ratificadas y el despliegue se añaden de la misma forma. Con estas, el agente no puede abrir los ficheros de secretos con su herramienta de lectura y debe consultar antes de editar la especificación o instalar un paquete con `npm install`. Hay un límite: una regla vigila las herramientas que reconoce, y una orden lanzada desde la terminal podría saltársela. Por eso los secretos reales no van en el repositorio, se aíslan con credenciales limitadas y, donde esté disponible, se usa el aislamiento del sistema (*sandbox*)."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "El reparto necesita equilibrio. Si todo pide confirmación se acaba pulsando aceptar sin leer, y si nada la pide se entregan las llaves del repositorio."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Fija qué no puede tocar sin tu permiso",
+      "texto": "Pide que bloquee la edición de las pruebas ratificadas y de la configuración de despliegue, y que no publique, borre datos ni gaste por API sin tu sí expreso. La petición se lo dice al agente; para que se aplique aunque olvide la instrucción, declara también esas reglas en los permisos.",
+      "pieza": "P-037"
+    },
+    {
+      "titulo": "Aparta los secretos de su alcance",
+      "texto": "Deniega la lectura de los ficheros de credenciales para la sesión y sus subagentes, y comprueba también el acceso por la terminal y por MCP. La regla de CLAUDE.md recuerda la restricción; el permiso solo la hace efectiva en las vías que cubre.",
+      "pieza": "P-087"
+    },
+    {
+      "titulo": "Revisa lo que viene de fuera antes de instalarlo",
+      "texto": "Antes de instalar una skill, un fichero de reglas o un servidor MCP de terceros, pide que te enseñe su contenido y los permisos que usa. El texto externo que el agente lee puede llevar instrucciones escondidas.",
+      "pieza": "P-059"
+    },
+    {
+      "titulo": "Calibra el reparto con las acciones que de verdad usas",
+      "texto": "Empieza con lecturas y pruebas locales en allow, deja en ask lo que cambia reglas o dependencias y pasa a deny lo irreversible. Ajusta con el uso, sin dejar que la fatiga de aprobar te lleve a aceptar sin mirar."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0291",
+    "CAP-0286",
+    "CAP-0290",
+    "CAP-0282"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 5, página 134."
+}

@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0183",
+  "definicion": "Lo que se acuerda por escrito sirve de referencia para revisar lo que entrega el agente. El agente puede no haber participado en la reunión donde se decidió una regla ni disponer de la conversación anterior. Por eso conviene dejar los acuerdos en ficheros que pueda consultar.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué la memoria de las personas ya no basta",
+      "parrafos": [
+        "Cuando una regla solo se acuerda de palabra, quien la programa lo hace como la recuerda. Con el tiempo, nadie sabe explicar por qué es así, y revisar un cambio exige depender de la memoria de quien estuvo presente. Con un agente que escribe código en segundos, el problema se agrava: el agente no estuvo, no conserva la conversación de la sesión anterior y construye sobre lo que encuentra. Lo escrito, en cambio, se puede abrir, comparar con lo entregado y discutir.",
+        "Por eso las técnicas que se heredan de la ingeniería del software, como los requisitos estructurados, las historias de usuario o los registros de decisiones de arquitectura, se vuelven prácticas de uso diario: cada una guarda un tipo de acuerdo en un sitio fijo del repositorio, y revisar consiste en contrastar lo entregado con ese acuerdo."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La regla del x3",
+      "parrafos": [
+        "En una reunión se acuerda que el ladrillo x3 triplique las bolas sin pasar nunca de 200. Si nadie lo escribe, quien programa la regla lo hace como la recuerda. Meses después alguien pregunta por qué se triplica y no se duplica, y nadie sabe contestar.",
+        "Si el acuerdo se escribe en un requisito y se enlaza con su prueba, el agente que recibe el encargo tiene delante la referencia. Cuando entrega el código, se contrasta con ese texto, y la discusión es sobre qué dice el requisito y no sobre qué recuerda cada uno."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Lo escrito sirve de referencia solo mientras esté al día. Un requisito que ya no refleja lo decidido engaña igual que una memoria equivocada, de modo que conviene registrar cada cambio de una regla sobre el propio requisito."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe el valor que cambia el comportamiento",
+      "texto": "Cuando un máximo o un límite determine lo que hace el programa, ponle nombre y sitio en la especificación. Si aparece una palabra sin medida, como rápido o adecuado, pide al agente que proponga una cifra y decídela tú.",
+      "pieza": "P-025"
+    },
+    {
+      "titulo": "Plantea cada cambio como un delta",
+      "texto": "Que el agente describa qué añade, qué modifica y qué retira sobre la especificación vigente, y por qué, sin reescribirla entera. Cada petición queda registrada con la fecha y lo decidido.",
+      "pieza": "P-027"
+    },
+    {
+      "titulo": "Guarda cada duda resuelta",
+      "texto": "Las respuestas que das en el chat no se quedan en el chat: que se escriban en la especificación como decisiones, junto a la pregunta que las motivó.",
+      "pieza": "P-050"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0161",
+    "CAP-0189",
+    "CAP-0172",
+    "CAP-0185"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 3 y 4, páginas 78 y 79."
+}

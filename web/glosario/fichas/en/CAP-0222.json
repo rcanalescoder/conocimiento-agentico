@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0222",
+  "definicion": "AsyncAPI is a specification for describing the messages and events that services exchange, in the same way that OpenAPI describes HTTP calls. Agreeing on an event's name, its fields and its meaning prevents each service from interpreting it in its own way.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "A contract for what is published and what is listened to",
+      "parrafos": [
+        "Not all communication between services is a request that waits for a response. Often it is asynchronous: a service publishes that something has happened, such as “a transfer has been executed”, and other interested services receive it and react at their own pace, without the sender knowing who is listening. That event is also a contract, because you have to agree on what it is called, what fields it carries and what each one means.",
+        "AsyncAPI is used to write down that agreement in a format that can be reviewed and processed. With contracts like these, an agent working on one service does not need to load the whole system into its context: it only needs its own service, the contracts of the services it talks to and the rules it cannot break."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The notice of an executed transfer",
+      "parrafos": [
+        "In a bank, the transfers module writes the entry to its database and publishes an event so that the notification and fraud services find out. The event's contract fixes its name, the amount, the accounts involved and what each field means.",
+        "If you later want to change the meaning of a field, it is not enough to touch one service: you have to version the contract, modify the services that consume it and deploy them in the right order. The two steps of writing and publishing do not happen within the same operation, so if the process crashes between them, the notice is lost. To reduce that risk the outbox pattern is used, which stores the event in an outgoing table within the same database transaction and dispatches it afterwards. Dispatching also needs retries and proper handling of possible duplicates."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Splitting into services only pays off when there are other reasons, such as different teams or delivery rhythms. A modular monolith can isolate the work without having to version events between processes."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write the event's contract before implementing it",
+      "texto": "Agree on name, fields and meaning, and keep the contract in the repository so that it is reviewed like any other change."
+    },
+    {
+      "titulo": "Change contracts without breaking consumers",
+      "texto": "Add the new without removing the old, publish the incompatible version as a new one and rehearse how to roll back before deploying.",
+      "pieza": "P-047"
+    },
+    {
+      "titulo": "Combine the contract with contract tests in CI",
+      "texto": "Each service that consumes the event states what it needs, and the provider must pass those expectations before merging."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0025",
+    "CAP-0023",
+    "CAP-0224",
+    "CAP-0223"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 4, pages 102 and 104 (Spanish edition).",
+  "huella": "b4898b15de83623c"
+}

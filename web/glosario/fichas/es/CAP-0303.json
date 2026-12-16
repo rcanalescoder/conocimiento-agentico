@@ -1,0 +1,75 @@
+{
+  "id": "CAP-0303",
+  "definicion": "Cuando la conversación es el único sitio donde queda la intención, es fácil perder acuerdos, dejar tareas a medias y no enterarse de lo que el agente ha decidido por su cuenta.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "Qué se pierde al trabajar solo por conversación",
+      "columnas": [
+        "Problema",
+        "Qué ocurre"
+      ],
+      "filas": [
+        [
+          "El contexto se dispersa",
+          "Las reglas acaban repartidas entre chats viejos, notas sueltas, incidencias y el código. Cada sesión nueva exige volver a explicar cuál es el acuerdo vigente."
+        ],
+        [
+          "El agente decide lo que no hemos aclarado",
+          "Ante un caso sin concretar, el agente puede seguir sin preguntar y rellenar el hueco con lo que le parece más probable, que a menudo es razonable pero distinto de lo que el proyecto necesitaba."
+        ],
+        [
+          "Parte del encargo queda sin terminar",
+          "El agente resuelve lo más visible y deja a medias los casos menos obvios. Al revisar hay que comparar el resultado con el encargo entero y leer los avisos de las pruebas, del compilador o del propio agente."
+        ],
+        [
+          "La ejecución depende de la sesión",
+          "Un límite de uso, un corte de conexión o una ventana de contexto llena pueden interrumpir el trabajo sin dejar claro qué quedó hecho, qué falta y desde dónde seguir."
+        ],
+        [
+          "Lo que no se ve puede quedar sin revisar",
+          "En pantalla se ve si la bola rebota, pero no si el código está duplicado, tiene fallos de seguridad o lo entenderá otra persona dentro de seis meses. Ese trabajo exige reglas explícitas y comprobaciones repetibles."
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un juego que se abre y puntúa mal",
+      "parrafos": [
+        "Un Arkanoid puede abrirse, dejar jugar y parecer correcto, y aun así puntuar mal cuando dos bolas golpean el mismo ladrillo. Probar el juego en el caso que acabamos de ejecutar solo demuestra que se ejecuta en ese caso, y para saber si hace lo que pedimos hay que compararlo con el comportamiento acordado.",
+        "Por eso, cuando el agente dice que ha terminado, hace falta saber qué requisitos ha cumplido y qué pruebas lo demuestran. Cada versión del juego añade reglas que se cruzan con las anteriores: cuando la multibola triplica las bolas hay que decidir cuántas puede haber a la vez, y con la puntuación, si un ladrillo da sus puntos una sola vez aunque lo toquen dos bolas. Si nadie deja escritas esas respuestas, el agente elige una por su cuenta."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Algunos de estos problemas aparecen también en proyectos bien documentados; trabajar solo por chat hace que sea más difícil verlos. La ficha *Diferencia con chatear* explica qué cambia cuando lo acordado queda en ficheros."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide las dudas antes que el código",
+      "texto": "Antes de una funcionalidad nueva, pide al agente la lista de decisiones que la especificación no resuelve y qué haría el código si no decidiera nada. Así respondes tú antes de que el agente lo suponga.",
+      "pieza": "P-003"
+    },
+    {
+      "titulo": "Revisa el encargo entero, no solo lo que se ve",
+      "texto": "Antes de dar por terminada la tarea, haz que el agente repase punto por punto lo que le pediste y diga qué está hecho, qué falta y qué no ha podido comprobar. Asigna cada pendiente a alguien o deja escrito por qué se aplaza.",
+      "pieza": "P-041"
+    },
+    {
+      "titulo": "Deja escrito dónde se queda el trabajo si se interrumpe",
+      "texto": "Pide que, al parar por el motivo que sea, deje anotado quién lleva la tarea, qué se decidió, qué queda y las trampas conocidas. La siguiente sesión empieza por ahí. Como un corte puede llegar sin avisar, pide también que lo actualice durante las tareas largas.",
+      "pieza": "P-019"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0284",
+    "CAP-0307",
+    "CAP-0275",
+    "CAP-0306"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 1, página 22."
+}

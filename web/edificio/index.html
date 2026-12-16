@@ -25,6 +25,7 @@
 
     <nav class="barra-local" data-solo="libro" aria-label="Catálogo del libro SDD" data-t-label="localNavLabel">
       <a href="./" data-inicio data-enlace="explorar" aria-current="page" data-t="navExplore">Explorar</a>
+      <a href="glosario/" data-enlace="glosario" data-t="navGlossary">Glosario</a>
       <a href="guia/" data-enlace="guia" data-t="navGuideLocal">Guía explicada</a>
     </nav>
 
@@ -81,6 +82,7 @@
           <button type="button" data-zoom="1" data-t-label="zoomIn">+</button>
           <button type="button" data-encuadrar data-t="fit">Encuadrar</button>
         </div>
+        <button type="button" class="boton-fino" data-todo data-t="showAll" hidden>Ver todo</button>
         <button type="button" class="boton-fino" data-repite data-t="replay" hidden>Volver a contar</button>
         <label class="separacion" data-separacion-caja><span data-t="separation">Separación</span>
           <input type="range" min="0.6" max="4" step="0.05" value="2.8" data-separacion></label>
@@ -111,6 +113,9 @@
   <script src="i18n.js"></script>
   <script src="escena.js"></script>
   <script src="despiece.js"></script>
+  <script src="peticion-inicial.js"></script>
+  <script src="peticion-existente.js"></script>
+  <script src="glosario-indice.js"></script>
   <script src="cargar.js"></script>
   <script src="app.js"></script>
 

@@ -1,0 +1,79 @@
+{
+  "id": "CAP-0041",
+  "definicion": "A gate is a check that really blocks a change. To be one it has to meet three conditions: a program can run it, the project's policy requires its result and, if it fails, the change does not move forward.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Three conditions",
+      "parrafos": [
+        "A test on its own does not stop a change that makes it fail from being merged. The gate is what turns that test into a condition: the project's policy obliges the change to pass it before merging. A check becomes a gate when it meets all three conditions at once, and it is enough for one to fail for the control to remain only a recommendation."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "columnas": [
+        "Condition",
+        "What it means",
+        "When it fails"
+      ],
+      "filas": [
+        [
+          "Runnable",
+          "A program carries it out; if a deterministic result is sought, it gives the same verdict every time under the same conditions",
+          "It depends on a person's judgement each time"
+        ],
+        [
+          "Mandatory",
+          "The policy requires its result and the permissions prevent whoever implements from skipping the control",
+          "It is only written in a document or the agent can remove it"
+        ],
+        [
+          "With consequences",
+          "If it fails, the change does not move forward, because red blocks the merge",
+          "The failure is reported but the merge button is still available"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The ball cap in three versions",
+      "parrafos": [
+        "In the brick game there is a test that makes sure there are never more than 200 balls. If someone sets the cap at 201, that test fails. What changes is what happens next, and it can be organised in three ways.",
+        "In the first, the README asks for the tests to be run before merging. There is a test, but no program that requires it: it is not mandatory. In the second, continuous integration runs the test and shows red, but the platform allows the merge anyway: the consequence is missing. In the third, the agent can edit the continuous integration file and remove the test step without anyone noticing: the permissions do not support the obligation.",
+        "For it to work as a gate, the test must run automatically, the policy must require its result and the branch must prevent the merge if it fails or is pending. The permissions must also prevent whoever makes the change from removing or sidestepping the control."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "What a gate does not see",
+      "parrafos": [
+        "A gate only checks what someone has known how to put in the test. That a test passes does not tell you whether it checks what really matters, and that decision remains a person's."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for a single command that accepts the change",
+      "texto": "Ask for one command that checks that all the tests pass, that the approved tests and cases have not changed and that nothing is left uncommitted, and for continuous integration to run that same command. Also ask it to show you that the gate fails when it should.",
+      "pieza": "P-043"
+    },
+    {
+      "titulo": "Write the merge policy",
+      "texto": "Ask for a file that records which tests are mandatory, which paths require a person's review and which changes always stop the work. Have continuous integration evaluate it on the candidate commit.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Turn on branch protection yourself",
+      "texto": "No prompt can make a step mandatory by itself. Ask the agent which branch protection options you need to turn on in the repository platform, and turn them on yourself."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0116",
+    "CAP-0122",
+    "CAP-0113",
+    "CAP-0315"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 8, page 183 (Spanish edition).",
+  "huella": "50d326cf18c01210"
+}

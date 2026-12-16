@@ -1,0 +1,83 @@
+{
+  "id": "CAP-0305",
+  "definicion": "Spec-driven development (SDD) works with a versioned specification that guides how code is generated, checked and evolved. The term predates coding agents, and since 2025 it has been used mostly in connection with them.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Where the name comes from",
+      "parrafos": [
+        "*Specification-Driven Development* already appears in an academic paper from 2004 that combined test-driven development with design by contract. In 2025 the term took on a new meaning around coding agents: specifications began to be used as artefacts that are kept and that guide code generation. Sean Grove's talk “The New Code” and Birgitta Böckeler's later analysis of Kiro, Spec Kit and Tessl helped spread that use.",
+        "In that talk, Grove says that writing code accounts for between 10 and 20% of the value of a programmer's work. The rest lies in understanding what is needed and agreeing on it, and many of those reasons cannot be read in the code."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Two Arkanoid changes, two levels of rigour",
+      "parrafos": [
+        "Piskala's framework leaves prototypes and small changes outside SDD. For a product that already works with a specification, the approach adopted here is to adjust the level of rigour rather than switch it off, because leaving small changes out can let the code start to diverge.",
+        "A rule in CLAUDE.md sets how many checks a change has to pass according to its scope, and makes clear who decides that classification. Correcting the text of an Arkanoid menu is delivered without a review round. Raising the ball cap changes FR-002, and a person reviews that change before anyone touches the code.",
+        "The checks required afterwards depend on the risk of the change."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What it should contain and what to avoid",
+      "parrafos": [
+        "Piskala warns of four pitfalls: writing so much detail that the specification costs more than the code, not keeping it up to date, spending more time on the tool than on the product, and accepting anything that passes an automatic check. If the Arkanoid specification starts to take longer than the game itself, it has most likely absorbed implementation details and needs trimming.",
+        "Agarwal and his colleagues observed that many people add implementation details to the specification, which can guide the agent but can also become outdated when the code changes. The specification holds the behaviour that should be preserved (a ball that touches the bottom edge costs a life). Incidental details, such as the library that draws the canvas, go in an ADR (the record of a design decision and its reason) or in the code, unless they form part of an agreed constraint or an external contract."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Classify the change before starting",
+      "texto": "If it does not touch behaviour (a piece of text, a colour), deliver it in a single commit with its tests. If it touches a business rule, payments, identity or personal data, change the specification first and wait for a person to review it.",
+      "pieza": "P-048"
+    },
+    {
+      "titulo": "Keep only what has been agreed in the specification",
+      "texto": "Describe the behaviour and the accepted constraints, and move incidental implementation details to an ADR or to the code.",
+      "pieza": "P-049"
+    },
+    {
+      "titulo": "Keep the specification and the code together",
+      "texto": "When a change modifies a specified behaviour, ask the agent to update or cite the ratified change in the same candidate, or to justify why that is not needed.",
+      "pieza": "P-060"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0300",
+    "CAP-0292",
+    "CAP-0302",
+    "CAP-0293"
+  ],
+  "fuentes": [
+    {
+      "texto": "Ostroff, J. S., Makalsky, D. and Paige, R. F. (2004). *Agile specification-driven development*. In Extreme Programming and Agile Processes in Software Engineering (XP 2004) (LNCS 3092, pp. 104–112). Springer.",
+      "url": "https://doi.org/10.1007/978-3-540-24853-8_12",
+      "etiqueta": "Springer"
+    },
+    {
+      "texto": "Böckeler, B. (2025, 15 October). *Understanding spec-driven development: Kiro, spec-kit, and Tessl*. martinfowler.com.",
+      "url": "https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Grove, S. (2025, 11 July). *The new code* [Video]. AI Engineer.",
+      "url": "https://www.youtube.com/watch?v=8rABwKRsec4",
+      "etiqueta": "youtube.com"
+    },
+    {
+      "texto": "Piskala, D. B. (2026). *Spec-driven development: From code to contract in the age of AI coding assistants* [Preprint].",
+      "url": "https://arxiv.org/abs/2602.00180",
+      "etiqueta": "arXiv"
+    },
+    {
+      "texto": "Agarwal, S., Singhal, A., Macvean, A., Vasilescu, B. and Breaux, T. (2026). *Spec-driven development as prescribed and as practiced* [Preprint].",
+      "url": "https://arxiv.org/abs/2608.25202",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Chapter 9, page 193 (Spanish edition).",
+  "huella": "c313535b252cf3b0"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0146",
+  "definicion": "Una cadena de artefactos es la secuencia de documentos guardados en el repositorio en la que cada uno sale del anterior y alimenta el siguiente: primero se escribe qué se quiere, después cómo se hará y por último qué tareas hay que ejecutar.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Un documento por decisión",
+      "parrafos": [
+        "Cuando se pide una funcionalidad a un agente en una sola frase, él decide por su cuenta qué hay que cumplir, cómo se construye y en qué orden se trabaja, todo mezclado y a la vez en su contexto. Una cadena de artefactos separa esas decisiones en documentos distintos, cada uno con un momento y un lector. Se pueden revisar uno a uno, se guardan junto al código y Git conserva su historia, de modo que se ve quién cambió una regla, cuándo y con qué implementación.",
+        "GitHub Spec Kit, una herramienta de especificaciones, trabaja así. Su secuencia básica va de la constitución (los principios del proyecto) a la especificación, el plan y las tareas, y después a la implementación. Cada comando lee lo que dejó el anterior: el plan se prepara a partir de la especificación y consulta la constitución, y las tareas desglosan el plan. Otras herramientas organizan sus artefactos de otra manera, y lo que cuenta es que cada documento sea la entrada del paso que sigue y no un texto aparte."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un descuento en el carrito",
+      "parrafos": [
+        "Una tienda en línea quiere que la tercera unidad de un mismo producto salga a mitad de precio. En la especificación (spec.md) se escribe el comportamiento: cuándo se aplica, a qué unidad y qué ocurre si el cliente quita una del carrito. Quien la lee puede encontrar reglas que faltan antes de que existan en código.",
+        "El plan (plan.md) traduce eso a una solución: qué módulo calcula el precio y cómo se comprobará. Las tareas (tasks.md) lo parten en unidades pequeñas, cada una lo bastante concreta para implementarse y probarse. Una comprobación de solo lectura que compare los tres documentos puede detectar que la regla de quitar una unidad no tiene ninguna tarea, y avisarlo sin tocar nada.",
+        "Si alguien edita spec.md más adelante y nadie actualiza plan.md y tasks.md, la cadena se rompe: los documentos de abajo ya no responden a los de arriba."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "La cadena no ratifica nada",
+      "parrafos": [
+        "Que cada documento alimente al siguiente no garantiza que su contenido sea correcto ni que una persona lo haya aprobado. Esos documentos son ficheros editables, y la revisión y la protección de los más importantes hay que añadirlas en el repositorio."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Guarda el plan antes de editar y compáralo al cerrar",
+      "texto": "Pide que el plan se guarde en la carpeta del cambio antes de la primera edición y que, al cerrar, se compare con lo que se tocó. Pide que declare cualquier fichero que el plan no mencionaba. La petición indica que un cambio no declarado no debe integrarse, pero hace falta configurar una comprobación para bloquearlo.",
+      "pieza": "P-054"
+    },
+    {
+      "titulo": "Revisa los documentos sin modificarlos",
+      "texto": "Pide a un agente que lea especificación, plan y tareas sin tocar ningún fichero y te diga qué requisito no tiene tarea, qué tarea no responde a ningún requisito y qué término se usa con dos sentidos. La petición está escrita para los nombres de Spec Kit y puede adaptarse a otros.",
+      "pieza": "P-103"
+    },
+    {
+      "titulo": "Implementa por tareas y marca el avance",
+      "texto": "Haz que el agente siga las tareas por orden y marque cada una al terminarla. Si una tarea obliga a cambiar un requisito, debe pararse y actualizar primero el documento de arriba, para que la cadena siga siendo coherente.",
+      "pieza": "P-119"
+    },
+    {
+      "titulo": "Comprueba al final que todo llegó a código y prueba",
+      "texto": "Después de implementar, pide que se compare lo hecho con los cambios y las tareas, y que se informe de requisitos sin código ni prueba y de código que no responde a ninguno. Que no corrija nada evita que el agente arregle el problema sin que lo veas.",
+      "pieza": "P-120"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0270",
+    "CAP-0093",
+    "CAP-0234",
+    "CAP-0238"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 11, página 260."
+}

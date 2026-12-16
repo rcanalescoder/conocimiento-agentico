@@ -1,0 +1,63 @@
+{
+  "id": "CAP-0047",
+  "definicion": "El desfiladero es la imagen de un paso estrecho que el código debe cruzar entero: tiene que superar una tras otra todas las comprobaciones antes de salir, y el agente no puede saltarse ninguna. Es una manera de confiar en el código sin leer cada línea.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Una postura y su réplica",
+      "parrafos": [
+        "Robert C. Martin escribió en 2026 que no revisa el código que escriben sus agentes. Los rodea de comprobaciones muy estrictas (pruebas unitarias, pruebas de comportamiento, procedimientos de calidad, métricas, pruebas de mutantes, cobertura) y deja que el código que sale haya pasado por todas ellas. Dos días después matizó que el código limpio sigue importando, porque un agente se enreda con el código enredado igual que una persona.",
+        "Grady Booch le contestó que él revisa todo el código generado: la cobertura y las métricas le dan confianza sobre la funcionalidad, pero no sobre las vulnerabilidades, el código muerto o las ocasiones perdidas de simplificar. La propuesta se parece a una verja en que confía en controles obligatorios que el agente no pueda esquivar, aunque esos controles no exigen leer cada línea."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un cambio que cruza todo y deja algo sin mirar",
+      "parrafos": [
+        "Un agente añade las transferencias periódicas a una aplicación bancaria. El cambio supera las pruebas unitarias, los escenarios, la cobertura y los mutantes, de modo que atraviesa el desfiladero. Ninguno de esos controles examina si una persona sin permiso puede programar transferencias desde la cuenta de otra, de manera que ese defecto no se detiene.",
+        "Dos estudios apuntan en esa dirección. En las tareas de seguridad de Wu y otros (2026), superar las pruebas funcionales no bastó para aprobar las de seguridad. Banik y otros (2026) hallaron aserciones débiles, o ninguna explícita, en el 80,2 % de los cambios de pruebas examinados. El estudio clasifica cambios aislados y una comprobación puede estar en una función auxiliar. El desfiladero solo detiene lo que sus controles reconocen."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Anota lo que el desfiladero no mira",
+      "texto": "Antes de pedir la integración, que el agente enumere lo que el cambio afecta y ninguna prueba comprueba, y adjunte lo que necesite una persona para revisarlo.",
+      "pieza": "P-081"
+    },
+    {
+      "titulo": "Rechaza las pruebas que no comprueban nada",
+      "texto": "Pide al agente que señale las pruebas que no comprueban ningún resultado o comparan un valor consigo mismo, después de mirar si la comprobación está en una función auxiliar.",
+      "pieza": "P-065"
+    },
+    {
+      "titulo": "Busca los huecos con mutantes",
+      "texto": "Pide el análisis de los mutantes que sobreviven: para cada uno, la regla que afecta y la prueba que lo detectaría. La petición clasifica los resultados pero no modifica nada, y es una persona quien decide qué añadir.",
+      "pieza": "P-014"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0315",
+    "CAP-0041",
+    "CAP-0028",
+    "CAP-0032"
+  ],
+  "fuentes": [
+    {
+      "texto": "Martin, R. C. (2026). *My current strategy is to not read any of the code written by my agents* [Publicación en X].",
+      "url": "https://x.com/unclebobmartin/status/2080257779395154409",
+      "etiqueta": "X"
+    },
+    {
+      "texto": "Banik, D., Chowdhury, K. y Shamim, S. I. (2026). *All smoke, no alarm: Oracle signals in agent-authored test code* [Preprint].",
+      "url": "https://arxiv.org/abs/2606.18168",
+      "etiqueta": "arXiv"
+    },
+    {
+      "texto": "Wu, T. y otros (2026). *Last Secure Code Benchmark: Is the code you vibe secure?*",
+      "url": "https://arxiv.org/abs/2610.14766",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Capítulo 8, página 189."
+}

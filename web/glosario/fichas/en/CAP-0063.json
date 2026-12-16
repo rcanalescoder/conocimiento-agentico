@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0063",
+  "definicion": "Before asking an agent for tests, you ask it to write down what the code must satisfy: what it takes for granted when it receives the data and what it promises when it returns the result. Those conditions can help to generate tests that detect failures.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Conditions first, tests afterwards",
+      "parrafos": [
+        "A precondition is what a function takes for granted when it is called, and a postcondition is what it guarantees when it finishes. Asking for these conditions first forces the agent to decide what it means for the code to be correct before it starts writing examples.",
+        "A 2026 study by Tufano and his team compared two ways of commissioning tests from an agent, using real, known Google bugs, and for each bug generated five sets of tests with each method. When the agent first wrote the conditions the code had to satisfy, the proportion of bugs detected by at least one of the five sets rose from 53.4% to 63.2%. The work is still a preprint, and the bugs came from other projects: in yours, you would need to try out the improvement with bugs you already know."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "From the multiball conditions to the cases",
+      "parrafos": [
+        "In the brick-breaking game, before asking for tests for the multiball rule, you ask the agent to write the conditions. Its answer is that the function receives a number of active balls between 0 and 200 (precondition) and that the result never exceeds 200 (postcondition). The agreed rule adds that the balls are tripled.",
+        "With that, the tests almost write themselves: the case with no balls, the last tripling that fits (with 66 balls you get 198), the first one that forces the cap to apply (with 67 balls you get 200) and the case with 200 already on screen. An implementation that only tripled would pass the first cases, and the third one shows that it does not respect the cap."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the conditions before the tests",
+      "texto": "For functions that must not fail, ask it to write what it takes for granted and what it promises, and to look for an incorrect implementation that satisfies those conditions. The agent must not weaken a clause to make the code pass.",
+      "pieza": "P-030"
+    },
+    {
+      "titulo": "Get a table of edge cases",
+      "texto": "Before writing the tests, ask for a table with the rule's edge cases, their input and the expected result. Mark the doubtful ones and confirm them yourself.",
+      "pieza": "P-029"
+    },
+    {
+      "titulo": "Try the method out with bugs you already know",
+      "texto": "Before adopting the habit, try it with two or three bugs in your project that have already been fixed: generate the tests with and without prior conditions and count which ones detect the bug."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0043",
+    "CAP-0026",
+    "CAP-0031"
+  ],
+  "fuentes": [
+    {
+      "texto": "Tufano, M. et al. (2026). *Grounding AI agents in contracts: An empirical evaluation of spec-driven test generation* [Preprint, version 2]. arXiv.",
+      "url": "https://arxiv.org/abs/2608.17177v2",
+      "etiqueta": "arxiv.org"
+    }
+  ],
+  "libro": "Chapter 4, page 111; chapter 9, page 207 (Spanish edition).",
+  "huella": "b9680247d8dc883b"
+}

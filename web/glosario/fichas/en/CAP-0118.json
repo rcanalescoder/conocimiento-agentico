@@ -1,0 +1,61 @@
+{
+  "id": "CAP-0118",
+  "definicion": "Version control keeps the project's history in commits, which are snapshots with a message, an author and a unique identifier. It is used to know what changed and who did it, and to recover earlier states.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "From the commit to the branch",
+      "parrafos": [
+        "A working folder does not remember what has changed. When it is turned into a Git repository, each coherent change is saved in a commit, and by comparing two commits you can see what was modified. To work in parallel there are branches: lines of work that start from a point in the history and advance with their own commits without affecting the others.",
+        "The main branch (main) holds the merged and accepted version of the project, and it is usually protected so that nothing gets in without review and checks. The proposal to merge one branch into another is presented as a pull request, where the diff, the conversation, the approvals and the continuous integration results come together. Opening it does not merge anything: it leaves the change in view for the team to review."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Going back to the version that worked",
+      "parrafos": [
+        "The usual practice is to tag each version you deliver, and a tag is a name, such as v1.2.0, assigned to a commit so that it can be found. Version v1.3.0 is published and multiball starts to fail. There is no need to search through hundreds of commits for the last good one: v1.2.0 points to what was delivered and tested.",
+        "To deploy it again, the package built from that commit must still be stored or be buildable again, and the deployment procedure has to be prepared in advance. Git keeps the history, but it does not do the deployment."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "What cannot be fixed by deleting",
+      "parrafos": [
+        "Any file can end up in a commit, including one that holds a key. If a key is pushed and deleted in the next commit, it is still in the history and anyone who downloads the repository can recover it: it has to be revoked and replaced. And when the agent does a push, it logs in with your credential and publishes in your name."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Save each coherent change in its own commit and branch",
+      "texto": "Work on one branch per change and leave on the main one only what has passed the checks. Review with git status and git diff before saving."
+    },
+    {
+      "titulo": "Number and tag each version you deliver",
+      "texto": "When a change is finished, ask it to compare what the program offers with the previous version, choose the number using semantic versioning, put it in the same commit and create the Git tag. The prompt also asks it to show the version at start-up and in the logs, and to ask you if there are doubts about compatibility.",
+      "pieza": "P-046"
+    },
+    {
+      "titulo": "Keep keys out of the repository",
+      "texto": "Ask it not to read credential files and to pass the secrets scan before saving. Add the file to .gitignore before Git knows about it.",
+      "pieza": "P-038",
+      "aparte": "The prompt covers reading and scanning; the .gitignore and the platform's push protection you configure yourself, and the latter only acts if it is switched on."
+    },
+    {
+      "titulo": "Do not let it publish without your permission",
+      "texto": "Ask the agent not to create remotes or publish anything without your authorisation, because it pushes with your credential.",
+      "pieza": "P-037",
+      "aparte": "The prompt also protects tests and deployment and asks for a check before each commit: read it in full before using it."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0111",
+    "CAP-0122",
+    "CAP-0225",
+    "CAP-0119"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 6, pages 141, 142, 144 and 147 (Spanish edition).",
+  "huella": "99065033154411e4"
+}

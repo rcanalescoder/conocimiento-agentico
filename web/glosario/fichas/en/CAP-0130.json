@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0130",
+  "definicion": "It is a file with a link to what each project has learned. It makes it possible to consult other projects, and reuse their decisions, without reading all their repositories or gathering them into one giant one.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it is for",
+      "parrafos": [
+        "A new brief may ask to recover the visual design of an earlier website, the technology of a banking project and the way requirements were defined in an insurance one. Each of those pieces is in a different repository, along with the reasons why it was chosen. Without an entry point, they have to be opened one by one.",
+        "The catalogue is that entry point. Each entry gives the name of a project and an authorised link to what it has learned. Each project keeps its own repository and files, and the catalogue gathers them by reference and with the known revision of each. It can be rebuilt and kept in a repository of its own that the projects consult without being able to write to it."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A new project that reuses two old ones",
+      "parrafos": [
+        "When starting an application, the person asks the agent to look for precedents on how permissions were handled in other projects. The agent reads the question, the current project's rules in force and the catalogue, and follows the links only to the relevant projects.",
+        "With two projects, the bank's catalogue entry leads straight to the permissions note. The agent proposes what can be reused and what would need adapting. Before any rule is moved to the new repository, a person reviews it. The card for each lesson explains the piece and says where it is, but it does not replace the original file."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Take care with identity and access",
+      "parrafos": [
+        "An identifier such as FR-001 can refer to different requirements in two repositories, so the project has to be named as well. If the agent only needs to consult the other projects, it is given read access. A personal symbolic link can help to open them together, but it is worth reading Obsidian's warnings (the note-taking application) about its limitations and risks before using it, and not making it a requirement of the project."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Create the catalogue with one link per project",
+      "texto": "Start with a file that lists each project, where its lessons are and who can consult them. Do not copy the content: link to it."
+    },
+    {
+      "titulo": "Leave the lessons noted where the catalogue can reach them",
+      "texto": "Each finding, limit or unforeseen decision is noted down along with what it changes in the specification, in the code or in a rule.",
+      "pieza": "P-042"
+    },
+    {
+      "titulo": "Ask for precedents with a specific question",
+      "texto": "When a decision is open, ask the agent to search the catalogue for how something similar was resolved, to propose what to reuse and not to change anything without your review."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0204",
+    "CAP-0330",
+    "CAP-0345",
+    "CAP-0197"
+  ],
+  "fuentes": [
+    {
+      "texto": "Obsidian. (n.d.). *Symbolic links and junctions*. Obsidian Help.",
+      "url": "https://obsidian.md/help/symlinks",
+      "etiqueta": "obsidian.md"
+    }
+  ],
+  "libro": "Chapters 16 and 18 and appendix A, pages 314, 338 and 383 (Spanish edition).",
+  "huella": "75382216caf7d442"
+}

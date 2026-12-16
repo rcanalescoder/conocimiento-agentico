@@ -1,0 +1,78 @@
+{
+  "id": "CAP-0243",
+  "definicion": "La matriz operativa es una tabla que sirve para comparar herramientas por sus mecanismos. Para cada paso del flujo resume qué produce, quién lo juzga, qué operación puede bloquear y qué riesgo se corre.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Para qué sirve",
+      "parrafos": [
+        "Dos herramientas pueden parecerse mucho en lo que se ve y diferenciarse en lo que ocurre cuando algo sale mal. La matriz obliga a mirar cada paso con las mismas cinco columnas: el paso en sí, la salida principal, quién juzga (una persona, un modelo, un programa), qué puede detener y el riesgo asociado. Así se distingue una pausa dentro de la herramienta, que una persona puede levantar, de un bloqueo de integración, que solo existe si el repositorio lo exige."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Un fragmento de la matriz de OpenSpec",
+      "columnas": [
+        "Paso",
+        "Salida principal",
+        "Quién juzga",
+        "Qué puede detener",
+        "Riesgo"
+      ],
+      "filas": [
+        [
+          "Revisión humana",
+          "Aprobación de intención y escenarios",
+          "Persona",
+          "Solo si el proceso la exige",
+          "Aprobación apresurada"
+        ],
+        [
+          "Validación estricta",
+          "Informe y código de salida",
+          "Programa",
+          "No por sí sola; sí en la CI",
+          "Confundir forma correcta con comportamiento correcto"
+        ],
+        [
+          "Informe de verificación del cambio",
+          "Informe de completitud y coherencia",
+          "Modelo",
+          "No",
+          "Tomar el informe por evidencia"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Leer una fila con el juego de ladrillos",
+      "parrafos": [
+        "Con la multibola, la validación estricta comprueba que cada requisito tiene escenario, y lo hace igual cada vez que se ejecuta. La matriz recuerda que ese resultado no demuestra que 200 sea el tope correcto. Para impedir la integración de un cambio que no supere la validación, esta debe ejecutarse en la integración continua y la rama debe estar protegida para exigir su resultado. El informe de verificación lo prepara un modelo, y la matriz anota el riesgo de tomarlo por una prueba."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Rellena una para tu propio proceso",
+      "texto": "Apunta cada paso que sigues con tu agente y responde a las cinco columnas. Los pasos en los que nada puede detener un error son los que necesitan una comprobación nueva."
+    },
+    {
+      "titulo": "Marca qué detectaría la CI y qué no",
+      "texto": "Pide a un revisor que no corrige nada que deje una lista de hallazgos con fichero, línea y motivo, y señale cuáles detectaría la integración continua. Lo que no detecte es candidato a una comprobación nueva.",
+      "pieza": "P-064"
+    },
+    {
+      "titulo": "Convierte una columna en bloqueo real",
+      "texto": "Si un paso debería bloquear y no lo hace, pide una política de integración que lo exija sobre el commit candidato. La petición te indica la protección de rama que debes activar para que obligue.",
+      "pieza": "P-068"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0215",
+    "CAP-0259",
+    "CAP-0305",
+    "CAP-0116"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 11 y 13, páginas 262 y 290."
+}

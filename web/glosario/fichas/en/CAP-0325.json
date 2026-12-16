@@ -1,0 +1,83 @@
+{
+  "id": "CAP-0325",
+  "definicion": "The practice of keeping requirements in files that the team can version, review and process, with an identifier, links to decisions and tests, and views that can be queried. The authority of each requirement depends on who accepted that version.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "From the loose requirement to the linked record",
+      "parrafos": [
+        "In the brick-breaking game, requirement FR-002 says that multiball does not go past 200 balls. If it is only a sentence in a document, it is hard to know where it comes from, which decision backs it, which test checks it and whether it is still in force. If it is a file with a few header fields, the record can link to its design decision and to the case “199 balls become 200” that must check it.",
+        "With those links, a view can gather all the requirements and show which have no case or which depend on a decision that has changed. Nobody has to remember the names or the locations of the files."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Three tools that solve it in different ways",
+      "columnas": [
+        "Tool",
+        "How it stores requirements"
+      ],
+      "filas": [
+        [
+          "StrictDoc",
+          "With its own syntax, SDoc, and a Markdown input that is still experimental"
+        ],
+        [
+          "Doorstop",
+          "In YAML files by default, or in Markdown with a YAML header"
+        ],
+        [
+          "Sphinx-Needs",
+          "As related elements within the documentation generated with Sphinx"
+        ]
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Adopting this practice does not oblige you to install any of those products. A project can maintain its own file schema. Whatever the tool, to accept a change you need to know which revision was ratified, who can change it and what evidence corresponds to the *commit* that is to be merged. The tools may evolve; check their official documentation before choosing."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Keep each requirement in its own file with a header",
+      "texto": "The prompt creates the files with identifier, status, version, who decides and who ratified, and the related cases and decisions. It does quite a lot more than that (it creates project folders and adds rules to the context file), so read it in full before launching it.",
+      "pieza": "P-017"
+    },
+    {
+      "titulo": "Link the decisions and dependencies",
+      "texto": "If a change depends on another proposal or on a recorded decision, have the agent link them from the change and warn you if either has changed since it was written.",
+      "pieza": "P-122"
+    },
+    {
+      "titulo": "Try the tools with one requirement",
+      "texto": "Before committing to one, move a real requirement into it, for example the ball cap, and check whether you can query its links and version it in Git."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0013",
+    "CAP-0302",
+    "CAP-0292",
+    "CAP-0090"
+  ],
+  "fuentes": [
+    {
+      "texto": "Doorstop (n.d.). *Item reference*.",
+      "url": "https://doorstop.readthedocs.io/en/latest/reference/item.html",
+      "etiqueta": "doorstop.readthedocs.io"
+    },
+    {
+      "texto": "StrictDoc (n.d.). *StrictDoc user guide*.",
+      "url": "https://strictdoc.readthedocs.io/en/stable/stable/docs/strictdoc_01_user_guide.sdoc.html",
+      "etiqueta": "strictdoc.readthedocs.io"
+    },
+    {
+      "texto": "Sphinx-Needs (n.d.). *Sphinx-Needs documentation*.",
+      "url": "https://sphinx-needs.readthedocs.io/en/latest/",
+      "etiqueta": "sphinx-needs.readthedocs.io"
+    }
+  ],
+  "libro": "Chapter 17, page 324 (Spanish edition).",
+  "huella": "9fcf7bc8257066c0"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0220",
+  "definicion": "A plugin is a package that adds capabilities to a tool. In Claude Code it can include commands, skills, subagents, hooks and MCP servers.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "A package with several pieces inside",
+      "parrafos": [
+        "Installing a plugin is a quick way to bring several things into a project at once: a skill with its procedure, a hook that fires before editing, a reviewer subagent. The convenience has a cost, which is that each of those pieces runs or influences the agent as if the project itself had written it.",
+        "That is why there are two precautions. The first is to pin the version and review each component of the package, not just its description. The second is to remember that a plugin grants no authority: installing it does not turn it into a source of ratified rules. A third-party skill is still an instruction that guides the model and that a person must approve whenever it changes."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A third-party skill that changes version",
+      "parrafos": [
+        "A team installs a plugin that brings a skill for reviewing edge cases and a hook that fires after every edit. Before using it, someone opens each component, reads what it asks of the agent and what permissions it needs, and pins the installed version.",
+        "Months later a new version appears. The team does not simply adopt it: it compares its content with the one it approved, notes which instructions have changed and does not use it on changes involving ratified rules until someone with authority approves the new version. Until then, work continues with the previous one."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Review a plugin as you would review a CI workflow",
+      "texto": "Before installing a third-party skill, rules file or MCP server, ask for its content and the permissions it uses to be shown to you. The prompt also asks to check how long a package has been in the registry and how widely it is used.",
+      "pieza": "P-059"
+    },
+    {
+      "titulo": "Approve each version separately",
+      "texto": "When a skill or a plugin changes, compare it with the approved version and review which instructions are new before using it again on ratified changes.",
+      "pieza": "P-129"
+    },
+    {
+      "titulo": "Install only what solves a specific problem",
+      "texto": "Start with what the tool provides and add a plugin when something you really need is missing, not just to have more options."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0138",
+    "CAP-0140",
+    "CAP-0260",
+    "CAP-0085"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 10, page 239 (Spanish edition).",
+  "huella": "156506d48919906d"
+}

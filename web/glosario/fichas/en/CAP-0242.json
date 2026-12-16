@@ -1,0 +1,50 @@
+{
+  "id": "CAP-0242",
+  "definicion": "OpenSpec's config.yaml file guides how the documents of a change are written, with a shared context and some rules for each type of document. It does not grant the agent permissions and does not protect any path in the repository.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it can and cannot do",
+      "parrafos": [
+        "In config.yaml you declare the schema of the artefacts, the project context and the rules the assistant receives when preparing each document. You can ask, for example, for every requirement to carry a verifiable scenario or for candidate tests to be written before touching the implementation. It is a convenient way of reminding the assistant of conventions in every change.",
+        "But it is an instruction for the assistant and not a control. Nothing in that file stops the agent from editing the code, the tests or other files it has access to, nor does it guarantee that the rule has been followed. Compliance is checked afterwards, with validation and review of the change. Lists of paths allowed per role, the separation of responsibilities and the protection of tests that are already ratified have to be added outside OpenSpec."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A rule the agent can skip",
+      "parrafos": [
+        "The brick-breaking game's team writes a short context and two rules in the OpenSpec configuration:"
+      ],
+      "codigo": "schema: spec-driven\ncontext: \"Arkanoid (Canvas/ES2022); physics without DOM; seeded PRNG.\"\nrules:\n  specs: [\"Every requirement has a verifiable scenario and an FR-NNN ID.\"]\n  tasks: [\"Candidate tests before the code; ==do not touch ratified tests without human approval==.\"]",
+      "despues": [
+        "The second rule reminds the assistant of what it must respect when preparing the tasks, but it does not prevent a ratified test from being edited during implementation. To close that route the team adds permissions that deny editing those tests and a check in continuous integration that fails if they change without approval."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Use the file for conventions, not for protections",
+      "texto": "Put in config.yaml whatever helps to write the change documents well. What must always be met lives in permissions, in CI or in branch protection."
+    },
+    {
+      "titulo": "Protect the approved tests outside the configuration",
+      "texto": "Ask for the ratified tests and rules not to be changed without your permission and for you to be shown what would change. It is an instruction to the agent: to make it mandatory you also need permissions or protection in the repository.",
+      "pieza": "P-105"
+    },
+    {
+      "titulo": "Validate the form and decide the substance yourself",
+      "texto": "Before reviewing a change, run the strict validation and correct the structural errors. That prompt uses the OpenSpec command, and it checks the form of the change, not whether the content is correct.",
+      "pieza": "P-118"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0274",
+    "CAP-0238",
+    "CAP-0086",
+    "CAP-0122"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 13, page 292 (Spanish edition).",
+  "huella": "b9d6fbd6f3b8a8a3"
+}

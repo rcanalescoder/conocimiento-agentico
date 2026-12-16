@@ -1,0 +1,79 @@
+{
+  "id": "CAP-0270",
+  "definicion": "In Kiro, each feature is described by three Markdown documents kept in its folder inside specs/. One records what it must do (requirements.md), another how it will be built (design.md) and the third what work has to be carried out (tasks.md).",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "The three documents",
+      "columnas": [
+        "Document",
+        "Answers",
+        "What it contains"
+      ],
+      "filas": [
+        [
+          "requirements.md",
+          "What it must do",
+          "The behaviour, with stories and EARS patterns (a notation that shapes each requirement with words such as WHEN or THE SYSTEM SHALL)"
+        ],
+        [
+          "design.md",
+          "How it will be built",
+          "The interfaces, the data and the technical decisions"
+        ],
+        [
+          "tasks.md",
+          "What work has to be carried out",
+          "The implementation broken down into concrete work"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Multiball in three steps",
+      "parrafos": [
+        "A team adds to the brick-breaking game the rule that, when an x3 brick is broken, the balls triple with a maximum of 200. It starts with requirements.md, which says when the brick is triggered, how many balls must remain and what limit cannot be exceeded. The requirements are reviewed and approved.",
+        "With that approval, design.md is written, which decides which modules change and how the cap is calculated. If a gap appears while designing, such as what happens if there are 199 balls, the team goes back to requirements.md instead of settling it in the design. Finally, tasks.md splits the implementation into tasks concrete enough to carry out and check, each with its test."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Why separate them",
+      "parrafos": [
+        "The three documents separate decisions that belong to different moments and are kept alongside the code. With Git you can see who changed a rule, when they did it and which implementation went with it. Spec Kit proposes an equivalent division with spec.md, plan.md and tasks.md.",
+        "The approvals stop the flow inside Kiro, but to keep them as project decisions you have to record who accepted each version and protect the approved document. None of this by itself prevents a change from being merged: for that you need the CI on the candidate commit and branch protection."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Approve the requirements before the design",
+      "texto": "Ask it to write requirements.md with user stories and EARS criteria, including edge cases and errors, and to ask you whether you approve them, without moving on to the design until you say yes. That pause is only kept if the agent respects it, so also check the history.",
+      "pieza": "P-107"
+    },
+    {
+      "titulo": "Stop the design from inventing requirements",
+      "texto": "With the requirements approved, ask for design.md with architecture, data, errors and a testing strategy, and for any gap it discovers to be sent back to requirements.md.",
+      "pieza": "P-108"
+    },
+    {
+      "titulo": "Keep a record of who approved each document",
+      "texto": "Ask for a note of who approved each document, the date and the commit, and to be warned if it is modified afterwards. If it changes, the earlier approval no longer holds.",
+      "pieza": "P-114"
+    },
+    {
+      "titulo": "Review all three without modifying them",
+      "texto": "Before implementing, ask it to cross-check the three documents and point out which requirement has no task, which task corresponds to no requirement and which term is used with two meanings. The prompt is written for Spec Kit's spec.md, plan.md and tasks.md, so replace those names with Kiro's.",
+      "pieza": "P-103"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0237",
+    "CAP-0012",
+    "CAP-0235",
+    "CAP-0234"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 12, page 269 (Spanish edition).",
+  "huella": "e85e3d534d0d91ee"
+}

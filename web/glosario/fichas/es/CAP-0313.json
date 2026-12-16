@@ -1,0 +1,92 @@
+{
+  "id": "CAP-0313",
+  "definicion": "Escala de cuánta formalidad se aplica a cada parte de un proyecto, con tres posiciones: la especificación primero, la especificación anclada y la especificación como fuente. La posición se elige por módulo y un mismo proyecto puede combinar varias.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Tres posiciones y una variante",
+      "parrafos": [
+        "La clasificación procede de Birgitta Böckeler, que la publicó en el sitio de Martin Fowler a partir del estudio de Kiro, Spec Kit y Tessl, y trabajos posteriores como el de Piskala la adoptaron. Este método añade una variante, la fuente por reglas, para separar los generadores con reglas fijas de la generación con modelos de lenguaje. Lo que distingue unas posiciones de otras es qué artefacto manda cuando especificación y código discrepan, no quién escribe cada línea."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Qué manda en cada posición",
+      "columnas": [
+        "Posición",
+        "Qué manda si hay conflicto",
+        "Cómo se nota la deriva"
+      ],
+      "filas": [
+        [
+          "Especificación primero",
+          "El código que se mantiene",
+          "La especificación envejece sin avisar"
+        ],
+        [
+          "Especificación anclada",
+          "La especificación aprobada, con reconciliación explícita",
+          "La comparación, la revisión y las pruebas la detectan"
+        ],
+        [
+          "Especificación como fuente",
+          "La especificación y el proceso que genera el código",
+          "La reconstrucción delata las ediciones a mano"
+        ],
+        [
+          "Fuente por reglas (dentro de un módulo)",
+          "El fichero fuente y el generador versionados",
+          "Al regenerar desde cero y comparar con el repositorio"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Tres partes del juego, tres posiciones",
+      "parrafos": [
+        "En el juego de romper ladrillos, una idea que se prueba en una tarde se queda en especificación primero: se escribe, se programa y no se vuelve a ella. La multibola crecerá y la tocarán otras personas, así que encaja en la anclada, con la especificación actualizada en cada cambio. La tabla de puntuaciones, con reglas estables y comprobables, podría generarse por reglas desde un fichero. Una pantalla de récords que aún no se sabe cómo debe verse puede explorarse antes con un prototipo desechable y especificarse cuando esté claro.",
+        "La propuesta es empezar todo el código en la posición anclada y decidir módulo a módulo cuáles pasan a generarse por reglas. Regenerar con un agente queda como recurso excepcional, para cuando la deriva se ha hecho demasiado grande."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Es una guía para elegir, no un grado que haya que subir. El autor considera la especificación como fuente en su sentido completo un objetivo hoy irrealizable en proyectos reales."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Clasifica el cambio antes de empezar",
+      "texto": "Un texto, un color o una refactorización con las pruebas en verde pueden entregarse con poco ceremonial. Si el cambio toca una regla de negocio, pagos, identidad o datos personales, se cambia primero la especificación y una persona la revisa. La petición indica que el tipo lo fija la especificación y ordena al agente que no lo rebaje; por sí sola no le impide saltarse esa instrucción.",
+      "pieza": "P-048"
+    },
+    {
+      "titulo": "Parte de la posición anclada y decide por módulo",
+      "texto": "No elijas una posición para todo el proyecto. Empieza en la anclada y anota qué módulos podrían generarse por reglas por tener reglas estables y justificables."
+    },
+    {
+      "titulo": "Prueba antes de especificar lo que aún no sabes",
+      "texto": "Si todavía descubres cómo debe comportarse algo, explóralo en un prototipo desechable o en un spike y abre su especificación cuando lo tengas claro."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0309",
+    "CAP-0312",
+    "CAP-0310",
+    "CAP-0314"
+  ],
+  "fuentes": [
+    {
+      "texto": "Böckeler, B. (2025). *Understanding spec-driven development: Kiro, spec-kit, and Tessl*.",
+      "url": "https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Piskala, D. B. (2026). *Spec-driven development: From code to contract in the age of AI coding assistants* [Preprint].",
+      "url": "https://arxiv.org/abs/2602.00180",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Capítulos 7, 12 y 21, páginas 172, 180, 265 y 356."
+}

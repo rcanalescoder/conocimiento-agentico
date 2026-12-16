@@ -1,0 +1,79 @@
+{
+  "id": "CAP-0190",
+  "definicion": "El runtime es el programa que ejecuta el bucle del agente, como Claude Code. El entorno completo, que a veces se llama harness, es más amplio: suma qué contexto recibe cada tarea, qué herramientas tiene, qué se comprueba antes de aceptar el resultado y qué queda registrado.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Dos alcances de una misma palabra",
+      "parrafos": [
+        "En sentido estrecho, el runtime llama al modelo, le da herramientas para leer, editar y ejecutar órdenes y aplica las reglas de permisos antes de cada acción. En sentido amplio, el entorno incluye todo lo que rodea al agente en un proyecto, y gran parte no viene con la herramienta, porque las reglas de cada proyecto las pone el proyecto. Una aplicación puede apoyarse en un runtime existente y ahorrarse escribir el bucle, pero el resto del entorno tiene que organizarlo ella.",
+        "Claude Code no es el único runtime. Codex, de OpenAI, se le parece porque también reúne el bucle, las herramientas y los controles en un solo producto, y Gemini CLI, de Google, trabaja desde la terminal. Deep Agents, de LangChain, es una biblioteca con la que una aplicación monta su propio agente. Si se cambia de uno a otro, hay que revisar qué herramientas trae, cómo devuelve las salidas, cómo gestiona los permisos, cuánto cuesta y cuánto tarda."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Quién decide cada cosa",
+      "columnas": [
+        "Lo que hace el runtime",
+        "Lo que fija el proyecto"
+      ],
+      "filas": [
+        [
+          "Llama al modelo que tenga configurado",
+          "Qué modelo usar en cada trabajo"
+        ],
+        [
+          "Da herramientas y aplica permisos",
+          "Qué puede tocar el agente y qué órdenes quedan prohibidas"
+        ],
+        [
+          "Informa del consumo",
+          "Cuánto se puede gastar y si se lanzan subagentes"
+        ],
+        [
+          "Conserva la conversación",
+          "Dónde se guardan las decisiones para que no se pierdan al compactar"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un cambio de runtime con el mismo modelo",
+      "parrafos": [
+        "En la primavera de 2026, muchos usuarios notaron durante semanas que Claude Code razonaba peor y olvidaba lo que había decidido poco antes. Anthropic atribuyó el problema a varios cambios en el entorno: se había reducido el nivel de razonamiento predeterminado, un fallo impedía conservar el razonamiento entre turnos y una instrucción favorecía respuestas más breves. Quien usaba el modelo directamente por la API no sufrió esos fallos, porque estaban en el programa que lo rodea.",
+        "Para detectar algo así en tu proyecto hay que anotar, con cada medida, la versión del runtime y el modelo. Si en el juego de los ladrillos una tarea que costaba pocas vueltas pasa a costar muchas, ese registro permite saber si cambió el modelo, el programa o tu configuración."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Anota el entorno de cada tarea",
+      "texto": "Al cerrar cada tarea, que el agente apunte la versión de Claude Code, el modelo, los subagentes lanzados y los intentos necesarios hasta ver las pruebas en verde.",
+      "pieza": "P-095"
+    },
+    {
+      "titulo": "Compara al empezar con la última entrada",
+      "texto": "Que el agente contraste la versión y el modelo con los del relevo. Si no coinciden, que te avise y repita una tarea ya anotada antes de seguir, para comparar su resultado y su consumo.",
+      "pieza": "P-096"
+    },
+    {
+      "titulo": "Averigua qué instrucciones llegan de fuera del proyecto",
+      "texto": "El runtime puede cargar ficheros de instrucciones de carpetas superiores. Pide que liste los que encuentra con su ruta y señale los que no son de este proyecto o chocan con el CLAUDE.md del repositorio. Esa petición solo lee, no modifica.",
+      "pieza": "P-082"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0149",
+    "CAP-0152",
+    "CAP-0154",
+    "CAP-0157"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic (2026). *An update on Claude Code quality reports*.",
+      "url": "https://www.anthropic.com/research/april-23-postmortem",
+      "etiqueta": "anthropic.com"
+    }
+  ],
+  "libro": "Capítulo 10, páginas 222, 224, 225 y 233."
+}

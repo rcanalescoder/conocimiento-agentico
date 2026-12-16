@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0066",
+  "definicion": "A brief check that is run right after deploying and exercises the application's essential functions while it is already running. If it fails, that is the signal to go back to the previous version.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What is checked and what for",
+      "parrafos": [
+        "The continuous integration tests run before publishing, on the code. The smoke test is done after deploying, against the application that is already running, and it looks only at the essentials: that it starts and that the main things respond. It does not look for subtle bugs, but quickly confirms that the release has not left something broken.",
+        "It adds to other monitoring signals. The health check requests the page every so often and warns if the application stops responding. The error-rate alert compares how many requests fail before and after publishing and warns if the percentage rises. The smoke test is the one that exercises specific functions, and its failure is the signal to undo the release."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Publishing the game and checking that it can be played",
+      "parrafos": [
+        "The brick-breaking game has just been published at its web address. A final step in the delivery workflow opens the page, starts a game and checks that the ball appears. If the page loads but the start button does nothing, the health check would still be green, and the smoke test fails.",
+        "With the failure, the workflow deploys again the last version known to be good. That is simple if each version was built only once and stored with an identifier, for example the digest (hash) of the artefact and its link to the commit, as well as a readable tag: the stored version is started again, without rebuilding it."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "GitHub has no general button for returning the application to the previous version, so you have to prepare your own rollback workflow. If the release touched data or schemas, going back also requires care with those changes."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Decide what is essential",
+      "texto": "Write in a few lines the functions without which the application is useless, for example loading the page, starting a game and seeing the ball. The smoke test checks only that."
+    },
+    {
+      "titulo": "Rehearse the rollback before you need it",
+      "texto": "Ask the agent to write the steps for going back to the previous version and to rehearse them in the test environment. The prompt also covers data compatibility and backups before migrating, which goes beyond the smoke test.",
+      "pieza": "P-047"
+    },
+    {
+      "titulo": "Connect the failure to the rollback",
+      "texto": "If your delivery workflow lets you automate it, make a smoke test failure trigger the rollback or, at least, notify a person. This has to be configured on your delivery platform; it does not happen by itself."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0117",
+    "CAP-0113",
+    "CAP-0114"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 6, page 157 (Spanish edition).",
+  "huella": "b12970652484bd3e"
+}

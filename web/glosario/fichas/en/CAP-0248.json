@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0248",
+  "definicion": "Claude Code's /batch command splits a large change into units that work in parallel, each in its own working copy (worktree). It is a skill that comes with the tool and is only worthwhile when the pieces are independent.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it splits and what it costs",
+      "parrafos": [
+        "A change that touches many places can be divided into pieces that do not depend on one another and assigned to several agents at once. Each unit works in a worktree, a copy of the repository with its own working branch, so that the changes of one do not overwrite those of the others. It is an aid for splitting the work, not a way of making the split turn out well: if the pieces depend on one another, working in parallel creates conflicts when they are put together.",
+        "It also multiplies consumption. Each subagent starts with its own context and draws on the same quota as the main session, so several at once can use up the usage window in a short time."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The same adjustment in several independent modules",
+      "parrafos": [
+        "In the brick-breaking game, four modules that do not call one another (sound, scoring, levels and menus) need to change how they record their errors. Each module is a unit with its own working copy. When they finish, there are four separate proposals that are reviewed one by one and merged in order, each passing the integration gate.",
+        "If the change affected a single rule shared by scoring, levels and menus, splitting it up without coordinating the dependencies could create conflicts that would then have to be resolved."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "What the split does not review",
+      "parrafos": [
+        "Splitting does not replace review. Whoever merges has to check each result against the brief and the tests, and confirm that no unit has touched what was not its to touch."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Define each unit before splitting",
+      "texto": "For each one, ask what will be visible when it is finished, which requirements it covers, which files it touches and how it is checked. If the work is delegated, also give it what is out of scope and a cap on calls.",
+      "pieza": "P-024"
+    },
+    {
+      "titulo": "Estimate the cost before launching several at once",
+      "texto": "Ask for an estimate of how many calls and subagents the task will need and compare it with what /usage shows. It is only a guide, because the exact quota is not known, and you must give your approval before it starts.",
+      "pieza": "P-088"
+    },
+    {
+      "titulo": "Make each proposal pass the gate before merging",
+      "texto": "Prepare a single command that runs the tests and checks that the approved tests are unchanged. The prompt also requires that no uncommitted changes remain, that the disappearance of tests is checked and that the repository's protection is configured to prevent merges that have not passed it.",
+      "pieza": "P-043"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0226",
+    "CAP-0176",
+    "CAP-0098",
+    "CAP-0199"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 10, page 241 (Spanish edition).",
+  "huella": "4b039dfae3c9252b"
+}

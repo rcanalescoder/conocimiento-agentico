@@ -1,0 +1,58 @@
+{
+  "id": "CAP-0294",
+  "definicion": "Un objeto valor es un elemento del modelo que se define por lo que contiene, sin una identidad que haya que seguir. Si representa una cantidad, la unidad forma parte del valor. Cuando cambia no se modifica, se sustituye por otro.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "El problema que resuelve",
+      "parrafos": [
+        "No todo lo que aparece en un programa necesita un identificador. Dar identidad a cada posición o a cada cantidad obligaría a seguirlas y compararlas una a una, cuando lo único que importa es qué valor tienen. En diseño guiado por el dominio (DDD) esos elementos se llaman objetos valor."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La posición de una bola",
+      "parrafos": [
+        "La posición (120, 340) es igual a cualquier otra posición (120, 340). Cuando la bola se mueve, no se edita su posición anterior: se sustituye por otra nueva, por ejemplo (124, 336). Tampoco hace falta saber si la nueva posición «es la misma» que la anterior.",
+        "Lo que sí importa es la unidad. Diez píxeles y diez casillas del tablero no son lo mismo, aunque el número coincida, así que el valor lleva consigo su unidad."
+      ],
+      "codigo": "posición antes:  (120, 340) ==px==\nposición después: (124, 336) ==px==\n\n10 ==px==  ≠  10 ==casillas==",
+      "despues": [
+        "Si la unidad no se escribe, un agente puede sumar píxeles con casillas sin que ninguna prueba se queje, porque los dos son simplemente números."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "En la bola, la identidad la tiene la entidad (bola-2) y la posición es un valor que esa entidad tiene en cada momento. El criterio para decidir qué es cada cosa es si hace falta seguirla en el tiempo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide que cada valor del modelo lleve su unidad",
+      "texto": "Cuando el agente proponga el modelo del dominio, pide que indique las unidades de cada objeto valor que represente una cantidad y que explique por qué lo considera un valor y no una entidad. La petición menciona docs/glosario.md y docs/modelo-dominio.md: si no los tienes, créalos o quita esas referencias.",
+      "pieza": "P-010"
+    },
+    {
+      "titulo": "Escribe la unidad en el nombre y en la especificación",
+      "texto": "En lugar de «velocidad: 4», anota la unidad con la cifra (píxeles por fotograma, por ejemplo) en el requisito y en el nombre de la variable. Así la prueba y el código hablan de la misma cantidad."
+    },
+    {
+      "titulo": "Antes de dar un identificador a un dato, pregunta si hace falta seguirlo",
+      "texto": "Si basta con saber qué valor tiene, trátalo como objeto valor y deja que se sustituya cuando cambie. Reserva los identificadores para lo que debe seguir siendo el mismo, como una bola concreta de la multibola."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0285",
+    "CAP-0277",
+    "CAP-0300",
+    "CAP-0279"
+  ],
+  "fuentes": [
+    {
+      "texto": "Evans, E. (2003). *Domain-driven design: Tackling complexity in the heart of software*. Addison-Wesley."
+    }
+  ],
+  "libro": "Capítulo 3, página 73."
+}

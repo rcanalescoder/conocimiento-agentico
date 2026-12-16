@@ -1,0 +1,85 @@
+{
+  "id": "CAP-0053",
+  "definicion": "Real evidence comes from running the check against the real service, component or model. What has only passed against a double (a mock, a simulated server) is something else, and it has to be noted separately so that it is not taken as verified.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What a double proves and what it does not",
+      "parrafos": [
+        "A test double is a piece that stands in for another: a simulated server that returns expected responses, an in-memory repository, a mock with expectations. It speeds up tests and allows work when the real service is not available. What it shows is that the code behaves well with what the double answers, and that answer can stay the same even though the real provider has changed.",
+        "Agents turn to doubles often. In a study by Hora and Robbes (2026) of 1.2 million commits from 2025, agents added mocks in 36% of the commits that touched tests, compared with 26% for people. The study does not analyse whether those mocks were well placed or hid shortcuts."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "How to record what has been verified",
+      "columnas": [
+        "Run against",
+        "What it vouches for",
+        "What is missing"
+      ],
+      "filas": [
+        [
+          "A double",
+          "The logic of the code with the expected responses",
+          "That the real provider responds the same way"
+        ],
+        [
+          "The real service or component",
+          "That both understand each other today, with that version",
+          "The cases the test does not include"
+        ],
+        [
+          "The real language model",
+          "The behaviour of that version, with those inputs and that acceptance criterion",
+          "Other versions of the model or other inputs"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A simulated transfer service",
+      "parrafos": [
+        "The client application cannot yet call the transfer service, which is not deployed, and uses a simulated one built from the contract: with a transfer of €500 and €1,000 already transferred that day, it responds that it is accepted and €4,500 remain available. The client's tests pass.",
+        "The task report must say “verified against a simulated server” and not “verified”. When the service exists, a contract test sends the real provider the same agreed examples to see whether it responds with what the client needs. Only then is that result noted as against the real one, with its version."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Leave one test with the real components for each rule",
+      "texto": "Ask the agent to replace with doubles only time, randomness, the network, the disk and drawing on screen, and to leave at least one test with the real components for each rule it tests with doubles. The skill also proposes properties for each EARS requirement and waits for a person to ratify them before writing their tests.",
+      "pieza": "S-escribir-pruebas"
+    },
+    {
+      "titulo": "Have the report link the run log",
+      "texto": "When closing a task, ask for the log captured by whoever ran the tests, with the command, the commit and the result. A summary written by the agent must not be presented as independent proof.",
+      "pieza": "P-062"
+    },
+    {
+      "titulo": "List what no test checks",
+      "texto": "Before merging, have the agent list what the change affects and no test covers, so that a person can decide how to review it.",
+      "pieza": "P-081"
+    },
+    {
+      "titulo": "Demand the output of the command",
+      "texto": "To consider a task finished, set a specific command that proves it and do not treat it as met until its output appears in the conversation.",
+      "pieza": "P-094"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0048",
+    "CAP-0035",
+    "CAP-0032",
+    "CAP-0033"
+  ],
+  "fuentes": [
+    {
+      "texto": "Hora, A. and Robbes, R. (2026). *Are coding agents generating over-mocked tests? An empirical study* [Preprint].",
+      "url": "https://arxiv.org/abs/2602.00409",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Chapter 4, page 87; appendix A, page 408 (Spanish edition).",
+  "huella": "8c945fb72bda724f"
+}

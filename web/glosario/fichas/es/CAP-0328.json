@@ -1,0 +1,57 @@
+{
+  "id": "CAP-0328",
+  "definicion": "Reglas que transforman un modelo en otro y plantillas, es decir, textos con huecos que el generador rellena, que producen el código. Son las piezas que una herramienta de modelos prepara para una arquitectura concreta.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cómo funcionan juntas",
+      "parrafos": [
+        "El equipo puede usar un editor para preparar los modelos y aplicar después transformaciones y plantillas adaptadas a la organización de su aplicación. Estas reglas pueden proceder de la herramienta o haberlas preparado el propio equipo. Las transformaciones convierten un modelo en otro más cercano a la tecnología, como el paso del diseño independiente de la plataforma al de una plataforma. Las plantillas son los textos con huecos: el generador rellena cada hueco con los nombres y atributos del modelo y escribe el fichero resultante."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una clase por cada entidad del juego",
+      "parrafos": [
+        "Una plantilla de clase JavaScript tiene huecos para el nombre, los atributos y sus tipos. El modelo del juego dice que existe una bola con posición, velocidad y radio. El generador rellena la plantilla con esos datos y escribe la clase de la bola. Hace lo mismo con la pala y con el ladrillo, y también con la máquina de estados de la partida (preparada, jugando, en pausa, nivel superado y terminada).",
+        "La plantilla no sabe nada del rebote ni de la multibola. Deja huecos en el código para ellos, y esa parte se escribe a mano o con el agente, en los lugares que el generador respeta."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Una plantilla es válida para una arquitectura concreta. Si el proyecto cambia la forma de organizar sus clases, hay que cambiar las plantillas, y ese mantenimiento forma parte del coste de usar generadores."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Lleva las convenciones repetidas a la plantilla",
+      "texto": "Si una convención de arquitectura se repite en todos los módulos, pide al agente que la proponga como parte del generador y te diga qué ficheros cambiarían al regenerar. Revisa esa lista antes de aceptar.",
+      "pieza": "P-135"
+    },
+    {
+      "titulo": "No edites lo que sale de la plantilla",
+      "texto": "Los cambios deben ir al modelo o a la plantilla y después regenerar. Si no se impide de forma automática, alguien acabará editando la salida.",
+      "pieza": "P-133"
+    },
+    {
+      "titulo": "Cuenta el coste de mantenerlas",
+      "texto": "Antes de escribir plantillas propias, comprueba cuántos módulos parecidos las van a usar. Con una sola pieza, escribirla a mano suele costar menos."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0308",
+    "CAP-0318",
+    "CAP-0314",
+    "CAP-0024"
+  ],
+  "fuentes": [
+    {
+      "texto": "OMG (Object Management Group) (2014). *MDA guide revision 2.0*.",
+      "url": "https://www.omg.org/mda/",
+      "etiqueta": "OMG"
+    }
+  ],
+  "libro": "Capítulo 5, página 128."
+}

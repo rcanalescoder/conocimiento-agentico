@@ -1,0 +1,67 @@
+{
+  "id": "CAP-0021",
+  "definicion": "A linter is a program that reviews code without running all of it. Configured to limit the size of functions and files and their complexity, it helps to detect some problems that make the code harder to understand and change.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What problem it solves",
+      "parrafos": [
+        "A function of 120 lines can pass every test and still be hard to modify in the next task. Tests tell you whether the program behaves as agreed, but not whether it will be easy to understand and change a month from now. For that, objective limits are set and a tool is given the job of checking them on every change.",
+        "There are three usual limits: the number of lines a function may have, the number a file may have, and cyclomatic complexity, which is the number of independent paths through a function according to the decisions it contains (each condition or loop adds one)."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The limits in the brick game",
+      "parrafos": [
+        "In the brick-breaking game project, the instructions file sets, as an example, functions of up to 40 lines, files of up to 180 and a cyclomatic complexity of up to 10. The linter checks this with the ESLint rules max-lines-per-function, max-lines and complexity, and continuous integration (the automatic process that runs the checks on every change) fails if any file in the candidate exceeds those limits.",
+        "When the agent adds multiball in a function that is too long, nobody needs to point it out and the agent does not need to remember the instruction: the linter flags the file and the line, and the agent splits the function before treating the change as finished."
+      ],
+      "codigo": "Instruction: functions of up to ==40== lines, files of up to ==180==, cyclomatic complexity of up to ==10==.\nCheck: max-lines-per-function, max-lines and complexity (ESLint) on every change."
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Why a linter and not just an instruction",
+      "parrafos": [
+        "An instructions file guides the agent but does not force it: in a long session it may skip a rule. That is why the style and structure rules that a program can detect in seconds are moved into a linter, and the instructions file is kept for what needs judgement. The same goes for architecture rules, such as which module may call which: written as executable rules, they fail as soon as a change crosses the boundary, even if the agent has forgotten the instruction."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Set size and complexity limits in the project",
+      "texto": "Choose reasonable values for your language, turn on the corresponding rules in the linter and make continuous integration fail when they are exceeded. The numbers in the example are only a guide: adjust them to your code.",
+      "pieza": "P-039",
+      "aparte": "The prompt asks for files and functions to be kept small and for the formatter and the quick tests to run after each edit; configuring the linter and continuous integration has to be requested separately. The check will only be mandatory if the main branch is protected to require it."
+    },
+    {
+      "titulo": "Turn architecture rules into checks",
+      "texto": "Write as an executable rule which modules may not import which, and make continuous integration count the violations. To stop a change with violations from getting in, configure the check to fail and protect the main branch to require it.",
+      "pieza": "P-076"
+    },
+    {
+      "titulo": "Ask that no rule is switched off to make it pass",
+      "texto": "Add to the instructions that, if a limit gets in the way, the agent should say so instead of turning the rule off. Check in the change that the linter configuration has not been touched without your asking."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0019",
+    "CAP-0077",
+    "CAP-0241",
+    "CAP-0113"
+  ],
+  "fuentes": [
+    {
+      "texto": "Böckeler, B. (2026). *Maintainability sensors for coding agents*. martinfowler.com.",
+      "url": "https://martinfowler.com/articles/sensors-for-coding-agents.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Lopopolo, R. (2026). *Harness engineering: Leveraging Codex in an agent-first world*. OpenAI.",
+      "url": "https://openai.com/index/harness-engineering/",
+      "etiqueta": "openai.com"
+    }
+  ],
+  "libro": "Chapters 3, 8, 9 and 10 and appendix C, pages 77, 185, 209, 219 and 450 (Spanish edition).",
+  "huella": "44974bc3ff47ea18"
+}

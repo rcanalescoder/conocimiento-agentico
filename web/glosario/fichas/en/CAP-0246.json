@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0246",
+  "definicion": "Obsidian is a note-taking application that works on Markdown files in a folder, called a vault. It lets you consult and relate the project's files (links, backlinks, properties, graph) without becoming the project's authority: the reference remains the files versioned in Git.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "A view, not the source",
+      "parrafos": [
+        "Each note is a text file in the repository. Obsidian opens them, shows the backlinks and the properties, and draws a graph of which notes link to which, but the meaning of each relationship (dependency, decision, verification, replacement) comes from the types defined by the project's schema, because the graph only shows that a link exists. What we regard as the source is what we call the canonical artefact, the file that the project recognises as its reference (the specification, an architecture decision, an intent note); views, indexes and graphs are rebuilt from it and do not inherit its authority.",
+        "The proof that Obsidian has not become indispensable is to work without having it installed: the notes must remain readable and editable as Markdown, be validated, be versioned with Git and pass continuous integration. If only standard Markdown is used, any editor or agent can read the notes; the extras that are specific to Obsidian (wikilinks, embeds, Canvas) are convenient for browsing, as long as the project's rules remain readable outside it."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Retrieving a decision from another project",
+      "parrafos": [
+        "The agent finds, in an earlier project in the repository of past work, a decision that seems to suit the current one. Before adopting it, it is worth opening the note, seeing why it was taken and checking what happened when it was applied. With the vault, the incident is linked to its project, and the backlinks and templates are followed to see what points to each decision and which problems were left open. When another project starts, the solution is retrieved with its references, and the libraries, versions and conditions are checked before it is adapted."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Two different vaults",
+      "parrafos": [
+        "In a project, the vault coincides with the root of the shared, versioned repository. The personal vault that gathers notes from several projects is useful for consulting and relating lessons learned, but it does not define the state of those projects nor take part in their continuous integration."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Open the vault on the repository",
+      "texto": "Use the repository root as the Obsidian folder and keep its personal state out of Git. That way people, agents and scripts read the same files."
+    },
+    {
+      "titulo": "Consult the decisions before changing the design",
+      "texto": "Ask the agent to read the architecture decisions before touching the design and, if its proposal contradicts one or adds a new component, to stop and draft a new decision.",
+      "pieza": "P-031"
+    },
+    {
+      "titulo": "Link what depends on something else",
+      "texto": "If a change depends on another proposal or on a decision, ask for them to be linked from the change document and for you to be warned if either has changed since it was written. The prompt is written for OpenSpec files, and you must adapt the names to those of your project.",
+      "pieza": "P-122"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0204",
+    "CAP-0191",
+    "CAP-0016",
+    "CAP-0292"
+  ],
+  "fuentes": [
+    {
+      "texto": "Obsidian. (n.d.). *Obsidian Help*.",
+      "url": "https://obsidian.md/help/",
+      "etiqueta": "obsidian.md"
+    }
+  ],
+  "libro": "Chapter 17, page 327 (Spanish edition).",
+  "huella": "b2f008a81366ea98"
+}

@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0062",
+  "definicion": "A test's oracle is the external criterion that decides which result counts as correct. For a test of an agreed rule, it comes from a reference that is independent of the program's output: copying that output as the expected result does not tell you whether it is correct.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "The fee for an urgent transfer",
+      "parrafos": [
+        "A function calculates the fee for an urgent transfer. Under the current tariff, the fee is €3, and that is what the tariff document accepted by the product owner says. That document is the oracle, and the test expresses it as the expected result: for an urgent transfer, the function must return 3.",
+        "If the agent writing the code changes the formula wrongly and the function returns 2.5, the test fails and the error is visible. But if the agent sets the expected value by running the code first and copying what comes out, the test checks that the code matches itself. It would pass just the same with the wrong formula."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Where it comes from and who can change it",
+      "parrafos": [
+        "The oracle comes from the specification, not from the code. In the brick-breaking game, the cap of 200 balls is a ratified oracle: a person accepted it as part of the rule. If a test fails, the normal thing is to fix the code. If the agent prefers to raise the expected value from 200 to 250 so that it goes green again, it is changing the reference and solving nothing, and that is why a ratified oracle only changes with a new ratification.",
+        "The term comes from software testing, and Barr and his colleagues study it in a survey of the so-called “oracle problem”: it is not always easy to know which result is the correct one. In simple cases an exact value is enough. In others, the reference is a property or a person's decision."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Characterisation tests, which record what the code does today before it is touched, deliberately copy the program's output. That is why they are marked as a description of current behaviour and not as a ratified rule."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write the expected result before seeing the code",
+      "texto": "Start from the result you have agreed, ask for the test and check that it fails for the expected reason against the previous code. Only then is the change implemented.",
+      "pieza": "P-035"
+    },
+    {
+      "titulo": "Ask for the values to come from the specification",
+      "texto": "When you commission tests, say that the expected results are taken from the rule and not from running the code. If the project has a testing guide, the agent should follow it.",
+      "pieza": "P-007"
+    },
+    {
+      "titulo": "Require permission to touch a ratified value",
+      "texto": "Ask the agent to stop and show you what it would change before modifying an approved test. This is an instruction: to prevent the agent from bypassing this instruction, you also need to protect those tests in the repository or in continuous integration.",
+      "pieza": "P-105"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0298",
+    "CAP-0030",
+    "CAP-0080"
+  ],
+  "fuentes": [
+    {
+      "texto": "Barr, E. T., Harman, M., McMinn, P., Shahbaz, M. and Yoo, S. (2015). The oracle problem in software testing: A survey. *IEEE Transactions on Software Engineering*, 41(5), 507–525.",
+      "url": "https://doi.org/10.1109/TSE.2014.2372785",
+      "etiqueta": "doi.org"
+    }
+  ],
+  "libro": "Pages 10 (opening terms), 82 (chapter 4), 181 (chapter 7) and 355 (chapter 21) (Spanish edition).",
+  "huella": "56d7949299125406"
+}

@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0074",
+  "definicion": "When the project has no continuous integration server, the same check scripts are run on your computer before merging the branch, and the join with the main branch is made with git merge --no-ff.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The same scripts, somewhere else",
+      "parrafos": [
+        "A gate is an executable check that, when connected to a mandatory integration policy, can stop a change from moving forward. In a repository with a continuous integration server (CI), the platform runs the scripts on every proposal. Without that server, they are launched by hand or by the agent locally, right before merging.",
+        "The scripts receive two references: SDD_BASE, the base commit, and SDD_CANDIDATE, the candidate commit. Locally they carry the full identifier of each commit, and the candidate has to be the one that is checked out, because one of the scripts compares it with HEAD. If everything passes, the branch is joined to main with git merge --no-ff, which creates a merge commit to keep the trace of the branch, with the work handover and the lessons already inside the candidate. After that, the checks are repeated on main."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Merging multiball without CI",
+      "parrafos": [
+        "A developer works alone on the brick-breaking game and has no CI server. They finish the multiball branch and copy the full identifiers of the base commit and the last commit of the branch. With them they run the project's scripts: tests, that no test file has disappeared, that the code changes together with the specification.",
+        "One of the checks fails because the branch touches the code without touching the specification or explaining it in a commit. They fix it, run everything again and it passes. Then they join the branch with git merge --no-ff and repeat the checks on main."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "In a new repository you first have to publish a reviewed base on main, before switching on the checks that compare versions. And if the event does not provide a valid previous commit, the comparison stops and does not count as passed. Locally, moreover, there is no platform that blocks the merge button: the gate depends on someone running it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Bring the checks together in a single command",
+      "texto": "Ask for a command that accepts a change only if all the tests pass, if the approved tests are unchanged and if nothing is left uncommitted in Git. The prompt also covers CI, which you do not have in this case.",
+      "pieza": "P-043"
+    },
+    {
+      "titulo": "Set up local integration if you want it complete",
+      "texto": "If you want complete integration and delivery on your computer, with a local server, ask the agent to prepare it, showing you first any step that creates credentials or opens ports. It is a bigger setup than a few scripts.",
+      "pieza": "P-045"
+    },
+    {
+      "titulo": "Note the base and the candidate in the closing note",
+      "texto": "Write in the closing note the base and candidate commits with which the checks passed, so that another session can repeat them."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0116",
+    "CAP-0113",
+    "CAP-0119"
+  ],
+  "fuentes": [],
+  "libro": "Appendix C, page 479 (Spanish edition).",
+  "huella": "2028a4c3f2e2023d"
+}

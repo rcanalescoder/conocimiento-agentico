@@ -1,0 +1,88 @@
+{
+  "id": "CAP-0255",
+  "definicion": "OpenRouter gives access, from a single account, to models from different companies. When it is connected to Claude Code, you can try those models without changing the program you use to work on your project.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What changes and what does not",
+      "parrafos": [
+        "Claude Code sends its requests to an address that can be changed in its settings file. If that address points to OpenRouter, the service receives each call and forwards it to the company that serves the chosen model (OpenAI, Google, DeepSeek or Anthropic itself, among others). The program and the project stay on your computer, but the model runs elsewhere, so the code travels to OpenRouter and to that company.",
+        "The Anthropic subscription does not count on this route: calls are paid for from the OpenRouter account balance. It is worth comparing it with the other two ways of moving away from the usual provider:"
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Where the model runs",
+      "columnas": [
+        "Option",
+        "Where the model runs",
+        "Who sees the code"
+      ],
+      "filas": [
+        [
+          "Ollama or LM Studio",
+          "On your own computer, with open models",
+          "In principle nobody else, unless you use models on their cloud servers or the agent queries the Internet"
+        ],
+        [
+          "OpenRouter",
+          "At the company serving the chosen model",
+          "OpenRouter and that company"
+        ],
+        [
+          "Your own gateway",
+          "At the providers your organisation decides on",
+          "Your server and the providers it forwards to"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Trying the same brief with a model from another company",
+      "parrafos": [
+        "A team wants to know whether it could keep working with the multiball rule (the balls triple without going over 200) when its usual provider is not available. It creates an OpenRouter account, sets a spending limit on the key and saves it in Claude Code's local settings file, which is kept out of Git because it contains the key.",
+        "In that file it replaces the Anthropic address with the OpenRouter one, leaves the Anthropic key empty and writes the identifier of the chosen model, in the form provider/model, in every category for which Claude Code asks for a model, including the subagents. With /status it checks which route is being used and then requests the full brief, with reading, editing and running tests.",
+        "If it left any category unchanged, part of the work could still be using an Anthropic model without it being noticeable in the conversation. A question in the chat does not work as a test, because a model can answer correctly and still fail when calling the tools."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Other models, other risk",
+      "parrafos": [
+        "Claude Code is designed for Anthropic's models, and OpenRouter only guarantees that integration with Anthropic's direct provider. With other models, tool calls, the calculation of the remaining context or the use of the cache may fail, and only a trial with your configuration will tell."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Check which model serves each part",
+      "texto": "Before starting, ask the agent to read the configuration and tell you which model the main session uses, which the subagents and which the background tasks, and to warn you if any is still an Anthropic model that you did not ask for.",
+      "pieza": "P-097"
+    },
+    {
+      "titulo": "Estimate the cost before a large task",
+      "texto": "Since calls are paid for from a balance, ask for an estimate of calls and subagents and wait for your approval. The prompt gives a guide, not the exact quota figure, so also put the spending limit on the key.",
+      "pieza": "P-088"
+    },
+    {
+      "titulo": "Repeat the brief with the other model",
+      "texto": "Rebuild the environment from the repository, start from the same commit before the change and repeat the brief at least twice in the usual environment and twice more with the alternative model. Run the same verifiers and note the data that the prompt asks for in each environment.",
+      "pieza": "P-099"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0247",
+    "CAP-0256",
+    "CAP-0218",
+    "CAP-0258"
+  ],
+  "fuentes": [
+    {
+      "texto": "OpenRouter. (n.d.). *Claude Code integration*.",
+      "url": "https://openrouter.ai/docs/cookbook/coding-agents/claude-code-integration",
+      "etiqueta": "openrouter.ai"
+    }
+  ],
+  "libro": "Chapter 15, page 304 (Spanish edition).",
+  "huella": "a496e0ec79dae625"
+}

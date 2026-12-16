@@ -1,0 +1,58 @@
+{
+  "id": "CAP-0299",
+  "definicion": "The starting point is the first question of the lifecycle: whether you start from scratch or on code that already exists and was never specified. The answer changes what the agent has to do before writing a single line.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why it is asked first",
+      "parrafos": [
+        "Starting the brick-breaking game from scratch is not the same as adding multiball to a game that already exists and was never specified. With a new project, the model chooses many details its own way, because it has nothing earlier to respect. With an existing one it has to understand the code that is there, respect what it does and resolve dependencies that probably do not appear in the prompt."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Adding multiball to a game that already exists",
+      "parrafos": [
+        "The game has been in use for months and nobody wrote down what it does. Before touching anything, the agent is asked to read the code and propose a description of what the game does today. The result is a proposal, not an agreement: it has to be reviewed with someone who knows the game before it is taken as a basis, because the agent may describe as a rule something that is an accident of the code.",
+        "That review is what gives the description its value. When a person ratifies it, the team can start the new functionality with a text that says what must be kept. Until then, any change to the code risks altering something someone was using."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "AWS turns this recognition into the first stage of its lifecycle: detecting what technology the project uses and whether it is new or existing."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Describe the product and where everything is before asking for anything",
+      "texto": "In a new project, write in a few lines what the product is, what technology it is built with and where the code, the tests and the specification are. The agent starts each session by reading that instead of guessing it.",
+      "pieza": "P-018"
+    },
+    {
+      "titulo": "In an existing project, ask for a description of the architecture that separates what was seen from what was inferred",
+      "texto": "Have the agent propose which modules there are, how they depend on one another and what data leaves the system, linking each part to the decisions that justify it and leaving as a question whatever it cannot know.",
+      "pieza": "P-016"
+    },
+    {
+      "titulo": "Do not use what the agent inferred as a basis until it has been reviewed",
+      "texto": "Read the description with someone who knows the system, correct whatever is an accident of the code and only then treat it as a starting point."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0289",
+    "CAP-0283",
+    "CAP-0280",
+    "CAP-0275"
+  ],
+  "fuentes": [
+    {
+      "texto": "Raja SP. (2025, 31 July). *AI-driven development life cycle: Reimagining software engineering*. AWS DevOps Blog.",
+      "url": "https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/",
+      "etiqueta": "aws.amazon.com"
+    }
+  ],
+  "libro": "Chapter 2, page 28, and chapter 5, page 133 (Spanish edition).",
+  "huella": "18c910642bade06a"
+}

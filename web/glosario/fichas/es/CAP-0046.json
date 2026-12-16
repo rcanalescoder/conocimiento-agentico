@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0046",
+  "definicion": "El código candidato es lo que devuelve el agente cuando se le encarga escribir o regenerar una parte del programa. Se trata como una propuesta sin aceptar: entra solo si supera las comprobaciones, igual que cualquier otro cambio.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Una propuesta, no un resultado",
+      "parrafos": [
+        "Si se le pide dos veces lo mismo, un agente puede devolver dos códigos distintos, y los dos pueden cumplir la especificación. Eso cambia cómo se acepta un trabajo: no se compara el texto del código con una salida de referencia, como se haría con un generador que siempre produce lo mismo, sino que se guarda lo que se le entregó al agente y el veredicto de las comprobaciones, y eso es lo que se compara de un intento a otro.",
+        "Fijar las versiones de las herramientas, las dependencias, la configuración y las semillas ayuda a reconstruir el entorno, pero no asegura que el agente repita el mismo código, porque el servidor puede dar respuestas distintas a la misma petición."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Regenerar el cálculo de la puntuación",
+      "parrafos": [
+        "Se decide reescribir el módulo de puntuación del juego a partir de su especificación. Primero se guardan, con entradas grabadas y semillas fijas, las salidas del módulo actual. El agente recibe un paquete con las reglas de puntuación, los casos de ejemplo, el contrato con el marcador, los registros de decisiones que le afectan y las versiones de las herramientas, y devuelve un código candidato.",
+        "El candidato se acepta por lo que supera: validadores, compilación, análisis estático y las pruebas protegidas del módulo. Si se piden diez candidatos y solo siete pasan todas las pruebas, siete de diez han superado los controles; pasar las pruebas no equivale a ser correcto.",
+        "Un candidato que pasa puede comportarse distinto del módulo antiguo, porque las pruebas solo cubren los casos que alguien escribió. Para verlo se ejecutan el módulo anterior y el nuevo con las mismas entradas grabadas y se comparan las salidas."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "En la integración",
+      "parrafos": [
+        "En la integración continua, lo que se comprueba es el commit candidato, el que reúne el cambio y sus pruebas. Un resultado obtenido sobre una versión anterior no vale para el candidato nuevo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Regenera en una rama y con las pruebas intactas",
+      "texto": "Pide la regeneración del módulo en una rama nueva, sin tocar pruebas, ejemplos, contrato ni decisiones del paquete. Que pegue la salida literal de la batería y compare el módulo anterior con el nuevo sobre las mismas entradas.",
+      "pieza": "P-067"
+    },
+    {
+      "titulo": "Que la política se evalúe sobre el commit candidato",
+      "texto": "Pide un paso de la integración continua que falle si las pruebas o la aprobación corresponden a otro commit distinto del que se va a integrar. Para que sea obligatorio hace falta configurar la protección de la rama.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Mide con varios intentos, no con uno",
+      "texto": "Si dependes de que el agente regenere una pieza con frecuencia, repite el encargo en intentos aislados y anota cuántos superan todas las pruebas. Una sola ejecución buena no dice cuántas veces saldrá bien."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0128",
+    "CAP-0116",
+    "CAP-0041",
+    "CAP-0067"
+  ],
+  "fuentes": [
+    {
+      "texto": "Thinking Machines Lab (2025). *Defeating nondeterminism in LLM inference*.",
+      "url": "https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/",
+      "etiqueta": "Connectionism"
+    }
+  ],
+  "libro": "Capítulo 7, página 178."
+}

@@ -1,0 +1,92 @@
+{
+ "fundamentos-y-vocabulario": [
+  {
+   "id": "agente",
+   "nombre": "Trabajar con agentes",
+   "color": "#077a94",
+   "caps": [
+    "CAP-0276",
+    "CAP-0284",
+    "CAP-0286",
+    "CAP-0287",
+    "CAP-0296",
+    "CAP-0297",
+    "CAP-0303",
+    "CAP-0307"
+   ],
+   "en": "Working with agents",
+   "que": "Qué cambia cuando el código lo escribe un agente.",
+   "queEn": "What changes when an agent writes the code.",
+   "dibujo": "CAP-0276"
+  },
+  {
+   "id": "especificar",
+   "nombre": "Especificar",
+   "color": "#c2307c",
+   "caps": [
+    "CAP-0278",
+    "CAP-0282",
+    "CAP-0291",
+    "CAP-0292",
+    "CAP-0293",
+    "CAP-0300",
+    "CAP-0302",
+    "CAP-0305"
+   ],
+   "en": "Specifying",
+   "que": "Cómo pasar de una idea a reglas escritas.",
+   "queEn": "How to turn an idea into written rules.",
+   "dibujo": "CAP-0300"
+  },
+  {
+   "id": "comprobar",
+   "nombre": "Comprobar",
+   "color": "#cf3a45",
+   "caps": [
+    "CAP-0290",
+    "CAP-0298",
+    "CAP-0304",
+    "CAP-0306"
+   ],
+   "en": "Checking",
+   "que": "Cómo saber si el resultado es el que esperabas.",
+   "queEn": "How to tell whether the result is what you expected.",
+   "dibujo": "CAP-0298"
+  },
+  {
+   "id": "dominio",
+   "nombre": "Dominio y diseño",
+   "color": "#946a00",
+   "caps": [
+    "CAP-0275",
+    "CAP-0277",
+    "CAP-0279",
+    "CAP-0281",
+    "CAP-0285",
+    "CAP-0294"
+   ],
+   "en": "Domain and design",
+   "que": "Las palabras del negocio y la forma del programa.",
+   "queEn": "The words of the business and the shape of the program.",
+   "dibujo": "CAP-0285"
+  },
+  {
+   "id": "ciclo",
+   "nombre": "El proyecto y sus cambios",
+   "color": "#3b45a6",
+   "caps": [
+    "CAP-0280",
+    "CAP-0283",
+    "CAP-0288",
+    "CAP-0289",
+    "CAP-0295",
+    "CAP-0299",
+    "CAP-0301"
+   ],
+   "en": "The project and its changes",
+   "que": "De un proyecto nuevo a uno que ya está en uso.",
+   "queEn": "From a new project to one already in use.",
+   "dibujo": "CAP-0289"
+  }
+ ]
+}

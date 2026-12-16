@@ -1,0 +1,85 @@
+{
+  "id": "CAP-0173",
+  "definicion": "Each call the agent makes to the model carries everything it has loaded, which costs money and can distract it. It is best to keep the CLAUDE.md file short and, for each task, open only the requirements, tests and decisions that the task needs.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why surplus also costs",
+      "parrafos": [
+        "The context is all the text the model receives in a call: the instructions, the conversation and the files it has opened. A model does not treat all that text equally. With long inputs it may fail to find a piece of data depending on where it sits (Liu et al., 2024), and a study on instruction files in repositories concludes that they can add little, increase the cost or harm some tasks (Gloaguen et al., 2026). This does not mean the project file is unnecessary; it means that every line has to justify the space it takes up.",
+        "The proposed solution is to spread the knowledge around. The requirements, the tests, the architecture decision records (ADRs), which record the options considered and the decision taken, and the notes for each change all live in files of the repository. CLAUDE.md works as an index when the session starts, and the agent opens only what it needs."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "What goes where in the brick-breaking game",
+      "columnas": [
+        "Where",
+        "What it contains",
+        "When it enters the context"
+      ],
+      "filas": [
+        [
+          "Short CLAUDE.md",
+          "Rules the team genuinely reviews and a map of the folders",
+          "Always, at the start"
+        ],
+        [
+          "Requirement, tests and ADR",
+          "FR-002 (the cap of 200 balls), its tests and the decision on the order of impacts",
+          "When the task is multiball"
+        ],
+        [
+          "Occasional detail",
+          "Procedures that are only needed from time to time",
+          "In a skill or a specification, when needed"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Trimming without cutting blindly",
+      "parrafos": [
+        "A team notices that the multiball sessions cost more than expected. Before deleting anything, it runs Claude Code's /context command, which shows what weighs most in the session, and finds that a large part is instructions in the project file that only matter when preparing the final version.",
+        "It moves them to a skill, which is loaded when needed. Then it removes an instruction whose usefulness is unclear and repeats a real task from the repository to see whether the result gets worse. If it does not, the instruction stays out; if it does, it goes back in."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write each rule with its action, its reason and its limits",
+      "texto": "When a rule in the context file seems out of date compared with the code, ask the agent to point out the discrepancy and propose how to reconcile it instead of choosing silently. From time to time, review the rules that no longer correspond to the project.",
+      "pieza": "P-055"
+    },
+    {
+      "titulo": "Spread the rules across zones",
+      "texto": "Keep in the general file only what holds always, and put the rules of one zone, such as the testing rules, in a file that is loaded only when those paths are touched.",
+      "pieza": "P-111"
+    },
+    {
+      "titulo": "Ask for a retro on what was surplus",
+      "texto": "When closing a long batch, ask the agent to say which part of the context was not needed and which commands returned more output than necessary. When explaining a change takes half a screen of context, that is a sign to split the brief.",
+      "pieza": "P-092"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0134",
+    "CAP-0165",
+    "CAP-0188",
+    "CAP-0145"
+  ],
+  "fuentes": [
+    {
+      "texto": "Liu, N. F. et al. (2024). *Lost in the middle: How language models use long contexts*.",
+      "url": "https://aclanthology.org/2024.tacl-1.9/",
+      "etiqueta": "TACL 12"
+    },
+    {
+      "texto": "Gloaguen, T. et al. (2026). *Evaluating AGENTS.md: Are repository-level context files helpful for coding agents?*",
+      "url": "https://arxiv.org/abs/2602.11988",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Chapter 9, page 201 (Spanish edition).",
+  "huella": "377947a2f30f301d"
+}

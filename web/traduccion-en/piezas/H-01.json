@@ -1,4 +1,5 @@
 {
   "id": "H-01",
-  "orden": "cat docs/constitution.md docs/handover.md"
+  "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/start.mjs\"",
+  "programa": "start.mjs"
 }

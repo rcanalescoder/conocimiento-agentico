@@ -1,0 +1,61 @@
+{
+  "id": "CAP-0069",
+  "definicion": "Refactorizar es mejorar la organización del código sin cambiar su resultado. Con una prueba que fija el comportamiento, esa prueba dice si la reorganización lo ha conservado.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "El último paso del ciclo de TDD",
+      "parrafos": [
+        "En el desarrollo guiado por pruebas (TDD) se escribe primero una prueba que falla, después el código mínimo que la hace pasar, y solo entonces se refactoriza. Hacerlo en este orden tiene sentido porque la prueba ya existe: si al mover o renombrar partes del código algún resultado cambia, la prueba falla y se sabe que la reorganización no ha sido neutra.",
+        "Un agente que programa puede reorganizar código con facilidad, y precisamente por eso conviene vigilar que no cambie el comportamiento por el camino. Kent Beck propone, en su libro sobre pequeñas ordenaciones previas al cambio, revisar por separado los cambios que reorganizan el código y los que cambian lo que hace, porque mezclados obligan a revisarlo todo como si todo hubiera cambiado."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Sacar el tope de 200 de la función",
+      "parrafos": [
+        "En el juego de romper ladrillos, la función que calcula la multibola mezcla en una sola línea el triple de las bolas y el límite de 200. El agente la reorganiza: separa el cálculo del triple de la aplicación del tope y da nombre al valor 200. El resultado de la función no debe cambiar.",
+        "La prueba que ya existía comprueba que con 2 bolas quedan 6 y que con 199 quedan 200. Se ejecuta tras la reorganización y pasa. Si el agente hubiera dejado fuera sin querer el tope, la segunda comprobación habría fallado y el error aparecería al momento. La prueba conserva el comportamiento que comprueba. Si la reorganización obliga a adaptarla, hay que revisar que siga comprobando lo mismo y respetar el procedimiento de aprobación de las pruebas ratificadas."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "La misma idea vale para las especificaciones: con el tiempo acumulan repeticiones y hay que reorganizarlas sin cambiar su significado. Si están en prosa, tocará revisarlas y volver a pasar los escenarios. La prueba solo protege lo que comprueba, así que una refactorización de código sin pruebas no tiene esa red."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Comprueba que hay prueba antes de reorganizar",
+      "texto": "Si el código que quieres limpiar no tiene pruebas, pide primero pruebas de caracterización con entradas repetibles. Sin pruebas que cubran el comportamiento, un cambio accidental puede pasar desapercibido.",
+      "pieza": "P-002"
+    },
+    {
+      "titulo": "Ejecuta las pruebas después de cada edición",
+      "texto": "Pide al agente que, tras cada edición, pase el formateador y ejecute las pruebas rápidas, y que no desactive una regla para que pase. La petición también le pide mantener pequeños los ficheros y las funciones. Si configuras estas comprobaciones como hook, se ejecutarán automáticamente según esa configuración; como petición, dependen de que el agente la siga.",
+      "pieza": "P-039"
+    },
+    {
+      "titulo": "Separa la limpieza de los cambios de comportamiento",
+      "texto": "Pide las refactorizaciones en un cambio aparte y no dejes que el agente toque pruebas aprobadas durante ellas. Así quien revisa sabe que, si una prueba falla, hay algo que no debía cambiar.",
+      "pieza": "P-105"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0029",
+    "CAP-0067",
+    "CAP-0077"
+  ],
+  "fuentes": [
+    {
+      "texto": "Fowler, M. (2018). *Refactoring: Improving the design of existing code* (2.ª ed.). Addison-Wesley."
+    },
+    {
+      "texto": "Beck, K. (2023). *Tidy first? A personal exercise in empirical software design*. O’Reilly.",
+      "url": "https://www.oreilly.com/library/view/tidy-first/9781098151232/",
+      "etiqueta": "oreilly.com"
+    }
+  ],
+  "libro": "Capítulo 3, página 62; capítulo 4, páginas 79 y 81."
+}

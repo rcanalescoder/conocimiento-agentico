@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0038",
+  "definicion": "It is a check that runs with Claude Code switched off, directly against the application, to see that it accepts or rejects according to the authority of whoever acts. This separates what the application decides from what depends on the agent behaving well.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why test without the agent",
+      "parrafos": [
+        "If an authority rule is only tested by asking the agent to comply with it, a correct result does not tell you whether the program applies the rule or whether the agent simply had a good day. That is why the check is done in two steps. First it is run with Claude Code switched off, with the inputs prepared by hand, and you check that the application decides correctly by itself. Then the connection with the agent is tested and you check that it respects both decisions.",
+        "The case is set in an application designed to manage specifications and ratifications, but the criterion holds for any program in which some people can approve things and others cannot."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Ratifying a rule whose proposal has changed",
+      "parrafos": [
+        "The person responsible for the rules ratifies the multiball rule. Afterwards someone modifies the proposal before it is merged. The application must detect that the version has changed, invalidate the earlier ratification and ask for another.",
+        "The check without the agent gives the application three pieces of data: the proposal, its version and the identity of whoever is trying to ratify. With the identity of someone who has authority over the rule, the application accepts. With that of a person who does not, it rejects. And if the proposal belongs to a different version from the one ratified, the result is that the ratification is no longer valid. Only when all three answers are correct is the connection with the agent tested, to see that it does not try to get round any of them."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "What it shows and what it does not",
+      "parrafos": [
+        "That the application decides correctly without the agent does not prove that the agent uses it correctly. That is why the second part is done separately, and neither replaces the other."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write the check as a terminal command",
+      "texto": "Ask for each authority rule to have a check that can be launched without opening the agent, with the proposal, the version and the identity as parameters, and that shows the result as accepted or rejected."
+    },
+    {
+      "titulo": "Tie each approval to a version",
+      "texto": "Record who approved a document, when and on which commit, and make the system warn if the document changes afterwards. Without that version, it cannot decide whether a ratification is still in force.",
+      "pieza": "P-114"
+    },
+    {
+      "titulo": "Evaluate the policy on the commit that is going to be merged",
+      "texto": "Ask for a continuous integration step that checks that the tests and the approval belong to the same commit. To make it mandatory you also need to configure branch protection on the repository platform.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Block the terminal route as well",
+      "texto": "An edit block does not see what a script changes from the terminal. Prepare a local check that warns before each commit if a ratified test or case has changed. Since a local control can be skipped, also configure a mandatory check in continuous integration and protect the branch.",
+      "pieza": "P-037"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0084",
+    "CAP-0089",
+    "CAP-0293",
+    "CAP-0116"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 20, page 351 (Spanish edition).",
+  "huella": "b6fd1a16f0b2254e"
+}

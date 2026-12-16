@@ -1,0 +1,50 @@
+{
+  "id": "CAP-0335",
+  "definicion": "Un identificador como FR-001 solo identifica un requisito dentro de su repositorio, así que al mezclar conocimiento de varios proyectos hay que indicar también de cuál procede cada pieza.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "El mismo código, dos reglas distintas",
+      "parrafos": [
+        "Cada proyecto numera sus requisitos a su manera. FR-001 puede ser la regla de las bolas en un repositorio y una norma de facturación en otro. Mientras se trabaja dentro de uno, la confusión no aparece. Cuando un asistente, una persona o un catálogo recogen notas de varios proyectos, un identificador sin proyecto es ambiguo, y es fácil acabar citando la regla equivocada."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dos FR-001 en la conversación",
+      "parrafos": [
+        "Un equipo de banca de empresas pide al agente que recupere de otros proyectos lo que dicen sobre los apuntes. El agente trae «FR-001: solo un supervisor puede anular un apunte», pero ese FR-001 viene de banca de particulares. En el proyecto de empresas, FR-001 es otra cosa. Si la respuesta no indicara el proyecto, alguien podría dar por vigente aquí una regla que solo lo es allí.",
+        "Con la identidad completa, la cita queda como proyecto, identificador y revisión, por ejemplo «banca-particulares, FR-001, revisión 2», y el lector sabe a qué repositorio acudir y qué versión se miró."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué conviene guardar",
+      "parrafos": [
+        "El catálogo de proyectos y los índices distinguen cada elemento por su proyecto además de su identificador. Cada ficha describe una pieza y apunta a su ubicación y a la revisión conocida. El catálogo reúne esas referencias sin trasladar el código, las imágenes ni las pruebas que documentan lo ocurrido, y puede reconstruirse."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Cita siempre proyecto y revisión",
+      "texto": "Cuando traigas una regla de otro repositorio, escribe el nombre del proyecto, el identificador y la revisión o el commit. Si el agente te da solo el identificador, pídele el resto."
+    },
+    {
+      "titulo": "Prefija los identificadores en los índices",
+      "texto": "En cualquier índice que reúna varios proyectos, incluye una columna con el proyecto. Es más fácil hacerlo desde el principio que corregir citas ambiguas después."
+    },
+    {
+      "titulo": "Importa con un cambio revisado",
+      "texto": "Si una regla de otro proyecto debe valer en el tuyo, tráela como cambio propio, con su procedencia, y dale un identificador del proyecto receptor. La nota original sigue siendo la del otro repositorio."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0130",
+    "CAP-0110",
+    "CAP-0345",
+    "CAP-0334"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 16, página 314."
+}

@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0228",
+  "definicion": "Docker Compose describes in a file the containers that make up each environment of a project. It is used to bring up the pre-production (staging) environment and the production one with a single command, and to repeat that set-up identically every time.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "One file for each environment",
+      "parrafos": [
+        "When an application runs in several containers, starting them by hand one by one is a source of errors. Compose gathers in a file which ones they are, which image they are created from and how they connect, and each environment has its own description. In the local integration and delivery set-up with Jenkins and Docker, the two environments, staging and production, run on the same computer.",
+        "The move to production can wait until a person presses a button in Jenkins, using the `input` step of its pipeline. That wait plays the role of GitHub's required reviewers; without it, we would have continuous deployment. To roll back, the previous image can be deployed again, provided it is still available and compatible with the data that the new version has left behind."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "From staging to production with a pause",
+      "parrafos": [
+        "An online shop builds an image tagged with its commit and stores it in a local registry. That image is tested in staging. Once someone has checked that the tests have passed and that a test order goes all the way through, they press the button and Jenkins deploys the same image to production.",
+        "If the shipping cost calculation fails later on, the previous image is deployed again. For that to work, the previous image must still be available and the procedure must have been rehearsed beforehand in the test environment. And if the Jenkins server is switched off, integration waits."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Rehearse the rollback before you need it",
+      "texto": "Deploy the new version, go back to the previous one and check that it starts with the data already migrated. Make a backup before touching data.",
+      "pieza": "P-047"
+    },
+    {
+      "titulo": "Ask for the set-up with confirmations",
+      "texto": "The agent can prepare the docker-compose with staging and production and make production wait for your approval. It has to show you whatever creates credentials, opens ports or touches files outside the folder.",
+      "pieza": "P-045"
+    },
+    {
+      "titulo": "Keep the human pause before production",
+      "texto": "Without a person approving the step, deployment is continuous and there is no longer an explicit decision."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0221",
+    "CAP-0264",
+    "CAP-0117",
+    "CAP-0114"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 6, page 165 (Spanish edition).",
+  "huella": "24cbf6cdab727774"
+}

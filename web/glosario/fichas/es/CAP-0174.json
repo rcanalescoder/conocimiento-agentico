@@ -1,0 +1,46 @@
+{
+  "id": "CAP-0174",
+  "definicion": "Una comprobación sencilla consiste en hacerle al agente la misma pregunta sobre una regla en dos días distintos. Si, leyendo solo el código, sus respuestas no coinciden, conviene comprobar si la intención está documentada y contrastar ambas respuestas con esa fuente.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué demuestra la diferencia",
+      "parrafos": [
+        "Cuando le pedimos a un agente que explique cómo funciona algo, la explicación sale de lo que lee en el código, y el código solo dice lo que hace, no lo que se quiso que hiciera. Si la intención no está escrita, el agente tiene que deducirla, y una deducción puede salir distinta de un día a otro. Por eso una respuesta que cambia sirve de aviso: puede haber una intención sin documentar o una interpretación equivocada del código.",
+        "La prueba también protege de una falsa seguridad. Una especificación sacada del código por ingeniería inversa solo describe el comportamiento observable, así que da la impresión de que el sistema recuerda por qué es como es cuando en realidad no lo sabe."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El rebote en la pala",
+      "parrafos": [
+        "En el juego de romper ladrillos la bola rebota en la pala con un ángulo que depende del punto de impacto. Un lunes le preguntas al agente si ese ángulo es una decisión para dar control al jugador. Responde que lo parece. El miércoles repites la pregunta y te contesta que es una fórmula sin más intención.",
+        "Ninguna de las dos respuestas es una fuente fiable, porque el código registra el comportamiento y no dice si se pensó. La salida correcta es que una persona decida qué se pretendía, lo escriba como requisito o como decisión, y a partir de ahí las preguntas se contesten citando el fichero."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Repite la pregunta antes de fiarte de una regla heredada",
+      "texto": "Haz la misma pregunta en dos sesiones y compara. Si difieren, busca la regla y la decisión vigentes y contrasta las respuestas con ellas. Si la intención no consta, plantea la duda a quien corresponda."
+    },
+    {
+      "titulo": "Pide que separe lo comprobado de lo deducido",
+      "texto": "Al extraer una especificación de código existente, que el agente distinga lo que ha comprobado de lo que supone y escriba como pregunta lo que no sabe. La propuesta no debe presentarse como una intención ratificada.",
+      "pieza": "P-001"
+    },
+    {
+      "titulo": "Anota las respuestas en la especificación",
+      "texto": "Cuando alguien resuelva una duda, que la respuesta se escriba como decisión en la especificación y se copie con su pregunta en la nota del cambio. Así la siguiente sesión no tiene que adivinarla.",
+      "pieza": "P-050"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0189",
+    "CAP-0175",
+    "CAP-0161",
+    "CAP-0009"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 2, página 49."
+}

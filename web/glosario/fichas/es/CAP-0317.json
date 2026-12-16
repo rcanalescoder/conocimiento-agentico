@@ -1,0 +1,62 @@
+{
+  "id": "CAP-0317",
+  "definicion": "Aviso sobre lo que un generador de código produce: estructura repetitiva, como entidades, servicios y pantallas de gestión, y no la lógica específica de un producto, como la regla de la multibola. Esa parte hay que programarla y probarla aparte.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un generador que no sabe qué es una multibola",
+      "parrafos": [
+        "Structura es un editor web de modelos de dominio. Se dibujan las clases, las propiedades con tipo, sus restricciones (un tamaño máximo, un valor mínimo) y las asociaciones, y un programa sin inteligencia artificial genera un servicio o unas pantallas. Para un sistema de gestión con muchas entidades parecidas, eso ahorra mucho trabajo.",
+        "Para el juego de romper ladrillos no sirve igual. La regla de que cada bola se convierte en tres sin pasar de 200 no cabe en ese modelo, así que habría que programarla y probarla a mano. El generador puede escribir la clase de la bola y sus atributos, pero no lo que ocurre cuando se rompe el ladrillo especial."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué reparto es normal",
+      "parrafos": [
+        "ZenWave SDK, el generador de otra propuesta, produce alrededor del 80 % de estructura y deja al agente el 20 % restante de lógica de negocio, según la descripción de sus autores, y solo para una pila concreta (Spring Boot con Java y Kotlin). En otras pilas el método sigue funcionando, pero el agente escribe todo el código. La proporción exacta depende del producto y de la herramienta, y conviene mirarla en su documentación actual."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Antes de adoptar un generador, comprueba con tu caso real qué parte queda fuera. La parte que queda fuera es la que las pruebas y las revisiones tienen que cubrir con más atención, porque nadie la ha generado de forma repetible."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Averigua qué cabe antes de generar",
+      "texto": "Pide al agente que separe los datos y restricciones que el modelo expresa del comportamiento que habrá que escribir y probar aparte, con el cálculo y el orden de las reglas.",
+      "pieza": "P-131"
+    },
+    {
+      "titulo": "Propón el modelo con la regla fuera",
+      "texto": "Si el proyecto tiene generador y el cambio añade o modifica entidades, la skill propone el modelo y señala qué parte de la funcionalidad queda para programar. También valida el modelo y espera la aprobación de una persona antes de generar.",
+      "pieza": "S-modelo-dominio"
+    },
+    {
+      "titulo": "Prueba la parte que el generador no cubre",
+      "texto": "Para la lógica específica, escribe casos límite y propiedades con valores sacados de la regla, no del código. Es la parte donde un fallo no lo detectará ninguna validación del modelo."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0308",
+    "CAP-0318",
+    "CAP-0314",
+    "CAP-0024"
+  ],
+  "fuentes": [
+    {
+      "texto": "Metadev (2026). *Structura: Metadev's new tool for modern domain modeling*.",
+      "url": "https://metadev.pro/resources/media/2026-01-20-the-origin-structura/",
+      "etiqueta": "metadev.pro"
+    },
+    {
+      "texto": "Structura (s. f.). *Documentation*.",
+      "url": "https://structura.tools/docs",
+      "etiqueta": "structura.tools"
+    }
+  ],
+  "libro": "Capítulo 14, página 299."
+}

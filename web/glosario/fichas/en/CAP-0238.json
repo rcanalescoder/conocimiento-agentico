@@ -1,0 +1,100 @@
+{
+  "id": "CAP-0238",
+  "definicion": "OpenSpec is an open-source tool, used from the terminal and from the agent, designed for changing systems that already work. It keeps separately what the system must already do (the current specification) and what is proposed to change, described as differences against that specification.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Two folders and an archive at the end",
+      "parrafos": [
+        "The current specification is in openspec/specs/, organised by capability, such as power-ups or scoring. Each change proposal lives in its own folder in openspec/changes/ until it is finished, with its reason, its design, its tasks and some deltas: documents that describe only the difference from the current specification, just as a diff describes the difference from the code. Whoever reviews the proposal reads only what changes, alongside the rule that stays in force.",
+        "When the change is finished, archiving it incorporates the deltas into the current specification and stores the complete proposal in the history. The next change starts from an already updated specification, and if someone asks months later why something works the way it does, the reason is still in the history. You do not need to specify the whole system to begin: you describe only the part you are going to touch."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "The labels of a delta",
+      "columnas": [
+        "Label",
+        "What it proposes"
+      ],
+      "filas": [
+        [
+          "ADDED",
+          "Introduce a new behaviour."
+        ],
+        [
+          "MODIFIED",
+          "Change an existing requirement, copying the whole requirement with its new wording."
+        ],
+        [
+          "REMOVED",
+          "Delete it."
+        ],
+        [
+          "RENAMED",
+          "Change its name."
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A delta for multiball",
+      "parrafos": [
+        "The power-ups delta adds a requirement that triples the active balls when a multiplier brick is destroyed, without going over the cap of 200. It includes a scenario for the edge case:"
+      ],
+      "codigo": "#### Scenario: The limit stops all of them being created\n- GIVEN there are ==199== active balls and MAX_BALLS is 200\n- WHEN an x3 multiplier brick is destroyed\n- THEN there are a total of ==200== active balls",
+      "despues": [
+        "Before implementing, the openspec validate command checks from the terminal that the deltas are well formed, for example that no requirement has been left without a scenario. A program does this and gives the same result every time. What it does not judge is the content: whether 200 balls is the right figure is for whoever reviews the requirement to decide, and the game's tests check its calculation."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "What is left out",
+      "parrafos": [
+        "Archiving a change is not the same as merging it: merging still depends on continuous integration and the protected branch. OpenSpec also does not decide who has the authority to move a change into the current specification, nor which paths each role may write to. The names of the agent commands have changed between versions, so it is worth checking its official documentation."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Explore before proposing",
+      "texto": "Ask the agent, before proposing anything, to read the current specifications and the code the change touches, and to tell you which rules already exist and which options it sees. In that conversation it must not create or modify any files.",
+      "pieza": "P-115"
+    },
+    {
+      "titulo": "Write the change as a delta",
+      "texto": "Ask for each change by capability, marking each requirement as added, modified, removed or renamed, with at least one scenario. For modified ones, the requirement goes in full with its new wording.",
+      "pieza": "P-117"
+    },
+    {
+      "titulo": "Validate the form and review the substance yourself",
+      "texto": "Ask for the strict validation to be run and the structural errors corrected before it calls you, and for it to tell you which content decisions are left for you. That prompt uses the OpenSpec command; without the tool you will need another way of validating the chosen format.",
+      "pieza": "P-118"
+    },
+    {
+      "titulo": "Close the change with authority",
+      "texto": "Ask that, once you ratify the deltas, a commit is prepared with the specification, the change record, the code and the tests, and that it is merged when CI has passed on that same commit and you have given authorisation. Treat the change as archived once you have checked that it has reached the main branch.",
+      "pieza": "P-121"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0090",
+    "CAP-0274",
+    "CAP-0271",
+    "CAP-0301"
+  ],
+  "fuentes": [
+    {
+      "texto": "Fission-AI. (2026, 30 October). *OpenSpec v1.16.0* [Release]. GitHub.",
+      "url": "https://github.com/Fission-AI/OpenSpec/releases/tag/v1.16.0",
+      "etiqueta": "github.com"
+    },
+    {
+      "texto": "OpenSpec. (n.d.). *OpenSpec documentation*.",
+      "url": "https://openspec.dev/docs/",
+      "etiqueta": "openspec.dev"
+    }
+  ],
+  "libro": "Chapter 13, page 282 (Spanish edition).",
+  "huella": "42383a1531342152"
+}

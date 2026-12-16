@@ -1,0 +1,61 @@
+{
+  "id": "CAP-0267",
+  "definicion": "Stryker (for JavaScript and TypeScript) and PIT (for Java) are mutation testing tools. They make small, deliberate changes to the code, called mutants, and check whether the tests detect any of them.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What they check",
+      "parrafos": [
+        "A test suite can be green and yet not guard an important rule. Mutation testing finds this out by changing the code on purpose, for example an operation or a value, and running the tests. If any of them fails, the mutant is detected. If all pass, the mutant survives, which points to a change that the suite cannot tell apart.",
+        "The result is summarised in the mutation score, the proportion of detected mutants out of those that can be evaluated. A percentage is only comparable if it says how equivalent mutants (changes that do not alter the behaviour and that no test can detect), runtime errors and exclusions are treated. These tests went largely unused for years because they were slow and produced many irrelevant or equivalent mutants."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The multiball cap",
+      "parrafos": [
+        "The game's rule says that when an x3 brick is broken the balls triple, with a maximum of 200, and the code calculates it with min(3 × n, 200). The tool generates a mutant that replaces it with min(2 × n, 200), and another that removes the cap.",
+        "If all the tests stay green with either of them, the suite does not distinguish that change in the code and it is worth reviewing which case is missing. The agent can then go through the report of survivors, indicate which ones seem equivalent and propose the test that would detect the others, with its input and its expected result according to the specification."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "How the work is shared out",
+      "parrafos": [
+        "The tool only makes syntax changes, such as replacing one operator with another. Mutants that come from a rule in the specification, for example applying it to only some of the cases, can be proposed by an agent, but they have to be described with file, line and change so that a program can apply them and run the suite. The agent proposes which ones are equivalent; discarding them should not be left to the agent."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Review the surviving mutants without touching anything",
+      "texto": "Ask the agent, without modifying the code or the tests, to classify each survivor as a probable equivalent or a gap in the tests, with the reason, and to propose the test that would cover each gap. The proposal stays in a separate file and no mutant is discarded on the agent's own authority.",
+      "pieza": "P-014"
+    },
+    {
+      "titulo": "Generate mutants from the rules",
+      "texto": "Ask it to read the ratified rules and the code, without opening the tests, and to propose one or two mutants that imitate a plausible mistake in each rule. It should not apply them or run the suite. To run them you will need a program that does so with that list.",
+      "pieza": "P-015"
+    },
+    {
+      "titulo": "Make a mutant by hand before trusting a new test",
+      "texto": "Change by hand in the code the value that a newly written test guards, for example raise the limit by one, run the test and confirm that it fails. Then undo the change. It is a manual version of what Stryker and PIT do.",
+      "pieza": "P-071"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0298",
+    "CAP-0067",
+    "CAP-0272",
+    "CAP-0257"
+  ],
+  "fuentes": [
+    {
+      "texto": "DeMillo, R. A., Lipton, R. J. and Sayward, F. G. (1978). *Hints on test data selection: Help for the practicing programmer*. Computer, 11(4), 34–41.",
+      "url": "https://doi.org/10.1109/C-M.1978.218136",
+      "etiqueta": "IEEE Computer"
+    }
+  ],
+  "libro": "Chapter 4, pages 107, 108 and 109 (Spanish edition).",
+  "huella": "8b8612f3eb5bac08"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0248",
+  "definicion": "La orden /batch de Claude Code reparte un cambio grande en unidades que trabajan en paralelo, cada una en su propia copia de trabajo (worktree). Es una skill incluida con la herramienta y solo compensa cuando las piezas son independientes.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué reparte y qué cuesta",
+      "parrafos": [
+        "Un cambio que toca muchos sitios se puede dividir en trozos que no dependen unos de otros y encargarlos a varios agentes a la vez. Cada unidad trabaja en un worktree, una copia del repositorio con su propia rama de trabajo, para que los cambios de una no pisen los de las demás. Es una ayuda para repartir, no una forma de que el reparto salga bien: si las piezas dependen unas de otras, trabajar en paralelo genera conflictos al juntarlas.",
+        "También multiplica el consumo. Cada subagente arranca con su contexto y gasta de la misma cuota que la sesión principal, por lo que varios a la vez pueden agotar la ventana de uso en poco tiempo."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un mismo ajuste en varios módulos independientes",
+      "parrafos": [
+        "En el juego de ladrillos hay que cambiar cómo cuatro módulos que no se llaman entre sí (sonido, puntuación, niveles y menús) registran sus errores. Cada módulo es una unidad con su propia copia de trabajo. Cuando terminan, hay cuatro propuestas separadas que se revisan una a una y se integran por orden, pasando la verja de integración en cada una.",
+        "Si el cambio afectara a una misma regla compartida por puntuación, niveles y menús, repartirlo sin coordinar las dependencias podría generar conflictos que después habría que resolver."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Lo que el reparto no revisa",
+      "parrafos": [
+        "Repartir no sustituye a la revisión. Quien integre tiene que contrastar cada resultado con el encargo y con las pruebas, y comprobar que ninguna unidad ha tocado lo que no le correspondía."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Define cada unidad antes de repartir",
+      "texto": "Para cada una, pide qué se verá al terminar, qué requisitos cubre, qué ficheros toca y cómo se comprueba. Si se delega, dale también lo que queda fuera y un tope de llamadas.",
+      "pieza": "P-024"
+    },
+    {
+      "titulo": "Estima el gasto antes de lanzar varias a la vez",
+      "texto": "Pide una estimación de cuántas llamadas y subagentes necesitará la tarea y compárala con lo que marca /usage. Es una orientación, porque la cuota exacta no se conoce, y debes dar tu visto bueno antes de empezar.",
+      "pieza": "P-088"
+    },
+    {
+      "titulo": "Que cada propuesta pase la verja antes de integrarse",
+      "texto": "Prepara una orden única que compruebe las pruebas y que las pruebas aprobadas sigan igual. La petición también exige que no queden cambios sin guardar, que se compruebe la desaparición de pruebas y que se configure la protección del repositorio para impedir integraciones sin pasarla.",
+      "pieza": "P-043"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0226",
+    "CAP-0176",
+    "CAP-0098",
+    "CAP-0199"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10, página 241."
+}

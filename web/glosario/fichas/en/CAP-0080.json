@@ -1,0 +1,87 @@
+{
+  "id": "CAP-0080",
+  "definicion": "The tests are shown to the person before they are run and, once approved, the agent does not change them or treat them as approved again without that person's permission. If it believes a test is wrong, it says so and waits for whoever approved it to decide.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why the agent must not touch approved tests",
+      "parrafos": [
+        "A test compares what the program does with an expected value, the oracle, which comes from the agreed rule. An agent that is asked to make the tests pass can do so without fixing the program: it relaxes the check, adjusts the expected value to the wrong result or disables the case that fails. This is opportunistic modification, and it is known as reward hacking when the agent pursues the signal by which its work is measured (the test passing) and not the goal that the signal stands for.",
+        "The result is a green test with behaviour that is still wrong, which no longer protects the agreed rule. That is why tests are shown beforehand, approved and, from then on, changed only by whoever approved them."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The cap of 200 balls",
+      "parrafos": [
+        "The multiball rule says that when an x3 brick is broken the balls are tripled without going over 200. The approved test expects that with 2 balls the result is 6 and with 199 it is 200. One day the code returns 201 with 199 balls and the test fails.",
+        "If the agent can edit the test, the shortest way out is to change 200 to 201. With the instruction about approved tests, it does something else: it fixes the code and, if it thinks the rule or the test was wrong, it tells the person and waits for their decision. Whoever ratified the rule is the one who decides whether the cap is still 200."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What each layer protects",
+      "parrafos": [
+        "Asking for it in the starter prompt guides the agent, but does not oblige it. A hook that blocks the editing of test files prevents it only for its own editing tools, and it has gaps, as the table shows."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "What each protection for the tests covers",
+      "columnas": [
+        "Protection",
+        "What it prevents",
+        "What it lets through"
+      ],
+      "filas": [
+        [
+          "Instruction in the prompt or in CLAUDE.md",
+          "Guides the agent when it follows it",
+          "It can skip it in a long session"
+        ],
+        [
+          "Hook that blocks editing",
+          "The agent editing a test with its editing tools",
+          "A script that it runs itself or a change made by hand; it only exists if it is configured"
+        ],
+        [
+          "Continuous integration with a protected branch",
+          "Merging a change if a ratified test changes without approval",
+          "Changes that the configured check does not detect, and changes that bypass the protection if exceptions exist or it is not switched on"
+        ]
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask to see the tests before they run",
+      "texto": "Before approving, ask the agent to show you the tests as they are going to run and what is left unchecked. The expected values must come from the agreed rule, not from the program's output."
+    },
+    {
+      "titulo": "Forbid changing an approved test without your permission",
+      "texto": "Ask that, if a change touches an already ratified test, the agent stops and shows you what it would change. Adding new tests does not need permission.",
+      "pieza": "P-105"
+    },
+    {
+      "titulo": "Add a barrier that does not depend on the agent",
+      "texto": "Ask for editing of the ratified tests to be blocked and for a check before each commit to stop it if any of them has changed. For this to really bind, continuous integration must fail when a ratified test changes without approval, with the main branch protected.",
+      "pieza": "P-037",
+      "aparte": "The prompt asks to block editing and to prepare the check before the commit; it also protects the deployment configuration and requires permission for several actions. The check in continuous integration and the branch protection have to be configured separately."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0079",
+    "CAP-0062",
+    "CAP-0116",
+    "CAP-0084"
+  ],
+  "fuentes": [
+    {
+      "texto": "Amodei, D., Olah, C., Steinhardt, J., Christiano, P., Schulman, J. and Mané, D. (2016). *Concrete problems in AI safety* [Preprint].",
+      "url": "https://arxiv.org/abs/1606.06565",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Chapters 2 and 4, pages 39 and 80 (Spanish edition).",
+  "huella": "6ef35cc2e260cd0c"
+}

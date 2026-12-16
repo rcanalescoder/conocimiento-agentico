@@ -1,0 +1,74 @@
+{
+  "id": "CAP-0073",
+  "definicion": "A flaky test is one that sometimes passes and sometimes fails without the code changing. The OpenAI team reported that it tolerated some of them, but that tolerance depends on their pace of work and should not be copied without deciding it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "A decision explained by its context",
+      "parrafos": [
+        "When describing how they built a product of around a million lines with agents, the OpenAI team explained that they used few blocking gates in integration and treated some flaky failures with more tolerance. They merged many changes every day, and at that volume a block caused by a failure that disappears when the test is repeated slows down the whole team. Its authors expressly place the decision in that pace.",
+        "That practice is a response to a specific situation, and the criterion that follows from it is the opposite of automatic copying. If the project has fewer changes, or rules that admit no error, importing the tolerance means accepting a risk without having decided to."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Two different situations",
+      "columnas": [
+        "",
+        "Many changes a day",
+        "Small project with strict rules"
+      ],
+      "filas": [
+        [
+          "What a false block costs",
+          "It slows down the whole team, because changes pile up waiting.",
+          "It delays one specific change, which someone can investigate."
+        ],
+        [
+          "What letting a real failure through costs",
+          "It is a risk that the team expressly takes on.",
+          "It can break a rule that admits no error, such as the cap of 200 balls."
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A test that sometimes fails in the game",
+      "parrafos": [
+        "In the brick-breaking game, the test for the cap of 200 balls fails from time to time on the same commit. In a team with a lot of volume, repeating until it goes green might be reasonable. For this rule it is not: a repeated green can hide a real failure of the cap.",
+        "The team decides in writing what it accepts. The tests for the cap rule remain blocking. To find the cause, it pins the versions and the seed of everything random, and if the result is still different it marks the test as unstable and keeps all the diagnostic results."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write down what risk you accept and on which paths",
+      "texto": "Write down what risk you accept with flaky tests and on which paths you require strict checks. The prompt also creates an integration policy, adds a CI check on the candidate commit and tells you which branch protection to switch on.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Mark it as unstable and do not repeat until green",
+      "texto": "Ask the agent to pin versions and seeds and, if a test gives different results on the same commit, to mark it as unstable and notify you. It may repeat the run to diagnose, but keeping all the results.",
+      "pieza": "P-075"
+    },
+    {
+      "titulo": "Decide which rules admit no exception",
+      "texto": "List the rules whose failure you cannot afford, such as the cap of 200 balls, and require their tests to block the merge. For them to block, you have to configure continuous integration and protect the branch."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0115",
+    "CAP-0116",
+    "CAP-0286",
+    "CAP-0315"
+  ],
+  "fuentes": [
+    {
+      "texto": "Lopopolo, R. (2026, 11 February). *Harness engineering: Leveraging Codex in an agent-first world*. OpenAI.",
+      "url": "https://openai.com/index/harness-engineering/",
+      "etiqueta": "openai.com"
+    }
+  ],
+  "libro": "Chapter 10, page 220 (Spanish edition).",
+  "huella": "6730249c4f7875a2"
+}

@@ -1,0 +1,80 @@
+{
+  "id": "CAP-0331",
+  "definicion": "Each piece of linked knowledge (card, cross-reference, index, source note, draft and consolidated note) has an equivalent in SDD, with its own state and its own checks.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What translates into what",
+      "parrafos": [
+        "Note-taking traditions, such as the Zettelkasten or the second brain, talk about cards, references and drafts. In an SDD project those same ideas become artefacts that have an identifier, a type and a state, and that a validator can check. The table sets out the equivalence. Notes contribute identity, links and entry points; the project’s process keeps its types, approvals, versions and integration checks."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "From linked knowledge to SDD",
+      "columnas": [
+        "Linked knowledge",
+        "Equivalent in SDD"
+      ],
+      "filas": [
+        [
+          "Card with an address",
+          "Artefact with a stable identifier"
+        ],
+        [
+          "Cross-reference",
+          "Typed relation (derives from, is decided in, is verified with)"
+        ],
+        [
+          "Index or register",
+          "Capability view, change view or content map"
+        ],
+        [
+          "Source note",
+          "Evidence and provenance"
+        ],
+        [
+          "Incoming draft",
+          "Proposal that is not yet in force"
+        ],
+        [
+          "Consolidated note",
+          "Ratified intent, requirement or ADR"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "From draft to requirement",
+      "parrafos": [
+        "Someone on the business banking project writes a note with the question of an employee who wants to cancel an entry on their own account. The question stays open until the person responsible for the rules clarifies what should be done. Once the answer is agreed, the team can prepare a requirement and a test case for review and ratification.",
+        "The change of state is what distinguishes the two notes. The text may be almost the same, but only the ratified one can be cited as a rule of the project."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Mark the state of each note",
+      "texto": "When you create a note, decide whether it is a proposal or something ratified and record it in its header. Whoever reads it, a person or an agent, will know whether they can rely on it."
+    },
+    {
+      "titulo": "Prepare proposals separately",
+      "texto": "Ask the agent to write anything new as an isolated proposal, with its reason and its scope, without touching the approved specification. You do the ratifying.",
+      "pieza": "S-proponer-cambio",
+      "aparte": "The skill also prepares the specification changes with their scenarios and records your ratification."
+    },
+    {
+      "titulo": "Keep the provenance of sources",
+      "texto": "When a note summarises an external document, record where it comes from and when you collected it. It will be the evidence for reviewing the summary later."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0334",
+    "CAP-0335",
+    "CAP-0345",
+    "CAP-0293"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 16, page 325 (Spanish edition).",
+  "huella": "d8cb3b7a865c3537"
+}

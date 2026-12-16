@@ -1,0 +1,77 @@
+{
+  "id": "CAP-0035",
+  "definicion": "Una base de datos efímera es una base de datos real que se crea para ejecutar las pruebas y se descarta al terminar, por ejemplo mediante un contenedor. Otra forma de aislar algunas pruebas consiste en deshacer sus transacciones al acabar. Sirve para probar lo que un doble en memoria no reproduce: la concurrencia real y el estado que queda guardado.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué deja sin ver un doble en memoria",
+      "parrafos": [
+        "Para que las pruebas sean rápidas, el código que guarda datos suele sustituirse por un doble: una versión sencilla que hace de base de datos sin tocar disco ni red. Un repositorio de cuentas que guarda los saldos en un diccionario sirve para comprobar la lógica de una transferencia. Lo que no tiene es la forma en que la base real resuelve dos operaciones que llegan a la vez, ni lo que queda guardado de una operación a la siguiente.",
+        "Una base de datos efímera añade esa parte. Se levanta limpia para la prueba, se rellena con unos datos de partida y se destruye después, de manera que cada ejecución empieza igual y no depende de lo que dejó otra. Un contenedor es un entorno aislado que se crea y se destruye con facilidad, y por eso se usa a menudo para esto; también puede bastar con transacciones que se deshacen al acabar la prueba."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Qué cubre cada opción",
+      "columnas": [
+        "",
+        "Para qué sirve",
+        "Qué deja sin comprobar"
+      ],
+      "filas": [
+        [
+          "Doble en memoria",
+          "Probar la lógica del negocio rápido y sin depender de nada externo",
+          "Concurrencia real y estado persistente"
+        ],
+        [
+          "Base efímera",
+          "Probar el comportamiento con una base real que nace y muere con la prueba",
+          "Un servicio ajeno que no se levanta junto a la base"
+        ],
+        [
+          "Base compartida",
+          "Se evita en las pruebas de integración",
+          "Resultados repetibles, porque dependen de lo que dejó otra ejecución"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dos transferencias a la vez sobre la misma cuenta",
+      "parrafos": [
+        "Una cuenta tiene 1.000 euros y llegan al mismo tiempo dos órdenes de 800. La regla dice que solo puede aceptarse una. Con el doble en memoria, la prueba ejecuta las órdenes una tras otra y el resultado sale correcto, porque nunca se solapan.",
+        "Con una base efímera, la prueba crea una base de datos real y vacía, guarda en ella la cuenta con sus 1.000 euros y lanza las dos órdenes a la vez. Después consulta cuántos apuntes quedaron guardados y cuál es el saldo. Si el programa deja pasar ambas, la prueba lo muestra. Al terminar se borra la base y la siguiente ejecución parte de cero."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Deja una prueba con componentes reales por cada regla probada con dobles",
+      "texto": "Pide al agente que, junto a las pruebas con dobles, escriba al menos una que use los componentes reales de esa regla. Esa prueba es la que comprueba lo que el doble da por supuesto.",
+      "pieza": "S-escribir-pruebas"
+    },
+    {
+      "titulo": "Incluye la operación simultánea entre los casos",
+      "texto": "Cuando prepares los casos de una regla que toca un recurso compartido, como el saldo de una cuenta, añade dos operaciones a la vez sobre el mismo dato. Comprueba si ese caso aplica y añádelo a la tabla antes de escribir las pruebas.",
+      "pieza": "S-casos-limite"
+    },
+    {
+      "titulo": "Decide en la guía de pruebas dónde basta un doble",
+      "texto": "Anota qué se sustituye (el tiempo, el azar, la red, el disco, el dibujado en pantalla) y qué se prueba con el código y la base reales. La petición pide además que cada prueba compruebe una sola cosa mediante el comportamiento visible y que tome el resultado esperado de la especificación.",
+      "pieza": "P-007"
+    },
+    {
+      "titulo": "Comprueba que puedes levantar la base de verdad",
+      "texto": "Una base efímera exige que el proyecto sepa crearla desde las migraciones y unos datos de ejemplo, y normalmente que haya un motor de contenedores instalado. Pide al agente que lo deje funcionando y te enseñe la ejecución antes de contar con ello en la integración continua."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0048",
+    "CAP-0045",
+    "CAP-0053",
+    "CAP-0057"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 3, página 77; capítulo 4, página 106."
+}

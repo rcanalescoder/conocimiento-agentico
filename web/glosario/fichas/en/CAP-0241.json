@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0241",
+  "definicion": "A linter is a program that analyses code without running it and points out probable errors and broken rules, giving the file and the line. It can be run in the editor, on the computer or in continuous integration, and it returns a warning or an error depending on how it has been configured.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it looks at and what it does not",
+      "parrafos": [
+        "A linter is not a formatter, a compiler or a behaviour test. It reads the code and checks it against a set of rules: style rules (names, quotation marks, function length), rules for probable errors (a variable declared and never used, a comparison that always gives the same result, a promise whose error is not handled) and rules for constructions that the team has decided to forbid. Each language has its own, such as ESLint for JavaScript and TypeScript, Ruff or Pylint for Python or Checkstyle for Java.",
+        "The rules are stored in a file in the repository, for example eslint.config.js. You start from a recommended set and add or turn off whatever is needed, deciding for each rule whether breaking it is a warning or an error. Some can be fixed automatically with an option such as --fix. The name comes from lint, a program from Bell Labs for checking C code, named after the fluff on clothes: small defects that do not stop things working but are better removed."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Keeping Math.random out of the game",
+      "parrafos": [
+        "In the brick-breaking game the tests depend on a seeded number generator, so that each run is repeatable. The team writes this in CLAUDE.md, but the agent may forget the sentence in a long session. So that it does not depend on the agent's memory, they add a linter rule that forbids calling Math.random in the game logic.",
+        "If the agent uses it anyway, the linter points out the exact file and line, both in the editor and in continuous integration. If that check is mandatory and the main branch is protected, a change containing that call cannot be merged."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Compared with SonarQube",
+      "parrafos": [
+        "SonarQube also analyses code without running it, and many of its rules are similar to a linter's, but it brings quality, security, duplicates, complexity, coverage and the results of external linters together in a single report. A linter tends to focus on one language and to respond quickly in the editor; both apply the rules the team has configured."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Turn what you do not want forgotten into a linter rule",
+      "texto": "If a convention is mechanical (do not use a function, do not import from a certain folder), a rule that fails gives a warning with file and line. A sentence in an instructions file depends on the agent reading it and remembering it."
+    },
+    {
+      "titulo": "Run the check after every edit and do not switch it off",
+      "texto": "Ask the agent, after editing, to run the formatter and the quick tests, and not to disable a rule just to make the result pass. The prompt also proposes size limits for files and functions.",
+      "pieza": "P-039"
+    },
+    {
+      "titulo": "Make the linter a condition of merging",
+      "texto": "Add it to CI as a mandatory step on the candidate commit. That prompt also asks for a merge policy and tells you which branch protection to turn on; without that protection, a linter failure does not stop a merge.",
+      "pieza": "P-068"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0021",
+    "CAP-0214",
+    "CAP-0113",
+    "CAP-0077"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 6, page 153 (Spanish edition).",
+  "huella": "3f48e3d2c87220b4"
+}

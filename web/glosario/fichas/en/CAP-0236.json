@@ -1,0 +1,61 @@
+{
+  "id": "CAP-0236",
+  "definicion": "Conductor is a Gemini CLI extension that stores in the repository, for each feature or fix, a specification and a plan whose tasks are ticked off as they are completed. That way the state of the work lives in files and can be picked up later.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "One track per feature",
+      "parrafos": [
+        "Conductor calls each feature or fix a track and gives it its own folder. Inside it keeps the specification and a plan with the tasks, which are ticked off as they are completed. The general conventions are stored apart from the tracks and can be updated when a feature introduces a decision that affects the product.",
+        "What it contributes is that the state of the work no longer lives in the conversation with the agent. Whoever picks the task up, whether another person or the agent in a new session, opens the plan and sees which tasks are done and which are not."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Picking multiball up again the next day",
+      "parrafos": [
+        "A team starts the brick-breaking game's multiball with Conductor. In the feature's track there are the specification for the brick that triples the balls and a task plan. After a first session, the tasks for the rule and its tests are finished, and those for the on-screen representation are still to do.",
+        "The next day, another person (or the same agent, with no memory of the previous session) opens the track folder, reads the plan and carries on from the first task that is not ticked. Nobody needs to tell them what happened, and they do not have to reconstruct it from the chat history."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Scope",
+      "parrafos": [
+        "Conductor is for keeping the state of the work. It does not decide who ratifies the specification, nor does it protect the tests or stop a change from being merged; those decisions remain in the hands of the team and of continuous integration."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Save the plan before you start editing",
+      "texto": "Ask for the plan to be saved as a file in the change folder before the first edit, and for the real change to be compared with that plan at the end. Any file touched that the plan did not mention must be declared.",
+      "pieza": "P-054"
+    },
+    {
+      "titulo": "Split the work into units that can be checked",
+      "texto": "Before a long task, ask for small units that say what will be visible when each one is finished, which requirements it covers, which files it touches and how it is checked. That is the kind of plan that can be ticked off as you go.",
+      "pieza": "P-024"
+    },
+    {
+      "titulo": "Update the handover every time you close a task",
+      "texto": "Ask the agent, whenever it finishes a task, to write down who is handling it, which task is active, the latest commit with green tests and what is left. The session can be cut off without warning.",
+      "pieza": "P-019"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0233",
+    "CAP-0135",
+    "CAP-0093",
+    "CAP-0185"
+  ],
+  "fuentes": [
+    {
+      "texto": "Google. (2025, 17 December). *Conductor: Introducing context-driven development for Gemini CLI*. Google Developers Blog.",
+      "url": "https://developers.googleblog.com/conductor-introducing-context-driven-development-for-gemini-cli/",
+      "etiqueta": "developers.googleblog.com"
+    }
+  ],
+  "libro": "Chapter 14, page 296 (Spanish edition).",
+  "huella": "26114faed51c7132"
+}

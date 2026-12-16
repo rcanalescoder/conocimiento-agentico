@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0311",
+  "definicion": "An idea from Sean Grove according to which code is a lossy projection of the specification, because it does not keep the reasons behind the decisions. Hence the proposal to keep the specification alive, versioned and readable by business people.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "The cap of 200 that nobody knows the origin of",
+      "parrafos": [
+        "A project has had a constant of 200 in its multiball code for a year. A new colleague sees performance dropping with that many balls and wonders whether it could be lowered to 100. The code tells them the limit exists, but not why: whether it follows a design rule of the game, an agreement with whoever designed it, or a limitation of the machines it was tested on.",
+        "If the limit appears in a versioned specification, with the decision and its reason, the colleague can decide with information. If it is only in the code, the most they can do is guess, and the agent they hand it to will do the same."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What it proposes and what is taken from it",
+      "parrafos": [
+        "The image comes from Sean Grove's talk *The new code* (2025). He argues that code contributes only part of the value of a programmer's work (between 10 and 20 per cent, by his estimate) and that, as a projection of the specification, it leaves out the intentions and the reasons. You do not have to accept the whole thesis to make use of it; two practical ideas are kept. The first is to keep the specification alive and versioned in a language that business people can also discuss. The second is for ratification to be the explicit moment when the text moves from draft to agreement.",
+        "It resembles what is asked of the architecture decision record (ADR), which stores the chosen solution with its reason, although the specification defines the behaviour and the ADR keeps the why."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "It is a metaphor to explain why it is worth keeping the specification, not a measurement. Grove's figure is his estimate in a talk, and it has not been checked here."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Keep the reason next to each rule",
+      "texto": "When writing a requirement, give a name and a place in the specification to the values that change behaviour, such as the ball cap. Also record the reason for the rule and who ratified it.",
+      "pieza": "P-025"
+    },
+    {
+      "titulo": "Record who approved which version",
+      "texto": "Ask the agent to store, when you approve a document, who approved it, the date and the commit, and to warn you if it modifies the document afterwards. That way ratification is a concrete moment and not an impression.",
+      "pieza": "P-114"
+    },
+    {
+      "titulo": "Change the specification with deltas",
+      "texto": "Framing each change as a modification of the current specification prevents a fix from remaining only in the code, where it is forgotten and loses its why.",
+      "pieza": "P-027"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0292",
+    "CAP-0293",
+    "CAP-0309",
+    "CAP-0016"
+  ],
+  "fuentes": [
+    {
+      "texto": "Grove, S. (2025). *The new code* [Video]. AI Engineer.",
+      "url": "https://www.youtube.com/watch?v=8rABwKRsec4",
+      "etiqueta": "YouTube"
+    }
+  ],
+  "libro": "Chapter 9, page 193 (Spanish edition).",
+  "huella": "79fefbf0c327081b"
+}

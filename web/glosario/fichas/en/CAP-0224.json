@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0224",
+  "definicion": "Pact is a consumer-driven contract tool: each service that consumes another sets the minimum expectations the provider must meet, and the provider runs them as tests in its own continuous integration.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The consumer says what it needs",
+      "parrafos": [
+        "In a contract like OpenAPI's, whoever offers the service describes what it offers. In a consumer-driven contract the direction is the opposite: whoever uses the service declares the minimum it needs to receive, and the provider must pass those expectations before merging. That way, if the provider changes something internally, the contract test warns as soon as it breaks what was agreed with any of its consumers.",
+        "This makes sense when splitting into services is justified. In that case tests of pure functions are no longer enough, and it is a good idea to combine consumer-driven contracts with event contracts described in AsyncAPI. As a trade-off, there are more pieces to deploy, monitor and version, and more boundaries where something can fail."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Notifications depends on Transfers",
+      "parrafos": [
+        "In a bank, the notifications service consumes the transfers service to alert the customer. Notifications sets the minimum it needs: that the response includes whether the transfer was accepted and how much remains available. The transfers team adds that expectation to its continuous integration.",
+        "One day the transfers team renames one of those fields in the response. If continuous integration runs the Notifications expectation and the field no longer appears, the test fails before merging. The change can then be corrected or negotiated with the consumer."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask yourself whether you really need to split into services",
+      "texto": "By default, a modular monolith. Propose a new service only if there is another team, another delivery rhythm or a need for scaling, and record the decision in an architecture decision record (ADR) for a person to approve.",
+      "pieza": "P-033"
+    },
+    {
+      "titulo": "Make each consumer state what it needs",
+      "texto": "Ask each consuming service to write its minimum expectations and the provider to run them as tests in its CI. An expectation that nobody runs protects nothing."
+    },
+    {
+      "titulo": "Change the provider without removing the old",
+      "texto": "Add the new without withdrawing the old, publish a new version if the change is incompatible and check the rollback before deploying.",
+      "pieza": "P-047"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0023",
+    "CAP-0222",
+    "CAP-0223",
+    "CAP-0019"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 4, pages 105 and 106 (Spanish edition).",
+  "huella": "ff7032a906ec1dd5"
+}

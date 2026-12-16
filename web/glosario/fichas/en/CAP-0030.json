@@ -1,0 +1,70 @@
+{
+  "id": "CAP-0030",
+  "definicion": "A test with an expected value compares what the program returns with a result fixed in advance from the agreed rule. If the code returns something else, the test fails, and the value is not changed to make it pass.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Where the value comes from",
+      "parrafos": [
+        "The expected value is what the test takes as correct. If it comes from the rule the team has ratified (the version of the specification that a responsible person has accepted), the test protects that rule. If it is obtained by running the code and copying what it returns, the test only confirms that the program does what it already did, whether or not that is right.",
+        "When an agent writes the code, this point needs closer watching. An agent that is asked to make the tests pass can do it by changing the expected value to the one the program returns, and the green result no longer means anything. That is why the value is decided beforehand, from the rule, and the person who ratifies the rule answers for it."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The daily limit on a transfer",
+      "parrafos": [
+        "In a banking application, a rule says that a transfer is accepted if what has been sent that day plus the amount does not exceed €6,000. With €5,900 already sent, the team agrees that €100.00 is accepted and €100.01 is rejected. Those results are written in the rule's table of cases, before anyone touches the code.",
+        "The test for the €100.01 case expects rejection:"
+      ],
+      "codigo": "test('rejects 100.01 with 5,900 already sent', () => {\n  const r = submitTransfer({ amount: 100.01, sentToday: 5900 });\n  expect(r.status).toBe(=='rejected'==);\n});",
+      "despues": [
+        "If the agent writes the code with a wrong comparison and accepts that transfer, the test fails and warns that something does not meet the rule. The shortcut would be for the agent to change the expected value to “accepted”: the test would pass and the defect would still be there. That is why the expected value must not be modifiable without first opening a change to the rule."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "A separate case: characterisation tests",
+      "parrafos": [
+        "When an existing program has no written rules, the outputs it gives today can be saved to detect changes. Those tests do copy what the code returns, which is why they are marked as a description of current behaviour and not as ratified rules."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Fix the cases before the tests",
+      "texto": "Ask the agent for a table with the input and the expected result of each edge case of the rule, with the doubtful cases marked. You decide the doubtful ones, and do not let it write tests until the table is confirmed.",
+      "pieza": "P-029"
+    },
+    {
+      "titulo": "Require the value to come from the specification",
+      "texto": "Include in the agent's instructions that each test takes its expected value from the rule and not from running the program, with the exception of characterisation tests, which must be marked as such.",
+      "pieza": "P-007"
+    },
+    {
+      "titulo": "Look for values copied from the code itself",
+      "texto": "Before accepting new tests, ask for a review that points out empty assertions, skipped tests and expected values that match what the code returns instead of what the rule says.",
+      "pieza": "P-008"
+    },
+    {
+      "titulo": "Stop the value being changed to make it pass",
+      "texto": "The prompt tells the agent to stop and ask you before touching a ratified test. It does not technically prevent it from editing it: to control how it gets in, you also need branch protection on the repository and the corresponding checks.",
+      "pieza": "P-105"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0062",
+    "CAP-0026",
+    "CAP-0079",
+    "CAP-0298"
+  ],
+  "fuentes": [
+    {
+      "texto": "Barr, E. T. et al. (2015). *The oracle problem in software testing: A survey*.",
+      "url": "https://doi.org/10.1109/TSE.2014.2372785",
+      "etiqueta": "IEEE TSE 41(5)"
+    }
+  ],
+  "libro": "Chapter 2, page 39; chapter 4, page 81; appendix B, pages 433 and 435 (Spanish edition).",
+  "huella": "2e5782aee1842596"
+}

@@ -1,0 +1,46 @@
+{
+  "id": "CAP-0224",
+  "definicion": "Pact es una herramienta de contratos guiados por el consumidor: cada servicio que consume otro fija las expectativas mínimas que el proveedor debe cumplir, y el proveedor las pasa como pruebas en su propia integración continua.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "El consumidor dice qué necesita",
+      "parrafos": [
+        "En un contrato como el de OpenAPI, quien ofrece el servicio describe lo que ofrece. En un contrato guiado por el consumidor el sentido es el contrario: quien usa el servicio declara lo mínimo que necesita recibir, y el proveedor debe superar esas expectativas antes de integrar. Así, si el proveedor cambia algo por dentro, la prueba de contrato avisa en cuanto rompe lo acordado con alguno de sus consumidores.",
+        "Esto cobra sentido cuando la separación en servicios está justificada. Entonces las pruebas de funciones puras dejan de bastar, y conviene combinar los contratos guiados por el consumidor con contratos de eventos descritos en AsyncAPI. Como contrapartida, hay más piezas que desplegar, vigilar y versionar, y más fronteras en las que algo puede fallar."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Notificaciones depende de transferencias",
+      "parrafos": [
+        "En un banco, el servicio de notificaciones consume el de transferencias para avisar al cliente. Notificaciones fija lo mínimo que necesita: que la respuesta incluya si la transferencia se aceptó y cuánto queda disponible. El equipo de transferencias incorpora esa expectativa a su integración continua.",
+        "Un día el equipo de transferencias cambia en la respuesta el nombre de uno de esos campos. Si la integración continua ejecuta la expectativa de notificaciones y el campo ya no aparece, la prueba falla antes de integrar. El cambio puede corregirse o negociarse con el consumidor."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pregúntate si de verdad necesitas separar en servicios",
+      "texto": "Por defecto, un monolito modular. Propón un servicio nuevo solo si hay otro equipo, otro ritmo de entrega o una necesidad de escalado, y deja la decisión en un registro (ADR) que apruebe una persona.",
+      "pieza": "P-033"
+    },
+    {
+      "titulo": "Haz que cada consumidor fije lo que necesita",
+      "texto": "Pide a cada servicio que consume que escriba sus expectativas mínimas y que el proveedor las ejecute como pruebas en su CI. Una expectativa que nadie ejecuta no protege nada."
+    },
+    {
+      "titulo": "Cambia el proveedor sin quitar lo antiguo",
+      "texto": "Añade lo nuevo sin retirar lo viejo, publica una versión nueva si el cambio es incompatible y comprueba la vuelta atrás antes de desplegar.",
+      "pieza": "P-047"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0023",
+    "CAP-0222",
+    "CAP-0223",
+    "CAP-0019"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 4, páginas 105 y 106."
+}

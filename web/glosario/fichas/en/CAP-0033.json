@@ -1,0 +1,81 @@
+{
+  "id": "CAP-0033",
+  "definicion": "An acceptance argument sets out which claims the evidence for a change supports, under which assumptions, for which version and with which open questions. GSN notation can draw it, but it does not replace a person deciding whether the evidence is relevant.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What an argument is for",
+      "parrafos": [
+        "A change can arrive with many green tests and it may still be unclear what they show. The acceptance argument puts that information in order. It starts from the claim to be supported (for example, “no transfer exceeds the daily limit”), hangs from it the evidence that backs it and notes at each step what is assumed and what has not yet been checked.",
+        "GSN (Goal Structuring Notation) is a graphical way of drawing that tree of claims, evidence and assumptions. It is used for the higher-risk changes; for a small one, the test and its result are enough."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Parts of the argument",
+      "columnas": [
+        "Part",
+        "What it records",
+        "In the daily limit"
+      ],
+      "filas": [
+        [
+          "Claim",
+          "What is to be left supported",
+          "No transfer exceeds the €6,000 daily limit."
+        ],
+        [
+          "Evidence",
+          "Execution results, with their version",
+          "The tests for €100.00 and €100.01 with €5,900 sent, run on a specific commit."
+        ],
+        [
+          "Assumption",
+          "What is taken as true without being tested here",
+          "The movements service reports correctly what has been sent today."
+        ],
+        [
+          "Open question",
+          "What remains unresolved",
+          "Which day an order that arrives at midnight belongs to."
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "What changes when the change is approved",
+      "parrafos": [
+        "The team reviews the daily limit and the tests pass. Someone who reads only the result sees green. Someone who reads the argument also sees that the evidence corresponds to version 2 of the rule, that it relies on an external service whose data has not been checked here and that the midnight order has no answer.",
+        "With that, the person who approves can make a better-informed decision: accept the change and note the open question as a task, or ask for that answer first. The argument does not decide for them; it shows what supports the acceptance and what does not."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write the claim in one sentence",
+      "texto": "Before gathering evidence, write down what you want to be able to claim and for which version of the rule. If it does not fit in one sentence, the change probably mixes several claims."
+    },
+    {
+      "titulo": "Link each piece of evidence to its run",
+      "texto": "Next to each test, cite the specific result and the commit it was run on. A result from an earlier version does not vouch for the new candidate."
+    },
+    {
+      "titulo": "Leave visible what no test checks",
+      "texto": "Ask the agent to list what the change affects and no test covers, along with what a person needs in order to review it. That list feeds the open questions of the argument.",
+      "pieza": "P-081"
+    },
+    {
+      "titulo": "Keep the argument for high risk",
+      "texto": "There is no need to draw one for every change. Use it when the harm from an error would be large or when several people have to decide on the same evidence."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0053",
+    "CAP-0032",
+    "CAP-0089",
+    "CAP-0298"
+  ],
+  "fuentes": [],
+  "libro": "Appendix B, page 425 (Spanish edition).",
+  "huella": "e192a2ebc5020977"
+}

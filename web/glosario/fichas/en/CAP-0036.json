@@ -1,0 +1,77 @@
+{
+  "id": "CAP-0036",
+  "definicion": "A test case is an example with a starting situation, an action and an observable result. It is used to pin down how a requirement is understood before writing code; the automated test is the code that runs the case.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "From requirement to case",
+      "parrafos": [
+        "A requirement written in one sentence allows different readings. “Orders over €50 get a 10% discount” can raise doubts if whoever wrote it meant to include orders of exactly €50 as well. A case settles it with a concrete situation and result, and shows the difference between two people who understood it differently before a line of code exists.",
+        "The word case invites confusion, because software development also talks about use cases. It is worth keeping them apart, and distinguishing them from the test:"
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "columnas": [
+        "",
+        "What it describes",
+        "Example"
+      ],
+      "filas": [
+        [
+          "Use case",
+          "A complete interaction between one or more actors and the system; several requirements can come out of it",
+          "A customer fills the basket, applies a code and pays"
+        ],
+        [
+          "Test case",
+          "Initial situation, action and expected result",
+          "With a basket of €49.99 the 10% discount is not applied"
+        ],
+        [
+          "Test",
+          "The code that runs the case and compares the result",
+          "The test that prepares that basket and checks that the total is still 49.99"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Two readings of the same sentence",
+      "parrafos": [
+        "The person running the business understands that with €50.00 the discount already applies. With the sentence alone, an agent can write a comparison that reserves it for orders over 50, and nobody would notice until a customer complained.",
+        "Three cases are added: with €49.99 there is no discount, with €50.00 it applies and the total is 45.00, and with €50.01 it applies and, if the total is rounded to the nearest cent, it is 45.01. On reading them, whoever had a different idea of the threshold corrects it, and the requirement is left with a single reading. When the test is written, each case becomes a check."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for cases before asking for code",
+      "texto": "For each rule, ask the agents for scenarios with a situation, an action and a result, and for them to note down the questions the specification does not answer. The answers are written into the specification.",
+      "pieza": "P-028"
+    },
+    {
+      "titulo": "Include the boundary values",
+      "texto": "Ask for a table of edge cases with the input and the expected result of each, with the doubtful ones marked. You decide those, and only then are the tests written.",
+      "pieza": "P-029"
+    },
+    {
+      "titulo": "Check that the examples agree with each other",
+      "texto": "If the same example appears in the specification, in the scenarios and in the tests, ask for a table with the result each place gives. Those that differ point to a rule understood in two ways.",
+      "pieza": "P-011"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0026",
+    "CAP-0052",
+    "CAP-0062",
+    "CAP-0298"
+  ],
+  "fuentes": [
+    {
+      "texto": "Jacobson, I., Christerson, M., Jonsson, P. and Övergaard, G. (1992). *Object-oriented software engineering: A use case driven approach*. Addison-Wesley."
+    }
+  ],
+  "libro": "Chapter 3, pages 51 and 53 (Spanish edition).",
+  "huella": "ef5fd697ca3ade01"
+}

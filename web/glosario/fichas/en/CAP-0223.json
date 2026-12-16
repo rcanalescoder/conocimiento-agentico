@@ -1,0 +1,56 @@
+{
+  "id": "CAP-0223",
+  "definicion": "OpenAPI is a format for describing an HTTP API: which operations it offers, what data it expects and what it returns. It lets you agree the contract between whoever offers a service and those who use it before implementing it, and prepare from it a code and test structure.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "An agreement that a tool can read",
+      "parrafos": [
+        "As with scenarios in Gherkin, the team writes an agreement in a format that can be processed. In an API-first approach, that contract is agreed before implementing either the provider or its consumers. Its original name was Swagger; when the specification moved to the Linux Foundation it was renamed OpenAPI, and Swagger remained as the name of the family of tools developed around it.",
+        "With the contract you can set up a mock server, a double that returns the expected responses without yet implementing the real logic, and you can validate the schema to detect that a field is missing or that a type is wrong. A contract test sends the agreed examples to the real provider, and the integration test runs through the whole flow. A double can keep responding correctly even though the real provider has changed."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The daily limit on a transfer",
+      "parrafos": [
+        "A bank's transfer service offers the operation `/transfers/limit`, which receives the amount, what has already been transferred today and the limit, and returns whether it is accepted and how much remains available. Part of the contract fixes the ratified limit:"
+      ],
+      "codigo": "LimitCheck:\n  type: object\n  required: [amount, transferredToday, dailyLimit]\n  properties:\n    amount: { type: number, minimum: 0.01 }\n    dailyLimit: { type: number, enum: [==6000==] }",
+      "despues": [
+        "With a transfer of €500 and €1,000 already transferred that day, the expected response would be that it is accepted and that €4,500 remain. For the mock service to respond that way you have to configure that response or implement the calculation: the schema shown does not do it. If it is agreed to lower the limit to 3,000, the contract changes too, and you have to review the input, the response and the tests of the consumers that still use 6,000. In production, the server could apply that limit without asking the client for it. It is included here to illustrate how a schema restricts an input value; detecting outdated consumers also requires checking their requests or contracts."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "A response can satisfy the schema and still violate the business rule. The contract describes the shape of the messages, and whether the limit calculation is correct is checked by the provider's tests."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Agree the contract before anyone implements",
+      "texto": "Write the operations, fields, limits and error responses first, and review them with whoever will consume the service. Ask the agent to prepare the code and test structure from it."
+    },
+    {
+      "titulo": "Define what the contract returns when an operation is switched off",
+      "texto": "For each critical operation, ask for a proposal for an emergency switch with its response, its exceptions and who can activate it, and a contract test that checks that response. The prompt also asks to log every activation and deactivation, to separate the manual switch from the automatic circuit breaker and to leave pending any decisions that are missing.",
+      "pieza": "P-012"
+    },
+    {
+      "titulo": "Change the contract without breaking consumers",
+      "texto": "Add new fields without removing the old ones, publish a new version if the change is incompatible and rehearse the rollback.",
+      "pieza": "P-047"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0023",
+    "CAP-0222",
+    "CAP-0265",
+    "CAP-0127"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 4, pages 98 to 101 (Spanish edition).",
+  "huella": "cdb1138ca9540ab3"
+}

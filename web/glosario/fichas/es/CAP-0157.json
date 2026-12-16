@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0157",
+  "definicion": "Es la situación de quien construye su forma de desarrollar sobre un solo proveedor de modelos y queda a su merced si ese proveedor retira un modelo, sube el precio o suspende el servicio. Conviene saber qué piezas se pueden sustituir y haber probado una alternativa antes de necesitarla.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Un caso real de retirada",
+      "parrafos": [
+        "El 12 de junio de 2026, pocos días después de que Anthropic publicara su modelo Fable, el Gobierno de Estados Unidos le ordenó, por motivos de seguridad nacional, impedir el acceso a ese modelo a cualquier persona sin nacionalidad estadounidense, estuviera dentro o fuera del país. Para cumplir la orden, la empresa suspendió el acceso a todos sus clientes. El acceso se restableció más adelante, pero durante ese tiempo quien tenía su forma de trabajar montada sobre ese modelo se quedó sin él de un día para otro.",
+        "Los motivos para tener que cambiar suelen ser más corrientes: una subida de precio, la retirada de un modelo o una caída del servicio. Con una suscripción se paga una cuota fija con límites de uso, y con la API se paga cada token, por lo que, si el proveedor cambia las condiciones, el mismo trabajo puede costar mucho más. Una organización que construye todo su software con un único proveedor no tiene forma de evitar estos cambios."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Qué se puede cambiar sin rehacerlo todo",
+      "parrafos": [
+        "Un equipo trabaja con Claude Code como agente. Claude Code envía cada petición al modelo a una dirección de Internet que, por defecto, es la de los servidores del proveedor, junto con las credenciales y el nombre del modelo. En su fichero de ajustes se pueden cambiar la dirección y las credenciales, y elegir qué modelo se usa para la sesión principal, para los subagentes y para las tareas de fondo. Al otro lado puede responder cualquier servicio que entienda esas llamadas en el mismo formato.",
+        "Si un día el modelo habitual deja de estar disponible, el equipo puede redirigir el agente a otro proveedor, a una pasarela o a un modelo que se ejecute en su propio equipo, y reservar los modelos más capaces para lo que los necesita. Lo que no cambia es el repositorio: las especificaciones, las pruebas y el relevo siguen donde estaban. Si el equipo ya había probado esa alternativa con una tarea cerrada, sabe qué esperar. Si no, lo descubre en medio de la urgencia."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Un modelo alternativo no es idéntico",
+      "parrafos": [
+        "Otro modelo puede razonar peor, caber menos en memoria o usar peor las herramientas, y algunos servicios de modelos locales envían el código fuera del equipo aunque lo parezca. Cambiar de modelo exige repetir las comprobaciones y revisar adónde viaja el código."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Anota qué modelo atiende cada tarea",
+      "texto": "Antes de trabajar con un modelo que no sea el habitual, pide al agente que lea la configuración y te diga qué modelo atiende la sesión principal, cuál los subagentes y cuál las tareas de fondo. Si alguno sigue siendo el del proveedor anterior sin que lo hayas pedido, que te avise antes de empezar.",
+      "pieza": "P-097"
+    },
+    {
+      "titulo": "Prueba la alternativa con un cambio ya cerrado",
+      "texto": "Repite una tarea terminada con otro modelo, reconstruyendo el entorno solo desde el repositorio y pasando los mismos verificadores. La petición es larga y pide repeticiones, así que conviene reservarla para un cambio acotado.",
+      "pieza": "P-099"
+    },
+    {
+      "titulo": "Decide por escrito qué datos pueden salir",
+      "texto": "Antes de enviar tu código a un servicio intermediario o a otra empresa, apunta qué proyectos pueden usarlo y cuáles no. Algunos servicios reenvían cada llamada a un tercero."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0133",
+    "CAP-0247",
+    "CAP-0255",
+    "CAP-0256"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic (2026, 12 de junio). *Statement on the directive to suspend Fable 5 access*.",
+      "url": "https://www.anthropic.com/news/fable-mythos-access",
+      "etiqueta": "anthropic.com"
+    }
+  ],
+  "libro": "Capítulos 10 y 15, páginas 224 y 303."
+}

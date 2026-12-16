@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0316",
+  "definicion": "Notación pequeña, pensada para describir un campo concreto en lugar de servir para cualquier programa, como las tarifas, los escenarios de una prueba o los mensajes entre dos sistemas. Su vocabulario reducido permite que lo lea y lo revise quien no programa.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué un lenguaje pequeño",
+      "parrafos": [
+        "Un lenguaje de uso general permite escribir casi cualquier cosa, y por eso resulta difícil de revisar para quien conoce el negocio pero no programa. Un lenguaje específico de dominio, o DSL por sus siglas en inglés, limita lo que se puede decir a lo propio de un campo y, con ello, hace posible que una persona de negocio compruebe que el texto describe lo que quiere. Además, un programa puede procesarlo con reglas fijas, lo que lo hace útil como entrada de un generador."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un escenario de la multibola en Gherkin",
+      "parrafos": [
+        "Gherkin es un DSL con muy pocas palabras reservadas para describir comportamientos con ejemplos. Así quedaría el caso límite de la multibola:"
+      ],
+      "codigo": "Escenario: la multibola respeta el tope\n  Dado que hay ==199== bolas en juego\n  Cuando se rompe el ladrillo que triplica\n  Entonces quedan ==200== bolas en juego",
+      "despues": [
+        "Quien diseña el juego puede leerlo y corregirlo sin saber programar, y una herramienta puede convertirlo en una prueba ejecutable. Lo mismo vale para otros campos: una notación para tarifas, que una persona de negocio revisa, o una para los mensajes que se intercambian dos sistemas."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "El autor del libro considera, como interpretación suya, que los DSL pequeños dieron mejor resultado que el UML general en el enfoque de modelos dirigidos. Esto no significa que todo DSL sea una buena idea: construir uno propio tiene un coste y solo compensa si lo van a usar muchas piezas parecidas."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe las reglas como escenarios",
+      "texto": "Pide al agente escenarios con Dado, Cuando y Entonces para cada regla y que anote las preguntas que la especificación no responde. Revísalos tú antes de convertirlos en pruebas.",
+      "pieza": "P-028"
+    },
+    {
+      "titulo": "Elige una notación pequeña para lo que se repite",
+      "texto": "Si tienes muchas piezas con la misma forma (tarifas, mensajes entre sistemas), prefiere una notación reducida y validable antes que describirlo todo en prosa o con diagramas generales."
+    },
+    {
+      "titulo": "Reúne los ejemplos en un solo sitio",
+      "texto": "Si una regla tiene ejemplos repartidos en la especificación, los escenarios y las pruebas, pide una tabla que los compare para ver cuáles dan resultados distintos. La petición no decide cuál es el correcto: lo decides tú.",
+      "pieza": "P-011"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0052",
+    "CAP-0308",
+    "CAP-0324",
+    "CAP-0011"
+  ],
+  "fuentes": [
+    {
+      "texto": "Cucumber (s. f.). *Gherkin reference*.",
+      "url": "https://cucumber.io/docs/gherkin/reference/",
+      "etiqueta": "cucumber.io"
+    }
+  ],
+  "libro": "Capítulos 4 y 5, páginas 90 y 130."
+}

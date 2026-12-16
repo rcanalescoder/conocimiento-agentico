@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0253",
+  "definicion": "Claude Code's /memory command shows and lets you edit the CLAUDE.md files the session has loaded and the automatic memory, so you know which instructions the agent really receives.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What reaches the agent is not always what you think",
+      "parrafos": [
+        "Claude Code does not load only your project's CLAUDE.md. It can pick up those in the folders above it up to the root, a personal one and any that an organisation has installed. What is loaded may come from folders outside the project and contradict its rules. /memory shows the list, and the claudeMdExcludes setting lets you leave out the ones that are surplus, so that the agent works only with instructions that have been reviewed.",
+        "A rule guides, it does not compel. That is why /memory is for checking that the rule has arrived, not for guaranteeing that it is followed."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A CLAUDE.md that nobody remembered",
+      "parrafos": [
+        "The brick-breaking game's team prepares CLAUDE.md with /init and then runs /memory. In the list, besides the project file, there is one from a folder above, where a colleague had kept preferences from other work. The team leaves it out with claudeMdExcludes so that the agent sees only reviewed instructions, and runs /memory again to confirm that the change has taken effect."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Automatic memory",
+      "parrafos": [
+        "Besides the files the team writes, Claude Code can keep automatic memory between sessions. /memory lets you consult it; to find out what it keeps and how, see its official documentation."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Check what has been loaded before you start",
+      "texto": "Run /memory at the start of an important task and compare the list with what you expected. Also ask the agent to look for the instructions files in this folder and the ones above it, say what each one asks of you and point out those that clash with the project's, without modifying any of them.",
+      "pieza": "P-082"
+    },
+    {
+      "titulo": "Move to path-specific rules whatever affects only one area",
+      "texto": "Separate the general rules from those that apply only when certain paths are touched, and ask to be told, at the end, which rule files were taken into account.",
+      "pieza": "P-111"
+    },
+    {
+      "titulo": "Check that CLAUDE.md can still be rebuilt",
+      "texto": "Ask for each instruction without support in a repository file to be pointed out and for a place to store it to be proposed.",
+      "pieza": "P-098"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0172",
+    "CAP-0154",
+    "CAP-0261",
+    "CAP-0252"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic. (n.d.). *How Claude remembers your project*. Accessed 5 November 2026.",
+      "url": "https://code.claude.com/docs/en/memory",
+      "etiqueta": "code.claude.com"
+    }
+  ],
+  "libro": "Chapter 10, page 238 (Spanish edition).",
+  "huella": "f92799315db25536"
+}

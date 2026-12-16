@@ -1,0 +1,105 @@
+{
+  "id": "CAP-0237",
+  "definicion": "Kiro is an AWS development environment with a built-in agent. It can develop a prompt into requirements, design and tasks, with approval pauses between documents or a joint review at the end, depending on the mode chosen. It also adds persistent context (steering), editor automations (hooks) and tests generated from the requirements.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it stores and how it is worked through",
+      "parrafos": [
+        "In the .kiro/ folder each feature has its own folder in specs/ with three documents: requirements.md (what it must do, with stories and requirements written in the EARS pattern, which uses words such as WHEN or THE SYSTEM SHALL), design.md (interfaces, data and technical decisions) and tasks.md (the concrete work). General context goes in steering/ and automations in hooks/. When you create a feature you choose where to start and when you review, and how freely the agent may touch files is adjusted separately.",
+        "Spec Correctness, available in the IDE, extracts properties from the EARS requirements, generates tests from them and runs them against the implementation. It is worth reviewing the proposed properties before accepting them."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Ways of creating a feature",
+      "columnas": [
+        "Mode",
+        "How it proceeds",
+        "When it fits"
+      ],
+      "filas": [
+        [
+          "Requirements-First",
+          "Starts from the expected behaviour and asks for approval after the requirements, the design and the tasks.",
+          "When what the system should do needs discussing"
+        ],
+        [
+          "Design-First",
+          "Starts from an architecture or technical constraints and derives the requirements from them.",
+          "When the technical solution is fixed in advance"
+        ],
+        [
+          "Quick Spec",
+          "Generates requirements, design and tasks in one go and everything is reviewed at the end.",
+          "Small, well-understood changes"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Multiball requirements with approval",
+      "parrafos": [
+        "If you choose to start from the requirements with review pauses, Kiro can first prepare requirements.md with a requirement like this one and wait for your approval before moving on to the design:"
+      ],
+      "codigo": "FR-001 (event): WHEN an x3 multiplier is destroyed with n active balls,\nTHE SYSTEM SHALL leave ==min(3 × n, MAX_BALLS)== balls.",
+      "despues": [
+        "If the design reveals that a requirement is missing, the right thing is to go back to requirements.md. Once the code is written, a hook can run the tests every time a file is saved, and the pace of approvals can be changed without touching the documents."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "What it does not do by itself",
+      "parrafos": [
+        "The approvals stop the flow inside Kiro, the hooks run whatever they are configured to run and Spec Correctness proposes properties. None of these aids, on its own, prevents a commit from being merged; for that you need mandatory tests in continuous integration and a protected branch."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Require EARS requirements and approval before the design",
+      "texto": "Ask for the requirements with stories and acceptance criteria, including the edge cases and the errors, and for the agent to stop and ask you before moving on to the design.",
+      "pieza": "P-107"
+    },
+    {
+      "titulo": "Make the design respect what was approved",
+      "texto": "With the requirements approved, ask for a design that does not settle on its own whatever is missing: if it finds a gap, it must tell you and go back to the requirements.",
+      "pieza": "P-108"
+    },
+    {
+      "titulo": "Tie each approval to a version",
+      "texto": "Ask for a record of who approved each document, when, and on which commit, and for a warning if the document changes afterwards. Without that record, an approval has nothing to refer to once the text is modified.",
+      "pieza": "P-114"
+    },
+    {
+      "titulo": "Leave the decision to merge to CI",
+      "texto": "Ask for a merge policy with mandatory tests and a CI step that evaluates it on the candidate commit. The prompt also explains which branch protection to turn on in the platform, and that protection is what makes the policy mandatory.",
+      "pieza": "P-068"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0235",
+    "CAP-0012",
+    "CAP-0144",
+    "CAP-0116"
+  ],
+  "fuentes": [
+    {
+      "texto": "Kiro. (n.d.). *Specs*. Kiro Docs.",
+      "url": "https://kiro.dev/docs/specs/",
+      "etiqueta": "kiro.dev"
+    },
+    {
+      "texto": "Kiro. (n.d.). *Feature specs*. Kiro Docs.",
+      "url": "https://kiro.dev/docs/specs/feature-specs/",
+      "etiqueta": "kiro.dev"
+    },
+    {
+      "texto": "Kiro. (n.d.). *Hooks*. Kiro Docs.",
+      "url": "https://kiro.dev/docs/hooks/",
+      "etiqueta": "kiro.dev"
+    }
+  ],
+  "libro": "Chapter 12, pages 267, 278 and 279 (Spanish edition).",
+  "huella": "5d2615433eb469ee"
+}

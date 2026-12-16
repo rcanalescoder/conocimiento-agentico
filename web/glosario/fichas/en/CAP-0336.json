@@ -1,0 +1,75 @@
+{
+  "id": "CAP-0336",
+  "definicion": "Checking independence from Obsidian means working without it installed and verifying that the notes are read, validated and versioned just the same, and that continuous integration does not need it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Obsidian helps, but it is not in charge",
+      "parrafos": [
+        "Obsidian is useful for consulting and relating the notes, which remain Markdown files in the repository. If the project depended on it, anyone who did not have it installed, an agent or continuous integration (CI, the automatic check of every change) would be left out. That is why the *canonical artefact*, the file the project recognises as the authoritative reference, must be usable without the program. Views, indexes and graphs do not inherit its authority. Some can be rebuilt from the reference files; those made by hand may contain information that has to be kept."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "The check, step by step",
+      "columnas": [
+        "With Obsidian closed and uninstalled",
+        "Expected result"
+      ],
+      "filas": [
+        [
+          "Open the notes with another editor",
+          "They are readable and can be edited as Markdown"
+        ],
+        [
+          "Run the application’s validator",
+          "It runs successfully on the same files"
+        ],
+        [
+          "Version with Git",
+          "The change is fully visible in the diff"
+        ],
+        [
+          "Launch the CI checks",
+          "They run without Obsidian being open"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The new colleague without Obsidian",
+      "parrafos": [
+        "A person joins the brick-breaking game project and prefers Neovim. They clone the repository, open `specs/` and read the multiball requirement with its header and its examples. They run the validator, make a change on a branch and send it. All that is lost is the convenience of the graph and of incoming links; the rules, the tests and the review work the same."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Do the test once",
+      "texto": "Ask someone on the team who does not have Obsidian to clone the repository and run the validator and the tests. Note what they are missing and fix it in the notes, not by installing the program for them."
+    },
+    {
+      "titulo": "Check that CI does not open Obsidian",
+      "texto": "Check in the continuous integration configuration that no command depends on Obsidian or on its configuration folder. Only act if that CI is configured."
+    },
+    {
+      "titulo": "Treat views as derived",
+      "texto": "Note which views, indexes or graphs are rebuilt from the notes, so that nobody keeps in them information that exists nowhere else."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0333",
+    "CAP-0343",
+    "CAP-0246",
+    "CAP-0348"
+  ],
+  "fuentes": [
+    {
+      "texto": "Obsidian (n.d.). Obsidian Help.",
+      "url": "https://obsidian.md/help/",
+      "etiqueta": "Obsidian Help"
+    }
+  ],
+  "libro": "Chapter 17, page 327 (Spanish edition).",
+  "huella": "e0c6694f8a7fb7f1"
+}

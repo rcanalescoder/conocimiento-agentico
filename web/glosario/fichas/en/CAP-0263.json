@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0263",
+  "definicion": "A self-hosted runner is a program that you install on your own machine and that connects to GitHub to ask it for work. The GitHub Actions steps are then run on your computer and do not use the compute included in your GitHub plan.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What changes compared with GitHub's runners",
+      "parrafos": [
+        "GitHub Actions runs each workflow on a runner, the machine that carries out the steps described in the files in .github/workflows/. With GitHub-hosted runners, each run starts in a fresh environment and counts against the plan's minutes; in public repositories the standard ones are free, and in private ones the plan includes a shared monthly allowance.",
+        "With a self-hosted runner the workflows are still defined in the repository and GitHub still decides when they are launched. What changes is where they run: on your machine. In exchange for saving those minutes, the cost of running and maintaining them falls on your machine and your team."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "An agent that fixes things in a loop",
+      "parrafos": [
+        "For the brick-breaking game, the continuous integration workflow installs dependencies, runs the linter and runs the tests, and takes a couple of minutes. An agent that fixes things in a loop pushes one correction after another, and each push launches the whole workflow again. With forty pushes in a day, at two minutes each, eighty minutes of compute are used in that day alone, and the monthly allowance of a free plan runs out sooner than expected.",
+        "Anyone who prefers not to count minutes installs a runner on their computer. The workflow is the same, but their machine runs it. They need to bear in mind that the runner only works when GitHub sends it something, that it needs a connection to receive the changes and record the result, and that if the computer is switched off the work waits."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Amounts and limits",
+      "parrafos": [
+        "The allowances and rates for GitHub Actions change with the plans. Before deciding, check the official documentation to see how many minutes yours includes and what the larger runners cost."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Measure how much compute your workflow uses",
+      "texto": "Before setting anything up, look at how long the integration workflow takes and how many times it is launched in a working day with the agent. If your plan's allowance is enough, you do not need the runner."
+    },
+    {
+      "titulo": "Make the CI step compulsory",
+      "texto": "Ask for the mandatory tests, the paths that require review and the changes that stop the work to be put in writing in a policy, and for the CI to evaluate it on the candidate commit. It will also tell you which branch protection has to be switched on in the platform, which you have to do yourself. Without that protection, the step does not force anything.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Gather in a single command what must pass",
+      "texto": "A single command that accepts a change only if the tests pass, if the tests and approved cases are unchanged and if nothing is left uncommitted in Git can be run both on your computer and in the CI. The prompt also asks for the gate to be checked, run on every pull request and the quality threshold applied.",
+      "pieza": "P-043"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0113",
+    "CAP-0264",
+    "CAP-0116",
+    "CAP-0122"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 6, page 163 (Spanish edition).",
+  "huella": "f0085720956fba4a"
+}

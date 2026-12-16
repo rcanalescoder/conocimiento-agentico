@@ -1,0 +1,66 @@
+{
+  "id": "CAP-0207",
+  "definicion": "This is the measure of the resources needed to arrive at an accepted change, including tokens, time, attempts and the work of people. It is also worth recording separately the times the agent's report does not match the tests. It makes it possible to compare models, tools and ways of working by the same criterion.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why tokens are not enough",
+      "parrafos": [
+        "A model that is cheaper per token can turn out more expensive overall. If it makes more mistakes, it forces the task to be repeated and corrected afterwards, and the complete change may cost more than with a more capable one. That is why you measure what it costs to arrive at an accepted change, counting every attempt and the time people spend reviewing. The attempts that lead nowhere count too.",
+        "Usage data, the bill and the quota available on the account are noted in separate columns. Elapsed time and the minutes the person spends are noted separately, because if the agent works while the person attends to something else, that wait only counts in the elapsed time. The person's time includes clarifications, ratification, review and corrections."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A local model that edited nothing the first time",
+      "parrafos": [
+        "With an open model of nine billion parameters served on your own machine, it is asked to fix a prepared bug in multiball, with four tests that detect it. On the first attempt the model did not find the files and finished without fixing anything. On the second it was given the exact paths: it read the two files, edited the function and the four tests passed.",
+        "Even if the model runs on your own machine, you have to count the machine time and the waiting. The cost of the accepted change adds up both attempts, the first one too, and the later review, in which it was seen that the model had added a rounding down that nobody had asked for. It is a small case, not a performance comparison."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What else is worth noting",
+      "parrafos": [
+        "The differences between tools can be enormous: in a study with a single task, an open model completed the task in all the environments tested, but in the worst one it consumed 139 times more tokens than in the best. It is also worth noting how many times the agent's final report does not match the output of the tests, because a report that says everything was reviewed may not be true. If no change ends up being accepted, the cost per accepted change is noted as “not calculable” and the total and the failed attempts are shown."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Estimate the spend before a big task",
+      "texto": "Ask the agent to estimate how many calls and subagents it will need and to compare that with what you tell it /usage shows. The estimate is only a guide, and the prompt tells it to wait for your go-ahead before starting.",
+      "pieza": "P-088"
+    },
+    {
+      "titulo": "Note what was used when closing each task",
+      "texto": "Note the agent version, the model, the subagents launched and the attempts until the tests passed. Without that record, two tasks cannot be compared.",
+      "pieza": "P-095"
+    },
+    {
+      "titulo": "Check the agent's report against what was actually opened",
+      "texto": "Ask it, at the end of a review, to mark which files it opened and to treat the review as incomplete if it left any unopened.",
+      "pieza": "P-093"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0208",
+    "CAP-0201",
+    "CAP-0199",
+    "CAP-0200"
+  ],
+  "fuentes": [
+    {
+      "texto": "Smyth, N., Mantilla-Ramos, Y.-J., Tikeng Notsawo, P. J., Helbling, S., Tosato, A., Merzouk, M. A., Dziri, N., Gidel, G. and Tosato, T. (2026). *Quantifying overclaiming propensity in frontier LLM agents* [Preprint].",
+      "url": "https://arxiv.org/abs/2609.20812",
+      "etiqueta": "arXiv"
+    },
+    {
+      "texto": "Alier Forment, M., Casañ Guerrero, M. J., García-Peñalvo, F. J. and Pereira, J. (2026). *The scaffolding matters more than the interface: A controlled comparison of MCP and CLI tool use across seven agent scaffoldings, five language models, and one software task* [Preprint].",
+      "url": "https://arxiv.org/abs/2608.08654",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Chapters 6, 7, 8, 10 and 16 and appendices A, B and C, pages 138, 179, 182, 228, 310, 359, 440 and 444 (Spanish edition).",
+  "huella": "b6e79e56957108d9"
+}

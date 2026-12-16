@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0263",
+  "definicion": "Un runner autoalojado (self-hosted runner) es un programa que instalas en tu propia máquina y que se conecta a GitHub para pedirle trabajo. Los pasos de GitHub Actions se ejecutan entonces en tu ordenador y no consumen el cómputo incluido en tu plan de GitHub.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué cambia respecto a los runners de GitHub",
+      "parrafos": [
+        "GitHub Actions ejecuta cada flujo de trabajo en un runner, la máquina que da los pasos descritos en los ficheros de .github/workflows/. Con los runners alojados por GitHub, cada ejecución arranca en un entorno nuevo y cuenta contra los minutos del plan; en los repositorios públicos los estándar son gratuitos, y en los privados el plan incluye un saldo mensual compartido.",
+        "Con un runner autoalojado los flujos siguen definidos en el repositorio y GitHub sigue decidiendo cuándo se lanzan. Cambia dónde se ejecutan: en tu máquina. A cambio de ahorrar esos minutos, el coste de ejecución y de mantenimiento pasa a tu máquina y a tu equipo."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un agente que corrige en bucle",
+      "parrafos": [
+        "Para el juego de los ladrillos, el flujo de integración continua instala dependencias, pasa el linter y ejecuta las pruebas, y tarda un par de minutos. Un agente que corrige en bucle sube una corrección tras otra, y cada subida lanza de nuevo el flujo completo. Con cuarenta subidas en un día, a dos minutos cada una, se gastan ochenta minutos de cómputo solo en ese día, y el saldo mensual de un plan gratuito se acaba antes de lo previsto.",
+        "Quien prefiere no contar minutos instala un runner en su ordenador. El flujo es el mismo, pero lo ejecuta su máquina. Debe tener en cuenta que el runner solo trabaja cuando GitHub le envía algo, que necesita conexión para recibir los cambios y anotar el resultado, y que si el ordenador está apagado el trabajo espera."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Importes y límites",
+      "parrafos": [
+        "Los saldos y las tarifas de GitHub Actions cambian con los planes. Antes de decidir, consulta su documentación oficial para ver cuántos minutos incluye el tuyo y qué cuestan los runners de mayor tamaño."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Mide cuánto cómputo consume tu flujo",
+      "texto": "Antes de montar nada, mira cuánto tarda el flujo de integración y cuántas veces lo lanza un día de trabajo con el agente. Si el saldo de tu plan basta, no necesitas el runner."
+    },
+    {
+      "titulo": "Haz que el paso de la CI sea obligatorio",
+      "texto": "Pide que las pruebas obligatorias, las rutas que exigen revisión y los cambios que detienen el trabajo queden por escrito en una política, y que la CI la evalúe sobre el commit candidato. Te dirá además qué protección de rama hay que activar en la plataforma, que tienes que activar tú. Sin esa protección, el paso no obliga a nada.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Reúne en una sola orden lo que debe pasar",
+      "texto": "Una orden única que dé por bueno un cambio solo si pasan las pruebas, si las pruebas y los casos aprobados siguen iguales y si no queda nada sin guardar en Git puede ejecutarse tanto en tu ordenador como en la CI. La petición también pide comprobar la verja, ejecutarla en cada propuesta de cambio y aplicar el umbral de calidad.",
+      "pieza": "P-043"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0113",
+    "CAP-0264",
+    "CAP-0116",
+    "CAP-0122"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 6, página 163."
+}

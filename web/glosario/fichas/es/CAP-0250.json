@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0250",
+  "definicion": "La orden /diff de Claude Code permite revisar cambios del árbol de trabajo antes de confirmarlos. Conviene acompañarla de una consulta del estado de Git para identificar también los ficheros nuevos que aún no estén bajo seguimiento.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué enseña y por qué se lee",
+      "parrafos": [
+        "Un diff es la lista de diferencias entre dos versiones del código: qué líneas se han añadido, cuáles se han quitado y en qué ficheros. /diff lo presenta dentro de la sesión, antes de que nada se confirme en Git. Las pruebas en verde dicen que lo comprobado funciona, pero no qué más ha cambiado; el diff sí, y por eso hay que leerlo aunque las pruebas pasen. Es el momento de comprobar que cada cambio tiene relación con el encargo y de ver si el agente ha tocado algo que no debía."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Revisar la multibola antes del commit",
+      "parrafos": [
+        "El agente ha terminado la multibola del juego de ladrillos y las pruebas pasan. Antes de confirmar, se abre el diff. Aparecen los ficheros esperados (la regla, sus pruebas), pero también un cambio en el valor máximo de bolas dentro de un fichero de configuración que nadie había pedido. Se pregunta al agente por qué lo ha tocado, se decide si se mantiene y solo entonces se confirma.",
+        "En el recorrido de referencia, la revisión final se hizo con Git (git status y git diff), con el mismo propósito: mirar el conjunto de cambios con ojos de revisor antes de entregar un commit candidato."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "No es la única forma de ver los cambios",
+      "parrafos": [
+        "/diff es una comodidad de la sesión. La revisión es la misma si se hace con las órdenes de Git desde la terminal o con la vista de la pull request."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Lee el diff como si no lo hubiera escrito el agente",
+      "texto": "Comprueba que cada cambio tiene relación con el encargo, qué comprueban las pruebas y qué parte no sabrías explicar. Si hay algo que no entiendes, pregunta antes de darlo por bueno."
+    },
+    {
+      "titulo": "Compara el cambio con el plan",
+      "texto": "Pide que el plan se guarde antes de la primera edición y que, al cerrar, el agente compare el diff con él y declare cualquier fichero que el plan no mencionaba. Un cambio no declarado no se integra.",
+      "pieza": "P-054"
+    },
+    {
+      "titulo": "Deja una nota para quien revise",
+      "texto": "Pide que, al cerrar el cambio, el agente indique qué comportamiento cambió, en qué requisito y en qué parte del código, con dos o tres preguntas para quien revisa. La petición también indica que no se cierre el cambio hasta que esa persona las haya contestado.",
+      "pieza": "P-063"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0100",
+    "CAP-0119",
+    "CAP-0225",
+    "CAP-0121"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10, página 240."
+}

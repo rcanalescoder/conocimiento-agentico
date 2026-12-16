@@ -1,5 +1,9 @@
 {
   "evento": "PostToolUse",
   "matcher": "Edit|Write",
-  "orden": ".claude/hooks/tras-editar.sh"
+  "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/tras-editar.mjs\"",
+  "programa": {
+    "fichero": "tras-editar.mjs",
+    "huella": "sha256:9d90083050912044d3512760dceb3fd90874424479c0a7607cbb71c67a8ef8eb"
+  }
 }

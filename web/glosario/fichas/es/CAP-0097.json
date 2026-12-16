@@ -1,0 +1,57 @@
+{
+  "id": "CAP-0097",
+  "definicion": "Cuando dos cambios en marcha afectan a la misma regla, el que llega en segundo lugar debe revisar sus expectativas y sus casos contra la regla ya integrada antes de integrarse. El orden en que lleguen las ramas no puede decidir qué comportamiento queda.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Un conflicto que Git no ve",
+      "parrafos": [
+        "Git detecta el choque cuando dos ramas modifican las mismas líneas. Si cada persona ha tocado un fichero distinto, las junta sin avisar, y puede quedar un programa cuyas pruebas dicen una cosa y cuyas reglas dicen otra. Es un conflicto de significado, no de texto.",
+        "Para detectarlo, cada cambio puede indicar sobre qué versión de la especificación está escrito. Antes de integrar, hay que comprobar si cambió alguna regla afectada o alguna de sus dependencias y resolver el impacto. Después de integrar el primer cambio, el segundo revisa sus casos y sus pruebas con la regla nueva."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dos cambios sobre el ladrillo x3",
+      "parrafos": [
+        "Dos personas trabajan a la vez. Una corrige un fallo por el que un ladrillo x3 puntúa dos veces si dos bolas lo golpean en el mismo fotograma, y prepara una prueba en la que los dos impactos deben conceder una sola vez los 50 puntos vigentes. La otra propone que el ladrillo pase de 50 a 75 puntos base, y la persona responsable de las reglas lo ratifica. Ese cambio se integra primero.",
+        "Cuando la primera persona va a integrar el suyo, su prueba todavía espera 50. Consulta las dos reglas: FR-003 sigue diciendo que el ladrillo puntúa una sola vez, y lo que cambió es la cantidad, que recoge FR-006. En la versión que reúne ambos trabajos, dos impactos sobre ese ladrillo conceden una sola vez 75 puntos base, más el bonus de velocidad que corresponda (FR-007), también una sola vez.",
+        "Con esa expectativa justificada se revisan los casos afectados y se ejecutan las pruebas sobre el candidato que realmente entrará. Si las dos propuestas hubieran dado cantidades distintas para FR-006, habría que volver a la persona responsable de las reglas."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Si hay muchos cambios en paralelo",
+      "parrafos": [
+        "Cuando varios equipos tocan la misma capacidad, o hay decenas de cambios pequeños que ratificar, todo por la misma ventanilla atasca el proceso. Una salida es agrupar las ratificaciones de alto riesgo por capacidad con un responsable claro y mantener una vía rápida para cambios cosméticos que no alteran reglas."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe cada cambio como delta sobre una versión concreta",
+      "texto": "Pide que cada cambio diga qué añade, modifica o retira, y que quede claro sobre qué versión se escribió. Así, si esa versión cambia, el agente puede avisar antes de integrar.",
+      "pieza": "P-117",
+      "aparte": "La petición pide el delta con sus escenarios, pero no que se indique la versión de partida: añádelo tú al encargo."
+    },
+    {
+      "titulo": "Revisa el segundo cambio contra la regla ya integrada",
+      "texto": "Antes de integrar un cambio, pide comparar la base actual con la que se revisó al ratificar. Si ha cambiado una regla afectada, hay que resolver el impacto y volver a ratificar lo que cambió.",
+      "pieza": "S-incorporar-cambio"
+    },
+    {
+      "titulo": "Prueba el candidato que va a entrar, no la rama aislada",
+      "texto": "Haz que las comprobaciones se ejecuten sobre el commit que realmente se va a integrar y que la aprobación sea de ese mismo commit.",
+      "pieza": "P-068",
+      "aparte": "La petición escribe una política de integración y un paso de la integración continua; la protección de la rama la activas tú en la plataforma."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0090",
+    "CAP-0196",
+    "CAP-0219",
+    "CAP-0089"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 3, apéndice B y glosario, páginas 57, 58, 433 y 490."
+}

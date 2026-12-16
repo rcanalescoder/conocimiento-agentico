@@ -1,0 +1,46 @@
+{
+  "id": "CAP-0228",
+  "definicion": "Docker Compose describe en un fichero los contenedores que forman cada entorno de un proyecto. Sirve para levantar con una orden el entorno de pruebas previas (staging) y el de producción y repetir ese montaje siempre igual.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Un fichero para cada entorno",
+      "parrafos": [
+        "Cuando una aplicación se ejecuta en varios contenedores, arrancarlos a mano uno a uno es una fuente de errores. Compose recoge en un fichero cuáles son, con qué imagen se crean y cómo se conectan, y cada entorno tiene su propia descripción. En el montaje local de integración y entrega de Jenkins y Docker, los dos entornos, staging y producción, corren en el mismo ordenador.",
+        "El paso a producción puede esperar a que una persona pulse un botón en Jenkins, con el paso `input` de su flujo. Esa espera hace el papel de los revisores obligatorios de GitHub; sin ella, tendríamos despliegue continuo. Para volver atrás se puede desplegar de nuevo la imagen anterior, siempre que siga disponible y sea compatible con los datos que haya dejado la versión nueva."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "De staging a producción con una pausa",
+      "parrafos": [
+        "Una tienda en línea genera una imagen etiquetada con su commit y la guarda en un registro local. En staging se prueba esa imagen. Cuando alguien ha comprobado que las pruebas han pasado y que un pedido de prueba llega hasta el final, pulsa el botón y Jenkins despliega la misma imagen en producción.",
+        "Si más tarde falla el cálculo de los gastos de envío, se despliega otra vez la imagen anterior. Para que funcione, la imagen anterior debe seguir disponible y el procedimiento haberse ensayado antes en el entorno de pruebas. Y si el servidor de Jenkins está apagado, la integración espera."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ensaya la vuelta atrás antes de necesitarla",
+      "texto": "Despliega la versión nueva, vuelve a la anterior y comprueba que arranca con los datos ya migrados. Haz copia de seguridad antes de tocar datos.",
+      "pieza": "P-047"
+    },
+    {
+      "titulo": "Pide el montaje con confirmaciones",
+      "texto": "El agente puede preparar el docker-compose con staging y producción y hacer que producción espere tu aprobación. Tiene que enseñarte lo que crea credenciales, abre puertos o toca ficheros fuera de la carpeta.",
+      "pieza": "P-045"
+    },
+    {
+      "titulo": "Mantén la pausa humana hacia producción",
+      "texto": "Sin una persona que apruebe el paso, el despliegue es continuo y deja de haber una decisión explícita."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0221",
+    "CAP-0264",
+    "CAP-0117",
+    "CAP-0114"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 6, página 165."
+}

@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0252",
+  "definicion": "Claude Code's /init command reads the project's code and prepares CLAUDE.md, the instructions file that is loaded at the start of every session. If the file already exists, it reviews it and proposes improvements without overwriting it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it prepares and when to run it",
+      "parrafos": [
+        "A CLAUDE.md explains how to work in the repository: what the product is, how it is organised, what technology it uses and which commands exist for installing, starting, building, running the linter and running the tests. /init drafts it by looking at the project, for example by reading the real commands in package.json and how src/ and tests/ are laid out. It is best run when there is code it can draw information from. If the project is already under way, it can be done when you start working with the agent; if the rules are needed from the very first moment, a minimal CLAUDE.md can be written before generating code.",
+        "The result has to be read and checked. It should contain the true purpose, structure, technology and commands. When it is run again, Claude Code reviews the file and proposes improvements based on what it finds in the code."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A file the team has not typed",
+      "parrafos": [
+        "With the first version of the brick-breaking game already in the repository, the team runs /init. The resulting CLAUDE.md records the architecture (the game logic kept apart from the browser), the real commands from package.json, a trap in the Node version when running the tests and the ban on git push, which it read in the permissions. The team reviews it line by line and saves it in Git.",
+        "The functional specification of multiball does not go there, but in a separate document. CLAUDE.md explains how to work, not what to build."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "The file is also read, and paid for",
+      "parrafos": [
+        "Everything added to the file becomes part of the context of every session. It is better to reserve it for rules the team really reviews and to move occasional-use details into skills or specifications."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Run /init with code already written",
+      "texto": "So that it reads the real structure and commands, run it when the project already has a first version. Then open CLAUDE.md and check each command before trusting it."
+    },
+    {
+      "titulo": "Make sure each rule has support in the repository",
+      "texto": "Ask the agent to review CLAUDE.md and point out which instructions are not backed by a specification, a decision, a test or the testing guide, and where to store those instructions so that CLAUDE.md can be rebuilt from their sources.",
+      "pieza": "P-098"
+    },
+    {
+      "titulo": "Keep it short and scoped",
+      "texto": "Describe the product, the technology and where everything is, and separate the global rules, the project rules and those that apply only to certain tasks. The prompt also includes start and stop scripts; keep what you need.",
+      "pieza": "P-018"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0145",
+    "CAP-0153",
+    "CAP-0253",
+    "CAP-0261"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 3, page 51 (Spanish edition).",
+  "huella": "06da954e060118e0"
+}

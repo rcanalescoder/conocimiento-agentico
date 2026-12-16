@@ -1,0 +1,65 @@
+{
+  "id": "CAP-0239",
+  "definicion": "Tessl permite distribuir reglas y skills para agentes en paquetes versionados. Cada repositorio puede declarar los paquetes que utiliza y sus versiones.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Contexto instalable y versionado",
+      "parrafos": [
+        "En Tessl, los paquetes con reglas y skills se llaman plugins. El fichero tessl.json de cada repositorio recoge qué versión de cada uno está instalada. Al instalar un paquete para Claude Code, Tessl lo copia en la carpeta .tessl/ y enlaza sus skills en .claude/skills/, de modo que el agente las encuentra como si las hubiéramos escrito en el proyecto. El mismo mecanismo permite distribuir la documentación de una biblioteca en la versión que usa el código, para que el agente no siga ejemplos de una API anterior.",
+        "Tessl también puede ejecutar la misma tarea con la skill instalada y sin ella, y puntuar ambos resultados con los mismos criterios. Esa comparación sirve para medir cuánto ayuda una skill y se puede repetir cada vez que cambia su versión."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una skill de casos límite que hay que probar",
+      "parrafos": [
+        "Un equipo quiere incorporar una skill de terceros que ayuda a enumerar casos límite. La instala con Tessl, fija su versión en tessl.json y ejecuta la misma tarea del juego de ladrillos (la regla de la multibola con tope de 200 bolas) con la skill y sin ella, con idénticas pruebas. Si con la skill pasan más pruebas, o las mismas con menos gasto, la mantiene. Cuando aparezca una versión nueva, repite la comparación antes de adoptarla.",
+        "Las revisiones de cambios de Tessl usan un modelo como juez, por lo que son revisiones asistidas y no una prueba determinista, y sus automatizaciones se ejecutan en su nube, fuera del repositorio."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Un producto que ha cambiado de rumbo",
+      "parrafos": [
+        "Tessl empezó en 2025 con un formato de especificación que enlazaba cada requisito con sus pruebas. Su documentación actual ya no lo incluye y el producto se dedica a distribuir y evaluar el contexto del agente. Un paquete instalado orienta al agente, pero no adquiere autoridad sobre una especificación ratificada."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Prueba que el contexto ayuda",
+      "texto": "Resuelve la misma tarea con la skill cargada y sin ella, con las mismas pruebas, y compara cuántas pasan y cuántos tokens se gastan en cada caso. Repite la prueba si cambia la versión.",
+      "pieza": "P-127"
+    },
+    {
+      "titulo": "Aprueba cada versión de una skill de terceros",
+      "texto": "Cuando cambie la skill o el complemento, pide que se compare con la versión aprobada y se te diga qué instrucciones han cambiado. Hasta que la apruebes, no debe usarse en cambios ya ratificados.",
+      "pieza": "P-129"
+    },
+    {
+      "titulo": "Trabaja con la documentación de la versión instalada",
+      "texto": "Pide que, antes de usar una biblioteca, el agente consulte la documentación de la versión que usa tu proyecto y te avise si no puede confirmar que una función existe en ella.",
+      "pieza": "P-123"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0138",
+    "CAP-0140",
+    "CAP-0220",
+    "CAP-0178"
+  ],
+  "fuentes": [
+    {
+      "texto": "Tessl. (s. f.). *CLI commands*. Tessl Docs.",
+      "url": "https://docs.tessl.io/reference/cli-commands",
+      "etiqueta": "docs.tessl.io"
+    },
+    {
+      "texto": "Tessl. (s. f.). *Using Tessl as a package manager*. Tessl Docs.",
+      "url": "https://docs.tessl.io/tutorials/using-tessl-as-a-package-manager",
+      "etiqueta": "docs.tessl.io"
+    }
+  ],
+  "libro": "Capítulo 14, página 297."
+}

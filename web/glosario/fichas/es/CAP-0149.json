@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0149",
+  "definicion": "Cuando se trabaja con un agente intervienen varias capas que suelen mezclarse: el modelo que razona, el entorno que lo pone a trabajar (herramientas, permisos, hooks, estado), la interfaz desde la que lo manejas y, encima, la herramienta de especificaciones que uses. Separarlas permite saber qué pone cada una.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué pone cada capa",
+      "parrafos": [
+        "El modelo lee el contexto y propone el siguiente paso. El entorno del agente (en inglés, el harness) es el software y la configuración que lo rodean: le da herramientas para leer y editar ficheros o ejecutar órdenes, decide qué contexto recibe, aplica los permisos y comprueba el resultado. En el caso de Claude, Claude es el modelo y Claude Code es el programa que lo rodea. La interfaz es la pantalla desde la que escribimos las peticiones, que puede ser el chat del propio agente o una aplicación que ya traiga integrados algunos comportamientos.",
+        "Una herramienta como GitHub Spec Kit, OpenSpec o Kiro se coloca por encima: define qué documentos se crean y en qué orden, pero deja la escritura del código a un agente. Muchas de las piezas que protegen el trabajo, como los ficheros que el agente puede tocar, la orden que se ejecuta tras cada edición o el bloqueo cuando intenta cambiar una prueba ratificada, las pone el entorno del agente, que puede ser el mismo para cualquier herramienta."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un bloqueo que parecía de otra herramienta",
+      "parrafos": [
+        "Un equipo prueba una herramienta de especificaciones sobre una aplicación de reservas. Un día el agente intenta editar una prueba ya aprobada y algo se lo impide. La conclusión natural es que la herramienta de especificaciones protege las pruebas, y el equipo decide quedarse con ella por esa razón.",
+        "Al mirar la configuración, el bloqueo viene de un hook del agente, una acción que dispara el entorno antes de cada edición. La herramienta de especificaciones no hace nada con las pruebas. Si el equipo cambia de agente o de configuración, la protección puede desaparecer. Cambiar solo la herramienta de especificaciones no elimina necesariamente el hook del agente. Distinguir la capa permite decidir con datos: la herramienta se valora por lo que aporta, y la protección se lleva a un sitio que no dependa de ella.",
+        "Lo mismo ocurre en el otro sentido: se puede echar de menos en una herramienta algo que el agente que se use ya ofrece."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Cada capa se cambia por separado",
+      "parrafos": [
+        "Esa separación también ayuda a ver de qué depende el trabajo. El modelo, el entorno y la interfaz pueden tener dependencias entre sí; antes de sustituir uno conviene comprobar qué ajustes y controles habrá que adaptar. Qué parte de lo montado sobrevive a un cambio de proveedor se analiza capa por capa."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Anota qué capa pone cada control",
+      "texto": "Para cada protección de la que dependas (bloquear una edición, ejecutar las pruebas, pedir permiso), escribe si la pone el agente, la herramienta de especificaciones o el repositorio. Los hooks y los permisos solo actúan si están configurados, y conviene comprobar que lo están."
+    },
+    {
+      "titulo": "Registra el entorno con el que trabajas",
+      "texto": "Pide al agente que, al cerrar cada tarea, anote la versión del programa, el modelo, cuántos agentes auxiliares lanzó y cuántos intentos hicieron falta. Así, cuando algo cambie de un día para otro, tienes con qué comparar.",
+      "pieza": "P-095"
+    },
+    {
+      "titulo": "Prueba que el método sobrevive a un cambio de capa",
+      "texto": "Repite un encargo ya cerrado con otro modelo, reconstruyendo el entorno solo desde el repositorio y pasando los mismos verificadores. La petición es larga y pide varias repeticiones, así que conviene reservarla para un cambio acotado.",
+      "pieza": "P-099"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0286",
+    "CAP-0190",
+    "CAP-0290",
+    "CAP-0187"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 10 y 15, páginas 216 y 303."
+}

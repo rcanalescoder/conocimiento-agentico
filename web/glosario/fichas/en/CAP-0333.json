@@ -1,0 +1,87 @@
+{
+  "id": "CAP-0333",
+  "definicion": "A common profile limits Obsidian’s own extras and keeps personal state out of Git, so that the notes can be read with any editor or agent without losing information.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why a profile",
+      "parrafos": [
+        "Obsidian understands more than standard Markdown: links between double brackets (*wikilinks*), embedded notes, canvases (*Canvas*), warning blocks (*callouts*) and references to a specific paragraph. They are useful for consulting, but outside Obsidian they do not behave the same. The common profile decides what is allowed in the project’s notes so that what matters can be read anywhere."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "What the profile says",
+      "columnas": [
+        "Rule",
+        "What it is for"
+      ],
+      "filas": [
+        [
+          "Plain Markdown and YAML for the canonical information",
+          "Any editor, script or agent can read it"
+        ],
+        [
+          "Explicit identifiers and Markdown links or relations in the header",
+          "The link survives outside Obsidian"
+        ],
+        [
+          "No critical rule only in a Canvas or in a plugin",
+          "The essentials do not depend on one tool"
+        ],
+        [
+          "Workspace files and personal state kept out of Git",
+          "Each person keeps their preferences without cluttering the repository"
+        ],
+        [
+          "Community plugins audited and approved",
+          "Each plugin runs code inside the notes"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A rule that should not have lived in a canvas",
+      "parrafos": [
+        "In the brick-breaking game, someone draws in a Canvas the rule that limits the balls, with arrows towards the cases. Inside Obsidian it is clear. A colleague opens the repository with another editor and does not see the diagram as such, and the validator does not find the rule. The fix is to write the requirement as a Markdown note with its identifier and to keep the canvas as a visual aid if it contains carefully hand-made work."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "A canvas or an index note written by hand contains work of its own and must be kept. What can be discarded are the derived views, which are regenerated."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write the canonical material in standard Markdown",
+      "texto": "When you hesitate between a double-bracket link and a Markdown link with a relative path, use the second for whatever the project needs to keep. The first can stay for your personal notes."
+    },
+    {
+      "titulo": "Keep personal state out of Git",
+      "texto": "Add Obsidian’s workspace files to Git’s exclusion file and check with `git status` that they do not appear. If the team shares part of the configuration, agree which part."
+    },
+    {
+      "titulo": "Approve plugins together",
+      "texto": "Before installing a community plugin, read what it does and decide as a team whether to allow it. If the project needed it for a critical rule, that is a sign the rule should live in Markdown.",
+      "pieza": "P-059",
+      "aparte": "The prompt refers to skills, rules and third-party servers; apply the same review to a plugin."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0336",
+    "CAP-0348",
+    "CAP-0246",
+    "CAP-0334"
+  ],
+  "fuentes": [
+    {
+      "texto": "Obsidian (n.d.). Internal links.",
+      "url": "https://help.obsidian.md/links",
+      "etiqueta": "Obsidian Help"
+    }
+  ],
+  "libro": "Chapter 17, page 328 (Spanish edition).",
+  "huella": "37a2d1841abcdd73"
+}

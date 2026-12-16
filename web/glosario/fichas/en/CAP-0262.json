@@ -1,0 +1,83 @@
+{
+  "id": "CAP-0262",
+  "definicion": "ReqIF and OSLC are two standards that stop requirements from being locked inside one tool. ReqIF defines an interchange format for requirements with their attributes and relationships, and OSLC a way of linking lifecycle elements that live in different tools, such as a requirement and its test.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "What each one solves",
+      "columnas": [
+        "",
+        "ReqIF",
+        "OSLC"
+      ],
+      "filas": [
+        [
+          "Full name",
+          "Requirements Interchange Format, standardised by the OMG",
+          "Open Services for Lifecycle Collaboration, a family of specifications from OASIS Open"
+        ],
+        [
+          "What it does",
+          "Moves requirements, with their attributes and relationships, from one tool to another",
+          "Links a resource in one tool to another that is maintained in a different one"
+        ],
+        [
+          "What to check",
+          "Which types and relationships the importing tool can represent",
+          "That both tools share the interchange conventions"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Sending a requirement to another team",
+      "parrafos": [
+        "Another team wants to import the requirement records of the brick-breaking game, including the one saying that when an x3 brick is broken the balls triple up to a maximum of 200. They are exported in ReqIF, which keeps the text and attributes of each requirement and the relationships between them.",
+        "Before sending them, you need to check what the destination tool keeps on import, for example the approval status or the links to other records. If it loses them, the other team receives the text of the requirement but not the information that makes it reliable. With OSLC the case is different: the test that checks the requirement is kept in a different tool, and a link lets you open it from the requirement without copying it."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "When they are not needed",
+      "parrafos": [
+        "If the requirements and the tests live in the same repository, as Markdown files with a YAML header, you can open the test directly from the requirement without any standard in between. It is worth turning to ReqIF or OSLC when another tool or another team has to understand those requirements."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Try a small import before sending everything",
+      "texto": "Export one requirement with its status and its links, import it into the destination tool and see what has been lost."
+    },
+    {
+      "titulo": "Keep the approval alongside the approved document",
+      "texto": "Ask for a note of who approved each document, the date and the commit, and to be warned if it is modified afterwards. This is the information that is easily lost on export, and the one worth checking after import.",
+      "pieza": "P-114"
+    },
+    {
+      "titulo": "Link changes to what they depend on",
+      "texto": "If a change depends on another proposal or on an architecture decision, ask for them to be linked from the proposal and to be warned if either has changed since it was written. It works equally well within a repository or between tools.",
+      "pieza": "P-122"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0013",
+    "CAP-0266",
+    "CAP-0302",
+    "CAP-0325"
+  ],
+  "fuentes": [
+    {
+      "texto": "OMG (Object Management Group). (2016). *Requirements Interchange Format, version 1.2*.",
+      "url": "https://www.omg.org/spec/ReqIF/1.2",
+      "etiqueta": "omg.org"
+    },
+    {
+      "texto": "OASIS Open. (2021). *OSLC Core Version 3.0. Part 1: Overview*.",
+      "url": "https://docs.oasis-open-projects.org/oslc-op/core/v3.0/os/oslc-core.html",
+      "etiqueta": "oasis-open-projects.org"
+    }
+  ],
+  "libro": "Chapter 17, page 325 (Spanish edition).",
+  "huella": "34958a6b871db7d8"
+}

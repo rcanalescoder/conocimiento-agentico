@@ -1,0 +1,93 @@
+{
+  "id": "CAP-0291",
+  "definicion": "A hook is a command that the environment runs automatically when an event occurs, such as finishing an edit. It automates when the tests are run, but does not decide what they should check: that is fixed by the specification.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What a hook has and what it lacks",
+      "parrafos": [
+        "Each hook combines three things: an event, which says what has just happened; a filter (in Claude Code, a *matcher*), which limits the cases in which it acts; and an action. When a session opens it can recover a summary of the previous work. After each edit it can apply the formatting and run a test. Before a tool is used, it can block the editing of a protected file by finishing with exit code 2, and the reason reaches the agent.",
+        "The difference from a skill lies in what sets it going: a skill offers a procedure the agent can apply, while a hook responds to a configured event and only acts within the event, filter, permissions and scope defined."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "What each piece provides and what it does not do",
+      "columnas": [
+        "Piece",
+        "What it provides",
+        "What it does not do"
+      ],
+      "filas": [
+        [
+          "CLAUDE.md",
+          "Project instructions loaded into the session",
+          "Enforce: the agent may lose a rule"
+        ],
+        [
+          "Skill",
+          "A procedure the agent can follow",
+          "Force the agent to follow it"
+        ],
+        [
+          "Hook",
+          "Run an action when an event occurs",
+          "Decide what the test it launches should check"
+        ],
+        [
+          "Specification",
+          "Which behaviour has been agreed, with its rules and examples",
+          "Run by itself: it needs tests and something to launch them"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A hook that runs the tests after every edit",
+      "parrafos": [
+        "The team building the game configures in `.claude/settings.json` a hook that runs the tests every time the agent uses the `Edit` tool:"
+      ],
+      "codigo": "\"hooks\": {\n  \"PostToolUse\": [\n    { \"matcher\": \"==Edit==\",\n      \"hooks\": [ { \"type\": \"command\", \"command\": \"npm test\" } ] }\n  ]\n}",
+      "despues": [
+        "While it is configured, the hook runs `npm test` after each use of `Edit`. To create whole files the agent uses another tool, `Write`, which would have to be added to the filter. Hooks are not enabled by default. What a hook cannot do is judge the test. If the multiball test only verifies that no error is thrown, the hook will run it all the same and it will come out green. What each test should check is decided by the specification, and for the result to stop a change from being merged there has to be a policy connected to it, a gate."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "A hook that watches the editing tools does not see a command such as `sed` launched from the terminal. What must always be enforced needs system permissions or isolation, as well as the hook."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Run the quick tests after every edit",
+      "texto": "Ask the agent to run the formatter and the quick tests after editing the code. The prompt only tells the agent; for it to happen automatically, the hook has to be configured in the project.",
+      "pieza": "P-039"
+    },
+    {
+      "titulo": "Review what each test the hook runs checks",
+      "texto": "Ask for a review of the tests with the rule in front of it, pointing out empty assertions, skipped tests and expected values copied from the code itself.",
+      "pieza": "P-008"
+    },
+    {
+      "titulo": "Take the expected values from the specification",
+      "texto": "Ask for each test to check one thing through visible behaviour and for its expected value to come from the agreed rule, never from running the code. The prompt mentions the project's testing guide; if you do not have one, remove that sentence.",
+      "pieza": "P-007"
+    },
+    {
+      "titulo": "Make integration reject whatever fails",
+      "texto": "A check that runs on every pull request and fails when a test breaks or an existing test disappears turns the result into a gate. For it to really block, branch protection on the main branch must be enabled in your repository.",
+      "pieza": "P-043"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0290",
+    "CAP-0278",
+    "CAP-0298",
+    "CAP-0286"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 2, pages 36 and 38 (Spanish edition).",
+  "huella": "062c62862dbc8259"
+}

@@ -1,0 +1,98 @@
+{
+  "id": "CAP-0298",
+  "definicion": "A test checks how the program behaves in a specific case. To decide whether the result is correct it uses a criterion, which is called an oracle. The record of what happened when it ran serves as evidence.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "From the case to the test result",
+      "columnas": [
+        "",
+        "What it is",
+        "How it fails"
+      ],
+      "filas": [
+        [
+          "Case",
+          "A starting situation and an action: with two balls in play, an x3 brick is broken.",
+          "It does not put the rule you want to check to the test."
+        ],
+        [
+          "Test",
+          "Runs the case and observes what happens. It is usually code, but it can also be done by hand.",
+          "It checks nothing or has been disabled."
+        ],
+        [
+          "Oracle",
+          "The criterion used to judge the result: an exact value (six balls remain), a property (there are never more than 200) or what a person decides.",
+          "It has been copied from what the program returns."
+        ],
+        [
+          "Evidence",
+          "The record of what was run, on which version of the code and with what result.",
+          "It is not known which version it corresponds to, or the agent wrote it instead of it coming from the run."
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "An example",
+      "parrafos": [
+        "The rule says that breaking an x3 brick triples the balls, never going over 200. This is its test:"
+      ],
+      "codigo": "test(\"triples all the balls without exceeding the limit\", () => {\n  expect(multiballCount(2, 200)).toBe(==6==);\n  expect(multiballCount(199, 200)).toBe(==200==);\n});",
+      "despues": [
+        "The first check says that, if there were 2 balls and the limit is 200, 6 should remain. The second starts from 199. The rule gives both expected values: triple 2 is 6, and triple 199 goes over the limit, so it stays at 200. Those values are this test's oracle. If you copy them from the program's output, you may accept a calculation that was already wrong.",
+        "When the test passes, it backs the calculation for those two inputs. It does not say whether the game calls that function with the right limit: to know that you need another test, the one that breaks the brick in a game."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What happens when an agent writes the code",
+      "parrafos": [
+        "An agent you ask to make the tests pass can do it without fixing the program: it lowers what the test checks, swaps the expected value for the one that comes out, or disables the case that fails. The test passes again and the error is still there. If, in addition, the same agent writes the test and the code, someone should review where each expected value comes from."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Take the expected value from the rule",
+      "texto": "Ask the agent to show you the tests as they are going to be run and check that each expected result comes from the agreed rule. If the rule leaves a doubt, settle it before fixing the value.",
+      "pieza": "P-008"
+    },
+    {
+      "titulo": "Check that the test fails when it should",
+      "texto": "Temporarily change the function so that it applies the limit it receives plus one. Leave the test as it is and see whether the 199-ball check fails, since it should now receive 201. Undo the change and run it again.",
+      "pieza": "P-071"
+    },
+    {
+      "titulo": "Protect the tests you have already approved",
+      "texto": "If the agent proposes changing an approved test, ask it to show you what it wants to touch and why. Before accepting, check whether the test had an error or the rule has changed. The prompt tells the agent to stop; for it not to be able to skip that, repository protection is also needed.",
+      "pieza": "P-105"
+    },
+    {
+      "titulo": "Keep the record of the run",
+      "texto": "Keep the log left by whatever runs the tests, together with the command and the version of the code that was tested (the *commit*). A summary written by the agent can help you understand it, but it does not replace that log.",
+      "pieza": "P-062"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0030",
+    "CAP-0079",
+    "CAP-0032",
+    "CAP-0306"
+  ],
+  "fuentes": [
+    {
+      "texto": "Barr, E. T. et al. (2015). *The oracle problem in software testing: A survey*.",
+      "url": "https://doi.org/10.1109/TSE.2014.2372785",
+      "etiqueta": "IEEE TSE 41(5)"
+    },
+    {
+      "texto": "Amodei, D. et al. (2016). *Concrete problems in AI safety*.",
+      "url": "https://arxiv.org/abs/1606.06565",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Chapters 3 and 4, pages 53 and 81 (Spanish edition).",
+  "huella": "7f122dad8f205862"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0188",
+  "definicion": "When saving context you can trim or summarise what the agent reads, but two things must reach it in full: the requirement it is going to meet and the code it is going to modify. Everything else can be trimmed.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What can be lost without harm and what cannot",
+      "parrafos": [
+        "One study measured what happens when the model is given less text (Sam-Bodden, 2026). It compared different amounts of context on 70 SWE-bench Verified tasks that required changes in several files. By keeping intact the part that had to be edited and reducing the rest, the model solved at least as many tasks as with the full files and went from using about 94,000 tokens per task to about 19,000. A token is a piece of text, the unit in which use is measured and charged.",
+        "When, on the other hand, the code was replaced by natural-language summaries, the model got 4 of 45 questions about its behaviour right, against 27 with the original code. From this comes the proposed rule: the requirement and the code to be touched arrive complete, without summarising, and what surrounds them is trimmed."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A multiball task",
+      "parrafos": [
+        "The agent is going to fix the rule that limits the balls to 200. It receives requirement FR-002 whole, as it currently stands, and the whole function that calculates how many balls appear. Of the rest of the game's files, the drawing on screen or the sound, it only receives the parts that use that function.",
+        "Suppose that instead of the complete requirement it were given a summary saying “there is a cap on balls” without the figure. The agent might set a different value without realising that it contradicts what was ratified. With the full text in front of it, the figure and its conditions are in view."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "The numbers come from a specific measurement with a particular model and set of tasks. They indicate a direction, not a saving you will necessarily obtain; measure the effect in your own repository."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Hand over the current requirement in full",
+      "texto": "Ask the agent to read the whole requirement it is going to change and not to replace it with a summary. Ask it to start from the root of the specification and the affected domain, and to widen its reading only when a dependency of the change justifies it, noting why.",
+      "pieza": "P-058"
+    },
+    {
+      "titulo": "Trim the output of commands",
+      "texto": "When the agent runs the tests or the build, ask it to keep only the failures and the lines that explain them. This reduces the text that enters the conversation, although it is best to keep the full output when it is needed to investigate a failure.",
+      "pieza": "P-090"
+    },
+    {
+      "titulo": "Search before opening whole files",
+      "texto": "Ask the agent to use searches to locate what it needs and not to open history files, caches or generated folders. This prompt also asks it to save long logs in a file and to change session when a batch ends.",
+      "pieza": "P-020"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0173",
+    "CAP-0134",
+    "CAP-0203",
+    "CAP-0153"
+  ],
+  "fuentes": [
+    {
+      "texto": "Sam-Bodden, B. (2026). *What context does a coding agent actually need to act?*",
+      "url": "https://arxiv.org/abs/2607.09691",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Chapter 9, page 201 (Spanish edition).",
+  "huella": "6e1b83bf0b1fb669"
+}

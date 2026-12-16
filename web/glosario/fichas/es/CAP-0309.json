@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0309",
+  "definicion": "Forma de trabajar con especificaciones en la que la especificación aprobada tiene autoridad sobre el comportamiento. Cada cambio se documenta primero en ella y con esa referencia se modifica o regenera el código y se comprueba el resultado; si ambos discrepan, manda la especificación.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué distingue a esta posición",
+      "parrafos": [
+        "En el análisis de Birgitta Böckeler sobre herramientas como Kiro, Spec Kit y Tessl aparecen tres posiciones: la especificación solo al principio, la especificación que se mantiene junto al código y la especificación como fuente única. La anclada es la intermedia. La especificación se conserva y se actualiza mientras la funcionalidad evoluciona, y tanto una persona como un agente pueden editar el código, algo que también ocurre en la primera posición. La diferencia está en qué se hace cuando especificación y código discrepan: se resuelve de forma expresa y manda lo que el equipo aprobó, en lugar de dejar que el código gane sin que nadie lo haya decidido."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un tope que baja de 200 a 150",
+      "parrafos": [
+        "El equipo quiere añadir la multibola al juego de romper ladrillos. Primero aprueba los requisitos FR-001 y FR-002 (cada bola pasa a ser tres, sin superar 200 en juego) y prepara ejemplos y propiedades a partir de ellos. Solo entonces pide al agente que cambie el módulo.",
+        "Más tarde, el agente propone un límite de 150 bolas. La especificación dice 200, así que un ejemplo como «199 bolas pasan a 200» o la propiedad completa fallan, y si esa prueba se ejecuta en una comprobación obligatoria y la rama está protegida, la plataforma impide integrar el cambio mientras falle. Alguien decide si el código estaba mal o si hay que cambiar FR-002. Lo que decida queda en la especificación o en un registro de decisiones (ADR), de modo que la discrepancia no se resuelve en silencio."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué cuesta y cómo se notan los fallos",
+      "parrafos": [
+        "El precio es mantener dos artefactos y comprobar que siguen correspondiéndose. Para detectar la deriva se sacan ejemplos y pruebas de la especificación y se ejecutan en cada cambio, pero esas pruebas solo protegen la parte de la relación que observan. Si el equipo deja de mantener esa correspondencia, el proyecto puede deslizarse hacia la especificación primero sin haberlo decidido. Se propone esta posición para la mayor parte del sistema, combinándola con módulos generados por reglas donde convenga."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Cambia la especificación antes que el código",
+      "texto": "Pide al agente que plantee cada cambio como una modificación de la especificación vigente (qué añade, qué cambia y qué retira) en lugar de reescribirla entera. Así cada decisión queda con su motivo y no se pierde un arreglo que solo estuviera en el código.",
+      "pieza": "P-027"
+    },
+    {
+      "titulo": "Exige que ambos cambien en el mismo candidato",
+      "texto": "Si un cambio altera un comportamiento especificado, la especificación o el cambio ratificado que lo respalda tiene que aparecer en el mismo candidato. Para que esto se aplique por sí solo hay que configurarlo en la integración continua; la petición solo le indica al agente lo que se espera.",
+      "pieza": "P-060"
+    },
+    {
+      "titulo": "Contrasta lo hecho con lo acordado antes de revisar",
+      "texto": "Cuando las tareas estén hechas, pide una comparación entre la implementación y los cambios aprobados: qué requisitos no tienen código ni prueba y qué código no responde a ningún requisito. La petición pide no corregir nada, de modo que las decisiones siguen siendo tuyas.",
+      "pieza": "P-120"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0313",
+    "CAP-0312",
+    "CAP-0310",
+    "CAP-0315"
+  ],
+  "fuentes": [
+    {
+      "texto": "Böckeler, B. (2025). *Understanding spec-driven development: Kiro, spec-kit, and Tessl*.",
+      "url": "https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html",
+      "etiqueta": "martinfowler.com"
+    }
+  ],
+  "libro": "Capítulo 7, páginas 174 y 176, y página 432."
+}

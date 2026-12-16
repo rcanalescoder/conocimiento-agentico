@@ -1,0 +1,61 @@
+{
+  "id": "CAP-0046",
+  "definicion": "Candidate code is what the agent returns when it is asked to write or regenerate part of the program. It is treated as a proposal that has not been accepted: it gets in only if it passes the checks, like any other change.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "A proposal, not a result",
+      "parrafos": [
+        "If it is asked for the same thing twice, an agent may return two different pieces of code, and both may meet the specification. That changes how work is accepted: the text of the code is not compared with a reference output, as would be done with a generator that always produces the same thing. Instead, what was handed to the agent and the verdict of the checks are saved, and that is what is compared from one attempt to another.",
+        "Fixing the versions of the tools, the dependencies, the configuration and the seeds helps to rebuild the environment, but it does not ensure that the agent repeats the same code, because the server may give different responses to the same prompt."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Regenerating the score calculation",
+      "parrafos": [
+        "It is decided to rewrite the game's scoring module from its specification. First, the outputs of the current module are saved, with recorded inputs and fixed seeds. The agent receives a package with the scoring rules, the example cases, the contract with the scoreboard, the decision records that affect it and the tool versions, and returns candidate code.",
+        "The candidate is accepted for what it passes: validators, compilation, static analysis and the module's protected tests. If ten candidates are requested and only seven pass all the tests, seven out of ten have cleared the controls; passing the tests is not the same as being correct.",
+        "A candidate that passes can behave differently from the old module, because the tests only cover the cases that someone wrote. To see this, the previous module and the new one are run with the same recorded inputs and their outputs are compared."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "In integration",
+      "parrafos": [
+        "In continuous integration, what is checked is the candidate commit, the one that brings together the change and its tests. A result obtained on an earlier version does not hold for the new candidate."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Regenerate on a branch with the tests intact",
+      "texto": "Ask for the module to be regenerated on a new branch, without touching the package's tests, examples, contract or decisions. Have it paste the literal output of the test suite and compare the previous module with the new one on the same inputs.",
+      "pieza": "P-067"
+    },
+    {
+      "titulo": "Have the policy evaluated on the candidate commit",
+      "texto": "Ask for a continuous integration step that fails if the tests or the approval correspond to a commit other than the one about to be merged. To make it mandatory, branch protection has to be configured.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Measure with several attempts, not one",
+      "texto": "If you depend on the agent regenerating a piece frequently, repeat the brief in isolated attempts and note how many pass all the tests. A single good run does not tell you how many times it will come out right."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0128",
+    "CAP-0116",
+    "CAP-0041",
+    "CAP-0067"
+  ],
+  "fuentes": [
+    {
+      "texto": "Thinking Machines Lab (2025). *Defeating nondeterminism in LLM inference*.",
+      "url": "https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/",
+      "etiqueta": "Connectionism"
+    }
+  ],
+  "libro": "Chapter 7, page 178 (Spanish edition).",
+  "huella": "8bd72a5a247369d9"
+}

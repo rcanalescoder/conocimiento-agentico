@@ -1,0 +1,72 @@
+{
+  "id": "CAP-0145",
+  "definicion": "CLAUDE.md es el fichero que el agente lee al empezar cada sesión. Usado como mapa, contiene las reglas que valen siempre y dice dónde está cada cosa; los procedimientos largos y las reglas de una zona concreta viven en otros ficheros, enlazados desde él.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué lleva y qué no lleva",
+      "parrafos": [
+        "Todo lo que se escribe en CLAUDE.md se carga en cada sesión, haga falta o no. Si dentro se copian los requisitos o la guía de pruebas, se pagan en todas las tareas, también en las que no los necesitan, y el fichero crece hasta que nadie lo lee entero. Como mapa, hace lo contrario: describe el producto en pocas líneas, enumera las carpetas con una frase cada una y da unas pocas reglas aplicables a cualquier tarea. El detalle se guarda aparte y el agente lo abre cuando lo necesita.",
+        "El reparto tiene tres niveles. En CLAUDE.md van las reglas generales. Una regla que solo afecta a la carpeta de pruebas va a un fichero de reglas con ese alcance, y un procedimiento largo, como preparar la tabla de casos límite, a una skill. Con ese criterio, CLAUDE.md se mantiene breve y cada pieza tiene un sitio."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El mapa de un clon de Arkanoid",
+      "parrafos": [
+        "En el proyecto del juego de romper ladrillos, el fichero empieza con una línea de descripción y la tecnología, y sigue con una lista «dónde está cada cosa»:"
+      ],
+      "codigo": "# Proyecto: Arkanoid\nClon para navegador (HTML5 Canvas y JavaScript).\n\nDónde está cada cosa:\n- docs/constitucion.md: principios que todo plan debe respetar\n- docs/glosario.md: términos del dominio; usa esos nombres\n- specs/: requisitos vigentes; mandan sobre el código\n- tests/: pruebas ratificadas; no se editan sin aprobación\n- adr/: decisiones de arquitectura\n\nReglas generales:\n- ==Lee la especificación antes de cambiar un comportamiento==",
+      "despues": [
+        "Un compañero que se incorpora encuentra en el mismo mapa que consulta el agente dónde están los principios del proyecto. Y cuando alguien pide que el agente no use una función de más de cuarenta líneas, la frase de CLAUDE.md explica el criterio, pero quien lo hace cumplir es el linter (el programa que revisa el código sin ejecutarlo) o la integración continua, porque el agente puede saltarse una instrucción."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Qué fichero carga realmente la sesión",
+      "parrafos": [
+        "Claude Code también lee los CLAUDE.md de las carpetas superiores. Antes de dar el fichero por bueno conviene comprobar con la orden /memory cuáles se cargan y dejar fuera los que no son del proyecto, y mirar con /context cuánto ocupa dentro del contexto. Los detalles de estas órdenes y ajustes pueden cambiar, así que se consultan en la documentación oficial."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe un mapa breve y enlaza lo largo",
+      "texto": "Pide al agente que describa el producto en pocas líneas, indique dónde están el código, las pruebas y la especificación, y deje cada procedimiento largo en un fichero aparte al que remita. Si un cambio que le pidas altera estas reglas, que te pregunte antes de actualizarlas. La petición también pide preparar scripts de arranque y parada cuando sean necesarios.",
+      "pieza": "P-018"
+    },
+    {
+      "titulo": "Separa las reglas por alcance",
+      "texto": "Mueve a ficheros propios las reglas que solo valen en una zona, como las de pruebas, para que se carguen al tocar esas rutas. Pide al agente que te diga qué ficheros de reglas ha tenido en cuenta al terminar.",
+      "pieza": "P-111"
+    },
+    {
+      "titulo": "Quita lo que el repositorio no respalda",
+      "texto": "Revisa cada instrucción de CLAUDE.md y comprueba si hay un fichero que la sostenga: una especificación, una decisión o una prueba. Para las que no tengan respaldo, pide una propuesta de dónde guardarlas.",
+      "pieza": "P-098"
+    },
+    {
+      "titulo": "Pon un control donde la regla no admite fallo",
+      "texto": "Si una regla debe cumplirse siempre, deja la frase en CLAUDE.md y añade el control: un linter, un hook o una comprobación en la integración continua. Esos controles actúan solo si están configurados."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0153",
+    "CAP-0165",
+    "CAP-0137",
+    "CAP-0261"
+  ],
+  "fuentes": [
+    {
+      "texto": "Lopopolo, R. (2026). *Harness engineering: Leveraging Codex in an agent-first world*. OpenAI.",
+      "url": "https://openai.com/index/harness-engineering/",
+      "etiqueta": "openai.com"
+    },
+    {
+      "texto": "Gloaguen, T. y otros (2026). *Evaluating AGENTS.md: Are repository-level context files helpful for coding agents?* [Preprint].",
+      "url": "https://arxiv.org/abs/2602.11988",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Capítulos 2, 9, 10 y 17 y apéndice C, páginas 30, 31, 39, 194, 199, 200, 202, 245, 329, 448 y 449."
+}

@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0250",
+  "definicion": "Claude Code's /diff command lets you review the changes in the working tree before committing them. It is worth pairing it with a Git status query so as to identify the new files that are not yet tracked.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it shows and why it gets read",
+      "parrafos": [
+        "A diff is the list of differences between two versions of the code: which lines have been added, which removed and in which files. /diff presents it inside the session, before anything is committed in Git. Green tests say that what was checked works, but not what else has changed; the diff does, and that is why it must be read even when the tests pass. It is the moment to check that each change is related to the brief and to see whether the agent has touched anything it should not have."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Reviewing multiball before the commit",
+      "parrafos": [
+        "The agent has finished multiball in the brick-breaking game and the tests pass. Before committing, the diff is opened. The expected files appear (the rule, its tests), but also a change to the maximum number of balls in a configuration file that nobody asked for. The agent is asked why it touched it, a decision is made on whether to keep it, and only then is the commit made.",
+        "In the reference walkthrough, the final review was done with Git (git status and git diff), with the same purpose: looking at the whole set of changes with a reviewer's eyes before handing over a candidate commit."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "It is not the only way to see the changes",
+      "parrafos": [
+        "/diff is a convenience of the session. The review is the same whether it is done with Git commands from the terminal or with the pull request view."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Read the diff as if the agent had not written it",
+      "texto": "Check that each change is related to the brief, what the tests check and which part you could not explain. If there is something you do not understand, ask before accepting it."
+    },
+    {
+      "titulo": "Compare the change with the plan",
+      "texto": "Ask for the plan to be saved before the first edit and, when closing, for the agent to compare the diff with it and declare any file the plan did not mention. An undeclared change is not merged.",
+      "pieza": "P-054"
+    },
+    {
+      "titulo": "Leave a note for whoever reviews",
+      "texto": "Ask the agent, when closing the change, to say which behaviour changed, in which requirement and in which part of the code, with two or three questions for the reviewer. The prompt also says that the change is not to be closed until that person has answered them.",
+      "pieza": "P-063"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0100",
+    "CAP-0119",
+    "CAP-0225",
+    "CAP-0121"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 10, page 240 (Spanish edition).",
+  "huella": "89140e768924e44b"
+}

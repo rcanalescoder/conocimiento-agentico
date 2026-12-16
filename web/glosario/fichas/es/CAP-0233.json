@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0233",
+  "definicion": "Gemini CLI es el runtime de Google para trabajar con un agente desde la terminal. Permite configurar con detalle el contexto, con ficheros de instrucciones en cada carpeta, además de la memoria y la ejecución.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué es un runtime y dónde encaja Gemini CLI",
+      "parrafos": [
+        "Un runtime es el programa que ejecuta el bucle del agente: lee los ficheros, propone cambios, lanza órdenes y vuelve a mirar el resultado. Claude Code es un runtime, y Codex, de OpenAI, se le parece mucho porque reúne el bucle, las herramientas y los controles en un solo producto. Gemini CLI, de Google, es otro de este tipo. Trabaja desde la terminal y deja ajustar con detalle qué contexto recibe el agente, qué recuerda entre tareas y cómo se ejecuta.",
+        "Lo que un runtime no resuelve es el entorno de trabajo del proyecto: qué reglas rigen, qué comprobaciones hay que pasar antes de aceptar un cambio y qué queda registrado. Eso lo decide el equipo, sea cual sea el runtime."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Probar el mismo encargo con otro agente",
+      "parrafos": [
+        "Un equipo que construye el juego de romper ladrillos con Claude Code quiere ver cómo se las arregla Gemini CLI con la multibola. Lo que viaja con el proyecto sin tocar nada son la especificación, las pruebas y la integración continua, porque viven en el repositorio. Lo que hay que revisar son los ficheros de instrucciones y los permisos, que cada agente lee a su manera.",
+        "El criterio para dar la prueba por buena es el de siempre: el cambio que entregue el segundo agente tiene que pasar por sí mismo las pruebas y las comprobaciones acordadas. Si se anotan el modelo, la versión y las diferencias que se noten (memoria, uso de herramientas, interpretación de los fallos), la comparación se puede repetir otro día."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Una extensión conocida",
+      "parrafos": [
+        "Conductor, que guarda la especificación y el plan de cada funcionalidad en una carpeta del repositorio, es una extensión de Gemini CLI."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Que cada instrucción tenga un respaldo en el repositorio",
+      "texto": "Pide que se revise el CLAUDE.md y se señalen las instrucciones que no estén respaldadas por un fichero del repositorio. Para cada una, pide una propuesta de dónde guardarla, de modo que puedas reconstruir el fichero de instrucciones al cambiar de agente.",
+      "pieza": "P-098"
+    },
+    {
+      "titulo": "Ensaya el cambio con un encargo ya cerrado",
+      "texto": "Repite una tarea terminada con el otro agente, desde el mismo commit de partida, y pasa los mismos verificadores. La petición pide varias repeticiones por entorno y un registro detallado de las diferencias, de modo que lleva más tiempo que una prueba rápida.",
+      "pieza": "P-099"
+    },
+    {
+      "titulo": "Consulta su documentación para el contexto y la memoria",
+      "texto": "Los nombres de los ficheros de instrucciones y la forma de cargarlos pueden cambiar con las versiones. Antes de migrar tus reglas, mira en la documentación oficial de Gemini CLI cuáles lee en cada carpeta y qué recuerda entre sesiones."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0218",
+    "CAP-0213",
+    "CAP-0190",
+    "CAP-0258"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10, página 223."
+}

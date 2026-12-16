@@ -1,0 +1,87 @@
+{
+  "id": "CAP-0204",
+  "definicion": "This is a way of keeping the decisions, patterns and hard-won tests of each project identified and linked, so that they can be retrieved and reused without gathering all the projects into a single repository.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "From scattered knowledge to linked knowledge",
+      "parrafos": [
+        "The same problems and decisions can recur across different projects. With experience you find that certain decisions come back: security, client-server structure, libraries, the language of the code, documentation or the way of reviewing. This knowledge is almost never in a single place: it is spread among people's memory, hundreds of documents, several projects and the Git history. In a project with agents it also builds up in conversations, specifications, issues, ADRs, tests and code.",
+        "If those pieces have no identity or explicit relationships, each session has to redo the map of the system. Linking them means keeping each lesson in an identifiable place, with what is needed to retrieve and reuse it."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Levels of knowledge that are kept",
+      "columnas": [
+        "Level",
+        "Example",
+        "What it is for when reusing"
+      ],
+      "filas": [
+        [
+          "Concrete material",
+          "Style files, components, code, documents and tests in an identified version",
+          "Retrieve the exact piece; the card does not replace the file it describes"
+        ],
+        [
+          "Decision of a project",
+          "Chosen architecture, the problem it solved, alternatives and limits",
+          "Check whether the decision still fits the receiving project"
+        ],
+        [
+          "Lesson or procedure",
+          "How to review a requirements exception or maintain a visual criterion",
+          "Adapt a way of working while keeping context and provenance"
+        ],
+        [
+          "Catalogue and relationships",
+          "Projects, locations, cards, decisions and the resources they contain",
+          "Locate candidates without reading every repository on each request"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The same identifier in two projects",
+      "parrafos": [
+        "A team wants to reuse, in an insurance application, the way a banking project defined its requirements. Both repositories have an FR-001, but they designate different rules. To avoid confusing them, each item is also identified by its project.",
+        "The lesson's card explains the piece and says where to find it: the code, the images and the evidence stay where they are. The catalogue gathers those references and the known revision of each. With that, the agent reaches the decision and its reason without opening both repositories in full, and a person decides what is adapted."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "What has to be tested before trusting it",
+      "parrafos": [
+        "Before accepting this organisation, you test it in a pilot project, asking the same questions before and after linking the notes. When there are hundreds of notes, a keyword search may also fail to find what another team wrote using different words, and you have to open the result to check that it is about the same thing."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Note each decision or finding with what it changes",
+      "texto": "Record the defect, the limit or the unforeseen decision with its effect on the specification, the code or a rule, and what should become a script or a rule instead of being repeated in the conversation.",
+      "pieza": "P-042"
+    },
+    {
+      "titulo": "Record the decisions with their alternatives",
+      "texto": "Write an ADR when a proposal contradicts a decision or adds a new piece, and read them before changing the design.",
+      "pieza": "P-031"
+    },
+    {
+      "titulo": "Link what depends on another decision",
+      "texto": "Ask that the change links the proposals and ADRs it depends on and warns you if any of them has changed since it was written.",
+      "pieza": "P-122",
+      "aparte": "The prompt refers to proposal.md, an OpenSpec file; adapt it to the name your project uses."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0130",
+    "CAP-0197",
+    "CAP-0345",
+    "CAP-0331"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 16, 18 and 21 and appendices A and C, pages 313, 315, 316, 317, 332, 334, 358, 383, 390, 450 and 452 (Spanish edition).",
+  "huella": "1323ee4818f00685"
+}

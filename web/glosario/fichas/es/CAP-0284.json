@@ -1,0 +1,94 @@
+{
+  "id": "CAP-0284",
+  "definicion": "Si lo que acuerdas con el agente se guarda en ficheros del proyecto, cualquier sesión o persona puede consultarlo y una parte se puede comprobar de forma automática. En un chat, el acuerdo se queda en esa conversación.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "Cómo guardar los acuerdos y comprobarlos",
+      "columnas": [
+        "Problema del chat",
+        "Qué lo ataca",
+        "Dónde está"
+      ],
+      "filas": [
+        [
+          "El contexto se dispersa",
+          "CLAUDE.md como mapa y carpetas para intenciones, especificaciones y decisiones",
+          "CLAUDE.md, intentions/, specs/, adr/"
+        ],
+        [
+          "El agente decide lo que no hemos aclarado",
+          "Skills que preguntan antes de escribir y requisitos con identificador y casos",
+          ".claude/skills/, specs/, cases/"
+        ],
+        [
+          "Parte del encargo queda sin terminar",
+          "Definición de listo, lista de tareas del cambio y un hook que revisa lo pendiente al terminar",
+          "CLAUDE.md, changes/, .claude/settings.json"
+        ],
+        [
+          "Al interrumpirse una sesión se pierde el estado del trabajo",
+          "Fichero de relevo y hooks de inicio, fin y compactación",
+          "docs/relevo.md, .claude/settings.json"
+        ],
+        [
+          "Lo que no se ve puede quedar sin revisar",
+          "Reglas de seguridad y calidad en hooks, linter y CI, y un revisor independiente",
+          ".claude/settings.json, .claude/agents/, CI"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Texto que se sigue y controles que se ejecutan",
+      "parrafos": [
+        "Un CLAUDE.md o una skill son texto, y funcionan mientras el agente los lea y los siga. Los hooks de comando y los pasos de integración continua ejecutan controles programados sin que el agente tenga que acordarse de la instrucción. Para bloquear un cambio, el control debe cubrir la acción y la política debe exigir que se supere.",
+        "Un montaje completo tiene seis piezas: el mapa del proyecto con sus plantillas, las skills, los permisos y hooks sobre los ficheros críticos, un subagente revisor de solo lectura, el estado y relevo de las sesiones, y la integración continua con responsables y rama protegida."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una tarea de horas que se interrumpe",
+      "parrafos": [
+        "Una tarea larga se corta a mitad por un límite de uso. Si todo estaba solo en el chat, hay que averiguar qué se hizo, qué falta y desde dónde seguir. Con este montaje, el estado de la tarea se guarda en un fichero, docs/relevo.md, y el agente lo actualiza. Se pueden configurar hooks (órdenes que se ejecutan solas) para leerlo al empezar y recordarlo al terminar. Ante un corte repentino puede quedar atrasado, así que conviene actualizarlo también a mitad de una tarea larga.",
+        "Quien retome el trabajo, sea otra sesión u otra persona, puede empezar por ese fichero en lugar de por la conversación. Recargar las mismas instrucciones al comenzar una sesión ayuda a recordar las reglas, pero no conserva por sí solo el estado de una ejecución larga."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Montar esta estructura exige manejarse con la terminal, con Git y con los ficheros de configuración de Claude Code, y mantener las piezas al día en cada proyecto. La protección de la rama se configura aparte, en GitHub. Empieza por el mapa del proyecto y añade el resto cuando lo necesites."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Empieza por un mapa breve del proyecto",
+      "texto": "Escribe en pocas líneas qué es el producto, con qué tecnología se construye y dónde están el código, las pruebas y la especificación. Deja el detalle en otros ficheros. La petición prepara además dos scripts para arrancar y parar la aplicación.",
+      "pieza": "P-018"
+    },
+    {
+      "titulo": "Fija cómo se demuestra que una tarea está terminada",
+      "texto": "Antes de empezar, acuerda una condición que se pueda comprobar, por ejemplo que las pruebas de colisiones terminen sin fallos, y no la des por cumplida hasta que su salida aparezca en la conversación.",
+      "pieza": "P-094"
+    },
+    {
+      "titulo": "Deja que otro agente revise sin tocar nada",
+      "texto": "Abre una sesión nueva, sin permiso para escribir, y pídele una lista de hallazgos. Así se evita que quien generó el código sea el único que lo evalúa.",
+      "pieza": "P-064"
+    },
+    {
+      "titulo": "Haz que la integración rechace lo que falle",
+      "texto": "Configura la integración continua para ejecutar todas las pruebas en cada propuesta de cambio y para fallar si desaparece una prueba que existía. Cuando haya que retirar una prueba antigua, hazlo con una revisión y deja escrito el motivo. Para que el fallo bloquee el cambio, protege también la rama principal.",
+      "pieza": "P-043"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0303",
+    "CAP-0145",
+    "CAP-0290",
+    "CAP-0276"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 1, páginas 21 y 22; capítulo 19, página 347."
+}

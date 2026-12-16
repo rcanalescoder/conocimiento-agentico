@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0160",
+  "definicion": "A skill is a reusable procedure that the agent can load, and its description field says when to do so. That text decides for which tasks the skill is activated and for which it is not, so writing it well is part of designing the skill.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why the agent reads the description",
+      "parrafos": [
+        "A skill is kept in a SKILL.md file with a name, a description and the process the agent must follow. It can be requested by typing its name with a slash, or Claude Code can be left to choose it. In the second case, the criterion it has to hand is the description: it is what it reads to decide whether the task in front of it calls for that skill.",
+        "A vague description, such as “Helps with programming”, gives the agent no guidance because it fits any task. A description that says when to use it, such as “Use when an Arkanoid-style game or similar is requested”, lets it recognise that it should load it on the request “make me an Arkanoid clone”, even if nobody mentions it. The skills in the reference project add an exclusion sentence, “Do not use when”, which sends each edge case to the right skill."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The clarify skill and its boundaries",
+      "parrafos": [
+        "The skill in charge of asking about what a prompt leaves undecided has this description: “Find what a prompt or a specification leaves undecided and ask about it before planning. Use when a new feature arrives or when a requirement carries the [NEEDS CLARIFICATION] mark”. It says what it does and at which moments it comes in.",
+        "Alongside it goes the boundary: it is not used when the doubt is the expected result of a specific case, which goes to another skill, nor when the rule is already ratified and someone wants to change it. With those two lines, whoever reads the skill (the agent or a person) knows which other skill each similar doubt belongs to."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "The agent choosing does not mean it gets it right",
+      "parrafos": [
+        "The description guides the choice, but the agent decides whether to apply the skill and the result still has to be checked. A skill that is not activated when it should be gives no warning that it is missing, so it is worth testing it with real prompts."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write when to use it and when not to",
+      "texto": "Write the description with a verb and a situation (“use when…”) and add a line with the neighbouring cases that should go to another skill. Avoid sentences that would fit any task."
+    },
+    {
+      "titulo": "Turn repeated prompts into skills",
+      "texto": "If you ask for the same thing in several sessions, propose turning it into a skill and review the draft with a description that says when it should be used. The skill proposed here also versions each skill, tests it with and without it and reviews third-party ones, so it involves more work than writing a text.",
+      "pieza": "S-mantener-skills"
+    },
+    {
+      "titulo": "Test whether it activates with real prompts",
+      "texto": "Prepare a few sentences that should activate it and others, similar, that should not, and check what the agent does with each. Adjust the description until the split is the one you want."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0138",
+    "CAP-0140",
+    "CAP-0152",
+    "CAP-0145"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 2 and appendix C, pages 33 and 457 (Spanish edition).",
+  "huella": "36729a94ceb58ea2"
+}

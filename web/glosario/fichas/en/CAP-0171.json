@@ -1,0 +1,68 @@
+{
+  "id": "CAP-0171",
+  "definicion": "An agent works in a loop: it reads, edits, runs and starts again until it considers the task finished. The limits on turns and cost for that loop are applied by the program that runs it, not by the model, and that is why they are set when the task is launched.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Who applies the brake",
+      "parrafos": [
+        "On each turn of the loop the agent decides which step to take: open a file, change a line, run the tests. That decision is taken by the model, but the count of turns and of spending is kept by the program that runs the loop, which in Claude Code is called the runtime. If we left the brake in the model's hands, it would depend on the model itself deciding to stop; with the limit in the program, the run stops even if the model wanted to carry on.",
+        "A turn is one of those rounds. Cost is measured in estimated money for use of the application programming interface (the API), and that estimate does not match the weekly quota of a subscription, which is what the /usage command shows. It is best not to confuse the two numbers: one bounds a specific run and the other marks how much you have left for the rest of the week."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A multiball fix with nobody watching",
+      "parrafos": [
+        "In the brick-breaking game, you need to fix the fact that, with 199 balls in play, the x3 brick makes the count exceed the cap of 200. You want to launch the fix overnight, with no session open, and you do not want the agent to be able to spend without limit if it gets stuck on a test that will not pass.",
+        "For that non-interactive run, both limits are given when launching it. N and X are the values you choose for that task:"
+      ],
+      "codigo": "claude -p \"Fix the 200-ball cap rule\" \\\n  --max-turns ==N== --max-budget-usd ==X==",
+      "despues": [
+        "If the agent reaches one of the two limits, the run is cut off. That does not mean it has failed or that it has finished, so in the morning it is time to compare what was done with the whole brief: which changes are there, which tests pass and what is missing."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "A limit does not define success. Stopping in time avoids uncontrolled spending, but it does not say whether the task is done well. The names and exact behaviour of the options may change, so check the official documentation for your version before relying on them."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Put a limit on turns and cost on every unattended run",
+      "texto": "If you launch the agent in non-interactive mode, always give both limits in the command itself. Choose values that match the size of the task and adjust them after seeing how many turns a similar one needed."
+    },
+    {
+      "titulo": "Estimate the spending before a big task",
+      "texto": "Ask the agent for an estimate of calls and subagents and compare it with what /usage shows. It is a rough guide, because the relationship between tokens and the plan's limits is not documented in detail. The prompt tells the agent to wait for your go-ahead before starting.",
+      "pieza": "P-088"
+    },
+    {
+      "titulo": "Review what was left done when the limit is hit",
+      "texto": "When it is cut off, the task may be half done. Ask for the list of open tasks and check what was delivered against what you asked for before launching another run with more margin.",
+      "pieza": "P-041"
+    },
+    {
+      "titulo": "Limit parallel subagents",
+      "texto": "Each subagent spends from the same quota as the main session. Require it to tell you what it needs the subagent for and do not allow more than two at a time without asking you. This prompt also asks the subagents to return brief results.",
+      "pieza": "P-085"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0199",
+    "CAP-0150",
+    "CAP-0182",
+    "CAP-0156"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic (2026). *Building agents: When to fold subagents into your main agent loop*.",
+      "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "etiqueta": "claude.com"
+    }
+  ],
+  "libro": "Chapter 10, page 230 (Spanish edition).",
+  "huella": "60f07d57512182f5"
+}

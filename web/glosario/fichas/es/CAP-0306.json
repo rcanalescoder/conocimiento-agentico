@@ -1,0 +1,76 @@
+{
+  "id": "CAP-0306",
+  "definicion": "Verificar es comprobar que la implementación cumple lo que está especificado; validar es comprobar, con las personas interesadas y en su contexto de uso, que el sistema satisface la necesidad que dio origen al requisito.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "Dos comprobaciones distintas",
+      "columnas": [
+        "",
+        "Verificación",
+        "Validación"
+      ],
+      "filas": [
+        [
+          "Qué se comprueba",
+          "Que el producto cumple lo especificado",
+          "Que el sistema satisface la necesidad en el uso previsto"
+        ],
+        [
+          "Contra qué",
+          "La especificación",
+          "Las personas interesadas y el contexto real"
+        ],
+        [
+          "Con qué se hace",
+          "Pruebas, revisiones, evidencia de conformidad",
+          "Observar el producto en uso y hablar con quien lo necesita"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El límite diario de la transferencia",
+      "parrafos": [
+        "El banco fija un límite de 6.000 euros diarios. El código cumple lo pedido: si el cliente ya ha transferido 5.900 euros y quiere enviar otros 200 desde la aplicación, el sistema rechaza la orden, y todas las pruebas pasan.",
+        "Ese mismo cliente se acerca a la oficina y hace una transferencia de 500 euros en ventanilla, que no entra en el sistema hasta la noche. La aplicación sigue viendo margen y le deja superar el tope real. El programa ha hecho exactamente lo que decía la especificación, así que la verificación sale bien, pero el banco no ha impedido que se supere el límite, y la validación falla.",
+        "La especificación decía que el límite se calcula con las operaciones registradas en el sistema, y daba por supuesto que todas las transferencias pasan al instante por el mismo registro. Si eso no ocurre en la práctica, hay que cambiar el proceso de la oficina o ajustar lo que se le pide al software."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Revisar el documento de requisitos con las partes interesadas también es validar, pero no sustituye observar el producto en uso. Un Arkanoid puede cumplir todos sus requisitos y resultar injugable porque la bola va demasiado rápida."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Acuerda cómo se comprobará cada tarea",
+      "texto": "Antes de empezar, fija una condición que demuestre que la tarea está hecha, por ejemplo que las pruebas de colisiones terminen sin fallos, y no la des por cumplida hasta ver su resultado. Eso aporta evidencia para verificar la tarea, aunque una sola comprobación rara vez cubre todo lo especificado.",
+      "pieza": "P-094"
+    },
+    {
+      "titulo": "Anota el supuesto que hay detrás de cada regla importante",
+      "texto": "Junto a la regla, escribe qué das por hecho, como que todas las transferencias pasan por el mismo registro. Cuando el supuesto deje de cumplirse, sabrás qué regla revisar."
+    },
+    {
+      "titulo": "Enseña pronto lo que construyes a quien lo va a usar",
+      "texto": "Que las pruebas pasen no basta para saber si resuelve el problema. No esperes a terminar: enseña un prototipo a quien lo necesita y observa qué hace, sobre todo en los casos que ocurren fuera del código, como las operaciones de oficina o las excepciones."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0298",
+    "CAP-0062",
+    "CAP-0003",
+    "CAP-0300"
+  ],
+  "fuentes": [
+    {
+      "texto": "NASA. (2023, 26 de julio). *2.4 Distinctions between product verification and product validation*. En *NASA Systems Engineering Handbook*.",
+      "url": "https://www.nasa.gov/reference/2-4-distinctions-between-product-verification-and-product-validation/",
+      "etiqueta": "nasa.gov"
+    }
+  ],
+  "libro": "Capítulo 3, páginas 61 a 63; capítulo 5, página 135."
+}

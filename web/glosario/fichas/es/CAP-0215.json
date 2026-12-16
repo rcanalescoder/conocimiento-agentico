@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0215",
+  "definicion": "El análisis de Spec Kit es el comando `/speckit-analyze`, que compara la especificación, el plan y las tareas de una funcionalidad para encontrar lo que no encaja entre ellos. Es de solo lectura: avisa de los problemas y no modifica ningún documento.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Comparar tres documentos entre sí",
+      "parrafos": [
+        "Spec Kit trabaja cada funcionalidad con tres ficheros: `spec.md` dice qué se quiere, `plan.md` decide cómo se construirá y `tasks.md` lo divide en pasos. Es fácil que se desajusten sin que nadie lo note. El análisis los lee juntos y señala un requisito al que no corresponde ninguna tarea, una decisión técnica incompatible con la especificación o una tarea que no responde a ningún comportamiento pedido.",
+        "Se ejecuta entre la generación de las tareas y la implementación, que es el momento en que corregir un desajuste todavía cuesta poco. Otro comando, `/speckit-converge`, hace después de implementar una comparación parecida entre el código y los tres documentos; si halla trabajo pendiente, lo añade a `tasks.md` para volver a implementar y tampoco corrige el código por su cuenta."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un requisito de la multibola sin tarea",
+      "parrafos": [
+        "Un equipo ha escrito la especificación de la multibola, entre cuyos requisitos está que nunca se superen las 200 bolas. El plan decide dónde se calcula el recuento y las tareas reparten el trabajo, pero ninguna menciona el tope. Al lanzar el análisis, este lo señala como un requisito sin tarea.",
+        "Con ese aviso, una persona decide si añade la tarea o si corrige la especificación. El análisis no resuelve el desajuste, solo lo pone a la vista. Tampoco comprueba que el contenido de los documentos sea correcto: un requisito mal planteado con tarea y plan coherentes pasaría sin aviso."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Revisa los tres documentos sin modificar nada antes de implementar",
+      "texto": "Pide la revisión como lectura: requisitos sin tarea, tareas sin requisito, términos usados con dos significados y contradicciones con la constitución, ordenados por gravedad. Decide tú qué se corrige y dónde.",
+      "pieza": "P-103"
+    },
+    {
+      "titulo": "Contrasta el plan con la constitución",
+      "texto": "Haz que el agente repase cada principio de la constitución y diga si el plan lo cumple. Si algo se incumple, que explique por qué hace falta y qué alternativa más sencilla descartó, y espera tu aprobación.",
+      "pieza": "P-102"
+    },
+    {
+      "titulo": "Repite la comparación tras implementar",
+      "texto": "Cuando el código esté hecho, vuelve a contrastarlo con los documentos. Lo que falte se anota como tarea y vuelve a implementarse con tu revisión."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0234",
+    "CAP-0270",
+    "CAP-0042",
+    "CAP-0070"
+  ],
+  "fuentes": [
+    {
+      "texto": "GitHub. (s. f.). *GitHub Spec Kit*.",
+      "url": "https://github.github.io/spec-kit/",
+      "etiqueta": "github.github.io"
+    }
+  ],
+  "libro": "Capítulo 11, página 256."
+}

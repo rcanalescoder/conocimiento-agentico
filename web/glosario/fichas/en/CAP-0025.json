@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0025",
+  "definicion": "In communication through asynchronous events, a service publishes that something has happened and the others react at their own pace, without the sender waiting or knowing who is listening. Those events are also a contract, because their name, fields and meaning have to be agreed.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Request with response and event",
+      "parrafos": [
+        "The best-known way for two programs to communicate is the request with response: one asks and waits. In a system divided into microservices (small services, each with a single business capability, deployed separately and with their own data) there is often no waiting. A service publishes an event, for example “a transfer has been executed” or “an order has been paid”, and the interested services receive it and do their part when they can.",
+        "The sender does not need to know who is listening, and new receivers can be added without touching it. Because the receivers process the event separately, their results may arrive later. It is worth writing down what each event means so that everyone interprets it the same way."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A paid order that notifies other services",
+      "parrafos": [
+        "Suppose that, when the payments service charges for an order, it publishes the event “order paid”. The warehouse service prepares the shipment and the notifications service informs the customer, each when it receives the event.",
+        "So that the three services agree, the team decides before implementing the name of the event, the fields it carries (for example, the order identifier, the amount and the date) and what it means for it to exist: that the order has already been paid and not just placed. That description is written in AsyncAPI, which does for messages what OpenAPI does for HTTP calls. If the payments service later changes a field, contract tests can detect an incompatibility before it is deployed, as long as they cover that change and are run before delivery."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What it brings to an agent",
+      "parrafos": [
+        "With this division, an agent can work on one service without loading the whole system into its context: it needs only its own service, the contracts of the services it talks to and the rules it cannot break. The cost is that there are more pieces to deploy, monitor and version, and more boundaries where something can fail."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write the event as a contract",
+      "texto": "Before implementing, define its name, its fields and its meaning, and keep it alongside the project's other contracts. Add what a receiver should do if it receives the same event twice."
+    },
+    {
+      "titulo": "Split services only when needed",
+      "texto": "Do not divide a system into services out of habit. Ask the agent to propose a new one only if there is another team, another delivery pace or a need to scale, and to justify it in a written decision.",
+      "pieza": "P-033"
+    },
+    {
+      "titulo": "Check the boundaries with contract tests",
+      "texto": "Ask for tests that fail when a service changes what was agreed with another, and run them on every change. They only warn about what the contract describes."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0023",
+    "CAP-0222",
+    "CAP-0019",
+    "CAP-0224"
+  ],
+  "fuentes": [
+    {
+      "texto": "Lewis, J. and Fowler, M. (2014). *Microservices*. martinfowler.com.",
+      "url": "https://martinfowler.com/articles/microservices.html",
+      "etiqueta": "martinfowler.com"
+    }
+  ],
+  "libro": "Chapter 4, pages 103 and 106 (Spanish edition).",
+  "huella": "551548fbf3053a65"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0344",
+  "definicion": "Revisar una base de notas busca páginas huérfanas, enlaces rotos, fuentes antiguas, ausencias y posibles contradicciones, con el modelo para lo que requiere lectura y un validador determinista para esquema y referencias.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué se revisa y quién lo hace",
+      "parrafos": [
+        "En la propuesta de Karpathy se llama *lint* a una revisión que se encarga al modelo de lenguaje. Puede señalar páginas huérfanas (nadie las enlaza), enlaces rotos, fuentes antiguas, ausencias y posibles contradicciones. En SDD, una aplicación necesitará además un validador determinista, un programa que da siempre el mismo resultado, para comprobar el esquema y que los identificadores enlazados existen. Los dos se complementan: el validador comprueba lo mecánico y la lectura se reserva para lo que exige entender el texto."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dos enlaces rotos y una contradicción",
+      "parrafos": [
+        "Tras un mes de trabajo, el equipo pide al agente que revise la base de notas del proyecto de seguros. El validador señala dos enlaces a identificadores que ya no existen. El agente, leyendo, encuentra que una nota dice que los partes se anulan a los treinta días y otra que a los quince, y que nadie enlaza una nota sobre un procedimiento viejo. Ninguna de esas decisiones es suya: él las lista y el responsable decide cuál vale y qué se archiva."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Si decided_by apunta a un destino que existe pero explica otra decisión, solo lo notará quien lea lo que dice. El validador no puede juzgarlo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ejecuta primero el validador",
+      "texto": "Antes de pedir una lectura al modelo, pasa el validador del esquema y arregla lo mecánico. El modelo se dedica así a lo que exige comprender el texto."
+    },
+    {
+      "titulo": "Pide una revisión sin cambios",
+      "texto": "Pide al agente que liste huérfanas, enlaces rotos y contradicciones sin modificar nada. Tú decides qué se corrige."
+    },
+    {
+      "titulo": "Comprueba las fuentes",
+      "texto": "Mira que las fuentes de las páginas siguen en su sitio y que la fecha en que se recogieron no es antigua para lo que se afirma."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0337",
+    "CAP-0345",
+    "CAP-0334",
+    "CAP-0343"
+  ],
+  "fuentes": [
+    {
+      "texto": "Karpathy, A. (2026, 4 de abril). *LLM Wiki* [Gist]. GitHub.",
+      "url": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
+      "etiqueta": "GitHub Gist"
+    }
+  ],
+  "libro": "Capítulo 16, página 316."
+}

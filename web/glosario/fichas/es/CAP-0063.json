@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0063",
+  "definicion": "Antes de pedir las pruebas a un agente, se le pide que escriba qué debe cumplir el código: qué da por supuesto al recibir los datos y qué promete al devolver el resultado. Esas condiciones pueden ayudar a generar pruebas que detecten fallos.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Primero las condiciones, después las pruebas",
+      "parrafos": [
+        "Una precondición es lo que una función da por supuesto cuando se la llama, y una poscondición, lo que garantiza al terminar. Pedir primero estas condiciones obliga al agente a decidir qué significa que el código sea correcto antes de ponerse a escribir ejemplos.",
+        "Un estudio de 2026 de Tufano y su equipo comparó dos maneras de encargar pruebas a un agente, con fallos reales conocidos de Google, y para cada fallo generó cinco conjuntos de pruebas con cada método. Cuando el agente escribía antes las condiciones que debía cumplir el código, la proporción de fallos que detectaba al menos uno de los cinco conjuntos pasó del 53,4 % al 63,2 %. El trabajo está todavía en forma de preprint, y los fallos eran de otros proyectos: en el tuyo habría que ensayar la mejora con fallos que ya conozcas."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "De las condiciones de la multibola a los casos",
+      "parrafos": [
+        "En el juego de romper ladrillos, antes de pedir pruebas para la regla de la multibola, se pide al agente que escriba las condiciones. Su respuesta es que la función recibe un número de bolas activas entre 0 y 200 (precondición) y que el resultado nunca pasa de 200 (poscondición). La regla acordada añade que se triplican las bolas.",
+        "Con eso, las pruebas salen casi solas: el caso sin bolas, el último triple que cabe (con 66 bolas salen 198), el primero que obliga a aplicar el tope (con 67 bolas salen 200) y el caso con 200 ya en pantalla. Una implementación que solo triplicase pasaría los primeros casos, y el tercero deja ver que no respeta el tope."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide las condiciones antes de las pruebas",
+      "texto": "En las funciones que no pueden fallar, pide que escriba qué da por supuesto y qué promete, y que busque una implementación incorrecta que cumpla esas condiciones. El agente no debe debilitar una cláusula para que el código pase.",
+      "pieza": "P-030"
+    },
+    {
+      "titulo": "Saca una tabla de casos límite",
+      "texto": "Antes de escribir las pruebas, pide una tabla con los casos límite de la regla, su entrada y el resultado esperado. Marca los dudosos y confírmalos tú.",
+      "pieza": "P-029"
+    },
+    {
+      "titulo": "Ensaya el método con fallos que ya conoces",
+      "texto": "Antes de adoptar el hábito, prueba con dos o tres fallos de tu proyecto que ya estén corregidos: genera las pruebas con y sin condiciones previas y cuenta cuáles detectan el fallo."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0043",
+    "CAP-0026",
+    "CAP-0031"
+  ],
+  "fuentes": [
+    {
+      "texto": "Tufano, M. et al. (2026). *Grounding AI agents in contracts: An empirical evaluation of spec-driven test generation* [Preprint, versión 2]. arXiv.",
+      "url": "https://arxiv.org/abs/2608.17177v2",
+      "etiqueta": "arxiv.org"
+    }
+  ],
+  "libro": "Capítulo 4, página 111; capítulo 9, página 207."
+}

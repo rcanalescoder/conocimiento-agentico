@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0348",
+  "definicion": "Bases es un plugin central de Obsidian que crea vistas sobre archivos y propiedades. La vista se guarda en un fichero propio y los datos siguen en las notas.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué es y qué guarda",
+      "parrafos": [
+        "Con Bases se puede ver una tabla de notas filtradas por sus propiedades, con columnas calculadas. La definición de la vista (filtros, fórmulas y presentación) se guarda en un fichero con extensión `.base`. Los datos consultados no se copian: permanecen en las notas Markdown. Una aplicación de SDD podría, por ejemplo, preparar los resultados de cobertura para consultarlos en una tabla de Bases."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Requisitos sin prueba",
+      "parrafos": [
+        "Un equipo quiere ver qué requisitos tienen estado «ratificado» pero ningún campo de verificación. Crea una vista de Bases con ese filtro. Si declara la vista derivada, conserva las notas y el fichero `.base` y no guarda la tabla resultante, que se puede regenerar. Una nota índice escrita a mano con el mismo listado, en cambio, contiene trabajo propio y sí hay que guardarla.",
+        "La vista no tiene autoridad. Si muestra un requisito sin prueba, la decisión de qué hacer es del responsable, no de la tabla."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Consulta la documentación actual de Obsidian para saber qué ofrece Bases en tu versión; las opciones pueden cambiar."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Prueba Bases antes de instalar nada",
+      "texto": "Antes de añadir un plugin de consultas, comprueba si una vista de Bases resuelve tu listado."
+    },
+    {
+      "titulo": "Comprueba si el resultado de la vista se puede regenerar",
+      "texto": "Comprueba que puedes reconstruir el resultado desde las notas y el fichero `.base`. Si es así, conserva esas fuentes y la definición de la vista; no hace falta guardar también la tabla resultante."
+    },
+    {
+      "titulo": "Revisa la vista cuando cambie el esquema",
+      "texto": "Si renombras una propiedad en las cabeceras, actualiza el filtro de la vista, o mostrará menos notas de las que hay."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0343",
+    "CAP-0341",
+    "CAP-0334",
+    "CAP-0336"
+  ],
+  "fuentes": [
+    {
+      "texto": "Obsidian (s. f.). Introduction to Bases. Obsidian Help.",
+      "url": "https://obsidian.md/help/bases",
+      "etiqueta": "Obsidian Help"
+    }
+  ],
+  "libro": "Capítulo 17, página 329."
+}

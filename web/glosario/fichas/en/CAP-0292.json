@@ -1,0 +1,81 @@
+{
+  "id": "CAP-0292",
+  "definicion": "Versioned intent is what is wanted from the system, written in files in the repository and not only in the conversation with the agent. Each code change is checked against that text, and its history is kept together with the code's.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why the conversation is not enough",
+      "parrafos": [
+        "When a new session is opened, the agent remembers only part of what was decided. If the context window (the limited working memory the model can read at once) fills up or different intents get mixed, omissions and contradictions increase. Saving what was agreed in a versioned specification, outside the chat, and checking each change against it makes the specification govern the change: any relevant behaviour has to correspond to an agreed requirement and pass repeatable checks before it is accepted."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Where what is wanted can live",
+      "columnas": [
+        "Place",
+        "What it holds",
+        "What it lacks"
+      ],
+      "filas": [
+        [
+          "The conversation",
+          "The prompts and answers of one session",
+          "The agent remembers only part of it when it opens another"
+        ],
+        [
+          "The existing code",
+          "What happens today",
+          "It is not necessarily what was meant to be agreed"
+        ],
+        [
+          "A task list",
+          "What has to be done",
+          "It does not say how to check that it has been done well"
+        ],
+        [
+          "The versioned specification",
+          "What was agreed, with its history in Git",
+          "It has to be ratified: until a proposal is ratified, the previous version stays in force"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "From tripling to doubling the balls",
+      "parrafos": [
+        "The person designing the game asks for the special brick to stop tripling the balls and to double them instead, because they want the number to grow more slowly. The limit of 200 stays. The prompt is recorded with its origin, the agent proposes that “double” should mean twice the active balls without going over 200, and the person responsible ratifies it. Requirement FR-001 changes version:"
+      ],
+      "codigo": "FR-001 before:  WHEN a multiplier brick is destroyed,\n                THE SYSTEM SHALL leave min(==3== × n, 200) balls active.\nFR-001 after:   WHEN a multiplier brick is destroyed,\n                THE SYSTEM SHALL leave min(==2== × n, 200) balls active.",
+      "despues": [
+        "CI, which runs the tests on every change, checks that 2 balls become 4 and that 199 become 200. Because the specification, the tests and the code are files in the same repository, Git keeps which version of FR-001 was in force when the change was merged and which one the tests were run against. Months later, someone can work out why the game doubles the balls without depending on what was left in a conversation."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Record each prompt with its origin before proposing anything",
+      "texto": "When a prompt, an incident or a complaint arrives, write down who makes it, in what words, where it comes from and what problem it aims to solve. The skill does this as a step before any proposal.",
+      "pieza": "S-registrar-intencion"
+    },
+    {
+      "titulo": "Frame each change as a modification of the specification in force",
+      "texto": "Instead of rewriting it whole, the change says what it adds, what it modifies and what it removes, and why. That way it is clear what changed between one version and another.",
+      "pieza": "P-027"
+    },
+    {
+      "titulo": "Update the specification in the same change as the code",
+      "texto": "If the change modifies a specified behaviour, ask the agent to cite the change you have already ratified or to propose the new wording, and for everything to travel in the same delivery. If nothing that was agreed changes, it should explain why. This is a request to the agent; it does not stop someone forgetting it unless integration checks for it.",
+      "pieza": "P-060"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0300",
+    "CAP-0293",
+    "CAP-0305",
+    "CAP-0303"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 1, page 23 (Spanish edition).",
+  "huella": "25a558c4f6e2b21d"
+}

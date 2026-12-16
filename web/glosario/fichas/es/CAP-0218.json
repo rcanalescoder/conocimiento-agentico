@@ -1,0 +1,78 @@
+{
+  "id": "CAP-0218",
+  "definicion": "Claude Code es el programa que rodea al modelo Claude para que trabaje como agente: le da herramientas para leer y editar ficheros o ejecutar órdenes, le prepara el contexto y controla la ejecución. Cada proyecto lo adapta con instrucciones, skills, hooks, subagentes y servidores MCP.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Modelo, programa y configuración del proyecto",
+      "parrafos": [
+        "Conviene separar tres cosas que suelen confundirse. Claude es el modelo, el que razona y propone. Claude Code es el runtime, que aplica los permisos antes de cada acción, compacta la conversación cuando crece y lanza subagentes. Y lo que cada proyecto añade, el CLAUDE.md, las skills, los hooks y los servidores MCP, es configuración suya y no del programa.",
+        "Esa distinción importa al leer un nombre con barra, como `/plan` o `/run`, porque no indica por sí solo de dónde viene: puede ser una orden nativa, una skill incluida o instalable, un fichero del proyecto o un plugin. Cada tipo tiene su propio límite, como muestra la tabla siguiente."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Cuatro orígenes frecuentes de un mecanismo",
+      "columnas": [
+        "Origen",
+        "Ejemplo",
+        "Qué conviene recordar"
+      ],
+      "filas": [
+        [
+          "Orden nativa",
+          "`/permissions`, `/plan`, `/usage`",
+          "Es válida para esa versión y ese equipo."
+        ],
+        [
+          "Skill incluida o instalable",
+          "`/run`, `/verify`",
+          "Orienta al modelo, no garantiza el resultado."
+        ],
+        [
+          "Configuración del proyecto",
+          "CLAUDE.md, `.claude/rules/`",
+          "Una regla orienta; no impide nada por sí sola."
+        ],
+        [
+          "Plugin",
+          "Paquete con comandos, skills, agentes, hooks o MCP",
+          "Fijar la versión y revisar cada componente: no concede autoridad."
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El orden de las peticiones importa",
+      "parrafos": [
+        "En el juego de los ladrillos, un proyecto preparado solo con la configuración de Claude Code resolvió todo el recorrido de la multibola, sin ninguna herramienta añadida. Cuando se lanzó la condición de cierre con `/goal` antes de las etapas, el agente implementó la multibola, el README y un script de navegador en un solo turno de más de nueve minutos y se saltó las revisiones intermedias.",
+        "Lanzada al final, con el trabajo hecho por etapas, esa misma condición sirvió para comprobar que no faltaba nada. El mecanismo era el mismo, y lo que cambió fue cuándo se pidió."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Descubre qué instrucciones llegan realmente a la sesión",
+      "texto": "Claude Code puede cargar instrucciones de carpetas superiores y de ficheros del usuario o de la organización. Pide que liste cuáles hay, de dónde vienen y cuáles chocan con las del repositorio, sin modificar ninguna.",
+      "pieza": "P-082"
+    },
+    {
+      "titulo": "Escribe el contexto del proyecto para que se pueda reconstruir",
+      "texto": "Deja en un fichero breve qué es el producto, dónde están el código, las pruebas y la especificación, y qué reglas rigen. Las decisiones que deben sobrevivir van al repositorio y no solo a la conversación.",
+      "pieza": "P-018"
+    },
+    {
+      "titulo": "Anota con qué versión y modelo se obtuvo cada resultado",
+      "texto": "El runtime cambia aunque el modelo siga igual. Guardar la versión ayuda a investigar si ese cambio pudo influir en un empeoramiento.",
+      "pieza": "P-095"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0213",
+    "CAP-0217",
+    "CAP-0190",
+    "CAP-0220"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10, página 220."
+}

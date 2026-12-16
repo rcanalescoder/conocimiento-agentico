@@ -1,0 +1,65 @@
+{
+  "id": "CAP-0268",
+  "definicion": "Un subagente auxiliar es un ayudante en el que delega la sesión principal de Claude Code. Se describe en un pequeño fichero del proyecto que indica qué modelo usa y qué herramientas puede tocar, trabaja con su propio contexto y devuelve un resumen a la sesión principal.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué aporta y qué cuesta",
+      "parrafos": [
+        "Un subagente lee en su propio contexto todo lo que haga falta y le devuelve a la sesión principal una respuesta corta, de modo que esta no carga con el material leído. Como su fichero fija el modelo y las herramientas, se puede dar a una tarea de lectura un modelo barato y quitarle el permiso para editar, mientras la sesión principal, con un modelo más capaz, decide y escribe los cambios. Las reglas de permisos del proyecto indican además si el agente puede lanzar subagentes y qué órdenes no puede ejecutar ninguno.",
+        "Delegar no sale gratis. Cada subagente devuelve un resumen que pierde detalle y añade su propio bucle de llamadas al modelo, con más latencia. Anthropic publicó una guía para quienes construyen agentes en la que recomienda reservarlos para tres situaciones: cuando el contexto del agente principal crece tanto que su rendimiento empeora de forma medible, cuando hay tareas independientes que pueden ir en paralelo con un contexto limpio, y cuando un solo agente no acierta al elegir herramientas o recibe instrucciones que chocan entre sí."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Revisar comisiones en un banco",
+      "parrafos": [
+        "En un banco, el equipo de comisiones tiene que revisar cómo se aplica la tarifa de las transferencias urgentes. Antes de tocar nada hay que saber qué ocurre con las reclamaciones reales, lo que supone leer miles de líneas de registros y los movimientos anonimizados del último trimestre. Ese trabajo encaja en un subagente: lee todo ese material en su propio contexto y devuelve una lista corta con los casos en que la comisión cobrada no coincide con la tarifa pactada. La sesión principal decide el cambio sin haber cargado una sola línea de los registros.",
+        "Si el cambio obligara a revisar comisiones en cuentas, transferencias y tarjetas, y cada área tuviera su propio módulo y sus pruebas, tres subagentes podrían revisar un área cada uno. No compensaría, en cambio, repartir por temas un trabajo que comparte datos: uno para la comisión y otro para el límite diario de la misma orden tendrían que pasarse información sobre el mismo movimiento, y cada traspaso perdería algo."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Cuando el subagente falla",
+      "parrafos": [
+        "Si el subagente barato devuelve algo que no sirve, hace falta una regla que diga cuándo se repite el trabajo con un modelo más capaz y quién lo autoriza. Puede quedar en la política del proyecto, junto a la lista de modelos permitidos."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide que justifique cada subagente",
+      "texto": "Antes de lanzar uno, que el agente te diga para qué lo necesita, con qué herramientas y si podría hacerlo en la misma sesión gastando menos. La petición limita a dos los simultáneos y obliga a que los que solo exploran no editen, pero esas condiciones solo son una instrucción, no un bloqueo.",
+      "pieza": "P-085"
+    },
+    {
+      "titulo": "Mide si compensa antes de dejarlo fijo",
+      "texto": "Ejecuta de cinco a diez tareas reales con el subagente y sin él, dos veces cada una, y compara resultado, tiempo y consumo. La petición pide una tabla y que se señalen las tareas que cambian de resultado.",
+      "pieza": "P-086"
+    },
+    {
+      "titulo": "Asigna el modelo según la tarea",
+      "texto": "Pide que se planifique y decida con el modelo de la sesión, que las tareas mecánicas se deleguen en el más barato que sirva y que el plan diga qué modelo se usará en cada parte.",
+      "pieza": "P-084"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0194",
+    "CAP-0200",
+    "CAP-0218",
+    "CAP-0192"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic. (s. f.-f). *Create custom subagents*.",
+      "url": "https://code.claude.com/docs/en/sub-agents",
+      "etiqueta": "code.claude.com"
+    },
+    {
+      "texto": "Anthropic. (2026c, 22 de octubre). *Building agents: When to fold subagents into your main agent loop*. Claude.",
+      "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "etiqueta": "claude.com"
+    }
+  ],
+  "libro": "Capítulo 10, página 227."
+}

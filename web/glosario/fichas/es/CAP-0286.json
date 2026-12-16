@@ -1,0 +1,87 @@
+{
+  "id": "CAP-0286",
+  "definicion": "El entorno del agente es el software y la configuración que organizan su trabajo: las herramientas que puede usar, el estado que se conserva entre pasos, los permisos y las comprobaciones del resultado. Diseñarlo y mejorarlo se llama *harness engineering*.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Lo que rodea al modelo",
+      "parrafos": [
+        "Cuando se le pide a un agente que corrija un fallo, lo que ocurre depende de más cosas que del modelo de lenguaje. El modelo propone pasos, las herramientas devuelven información sobre lo que pasa al ejecutarlos y el entorno mantiene ese intercambio: aplica los límites configurados y decide si el agente continúa, se detiene o pide una decisión a una persona.",
+        "Con Claude como ejemplo, Claude es el modelo y Claude Code es el programa que lo rodea. Este le da herramientas para leer y editar ficheros o ejecutar órdenes, le prepara el contexto y controla la ejecución. Cada proyecto adapta ese programa a su forma de trabajar con un fichero de instrucciones (CLAUDE.md), skills (procedimientos reutilizables), hooks (órdenes que se ejecutan al producirse un evento, como terminar una edición), subagentes y servidores MCP."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Corregir el rebote de la bola",
+      "parrafos": [
+        "En el juego de romper ladrillos, alguien pide corregir el rebote de la bola. Para hacerlo, el agente necesita encontrar la versión ratificada de la regla en la especificación, leer el código que la implementa, modificarlo en un lugar permitido, observar el resultado de las pruebas y dejar anotado lo que falta por si la sesión se interrumpe.",
+        "Cada uno de esos pasos depende de una parte del entorno: las instrucciones y las herramientas de lectura permiten llegar a la regla, los permisos fijan dónde se puede escribir, la ejecución de las pruebas devuelve la observación y un fichero del repositorio conserva el estado. En el Arkanoid, el lugar permitido puede ser el código del juego, con las pruebas ya ratificadas y la configuración de despliegue fuera de su alcance.",
+        "Si el entorno aplica esos límites, el cambio llega a revisión acotado y con rastro de lo que se hizo. Si todo depende de que el agente recuerde una instrucción, un olvido puede acabar en un cambio fuera de lugar."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Lo que el programa no guarda por ti",
+      "parrafos": [
+        "Claude Code resume la conversación al compactarla, permite retomar una sesión anterior y guarda puntos de control para deshacer ediciones de ficheros (quedan fuera los archivos modificados solo mediante órdenes de terminal). Nada de eso sustituye al repositorio: el resumen deja cosas fuera y los puntos de control están ligados a la sesión. Por eso conviene guardar en ficheros del proyecto qué está decidido, por dónde hay que seguir y qué orden ejecutar para saber si lo hecho funciona."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "El nombre. *Harness* se usaba ya para un entorno de pruebas (SQLite documenta así su *Test Harness*). Para agentes hay usos documentados de Anthropic a finales de 2025, de Mitchell Hashimoto a principios de 2026 y de OpenAI poco después, pero no se sabe quién lo empleó primero."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Fija qué no puede tocar el agente sin tu permiso",
+      "texto": "Decide qué puede editar por su cuenta (el código del juego, por ejemplo) y qué exige tu visto bueno (pruebas ratificadas, configuración de despliegue). La petición se lo pide al agente; para que se cumpla aunque olvide la instrucción hay que declarar además los permisos en la configuración del proyecto.",
+      "pieza": "P-037"
+    },
+    {
+      "titulo": "Deja el estado fuera de la conversación",
+      "texto": "Pide que, al empezar, el agente lea el estado y la tarea activa y que, si tiene que parar, escriba qué se decidió y qué queda. Para que lo actualice siempre, sin esperar a que se lo pidas, añade esa regla a CLAUDE.md.",
+      "pieza": "P-019"
+    },
+    {
+      "titulo": "Comprueba qué instrucciones recibe de verdad",
+      "texto": "Pide un listado de los ficheros de instrucciones que se aplican a la carpeta de trabajo, incluidos los de carpetas superiores y los de tu usuario, y señala los que chocan con los del repositorio. No modifica nada, así que puedes hacerlo hoy.",
+      "pieza": "P-082"
+    },
+    {
+      "titulo": "Anota con qué entorno se hizo cada tarea",
+      "texto": "Al cerrar una tarea, apunta en el fichero de relevo la versión de la herramienta, el modelo, los subagentes lanzados y los intentos hasta tener las pruebas en verde. Sirve para comparar entornos cuando un resultado cambia sin que sepas por qué.",
+      "pieza": "P-095"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0290",
+    "CAP-0284",
+    "CAP-0282",
+    "CAP-0278"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic. (2025, 26 de noviembre). *Effective harnesses for long-running agents*.",
+      "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+      "etiqueta": "anthropic.com"
+    },
+    {
+      "texto": "Böckeler, B. (2026, 2 de abril). *Harness engineering for coding agent users*. martinfowler.com.",
+      "url": "https://martinfowler.com/articles/harness-engineering.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Hashimoto, M. (2026, 5 de febrero). *My AI adoption journey*.",
+      "url": "https://mitchellh.com/writing/my-ai-adoption-journey",
+      "etiqueta": "mitchellh.com"
+    },
+    {
+      "texto": "Lopopolo, R. (2026, 11 de febrero). *Harness engineering: Leveraging Codex in an agent-first world*. OpenAI.",
+      "url": "https://openai.com/index/harness-engineering/",
+      "etiqueta": "openai.com"
+    }
+  ],
+  "libro": "Capítulo 10, páginas 216 y 217."
+}

@@ -1,0 +1,93 @@
+{
+  "id": "CAP-0300",
+  "definicion": "Specifying means writing down, in an orderly and versioned way, what a system or part of it must meet (its behaviour, how it communicates with other pieces, its constraints and the quality required) so that it can be checked whether it is met.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What a specification brings together",
+      "parrafos": [
+        "The IEEE software engineering glossary describes it as a document that sets out, completely, precisely and verifiably, the requirements, design, behaviour or other characteristics of a system or component and, often, the procedures for determining whether they have been met. For each rule it is worth explaining when it applies, what must happen and which exceptions matter. Then all of them are reviewed together to see how they fit.",
+        "In specification-driven development, the intent is written in a versioned specification, outside the chat, and each code change is checked against it. Until a proposal is ratified, the previous version remains in force, even if the proposal already serves to guide the work."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "What it is often confused with",
+      "columnas": [
+        "",
+        "What it offers",
+        "What it lacks"
+      ],
+      "filas": [
+        [
+          "A vague prompt (“make the cash machine work well”)",
+          "A general direction",
+          "It leaves many decisions open"
+        ],
+        [
+          "The existing code",
+          "It shows what happens today",
+          "It is not necessarily what was meant to be agreed"
+        ],
+        [
+          "A task list",
+          "It says what has to be done",
+          "It does not say how to check that it has been done well"
+        ],
+        [
+          "A specification",
+          "Rules with their condition, their checkable result and their exceptions, reviewed as a whole",
+          "It has to be maintained and its changes ratified"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A cash machine rule",
+      "parrafos": [
+        "For a cash machine, the rule can be written like this:"
+      ],
+      "codigo": "If the amount requested exceeds the available balance, no money will be dispensed and the current balance will be shown.",
+      "despues": [
+        "With this rule you can already start building and checking: you set up an account with 50 euros, request 100 and see what happens. The borderline case also needs testing, requesting 50 with 50 in the account, where the machine must dispense the money. The specification brings this rule together with the others the machine needs so that you can review how they fit with one another, and that joint review is what distinguishes it from an isolated sentence."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Replace unmeasured words with figures",
+      "texto": "If a requirement says fast or adequate, ask the agent to propose a figure and decide yourself whether it will do. If a value changes the behaviour, such as a maximum or a limit, give it a name and a place in the specification instead of leaving it loose in the code.",
+      "pieza": "P-025"
+    },
+    {
+      "titulo": "Separate what was agreed from implementation details",
+      "texto": "The specification describes behaviour and accepted constraints. Take accidental details to the code or to a decision record, and keep a technology only if it is part of the agreement or of an external contract.",
+      "pieza": "P-049"
+    },
+    {
+      "titulo": "Frame each change as a modification of the one in force",
+      "texto": "Instead of rewriting it whole, note what each change adds, modifies and removes, and why. That way you can see which part of the agreement is touched, and the version in force only changes when you ratify it. The prompt also saves the date and your words.",
+      "pieza": "P-027"
+    },
+    {
+      "titulo": "If you already have code, start from what it does today",
+      "texto": "Ask for a specification proposal with the current observable behaviour, separating what has been checked from what has been inferred. It is a draft that you review, not an agreement.",
+      "pieza": "P-001"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0302",
+    "CAP-0003",
+    "CAP-0305",
+    "CAP-0282"
+  ],
+  "fuentes": [
+    {
+      "texto": "IEEE. (1990). *IEEE standard glossary of software engineering terminology* (IEEE Std 610.12-1990).",
+      "url": "https://doi.org/10.1109/IEEESTD.1990.101064",
+      "etiqueta": "IEEE Std 610.12-1990"
+    }
+  ],
+  "libro": "Chapter 1, page 22; chapter 3, page 53; chapter 5, page 133 (Spanish edition).",
+  "huella": "6cfaddfecf6b178a"
+}

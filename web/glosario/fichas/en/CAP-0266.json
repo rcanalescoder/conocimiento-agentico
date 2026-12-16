@@ -1,0 +1,71 @@
+{
+  "id": "CAP-0266",
+  "definicion": "StrictDoc, Doorstop and Sphinx-Needs are three tools that keep requirements as project files, each with its own identity and its relationships to other elements. This practice is called requirements-as-code: requirements that the team can version, review and process.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Three ways of storing the same kind of information",
+      "parrafos": [
+        "A requirement note that contains only text reads well, but it is hard to know where it comes from, what decision backs it, which tests check it or whether it is still valid. These tools add that minimum data, an identifier and the links to other elements, and let you query the relationships without depending on remembering names or file locations.",
+        "Each one solves it in its own way. StrictDoc uses its own syntax, called SDoc, and documents an experimental Markdown input. Doorstop creates requirements in YAML by default and supports Markdown with a YAML header. Sphinx-Needs lets you describe and relate elements inside the documentation generated with Sphinx. They use their own formats and environments."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A requirement linked to its decision and its test",
+      "parrafos": [
+        "In the brick-breaking game, requirement FR-001 says that when an x3 brick is broken the balls triple. Its record carries an identifier and links to the decision that set the maximum of 200 balls and to the case that must check it.",
+        "A view gathers those links, and a reviewer can go from the rule to its decision and its test, or see which requirements have no test yet. That query is what the three tools illustrate, and it can be achieved with Markdown files and a YAML header without installing any of them."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "The tool does not ratify",
+      "parrafos": [
+        "Having the requirements in linked files does not say who has accepted them. The authority of each requirement depends on who has accepted that version, and to merge a change you need to know which revision was ratified, who can change it and what evidence corresponds to the commit you intend to merge."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for requirements with measurable, named values",
+      "texto": "If a word without a measure appears, such as fast or adequate, the agent should propose a figure. And if a value changes the behaviour, such as a maximum, it should have a name and a place in the specification and not be left loose in the code. That is what makes a requirement with an identity useful.",
+      "pieza": "P-025"
+    },
+    {
+      "titulo": "Keep a record of who approved each document",
+      "texto": "Ask for a note of who approved each requirements document, the date and the commit, and to be warned if it is modified afterwards. The prompt is written for the documents requirements.md, design.md and tasks.md, so you will have to adapt it to your project's files.",
+      "pieza": "P-114"
+    },
+    {
+      "titulo": "Change the specification and the code in the same candidate",
+      "texto": "If the agent changes a specified behaviour, it must update or cite the ratified change in the same candidate. When the change is a refactoring, the agent must justify why the specification does not need editing. The prompt only works if someone reviews that justification.",
+      "pieza": "P-060"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0013",
+    "CAP-0262",
+    "CAP-0325",
+    "CAP-0302"
+  ],
+  "fuentes": [
+    {
+      "texto": "Doorstop. (n.d.). *Item reference*.",
+      "url": "https://doorstop.readthedocs.io/en/latest/reference/item.html",
+      "etiqueta": "doorstop.readthedocs.io"
+    },
+    {
+      "texto": "Sphinx-Needs. (n.d.). *Sphinx-Needs documentation*.",
+      "url": "https://sphinx-needs.readthedocs.io/en/latest/",
+      "etiqueta": "sphinx-needs.readthedocs.io"
+    },
+    {
+      "texto": "StrictDoc. (n.d.). *StrictDoc user guide*.",
+      "url": "https://strictdoc.readthedocs.io/en/stable/stable/docs/strictdoc_01_user_guide.sdoc.html",
+      "etiqueta": "strictdoc.readthedocs.io"
+    }
+  ],
+  "libro": "Chapter 17, page 324 (Spanish edition).",
+  "huella": "7d50709070baceb8"
+}

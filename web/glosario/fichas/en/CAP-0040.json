@@ -1,0 +1,85 @@
+{
+  "id": "CAP-0040",
+  "definicion": "To compare two games, the version of the rules and of the code, the initial state, the recorded inputs, the random number generator with its seed and the simulation conditions that affect the result must all match. The seed alone is not enough.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What has to be fixed",
+      "parrafos": [
+        "A test that gives a different result each time it is run is no use as a comparison: you cannot tell whether the program changed or the randomness did. To avoid this, all the conditions that can influence the result are fixed, and whoever reads a rule such as “same final score” must know under which conditions it is promised.",
+        "In the brick game some parts depend on chance, such as the direction in which the ball leaves. With the same generator and the same configuration, a fixed seed makes it possible to reproduce its sequence of numbers. If the player's key presses are also recorded, the game can be replayed with nobody at the keyboard and its final score compared."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Conditions for comparing games",
+      "columnas": [
+        "Condition",
+        "What is fixed in the game"
+      ],
+      "filas": [
+        [
+          "Version",
+          "The rules and the code with which the game is run"
+        ],
+        [
+          "Initial state",
+          "Layout of bricks, balls and lives at the start"
+        ],
+        [
+          "Inputs",
+          "The player's key presses, recorded"
+        ],
+        [
+          "Generator and seed",
+          "The random number generator and the value it starts from"
+        ],
+        [
+          "Simulation",
+          "Whatever influences the result, such as the order in which simultaneous impacts are resolved"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A rule with its conditions",
+      "parrafos": [
+        "Rule FR-004 says that, with the same seed, the same inputs and the same version, the final score must be reproducible. Even so, two games with the same seed can give different scores if the initial state changes or the order in which two simultaneous impacts are processed changes.",
+        "That is why the team decides that order and writes it down: impacts are ordered by the brick's coordinates and by the ball's identifier, and the decision is kept in a record (ADR-003) with the alternatives that were discarded. It remains to be clarified, when preparing the test, whether a fall and a destruction that coincide are resolved before or after counting the balls; the rule's formula does not settle it."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "A limit with agents",
+      "parrafos": [
+        "Fixing versions, dependencies, configuration and seeds helps to rebuild the environment, but it does not guarantee that an agent will write the same code twice for the same prompt. What is compared between attempts is the verdict of the checks, not the text of the code."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Fix versions, environment and seeds",
+      "texto": "Ask for the dependencies, the test environment and every random seed to be fixed, and for any test that gives different results on the same commit to be marked as flaky instead of being rerun until it comes out green.",
+      "pieza": "P-075"
+    },
+    {
+      "titulo": "Record today's behaviour before changing anything",
+      "texto": "Before touching a module without tests, ask for characterisation tests with repeatable inputs that save the current output. The prompt says to mark them as a description of behaviour, not to change the code and to note as questions any outputs that look like defects.",
+      "pieza": "P-002"
+    },
+    {
+      "titulo": "Note down the environment each task worked in",
+      "texto": "At the close of each task, have the agent record the Claude Code version, the model, the subagents launched and the attempts it took to get the tests green. Without that record, you cannot tell under which conditions a result was obtained.",
+      "pieza": "P-095"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0067",
+    "CAP-0073",
+    "CAP-0063",
+    "CAP-0128"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 2, pages 41 and 47; chapter 4, page 88; chapter 7, page 178; appendix C, page 461 (Spanish edition).",
+  "huella": "ae60964e88dfb36b"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0272",
+  "definicion": "Dafny is a programming language with a built-in verifier. Next to a function you write what it assumes (requires) and what it promises on finishing (ensures), and the verifier checks that the code keeps those promises for every admitted input, not just for a few values.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What sets a verifier apart from a test",
+      "parrafos": [
+        "A test runs the code with specific inputs and looks at the result. A verifier reasons about the code as written and the declared conditions: if verification succeeds, it is proven that the code meets them for all permitted inputs. Sometimes it needs additional annotations, and the result is only as good as the promises written: an incomplete contract can be verified and still be insufficient.",
+        "Writing these descriptions has historically taken a lot of time and specialist knowledge, which is why they have been used mainly where a failure is especially serious. Now you can ask the agent to propose the clauses from the rule in natural language and let Dafny check the code."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The cap of 200 balls",
+      "parrafos": [
+        "The multiball rule says that the balls triple without going past 200. The contract of the function that calculates it requires n to be between 0 and 200 and promises four things: never more than 200 balls, never fewer than there were, exactly triple up to 66 and exactly 200 from 67 onwards. The symbol ==> reads “implies”: if what is on the left occurs, what is on the right must hold.",
+        "If someone removes the cap and leaves only r := 3 * n, Dafny rejects the code and points to the condition that no longer holds. If, on the other hand, the last clause is removed, a function that triples up to 66 and returns n for the other values meets the remaining three promises and the verifier accepts it, even though the rule requires 200. The contract left a gap, and only by adding the missing clause does that code stop passing."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "For a few functions",
+      "parrafos": [
+        "The procedure suits the few functions in the project that cannot fail, such as a cap or a calculation with limits whose rule is already ratified. The contract is protected like the ratified tests, so that the agent that implements cannot edit it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the contract and a wrong implementation for each promise",
+      "texto": "The agent should write preconditions and postconditions for the function that cannot fail, look for an incorrect implementation that satisfies them and not weaken a clause to make the code pass. If the contract accepts that implementation, a clause is missing.",
+      "pieza": "P-030"
+    },
+    {
+      "titulo": "Complement the contract with properties",
+      "texto": "Ask an agent other than the one that implemented to read the requirements without opening the code and look for inputs that could break them, especially at the boundary values. The prompt asks it to write those ideas as property-based tests, cite the corresponding requirement and fix the seed. If it finds a counterexample, it must show it to you without touching the code.",
+      "pieza": "P-013"
+    },
+    {
+      "titulo": "Review the contract yourself before verifying",
+      "texto": "Read the clauses against the rule written in natural language. The verifier faithfully checks what we give it, even if it does not demand everything we wanted, and only someone who knows the rule can make that comparison."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0043",
+    "CAP-0320",
+    "CAP-0031",
+    "CAP-0267"
+  ],
+  "fuentes": [
+    {
+      "texto": "Leino, K. R. M. (2010). *Dafny: An automatic program verifier for functional correctness*. In LPAR-16 (pp. 348–370). Springer.",
+      "url": "https://doi.org/10.1007/978-3-642-17511-4_20",
+      "etiqueta": "Springer"
+    }
+  ],
+  "libro": "Chapter 4, pages 109 and 111 (Spanish edition).",
+  "huella": "03eac5b13a8a9f0c"
+}

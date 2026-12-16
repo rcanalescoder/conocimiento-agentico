@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0150",
+  "definicion": "Claude Code's /goal command sets a closing condition and lets the agent keep working until it is met. It is best kept for the end, to check that nothing is missing, and not launched before the stages you want to review one by one.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it does and what it looks at",
+      "parrafos": [
+        "With /goal you write a condition, for example “finish when the tests pass and the game opens in the browser”, and the agent iterates until a verifier judges that it is met or until it finds a reason to stop. That verifier is a model that only reads the conversation: it does not run anything or open files. That is why each criterion in the condition has to correspond to a command whose output is written in the conversation, such as the result of the tests. The agent's sentence “I have finished” does not count as proof.",
+        "It is also worth distinguishing the condition from the project's purpose. The purpose says what the project exists for and serves to decide whether a prompt fits. The goal of /goal is an operational result that can be considered reached."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The same /goal, before and after",
+      "parrafos": [
+        "When building a clone of the brick game with Claude Code, the condition was that the game should compile, the linter and the tests should pass, it should open in the browser, the multiball cases should have been observed and the README should be up to date. It was launched first, before starting the stages. The agent implemented the multiball, the README and a browser script in a single turn of a little over nine minutes and skipped all the intermediate reviews that were meant to be done one by one.",
+        "When the work was done in reviewed increments and the condition was left for the end, /goal did its job: check that what was asked for was done, run whatever was missing, leave its output in the conversation and say whether it was met or what was missing."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "A trial, not a guarantee",
+      "parrafos": [
+        "The episode comes from a trial with a specific version of Claude Code. How /goal behaves in another version may differ, so it is worth consulting the official documentation and repeating the check in your project."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Build in stages and leave /goal for the closing",
+      "texto": "Review each increment before moving on to the next. When they are all done, launch /goal with the closing condition for the whole brief."
+    },
+    {
+      "titulo": "Write each criterion as a command",
+      "texto": "If the closing condition does not say which command checks it, ask the agent to propose one before starting and not to consider anything met until its output appears in the conversation.",
+      "pieza": "P-094"
+    },
+    {
+      "titulo": "Go over what was left open",
+      "texto": "Before considering the task finished, ask for the list of open tasks and a point-by-point review of what you asked for: what is done, what is missing and what could not be checked.",
+      "pieza": "P-041"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0251",
+    "CAP-0195",
+    "CAP-0171",
+    "CAP-0143"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic (n.d.). *Keep Claude working toward a goal*.",
+      "url": "https://code.claude.com/docs/en/goal",
+      "etiqueta": "code.claude.com"
+    }
+  ],
+  "libro": "Chapters 3 and 10, pages 51 and 248 (Spanish edition).",
+  "huella": "ccdb52a3e2af9a8e"
+}

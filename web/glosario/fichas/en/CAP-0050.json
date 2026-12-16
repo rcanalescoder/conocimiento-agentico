@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0050",
+  "definicion": "To start protecting a project of your own you do not need to cover all of it. You choose a single rule, the one that has been broken most often, write its test with the boundary values and check that it fails when the value in the code changes.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "A first tooth",
+      "parrafos": [
+        "The ratchet is the mechanism that protects each ratified behaviour, so that a rule only changes through an explicit decision that modifies at the same time the specification and the test that guards it. Setting it up for all the rules at once is a lot of work, and there is a risk of stopping halfway. Starting with a single rule, the one that has been broken most often, gives useful protection from the first day and a model for the next ones.",
+        "The test that guards a ratified rule is called a tooth here. The boundary values are those right at the limit of the rule, on one side and the other, because that is where a badly written comparison changes the result."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The overlapping bookings rule",
+      "parrafos": [
+        "In a room booking application, the rule that has been broken most often is that a room that is already occupied that night cannot be booked. That one is chosen. Its boundary values are a booking that starts on the same day another one ends, which must be accepted, and one that starts the night before the checkout, which must be rejected. A test is written for each, with the results taken from the ratified rule.",
+        "The rule is noted in an inventory that says which requirement it protects, with which test, which value it expects and who answers for it. Before accepting it, you check that the test bites: in a separate copy, only the comparison that controls the rule is changed (for example, letting a booking start a day before the checkout) and the test is run. The boundary test must fail, and fail because of that rule and not because of an error of another kind. Then the change is undone and you check that it has not reached the branch."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "An inventory does not prove anything on its own",
+      "parrafos": [
+        "The inventory says which test guards each rule, but it does not prove that the test expresses its meaning. That correspondence still needs a person's review."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Record the first rule with its test",
+      "texto": "Ask the agent to maintain the inventory of ratified rules with each one's test and to check that it fails when the rule is broken. If the revision has changed since its approval, it must stop and ask for a new ratification. The person responsible must also approve the new entry in the inventory.",
+      "pieza": "S-diente"
+    },
+    {
+      "titulo": "Make the test bite before accepting it",
+      "texto": "Before accepting a new test, ask for the value it guards to be changed by hand, the test run, a check that it fails and the change undone.",
+      "pieza": "P-071"
+    },
+    {
+      "titulo": "Protect the approved test",
+      "texto": "The prompt tells the agent to stop and ask you before touching a ratified test. To control how changes get in, you also need branch protection and mandatory checks on those changes.",
+      "pieza": "P-105"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0079",
+    "CAP-0315",
+    "CAP-0028",
+    "CAP-0026"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 8, page 192 (Spanish edition).",
+  "huella": "43d743fa34831d8c"
+}

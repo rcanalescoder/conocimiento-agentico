@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0158",
+  "definicion": "Regla que se da al agente para dos situaciones al aclarar un requisito: si dos áreas lo interpretan de forma distinta, se detiene y pide que alguien con autoridad decida antes de seguir, aunque haya orden de terminar; y si falta información, no la inventa para que el documento parezca completo.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Dos tentaciones que evita",
+      "parrafos": [
+        "Cuando una especificación contiene una laguna o dos personas la entienden distinto, un agente con prisa tiende a tomar la salida más rápida: elegir una de las lecturas, o escribir lo que le parece razonable en el hueco. El documento queda completo y coherente, y la decisión sigue sin tomarla quien debía. El error aparece más tarde, en el código, y con una apariencia de acuerdo que nadie dio.",
+        "La regla cambia eso en dos puntos. Ante el desacuerdo, el agente se detiene y exige un dueño de la decisión, es decir, una persona o un área que responda de esa regla. Y ante una laguna, no la rellena: la deja marcada con la pregunta concreta. Se mantiene incluso cuando hay una orden de terminar, porque terminar con un hueco inventado no es terminar."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El límite diario y la transferencia programada",
+      "parrafos": [
+        "En una aplicación bancaria se pide un límite diario para las transferencias. Al revisarla, el agente encuentra dos lecturas. El área de operaciones entiende que una transferencia programada cuenta el día en que se ejecuta. El área de riesgos entiende que cuenta el día en que se programa. La petición no lo resuelve y la fecha de entrega aprieta.",
+        "El agente no elige ninguna. Anota ambas lecturas con quién las defiende, deja el requisito marcado como pendiente de aclaración, pregunta quién puede decidirlo y no sigue con lo que dependa de esa decisión. Cuando el responsable contesta, la respuesta queda escrita junto al requisito. Una respuesta anotada todavía no es un requisito ratificado: eso ocurre cuando la persona que corresponde lo aprueba."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Es una instrucción",
+      "parrafos": [
+        "El agente puede no seguirla, sobre todo en una sesión larga. Lo que importa de verdad (que una regla no pase a ratificada sin una persona) se comprueba con un control del repositorio, como una revisión obligatoria."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Usa una skill que aclare antes de planificar",
+      "texto": "La skill de aclarar lista las decisiones que la especificación no resuelve, pregunta de una en una y espera tu respuesta antes de seguir. Si dos fuentes discrepan, registra las dos y lleva la decisión a quien corresponda. También anota las respuestas y deja marcadas las preguntas abiertas; no elige ninguna alternativa ni escribe código.",
+      "pieza": "S-aclarar"
+    },
+    {
+      "titulo": "Escribe las respuestas en la especificación",
+      "texto": "Pide que las respuestas no se queden en el chat: que se anoten como decisiones en la especificación y que se copie cada pregunta con su respuesta en la nota del cambio.",
+      "pieza": "P-050"
+    },
+    {
+      "titulo": "Nombra al dueño de cada regla",
+      "texto": "Apunta quién responde de cada regla de negocio, para que el agente sepa a quién llevar un desacuerdo. Sin ese nombre, la pregunta acaba en la persona que esté escribiendo en el chat."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0002",
+    "CAP-0009",
+    "CAP-0084",
+    "CAP-0136"
+  ],
+  "fuentes": [],
+  "libro": "Apéndice A, página 390."
+}

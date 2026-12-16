@@ -1,0 +1,63 @@
+{
+  "id": "CAP-0164",
+  "definicion": "It consists of noting down, next to each rule in the agent's context file, the failure that prompted it. That way, whoever tidies the file months later knows whether that problem is still alive or whether the rule can be deleted.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why these files grow",
+      "parrafos": [
+        "What is learned from each correction usually ends up as one more rule in the context file, the CLAUDE.md or AGENTS.md that the agent reads at the start. A study followed 247,694 instructions in the files of 1,867 repositories and observed that they grow to more than triple over their lifetime and stop growing only when someone rewrites them entirely. The oldest rules are the ones least often deleted, because the team no longer remembers why they are there.",
+        "A long file has a cost: it is loaded in every session, takes up context and, according to other studies, may contribute little or harm some tasks. Noting the reason for each rule can help to review old instructions when it is no longer remembered why they were added. In an experiment with prepared files, in which it was known in advance which rules were surplus, noting next to each rule the failure that prompted it eliminated 99.3% of the surplus growth."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A rule with its reason",
+      "parrafos": [
+        "In the brick-breaking game, the file has a rule that says “do not update the position of the balls outside the main loop”. Written like that, in a year nobody will know whether it is still needed. With the failure beside it, it looks different:"
+      ],
+      "codigo": "- Do not update the position of the balls outside the main loop.\n  ==Reason: the ball moved at double speed on 120 Hz screens.==",
+      "despues": [
+        "Whoever tidies the file can now check whether that problem still exists, for example with a test that reproduces it. If it can no longer happen, they delete the rule. If it is still alive, they keep it knowing why."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "What it does not show",
+      "parrafos": [
+        "The 99.3% figure comes from an experiment with prepared files, not from real projects with doubtful rules. It serves as a sign that the habit is cheap and useful, not as a promise of how much your file will slim down. And a rule that protects something important, such as a ratified norm, is not deleted just because the task keeps passing without it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write the reason when adding the rule",
+      "texto": "Ask for each new rule to carry a clear action, its reason and the conditions that limit it, and for the failure that prompted it to be recorded. Then review those that no longer apply to the project.",
+      "pieza": "P-055"
+    },
+    {
+      "titulo": "Note the findings in a separate place",
+      "texto": "Each defect or unforeseen decision is noted with what it changes in the specification, the code or a rule. On closing, point out what should be a script or a rule instead of being repeated in the conversation.",
+      "pieza": "P-042"
+    },
+    {
+      "titulo": "Review the file on a set date",
+      "texto": "Set aside a moment, for example when closing a batch of work, to go through the rules and see which have a current reason. Those with no reason are put to the team before being deleted."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0165",
+    "CAP-0145",
+    "CAP-0058",
+    "CAP-0197"
+  ],
+  "fuentes": [
+    {
+      "texto": "Chakrabarti, K. (2026). *Why does CLAUDE.md keep growing? Catastrophic remembering in agentic coding* [Preprint].",
+      "url": "https://arxiv.org/abs/2608.11095",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Chapter 9, pages 206 and 210 (Spanish edition).",
+  "huella": "2a175d4e4c6db7eb"
+}

@@ -1,0 +1,87 @@
+{
+  "id": "CAP-0341",
+  "definicion": "With Obsidian it is best to start with what it includes and add a community plugin only when it solves a specific difficulty and is worth the effort of maintaining it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "First, what comes included",
+      "parrafos": [
+        "Obsidian comes with templates, search, links, properties and the Bases view. A community plugin adds capabilities, but it is also third-party code that runs inside the vault and that someone has to maintain. That is why the advice is to add one only when there is a need that justifies it and when you can check that the time it saves exceeds the time spent configuring and reviewing it."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "First choice and extension",
+      "columnas": [
+        "Need",
+        "First choice",
+        "Extension"
+      ],
+      "filas": [
+        [
+          "Repeat the structure of a note",
+          "Built-in templates",
+          "Templater, if you need logic or calculated data"
+        ],
+        [
+          "Gather notes by properties",
+          "Search or Bases",
+          "Dataview, for queries that need its language"
+        ],
+        [
+          "Record repeated captures",
+          "A simple note or template",
+          "QuickAdd, for a recurring sequence"
+        ],
+        [
+          "Use Git from the editor",
+          "The terminal or another interface",
+          "Obsidian Git, a community plugin"
+        ],
+        [
+          "Save something read on the web",
+          "A link and a note of your own",
+          "Web Clipper, the official extension"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A list of pending requirements",
+      "parrafos": [
+        "A team wants to see in a table the requirements that have no test. It tries Bases first, which queries the properties of the notes, and that is enough to find the requirements with no reference to a test recorded. If it later needed a query written in the Dataview language, it would consider that plugin. Before installing it, the team would decide whether to approve it, since every plugin runs code."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Do the first test with what is included",
+      "texto": "Pose a real question from the project and solve it only with notes, search and links. If that works, you need nothing more."
+    },
+    {
+      "titulo": "Approve plugins as a team",
+      "texto": "Agree a list of permitted plugins and review the code before adding a new one. It is the same as you would do with an external dependency.",
+      "pieza": "P-059",
+      "aparte": "The prompt talks about third-party skills and MCP servers; the same review applies to a plugin."
+    },
+    {
+      "titulo": "Consult the official documentation",
+      "texto": "Plugins and their options change. Before depending on one, look at its current documentation and Obsidian’s."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0348",
+    "CAP-0333",
+    "CAP-0246",
+    "CAP-0336"
+  ],
+  "fuentes": [
+    {
+      "texto": "Obsidian (n.d.). Obsidian Help.",
+      "url": "https://obsidian.md/help/",
+      "etiqueta": "Obsidian Help"
+    }
+  ],
+  "libro": "Chapter 17, page 329 (Spanish edition).",
+  "huella": "1fe35db65caf9bd7"
+}

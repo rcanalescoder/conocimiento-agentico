@@ -1,0 +1,84 @@
+{
+  "id": "CAP-0040",
+  "definicion": "Para comparar dos partidas hace falta que coincidan la versión de las reglas y del código, el estado inicial, las entradas registradas, el generador de números aleatorios con su semilla y las condiciones de simulación que afecten al resultado. La semilla sola no basta.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué hay que fijar",
+      "parrafos": [
+        "Una prueba que da un resultado distinto cada vez que se ejecuta no sirve como comparación: no se sabe si cambió el programa o cambió el azar. Para evitarlo se fijan todas las condiciones que pueden influir en el resultado, y quien lee una regla como «misma puntuación final» debe saber bajo qué condiciones se promete.",
+        "En el juego de los ladrillos hay partes que dependen del azar, como la dirección con que sale la bola. Con el mismo generador y la misma configuración, una semilla fija permite reproducir su secuencia de números. Si además se graban las pulsaciones del jugador, la partida se puede repetir sin nadie al teclado y comparar su marcador final."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Condiciones para comparar partidas",
+      "columnas": [
+        "Condición",
+        "Qué se fija en el juego"
+      ],
+      "filas": [
+        [
+          "Versión",
+          "Las reglas y el código con los que se ejecuta la partida"
+        ],
+        [
+          "Estado inicial",
+          "Disposición de ladrillos, bolas y vidas al empezar"
+        ],
+        [
+          "Entradas",
+          "Las pulsaciones del jugador, grabadas"
+        ],
+        [
+          "Generador y semilla",
+          "El generador de números aleatorios y el valor con que arranca"
+        ],
+        [
+          "Simulación",
+          "Lo que influya en el resultado, como el orden en que se resuelven impactos simultáneos"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una regla con sus condiciones",
+      "parrafos": [
+        "La regla FR-004 dice que, con la misma semilla, las mismas entradas y la misma versión, la puntuación final debe ser reproducible. Aun así, dos partidas con la misma semilla pueden dar marcadores distintos si cambia el estado inicial o el orden en que se procesan dos impactos que ocurren a la vez.",
+        "Por eso el equipo decide ese orden y lo anota: los impactos se ordenan por las coordenadas del ladrillo y por el identificador de la bola, y la decisión queda en un registro (ADR-003) con las alternativas descartadas. Queda por aclarar, al preparar la prueba, si una caída y una destrucción que coinciden se resuelven antes o después de contar las bolas; la fórmula de la regla no lo decide."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Un límite con los agentes",
+      "parrafos": [
+        "Fijar versiones, dependencias, configuración y semillas ayuda a reconstruir el entorno, pero no garantiza que un agente escriba dos veces el mismo código ante la misma petición. Lo que se compara entre intentos es el veredicto de las comprobaciones, no el texto del código."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Fija versiones, entorno y semillas",
+      "texto": "Pide que las dependencias, el entorno de pruebas y toda semilla aleatoria queden fijados, y que cualquier prueba que dé resultados distintos sobre el mismo commit se marque como inestable en lugar de repetirse hasta que salga verde.",
+      "pieza": "P-075"
+    },
+    {
+      "titulo": "Graba el comportamiento de hoy antes de cambiar nada",
+      "texto": "Antes de tocar un módulo sin pruebas, pide pruebas de caracterización con entradas repetibles que guarden la salida actual. La petición indica que se marquen como descripción del comportamiento, que no se cambie el código y que se anoten como preguntas las salidas que parezcan defectos.",
+      "pieza": "P-002"
+    },
+    {
+      "titulo": "Deja anotado con qué entorno trabajó cada tarea",
+      "texto": "Al cerrar cada tarea, que el agente registre la versión de Claude Code, el modelo, los subagentes lanzados y los intentos hasta tener las pruebas en verde. Sin ese registro, no se sabe en qué condiciones se obtuvo un resultado.",
+      "pieza": "P-095"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0067",
+    "CAP-0073",
+    "CAP-0063",
+    "CAP-0128"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 2, páginas 41 y 47; capítulo 4, página 88; capítulo 7, página 178; apéndice C, página 461."
+}

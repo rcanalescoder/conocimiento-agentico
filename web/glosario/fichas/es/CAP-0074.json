@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0074",
+  "definicion": "Cuando el proyecto no tiene servidor de integración continua, los mismos scripts de comprobación se ejecutan en el ordenador antes de integrar la rama, y la unión con la rama principal se hace con git merge --no-ff.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Los mismos scripts, en otro sitio",
+      "parrafos": [
+        "Una verja es una comprobación ejecutable que, conectada a una política obligatoria de integración, puede impedir que un cambio avance. En un repositorio con servidor de integración continua (la CI), la plataforma ejecuta los scripts en cada propuesta. Sin ese servidor, se lanzan a mano o los lanza el agente en local, justo antes de integrar.",
+        "Los scripts reciben dos referencias: SDD_BASE, el commit de base, y SDD_CANDIDATE, el commit candidato. En local llevan el identificador completo de cada commit, y el candidato tiene que ser el que está descargado, porque uno de los scripts lo compara con HEAD. Si todo pasa, la rama se une a main con git merge --no-ff, que crea un commit de unión para conservar el rastro de la rama, con el relevo de trabajo y los aprendizajes ya dentro del candidato. Después se repiten las comprobaciones sobre main."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Integrar la multibola sin CI",
+      "parrafos": [
+        "Un desarrollador trabaja solo en el juego de romper ladrillos y no tiene servidor de CI. Termina la rama de la multibola y copia los identificadores completos del commit de base y del último commit de la rama. Con ellos ejecuta los scripts del proyecto: pruebas, que no desaparezca ningún fichero de pruebas, que el código cambie junto con la especificación.",
+        "Uno de los controles falla porque la rama toca el código sin tocar la especificación ni explicarlo en un commit. Lo corrige, vuelve a ejecutar todo y pasa. Entonces une la rama con git merge --no-ff y repite las comprobaciones sobre main."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "En un repositorio nuevo hay que publicar primero una base revisada en main, antes de activar los controles que comparan versiones. Y si el evento no aporta un commit anterior válido, la comparación se detiene y no cuenta como aprobada. En local, además, no hay una plataforma que bloquee el botón de integrar: la verja depende de que alguien la ejecute."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Reúne las comprobaciones en una sola orden",
+      "texto": "Pide una orden que dé por bueno un cambio solo si pasan todas las pruebas, si las pruebas aprobadas siguen igual y si no queda nada sin guardar en Git. La petición también contempla la CI, que en este caso no tienes.",
+      "pieza": "P-043"
+    },
+    {
+      "titulo": "Monta la integración local si la quieres completa",
+      "texto": "Si quieres una integración y una entrega completas en tu ordenador, con un servidor local, pide al agente que lo prepare, enseñándote antes cualquier paso que cree credenciales o abra puertos. Es un montaje más grande que unos scripts.",
+      "pieza": "P-045"
+    },
+    {
+      "titulo": "Apunta la base y el candidato en el cierre",
+      "texto": "Anota en la nota de cierre los commits de base y candidato con los que pasaron las comprobaciones, para que otra sesión pueda repetirlas."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0116",
+    "CAP-0113",
+    "CAP-0119"
+  ],
+  "fuentes": [],
+  "libro": "Apéndice C, página 479."
+}

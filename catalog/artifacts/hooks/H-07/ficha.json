@@ -8,27 +8,34 @@
     "en": "Write the handover at session end"
   },
   "descripcion": {
-    "es": "Al cerrar la sesión, actualiza el relevo para que la siguiente empiece donde terminó esta.",
-    "en": "When the session closes, updates the handover so the next one starts where this one ended."
+    "es": "Al cerrar la sesión, anota la rama, el último commit, los ficheros sin guardar y las tareas abiertas. H-01 lo lee al abrir la siguiente. Usa el mismo programa que H-06.",
+    "en": "When the session closes, notes down the branch, the last commit, the uncommitted files and the open tasks. H-01 reads it when the next one opens. It uses the same program as H-06."
   },
-  "version": "1.0",
-  "huella": "sha256:9519a1c5aa0d1e8afbd2439bab9b9118a6b1519c766fb6e01b6de9698780577b",
+  "version": "2.0",
+  "huella": "sha256:1e2fc5b5e49ac187db590760055190f44bb710bd20b802d4b2f7ecaac573e0a1",
   "archivo": "configuracion.json",
-  "versionAnterior": null,
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:9519a1c5aa0d1e8afbd2439bab9b9118a6b1519c766fb6e01b6de9698780577b"
+  },
   "hook": {
     "evento": "SessionEnd",
     "matcher": "",
-    "orden": ".claude/hooks/anotar-relevo.sh"
+    "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/anotar-relevo.mjs\"",
+    "programa": {
+      "fichero": "anotar-relevo.mjs",
+      "huella": "sha256:83ea56fb1fbb5c278198a2736069392583efbb0e478a3745e6a2ec8d2b48c7cc"
+    }
   },
-  "incompleto": true,
+  "incompleto": false,
   "capacidades": [],
   "capacidadesPropuestas": [
     "CAP-0185",
     "CAP-0179"
   ],
   "aplicabilidad": {
-    "es": "Sin restricciones conocidas",
-    "en": "No known restrictions"
+    "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
+    "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
   },
   "relaciones": [],
   "procedencia": {

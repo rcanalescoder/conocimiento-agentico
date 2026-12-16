@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0271",
+  "definicion": "openspec validate con la opción --strict es una comprobación mecánica de OpenSpec: revisa la estructura, las secciones y las referencias de un cambio antes de que lo lea una persona. Sirve para detectar errores de forma antes de que una persona revise el contenido.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué comprueba y qué deja sin comprobar",
+      "parrafos": [
+        "En OpenSpec, un cambio vive en una carpeta con su motivo, su diseño, sus tareas y los deltas, es decir, las modificaciones que propone a las especificaciones vigentes. La orden se escribe con el nombre del cambio y la opción: openspec validate add-multibola --strict. Devuelve un informe y un código de salida, de modo que un programa puede decidir con él.",
+        "El validador mira si el cambio está bien formado. No mira si lo que dice es lo que se quería. Que un requisito tenga escenario y esté bien referenciado no prueba que el escenario represente el comportamiento acordado, y eso lo comprueba la persona responsable."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Validar antes de pedir la revisión",
+      "parrafos": [
+        "En el juego de los ladrillos, el agente propone el cambio add-multibola con un requisito FR-001 que dice que al destruir un ladrillo x3 se triplican las bolas activas sin superar MAX_BALLS. Su escenario parte de 199 bolas y espera 200. Antes de pedir revisión, el agente ejecuta openspec validate add-multibola --strict y corrige lo que falle: una sección que falta o una referencia rota.",
+        "Cuando la validación pasa, la persona responsable lee la intención, revisa que el escenario de las 199 bolas recoja la regla acordada y ratifica el valor de los 50 puntos del ladrillo. Si la validación fallara, esa persona habría perdido el tiempo corrigiendo formato. La ratificación debe quedar registrada junto a la versión exacta de los documentos revisados."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Una verja solo si la CI la exige",
+      "parrafos": [
+        "Por sí sola, la validación no impide integrar nada. Se convierte en una verja cuando la CI la ejecuta sobre el commit candidato y la protección de la rama usa su resultado. Conviene fijar la versión del validador y sus entradas para poder repetir el resultado."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Valida la forma antes de revisar el fondo",
+      "texto": "Pide que ejecute la validación con --strict antes de pedirte la revisión, que corrija los errores de estructura y que te diga qué decisiones de contenido te quedan. La petición asume que OpenSpec está instalado y que el agente puede ejecutar esa orden.",
+      "pieza": "P-118"
+    },
+    {
+      "titulo": "Contrasta después la implementación con los deltas",
+      "texto": "Cuando el código esté hecho, pide que lo compare con los deltas y con las tareas e indique qué requisitos no tienen código ni prueba. Sin corregir nada, para decidir tú qué se arregla.",
+      "pieza": "P-120"
+    },
+    {
+      "titulo": "Exige la validación en la CI",
+      "texto": "Si quieres que un cambio no entre sin validar, escribe la política de integración y haz que la CI la evalúe sobre el commit candidato. La petición te dirá qué protección de rama activar en la plataforma, y esa parte la haces tú.",
+      "pieza": "P-068"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0238",
+    "CAP-0056",
+    "CAP-0274",
+    "CAP-0306"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 13, página 291."
+}

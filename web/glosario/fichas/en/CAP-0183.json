@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0183",
+  "definicion": "What is agreed in writing serves as a reference for reviewing what the agent delivers. The agent may not have taken part in the meeting where a rule was decided, nor have the earlier conversation available. That is why it is best to leave the agreements in files it can consult.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why people's memory is no longer enough",
+      "parrafos": [
+        "When a rule is only agreed by word of mouth, whoever programs it does so as they remember it. Over time, nobody can explain why it is the way it is, and reviewing a change means depending on the memory of whoever was present. With an agent that writes code in seconds, the problem gets worse: the agent was not there, does not keep the conversation of the previous session and builds on what it finds. What is written, by contrast, can be opened, compared with what was delivered and discussed.",
+        "That is why the techniques inherited from software engineering, such as structured requirements, user stories or architecture decision records, become everyday practices: each one keeps one kind of agreement in a fixed place in the repository, and reviewing consists of comparing what was delivered with that agreement."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The x3 rule",
+      "parrafos": [
+        "In a meeting it is agreed that the x3 brick triples the balls without ever going over 200. If nobody writes it down, whoever programs the rule does so as they remember it. Months later someone asks why it triples and does not double, and nobody can answer.",
+        "If the agreement is written in a requirement and linked to its test, the agent that receives the brief has the reference in front of it. When it delivers the code, it is compared with that text, and the discussion is about what the requirement says and not about what each person remembers."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "What is written serves as a reference only while it is up to date. A requirement that no longer reflects what was decided misleads just as a mistaken memory does, so it is best to record every change to a rule on the requirement itself."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write down the value that changes the behaviour",
+      "texto": "When a maximum or a limit determines what the program does, give it a name and a place in the specification. If a word with no measure appears, such as fast or adequate, ask the agent to propose a figure and decide it yourself.",
+      "pieza": "P-025"
+    },
+    {
+      "titulo": "Frame each change as a delta",
+      "texto": "Ask the agent to describe what it adds, what it modifies and what it removes on top of the current specification, and why, without rewriting all of it. Each prompt is recorded with its date and what was decided.",
+      "pieza": "P-027"
+    },
+    {
+      "titulo": "Save every doubt that gets resolved",
+      "texto": "The answers you give in the chat do not stay in the chat: have them written in the specification as decisions, next to the question that prompted them.",
+      "pieza": "P-050"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0161",
+    "CAP-0189",
+    "CAP-0172",
+    "CAP-0185"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 3 and 4, pages 78 and 79 (Spanish edition).",
+  "huella": "16b0ed2fe4b23c99"
+}

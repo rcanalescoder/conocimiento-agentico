@@ -1,0 +1,115 @@
+{
+  "id": "CAP-0287",
+  "definicion": "Varios estudios recientes sobre agentes de programación ponen cifras a riesgos concretos: rehacer trabajo cuando cambian los requisitos, pruebas que no comprueban nada, vulnerabilidades en el código generado y ficheros de contexto que no ayudan. Cada cifra viene con los límites de su estudio.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cuatro riesgos con número",
+      "parrafos": [
+        "Una aserción es la línea de una prueba que compara el resultado obtenido con el esperado. Un *pull request* es la propuesta de cambio que se envía para que otros la revisen antes de integrarla. Con esos dos términos, la tabla resume qué midió cada estudio y qué precaución hay que tener al leer su cifra."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "columnas": [
+        "Riesgo",
+        "Qué se estudió",
+        "Resultado",
+        "Límite"
+      ],
+      "filas": [
+        [
+          "Un requisito que llega tarde",
+          "3.553 sesiones con agentes (Jiang y otros)",
+          "Con un requisito nuevo a mitad de camino, el agente rehacía cerca del doble de líneas que en sesiones comparables sin ese giro",
+          "Observa una correlación; no prueba que sea la única causa"
+        ],
+        [
+          "Pruebas que no comprueban nada",
+          "86.156 cambios en ficheros de prueba, repartidos en 33.596 pull requests de cinco agentes (Banik y otros)",
+          "El 80,2 % tenía aserciones débiles o ninguna explícita",
+          "Clasifican parches sueltos, y la comprobación puede estar en una función auxiliar"
+        ],
+        [
+          "Vulnerabilidades",
+          "200 aplicaciones generadas con agentes y ya desplegadas, elegidas entre 9.041 reunidas (Deng, Fan y Meng)",
+          "El 91 % tenía al menos una vulnerabilidad",
+          "Es una auditoría de 200 aplicaciones, no de todas las reunidas"
+        ],
+        [
+          "Fichero de contexto",
+          "Ficheros de instrucciones de repositorio, como AGENTS.md (Gloaguen y otros)",
+          "Puede aportar poco, aumentar el coste o perjudicar algunas tareas",
+          "No se da una cifra; hay que comprobarlo en el propio proyecto"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una prueba que pasa sin comprobar la regla",
+      "parrafos": [
+        "La multibola triplica las bolas en juego. Una prueba activa la multibola y se limita a verificar que no salta ningún error; otra comprueba que, partiendo de una bola, hay tres en juego:"
+      ],
+      "codigo": "// Solo comprueba que no hay error\ntest(\"multibola\", () => {\n  const juego = crearJuego({ bolas: 1 });\n  expect(() => activarMultibola(juego)).not.toThrow();\n});\n\n// Comprueba el resultado de la regla\ntest(\"multibola triplica\", () => {\n  const juego = crearJuego({ bolas: 1 });\n  activarMultibola(juego);\n  expect(juego.bolas.length).toBe(==3==);\n});",
+      "despues": [
+        "La primera pasa aunque la multibola esté mal programada, porque no mira cuántas bolas hay. La segunda falla si no se triplican. Al revisar, conviene leer qué resultado comprueba cada prueba y, si delega esa comprobación en una función auxiliar, abrir también esa función."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Los cuatro trabajos se citan como preprints, es decir, textos difundidos antes de su publicación definitiva. Las cifras orientan sobre dónde poner controles; no sustituyen a medir en el propio proyecto."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Aclara las dudas antes de que el agente toque ficheros",
+      "texto": "Pide que enumere las decisiones que la especificación no resuelve al combinar la funcionalidad nueva con las reglas existentes, y que espere tu respuesta antes de escribir código. Es la forma de reducir el riesgo de un requisito que aparece a mitad de la obra.",
+      "pieza": "P-003"
+    },
+    {
+      "titulo": "No cuentes como prueba la que no comprueba nada",
+      "texto": "Pide que el agente señale, y no cuente como prueba, la que no comprueba ningún resultado o compara un valor consigo mismo. Si la comprobación no está a la vista, que mire antes en las funciones auxiliares.",
+      "pieza": "P-065"
+    },
+    {
+      "titulo": "Trata la seguridad como un requisito de cada tarea",
+      "texto": "Pide análisis estático con reglas de seguridad y revisión de dependencias en cada tarea. El análisis solo se ejecuta si está configurado en el proyecto o en la integración continua, y conviene extremar el cuidado en los primeros módulos, que el agente copiará después.",
+      "pieza": "P-052"
+    },
+    {
+      "titulo": "Retira una instrucción dudosa y mira si el resultado empeora",
+      "texto": "Si no sabes si una explicación del fichero de contexto sirve, quítala y comprueba en el repositorio real si cambia el resultado. Una norma del proyecto no se retira así, porque la tarea puede seguir pasando solo porque no pone a prueba lo que esa norma protege."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0298",
+    "CAP-0276",
+    "CAP-0303",
+    "CAP-0282"
+  ],
+  "fuentes": [
+    {
+      "texto": "Jiang, B. y otros (2026). *Requirements after the first edit: Mining late requirement emergence and rework in real-world coding-agent sessions* [Preprint].",
+      "url": "https://arxiv.org/abs/2609.03028",
+      "etiqueta": "arXiv"
+    },
+    {
+      "texto": "Banik, D., Chowdhury, K. y Shamim, S. I. (2026). *All smoke, no alarm: Oracle signals in agent-authored test code* [Preprint].",
+      "url": "https://arxiv.org/abs/2606.18168",
+      "etiqueta": "arXiv"
+    },
+    {
+      "texto": "Deng, J., Fan, Z. y Meng, R. (2026). *Understanding the (in)security of vibe-coded applications* [Preprint].",
+      "url": "https://arxiv.org/abs/2606.23130",
+      "etiqueta": "arXiv"
+    },
+    {
+      "texto": "Gloaguen, T. y otros (2026). *Evaluating AGENTS.md: Are repository-level context files helpful for coding agents?* [Preprint].",
+      "url": "https://arxiv.org/abs/2602.11988",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Capítulo 21, página 357."
+}

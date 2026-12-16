@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0212",
+  "definicion": "Agent OS is an open-source proposal centred on a team's conventions, which its documentation calls standards. Its best-known command asks the agent to discover them in the code that already exists and propose them as short files for people to review.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Discovering conventions instead of writing them",
+      "parrafos": [
+        "The usual approach is for someone to write the project's rules by hand: how files are named, how errors are handled, what structure each module follows. Agent OS goes the other way. An agent reads the existing code, detects what the team does repeatedly without having written it down, and presents it as a proposal of short files, which the team reviews and either accepts or corrects.",
+        "Another of its commands adds to each task only the conventions that affect it, relying on an index, instead of loading all of them into the context. According to its author, Brian Casel, Agent OS leaves planning and the splitting of tasks to the agents themselves and concentrates on the team's conventions."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Putting in writing what the team did without saying so",
+      "parrafos": [
+        "A small company has been maintaining a billing program for years. Whoever joins the project does not know what is expected when adding a module, and neither does the agent, so every change comes out in a different style. The discovery command is run and the agent proposes, for example, one file on how modules are named and organised and another on how errors are returned.",
+        "The team reads each file and compares it with what it wants for the future. One of them reflects a good practice that deserves to be written down. Another may record a habit that the team prefers to drop, and in that case it is not accepted as it stands. The approved conventions are then loaded into each task only when they affect the code that is about to be touched."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Use it on an inherited project to put the implicit in writing",
+      "texto": "Ask the agent to propose the conventions it observes and review them one by one, because they describe what the code does today and not necessarily what it should do."
+    },
+    {
+      "titulo": "Load each convention only where it applies",
+      "texto": "Separate the general rules, which are always loaded, from those of one area of the project, which only come in when their paths are touched. That way the context does not fill up with instructions that are beside the point.",
+      "pieza": "P-111"
+    },
+    {
+      "titulo": "Do not confuse an observed convention with a ratified rule",
+      "texto": "If a convention is really a business decision, write it as a requirement and ratify it. A conventions file proposed by an agent does not replace the specification."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0131",
+    "CAP-0137",
+    "CAP-0124",
+    "CAP-0261"
+  ],
+  "fuentes": [
+    {
+      "texto": "Casel, B. (2026, 20 January). *Agent OS v3: Leaner and more aligned for 2026* [Discussion]. GitHub.",
+      "url": "https://github.com/buildermethods/agent-os/discussions/310",
+      "etiqueta": "GitHub"
+    }
+  ],
+  "libro": "Chapter 14, page 296 (Spanish edition).",
+  "huella": "c0b0ff2d0df8d9ef"
+}

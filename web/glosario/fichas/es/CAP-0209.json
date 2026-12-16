@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0209",
+  "definicion": "Son dos opciones de la orden no interactiva de Claude Code (`claude -p`): `--max-turns` limita cuántos turnos, es decir, cuántas vueltas del bucle del agente, puede encadenar una ejecución, y `--max-budget-usd` fija un tope de gasto calculado como estimación del coste de API.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué limitan y qué no",
+      "parrafos": [
+        "Cuando alguien trabaja con el agente en una conversación, es esa persona quien decide si seguir. En una ejecución no interactiva, en cambio, un programa o un script lanza el encargo y nadie mira mientras avanza. Si el agente se atasca, puede dar vueltas durante mucho tiempo y gastar por el camino. Las dos opciones ponen un techo a eso: una por número de turnos y otra por importe estimado.",
+        "Ninguna de las dos dice si el trabajo salió bien. Alcanzar el límite significa solo que la ejecución se ha parado, y no que el encargo esté terminado ni que lo hecho hasta ahí sea correcto. Tampoco hay que confundir el importe con la cuota semanal del plan, que se consulta con `/usage`: el tope por presupuesto es una estimación del coste de la API y no equivale a esa cuota."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un encargo nocturno con tope",
+      "parrafos": [
+        "Un equipo tiene una lista de pruebas que fallan tras actualizar una biblioteca y decide dejar al agente intentando arreglarlas por la noche, con un script que lanza `claude -p` con un número máximo de turnos y un presupuesto máximo. Nadie está delante.",
+        "A la mañana siguiente, la ejecución se ha detenido porque llegó a uno de los dos límites. Lo primero que hace el equipo es revisar qué se había completado y qué faltaba respecto del encargo, y no dar por buenos los cambios por el simple hecho de que el proceso haya terminado. Puede que algunas pruebas estén arregladas y otras no, o que alguna se haya «arreglado» tocando lo que no debía; eso se comprueba revisando los cambios y ejecutando las pruebas."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "El presupuesto y el resultado esperado hay que declararlos aparte: el límite acota el gasto, pero no sustituye a la condición de cierre. Las opciones concretas y su comportamiento pueden cambiar entre versiones, así que conviene mirarlas en la documentación oficial de Claude Code."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Estima el gasto antes de lanzar una tarea grande",
+      "texto": "Pide al agente que calcule cuántas llamadas y subagentes necesitará y compáralo con lo que muestra `/usage`. Con esa orientación decides el valor de los límites en vez de poner el primero que se te ocurra. El agente no conoce tu cuota exacta, así que lo que te dé es una aproximación.",
+      "pieza": "P-088"
+    },
+    {
+      "titulo": "Revisa punto por punto qué se hizo al llegar al límite",
+      "texto": "Cuando la ejecución se detiene, contrasta lo entregado con lo que pedías: qué está hecho, qué falta y qué no se ha podido comprobar. Si lo que queda pendiente sigue sin dueño, anótalo como tarea o aplázalo con un motivo.",
+      "pieza": "P-041"
+    },
+    {
+      "titulo": "No lances varios agentes a la vez sin saber lo que gastan",
+      "texto": "Si el encargo se reparte entre subagentes, sus llamadas también consumen recursos y pueden aumentar el gasto. Limita cuántos pueden ir en paralelo y pide que devuelvan resultados breves.",
+      "pieza": "P-085"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0273",
+    "CAP-0199",
+    "CAP-0171",
+    "CAP-0251"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10, página 239."
+}

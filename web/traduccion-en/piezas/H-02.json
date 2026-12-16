@@ -1,4 +1,5 @@
 {
   "id": "H-02",
-  "orden": ".claude/hooks/protect-ratified.py"
+  "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/protect-ratified.mjs\"",
+  "programa": "protect-ratified.mjs"
 }

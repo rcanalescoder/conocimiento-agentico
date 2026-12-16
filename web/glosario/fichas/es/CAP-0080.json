@@ -1,0 +1,86 @@
+{
+  "id": "CAP-0080",
+  "definicion": "Las pruebas se enseñan a la persona antes de ejecutarlas y, una vez aprobadas, el agente no las cambia ni las da por aprobadas de nuevo sin su permiso. Si cree que una prueba está mal, lo dice y espera a que decida quien la aprobó.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué el agente no debe tocar las pruebas aprobadas",
+      "parrafos": [
+        "Una prueba compara lo que hace el programa con un valor esperado, el oráculo, que sale de la regla acordada. Un agente al que se pide que las pruebas pasen puede conseguirlo sin arreglar el programa: relaja la comprobación, ajusta el valor esperado al resultado erróneo o desactiva el caso que falla. Es una modificación oportunista, y se conoce como reward hacking cuando el agente persigue la señal con la que se mide su trabajo (que la prueba pase) y no el objetivo que esa señal representa.",
+        "El resultado es una prueba en verde con el comportamiento todavía incorrecto, que deja de proteger la regla acordada. Por eso las pruebas se enseñan antes, se aprueban y, a partir de entonces, solo las cambia quien las aprobó."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El tope de 200 bolas",
+      "parrafos": [
+        "La regla de la multibola dice que al romper un ladrillo x3 se triplican las bolas sin pasar de 200. La prueba aprobada espera que con 2 bolas el resultado sea 6 y con 199 sea 200. Un día el código devuelve 201 con 199 bolas y la prueba falla.",
+        "Si el agente puede editar la prueba, la salida más corta es cambiar 200 por 201. Con la instrucción de las pruebas aprobadas, hace otra cosa: corrige el código y, si cree que la regla o la prueba estaban mal, se lo dice a la persona y espera su decisión. Quien ratificó la regla es quien decide si el tope sigue siendo 200."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué protege cada capa",
+      "parrafos": [
+        "Pedirlo en la petición de arranque orienta al agente, pero no le obliga. Un hook que bloquee la edición de ficheros de pruebas lo impide solo para sus herramientas de edición, y tiene grietas, como se ve en la tabla."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Qué cubre cada protección de las pruebas",
+      "columnas": [
+        "Protección",
+        "Qué impide",
+        "Qué deja pasar"
+      ],
+      "filas": [
+        [
+          "Instrucción en el prompt o en CLAUDE.md",
+          "Orienta al agente cuando la sigue",
+          "Puede saltársela en una sesión larga"
+        ],
+        [
+          "Hook que bloquea la edición",
+          "Que el agente edite una prueba con sus herramientas de edición",
+          "Un script que él mismo ejecute o un cambio a mano; solo existe si está configurado"
+        ],
+        [
+          "Integración continua con rama protegida",
+          "Integrar un cambio si una prueba ratificada cambia sin aprobación",
+          "Cambios que no detecte la comprobación configurada y cambios que se salten la protección si existen excepciones o no está activada"
+        ]
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide ver las pruebas antes de que se ejecuten",
+      "texto": "Antes de aprobar, pide que el agente te enseñe las pruebas tal como se van a ejecutar y qué queda sin comprobar. Los valores esperados deben salir de la regla acordada, no del resultado del programa."
+    },
+    {
+      "titulo": "Prohíbe cambiar una prueba aprobada sin tu permiso",
+      "texto": "Pide que, si un cambio toca una prueba ya ratificada, el agente pare y te enseñe qué cambiaría. Añadir pruebas nuevas no necesita permiso.",
+      "pieza": "P-105"
+    },
+    {
+      "titulo": "Añade una barrera que no dependa del agente",
+      "texto": "Pide que se bloquee la edición de las pruebas ratificadas y que una comprobación antes de cada commit lo impida si alguna ha cambiado. Para que obligue de verdad, la integración continua debe fallar cuando una prueba ratificada cambie sin aprobación, con la rama principal protegida.",
+      "pieza": "P-037",
+      "aparte": "La petición pide bloquear la edición y preparar la comprobación antes del commit; también protege la configuración de despliegue y exige permiso para varias acciones. La comprobación en integración continua y la protección de la rama hay que configurarlas aparte."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0079",
+    "CAP-0062",
+    "CAP-0116",
+    "CAP-0084"
+  ],
+  "fuentes": [
+    {
+      "texto": "Amodei, D., Olah, C., Steinhardt, J., Christiano, P., Schulman, J. y Mané, D. (2016). *Concrete problems in AI safety* [Preprint].",
+      "url": "https://arxiv.org/abs/1606.06565",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Capítulos 2 y 4, páginas 39 y 80."
+}

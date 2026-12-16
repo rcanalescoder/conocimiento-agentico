@@ -1,4 +1,5 @@
 {
   "id": "H-07",
-  "orden": ".claude/hooks/write-handover.sh"
+  "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/write-handover.mjs\"",
+  "programa": "write-handover.mjs"
 }

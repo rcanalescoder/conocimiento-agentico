@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0050",
+  "definicion": "Para empezar a proteger un proyecto propio no hace falta cubrirlo entero. Se elige una sola regla, la que más veces se haya roto, se escribe su prueba con los valores del borde y se comprueba que falla cuando el valor del código cambia.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Un primer diente",
+      "parrafos": [
+        "El trinquete es el mecanismo que protege cada comportamiento ratificado, de modo que una regla solo cambia mediante una decisión explícita que modifica a la vez la especificación y la prueba que la vigila. Montarlo para todas las reglas a la vez es mucho trabajo, y se corre el riesgo de quedarse a medias. Empezar con una sola regla, la que más veces se ha roto, da una protección útil desde el primer día y un modelo para las siguientes.",
+        "A la prueba que vigila una regla ratificada se la llama aquí diente. Los valores del borde son los que están justo en el límite de la regla, a un lado y a otro, porque ahí una comparación mal escrita cambia el resultado."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La regla de las reservas solapadas",
+      "parrafos": [
+        "En una aplicación de reservas de habitaciones, la regla que más veces se ha roto es que no se puede reservar una habitación ya ocupada esa noche. Se elige esa. Sus valores del borde son una reserva que empieza el mismo día que otra termina, que debe aceptarse, y una que empieza la noche anterior a la salida, que debe rechazarse. Se escribe una prueba para cada uno, con los resultados tomados de la regla ratificada.",
+        "Se anota la regla en un inventario que dice qué requisito protege, con qué prueba, qué valor espera y quién responde de él. Antes de darla por buena, se comprueba que la prueba muerde: en una copia aparte se cambia solo la comparación que controla la regla (por ejemplo, dejando que una reserva pueda empezar un día antes de la salida) y se ejecuta. La prueba del borde debe fallar, y fallar por esa regla y no por un error de otro tipo. Después se deshace el cambio y se comprueba que no ha llegado a la rama."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Un inventario no demuestra por sí solo",
+      "parrafos": [
+        "El inventario dice qué prueba vigila cada regla, pero no prueba que esa prueba exprese su significado. Esa correspondencia sigue necesitando la revisión de una persona."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Registra la primera regla con su prueba",
+      "texto": "Pide al agente que mantenga el inventario de reglas ratificadas con la prueba de cada una y que compruebe que falla cuando la regla se rompe. Si la revisión ha cambiado desde su aprobación, debe detenerse y pedir una nueva ratificación. La persona responsable también debe aprobar la nueva entrada del inventario.",
+      "pieza": "S-diente"
+    },
+    {
+      "titulo": "Haz que la prueba muerda antes de aceptarla",
+      "texto": "Antes de dar por buena una prueba nueva, pide que cambie a mano el valor que vigila, la ejecute, confirme que falla y deshaga el cambio.",
+      "pieza": "P-071"
+    },
+    {
+      "titulo": "Protege la prueba aprobada",
+      "texto": "La petición indica al agente que pare y te pregunte antes de tocar una prueba ratificada. Para controlar su incorporación hacen falta además la protección de la rama y comprobaciones obligatorias sobre esos cambios.",
+      "pieza": "P-105"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0079",
+    "CAP-0315",
+    "CAP-0028",
+    "CAP-0026"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 8, página 192."
+}

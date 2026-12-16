@@ -1,0 +1,46 @@
+{
+  "id": "CAP-0226",
+  "definicion": "Una copia de trabajo aparte, que en Git se llama worktree, es una carpeta independiente con su propia rama que comparte el mismo repositorio. Permite que varios agentes editen a la vez sin pisarse los ficheros.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Un sitio donde trabajar sin molestar a nadie",
+      "parrafos": [
+        "Cuando varios agentes trabajan en paralelo, cada uno necesita su propia rama y su propia copia de trabajo. Si todos editaran la misma carpeta, un agente encontraría a mitad de su tarea ficheros cambiados por otro. Con un worktree por agente, los cambios quedan aislados y se reúnen después, en la integración, donde se resuelven los conflictos.",
+        "El aislamiento evita interferencias al editar, pero no dice si el resultado funciona. Por eso, cuando cada rama quiere entrar en la principal, sus cambios se prueban como candidato. Tampoco hace gratuito el trabajo en paralelo: cada subagente arranca con su propio contexto y gasta de la misma cuota que la sesión principal."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dos agentes, dos ramas",
+      "parrafos": [
+        "En una tienda en línea, un agente implementa el cálculo del descuento del carrito y otro el envío de la factura por correo. Cada uno trabaja en su rama y en su carpeta aparte, y ninguno ve los ficheros a medias del otro.",
+        "Cuando el primero termina, presenta su propuesta y, tras pasar las comprobaciones, entra en la principal. El segundo actualiza su rama con ese cambio y vuelve a probar. Si ambos tocaron las mismas líneas, alguien resuelve el conflicto antes de integrar, y la resolución también se revisa y se prueba."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Limita cuántos agentes van a la vez",
+      "texto": "Cada agente en paralelo gasta cuota y puede generar conflictos. Pide que se justifique cada uno y que no se lancen más de dos sin tu permiso.",
+      "pieza": "P-085"
+    },
+    {
+      "titulo": "Exige la misma verja a cada rama",
+      "texto": "Una sola orden debe dar por bueno cada cambio, esté en la rama que esté, y la CI ha de ejecutarla en cada pull request.",
+      "pieza": "P-043"
+    },
+    {
+      "titulo": "Reparte el trabajo en cambios pequeños e independientes",
+      "texto": "Si dos tareas necesitan modificar el mismo módulo, es más seguro hacerlas una detrás de otra."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0225",
+    "CAP-0176",
+    "CAP-0182",
+    "CAP-0097"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 6, página 146."
+}

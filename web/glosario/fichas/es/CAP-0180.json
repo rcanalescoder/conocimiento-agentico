@@ -1,0 +1,56 @@
+{
+  "id": "CAP-0180",
+  "definicion": "Structured-Prompt-Driven Development trata el prompt, es decir, el texto con el que se encarga el trabajo al agente, como un fichero más del repositorio. Lo escribe con siete apartados fijos, llamados lienzo REASONS, y se revisa antes de generar código.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué propone y de quién viene",
+      "parrafos": [
+        "Es un método que usa Thoughtworks en su propio departamento de informática (Zhang y Xia, 2026). Parte de una observación sencilla: el prompt que se escribe para pedir un cambio suele perderse en la conversación, y con él se pierde el porqué de lo que se construyó. Si el prompt se guarda en un fichero versionado y con estructura, el porqué se queda en el repositorio y se puede revisar como cualquier otro documento.",
+        "Los siete apartados del lienzo son requisitos, entidades, enfoque, estructura, operaciones, normas y salvaguardas, cuyas iniciales dan la palabra REASONS en inglés. La revisión del prompt ocurre antes de generar el código, no después."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Cuando cambia una regla de la multibola",
+      "parrafos": [
+        "Supón que el prompt de la multibola está guardado en el repositorio con sus siete apartados. Si cambia el requisito, por ejemplo porque el tope de 200 bolas pasa a ser otro, el método pide actualizar primero el prompt y después el código. El orden importa porque el prompt sigue siendo la descripción de lo que se quiere.",
+        "Si, al contrario, una refactorización cambia el código sin que cambie el requisito, una orden lleva ese cambio de vuelta al prompt para que siga describiendo lo que hay. Así prompt y código no se separan sin que nadie lo decida."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "En qué se parece y en qué se distingue de trabajar con especificaciones",
+      "parrafos": [
+        "Se parece en que saca el porqué de la conversación y lo deja en un fichero versionado. Se distingue en que está más cerca del prompt que de la especificación: describe cómo pedir el trabajo al agente, mientras que la especificación aprobada, con sus pruebas, fija qué debe cumplir el producto y se protege con comprobaciones. Puede convenir cuando un equipo ya trabaja con prompts largos y quiere ordenarlos y revisarlos antes de que lleguen al modelo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Guarda el prompt de un cambio como fichero del repositorio",
+      "texto": "Guarda el prompt en la carpeta del cambio y revísalo antes de generar código. Cuando cambie el requisito, actualiza primero ese texto."
+    },
+    {
+      "titulo": "Revisa el encargo antes de generar nada",
+      "texto": "Pide a otra persona que lea los siete apartados y compruebe que no contradicen un requisito vigente. Revisar un texto cuesta menos que revisar el código que habría salido de él."
+    },
+    {
+      "titulo": "Devuelve al prompt los cambios que hiciste en el código",
+      "texto": "Tras una refactorización, haz que el agente actualice el prompt para que describa lo que el código hace ahora, y revisa la diferencia antes de aceptarla."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0146",
+    "CAP-0153",
+    "CAP-0161"
+  ],
+  "fuentes": [
+    {
+      "texto": "Zhang, W. y Xia, J. J. (2026). *Structured-prompt-driven development (SPDD)*.",
+      "url": "https://martinfowler.com/articles/structured-prompt-driven/",
+      "etiqueta": "martinfowler.com"
+    }
+  ],
+  "libro": "Capítulo 14, página 297."
+}

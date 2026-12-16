@@ -1,0 +1,62 @@
+{
+  "id": "CAP-0320",
+  "definicion": "Techniques that look for errors without running the program, by analysing descriptions with mathematical meaning: they prove properties, explore states or search for counterexamples. Dafny is the example used with an agent.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What they do and what they require",
+      "parrafos": [
+        "An ordinary test runs the code with some values and looks at the result. One way of applying formal methods is to describe precisely what a function accepts at the start (its precondition) and what must hold at the end (its postcondition). A verifier reasons about those conditions and the code, instead of just running a few examples. Writing those descriptions has historically required a lot of time and specialised knowledge, and so they have been used mainly where a failure is especially serious. With an agent you can ask it to propose the clauses from the natural-language rule and let the verifier check the code."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The 200-ball cap, proven",
+      "parrafos": [
+        "The rule is that multiball triples the balls without going past 200. In Dafny it is written as a contract next to the function:"
+      ],
+      "codigo": "method Multiball(n: int) returns (r: int)\n  requires 0 <= n <= 200\n  ensures r <= 200               // never more than 200 balls\n  ensures r >= n                 // balls are never lost\n  ensures n <= 66 ==> r == 3 * n // if they fit, exactly triple\n  ensures ==n > 66 ==> r == 200== // if they do not fit, exactly the cap\n{\n  r := 3 * n;\n  if r > 200 { r := 200; }\n}",
+      "despues": [
+        "If someone removes the cap and leaves only the tripling, the verifier rejects the code and points to the condition that no longer holds. But it also matters that the contract demands everything. Without the last clause, an implementation that tripled up to 66 and returned n for the rest would keep the other three promises and pass verification even though the rule asks for 200 from 67 onwards. The verifier faithfully proves the clauses it is given, even if they do not yet demand everything that was wanted."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "It is a technique for the few functions that cannot fail, such as a cap or a calculation with limits, not for a whole project. Whether the contract demands what was wanted is something a person reviews."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write the contract and look for a wrong implementation",
+      "texto": "For a function that cannot fail, ask for preconditions and postconditions, and for the agent to look for an incorrect implementation that satisfies them. The prompt tells the agent not to weaken a clause to make the code pass; that instruction on its own does not prevent it.",
+      "pieza": "P-030"
+    },
+    {
+      "titulo": "Follow the skill's procedure",
+      "texto": "Separate what the function assumes from what it promises, propose for each promise a bad version that the contract should reject, and wait for your review before launching the verifier. Use it with a rule that is already ratified.",
+      "pieza": "S-contratos-verificables"
+    },
+    {
+      "titulo": "Use properties if a verifier is too much",
+      "texto": "When a verifier is not worth the effort, property-based tests generate many inputs and look for counterexamples, although they do not prove the rule for every value.",
+      "pieza": "P-013"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0272",
+    "CAP-0043",
+    "CAP-0031",
+    "CAP-0298"
+  ],
+  "fuentes": [
+    {
+      "texto": "Leino, K. R. M. (2010). *Dafny: An automatic program verifier for functional correctness*. LPAR-16.",
+      "url": "https://doi.org/10.1007/978-3-642-17511-4_20",
+      "etiqueta": "LPAR-16"
+    }
+  ],
+  "libro": "Chapter 4, pages 109 and 110 (Spanish edition).",
+  "huella": "f08db7a19cbb9d90"
+}

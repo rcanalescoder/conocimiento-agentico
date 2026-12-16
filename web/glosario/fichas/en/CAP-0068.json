@@ -1,0 +1,77 @@
+{
+  "id": "CAP-0068",
+  "definicion": "Choose the type of test according to what has to be protected: unit tests for a specific rule, BDD scenarios to agree the behaviour with the business side, properties for cases that nobody would write one by one, and characterisation for legacy code.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "Which test for each need",
+      "columnas": [
+        "Type",
+        "What it is for",
+        "In the brick-breaking game"
+      ],
+      "filas": [
+        [
+          "Unit",
+          "Checks a specific rule with inputs and results written by hand.",
+          "With 2 balls, multiball leaves 6; with 199, it leaves 200."
+        ],
+        [
+          "BDD scenario",
+          "Describes the behaviour in business language (Given, When, Then) so that it can be agreed with someone who knows the game.",
+          "Two active balls, the x3 brick is broken, six remain."
+        ],
+        [
+          "Property-based",
+          "States the rule and lets a tool look for inputs that break it.",
+          "For any number of balls between 0 and 200, the result never exceeds 200."
+        ],
+        [
+          "Characterisation",
+          "Records how legacy code behaves today before changing it, without saying whether that is correct.",
+          "An old scoring module with no tests."
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "How to choose",
+      "parrafos": [
+        "The criterion is the risk of the change: what would break, who would be affected and whether the behaviour has already been agreed. Among these tests there may be tooth tests, which protect ratified behaviour. You tell the agent not to change them without permission; so that this instruction does not depend on the agent following it, a protection has to be configured. Mutation testing and formal methods act as reinforcement for these same tests."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Three briefs, three tests",
+      "parrafos": [
+        "The team has to add multiball. To agree what happens with two balls on screen, it writes a BDD scenario that the game's designer can also read. To pin down the cap, it writes unit tests with the edge cases. And to make sure that no number of balls goes past 200, it adds a property test.",
+        "Then they ask the agent to change the scoring module, which is old and has no tests. Before touching it, the agent writes characterisation tests with repeatable inputs and records what it produces today. Those tests are marked as a description of current behaviour and not as a ratified rule."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for scenarios before implementing the rule",
+      "texto": "For each rule, ask for scenarios with Given, When and Then and for the questions that the specification leaves unanswered. Read them with someone who knows the expected behaviour.",
+      "pieza": "P-028"
+    },
+    {
+      "titulo": "Add properties where there are limits",
+      "texto": "If the rule has a maximum, a minimum or several rules that apply at once, ask for property tests with the seed fixed. If a counterexample appears, it should show it to you shrunk, without touching the code.",
+      "pieza": "P-013"
+    },
+    {
+      "titulo": "Characterise before changing code with no tests",
+      "texto": "Before modifying a legacy module, ask for tests with repeatable inputs that record its current output. If an output looks like a defect, it should note it as a question and not fix it.",
+      "pieza": "P-002"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0031",
+    "CAP-0027",
+    "CAP-0026"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 4, pages 87 and 89; chapter 21, page 355 (Spanish edition).",
+  "huella": "b25df324bd70a63e"
+}

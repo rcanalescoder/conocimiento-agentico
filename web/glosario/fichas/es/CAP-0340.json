@@ -1,0 +1,45 @@
+{
+  "id": "CAP-0340",
+  "definicion": "Un piloto de enlazar notas hace la misma pregunta antes y después de enlazarlas y compara el tiempo, las aclaraciones necesarias y el esfuerzo de mantener los enlaces.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cómo se plantea",
+      "parrafos": [
+        "Antes de adoptar la organización en notas enlazadas en todos los proyectos, se prueba en uno. Se elige una pregunta real, se le hace al agente con las notas sin enlazar y se repite después de enlazarlas. Se compara cuánto tardó en llegar a una buena respuesta, cuántas aclaraciones hicieron falta y cuánto cuesta mantener los enlaces. Cuenta como fallo que el agente cite una regla que ya se sustituyó."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El origen del límite de 200",
+      "parrafos": [
+        "La pregunta es de qué fichero sale el límite de 200 bolas del juego de los ladrillos. Con las notas sin enlazar, el agente ve la cifra en el código y no sabe dónde se acordó ni qué prueba la protege. Con las notas enlazadas sigue una ruta corta: el mapa del proyecto lleva a la carpeta de requisitos, la ficha del límite dice qué máximo se aprobó y quién lo ratificó, y un campo de verificación lleva a la prueba.",
+        "Una buena respuesta encuentra la ficha y su prueba, cita la revisión y advierte de que falta el motivo de la cifra, que habrá que preguntar a quien la ratificó. No debe rellenar ese motivo con una conjetura."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Elige una pregunta que ya os ha dolido",
+      "texto": "Usa un caso real, como un límite que alguien estuvo a punto de cambiar. Anota la respuesta correcta antes de probar para poder juzgar al agente."
+    },
+    {
+      "titulo": "Mide lo que te importa",
+      "texto": "Apunta el tiempo hasta la respuesta, las preguntas que hubo que aclarar y el tiempo de mantener los enlaces. Sin medir ninguna cosa de esas, el piloto no te dice si compensa."
+    },
+    {
+      "titulo": "Compara con y sin ayuda",
+      "texto": "Si quieres medir con rigor, resuelve la misma tarea con el contexto cargado y sin él, con las mismas pruebas, y anota los resultados de cada caso.",
+      "pieza": "P-127",
+      "aparte": "La petición compara tokens y pruebas superadas; añade tú el tiempo y las aclaraciones si te interesan."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0208",
+    "CAP-0178",
+    "CAP-0204",
+    "CAP-0345"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 16, página 320."
+}

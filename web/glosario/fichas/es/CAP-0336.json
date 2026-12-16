@@ -1,0 +1,74 @@
+{
+  "id": "CAP-0336",
+  "definicion": "Comprobar la independencia de Obsidian consiste en trabajar sin tenerlo instalado y verificar que las notas se leen, se validan y se versionan igual, y que la integración continua no lo necesita.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Obsidian ayuda, pero no manda",
+      "parrafos": [
+        "Obsidian sirve para consultar y relacionar las notas, que siguen siendo ficheros Markdown en el repositorio. Si el proyecto dependiera de él, quien no lo tuviera instalado, un agente o la integración continua (CI, la comprobación automática de cada cambio) quedarían fuera. Por eso se pide que el *artefacto canónico*, el fichero que el proyecto reconoce como referencia autorizada, se pueda usar sin el programa. Las vistas, los índices y los grafos no heredan su autoridad. Algunos se pueden reconstruir desde los archivos de referencia; los elaborados a mano pueden contener información que haya que conservar."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "La comprobación, paso a paso",
+      "columnas": [
+        "Con Obsidian cerrado y desinstalado",
+        "Resultado esperado"
+      ],
+      "filas": [
+        [
+          "Abrir las notas con otro editor",
+          "Son legibles y se pueden editar como Markdown"
+        ],
+        [
+          "Ejecutar el validador de la aplicación",
+          "Pasa sobre los mismos ficheros"
+        ],
+        [
+          "Versionar con Git",
+          "El cambio se ve completo en el diff"
+        ],
+        [
+          "Lanzar las comprobaciones de CI",
+          "Se ejecutan sin que Obsidian esté abierto"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La nueva compañera sin Obsidian",
+      "parrafos": [
+        "Una persona se incorpora al proyecto del juego de los ladrillos y prefiere Neovim. Clona el repositorio, abre `specs/` y lee el requisito de la multibola con su cabecera y sus ejemplos. Ejecuta el validador, hace un cambio en una rama y lo envía. Solo se pierde la comodidad del grafo y de los enlaces entrantes; las reglas, las pruebas y la revisión funcionan igual."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Haz la prueba una vez",
+      "texto": "Pide a alguien del equipo que no tenga Obsidian que clone el repositorio y ejecute el validador y las pruebas. Anota lo que le falte y corrígelo en las notas, no instalándole el programa."
+    },
+    {
+      "titulo": "Revisa que la CI no abra Obsidian",
+      "texto": "Comprueba en la configuración de la integración continua que ninguna orden depende de Obsidian ni de la carpeta de configuración. Solo actúa si esa CI está configurada."
+    },
+    {
+      "titulo": "Trata las vistas como derivadas",
+      "texto": "Anota qué vistas, índices o grafos se reconstruyen desde las notas, para que nadie guarde en ellas información que no existe en otro sitio."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0333",
+    "CAP-0343",
+    "CAP-0246",
+    "CAP-0348"
+  ],
+  "fuentes": [
+    {
+      "texto": "Obsidian (s. f.). Obsidian Help.",
+      "url": "https://obsidian.md/help/",
+      "etiqueta": "Obsidian Help"
+    }
+  ],
+  "libro": "Capítulo 17, página 327."
+}

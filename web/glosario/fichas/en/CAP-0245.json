@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0245",
+  "definicion": "BMAD is a method that organises work as a team of agents with defined roles and splits the requirements documents by epic, so that each story reaches the programming agent with the context it needs.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Roles and slicing",
+      "parrafos": [
+        "BMAD assigns the functions of analysis, product, architecture and programming to different agents. It divides long documents into parts and prepares each story with the requirements, technical decisions and test criteria needed by whoever implements it.",
+        "In return, it is one of the frameworks that impose the most process. It is best seen as a source of ideas (splitting things up, giving each agent only what is its own) and not so much as a procedure to adopt whole."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The multiball agent receives only what it needs",
+      "parrafos": [
+        "In the brick-breaking game, the agent implementing multiball would receive requirement FR-002 (how many balls are created when the cap is exceeded) and the architecture rule that separates the physics from the screen. It would not have to read the scoring or level requirements. Less irrelevant context means fewer distractions and lower cost, and it leaves the decision of what goes into each story to whoever slices the document."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Roles, not authority",
+      "parrafos": [
+        "An agent acting as architect does not become the one who ratifies decisions. Who approves each rule and which tests protect what has been approved remains a decision for the team, as with any other method."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Split the brief into units with their context",
+      "texto": "Before a long task, ask for small units that state for each one what will be visible when it is finished, which requirements it covers, which files it touches and how it is checked. If the work is delegated to a subagent, it must receive that same information, what is out of scope and a cap on calls.",
+      "pieza": "P-024"
+    },
+    {
+      "titulo": "Load the rules only where they are needed",
+      "texto": "Separate the general rules from those that apply to one area of the project, and ask to be told, when it finishes, which rule files were taken into account.",
+      "pieza": "P-111"
+    },
+    {
+      "titulo": "Review what each role delivers",
+      "texto": "If you use different agents for drafting and for implementing, ask the reviewing one to fix nothing and to leave a list with file, line and reason. That way the roles do not get mixed.",
+      "pieza": "P-064"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0142",
+    "CAP-0098",
+    "CAP-0195",
+    "CAP-0173"
+  ],
+  "fuentes": [
+    {
+      "texto": "BMad Code. (n.d.). *BMAD-METHOD: Breakthrough method for agile AI-driven development* [Code repository]. GitHub.",
+      "url": "https://github.com/bmad-code-org/BMAD-METHOD",
+      "etiqueta": "github.com"
+    }
+  ],
+  "libro": "Chapter 14, page 296 (Spanish edition).",
+  "huella": "2436bbc654e1cc25"
+}

@@ -1,0 +1,99 @@
+{
+  "id": "CAP-0238",
+  "definicion": "OpenSpec es una herramienta de código abierto, que se maneja desde la terminal y desde el agente, pensada para cambiar sistemas que ya funcionan. Guarda por separado lo que el sistema ya debe hacer (la especificación vigente) y lo que se propone cambiar, descrito como diferencias sobre esa especificación.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Dos carpetas y un archivo al terminar",
+      "parrafos": [
+        "La especificación vigente está en openspec/specs/, organizada por capacidades, como los potenciadores o la puntuación. Cada propuesta de cambio vive en su carpeta de openspec/changes/ hasta que se termina, con su motivo, su diseño, sus tareas y unos deltas: documentos que describen solo la diferencia con la especificación vigente, igual que un diff describe la diferencia con el código. Quien revisa la propuesta lee únicamente lo que cambia, junto a la regla que sigue en vigor.",
+        "Cuando el cambio está terminado, archivarlo incorpora los deltas a la especificación vigente y guarda la propuesta completa en el histórico. El siguiente cambio parte de una especificación ya actualizada, y si alguien pregunta meses después por qué algo funciona así, el motivo sigue en el histórico. No hace falta especificar todo el sistema para empezar: se describe solo la parte que se va a tocar."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Las etiquetas de un delta",
+      "columnas": [
+        "Etiqueta",
+        "Qué propone"
+      ],
+      "filas": [
+        [
+          "ADDED",
+          "Introducir un comportamiento nuevo."
+        ],
+        [
+          "MODIFIED",
+          "Cambiar un requisito existente, copiando el requisito completo con su nueva redacción."
+        ],
+        [
+          "REMOVED",
+          "Eliminarlo."
+        ],
+        [
+          "RENAMED",
+          "Cambiarle el nombre."
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un delta para la multibola",
+      "parrafos": [
+        "El delta de los potenciadores añade un requisito que triplica las bolas activas al destruir un ladrillo multiplicador, sin pasar del tope de 200. Lleva un escenario para el caso límite:"
+      ],
+      "codigo": "#### Scenario: El límite impide crear todas\n- GIVEN hay ==199== bolas activas y MAX_BALLS es 200\n- WHEN se destruye un ladrillo multiplicador-x3\n- THEN queda un total de ==200== bolas activas",
+      "despues": [
+        "Antes de implementar, la orden openspec validate comprueba desde la terminal que los deltas están bien formados, por ejemplo que ningún requisito se ha quedado sin escenario. Lo hace un programa y da el mismo resultado cada vez. Lo que no juzga es el contenido: si las 200 bolas son la cifra correcta lo decide quien revisa el requisito, y su cálculo lo comprueban las pruebas del juego."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Lo que queda fuera",
+      "parrafos": [
+        "Archivar un cambio no equivale a integrarlo: la integración sigue dependiendo de la integración continua y de la rama protegida. OpenSpec tampoco decide quién tiene autoridad para pasar un cambio a la especificación vigente ni qué rutas puede escribir cada papel. Los nombres de las órdenes del agente han cambiado entre versiones, así que conviene mirar su documentación oficial."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Explora antes de proponer",
+      "texto": "Pide que, antes de proponer nada, el agente lea las especificaciones vigentes y el código que toca el cambio, y te cuente qué reglas existen ya y qué opciones ve. En esa conversación no debe crear ni modificar ficheros.",
+      "pieza": "P-115"
+    },
+    {
+      "titulo": "Escribe el cambio como delta",
+      "texto": "Pide cada cambio por capacidad, marcando cada requisito como añadido, modificado, eliminado o renombrado, con al menos un escenario. En los modificados, el requisito va completo con su nueva redacción.",
+      "pieza": "P-117"
+    },
+    {
+      "titulo": "Valida la forma y revisa tú el fondo",
+      "texto": "Pide que se ejecute la validación estricta y se corrijan los errores de estructura antes de llamarte, y que se te diga qué decisiones de contenido quedan para ti. Esa petición usa la orden de OpenSpec; sin la herramienta necesitarás otro modo de validar el formato elegido.",
+      "pieza": "P-118"
+    },
+    {
+      "titulo": "Cierra el cambio con autoridad",
+      "texto": "Pide que, cuando ratifiques los deltas, se prepare un commit con la especificación, el expediente, el código y las pruebas, y que se integre cuando la CI haya pasado sobre ese mismo commit y tengas autorización. Da el cambio por archivado cuando compruebes que ha llegado a la rama principal.",
+      "pieza": "P-121"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0090",
+    "CAP-0274",
+    "CAP-0271",
+    "CAP-0301"
+  ],
+  "fuentes": [
+    {
+      "texto": "Fission-AI. (2026, 30 de octubre). *OpenSpec v1.16.0* [Versión publicada]. GitHub.",
+      "url": "https://github.com/Fission-AI/OpenSpec/releases/tag/v1.16.0",
+      "etiqueta": "github.com"
+    },
+    {
+      "texto": "OpenSpec. (s. f.). *OpenSpec documentation*.",
+      "url": "https://openspec.dev/docs/",
+      "etiqueta": "openspec.dev"
+    }
+  ],
+  "libro": "Capítulo 13, página 282."
+}

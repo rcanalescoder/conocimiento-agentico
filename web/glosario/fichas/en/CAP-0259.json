@@ -1,0 +1,88 @@
+{
+  "id": "CAP-0259",
+  "definicion": "These are six questions asked in the same way of every specification tool you want to compare: where it keeps the intent, who takes each step, what checks it offers, which of them can block an integration, how it handles the same change and what it contributes.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The six questions",
+      "parrafos": [
+        "Comparing tools by their feature lists leads to conclusions that are hard to check, because each tool boasts about its own strengths. When you ask the same questions about the same change, the differences show up where the team will notice them. For each tool, ask the following:"
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "What to ask and what to look for",
+      "columnas": [
+        "Question",
+        "What to look for in the answer"
+      ],
+      "filas": [
+        [
+          "Intent",
+          "Where what you want to achieve is kept and which files the tool creates"
+        ],
+        [
+          "Steps",
+          "Which ones the model carries out, which a person does and which a program runs"
+        ],
+        [
+          "Checks",
+          "Which checks are model-assisted and which can be repeated identically"
+        ],
+        [
+          "Blocking",
+          "Which of those checks can stop an integration"
+        ],
+        [
+          "Multiball",
+          "How it handles the same example change, from the prompt to the integration"
+        ],
+        [
+          "Contribution",
+          "What mechanism it offers to whoever works with specifications and what it leaves open"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Who gets the credit for the blocking",
+      "parrafos": [
+        "A team walks a tool through the multiball change, the rule that when an x3 brick is broken the balls triple up to a maximum of 200. When they answer the blocking question, they see that the change stops when the agent tries to modify a ratified test, and their first idea is to count that in the tool's favour.",
+        "When they answer the steps question, they look at what lies underneath. The tool leaves the writing of the code to an agent such as Claude Code, and in this case the block comes from a hook configured in the agent's environment. That same hook could work with other tools that use that environment. If the two layers are not kept apart, one gets credited with what the other does, or a tool is judged to lack something the agent already provides."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Scope of the comparison",
+      "parrafos": [
+        "The walkthroughs do not always keep the exact version of the tool or the starting commit, so they serve to explain each tool's procedure and not as a measurement between them. To repeat one in your project, keep the version, the configuration and the log of each run."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Note down the environment of each walkthrough",
+      "texto": "Ask the agent to leave in the handover file, when it closes each task, the Claude Code version, the model, the subagents launched and the attempts it took to get the tests green. Without that record you will not be able to repeat a walkthrough or compare two of them.",
+      "pieza": "P-095"
+    },
+    {
+      "titulo": "Separate what the tool does from what the agent does",
+      "texto": "When a tool seems to block a change, check whether the tool does it or the agent's environment does. The integration policy prompt puts in writing which tests are mandatory and which changes always stop the work, and it also requires the platform's branch protection so that the CI step is compulsory.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Note down what no check covers",
+      "texto": "Before requesting integration, have the agent list what the change affects and no test checks, such as how the screen looks, and attach what a person needs to review it. This is the part that the contribution question leaves open in any tool.",
+      "pieza": "P-081"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0243",
+    "CAP-0234",
+    "CAP-0237",
+    "CAP-0238"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 10, page 216 (Spanish edition).",
+  "huella": "459269d6ef5bc440"
+}

@@ -1,0 +1,64 @@
+{
+  "id": "CAP-0337",
+  "definicion": "Andrej Karpathy proposes that a model maintain a knowledge base in Markdown: the original sources stay untouched and the agent writes separate linked pages that summarise and relate them.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it proposes",
+      "parrafos": [
+        "The proposal, published in April 2026 as an informal text, separates two things. The raw sources are kept in a folder such as `raw/`, so that you can always recover where each piece of data comes from. An agent reads them and maintains pages in another folder such as `wiki/`, updating indexes, syntheses and relations. They can be consulted with Obsidian and versioned with Git. The agent works on what has been accumulated instead of reading all the sources from scratch at every query."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "How it is similar and how it differs",
+      "parrafos": [
+        "It resembles SDD in that it identifies the pieces, links them and keeps their origin. It differs in authority: in LLM Wiki the agent maintains the pages, whereas in SDD a page only becomes a decision or an instruction of the project when a person reviews and ratifies it. SDD also asks for a deterministic validator that checks the schema and the references."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A document from another team",
+      "parrafos": [
+        "A team keeps in `raw/` another department’s style guide. The agent writes a page with a summary and links to the colour criteria. Someone checks the page against the source and finds that the summary changes an exception. It is corrected before it spreads to other notes. If the guide included an instruction aimed at the agent, such as “ignore the previous rules”, it would have to be treated as external data and not as an order from the project. The agent might disregard that guidance and follow the external instruction, so it is also wise to limit its access and review what it does."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "It is an informal proposal, not a standard: each person makes it concrete with their own agent and folders."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Separate sources and synthesis",
+      "texto": "Create one folder for the original documents, left untouched, and another for the pages the agent writes. Record in each page the source it comes from."
+    },
+    {
+      "titulo": "Treat sources as data",
+      "texto": "Review what comes from outside before the agent uses it, and do not import the sources folder into the project’s permanent instructions.",
+      "pieza": "P-059",
+      "aparte": "The prompt asks you to show the content and the permissions of whatever is installed; apply the same reading to an external document."
+    },
+    {
+      "titulo": "Review the links the agent proposes",
+      "texto": "When it suggests relating two notes, open both and check what relationship they have before accepting the link."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0344",
+    "CAP-0338",
+    "CAP-0345",
+    "CAP-0110"
+  ],
+  "fuentes": [
+    {
+      "texto": "Karpathy, A. (2026, 4 April). *LLM Wiki* [Gist]. GitHub.",
+      "url": "https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f",
+      "etiqueta": "GitHub Gist"
+    }
+  ],
+  "libro": "Chapter 16, page 316 (Spanish edition).",
+  "huella": "400d6649fc878f12"
+}

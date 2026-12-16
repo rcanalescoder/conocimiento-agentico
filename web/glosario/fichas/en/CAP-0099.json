@@ -1,0 +1,69 @@
+{
+  "id": "CAP-0099",
+  "definicion": "A change record is the folder for one specific change that brings together its reason, the design, the tasks and the deltas. It is kept apart from the current specification and moves to the archive when the change is merged.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it brings together",
+      "parrafos": [
+        "A change to a project involves more than code: it has a reason, sometimes a design, a list of tasks and a description of how the rules are modified. When all of that lives scattered across conversations and loose files, it is hard to review and even harder to remember later why it was done.",
+        "The change record gathers it in a folder of its own. The deltas describe only the difference from the current specification, without reproducing it in full, so you do not need to compare two complete versions to see what changes. The current specification stays in another folder, so the proposal can be reviewed next to the rule it wants to modify."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Multiball in OpenSpec",
+      "parrafos": [
+        "In OpenSpec, a tool designed for agents, the current specification is in openspec/specs/, organised by capabilities such as power-ups or scoring. The multiball proposal lives in its own folder in openspec/changes/ until it is finished:",
+        "The reason is in proposal.md, the design in design.md, the tasks in tasks.md and the deltas in the specs/ subfolder. Whoever reviews reads the proposal next to the current rules it touches. When the change is merged, the deltas are validated, incorporated into the current specification and the change record moves to the archive, where it stays as history. Whoever prepares the next change consults specs/, which already includes what was incorporated."
+      ],
+      "codigo": "openspec/\n  specs/                 current specification\n  changes/\n    add-multiball/\n      proposal.md        the reason\n      design.md          the design\n      tasks.md           the tasks\n      specs/             the proposal's deltas\n    archive/             change records of changes already merged"
+    },
+    {
+      "tipo": "nota",
+      "titulo": "The form depends on the tool",
+      "parrafos": [
+        "The file and folder names are those of OpenSpec. The project prepared for Claude Code adopts the same separation between what is current and what is proposed, but with its own templates, and an SDD application would have to define its own. With a strict policy, the change is archived only when it enters the main branch."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Keep the plan in the change folder",
+      "texto": "Ask for the plan to be written as a file in the change folder before the first edit and not deleted when it finishes. When closing, the agent compares the diff with the plan and declares the touched files that were not in it.",
+      "pieza": "P-054"
+    },
+    {
+      "titulo": "Write the change as a delta inside the change record",
+      "texto": "Mark each requirement as added, modified, removed or renamed, with at least one scenario, and copy the modified requirement in full.",
+      "pieza": "P-117"
+    },
+    {
+      "titulo": "Link what depends on another proposal",
+      "texto": "Ask for the decisions and proposals that the change depends on to be linked from its proposal and for the agent to warn you if any of them has changed.",
+      "pieza": "P-122",
+      "aparte": "The prompt names proposal.md, which is the OpenSpec file; adapt the name if your project uses another."
+    },
+    {
+      "titulo": "Archive the change record on merge",
+      "texto": "When the deltas are ratified, ask for them to be moved into the current specification and for the folder to be archived, first checking that they have not changed since the ratification.",
+      "pieza": "S-incorporar-cambio",
+      "aparte": "The skill uses the prepared project's file names: proposal.md and deltas.md. OpenSpec also uses proposal.md, but keeps its deltas in a specs/ subfolder."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0090",
+    "CAP-0238",
+    "CAP-0301",
+    "CAP-0146"
+  ],
+  "fuentes": [
+    {
+      "texto": "OpenSpec. (n.d.). *OpenSpec documentation*.",
+      "url": "https://openspec.dev/docs/",
+      "etiqueta": "openspec.dev"
+    }
+  ],
+  "libro": "Chapters 3, 9, 13 and 16 and appendices B and C, pages 59, 199, 283, 288, 321, 424, 431 and 458 (Spanish edition).",
+  "huella": "2fe272324ebf3a83"
+}

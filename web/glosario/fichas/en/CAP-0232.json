@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0232",
+  "definicion": "Flyway and Liquibase are tools that keep database schema changes as versioned files alongside the code. When deploying, they apply the ones that are missing and record in the database itself which have been run.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The problem they solve",
+      "parrafos": [
+        "When a new version of the program changes the structure of the data (adding a column, merging two tables), the deployment includes migration scripts that transform the data already stored. From then on, the code and the data have to change together, and going back stops being simple: if the previous program is deployed again on a database that has already been transformed, it finds a structure it does not recognise. Some migrations, moreover, destroy information and have no reverse script.",
+        "These tools put that work in order. Each schema change is a file with its version number that lives in the repository. When deploying, the tool looks at which files already appear as applied in the database and runs only the pending ones. With that record, the application can check at start-up whether the schema is the one it expects and, if not, stop with a clear error instead of continuing to run in a partly working state."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A bank account with a currency",
+      "parrafos": [
+        "A banking application stores the holder and the balance of each account. To add the currency, a migration to a second version of the schema is prepared. Version 1.5 of the application works both before and after the migration; 1.4 only supports the earlier schema and 1.6 needs the new one.",
+        "If someone deploys 1.6 on a database that is still on schema 1, the program stops before writing anything and the message says which migration is missing. With schema 2 already applied, you can go back from 1.6 to 1.5, which supports both. Going back to 1.4 would first require returning the data to schema 1."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "In a small project, less may be enough",
+      "parrafos": [
+        "The check does not require installing either tool. It is enough for the program and the database each to carry a version number, for example with a small table (schema_version) that adds a row per migration, and for the program to read the latest one at start-up. Flyway and Liquibase do the same with a control table of their own and with more features."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Make the program check the schema at start-up",
+      "texto": "Ask for the code to declare which schema versions it supports and, if the database is on another, to stop with a message that states the program's version, the schema's version and what to do: apply the missing migration or go back to the previous program."
+    },
+    {
+      "titulo": "Add before removing",
+      "texto": "When a change touches the structure of the data, ask for the new to be added without removing the old and for the code to work with both schemas, so that rolling back is possible. That prompt also asks to rehearse the rollback, make a copy of the data and warn you before applying a migration that destroys information, so set aside time for it.",
+      "pieza": "P-047"
+    },
+    {
+      "titulo": "Number the versions and show them",
+      "texto": "Ask for each change to receive a version number, for that number to travel in the same commit and for the application to show it at start-up and in its logs. When something fails, you will know which code was running.",
+      "pieza": "P-046"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0120",
+    "CAP-0117",
+    "CAP-0111",
+    "CAP-0035"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 6, page 167 (Spanish edition).",
+  "huella": "f487ed0816f8d2a9"
+}

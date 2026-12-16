@@ -1,0 +1,82 @@
+{
+  "id": "CAP-0262",
+  "definicion": "ReqIF y OSLC son dos estándares para que los requisitos no se queden encerrados en una herramienta. ReqIF define un formato de intercambio de requisitos con sus atributos y relaciones, y OSLC una forma de enlazar elementos del ciclo de vida que viven en herramientas distintas, como un requisito y su prueba.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "Qué resuelve cada uno",
+      "columnas": [
+        "",
+        "ReqIF",
+        "OSLC"
+      ],
+      "filas": [
+        [
+          "Nombre completo",
+          "Requirements Interchange Format, estandarizado por OMG",
+          "Open Services for Lifecycle Collaboration, familia de especificaciones de OASIS Open"
+        ],
+        [
+          "Qué hace",
+          "Mueve requisitos, con sus atributos y relaciones, de una herramienta a otra",
+          "Enlaza un recurso de una herramienta con otro que mantiene una distinta"
+        ],
+        [
+          "Qué hay que comprobar",
+          "Qué tipos y relaciones sabe representar la herramienta que importa",
+          "Que las dos herramientas compartan las convenciones del intercambio"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Enviar un requisito a otro equipo",
+      "parrafos": [
+        "Otro equipo quiere importar las fichas de requisitos del juego de los ladrillos, entre ellas la que dice que al romper un ladrillo x3 se triplican las bolas hasta un máximo de 200. Se exportan en ReqIF, que conserva el texto y los atributos de cada requisito y las relaciones entre ellos.",
+        "Antes de enviarlas hay que comprobar qué conserva la herramienta de destino al importar, por ejemplo el estado de aprobación o los vínculos con otras fichas. Si los pierde, el otro equipo recibe el texto del requisito pero no la información que lo hace fiable. Con OSLC el caso es otro: la prueba que comprueba el requisito se mantiene en una herramienta distinta, y un enlace permite abrirla desde el requisito sin copiarla."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Cuándo no hacen falta",
+      "parrafos": [
+        "Si los requisitos y las pruebas viven en el mismo repositorio, como ficheros Markdown con una cabecera YAML, se puede abrir la prueba directamente desde el requisito sin ningún estándar de por medio. Conviene recurrir a ReqIF o a OSLC cuando hay otra herramienta u otro equipo que debe entender esos requisitos."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Prueba una importación pequeña antes de enviar todo",
+      "texto": "Exporta un requisito con su estado y sus vínculos, impórtalo en la herramienta de destino y mira qué se ha perdido."
+    },
+    {
+      "titulo": "Guarda la aprobación junto al documento aprobado",
+      "texto": "Pide que se anote quién aprobó cada documento, la fecha y el commit, y que se te avise si se modifica después. Es la información que se pierde con facilidad al exportar, y la que conviene comprobar tras importar.",
+      "pieza": "P-114"
+    },
+    {
+      "titulo": "Enlaza los cambios con lo que dependen",
+      "texto": "Si un cambio depende de otra propuesta o de una decisión de arquitectura, pide que se enlacen desde la propuesta y que te avisen si alguna ha cambiado desde que se escribió. Sirve igual dentro de un repositorio que entre herramientas.",
+      "pieza": "P-122"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0013",
+    "CAP-0266",
+    "CAP-0302",
+    "CAP-0325"
+  ],
+  "fuentes": [
+    {
+      "texto": "OMG (Object Management Group). (2016). *Requirements Interchange Format, version 1.2*.",
+      "url": "https://www.omg.org/spec/ReqIF/1.2",
+      "etiqueta": "omg.org"
+    },
+    {
+      "texto": "OASIS Open. (2021). *OSLC Core Version 3.0. Part 1: Overview*.",
+      "url": "https://docs.oasis-open-projects.org/oslc-op/core/v3.0/os/oslc-core.html",
+      "etiqueta": "oasis-open-projects.org"
+    }
+  ],
+  "libro": "Capítulo 17, página 325."
+}

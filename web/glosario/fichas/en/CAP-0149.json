@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0149",
+  "definicion": "When you work with an agent, several layers are involved that tend to get mixed up: the model that reasons, the environment that puts it to work (tools, permissions, hooks, state), the interface you operate it from and, on top, whichever specification tool you use. Separating them makes it possible to know what each one provides.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What each layer provides",
+      "parrafos": [
+        "The model reads the context and proposes the next step. The agent's environment (the harness) is the software and configuration around it: it gives it tools to read and edit files or run commands, decides what context it receives, applies the permissions and checks the result. In the case of Claude, Claude is the model and Claude Code is the program around it. The interface is the screen from which we write the prompts, which may be the agent's own chat or an application that already has some behaviours built in.",
+        "A tool such as GitHub Spec Kit, OpenSpec or Kiro sits above: it defines which documents are created and in which order, but leaves writing the code to an agent. Many of the pieces that protect the work, such as the files the agent may touch, the command that runs after each edit or the block when it tries to change a ratified test, are provided by the agent's environment, which can be the same for any tool."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A block that seemed to come from another tool",
+      "parrafos": [
+        "A team tries out a specification tool on a booking application. One day the agent tries to edit a test that has already been approved and something stops it. The natural conclusion is that the specification tool protects the tests, and the team decides to keep it for that reason.",
+        "On looking at the configuration, the block comes from an agent hook, an action that the environment triggers before each edit. The specification tool does nothing with the tests. If the team changes agent or configuration, the protection may disappear. Changing only the specification tool does not necessarily remove the agent's hook. Telling the layers apart makes it possible to decide with evidence: the tool is valued for what it contributes, and the protection is moved to a place that does not depend on it.",
+        "The same happens the other way round: you can miss something in a tool that the agent you use already offers."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Each layer is changed separately",
+      "parrafos": [
+        "That separation also helps to see what the work depends on. The model, the environment and the interface may depend on one another; before replacing one, it is worth checking which settings and controls will have to be adapted. How much of what has been built survives a change of provider is analysed layer by layer."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Note which layer provides each control",
+      "texto": "For each protection you depend on (blocking an edit, running the tests, asking for permission), write down whether it is provided by the agent, the specification tool or the repository. Hooks and permissions act only if they are configured, and it is worth checking that they are."
+    },
+    {
+      "titulo": "Record the environment you work with",
+      "texto": "Ask the agent to note, when closing each task, the version of the program, the model, how many helper agents it launched and how many attempts were needed. That way, when something changes from one day to the next, you have something to compare against.",
+      "pieza": "P-095"
+    },
+    {
+      "titulo": "Test that the method survives a change of layer",
+      "texto": "Repeat a brief that is already closed with another model, rebuilding the environment from the repository alone and running the same verifiers. The prompt is long and asks for several repetitions, so it is best kept for a bounded change.",
+      "pieza": "P-099"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0286",
+    "CAP-0190",
+    "CAP-0290",
+    "CAP-0187"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 10 and 15, pages 216 and 303 (Spanish edition).",
+  "huella": "dc3b59eb4b42f9c4"
+}

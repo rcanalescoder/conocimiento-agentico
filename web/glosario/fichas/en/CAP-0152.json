@@ -1,0 +1,104 @@
+{
+  "id": "CAP-0152",
+  "definicion": "A repository can configure a programming agent in eight ways: context file, skills, subagents, commands, rules, settings, hooks and MCP servers. There is no need to use them all on the first day, and each has a different limit on what it can guarantee.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What each way contributes",
+      "parrafos": [
+        "A group of researchers counted these eight ways in 2,853 GitHub repositories and looked at which ones were used. Almost everything stays in the context file, and the few skills that appear are static text, with no scripts or automatic checks behind them. That is a picture of what is done today, not of what it is best to do.",
+        "The table summarises, using Claude Code's names, what each way is for and how far it reaches. What makes it useful is the last column: it distinguishes what guides the agent from what actually limits it."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "The eight ways and their limit",
+      "columnas": [
+        "Way",
+        "What it is for",
+        "How far it reaches"
+      ],
+      "filas": [
+        [
+          "Context file (CLAUDE.md)",
+          "Holds the repository's general instructions",
+          "It guides; the agent may not follow it"
+        ],
+        [
+          "Skills",
+          "Package a procedure for a kind of task",
+          "The agent decides whether to apply them and they do not guarantee the result"
+        ],
+        [
+          "Subagents",
+          "Give a helper agent its own context and tools",
+          "Separating agents does not ensure independence"
+        ],
+        [
+          "Commands",
+          "Commands that you launch, built in or defined in the project",
+          "They run when you invoke them"
+        ],
+        [
+          "Rules (.claude/rules)",
+          "Instructions that apply only on certain paths",
+          "They guide; they do not prevent"
+        ],
+        [
+          "Settings and permissions",
+          "Set what the agent may read, edit or run",
+          "They cover only the ways of accessing or changing things that the permission takes into account"
+        ],
+        [
+          "Hooks",
+          "Actions triggered by an event",
+          "They act only if configured, and only within their event and filter"
+        ],
+        [
+          "MCP servers",
+          "Connect external sources and tools",
+          "Connecting does not grant authority"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Start with a single way",
+      "parrafos": [
+        "A team starts an invoice management application. On the first day it creates a short CLAUDE.md with the description of the product, the folders and three rules. It sets up no skills or hooks. When a rule such as “do not disable a test to make it pass” is broken in two sessions in a row, it moves it to a hook that blocks editing of tests that have already been approved. When it repeats the same prompt over several sessions, it proposes turning it into a skill.",
+        "Each way is added when a specific problem calls for it, and the team always knows which problem motivated each one."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Start with a short CLAUDE.md",
+      "texto": "Begin with a brief file that describes the product and points to the rules you are going to use, and add more ways when a real problem justifies it. The prompt also asks for start and stop scripts to be prepared when they are needed.",
+      "pieza": "P-018"
+    },
+    {
+      "titulo": "Note which control each way provides",
+      "texto": "For each important rule, note whether it is upheld by an instruction, a hook, a permission or continuous integration. If only an instruction upholds it, the agent can skip it."
+    },
+    {
+      "titulo": "Review what already comes configured",
+      "texto": "Ask the agent to list the CLAUDE.md files it loads from this folder and the ones above it, with one sentence on what each asks for, and to point out those that do not belong to the project or clash with each other. It must not modify any of them.",
+      "pieza": "P-082"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0138",
+    "CAP-0085",
+    "CAP-0268",
+    "CAP-0261"
+  ],
+  "fuentes": [
+    {
+      "texto": "Galster, M. et al. (2026). *Configuring agentic AI coding tools: An exploratory study*. AIware 2026. ACM.",
+      "url": "https://doi.org/10.1145/3805760.3814887",
+      "etiqueta": "ACM"
+    }
+  ],
+  "libro": "Chapters 9 and 10, pages 193 and 220 (Spanish edition).",
+  "huella": "86b664e685101194"
+}

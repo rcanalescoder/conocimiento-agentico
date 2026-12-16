@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0271",
+  "definicion": "openspec validate with the --strict option is a mechanical check in OpenSpec: it reviews the structure, sections and references of a change before a person reads it. It is useful for catching errors of form before a person reviews the content.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it checks and what it leaves unchecked",
+      "parrafos": [
+        "In OpenSpec, a change lives in a folder with its reason, its design, its tasks and the deltas, that is, the modifications it proposes to the current specifications. The command is written with the name of the change and the option: openspec validate add-multibola --strict. It returns a report and an exit code, so a program can decide on that basis.",
+        "The validator looks at whether the change is well formed. It does not look at whether what it says is what was wanted. That a requirement has a scenario and is properly referenced does not prove that the scenario represents the agreed behaviour, and that is checked by the responsible person."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Validate before asking for review",
+      "parrafos": [
+        "In the brick-breaking game, the agent proposes the change add-multibola with a requirement FR-001 that says that when an x3 brick is destroyed the active balls triple without exceeding MAX_BALLS. Its scenario starts with 199 balls and expects 200. Before asking for review, the agent runs openspec validate add-multibola --strict and fixes what fails: a missing section or a broken reference.",
+        "When validation passes, the responsible person reads the intent, checks that the 199-ball scenario captures the agreed rule and ratifies the brick's value of 50 points. If validation had failed, that person would have wasted time correcting format. The ratification must be recorded alongside the exact version of the documents reviewed."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "A gate only if the CI requires it",
+      "parrafos": [
+        "On its own, validation does not prevent anything from being merged. It becomes a gate when the CI runs it on the candidate commit and the branch protection uses its result. It is worth pinning the validator's version and its inputs so that the result can be repeated."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Validate the form before reviewing the substance",
+      "texto": "Ask it to run validation with --strict before asking you for review, to fix the structural errors and to tell you which content decisions are left for you. The prompt assumes that OpenSpec is installed and that the agent can run that command.",
+      "pieza": "P-118"
+    },
+    {
+      "titulo": "Then compare the implementation with the deltas",
+      "texto": "When the code is done, ask it to compare it with the deltas and the tasks and to say which requirements have no code or test. Without correcting anything, so that you decide what gets fixed.",
+      "pieza": "P-120"
+    },
+    {
+      "titulo": "Require validation in the CI",
+      "texto": "If you want a change not to get in without being validated, write the integration policy and have the CI evaluate it on the candidate commit. The prompt will tell you which branch protection to switch on in the platform, and you do that part yourself.",
+      "pieza": "P-068"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0238",
+    "CAP-0056",
+    "CAP-0274",
+    "CAP-0306"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 13, page 291 (Spanish edition).",
+  "huella": "14afd3d5a17f54a8"
+}

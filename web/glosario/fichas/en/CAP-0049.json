@@ -1,0 +1,61 @@
+{
+  "id": "CAP-0049",
+  "definicion": "Reading the code the agent has written is not only for approving it: it also helps to decide what the next test should be. It is what Kent Beck did when building a B+ tree library with an agent, when he asked for cases the test suite did not yet have.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "A position between two extremes",
+      "parrafos": [
+        "In 2026 there was debate about how far to trust tests and when to read the code. Some programmers surround the agent with checks and do not read what it produces; others review everything. Beck offers an intermediate case, that of a B+ tree library he built with an agent in 2025, in Rust and Python.",
+        "The first two attempts piled up so much complexity that the agent stopped making progress. In the third, Beck followed each step closely. He read the code mainly to choose the next test, and stopped the agent when he saw it going round in loops, adding functions that had not been asked for or trying to disable or delete tests."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A test the suite did not have",
+      "parrafos": [
+        "On seeing an intermediate result, Beck asked for the next test to insert the keys in reverse order, a case the test suite did not yet include. The choice came from looking at what the agent had built so far.",
+        "In a project of your own something similar can be done: after a version that passes the tests, you read how the agent has solved the most delicate part and note which inputs no test exercises. That list decides what to ask for next, and the new tests are written from the rule and not from the code."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "What reading does not replace",
+      "parrafos": [
+        "Reading in order to choose tests does not turn reading into a mandatory control. It is an aid for whoever directs the work and its outcome depends on who reads; what protects the behaviour remains the executable test."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Note the pending cases before the next test",
+      "texto": "When the agent shows a version that passes, ask it for a table of the edge cases that still have no test, with their input and expected result. You decide the doubtful ones.",
+      "pieza": "P-029"
+    },
+    {
+      "titulo": "Let the mutants tell you what is missing",
+      "texto": "Review the code changes that the tests do not detect, called surviving mutants. The prompt separates the possible changes that do not alter behaviour from the gaps in the tests and proposes cases for the latter.",
+      "pieza": "P-014"
+    },
+    {
+      "titulo": "Stop the agent when it gets tangled",
+      "texto": "Ask it not to add behaviour without an accepted need and to note as a proposal any improvement that occurs to it. If you see it going round in circles, interrupt and review the plan before continuing.",
+      "pieza": "P-040"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0028",
+    "CAP-0026",
+    "CAP-0047",
+    "CAP-0071"
+  ],
+  "fuentes": [
+    {
+      "texto": "Beck, K. (2025). *Augmented coding: Beyond the vibes*. Software Design: Tidy First?",
+      "url": "https://newsletter.kentbeck.com/p/augmented-coding-beyond-the-vibes",
+      "etiqueta": "Tidy First?"
+    }
+  ],
+  "libro": "Chapter 8, page 189 (Spanish edition).",
+  "huella": "5fb0f7e29bae7099"
+}

@@ -1,0 +1,60 @@
+{
+  "id": "CAP-0236",
+  "definicion": "Conductor es una extensión de Gemini CLI que guarda en el repositorio, por cada funcionalidad o corrección, una especificación y un plan cuyas tareas se van marcando al completarlas. Así el estado del trabajo queda en ficheros y se puede retomar más tarde.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Una pista por funcionalidad",
+      "parrafos": [
+        "Conductor llama pista (track) a cada funcionalidad o corrección, y le da su propia carpeta. Dentro guarda la especificación y un plan con las tareas, que se marcan al completarlas. Las convenciones generales se guardan aparte de las pistas y pueden actualizarse cuando una funcionalidad introduce una decisión que afecta al producto.",
+        "Lo que aporta es que el estado del trabajo deja de vivir en la conversación con el agente. Quien retome la tarea, sea otra persona o el agente en una sesión nueva, abre el plan y ve qué tareas están hechas y cuáles no."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Retomar la multibola al día siguiente",
+      "parrafos": [
+        "Un equipo empieza la multibola del juego de ladrillos con Conductor. En la pista de la funcionalidad quedan la especificación del ladrillo que triplica las bolas y un plan de tareas. Tras una primera sesión se han terminado las tareas de la regla y de sus pruebas, y siguen sin hacer las de la representación en pantalla.",
+        "Al día siguiente, otra persona (o el mismo agente, sin memoria de la sesión anterior) abre la carpeta de la pista, lee el plan y continúa por la primera tarea sin marcar. No necesita que nadie le cuente lo ocurrido ni reconstruirlo desde el historial del chat."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Alcance",
+      "parrafos": [
+        "Conductor sirve para guardar el estado del trabajo. No decide quién ratifica la especificación, ni protege las pruebas, ni impide integrar un cambio; esas decisiones siguen en manos del equipo y de la integración continua."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Guarda el plan antes de empezar a editar",
+      "texto": "Pide que el plan se guarde como fichero en la carpeta del cambio antes de la primera edición, y que al cerrar se compare el cambio real con ese plan. Cualquier fichero tocado que el plan no mencionaba debe declararse.",
+      "pieza": "P-054"
+    },
+    {
+      "titulo": "Parte el trabajo en unidades que se puedan comprobar",
+      "texto": "Antes de una tarea larga, pide unidades pequeñas con qué se verá al terminar cada una, qué requisitos cubre, qué ficheros toca y cómo se comprueba. Es el tipo de plan que se puede ir marcando.",
+      "pieza": "P-024"
+    },
+    {
+      "titulo": "Actualiza el relevo cada vez que cierres una tarea",
+      "texto": "Pide que, al terminar cada tarea, el agente deje escrito quién la lleva, cuál es la tarea activa, el último commit con las pruebas en verde y lo que queda. La sesión puede cortarse sin aviso.",
+      "pieza": "P-019"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0233",
+    "CAP-0135",
+    "CAP-0093",
+    "CAP-0185"
+  ],
+  "fuentes": [
+    {
+      "texto": "Google. (2025, 17 de diciembre). *Conductor: Introducing context-driven development for Gemini CLI*. Google Developers Blog.",
+      "url": "https://developers.googleblog.com/conductor-introducing-context-driven-development-for-gemini-cli/",
+      "etiqueta": "developers.googleblog.com"
+    }
+  ],
+  "libro": "Capítulo 14, página 296."
+}

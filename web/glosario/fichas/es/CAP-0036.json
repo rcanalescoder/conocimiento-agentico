@@ -1,0 +1,76 @@
+{
+  "id": "CAP-0036",
+  "definicion": "Un caso de prueba es un ejemplo con una situación de partida, una acción y un resultado que se puede observar. Sirve para precisar cómo se entiende un requisito antes de escribir código; la prueba automatizada es el código que ejecuta el caso.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Del requisito al caso",
+      "parrafos": [
+        "Un requisito escrito en una frase admite lecturas distintas. «Los pedidos de más de 50 euros tienen un 10 % de descuento» puede dar lugar a dudas si quien lo redactó quería incluir también los pedidos de exactamente 50 euros. Un caso lo resuelve con una situación y un resultado concretos, y deja ver la diferencia entre dos personas que lo entendían de forma distinta antes de que exista una línea de código.",
+        "La palabra caso se presta a confusión, porque el desarrollo de software habla también de casos de uso. Conviene separarlos, y distinguirlos de la prueba:"
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "columnas": [
+        "",
+        "Qué describe",
+        "Ejemplo"
+      ],
+      "filas": [
+        [
+          "Caso de uso",
+          "Una interacción completa entre uno o varios actores y el sistema; de ella pueden salir varios requisitos",
+          "Una clienta llena el carrito, aplica un código y paga"
+        ],
+        [
+          "Caso de prueba",
+          "Situación inicial, acción y resultado esperado",
+          "Con un carrito de 49,99 euros no se aplica el descuento del 10 %"
+        ],
+        [
+          "Prueba",
+          "El código que ejecuta el caso y compara el resultado",
+          "El test que prepara ese carrito y comprueba que el total sigue siendo 49,99"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dos lecturas de la misma frase",
+      "parrafos": [
+        "Quien lleva el negocio entiende que con 50,00 euros ya se aplica el descuento. Con la frase sola, un agente puede escribir una comparación que lo reserve a los pedidos de más de 50, y nadie lo notaría hasta que un cliente se quejara.",
+        "Se añaden tres casos: con 49,99 euros no hay descuento, con 50,00 se aplica y el total es 45,00, y con 50,01 se aplica y, si el total se redondea al céntimo más cercano, es 45,01. Al leerlos, quien tenía otra idea del umbral la corrige, y el requisito queda con una sola lectura. Cuando se escribe la prueba, cada caso se convierte en una comprobación."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide casos antes de pedir código",
+      "texto": "Para cada regla, pide a los agentes escenarios con una situación, una acción y un resultado, y que apunten las preguntas que la especificación no responde. Las respuestas se escriben en la especificación.",
+      "pieza": "P-028"
+    },
+    {
+      "titulo": "Incluye los valores de frontera",
+      "texto": "Pide una tabla de casos límite con la entrada y el resultado esperado de cada uno, y con los dudosos marcados. Tú decides esos, y solo entonces se escriben las pruebas.",
+      "pieza": "P-029"
+    },
+    {
+      "titulo": "Comprueba que los ejemplos coinciden entre sí",
+      "texto": "Si el mismo ejemplo aparece en la especificación, en los escenarios y en las pruebas, pide una tabla con el resultado que da cada sitio. Los que difieren señalan una regla entendida de dos maneras.",
+      "pieza": "P-011"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0026",
+    "CAP-0052",
+    "CAP-0062",
+    "CAP-0298"
+  ],
+  "fuentes": [
+    {
+      "texto": "Jacobson, I., Christerson, M., Jonsson, P. y Övergaard, G. (1992). *Object-oriented software engineering: A use case driven approach*. Addison-Wesley."
+    }
+  ],
+  "libro": "Capítulo 3, páginas 51 y 53."
+}

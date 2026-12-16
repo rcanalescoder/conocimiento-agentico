@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0193",
+  "definicion": "This is the tendency to accept what an automatic system proposes without reviewing it enough, and it gets worse when there are too many questions and pauses. With an agent, that bias can lead to accepting its proposals without examining them sufficiently.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "How attention is lost",
+      "parrafos": [
+        "When an agent asks for confirmation at every step, the person answers carefully at first and, after a while, presses “accept” without reading. This is what automation bias describes (Parasuraman and Manzey, 2010). Another closely related effect is anchoring: the agent's first proposal conditions the later decisions, because people tend to adjust that proposal instead of thinking of others.",
+        "The answer is not to add more stops. Imposing a form or a minimum time for every change can end up as another formality that nobody understands. What helps is to reduce the interruptions to those that really call for a decision and to gather them in a single moment."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A list of questions before writing code",
+      "parrafos": [
+        "You are going to add a new feature to the brick-breaking game and the agent, instead of asking one thing every few minutes, hands over all its doubts together before writing a single line. Among them: whether the new balls may go over the cap of 200, what happens if two balls hit the same brick at once and in what order the impacts are resolved.",
+        "For each doubt it says what the code would do if nothing is decided and which alternatives it sees, without choosing any. You answer the questions and afterwards the answers are recorded as decisions or rules, as appropriate. The rest of the routine work moves forward without interruptions, so your attention is kept for what matters."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "In small projects, the same person may review both the functional and the technical side, but it is best for the system to tell them apart so that they can be shared out when the risk or the size grows."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the doubts together and before implementing",
+      "texto": "Ask the agent to list the decisions that the specification does not resolve, what it would do by default in each and which alternatives it sees, and not to write code until you answer.",
+      "pieza": "P-003"
+    },
+    {
+      "titulo": "Mark what the agent decides on its own",
+      "texto": "If you delegate a decision to it, ask it to record it with the alternatives as pending ratification and not to present it as your approval. The prompt also says that it should continue only with tasks that do not depend on that decision.",
+      "pieza": "P-032"
+    },
+    {
+      "titulo": "Do not interrupt the routine",
+      "texto": "Keep the pauses for decisions that change a rule, a permission or a dependency. If a pause is always answered the same way, check whether it is still needed."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0147",
+    "CAP-0144",
+    "CAP-0187",
+    "CAP-0139"
+  ],
+  "fuentes": [
+    {
+      "texto": "Parasuraman, R. and Manzey, D. H. (2010). *Complacency and bias in human use of automation: An attentional integration*. Human Factors, 52(3), 381–410.",
+      "url": "https://doi.org/10.1177/0018720810376055",
+      "etiqueta": "Human Factors 52(3)"
+    }
+  ],
+  "libro": "Chapter 2, page 45 (Spanish edition).",
+  "huella": "776a7eeaefdd3086"
+}

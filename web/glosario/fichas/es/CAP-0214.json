@@ -1,0 +1,46 @@
+{
+  "id": "CAP-0214",
+  "definicion": "SonarQube es una herramienta que analiza el código sin ejecutarlo y reúne en un único informe errores probables, problemas de seguridad, código duplicado, complejidad y cobertura de pruebas. Guarda la evolución del proyecto y aplica una puerta de calidad que decide si un cambio cumple el nivel acordado.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué añade a un linter",
+      "parrafos": [
+        "Un linter revisa el código con las reglas que el equipo ha activado, suele centrarse en un lenguaje y responde enseguida, mientras se escribe o en la integración continua. SonarQube juega en otro nivel. Reúne los avisos de calidad y seguridad con medidas como la duplicación, la complejidad y la cobertura. También puede incorporar resultados de herramientas externas, conservar la evolución del proyecto y evaluar el código nuevo frente a los umbrales acordados.",
+        "Por eso se usan juntos: el linter da la respuesta rápida mientras se escribe y SonarQube ofrece la visión de conjunto y decide si el cambio alcanza el nivel acordado. Esa puerta solo bloquea la integración si la política del repositorio exige su resultado; instalada y sin exigirse, es un informe más."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Lo que el informe de cobertura deja a la vista",
+      "parrafos": [
+        "En el juego de los ladrillos, una prueba llama a la función que calcula el número de bolas con 2 bolas y un máximo de 200 y no comprueba lo que devuelve. Sube la cobertura igual que una prueba buena y seguiría pasando aunque la función devolviese 4. Un agente, además, ha añadido por su cuenta un bonus de puntos que nadie pidió, y ninguna prueba pasa por ese código.",
+        "El informe de cobertura, procedente de SonarQube o de la herramienta de pruebas, señala qué partes quedan fuera de las pruebas; para saber qué hacen hay que revisar el código. Con cada una se decide: si el comportamiento es deseado, se lleva a la especificación y se le escribe su prueba; si no, se quita. El informe no puede decir si las pruebas comprueban algo con sentido. Por eso una cifra mínima de cobertura es un umbral útil, pero no sustituye a la revisión de lo que cada prueba verifica."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide que la puerta de calidad sea obligatoria",
+      "texto": "Escribe la política de integración con las pruebas y el resultado de la puerta que son obligatorios, haz que la CI la evalúe sobre el commit candidato y activa la protección de la rama para que no se pueda saltar. Revisa en la plataforma qué opciones te corresponde activar a ti.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Usa el informe para encontrar comportamiento que nadie pidió",
+      "texto": "Pide al agente que señale qué código no cubre ninguna prueba y qué hace. Decide en cada caso si pasa a la especificación o se elimina."
+    },
+    {
+      "titulo": "Toma las medidas como señales para investigar",
+      "texto": "Pide un informe de cierre con complejidad y avisos, indicando periodo y método. Sirve para decidir qué mirar con más atención, no para dar un cambio por bueno.",
+      "pieza": "P-066"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0241",
+    "CAP-0060",
+    "CAP-0116",
+    "CAP-0032"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 4 y 6, páginas 82 y 155."
+}

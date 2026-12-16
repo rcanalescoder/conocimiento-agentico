@@ -1,0 +1,78 @@
+{
+  "id": "CAP-0041",
+  "definicion": "Una verja es una comprobación que bloquea de verdad un cambio. Para ello tiene que reunir tres condiciones: que la pueda ejecutar un programa, que la política del proyecto exija su resultado y que, si falla, el cambio no avance.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Tres condiciones",
+      "parrafos": [
+        "Una prueba sola no impide que se integre un cambio que la hace fallar. La verja es lo que convierte esa prueba en una condición: la política del proyecto obliga a superarla antes de integrar. Una comprobación pasa a ser una verja cuando cumple las tres condiciones a la vez, y basta con que falle una para que el control quede solo como una recomendación."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "columnas": [
+        "Condición",
+        "Qué significa",
+        "Cuándo falla"
+      ],
+      "filas": [
+        [
+          "Ejecutable",
+          "La hace un programa; si se busca un resultado determinista, da el mismo veredicto cada vez en las mismas condiciones",
+          "Depende del criterio de una persona en cada ocasión"
+        ],
+        [
+          "Obligatoria",
+          "La política exige su resultado y los permisos impiden que quien implementa se salte el control",
+          "Solo está escrita en un documento o el agente puede quitarla"
+        ],
+        [
+          "Con consecuencias",
+          "Si falla, el cambio no avanza, porque el rojo bloquea la integración",
+          "El fallo se informa pero el botón de integrar sigue disponible"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El tope de bolas en tres versiones",
+      "parrafos": [
+        "En el juego de los ladrillos hay una prueba que vigila que nunca haya más de 200 bolas. Si alguien deja el tope en 201, esa prueba falla. Lo que cambia es lo que ocurre después, y se puede organizar de tres maneras.",
+        "En la primera, el README pide ejecutar las pruebas antes de integrar. Hay prueba, pero ningún programa que lo exija: no es obligatoria. En la segunda, la integración continua ejecuta la prueba y muestra el rojo, pero la plataforma permite integrar igualmente: falta la consecuencia. En la tercera, el agente puede editar el fichero de la integración continua y quitar el paso de las pruebas sin que se note: la obligación no la sostienen los permisos.",
+        "Para que funcione como verja, la prueba debe ejecutarse automáticamente, la política debe exigir su resultado y la rama debe impedir la integración si falla o está pendiente. Los permisos también deben impedir que quien hace el cambio elimine o esquive el control."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Lo que una verja no ve",
+      "parrafos": [
+        "Una verja solo comprueba lo que alguien ha sabido indicar en la prueba. Que una prueba pase no dice si comprueba lo que de verdad importa, y esa decisión sigue siendo de una persona."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide una orden única que dé el cambio por bueno",
+      "texto": "Que una sola orden compruebe que pasan todas las pruebas, que las pruebas y los casos aprobados no han cambiado y que no queda nada sin guardar, y que la integración continua ejecute esa misma orden. Pide también que te enseñe que la verja falla cuando debe.",
+      "pieza": "P-043"
+    },
+    {
+      "titulo": "Escribe la política de integración",
+      "texto": "Pide que quede en un fichero qué pruebas son obligatorias, qué rutas exigen la revisión de una persona y qué cambios detienen siempre el trabajo. Que la integración continua la evalúe sobre el commit candidato.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Activa tú la protección de la rama",
+      "texto": "Ninguna petición puede hacer obligatorio un paso por sí sola. Pregunta al agente qué opciones de protección de rama tienes que activar en la plataforma del repositorio, y actívalas tú."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0116",
+    "CAP-0122",
+    "CAP-0113",
+    "CAP-0315"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 8, página 183."
+}

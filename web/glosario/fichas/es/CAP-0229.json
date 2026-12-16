@@ -1,0 +1,63 @@
+{
+  "id": "CAP-0229",
+  "definicion": "Cucumber es la herramienta que ejecuta como pruebas los escenarios escritos en Gherkin. Lee cada línea del escenario, busca la función de código cuyo texto coincide, llamada definición de paso, y la ejecuta.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "De la frase al código",
+      "parrafos": [
+        "Gherkin es un lenguaje con pocas reglas para describir comportamientos de forma que pueda leerlos alguien que no programa. Cada escenario usa tres palabras clave: Dado fija la situación de partida, Cuando introduce el hecho que se quiere probar y Entonces recoge lo que debería poder observarse. Aslak Hellesøy creó Cucumber para automatizar estos escenarios, poco después de que Dan North formulara el BDD.",
+        "Para que un escenario se ejecute, cada paso debe conectarse con una definición de paso. Si se lanza Cucumber antes de escribirlas, informa de qué pasos faltan y propone el esqueleto de cada una. El escenario arranca en rojo, como una prueba de TDD, y pasa a verde a medida que se implementan los pasos y el comportamiento."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dos bolas activas",
+      "parrafos": [
+        "Para la multibola, el escenario dice que, con 2 bolas activas y un límite de 200, al destruir un multiplicador x3 quedan 6 bolas:"
+      ],
+      "codigo": "Escenario: dos bolas activas\n  Dado que hay 2 bolas activas y el límite es 200\n  Cuando se destruye un multiplicador-x3\n  Entonces quedan ==6== bolas activas",
+      "despues": [
+        "Si se programan las definiciones de paso para ello, Cucumber puede pasar los números de la primera frase a la función que prepara la partida y ejecutar al final una comprobación de que el juego tiene 6 bolas. Esas definiciones usan un adaptador del juego que hay que proporcionar: copiar el fragmento no basta para haber probado la implementación. Y el escenario solo es útil si antes se habló del comportamiento, porque un formato más ordenado no resuelve las dudas que ya existían."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide escenarios para cada regla y anota lo que la especificación no responde",
+      "texto": "El agente propone los escenarios con Dado, Cuando y Entonces y las preguntas que quedan abiertas. Decide tú las respuestas antes de fijar los valores.",
+      "pieza": "P-028"
+    },
+    {
+      "titulo": "Revisa los escenarios sin modificarlos",
+      "texto": "Comprueba que usan el vocabulario del glosario, que cada uno declara el estado inicial que necesita, que cada «Entonces» describe algo que el usuario puede observar y que ninguno comprueba más de una regla.",
+      "pieza": "P-009"
+    },
+    {
+      "titulo": "Comprueba que el escenario falla antes de implementar",
+      "texto": "Un escenario que nunca ha estado en rojo no demuestra que compruebe algo."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0052",
+    "CAP-0055",
+    "CAP-0029",
+    "CAP-0316"
+  ],
+  "fuentes": [
+    {
+      "texto": "Cucumber. (s. f.). *Gherkin reference*.",
+      "url": "https://cucumber.io/docs/gherkin/reference/",
+      "etiqueta": "cucumber.io"
+    },
+    {
+      "texto": "North, D. (2006). *Introducing BDD*. Better Software.",
+      "url": "https://dannorth.net/introducing-bdd/",
+      "etiqueta": "dannorth.net"
+    },
+    {
+      "texto": "Wynne, M., Hellesøy, A. y Tooke, S. (2017). *The Cucumber book: Behaviour-driven development for testers and developers* (2.ª ed.). The Pragmatic Bookshelf."
+    }
+  ],
+  "libro": "Capítulo 4, páginas 90, 92 y 113."
+}

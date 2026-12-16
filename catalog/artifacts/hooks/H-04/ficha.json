@@ -8,26 +8,33 @@
     "en": "Warn about pending work"
   },
   "descripcion": {
-    "es": "Cuando el agente da por terminada su respuesta, avisa si quedan tareas sin cerrar.",
-    "en": "When the agent considers its answer finished, warns if tasks remain open."
+    "es": "Cuando el agente da por terminada su respuesta, te avisa si quedan tareas sin marcar. No le impide parar.",
+    "en": "When the agent considers its answer finished, tells you if any tasks are still unticked. It does not stop it from finishing."
   },
-  "version": "1.0",
-  "huella": "sha256:c718fe2819446c544b8729c77f7a1ae0871f3c167f519b25963b09ba8bc06211",
+  "version": "2.0",
+  "huella": "sha256:b7884d57004165b21450d2eaa7d6acbab90966522a3037d1c09dba25bf932625",
   "archivo": "configuracion.json",
-  "versionAnterior": null,
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:c718fe2819446c544b8729c77f7a1ae0871f3c167f519b25963b09ba8bc06211"
+  },
   "hook": {
     "evento": "Stop",
     "matcher": "",
-    "orden": ".claude/hooks/pendientes.sh"
+    "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/pendientes.mjs\"",
+    "programa": {
+      "fichero": "pendientes.mjs",
+      "huella": "sha256:39ccd82e03de7ab8b2914a309ce75a7ae59e797b0fdcbef67155d61459477f01"
+    }
   },
-  "incompleto": true,
+  "incompleto": false,
   "capacidades": [],
   "capacidadesPropuestas": [
     "CAP-0167"
   ],
   "aplicabilidad": {
-    "es": "Sin restricciones conocidas",
-    "en": "No known restrictions"
+    "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
+    "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
   },
   "relaciones": [],
   "procedencia": {

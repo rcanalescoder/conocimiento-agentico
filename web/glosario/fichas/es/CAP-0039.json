@@ -1,0 +1,87 @@
+{
+  "id": "CAP-0039",
+  "definicion": "Una comprobación computacional la ejecuta un programa y, con las mismas entradas, da siempre el mismo veredicto: es rápida y barata. Una inferencial la hace un modelo que juzga, y sirve para lo que pide criterio, pero es más cara y su respuesta es probabilística.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Dos formas de mirar el resultado de un agente",
+      "parrafos": [
+        "Cuando un agente entrega un cambio, hay controles que actúan después de que haya trabajado: son los sensores (el análisis estático, las pruebas, los registros, otro agente que revisa). Birgitta Böckeler, en un texto de abril de 2026 sobre cómo se rodea a un agente de programación, distingue dos clases según quién da el veredicto, y esas dos clases son las que aquí se llaman computacional e inferencial.",
+        "Böckeler señala que los controles automáticos son útiles para detectar problemas estructurales, como dependencias prohibidas, mientras que los que emplean un modelo pueden ayudar a revisar cuestiones que requieren juicio. Si el encargo no expresa claramente lo que se quiere, ninguno de los dos puede reconstruir esa intención con fiabilidad."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "columnas": [
+        "",
+        "Computacional",
+        "Inferencial"
+      ],
+      "filas": [
+        [
+          "Quién decide",
+          "Un programa",
+          "Un modelo de lenguaje"
+        ],
+        [
+          "Veredicto al repetir",
+          "El mismo con el mismo código, entradas y entorno",
+          "Puede variar entre ejecuciones"
+        ],
+        [
+          "Coste",
+          "Bajo; se puede ejecutar en cada cambio",
+          "Alto en tiempo y dinero"
+        ],
+        [
+          "Útil para",
+          "Pruebas, análisis estático, reglas de dependencias, contratos",
+          "Juzgar si una prueba comprueba lo que importa, o si un cambio respeta la intención"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Qué se reparte en el juego de los ladrillos",
+      "parrafos": [
+        "Una regla de diseño dice que nada de la carpeta de la física puede importar la de la pantalla. Un programa que cuenta las importaciones prohibidas lo comprueba en cada cambio y siempre da el mismo resultado: es computacional. La prueba que cuenta cuántas bolas quedan tras romper un ladrillo ×3 también lo es.",
+        "Decidir si esa prueba comprueba lo que de verdad importa del juego pide otro tipo de mirada. Se puede encargar a otro agente en una sesión limpia, y su opinión sirve de aviso, pero otra ejecución podría opinar distinto. Es inferencial. Con ese reparto, lo mecánico se pasa a los sensores computacionales y el revisor con IA se reserva para el juicio."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pasa a un programa todo lo que se pueda contar",
+      "texto": "Pide que tras cada edición se ejecuten el formateador y las pruebas rápidas, sin desactivar ninguna regla para que pase. Es el tipo de comprobación que debe repetirse en cada cambio.",
+      "pieza": "P-039"
+    },
+    {
+      "titulo": "Pide un revisor que sepa qué cazaría la CI",
+      "texto": "Encarga una revisión que no arregle nada, con fichero, línea y motivo, y que marque qué hallazgos detectaría la integración continua. Lo que no detecte puede convertirse en una comprobación computacional nueva.",
+      "pieza": "P-064"
+    },
+    {
+      "titulo": "No confundas una opinión con un veredicto",
+      "texto": "La revisión de un modelo puede descubrir errores, pero no da siempre el mismo resultado. Úsala como aviso y no como condición obligatoria para integrar."
+    },
+    {
+      "titulo": "Vigila las pruebas inestables",
+      "texto": "Si una prueba da resultados distintos sobre el mismo commit, es inestable y hay que investigar qué condiciones han cambiado. Fija versiones y semillas y márcala como inestable en lugar de repetirla hasta que salga verde.",
+      "pieza": "P-075"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0290",
+    "CAP-0304",
+    "CAP-0041",
+    "CAP-0071"
+  ],
+  "fuentes": [
+    {
+      "texto": "Böckeler, B. (2026). *Harness engineering for coding agent users*.",
+      "url": "https://martinfowler.com/articles/harness-engineering.html",
+      "etiqueta": "martinfowler.com"
+    }
+  ],
+  "libro": "Capítulo 10, página 218."
+}

@@ -1,0 +1,63 @@
+{
+  "id": "CAP-0312",
+  "definicion": "Forma de trabajar en la que se escribe una especificación antes de programar para pensar mejor y ponerse de acuerdo, y después manda el código. Si nadie decide cómo se actualiza, la especificación acaba describiendo una versión antigua del programa.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cómo funciona y dónde falla",
+      "parrafos": [
+        "Es la posición más ligera del espectro, llamada *spec-first* en inglés. Se redacta la especificación, se genera la primera versión del código y, desde ahí, se sigue editando el código, a mano o con ayuda de un agente. Cuando especificación y código discrepan, manda el código, porque es lo que se ejecuta y lo que alguien ha tocado hace poco. La especificación se queda como estaba.",
+        "El peligro es silencioso. Si no se compara con la especificación, las pruebas pueden proteger lo ya implementado sin avisar de que el documento está anticuado. Suele notarse meses después, cuando alguien lo lee y no reconoce el programa. Agarwal y sus colegas estudiaron esa deriva en repositorios públicos y encontraron la tensión entre incluir detalles útiles para implementar y conservar un texto que no envejezca con cada cambio del código."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una multibola que duplica en el papel y triplica en el código",
+      "parrafos": [
+        "Un equipo redacta el diseño del juego de romper ladrillos, genera una primera versión y a partir de ahí añade niveles y potenciadores modificando directamente el código. Al cabo de unas semanas, el documento dice que la multibola duplica las bolas y el código las triplica, sin que nada avise de la diferencia. Quien lea el documento para entender el juego sacará una conclusión equivocada.",
+        "En un prototipo o una prueba de concepto, la especificación puede servir para pensar y acordar sin que se mantenga después. En un producto que sigue evolucionando, conviene valorar el riesgo de dejarla desactualizada, incluso en cambios pequeños."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "El autor del libro no cree viable trabajar en esta posición con agentes, porque, a su juicio, no permite cumplir los criterios de productividad que hoy se exigen. Es una opinión suya. Lo que define la posición en la clasificación es qué artefacto manda ante un conflicto, no quién teclea cada línea."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Decide al empezar cómo se mantendrá la especificación",
+      "texto": "Antes de escribirla, acuerda si se actualizará con cada cambio o si servirá solo para esta tarea. Si va a ser solo para esta tarea, está bien, pero déjalo por escrito para que nadie la tome después por vigente."
+    },
+    {
+      "titulo": "Compara de vez en cuando el código con el documento",
+      "texto": "Pide al agente una comparación entre lo implementado y lo acordado, sin que corrija nada, y revisa las diferencias. Es la forma de ver la deriva antes de que pase meses.",
+      "pieza": "P-120"
+    },
+    {
+      "titulo": "Pasa a la especificación anclada cuando el proyecto crezca",
+      "texto": "Si el producto va a evolucionar y lo tocarán otras personas, cambiar la especificación antes que el código evita que el documento envejezca. Los deltas son un modo de hacerlo.",
+      "pieza": "P-027"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0313",
+    "CAP-0309",
+    "CAP-0321",
+    "CAP-0300"
+  ],
+  "fuentes": [
+    {
+      "texto": "Böckeler, B. (2025). *Understanding spec-driven development: Kiro, spec-kit, and Tessl*.",
+      "url": "https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Agarwal, S. y otros (2026). *Spec-driven development as prescribed and as practiced* [Preprint].",
+      "url": "https://arxiv.org/abs/2608.25202",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Capítulo 7, página 173."
+}

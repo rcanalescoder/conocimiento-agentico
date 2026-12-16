@@ -1,0 +1,62 @@
+{
+  "id": "CAP-0330",
+  "definicion": "Un enlace simbólico permite abrir desde tu carpeta personal de Obsidian las notas guardadas en otro repositorio. Al abrirlas o modificarlas accedes a los archivos originales, sin crear copias.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué es y para qué sirve",
+      "parrafos": [
+        "Cuando cada proyecto tiene su repositorio, las notas de uno no se ven desde el otro. Una opción es abrir en Obsidian una carpeta personal (el *vault agregado*) y meter en ella un enlace simbólico por cada repositorio que quieras consultar. Un enlace simbólico es un acceso directo del sistema de ficheros: la carpeta parece contener las notas, pero son las del repositorio original. No hay copias que se queden desfasadas."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Consultar particulares desde empresas",
+      "parrafos": [
+        "Ana empieza el proyecto de banca de empresas y sabe que en el de banca de particulares se decidió quién podía anular un apunte. En macOS crea el enlace una vez:"
+      ],
+      "codigo": "ln -s \"/Users/ana/proyectos/banca-particulares\" \"/Users/ana/segundo-cerebro/banca-particulares\"",
+      "despues": [
+        "Desde su carpeta personal abre la nota de permisos, ve el grafo de relaciones con la prueba que rechazaba la petición del gestor y decide qué llevarse al proyecto nuevo. Lo que adopte lo propondrá como cambio en el repositorio de empresas, con su procedencia; el enlace solo le ha servido para mirar."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "El enlace no protege el fichero de destino: quien escriba a través de él modifica el repositorio original. Si el agente solo tiene que consultar, dale acceso de lectura a esa ruta. Obsidian desaconseja los enlaces simbólicos por el riesgo de corrupción y pérdida de datos, sobre todo al sincronizar, y por eso el enlace es una comodidad personal que no se versiona ni se exige a nadie del equipo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Da solo lectura al destino",
+      "texto": "Antes de que un agente trabaje con la carpeta enlazada, comprueba que sus permisos sobre el repositorio de origen son de lectura. Así el enlace sirve para consultar y no abre un camino para editar notas ajenas."
+    },
+    {
+      "titulo": "No versiones el enlace",
+      "texto": "Deja el enlace fuera de Git y comprueba que el repositorio se clona y funciona sin él. Si algo del proyecto dependiera de ese acceso directo, un compañero no podría reproducir el trabajo."
+    },
+    {
+      "titulo": "Pide el origen de cada hallazgo",
+      "texto": "Cuando el agente traiga algo de otro proyecto, pídele que indique el proyecto, la revisión y el fichero de donde sale, y que avise si falta alguna fuente. Esa nota no gana autoridad en el proyecto nuevo hasta que alguien la ratifique."
+    },
+    {
+      "titulo": "Empieza por el catálogo",
+      "texto": "Si de momento solo necesitas llegar a las mismas fuentes, un catálogo de proyectos con sus ubicaciones basta y no requiere enlaces simbólicos. Déjalos para cuando consultar a mano te compense."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0347",
+    "CAP-0130",
+    "CAP-0246",
+    "CAP-0345"
+  ],
+  "fuentes": [
+    {
+      "texto": "Obsidian (s. f.). Symbolic links and junctions. Obsidian Help.",
+      "url": "https://obsidian.md/help/symlinks",
+      "etiqueta": "Obsidian Help"
+    }
+  ],
+  "libro": "Capítulo 17, página 333."
+}

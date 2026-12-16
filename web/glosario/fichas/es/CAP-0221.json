@@ -1,0 +1,46 @@
+{
+  "id": "CAP-0221",
+  "definicion": "Docker crea contenedores: entornos aislados en los que se ejecutan los programas de una imagen, una plantilla de solo lectura con un sistema mínimo y lo que haga falta (Node.js, Jenkins, lo que sea). Sirve para tener el mismo entorno cada vez y para montar una integración continua en el propio ordenador.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Imagen, contenedor y entorno repetible",
+      "parrafos": [
+        "Hay que distinguir dos cosas. La imagen es la plantilla: un sistema mínimo con los programas necesarios. El contenedor es una ejecución concreta de esa imagen, aislada del resto. En Linux, los contenedores comparten el núcleo del sistema que los ejecuta, y por eso se pueden crear varios sin arrancar una máquina virtual para cada uno. En macOS o Windows, Docker Desktop aporta ese entorno Linux mediante una máquina virtual.",
+        "Para un proyecto con agentes hay dos usos. El primero es ejecutar cada comprobación en un contenedor nuevo a partir de una imagen fijada, para reducir su dependencia de lo que haya instalado en cada ordenador. El segundo es ejecutar en el propio equipo la integración y la entrega, sin gastar minutos de GitHub Actions. La licencia de Docker Desktop depende del tipo de uso, así que conviene leer sus condiciones actuales."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La integración en local con Jenkins dentro de un contenedor",
+      "parrafos": [
+        "Quien trabaja con GitHub solo como remoto instala Docker y arranca en un contenedor Jenkins, con un volumen donde guarda su configuración para no perderla al apagar. Cada tarea se ejecuta en un contenedor nuevo de Node.js, igual que GitHub preparaba un runner nuevo en cada ejecución. Las credenciales para leer el repositorio y las de publicación van al almacén de Jenkins. Hay que configurar quién puede acceder a ellas y proteger los cambios en el flujo que las utiliza.",
+        "El resultado es un ciclo completo en el ordenador propio. Tiene límites: solo comprueba mientras la máquina está encendida y Jenkins pregunta al remoto cada pocos minutos si hay commits nuevos. Además, el Jenkinsfile es un fichero más del repositorio, y un agente que lo edite podría quitar el paso de las pruebas sin que nadie lo note. Su configuración debe quedar en un volumen con permisos que el agente no tenga, y los cambios en ese fichero deben pasar por revisión."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide al agente el montaje, pero con paradas para tus decisiones",
+      "texto": "La petición crea credenciales, abre puertos y escribe ficheros, así que pide que te lo enseñe y espere tu confirmación antes de ejecutar cada paso de ese tipo. Úsala si te interesa trabajar sin nube y aceptas mantener tú las piezas.",
+      "pieza": "P-045"
+    },
+    {
+      "titulo": "Fija versiones para que el veredicto se repita",
+      "texto": "Congela las versiones de las dependencias y del entorno de pruebas y la semilla de todo lo aleatorio. Si una prueba da resultados distintos sobre el mismo commit, que se marque como inestable y no se repita hasta que salga verde.",
+      "pieza": "P-075"
+    },
+    {
+      "titulo": "Revisa quién puede cambiar el Jenkinsfile",
+      "texto": "Trátalo como los flujos de `.github/workflows/`: sus cambios pasan por revisión y su configuración queda con permisos que el agente no tiene."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0228",
+    "CAP-0264",
+    "CAP-0263",
+    "CAP-0074"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 6, página 164."
+}

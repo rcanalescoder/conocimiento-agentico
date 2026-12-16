@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0249",
+  "definicion": "Claude Code's /context command shows, at any moment, a breakdown of what takes up the session's context, so you can see what weighs most and decide what to trim before removing anything blindly.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why look at the context",
+      "parrafos": [
+        "The context is everything the agent has in front of it at each step: the project instructions, the skills loaded, the files read, the output of commands and the conversation itself. It is finite, and everything added has a cost: it takes up room and, if it brings together irrelevant information, it can distract the agent from the task. The /context breakdown shows how much each thing takes up, and decisions can be made with data: remove a long instruction, move an occasional detail into a skill that is loaded only when needed or open a new session.",
+        "The breakdown does not measure how much each element has influenced the result. To find out whether an instruction helps, you remove it and check in the real repository whether the result gets worse; and a project rule is not removed that way, because the task may keep passing only because it does not test what the rule protects."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Between two stages of the brick-breaking game",
+      "parrafos": [
+        "While building multiball in stages, a team runs /context at the end of each one. In one of them it sees that the instructions file takes up more than expected and that a long test output is still in the conversation. It moves the occasional-use details into a skill, saves the long log in a file and leaves only the failures in the conversation. The same command also confirms that a newly added subagent is loaded.",
+        "If explaining a change takes half a screen of context, it is a sign that perhaps too much work is being gathered into a single prompt and it should be divided."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Look at the breakdown between one stage and the next",
+      "texto": "Run it before starting the next stage and note what takes up the most. Combined with the consumption that /usage shows, it tells you when to compact or start afresh."
+    },
+    {
+      "titulo": "Trim what you bring into the conversation",
+      "texto": "Ask the agent, when running the tests or the project build, to bring into the conversation only the failures and the lines that explain them. If the task drags on, it should warn you so that you can compact or continue in a new session from the handover file.",
+      "pieza": "P-090"
+    },
+    {
+      "titulo": "Use context files with rules that really get reviewed",
+      "texto": "Ask for each rule to have a clear action, its reason and its conditions, and for the ones that no longer fit the project to be reviewed. What is rarely used belongs better in a skill or in the specification.",
+      "pieza": "P-055"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0134",
+    "CAP-0165",
+    "CAP-0145",
+    "CAP-0203"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 2, page 44 (Spanish edition).",
+  "huella": "4615b80d88c215f3"
+}

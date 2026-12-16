@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0257",
+  "definicion": "Playwright, Cypress and Selenium are tools that open a browser, walk through a web application as a person would and check what appears on screen. They are used for end-to-end functional tests.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What they do and why they were abandoned",
+      "parrafos": [
+        "An end-to-end test walks through the whole application, from the screen to wherever the system reaches, instead of checking an isolated function. Selenium has been automating browsers since the mid-2000s, and Cypress and Playwright, which are more recent, are common choices today. With all three you can write the journey as a script that runs again on every test.",
+        "For years these tests were expensive: they took time to write and they broke whenever a button or an identifier changed, so many teams ended up abandoning them. That is why, in the test cost pyramid, they sit at the top: there are few of them, because they are slower and more fragile than unit and integration tests."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Multiball seen from the browser",
+      "parrafos": [
+        "In the brick-breaking game, a Playwright test starts a game, moves the paddle until the ball breaks the multiplier brick and checks that three balls are on screen. The journey and the check are the same on every run, and continuous integration can launch it on every change without anyone watching.",
+        "An agent with access to the browser, for example through a Playwright MCP server, does something different: it plays, tries odd combinations and reports what it has seen. That exploration is useful, but two runs can do different things, it costs tokens each time and the verdict depends on how it interprets what it sees. If it discovers something important, that journey becomes one more test in the suite."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Division of labour between agent and tool",
+      "parrafos": [
+        "The division the consulted text defends is that the agent writes and maintains these tests, which was what made them expensive, and that the familiar tools run them deterministically. It is a working proposal, not a rule of these tools, and none of the three replaces the unit tests at the base."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Reproduce a failure with a test before fixing it",
+      "texto": "When a visible failure appears in the application, first ask for a test that reproduces it and fails for that reason, and then for the fix. The test stays in the suite. The prompt does not decide whether that test runs in the browser or is smaller, so state the level you prefer.",
+      "pieza": "P-072"
+    },
+    {
+      "titulo": "Check that the new test can fail",
+      "texto": "Before trusting a browser test, change by hand in the application code the value it watches, run it and confirm that it fails. Then undo the change.",
+      "pieza": "P-071"
+    },
+    {
+      "titulo": "Discard tests that check nothing",
+      "texto": "A script that opens the page and verifies no result always passes. Ask for no tests to be written without a check, and for the existing ones that lack one to be pointed out, first looking at whether the check is in a helper function.",
+      "pieza": "P-065"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0054",
+    "CAP-0067",
+    "CAP-0260",
+    "CAP-0113"
+  ],
+  "fuentes": [
+    {
+      "texto": "Crispin, L. and Gregory, J. (2009). *Agile testing: A practical guide for testers and agile teams*. Addison-Wesley."
+    }
+  ],
+  "libro": "Chapter 4, pages 89 and 90 (Spanish edition).",
+  "huella": "04270662d83303af"
+}

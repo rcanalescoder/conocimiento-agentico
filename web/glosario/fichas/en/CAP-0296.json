@@ -1,0 +1,62 @@
+{
+  "id": "CAP-0296",
+  "definicion": "Asking for everything at once (*one-shot*) means commissioning the whole task in a single prompt and keeping the first result, without reviewing, clarifying or correcting again. It is fine for a demonstration; it stops being fine when the product has to grow.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What you get and what is left unsaid",
+      "parrafos": [
+        "A project that starts from scratch, with no previous code to respect, is called *greenfield*, and it is the most comfortable ground for a model, because it can decide many details its own way. In a system that already exists and is in use (*brownfield*) the agent has to understand what is there, respect it and resolve dependencies that the prompt probably does not mention, and getting it right first time is much harder.",
+        "In the first case, the result of a single prompt arrives in seconds: a drawing canvas, the game loop, the collisions and an interface you can already play with. What does not arrive is the list of decisions the model took on its own: the size of the board and the layout of the bricks, the initial speed and the bounce angles, the ball's starting point, the scoring, the colours, the messages and the controls, and the order in which several events are resolved at once. All of them are in the code, but without the conversation you cannot tell which came from the prompt and which appeared during implementation without anyone asking for them. The latter are called implementation accidents."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "From the first brief to the second",
+      "parrafos": [
+        "An Arkanoid is requested in a single prompt:"
+      ],
+      "codigo": "Build an Arkanoid-style game in a single HTML file: a paddle with\nkeyboard control, a ball, a grid of bricks, a win when they are all\ndestroyed and a loss if the ball falls. It must work directly in the browser.",
+      "despues": [
+        "The result works as a demonstration. Then the second brief arrives: “add several levels and a multiball brick”. The agent has to deduce from the code what it did the first time and resolve new situations, such as the cap on balls or two collisions at once. If in doing so the speed or the bounce changes, nobody will be able to tell it whether that was agreed or just came out that way by chance.",
+        "The conversation lets you ask for modifications, but to check them you need a reference that is still available when the session is closed."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "With a prototype that is going to be thrown away you can improvise. When the product has to evolve, you need to tell apart what was asked for from what the model assumed, and in areas such as a medical application, not knowing which conditions a decision depends on would be unacceptable."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Separate what you asked for from what the model decided",
+      "texto": "If you already have a result made all at once, ask the agent to describe the behaviour it observes in the code and the tests, distinguishing what has been checked from what has been inferred and leaving as a question whatever it does not know. Then you decide what to keep.",
+      "pieza": "P-001"
+    },
+    {
+      "titulo": "Record the current behaviour before asking for the next change",
+      "texto": "If the module has no tests, ask for tests with repeatable inputs that record what it produces today, without changing the code. That way, the second brief has something to be compared against.",
+      "pieza": "P-002"
+    },
+    {
+      "titulo": "Decide the edge cases before expanding",
+      "texto": "Before asking for the levels or the multiball, have the agent prepare a table with the rule's edge cases, their input and the expected result, marking the doubtful ones. You confirm the doubtful ones before the tests are written.",
+      "pieza": "P-029"
+    },
+    {
+      "titulo": "Keep this mode for what you are going to throw away",
+      "texto": "Asking for everything at once is a good way to explore an idea or to show a demonstration. If the result is going to go further, treat it as a draft."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0307",
+    "CAP-0303",
+    "CAP-0289",
+    "CAP-0300"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 2, page 27 (Spanish edition).",
+  "huella": "c90e04706547f87c"
+}

@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0232",
+  "definicion": "Flyway y Liquibase son herramientas que guardan los cambios del esquema de la base de datos como ficheros versionados junto al código. Al desplegar, aplican los que faltan y anotan en la propia base de datos cuáles se han ejecutado.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "El problema que resuelven",
+      "parrafos": [
+        "Cuando una versión nueva del programa cambia la estructura de los datos (añadir una columna, fusionar dos tablas), el despliegue incluye scripts de migración que transforman los datos ya guardados. A partir de ahí, el código y los datos tienen que cambiar a la vez, y volver atrás deja de ser sencillo: si se despliega otra vez el programa anterior sobre una base ya transformada, encuentra una estructura que no reconoce. Algunas migraciones, además, destruyen información y no tienen un script inverso.",
+        "Estas herramientas ordenan ese trabajo. Cada cambio del esquema es un fichero con su número de versión que vive en el repositorio. Al desplegar, la herramienta mira qué ficheros ya constan como aplicados en la base y ejecuta solo los pendientes. Con ese registro, la aplicación puede consultar al arrancar si el esquema es el que espera y, si no lo es, detenerse con un error claro en lugar de funcionar a medias."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una cuenta bancaria con divisa",
+      "parrafos": [
+        "Una aplicación bancaria guarda el titular y el saldo de cada cuenta. Para añadir la divisa se prepara una migración a una segunda versión del esquema. La versión 1.5 de la aplicación funciona tanto antes como después de la migración; la 1.4 solo admite el esquema anterior y la 1.6 necesita el nuevo.",
+        "Si alguien despliega el 1.6 sobre una base que sigue en el esquema 1, el programa se detiene antes de escribir nada y el mensaje dice qué migración falta. Con el esquema 2 ya aplicado, se puede volver del 1.6 al 1.5, que admite los dos. Volver al 1.4 exigiría antes devolver los datos al esquema 1."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "En un proyecto pequeño puede bastar menos",
+      "parrafos": [
+        "La comprobación no exige instalar ninguna de las dos herramientas. Basta con que el programa y la base lleven cada uno su número de versión, por ejemplo con una tabla pequeña (schema_version) que añada una fila por migración, y con que el programa lea la última al arrancar. Flyway y Liquibase hacen lo mismo con una tabla de control propia y con más funciones."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Haz que el programa compruebe el esquema al arrancar",
+      "texto": "Pide que el código declare qué versiones del esquema admite y, si la base está en otra, se detenga con un mensaje que diga la versión del programa, la del esquema y qué hacer: aplicar la migración que falta o volver al programa anterior."
+    },
+    {
+      "titulo": "Añade antes de quitar",
+      "texto": "Cuando un cambio toque la estructura de los datos, pide que lo nuevo se añada sin retirar lo viejo y que el código funcione con los dos esquemas, de modo que la vuelta atrás sea posible. Esa petición pide también ensayar la vuelta atrás, hacer una copia de los datos y avisarte antes de aplicar una migración que destruya información, así que prepara tiempo para ello.",
+      "pieza": "P-047"
+    },
+    {
+      "titulo": "Numera las versiones y muéstralas",
+      "texto": "Pide que cada cambio reciba un número de versión, que ese número viaje en el mismo commit y que la aplicación lo muestre al arrancar y en sus registros. Cuando algo falle, sabrás qué código estaba en marcha.",
+      "pieza": "P-046"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0120",
+    "CAP-0117",
+    "CAP-0111",
+    "CAP-0035"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 6, página 167."
+}

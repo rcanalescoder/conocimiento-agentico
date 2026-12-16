@@ -193,6 +193,28 @@
         "orden": {
           "type": "string",
           "minLength": 1
+        },
+        "siFalla": {
+          "enum": [
+            "block"
+          ]
+        },
+        "programa": {
+          "type": "object",
+          "required": [
+            "fichero",
+            "huella"
+          ],
+          "properties": {
+            "fichero": {
+              "type": "string",
+              "pattern": "^[a-z0-9][a-z0-9-]{0,60}\\.mjs$"
+            },
+            "huella": {
+              "type": "string",
+              "pattern": "^sha256:[0-9a-f]{64}$"
+            }
+          }
         }
       }
     },

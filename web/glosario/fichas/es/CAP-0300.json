@@ -1,0 +1,92 @@
+{
+  "id": "CAP-0300",
+  "definicion": "Especificar es dejar por escrito, de forma ordenada y versionada, lo que debe cumplir un sistema o una parte de él (su comportamiento, cómo se comunica con otras piezas, sus restricciones y la calidad exigida) de modo que se pueda comprobar si se cumple.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué reúne una especificación",
+      "parrafos": [
+        "El glosario de ingeniería del software del IEEE la describe como un documento que establece de manera completa, precisa y verificable los requisitos, el diseño, el comportamiento u otras características de un sistema o componente y, a menudo, los procedimientos para determinar si se han cumplido. Para cada regla conviene explicar cuándo se aplica, qué debe ocurrir y qué excepciones importan. Después se revisan todas juntas para ver cómo encajan.",
+        "En el desarrollo basado en especificaciones, la intención queda escrita en una especificación versionada, fuera del chat, y cada cambio de código se comprueba contra ella. Mientras una propuesta no se ratifique, sigue siendo vigente la versión anterior, aunque la propuesta ya sirva para orientar el trabajo."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Con qué se suele confundir",
+      "columnas": [
+        "",
+        "Qué ofrece",
+        "Qué le falta"
+      ],
+      "filas": [
+        [
+          "Una petición vaga («haz que el cajero funcione bien»)",
+          "Una dirección general",
+          "Deja abiertas muchas decisiones"
+        ],
+        [
+          "El código existente",
+          "Muestra lo que ocurre hoy",
+          "No tiene por qué ser lo que se quiso acordar"
+        ],
+        [
+          "Una lista de tareas",
+          "Dice qué hay que hacer",
+          "No dice cómo comprobar que está bien hecho"
+        ],
+        [
+          "Una especificación",
+          "Reglas con su condición, su resultado comprobable y sus excepciones, revisadas en conjunto",
+          "Hay que mantenerla y ratificar sus cambios"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una regla del cajero automático",
+      "parrafos": [
+        "Para un cajero, la regla puede escribirse así:"
+      ],
+      "codigo": "Si el importe que se pide supera el saldo disponible, no se entregará dinero y se mostrará el saldo actual.",
+      "despues": [
+        "Con esta regla ya se puede construir y empezar a comprobar: se prepara una cuenta con 50 euros, se piden 100 y se mira qué ocurre. Falta probar también el caso justo, pedir 50 teniendo 50, en el que el cajero debe entregar el dinero. La especificación reúne esta regla con las demás que necesita el cajero para que se pueda revisar cómo encajan entre sí, y esa revisión conjunta es lo que la distingue de una frase suelta."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Sustituye las palabras sin medida por cifras",
+      "texto": "Si un requisito dice rápido o adecuado, pide al agente que proponga una cifra y decide tú si vale. Si un valor cambia el comportamiento, como un máximo o un límite, dale nombre y sitio en la especificación en lugar de dejarlo suelto en el código.",
+      "pieza": "P-025"
+    },
+    {
+      "titulo": "Separa lo acordado de los detalles de implementación",
+      "texto": "La especificación describe comportamiento y restricciones aceptadas. Lleva los detalles accidentales al código o a un registro de decisiones, y conserva una tecnología solo si forma parte del acuerdo o de un contrato externo.",
+      "pieza": "P-049"
+    },
+    {
+      "titulo": "Plantea cada cambio como una modificación de la vigente",
+      "texto": "En lugar de reescribirla entera, anota qué añade, qué modifica y qué retira cada cambio, y por qué. Así se ve qué parte del acuerdo se toca y la versión vigente solo cambia cuando tú lo ratificas. La petición guarda además la fecha y tus palabras.",
+      "pieza": "P-027"
+    },
+    {
+      "titulo": "Si ya tienes código, parte de lo que hace hoy",
+      "texto": "Pide una propuesta de especificación con el comportamiento observable actual, separando lo comprobado de lo deducido. Es un borrador que tú revisas, no un acuerdo.",
+      "pieza": "P-001"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0302",
+    "CAP-0003",
+    "CAP-0305",
+    "CAP-0282"
+  ],
+  "fuentes": [
+    {
+      "texto": "IEEE. (1990). *IEEE standard glossary of software engineering terminology* (IEEE Std 610.12-1990).",
+      "url": "https://doi.org/10.1109/IEEESTD.1990.101064",
+      "etiqueta": "IEEE Std 610.12-1990"
+    }
+  ],
+  "libro": "Capítulo 1, página 22; capítulo 3, página 53; capítulo 5, página 133."
+}

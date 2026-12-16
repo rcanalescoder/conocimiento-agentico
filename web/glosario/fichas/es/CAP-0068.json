@@ -1,0 +1,76 @@
+{
+  "id": "CAP-0068",
+  "definicion": "Elegir el tipo de prueba según lo que haya que proteger: unitarias para una regla concreta, escenarios BDD para acordar el comportamiento con negocio, propiedades para casos que nadie escribiría uno a uno y caracterización para el código heredado.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "Qué prueba para cada necesidad",
+      "columnas": [
+        "Tipo",
+        "Para qué sirve",
+        "En el juego de romper ladrillos"
+      ],
+      "filas": [
+        [
+          "Unitaria",
+          "Comprueba una regla concreta con entradas y resultados escritos a mano.",
+          "Con 2 bolas, la multibola deja 6; con 199, deja 200."
+        ],
+        [
+          "Escenario BDD",
+          "Describe el comportamiento en lenguaje de negocio (Dado, Cuando, Entonces) para acordarlo con quien conoce el juego.",
+          "Dos bolas activas, se rompe el ladrillo x3, quedan seis."
+        ],
+        [
+          "Basada en propiedades",
+          "Enuncia la regla y deja que una herramienta busque entradas que la rompan.",
+          "Para cualquier número de bolas entre 0 y 200, el resultado nunca pasa de 200."
+        ],
+        [
+          "Caracterización",
+          "Guarda cómo se comporta hoy un código heredado antes de cambiarlo, sin decir si es lo correcto.",
+          "Un módulo de puntuación antiguo, sin pruebas."
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Cómo se elige",
+      "parrafos": [
+        "El criterio es el riesgo del cambio: qué se rompería, a quién le afectaría y si el comportamiento ya está acordado. Entre estas pruebas puede haber pruebas-diente, que protegen comportamientos ratificados. Se le indica al agente que no las cambie sin permiso; para que esa instrucción no dependa de que la siga, hay que configurar una protección. Las pruebas de mutación y los métodos formales actúan como refuerzo de estas mismas pruebas."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Tres encargos, tres pruebas",
+      "parrafos": [
+        "El equipo debe añadir la multibola. Para acordar qué pasa con dos bolas en pantalla, escribe un escenario BDD que lea también quien diseña el juego. Para fijar el tope, escribe pruebas unitarias con los casos límite. Y para vigilar que ningún número de bolas se salte el 200, añade una prueba de propiedades.",
+        "Después le piden al agente cambiar el módulo de puntuación, antiguo y sin pruebas. Antes de tocarlo, el agente escribe pruebas de caracterización con entradas repetibles y guarda lo que produce hoy. Esas pruebas se marcan como descripción del comportamiento actual y no como regla ratificada."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide escenarios antes de implementar la regla",
+      "texto": "Para cada regla, pide escenarios con Dado, Cuando y Entonces y las preguntas que la especificación deja sin respuesta. Léelos con quien conozca el comportamiento esperado.",
+      "pieza": "P-028"
+    },
+    {
+      "titulo": "Añade propiedades donde hay límites",
+      "texto": "Si la regla tiene un máximo, un mínimo o varias reglas que se aplican a la vez, pide pruebas de propiedades con la semilla fijada. Si aparece un contraejemplo, que te lo enseñe reducido sin tocar el código.",
+      "pieza": "P-013"
+    },
+    {
+      "titulo": "Caracteriza antes de cambiar código sin pruebas",
+      "texto": "Antes de modificar un módulo heredado, pide pruebas con entradas repetibles que guarden su salida actual. Si una salida parece un defecto, que la apunte como pregunta y no la corrija.",
+      "pieza": "P-002"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0031",
+    "CAP-0027",
+    "CAP-0026"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 4, páginas 87 y 89; capítulo 21, página 355."
+}

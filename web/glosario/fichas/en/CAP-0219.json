@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0219",
+  "definicion": "An integration queue lines up the changes that want to enter the main branch and tests each one on top of the previous one, so that two changes that passed separately do not break when they are combined.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Testing changes in the order they enter",
+      "parrafos": [
+        "An integration gate checks each change before accepting it. With a single person working that is enough, but when several people or agents propose changes at the same time a gap appears: each one may have passed the tests against the version in front of it and the result of combining them may still fail. The queue closes the gap: the first is tested on the main branch, the second on the main branch plus the first, and so on.",
+        "The idea became popular with the Bors bot, from the Rust project, which tested each integration before touching the main branch. Today GitHub and GitLab offer similar queues as standard. Like any gate, it only blocks if the repository's policy makes it mandatory."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Two shop changes that clash when put together",
+      "parrafos": [
+        "Two agents are working at the same time on an online shop. One puts a 30% cap on the basket discount and, while at it, renames the function that calculates it. The other adds a new coupon that calls that function by its old name. Each proposal, tested separately against the main branch, passes all the tests.",
+        "With the queue, the first change goes in. The second is now tested on the branch that includes it and fails, because the function the coupon looks for no longer has that name. Whoever proposed it fixes it before it reaches the main branch. Without the queue, the failure would have appeared after merging both, with the main branch already broken."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write down what is required to merge and have CI evaluate it",
+      "texto": "Define which tests are mandatory, which paths require review by a person and which changes stop the work, and have a CI step check it on the candidate commit. Then review which branch protection options you need to switch on on your platform.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Prepare a single command that accepts the change",
+      "texto": "The same check you use locally must run on every proposal, including the one that no test that already existed on the main branch may disappear.",
+      "pieza": "P-043"
+    },
+    {
+      "titulo": "Switch on the queue only when there are several changes at once",
+      "texto": "If you work alone, a protected branch with mandatory checks may be enough. The queue pays off when several people or agents propose changes in parallel."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0116",
+    "CAP-0122",
+    "CAP-0113",
+    "CAP-0097"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 8, page 184 (Spanish edition).",
+  "huella": "fc2f4f1f907c853b"
+}

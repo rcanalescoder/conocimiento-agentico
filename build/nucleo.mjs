@@ -137,10 +137,21 @@ export function leerCapa(dir, origen) {
       if (existe(rutaContenido)) datos = fs.readFileSync(rutaContenido);
       else capa.errores.push(`[lectura] ${rel}: falta el fichero de contenido «${archivo}»`);
     }
-    capa.piezas.push({ ficha, carpeta: rel, datos, ruta: `${rel}/ficha.json` });
+    // El programa que ejecuta un hook va en su misma carpeta, junto a la configuración.
+    let programa = null;
+    const nombre = ficha.hook && ficha.hook.programa && ficha.hook.programa.fichero;
+    if (typeof nombre === 'string' && PROGRAMA.test(nombre)) {
+      const rutaPrograma = path.join(dir, rel, nombre);
+      if (existe(rutaPrograma)) programa = fs.readFileSync(rutaPrograma);
+      else capa.errores.push(`[lectura] ${rel}: falta el programa del hook «${nombre}»`);
+    }
+    capa.piezas.push({ ficha, carpeta: rel, datos, programa, ruta: `${rel}/ficha.json` });
   }
   return capa;
 }
+
+// Solo un nombre de fichero sencillo: nunca una ruta.
+const PROGRAMA = /^[a-z0-9][a-z0-9-]{0,60}\.mjs$/;
 
 // ---------- Validación (§7.2) ----------
 const ESQUEMA_DE_TIPO = { peticion: 'peticion.json', skill: 'skill.json', hook: 'hook.json', adr: 'adr.json' };
@@ -235,6 +246,13 @@ export function validar(general, equipo, esquemas) {
     // 6. La huella tiene que ser la del contenido, byte a byte
     if (p.datos && typeof f.huella === 'string' && f.huella !== huellaDe(p.datos)) {
       errores.push(`[huella] pieza ${f.id}: la huella de la ficha (${f.huella.slice(0, 19)}…) no coincide con la de su contenido (${huellaDe(p.datos).slice(0, 19)}…)`);
+    }
+    // La configuración de un hook dice lo mismo que su ficha, con la huella del programa: así, si cambia el programa, cambia la pieza.
+    if (f.tipo === 'hook' && p.datos && f.hook) {
+      let dentro = null;
+      try { dentro = JSON.parse(p.datos.toString('utf8')); } catch { /* se avisa abajo */ }
+      if (!dentro || canonico(dentro) !== canonico(f.hook)) errores.push(`[hook] pieza ${f.id}: la configuración no coincide con la de su ficha`);
+      if (p.programa && f.hook.programa.huella !== huellaDe(p.programa)) errores.push(`[hook] pieza ${f.id}: la huella del programa no es la de ${f.hook.programa.fichero}`);
     }
     // La petición de arranque es el texto de sus frases unidas por un espacio
     if (f.papel === 'arranque' && f.arranque && p.datos && p.datos.toString('utf8') !== f.arranque.frases.join(' ')) {
@@ -466,6 +484,8 @@ export function componer(general, equipo, { id, generado }) {
       versionAnterior: f.versionAnterior ?? null,
       hook: f.hook ?? null,
       incompleto: f.incompleto ?? false,
+      // Solo los hooks que traen su programa.
+      ...(p.programa ? { programa: { fichero: `${p.carpeta}/${f.hook.programa.fichero}`, huella: f.hook.programa.huella, contenido: p.programa.toString('utf8') } } : {}),
       capacidades: f.capacidades,
       capacidadesPropuestas: f.capacidadesPropuestas,
       aplicabilidad: f.aplicabilidad,
@@ -676,7 +696,7 @@ const textoLeeme = (indice, aviso) => `# ${indice.nombre.es}
 
 ${bloqueAvisoLeeme(aviso)}Versión ${indice.version}, edición del ${indice.fecha}. Identificador: ${indice.id}. Huella: ${indice.huella}.
 
-Este paquete contiene las piezas del catálogo en su formato nativo (peticiones, skills y la configuración de los hooks),
+Este paquete contiene las piezas del catálogo en su formato nativo (peticiones, skills y hooks, con su configuración y su programa),
 con las rutas que da el campo «fichero» de \`catalogo.json\`, que es el índice completo: capacidades, dimensiones, relaciones,
 versiones y huellas.
 
@@ -716,7 +736,7 @@ instalar, activar o aplicar cualquier pieza:
   (qué hace falta saber hacer; una capacidad sin piezas es un **hueco**: el catálogo sabe que hace falta y no tiene pieza),
   \`piezas\` (lo que resuelve una capacidad) y, en el del equipo, \`cambios\` (qué entró en cada versión, quién lo aprobó y de dónde sale).
 - \`artifacts/prompts/\`: peticiones, textos para pedirle algo a un agente. \`artifacts/skills/<id>/SKILL.md\`: skills.
-  \`artifacts/hooks/\`: la configuración de los hooks. \`artifacts/adrs/\`: decisiones (ADR).
+  \`artifacts/hooks/\`: los hooks, cada uno con su configuración (\`evento\`, \`matcher\`, \`orden\`) y el programa que ejecuta (\`.mjs\`). \`artifacts/adrs/\`: decisiones (ADR).
 - Cada pieza tiene en \`catalogo.json\` su \`fichero\` (la ruta dentro de este paquete), su \`version\`, su \`huella\` y su procedencia.
   Una pieza con \`origen: "equipo"\` es del equipo; si lleva \`adapta\`, es la versión del equipo de una pieza del libro y, en este
   equipo, vale ella.
@@ -743,6 +763,10 @@ No instales ni actives nada sin permiso del usuario. Cuando te lo dé, copia el 
 - Claude Code: \`.claude/skills/<nombre>/SKILL.md\`.
 - Codex y otros agentes: \`.agents/skills/<nombre>/SKILL.md\`, o la carpeta de skills que ya use el proyecto. Si no lo tienes
   claro, pregunta al usuario dónde ponerla antes de copiarla.
+
+Un hook son dos cosas: el programa \`.mjs\`, que va en \`.claude/hooks/\`, y su configuración, que se añade a \`.claude/settings.json\` sin borrar lo que
+ya haya: \`evento\` es la clave dentro de \`hooks\`, \`orden\` es \`command\` y \`siFalla\` es \`onFailure\`. No dejes fuera \`siFalla\`: sin esa línea, si el programa no arranca, el hook no bloquea nada. Enséñale al usuario el programa entero antes de colocarlo, adapta las rutas y la orden de pruebas a su proyecto y comprueba en una sesión
+nueva que actúa. La petición P-138 explica cómo hacerlo y sirve también para otras herramientas.
 
 Apunta en \`ruta\` la ruta donde la hayas dejado:
 
@@ -775,7 +799,8 @@ export function salidas(indice, { aviso = null } = {}) {
     { ruta: 'LEEME.md', datos: Buffer.from(textoLeeme(indice, aviso), 'utf8') },
     { ruta: 'AGENTS.md', datos: Buffer.from(textoAgentes(indice, aviso), 'utf8') },
     ...(aviso ? [{ ruta: 'AVISO-LEGAL.md', datos: aviso.es }, { ruta: 'LEGAL-NOTICE.md', datos: aviso.en }] : []),
-    ...indice.piezas.map((p) => ({ ruta: p.fichero, datos: Buffer.from(p.contenido, 'utf8') }))
+    ...indice.piezas.map((p) => ({ ruta: p.fichero, datos: Buffer.from(p.contenido, 'utf8') })),
+    ...indice.piezas.filter((p) => p.programa).map((p) => ({ ruta: p.programa.fichero, datos: Buffer.from(p.programa.contenido, 'utf8') }))
   ];
   const zip = escribirZip(entradas, indice.fecha);
   const huellas = {

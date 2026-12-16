@@ -1,0 +1,64 @@
+{
+  "id": "CAP-0229",
+  "definicion": "Cucumber is the tool that runs as tests the scenarios written in Gherkin. It reads each line of the scenario, looks for the code function whose text matches, called a step definition, and runs it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "From the sentence to the code",
+      "parrafos": [
+        "Gherkin is a language with few rules for describing behaviours in a way that someone who does not program can read. Each scenario uses three keywords: Given sets the starting situation, When introduces the event to be tested and Then states what should be observable. Aslak Hellesøy created Cucumber to automate these scenarios, shortly after Dan North formulated BDD.",
+        "For a scenario to run, each step must be connected to a step definition. If Cucumber is launched before they are written, it reports which steps are missing and proposes a skeleton for each one. The scenario starts red, like a TDD test, and turns green as the steps and the behaviour are implemented."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Two active balls",
+      "parrafos": [
+        "For multiball, the scenario says that, with 2 active balls and a limit of 200, destroying an x3 brick leaves 6 balls:"
+      ],
+      "codigo": "Scenario: two active balls\n  Given there are 2 active balls and the limit is 200\n  When an x3 brick is destroyed\n  Then there are ==6== active balls",
+      "despues": [
+        "If the step definitions are programmed for it, Cucumber can pass the numbers in the first sentence to the function that sets up the game and finally run a check that the game has 6 balls. Those definitions use a game adapter that has to be provided: copying the snippet is not enough to have tested the implementation. And the scenario is only useful if the behaviour was discussed beforehand, because a tidier format does not resolve doubts that already existed."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for scenarios for each rule and note what the specification does not answer",
+      "texto": "The agent proposes the scenarios with Given, When and Then and the questions that remain open. You decide the answers before fixing the values.",
+      "pieza": "P-028"
+    },
+    {
+      "titulo": "Review the scenarios without modifying them",
+      "texto": "Check that they use the glossary's vocabulary, that each one declares the initial state it needs, that each “Then” describes something the user can observe and that none checks more than one rule.",
+      "pieza": "P-009"
+    },
+    {
+      "titulo": "Check that the scenario fails before implementing",
+      "texto": "A scenario that has never been red does not prove that it checks anything."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0052",
+    "CAP-0055",
+    "CAP-0029",
+    "CAP-0316"
+  ],
+  "fuentes": [
+    {
+      "texto": "Cucumber. (n.d.). *Gherkin reference*.",
+      "url": "https://cucumber.io/docs/gherkin/reference/",
+      "etiqueta": "cucumber.io"
+    },
+    {
+      "texto": "North, D. (2006). *Introducing BDD*. Better Software.",
+      "url": "https://dannorth.net/introducing-bdd/",
+      "etiqueta": "dannorth.net"
+    },
+    {
+      "texto": "Wynne, M., Hellesøy, A. and Tooke, S. (2017). *The Cucumber book: Behaviour-driven development for testers and developers* (2nd ed.). The Pragmatic Bookshelf."
+    }
+  ],
+  "libro": "Chapter 4, pages 90, 92 and 113 (Spanish edition).",
+  "huella": "59b8d3e17728d848"
+}

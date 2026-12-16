@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0295",
+  "definicion": "Operation and real use are what happens when the program is in other people's hands and things appear that no test anticipated. Incidents, metrics and support requests are the evidence, and each can be turned into a new intent if you know which version it corresponds to.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What you need to make use of what happens in production",
+      "parrafos": [
+        "When a failure arrives through a support email or a player's comment, the question is where the problem lies: in the code, in the specification or in a need nobody had raised. To answer it, you must be able to relate the incident to the deployed version and to what that version claimed to meet. Knowing the version is what makes it possible to look at the code and the requirements that the person who found the failure had."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Two incidents in the game",
+      "parrafos": [
+        "With the game in the hands of players, two complaints appear. On an old laptop it runs slowly when there are many balls on screen, and a saved game is not recovered after updating. No test had foreseen either.",
+        "The first could be a code bug, but also a performance need that had not been written down: the specification does have a threshold of 16 milliseconds per frame with 200 balls, but only on a reference machine. The second points to how data is saved between versions. With each complaint noted together with the version the player had, the team can decide whether to open a fix or a new intent."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What to note about each incident",
+      "parrafos": [
+        "An agent working in the repository does not see the program running. It only knows what someone brings it, and if the complaint arrives without context it will have to guess. Note down the words of whoever reports it, the version they were using, the device and the browser, and whatever can be attached, such as a screenshot or the error log. That makes it much easier to try to reproduce the incident before deciding what to do about it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Record each complaint or incident as a prompt with its origin",
+      "texto": "Note who brings it, in what words, where it comes from and what problem it aims to solve, before proposing any solution. That skill does not capture the version or the environment on its own: add them to the record yourself when you know them.",
+      "pieza": "S-registrar-intencion"
+    },
+    {
+      "titulo": "Make the application show its version",
+      "texto": "If the person complaining can tell you which version they have, the incident can be related to what that version promised. The versioning prompt adds the number in the same commit and a Git tag, and asks for the application to display it.",
+      "pieza": "P-046"
+    },
+    {
+      "titulo": "Turn a performance requirement into a test with its environment",
+      "texto": "When a complaint looks like a requirement, such as slowness with many balls, set the load, the environment, the metric and the threshold, and add a test that fails if it is exceeded.",
+      "pieza": "P-077"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0283",
+    "CAP-0280",
+    "CAP-0292",
+    "CAP-0299"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 5, page 136, and chapter 19, page 350 (Spanish edition).",
+  "huella": "826f3bd752c7cda7"
+}

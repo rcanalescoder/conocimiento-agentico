@@ -1,0 +1,91 @@
+{
+  "id": "CAP-0234",
+  "definicion": "GitHub Spec Kit es un kit de código abierto que da a un equipo una forma común de trabajar con su agente: cada petición pasa por una especificación, un plan técnico y una lista de tareas escritos en documentos Markdown que el equipo puede revisar antes de que el agente continúe.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué instala y qué produce",
+      "parrafos": [
+        "Spec Kit no trae su propio editor ni su propio modelo. Se instala en el agente que ya usas (Claude Code, Copilot, Codex, Gemini CLI y otros). Con una herramienta de terminal, Specify CLI, deja en el repositorio plantillas, scripts y las definiciones que necesita el agente, y a partir de ahí los documentos y el código los genera el modelo de ese agente. Los documentos de cada funcionalidad viven en el repositorio y su historia en Git, de modo que quien retome el trabajo al día siguiente, persona o agente, encuentra lo que se decidió y por qué.",
+        "Además de los tres documentos (spec.md para el comportamiento, plan.md para la solución técnica y tasks.md para las unidades de trabajo), Spec Kit guarda una constitución, un fichero con las reglas que todo el trabajo posterior debe respetar: lenguaje, tecnologías permitidas, política de pruebas o condiciones para añadir una dependencia."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Pasos que puedes añadir según el riesgo",
+      "columnas": [
+        "Paso",
+        "Qué hace",
+        "Qué no hace"
+      ],
+      "filas": [
+        [
+          "clarify",
+          "Busca lo que la especificación deja abierto y pregunta; las respuestas pasan al documento.",
+          "No decide por ti."
+        ],
+        [
+          "checklist",
+          "Prepara una lista para evaluar si los requisitos están completos, son coherentes y se pueden medir.",
+          "No comprueba el código."
+        ],
+        [
+          "analyze",
+          "Compara especificación, plan y tareas y señala huecos, como un requisito sin tarea.",
+          "Es de solo lectura: avisa, pero no corrige."
+        ],
+        [
+          "converge",
+          "Tras implementar, compara el código con los tres documentos y añade a las tareas lo que falte.",
+          "No corrige el código por su cuenta."
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una multibola para el juego de ladrillos",
+      "parrafos": [
+        "El equipo ejecuta la inicialización en la raíz del proyecto, revisa lo que se ha añadido y lo guarda en Git. Después pide a Claude una constitución con los principios técnicos del juego (Canvas, lógica separada de la pantalla, desarrollo guiado por pruebas, semilla explícita) y la ratifica. Con ese marco, escribe la intención: un ladrillo que triplica las bolas activas sin pasar del máximo. Claude crea la carpeta de la funcionalidad con spec.md, el equipo responde a las dudas que surgen y solo entonces pasa al plan y a las tareas.",
+        "Un cambio pequeño puede recorrer el camino corto (constitución, especificación, plan, tareas, implementación). Uno ambiguo o caro de equivocar suma las revisiones intermedias."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Lo que sigue en tus manos",
+      "parrafos": [
+        "La constitución es un fichero editable más. Si una obligación desaparece de ella, los comandos posteriores trabajan con la nueva versión y Spec Kit no pedirá por su cuenta que otra persona ratifique el cambio. Proteger esa constitución y las pruebas exige una rama de trabajo con revisión, un fichero CODEOWNERS y reglas de rama configuradas en el repositorio, además de comprobaciones en la integración continua."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Contrasta el plan con la constitución",
+      "texto": "Antes de aceptar el plan, pide al agente que repase cada principio y diga si lo cumple. Si alguno se incumple, que explique por qué hace falta y qué alternativa más sencilla descartó, y que espere tu respuesta.",
+      "pieza": "P-102"
+    },
+    {
+      "titulo": "Revisa los tres documentos sin tocarlos",
+      "texto": "Pide una revisión de solo lectura que enumere los requisitos sin tarea, las tareas sin requisito, los términos con dos sentidos y lo que contradiga la constitución, ordenado por gravedad.",
+      "pieza": "P-103"
+    },
+    {
+      "titulo": "Protege la constitución y las pruebas aprobadas",
+      "texto": "Esta petición le dice al agente que pare y te enseñe el cambio antes de tocarlas. Es una instrucción, no un bloqueo: para impedir de verdad que se modifiquen hacen falta además permisos o la protección de la rama en el repositorio.",
+      "pieza": "P-105"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0231",
+    "CAP-0270",
+    "CAP-0022",
+    "CAP-0215"
+  ],
+  "fuentes": [
+    {
+      "texto": "GitHub. (s. f.). *GitHub Spec Kit*.",
+      "url": "https://github.github.io/spec-kit/",
+      "etiqueta": "github.github.io"
+    }
+  ],
+  "libro": "Capítulo 11, páginas 251, 252, 258 y 263."
+}

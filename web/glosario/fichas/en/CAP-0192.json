@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0192",
+  "definicion": "What the agent proposes, what checks that it is right and who authorises accepting the change must not be left in the hands of the same component. If a single piece writes, evaluates and gives the go-ahead, nobody can contradict it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Three roles worth keeping apart",
+      "parrafos": [
+        "A change goes through three distinct moments. Someone proposes the code or the rule, something checks that it meets what was agreed, and someone with authority decides whether it is accepted. When the same model does all three, it can define what the requirement means, implement it and declare sufficient the evidence it prepared itself, and the interpretation errors are reinforced at each step instead of being detected.",
+        "The separation comes in degrees. It is best to automate the checks that can be expressed with precise rules and run them in continuous integration. To compare results, the same execution conditions must also be kept. A second reviewing model also helps, but its opinion is kept as an assisted assessment and not as one more test, because on another day it may point out different things about the same change. The final authorisation belongs to a person."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Whoever writes the test does not review it",
+      "parrafos": [
+        "The agent writes the multiball tests. When it rereads them, it reads them thinking of what it wanted to check and overlooks what it took for granted. That is why a second agent, in a different session that has not seen the earlier conversation, is asked to review them with three things in front of it: the testing guide, the rule in the specification and the diff, that is, the lines that the change adds or removes.",
+        "The reviewer points out empty assertions, skipped tests and values copied from the code itself. The reviewer's opinion helps the person responsible to decide. To also require that the controls pass, you have to configure continuous integration and protect the branch so that it requires their result on that commit."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "In small projects, a single person may fill several roles. Even so, keeping them distinct in the process makes it possible to share them out when the risk or the size grows."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Have another session review the tests",
+      "texto": "Ask a second agent, without the conversation history, to review the tests with the guide, the rule and the diff. Ask it to point out what it finds and not to correct anything.",
+      "pieza": "P-008"
+    },
+    {
+      "titulo": "Ask for a list that distinguishes what CI detects",
+      "texto": "Ask the reviewer to leave a list with file, line and reason, marking which of its findings continuous integration would detect. Those that it would not are candidates for a new check.",
+      "pieza": "P-064"
+    },
+    {
+      "titulo": "Protect the values you have already ratified",
+      "texto": "State that the ratified tests and the constitution are not to be changed without your permission and that the agent must not modify the expected value of a test to make it pass. This is an instruction: if you want it to be a protection, you have to back it with permissions or an automatic check.",
+      "pieza": "P-105"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0186",
+    "CAP-0139",
+    "CAP-0187",
+    "CAP-0038"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 10, page 225 (Spanish edition).",
+  "huella": "678afb577048bad2"
+}

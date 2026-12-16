@@ -1,0 +1,78 @@
+{
+  "id": "CAP-0319",
+  "definicion": "Método de ZenWave 360, propuesto por Iván García Sainz-Aja, que separa dos bucles: uno en el que las personas moldean modelos cortos y los aprueban, y otro en el que agentes implementan y verifican de forma autónoma a partir de lo aprobado.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "El problema que quiere resolver",
+      "parrafos": [
+        "Los modelos de lenguaje escriben Markdown más rápido de lo que una persona puede leerlo. Una especificación larga en prosa acaba aprobándose sin leer, y el agente la toma después como verdad indiscutible. El método propone cambiar lo que se revisa: en vez de prosa dispersa, modelos cortos en lenguajes estructurados, a partir de los cuales se generan proyecciones que una persona sí puede mirar entera."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Los dos bucles",
+      "parrafos": [
+        "En el primer bucle (*Shape*), con la persona al mando, los flujos de negocio, los contextos acotados del dominio y los contratos de interfaz se escriben en lenguajes de modelado en texto y se revisan como proyecciones: diagramas de flujo de eventos, secuencias por rama, máquinas de estados y el código que un generador sin inteligencia artificial produce en segundos.",
+        "Nada pasa al segundo bucle (*Implement & Verify*, autónomo) sin superar una puerta con seis condiciones: que el modelo se lea y sus referencias se resuelvan sin modelo de lenguaje, que se hayan revisado las proyecciones, que personas hayan validado los datos de prueba, que las tareas estén cortadas en vertical por rama, que haya una línea base aprobada y que la generación compile. Los implementadores leen solo esa línea base, y un revisor con otro modelo comprueba cada corte frente al modelo y a los datos validados."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un hueco en el modelo durante la implementación",
+      "parrafos": [
+        "Un implementador que trabaja sobre un modelo aprobado de transferencias bancarias descubre que una situación no está cubierta: el modelo no dice qué ocurre cuando un cliente supera el límite diario a mitad de una operación. El método no le permite arreglarlo por su cuenta, ni parchear el código ni editar el modelo. Marca solo esa tarea como bloqueada y adjunta una propuesta de cambio que apunta a las líneas exactas del modelo y a la prueba que falla.",
+        "El orquestador sigue con el resto del lote. Cuando una persona aprueba una nueva línea base, se retoma la tarea bloqueada. Es un caso inventado para ilustrar el funcionamiento; el comportamiento descrito es el del método."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Se parece a trabajar con especificaciones aprobadas y pruebas en que la persona decide y el agente ejecuta, pero se diferencia en que el modelo estructurado y el generador sustituyen a la especificación en prosa. Sus límites son claros. El generador sin inteligencia artificial cubre Spring Boot en Java y Kotlin; en otras pilas el método funciona, pero el agente escribe todo el código. Sus herramientas de orquestación están todavía en fase temprana según el texto consultado, y compensa en dominios transaccionales o de eventos, no en un prototipo ligero ni en la física de un juego."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Revisa proyecciones, no páginas de prosa",
+      "texto": "Antes de aprobar una especificación larga, pide una vista breve (un diagrama por rama, una tabla de transiciones o de fronteras) y valida el comportamiento sobre ella."
+    },
+    {
+      "titulo": "Revisa la línea base sin tocarla",
+      "texto": "Pide al agente que lea la especificación, el plan y las tareas sin modificar ningún fichero y que señale qué requisito no tiene tarea, qué tarea no responde a ninguno y qué contradice las reglas del proyecto.",
+      "pieza": "P-103"
+    },
+    {
+      "titulo": "Si falta algo en el modelo, bloquea la tarea",
+      "texto": "Pide al agente que no cubra los huecos por su cuenta: que pare esa tarea, indique las líneas afectadas y la prueba que falla y siga con las demás. No hay pieza publicada para esto; puedes escribirlo en el fichero de reglas del proyecto."
+    },
+    {
+      "titulo": "Mira la documentación oficial antes de adoptarlo",
+      "texto": "El método y sus herramientas siguen cambiando. Antes de montarlo, consulta qué pilas y lenguajes cubre el generador en la documentación de ZenWave 360."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0322",
+    "CAP-0323",
+    "CAP-0308",
+    "CAP-0329"
+  ],
+  "fuentes": [
+    {
+      "texto": "García Sainz-Aja, I. (2026). *Spec-driven development Two Loops: Model-driven human in the loop*.",
+      "url": "https://ivangsa.com/articles/sdd-two-loops-model-driven-human-in-the-loop/",
+      "etiqueta": "ivangsa.com"
+    },
+    {
+      "texto": "García Sainz-Aja, I. (2026). *Spec-driven development Two Loops: Agentic away from keyboard loop*.",
+      "url": "https://ivangsa.com/articles/sdd-two-loops-agentic-away-from-keyboard-loop/",
+      "etiqueta": "ivangsa.com"
+    },
+    {
+      "texto": "ZenWave 360 (s. f.). *Two Loops: Model-driven development with agents*. ZenWave 360 Docs.",
+      "url": "https://www.zenwave360.io/docs/ai-assisted-model-driven-development/",
+      "etiqueta": "zenwave360.io"
+    }
+  ],
+  "libro": "Capítulo 14, página 298."
+}

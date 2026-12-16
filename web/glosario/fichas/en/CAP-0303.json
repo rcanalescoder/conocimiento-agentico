@@ -1,0 +1,76 @@
+{
+  "id": "CAP-0303",
+  "definicion": "When the conversation is the only place where the intent is kept, it is easy to lose agreements, leave tasks half done and not find out what the agent has decided on its own.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "What is lost when working only by conversation",
+      "columnas": [
+        "Problem",
+        "What happens"
+      ],
+      "filas": [
+        [
+          "The context gets scattered",
+          "The rules end up spread across old chats, loose notes, issues and the code. Every new session requires explaining again which agreement is in force."
+        ],
+        [
+          "The agent decides what we have not clarified",
+          "Faced with an unspecified case, the agent may carry on without asking and fill the gap with what seems most likely, which is often reasonable but different from what the project needed."
+        ],
+        [
+          "Part of the brief is left unfinished",
+          "The agent resolves the most visible parts and leaves the less obvious cases half done. When reviewing, you have to compare the result with the whole brief and read the warnings from the tests, the compiler or the agent itself."
+        ],
+        [
+          "Execution depends on the session",
+          "A usage limit, a dropped connection or a full context window can interrupt the work without making clear what was done, what is missing and where to continue from."
+        ],
+        [
+          "What is not seen may go unreviewed",
+          "On screen you can see whether the ball bounces, but not whether the code is duplicated, has security flaws or will be understood by someone else in six months. That work requires explicit rules and repeatable checks."
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A game that opens and scores wrongly",
+      "parrafos": [
+        "An Arkanoid can open, let you play and seem correct, and still score wrongly when two balls hit the same brick. Trying the game in the case we have just run only shows that it runs in that case, and to know whether it does what we asked we have to compare it with the agreed behaviour.",
+        "That is why, when the agent says it has finished, we need to know which requirements it has met and which tests show it. Each version of the game adds rules that cross with the earlier ones: when multiball triples the balls, we have to decide how many there can be at once, and with scoring, whether a brick gives its points only once even if two balls touch it. If nobody writes those answers down, the agent chooses one on its own."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Some of these problems also appear in well-documented projects; working only by chat makes them harder to see. The entry *How it differs from chatting* explains what changes when what has been agreed is kept in files."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the open questions before the code",
+      "texto": "Before a new feature, ask the agent for the list of decisions the specification does not settle and what the code would do if nothing were decided. That way you answer before the agent assumes.",
+      "pieza": "P-003"
+    },
+    {
+      "titulo": "Review the whole brief, not only what is visible",
+      "texto": "Before treating the task as finished, have the agent go over, point by point, what you asked for and say what is done, what is missing and what it could not check. Assign each pending item to someone or write down why it is postponed.",
+      "pieza": "P-041"
+    },
+    {
+      "titulo": "Write down where the work stands if it is interrupted",
+      "texto": "Ask it, whenever it stops for whatever reason, to note who has the task, what was decided, what remains and the known traps. The next session starts from there. Since a cut can come without warning, also ask it to update this during long tasks.",
+      "pieza": "P-019"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0284",
+    "CAP-0307",
+    "CAP-0275",
+    "CAP-0306"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 1, page 22 (Spanish edition).",
+  "huella": "067ba7ad24544184"
+}

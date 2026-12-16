@@ -1,0 +1,82 @@
+{
+  "id": "CAP-0120",
+  "definicion": "Before transforming data in a way that cannot be undone, you agree on compatibility between versions and on the way back. Code and data must change in a coordinated way, and the rollback is rehearsed before deploying.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why data complicates the rollback",
+      "parrafos": [
+        "Going back to an earlier version of the program is easy as long as the program stores nothing. With stored data, the old version has to keep understanding the data that the new one has left. If a version changes the structure of the database, the deployment includes migration scripts: programs that transform the existing data to fit the new schema.",
+        "Some migrations destroy information, such as dropping a column or merging two tables, and there is no inverse script that returns the database exactly as it was. That is why it is best to write them in steps: first the new thing is added without removing the old one, then the code that uses the new structure is deployed and, only when no running version depends on the old one, a later migration removes it."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The currency in the accounts table",
+      "parrafos": [
+        "In a bank, the accounts table holds in its schema 1 the holder and the balance. Later, you want to store the currency as well, and a migration adds that column: this is schema 2. The database carries a small table, for example schema_version, with the version number, a description and the date of each change, and each version of the program declares which schemas it supports."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Which schema each version of the program supports",
+      "columnas": [
+        "Program version",
+        "Schema it supports",
+        "What happens"
+      ],
+      "filas": [
+        [
+          "1.4",
+          "Only 1",
+          "Knows nothing about the currency"
+        ],
+        [
+          "1.5",
+          "1 and 2",
+          "Writes the currency, but tolerates the column not existing"
+        ],
+        [
+          "1.6",
+          "Only 2",
+          "Stops at start-up if the database is still on schema 1, with a message saying which migration is missing"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "How to go back",
+      "parrafos": [
+        "With schema 2 already applied, you can go from 1.6 back to 1.5, because it supports both schemas. Going back to 1.4 would first require returning the data to schema 1.",
+        "That is why the rollback is rehearsed before deploying and not on the day it is needed: the new version is deployed, you go back to the previous tag and you check that it starts with the already migrated data. Before applying the migration a copy of the data is made and the time it takes to restore it is noted, and if the migration irreversibly destroys information, a warning is given beforehand and a person's decision is awaited."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for changes that add before removing",
+      "texto": "When a change touches the data schema, ask for the new thing to be added without removing the old one and for the code to work with both schemas. The old one is removed in a later version, once it is clear that nobody uses it.",
+      "pieza": "P-047"
+    },
+    {
+      "titulo": "Have the program check the data version on start-up",
+      "texto": "Ask for each migration to be a versioned file, to be recorded in the versions table, and for the code to declare which schemas it supports and to stop with a clear message if they do not match.",
+      "pieza": "S-versiones-coordinadas",
+      "aparte": "The skill also assigns program version numbers and rules for services; read it in full before adopting it."
+    },
+    {
+      "titulo": "Rehearse the rollback with migrated data",
+      "texto": "Ask for the steps to be written and tested in a test environment, and for a copy to be made before migrating, together with the restore time. Being able to go back depends on the previous version being compatible with the migrated data or on a suitable recovery procedure existing.",
+      "pieza": "P-047"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0117",
+    "CAP-0232",
+    "CAP-0111",
+    "CAP-0035"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 6 and appendices A and B, pages 167, 168, 407 and 427 (Spanish edition).",
+  "huella": "97d1205de6675e20"
+}

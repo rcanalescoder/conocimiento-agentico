@@ -1,0 +1,61 @@
+{
+  "id": "CAP-0141",
+  "definicion": "El orquestador es el proceso que coordina una ejecución larga: decide en qué orden se dan los pasos, prepara lo que necesita cada uno y, si algo se interrumpe, recupera el estado guardado para continuar desde un punto seguro.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué se le encarga",
+      "parrafos": [
+        "Cuando una tarea dura varias horas y se corta, saber qué se hizo, qué falta y dónde se quedó el trabajo es más que recordar lo que el agente leyó al empezar. Esa información se llama estado de la ejecución, y alguien tiene que guardarla fuera de la conversación y volver a leerla. Ese papel lo cumple el orquestador, que en la práctica suele ser un agente o un programa.",
+        "Para que pueda recuperar el trabajo, el repositorio debe conservar qué requisitos se estaban cubriendo, qué evidencia se había producido y cuál fue el último punto seguro desde el que reanudar. El orquestador lee esos datos y reparte el resto de los pasos, con el contexto justo para cada uno."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un cambio en el carrito que se interrumpe",
+      "parrafos": [
+        "Supón que añades a una tienda en línea un descuento por cantidad y lo organizas en tres pasos: analizar las reglas de precios, implementar el cálculo y revisar el resultado. Un orquestador anota tras cada paso qué terminó y con qué commit, y guarda la salida de las pruebas.",
+        "A mitad de la implementación se acaba el cupo de la sesión. Al día siguiente el orquestador consulta el estado guardado y ve que el análisis está cerrado, que la implementación llegó hasta una tarea concreta y que el último commit con las pruebas en verde es anterior a una edición sin comprobar. Reanuda desde ese commit, no desde el principio ni desde donde recuerde el agente.",
+        "Si en cambio el estado solo existiera en la conversación, la sesión nueva tendría que reconstruirlo leyendo el código y adivinando qué estaba terminado."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Quién comprueba el trabajo",
+      "parrafos": [
+        "En un estudio con un flujo de especificaciones y puertas de aprobación, el trabajo interrumpido pudo retomarse, pero el agente que coordinaba las fases juzgaba sus propias comprobaciones. Detectó cambios no declarados en 11 de 247 bloques de trabajo y solo detuvo el trabajo en 4. Por eso conviene que el orquestador coordine y que comprobaciones automáticas independientes evalúen el cambio, sin sustituir la revisión de lo que esas comprobaciones no cubren."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Deja el estado en un fichero del repositorio",
+      "texto": "Pide al agente que, al terminar cada tarea, actualice un fichero de relevo con la tarea activa, el último commit con pruebas en verde, lo decidido y lo pendiente. Es lo que un orquestador, humano o automático, necesita para retomar. Funciona solo si el agente cumple la instrucción, y la sesión puede cortarse antes de que escriba.",
+      "pieza": "P-019"
+    },
+    {
+      "titulo": "Que el veredicto no dependa del coordinador",
+      "texto": "Define en un fichero qué pruebas son obligatorias y qué cambios detienen siempre el trabajo, y haz que la integración continua lo evalúe sobre el commit candidato. La petición también te dice qué opciones de protección de la rama activar; sin ellas, el paso de la integración no bloquea nada.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Guarda el plan y compáralo con el resultado",
+      "texto": "Si el plan queda en un fichero antes de la primera edición, quien coordine puede comparar al cerrar lo previsto con lo tocado y exigir que se explique cualquier fichero que el plan no mencionaba.",
+      "pieza": "P-054"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0162",
+    "CAP-0185",
+    "CAP-0142",
+    "CAP-0192"
+  ],
+  "fuentes": [
+    {
+      "texto": "Abdo, R. F. y Brom, P. C. (2026). *A gated spec-driven workflow: An audit-trail study of coding-agent work* [Preprint].",
+      "url": "https://arxiv.org/abs/2611.05094",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Capítulo 2, página 41."
+}

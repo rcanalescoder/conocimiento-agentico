@@ -1,0 +1,64 @@
+{
+  "id": "CAP-0312",
+  "definicion": "A way of working in which a specification is written before programming, to think better and reach agreement, and after that the code prevails. If nobody decides how it is updated, the specification ends up describing an old version of the program.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "How it works and where it fails",
+      "parrafos": [
+        "It is the lightest position on the spectrum, called *spec-first*. The specification is written, the first version of the code is generated, and from then on the code keeps being edited, by hand or with an agent's help. When specification and code disagree, the code prevails, because it is what runs and what someone has touched recently. The specification stays as it was.",
+        "The danger is silent. If the code is not compared with the specification, the tests can protect what is already implemented without warning that the document is out of date. It is usually noticed months later, when someone reads it and does not recognise the program. Agarwal and his colleagues studied that drift in public repositories and found a tension between including details that are useful for implementation and keeping a text that does not age with every change to the code."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A multiball that doubles on paper and triples in the code",
+      "parrafos": [
+        "A team writes the design of the brick-breaking game, generates a first version and from there adds levels and power-ups by modifying the code directly. After a few weeks, the document says that multiball doubles the balls and the code triples them, and nothing warns of the difference. Whoever reads the document to understand the game will draw the wrong conclusion.",
+        "In a prototype or a proof of concept, the specification can serve for thinking and agreeing without being maintained afterwards. In a product that keeps evolving, it is worth weighing the risk of leaving it out of date, even in small changes."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "The author of the book does not think it viable to work in this position with agents, because, in his judgement, it does not allow the productivity criteria that are demanded today to be met. That is his opinion. What defines the position in the classification is which artefact prevails in a conflict, not who types each line."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Decide at the start how the specification will be maintained",
+      "texto": "Before writing it, agree whether it will be updated with each change or will serve only for this task. If it is only for this task, that is fine, but put it in writing so that nobody mistakes it later for the current one."
+    },
+    {
+      "titulo": "Compare the code with the document from time to time",
+      "texto": "Ask the agent for a comparison between what is implemented and what was agreed, without fixing anything, and review the differences. It is the way to see the drift before months go by.",
+      "pieza": "P-120"
+    },
+    {
+      "titulo": "Move to the anchored specification when the project grows",
+      "texto": "If the product is going to evolve and other people will touch it, changing the specification before the code prevents the document from ageing. Deltas are one way of doing so.",
+      "pieza": "P-027"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0313",
+    "CAP-0309",
+    "CAP-0321",
+    "CAP-0300"
+  ],
+  "fuentes": [
+    {
+      "texto": "Böckeler, B. (2025). *Understanding spec-driven development: Kiro, spec-kit, and Tessl*.",
+      "url": "https://martinfowler.com/articles/exploring-gen-ai/sdd-3-tools.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Agarwal, S. et al. (2026). *Spec-driven development as prescribed and as practiced* [Preprint].",
+      "url": "https://arxiv.org/abs/2608.25202",
+      "etiqueta": "arXiv"
+    }
+  ],
+  "libro": "Chapter 7, page 173 (Spanish edition).",
+  "huella": "638229aab1a50cb7"
+}

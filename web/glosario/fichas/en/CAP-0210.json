@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0210",
+  "definicion": "`/permissions` is the Claude Code screen where you see and edit the rules that say what the agent may do without asking, what it must ask permission for first and what is forbidden. `/sandbox`, where available, is something else: it isolates the agent's access to files and the network.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Rules that are requested and isolation that is imposed",
+      "parrafos": [
+        "Permissions are divided into three groups: what is allowed without asking (allow), what is asked each time (ask) and what is denied (deny). They are written in the project settings and `/permissions` shows them in a tabbed panel. Sorting them according to risk avoids discovering them when the agent has already touched something it should not have.",
+        "Isolation works at another level. `/permissions` only shows and edits rules; what genuinely prevents a process from reaching certain files or going out to the network is the system's isolation, such as the sandbox. For a restriction to hold regardless of what the model decides, it is best to combine both with permissions of the operating system itself."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The rules of the brick game",
+      "parrafos": [
+        "In the brick-breaking game project, the commands that run the tests and the linter are allowed without asking. Confirmation is requested before editing the code in `src/`. Editing the ratified test for the maximum of 200 balls is denied and so is `git push`, so that the agent cannot change a protected test on its own or publish to the remote.",
+        "When this was tried out in manual mode, Claude Code showed 101 permission menus over the course of the run, one for each terminal command, read outside what was allowed or edit of `src/`, and `git push` was denied without even asking. That run was done with a specific version which, without a default mode specified, opened the session in a mode that approves on its own what it considers safe. It is worth checking in the official documentation which mode applies in the version you use."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "A permission guides what the agent may request; it guarantees nothing outside the routes it covers. If a protected test can be changed with another tool (a terminal command or an MCP server), the permission on editing does not protect it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Set the permissions before the first edit",
+      "texto": "Open `/permissions` at the start, divide the rules among allow, ask and deny according to risk and save them in the project settings. Keep the mode in which each permission asks you while you learn what the agent requests."
+    },
+    {
+      "titulo": "Protect what is ratified and warn about what no block covers",
+      "texto": "As well as denying editing of the approved tests and cases, prepare a check that runs by itself before each commit and prevents it if any of them has changed. This check detects changes that entered through a script, as long as it runs and is not bypassed when committing. The prompt also includes other protected actions, such as publishing or spending through the API, so review what is added to your settings.",
+      "pieza": "P-037"
+    },
+    {
+      "titulo": "Deny reading of secrets and check the other routes",
+      "texto": "Ask that the credential files are kept out of reach of the agent and its subagents, and verify that they cannot be read with the terminal or with an MCP server either. Where needed, add system isolation; permissions are only one part.",
+      "pieza": "P-087"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0086",
+    "CAP-0087",
+    "CAP-0085",
+    "CAP-0278"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 10, page 240 (Spanish edition).",
+  "huella": "0e16d5318ba17148"
+}

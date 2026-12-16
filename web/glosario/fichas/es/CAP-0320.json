@@ -1,0 +1,61 @@
+{
+  "id": "CAP-0320",
+  "definicion": "Técnicas que buscan errores sin ejecutar el programa, analizando descripciones con significado matemático: demuestran propiedades, exploran estados o buscan contraejemplos. Dafny es el ejemplo que se usa con un agente.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué hacen y qué exigen",
+      "parrafos": [
+        "Una prueba normal ejecuta el código con unos valores y mira el resultado. Una forma de aplicar métodos formales consiste en describir con precisión qué admite una función al empezar (su precondición) y qué debe cumplirse al terminar (su poscondición). Un verificador razona sobre esas condiciones y el código, en vez de limitarse a ejecutar unos cuantos ejemplos. Escribir esas descripciones ha exigido históricamente mucho tiempo y conocimiento especializado, y por eso se han usado sobre todo donde un fallo es especialmente grave. Con un agente se puede pedir que proponga las cláusulas a partir de la regla en lenguaje natural y dejar que el verificador compruebe el código."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El tope de 200 bolas demostrado",
+      "parrafos": [
+        "La regla es que la multibola triplica las bolas sin pasar de 200. En Dafny se escribe como un contrato junto a la función:"
+      ],
+      "codigo": "method Multibola(n: int) returns (r: int)\n  requires 0 <= n <= 200\n  ensures r <= 200               // nunca más de 200 bolas\n  ensures r >= n                 // nunca se pierden bolas\n  ensures n <= 66 ==> r == 3 * n // si caben, el triple exacto\n  ensures ==n > 66 ==> r == 200== // si no caben, el tope exacto\n{\n  r := 3 * n;\n  if r > 200 { r := 200; }\n}",
+      "despues": [
+        "Si alguien quita el tope y deja solo el triple, el verificador rechaza el código y señala la condición que ya no se cumple. Pero también importa que el contrato exija todo. Sin la última cláusula, una implementación que triplicase hasta 66 y devolviese n para el resto cumpliría las otras tres promesas y pasaría la verificación aunque la regla pida 200 a partir de 67. El verificador demuestra con fidelidad las cláusulas que se le dan, aunque todavía no exijan todo lo que se quería."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Es una técnica para las pocas funciones que no pueden fallar, como un tope o un cálculo con límites, no para un proyecto entero. Que el contrato exija lo que se quería lo revisa una persona."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe el contrato y busca una implementación equivocada",
+      "texto": "Para una función que no puede fallar, pide precondiciones y poscondiciones, y que el agente busque una implementación incorrecta que las cumpla. La petición indica al agente que no debilite una cláusula para que el código pase; esa instrucción por sí sola no se lo impide.",
+      "pieza": "P-030"
+    },
+    {
+      "titulo": "Sigue el procedimiento de la skill",
+      "texto": "Separa lo que la función da por supuesto de lo que promete, propone para cada promesa una versión mala que el contrato debería rechazar y espera tu revisión antes de lanzar el verificador. Úsala con una regla ya ratificada.",
+      "pieza": "S-contratos-verificables"
+    },
+    {
+      "titulo": "Usa propiedades si el verificador es demasiado",
+      "texto": "Cuando no compense un verificador, las pruebas de propiedades generan muchas entradas y buscan contraejemplos, aunque no demuestran la regla para todo valor.",
+      "pieza": "P-013"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0272",
+    "CAP-0043",
+    "CAP-0031",
+    "CAP-0298"
+  ],
+  "fuentes": [
+    {
+      "texto": "Leino, K. R. M. (2010). *Dafny: An automatic program verifier for functional correctness*. LPAR-16.",
+      "url": "https://doi.org/10.1007/978-3-642-17511-4_20",
+      "etiqueta": "LPAR-16"
+    }
+  ],
+  "libro": "Capítulo 4, páginas 109 y 110."
+}

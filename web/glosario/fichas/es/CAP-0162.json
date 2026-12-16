@@ -1,0 +1,62 @@
+{
+  "id": "CAP-0162",
+  "definicion": "El estado de una ejecución larga es lo que dice qué se ha hecho, qué falta y cuál es el último punto seguro desde el que reanudar una tarea que se interrumpe. Es más que el contexto con el que empezó el agente, y tiene que guardarse fuera de la conversación.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Contexto y estado no son lo mismo",
+      "parrafos": [
+        "Recargar las mismas instrucciones al empezar una sesión ayuda al agente a recordar las reglas, pero no conserva el estado de lo que se estaba haciendo. Pensemos en una tarea de varias horas que se corta. Para continuar hay que saber qué requisitos se estaban cubriendo, qué evidencia se había producido y en qué punto quedó el trabajo. Eso describe la ejecución, y no estaba en lo que recibió el agente al empezar.",
+        "Si el agente se detiene, otro proceso (otra sesión, un orquestador o una persona) debe poder reconstruir esa información a partir de lo que conserva el repositorio. Por eso el estado se guarda en ficheros versionados, con puntos desde los que reanudar y alguna comprobación que diga en qué situación quedó cada cosa. La conversación, en cambio, se compacta y pierde detalle, y los puntos de control del propio programa pertenecen a la sesión."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El fichero de relevo a mitad de un cambio",
+      "parrafos": [
+        "En un cambio de cinco tareas sobre las reglas de puntuación de un juego, el agente mantiene un fichero de relevo con un contenido como este:"
+      ],
+      "codigo": "## Estado\nCambio activo: changes/multibola/\nTarea activa: 3 de 5, puntuar una sola vez por ladrillo (FR-003)\nÚltimo commit con las pruebas en verde: ==a1b2c3d==\nSiguiente paso: escribir la prueba de dos bolas que golpean el mismo ladrillo\n\n## Pendiente de ratificar\n- Las bolas nuevas heredan la velocidad de la original (lo eligió el agente)",
+      "despues": [
+        "Una sesión nueva que lea solo ese fichero, el historial de Git y el resultado de las pruebas debería poder contestar cuál es la tarea activa y cuál es el siguiente paso. Esa es la comprobación de que el relevo sirve. El fichero lo escribe el agente y nadie asegura por sí solo que sea cierto: el commit con las pruebas en verde que anota hay que poder contrastarlo con la integración continua, que es la que ejecuta las pruebas sobre ese commit."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Un requisito para una aplicación que lo gestione",
+      "parrafos": [
+        "Si lo que se construye es una aplicación que coordina trabajo con agentes, el estado puede exigirse como requisito: si la sesión se corta, debe reanudarse desde el último estado confirmado y dejar el paso interrumpido como pendiente de conciliar, en lugar de darlo por hecho."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Que el agente actualice el relevo al cerrar cada tarea",
+      "texto": "Pide que al terminar cada tarea, o al tener que parar a medias, actualice el fichero con quién lo lleva, la tarea activa, el último commit en verde, lo decidido, lo pendiente y las trampas conocidas. Puede saltarse la instrucción, y la sesión puede cortarse antes de que escriba.",
+      "pieza": "P-019"
+    },
+    {
+      "titulo": "Anota el entorno junto al estado",
+      "texto": "Haz que el relevo recoja también la versión del agente, el modelo usado, cuántos subagentes se lanzaron y cuántos intentos hicieron falta hasta tener las pruebas en verde. Sirve para comparar si algo cambia entre sesiones.",
+      "pieza": "P-095"
+    },
+    {
+      "titulo": "Comprueba que otra sesión puede continuar",
+      "texto": "Abre una sesión nueva sin explicarle nada y pídele que, solo con el relevo y el historial, diga qué tarea estaba activa y cuál es el siguiente paso. Si le falta algo para responder, ese hueco es lo que hay que añadir al fichero."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0185",
+    "CAP-0135",
+    "CAP-0179",
+    "CAP-0141"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic (2025, 26 de noviembre). *Effective harnesses for long-running agents*.",
+      "url": "https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents",
+      "etiqueta": "anthropic.com"
+    }
+  ],
+  "libro": "Capítulos 2, 4, 18, 19 y 20, páginas 40, 92, 340, 343 y 350."
+}

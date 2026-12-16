@@ -1,0 +1,92 @@
+{
+  "id": "CAP-0302",
+  "definicion": "A structured requirement is an obligation of the system written with a fixed template and an identifier. It separates the event that triggers it, the state in which it applies and the response that can be observed, which makes it easier to notice that two people are reading it differently.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "A sentence nobody can check",
+      "parrafos": [
+        "Without a template, a game rule might be written as “the multiball brick must behave reasonably and not break the game”. Each reader understands something different and no test can decide whether it is met. A structured requirement forces you to say which event triggers the rule, in what situation and what result can be counted.",
+        "The template most used here is called EARS (*Easy Approach to Requirements Syntax*). It was proposed at Rolls-Royce for the requirements of aircraft engines. It offers five patterns that can be combined:"
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "columnas": [
+        "Pattern",
+        "Example in Arkanoid"
+      ],
+      "filas": [
+        [
+          "Ubiquitous (always applies)",
+          "THE SYSTEM SHALL produce the same score with the same version, initial state, generator, seed, inputs and simulation conditions."
+        ],
+        [
+          "Event-driven",
+          "WHEN an x3-multiplier is destroyed, THE SYSTEM SHALL triple the active balls, without going over 200."
+        ],
+        [
+          "State-driven",
+          "WHILE there are 200 active balls, THE SYSTEM SHALL NOT create any more."
+        ],
+        [
+          "Unwanted behaviour",
+          "IF tripling would exceed the limit, THEN THE SYSTEM SHALL create only the balls that fit."
+        ],
+        [
+          "Optional",
+          "WHERE the variant includes a speed bonus, THE SYSTEM SHALL apply it once per brick."
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The multiplier brick",
+      "parrafos": [
+        "Requirement FR-001 for multiball, with the cap on balls named as a value of its own (FR-002, MAX_BALLS = 200):"
+      ],
+      "codigo": "FR-001  WHEN an x3-multiplier brick is destroyed,\n        THE SYSTEM SHALL leave ==min(3 × n, 200)== balls active,\n        where n is the number of active balls before the impact.",
+      "despues": [
+        "The formula `min(3 × n, 200)` means “the smaller of the two numbers”: triple the balls or 200. With this text the rule can be checked without reading the code: with two balls in play there are six, and with 199 there are 200. “Active ball” has its own definition (a ball in play that has not fallen below the paddle), so that everyone is talking about the same thing. Separating the trigger, the state and the response forces you to fill in gaps that a free sentence usually hides, and gives the agent pieces that are easier to turn into questions and candidate tests. Deciding whether the rule is the right one remains a person's job."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Each ratified requirement can be saved in a file of its own inside `specs/`, with a header giving its identifier, its status, its version, who decides it and ratified it, the prompt it comes from and the cases, decisions and tests that go with it. The rule goes below, written in EARS."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for requirements with an identifier and a template",
+      "texto": "Ask for each requirement to carry its identifier, follow an EARS template and use the glossary terms, without choosing a technology. Read them yourself before accepting them: the template orders the rule, but does not decide whether it is the right one.",
+      "pieza": "S-requisitos"
+    },
+    {
+      "titulo": "Put a measure on every quality requirement",
+      "texto": "Ask for each quality requirement (performance, security, accessibility) to have an observable condition and a check; if it uses a quantity, it should set the measure, the threshold and the environment.",
+      "pieza": "P-049"
+    },
+    {
+      "titulo": "Save each requirement in its own file with its header",
+      "texto": "Ask it to create the folder structure with the specification and to save each requirement in a file of its own in `specs/`. The prompt also creates other folders of the method, so read it before running it.",
+      "pieza": "P-017"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0300",
+    "CAP-0305",
+    "CAP-0292",
+    "CAP-0293"
+  ],
+  "fuentes": [
+    {
+      "texto": "Mavin, A., Wilkinson, P., Harwood, A. and Novak, M. (2009). *Easy approach to requirements syntax (EARS)*. In 2009 17th IEEE International Requirements Engineering Conference (pp. 317–322). IEEE.",
+      "url": "https://doi.org/10.1109/RE.2009.9",
+      "etiqueta": "IEEE RE 2009"
+    }
+  ],
+  "libro": "Chapter 3, pages 51, 57, 66 and 68; chapter 4, pages 113, 117 and 120 (Spanish edition).",
+  "huella": "bbc8ee829e7de8d0"
+}

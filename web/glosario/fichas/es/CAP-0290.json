@@ -1,0 +1,102 @@
+{
+  "id": "CAP-0290",
+  "subtitulo": "Harness engineering",
+  "definicion": "Las guías orientan al agente antes de que trabaje (reglas, documentación, especificación, herramientas) y los sensores revisan lo que ha hecho y le devuelven una señal con la que puede corregirse (pruebas, análisis estático, un agente revisor).",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Dos clases de controles",
+      "parrafos": [
+        "En abril de 2026, Birgitta Böckeler publicó en martinfowler.com un modelo para ordenar todo lo que rodea a un agente de programación. Según Fowler, diseñar ese entorno es la habilidad que pasa a ser central. Las guías actúan antes y pueden ser textos, como principios o documentación de referencia, o herramientas que el agente consulta mientras escribe, por ejemplo un servidor de lenguaje que le dice dónde se define una función. Los sensores actúan después y miran el resultado.",
+        "Unos y otros pueden ser computacionales, es decir, deterministas y rápidos, o inferenciales, cuando es un modelo el que juzga. Se necesitan los dos. Sin guías, el agente corrige lo que detectan las pruebas, pero puede volver a cometer el mismo error en la tarea siguiente. Sin sensores, no sabes si ha seguido las reglas."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Cómo se reparten las piezas del método",
+      "columnas": [
+        "",
+        "Guías",
+        "Sensores"
+      ],
+      "filas": [
+        [
+          "Cuándo actúan",
+          "Antes de que el agente trabaje",
+          "Cuando el resultado ya existe"
+        ],
+        [
+          "Ejemplos",
+          "La especificación, el fichero de contexto, las skills",
+          "Las pruebas, el análisis estático (programas que revisan el código sin ejecutarlo), las verjas (controles que impiden incorporar un cambio) y un agente que revisa"
+        ],
+        [
+          "Qué detectan o evitan",
+          "Orientan: dicen qué se quiere y cómo trabajar",
+          "Computacionales: lo estructural (duplicados, complejidad, cobertura que falta, desviaciones de la arquitectura). Inferenciales: lo que pide juicio, a mayor coste y con resultado probabilístico"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un ejemplo pequeño",
+      "parrafos": [
+        "En el juego de romper ladrillos hay una regla: nunca puede haber más de 200 bolas. Escribirla en la especificación es una guía, porque el agente la lee antes de tocar la multibola. La prueba que rompe un ladrillo x3 con 199 bolas en juego es un sensor: si el agente se equivoca, falla, y con ese resultado puede corregirlo."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Las reglas de arquitectura pasan de la instrucción al control",
+      "parrafos": [
+        "OpenAI ha contado cómo construyó con agentes un producto de alrededor de un millón de líneas. El fichero de contexto que leían los agentes era breve y remitía a la documentación versionada del repositorio, y varios programas comprobaban que los enlaces seguían vivos y que la documentación no se había quedado atrás respecto al código.",
+        "Las reglas de arquitectura, como qué módulo puede llamar a cuál, dejaron de depender de que el agente las recordara: se convirtieron en linters (programas que revisan el código sin ejecutarlo) y en pruebas estructurales que fallan en cuanto un cambio rompe la frontera. De esa experiencia se pueden sacar tres prácticas: un fichero de contexto que sea índice breve, scripts que vigilen que la documentación no caduca y reglas de arquitectura convertidas en sensores."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Los sensores detectan mal un diagnóstico equivocado o una instrucción mal entendida. Una prueba puede descubrir alguna consecuencia, pero solo si alguien dejó escrito antes qué resultado se esperaba."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pasa a un sensor lo que un programa pueda comprobar",
+      "texto": "Si una norma del fichero de contexto trata de formato, dependencias o estructura, comprueba si un linter o una prueba pueden vigilarla en segundos. En ese caso, quítala del texto y deja que la compruebe el código, de modo que el fichero conserve solo las decisiones de negocio y lo que ningún sensor sabe revisar."
+    },
+    {
+      "titulo": "Ejecuta comprobaciones después de cada edición",
+      "texto": "Pide al agente que, tras cada cambio, pase el formateador y las pruebas rápidas, y que no desactive una regla para conseguir que pase. La petición propone también un tamaño máximo de ficheros y funciones: ajústalo a tu proyecto.",
+      "pieza": "P-039"
+    },
+    {
+      "titulo": "Reserva la revisión por otro agente para lo que pide juicio",
+      "texto": "Ábrelo en una sesión nueva y sin permiso para escribir. Sirve para lo que un programa no sabe valorar, pero cuesta más y no es determinista. Pídele una lista con fichero, línea y motivo, y fíjate en qué hallazgos habría detectado también la integración continua.",
+      "pieza": "P-064"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0304",
+    "CAP-0286",
+    "CAP-0315",
+    "CAP-0145"
+  ],
+  "fuentes": [
+    {
+      "texto": "Böckeler, B. (2026, 2 de abril). *Harness engineering for coding agent users*. martinfowler.com.",
+      "url": "https://martinfowler.com/articles/harness-engineering.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Böckeler, B. (2026, 27 de mayo). *Maintainability sensors for coding agents*. martinfowler.com.",
+      "url": "https://martinfowler.com/articles/sensors-for-coding-agents.html",
+      "etiqueta": "martinfowler.com"
+    },
+    {
+      "texto": "Lopopolo, R. (2026, 11 de febrero). *Harness engineering: Leveraging Codex in an agent-first world*. OpenAI.",
+      "url": "https://openai.com/index/harness-engineering/",
+      "etiqueta": "openai.com"
+    }
+  ],
+  "libro": "Capítulo 1, página 21; capítulo 10, página 218; capítulo 21, página 357."
+}

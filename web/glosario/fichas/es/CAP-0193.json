@@ -1,0 +1,58 @@
+{
+  "id": "CAP-0193",
+  "definicion": "Es la tendencia a aceptar lo que propone un sistema automático sin revisarlo lo bastante, y se agrava cuando las preguntas y las pausas son demasiadas. Con un agente, ese sesgo puede llevar a dar por buenas sus propuestas sin examinarlas suficientemente.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cómo se pierde la atención",
+      "parrafos": [
+        "Cuando un agente pide confirmación en cada paso, la persona responde al principio con cuidado y, pasado un rato, pulsa «aceptar» sin leer. Es lo que describe el sesgo de automatización (Parasuraman y Manzey, 2010). Otro efecto cercano es el anclaje: la primera propuesta del agente condiciona las decisiones siguientes, porque se tiende a ajustar esa propuesta en vez de pensar otras.",
+        "La respuesta no es añadir más paradas. Imponer un formulario o un tiempo mínimo para cada cambio puede acabar en otro trámite que nadie entiende. Lo que ayuda es reducir las interrupciones a las que de verdad piden una decisión y reunirlas en un solo momento."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una lista de preguntas antes de escribir código",
+      "parrafos": [
+        "Vas a añadir una funcionalidad nueva al juego de romper ladrillos y el agente, en lugar de preguntar una cosa cada pocos minutos, entrega todas las dudas juntas antes de escribir una línea. Entre ellas: si las bolas nuevas pueden pasar del tope de 200, qué ocurre si dos bolas golpean el mismo ladrillo a la vez y en qué orden se resuelven los impactos.",
+        "Para cada duda dice qué haría el código si no se decide nada y qué alternativas ve, sin elegir ninguna. Tú contestas a las preguntas y después las respuestas se registran como decisiones o reglas, según corresponda. El resto del trabajo rutinario avanza sin interrupciones, de modo que tu atención se reserva para lo que importa."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "En proyectos pequeños puede revisar la parte funcional y la técnica la misma persona, pero conviene que el sistema las distinga para repartirlas cuando crezcan el riesgo o el tamaño."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide las dudas juntas y antes de implementar",
+      "texto": "Que el agente enumere las decisiones que la especificación no resuelve, qué haría por defecto en cada una y qué alternativas ve, y que no escriba código hasta que le respondas.",
+      "pieza": "P-003"
+    },
+    {
+      "titulo": "Marca lo que el agente decide por su cuenta",
+      "texto": "Si le delegas una decisión, que la registre con las alternativas como pendiente de ratificar y que no la presente como tu aprobación. La petición también indica que solo continúe con tareas que no dependan de esa decisión.",
+      "pieza": "P-032"
+    },
+    {
+      "titulo": "No interrumpas lo rutinario",
+      "texto": "Reserva las pausas para decisiones que cambien una regla, un permiso o una dependencia. Si una pausa se contesta siempre igual, revisa si sigue haciendo falta."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0147",
+    "CAP-0144",
+    "CAP-0187",
+    "CAP-0139"
+  ],
+  "fuentes": [
+    {
+      "texto": "Parasuraman, R. y Manzey, D. H. (2010). *Complacency and bias in human use of automation: An attentional integration*. Human Factors, 52(3), 381–410.",
+      "url": "https://doi.org/10.1177/0018720810376055",
+      "etiqueta": "Human Factors 52(3)"
+    }
+  ],
+  "libro": "Capítulo 2, página 45."
+}

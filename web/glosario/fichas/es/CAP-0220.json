@@ -1,0 +1,46 @@
+{
+  "id": "CAP-0220",
+  "definicion": "Un complemento (plugin) es un paquete que añade capacidades a una herramienta. En Claude Code puede incluir comandos, skills, subagentes, hooks y servidores MCP.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Un paquete con varias piezas dentro",
+      "parrafos": [
+        "Instalar un plugin es una forma rápida de incorporar a un proyecto varias cosas a la vez: una skill con su procedimiento, un hook que se dispara antes de editar, un subagente revisor. La comodidad tiene un coste, y es que cada una de esas piezas se ejecuta o influye en el agente como si la hubiera escrito el propio proyecto.",
+        "Por eso hay dos precauciones. La primera es fijar la versión y revisar cada componente del paquete, no solo su descripción. La segunda es recordar que un plugin no concede autoridad: instalarlo no lo convierte en una fuente de reglas ratificadas. Una skill de terceros sigue siendo una instrucción que orienta al modelo y que debe aprobar una persona cuando cambia."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una skill de terceros que cambia de versión",
+      "parrafos": [
+        "Un equipo instala un plugin que trae una skill para revisar casos límite y un hook que se dispara después de cada edición. Antes de usarlo, alguien abre cada componente, lee qué pide al agente y qué permisos necesita, y fija la versión instalada.",
+        "Meses después aparece una versión nueva. El equipo no la adopta sin más: compara su contenido con la que aprobó, anota qué instrucciones han cambiado y no la usa en cambios con reglas ratificadas hasta que alguien con autoridad apruebe la versión nueva. Hasta entonces, el trabajo sigue con la anterior."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Revisa un plugin como revisarías un workflow de la CI",
+      "texto": "Antes de instalar una skill, un fichero de reglas o un servidor MCP de terceros, pide que se enseñe su contenido y los permisos que usa. La petición también pide comprobar desde cuándo está un paquete en el registro y cuánto se usa.",
+      "pieza": "P-059"
+    },
+    {
+      "titulo": "Aprueba cada versión por separado",
+      "texto": "Cuando una skill o un plugin cambie, compáralo con la versión aprobada y revisa qué instrucciones son nuevas antes de volver a usarlo en cambios ratificados.",
+      "pieza": "P-129"
+    },
+    {
+      "titulo": "Instala solo lo que resuelve un problema concreto",
+      "texto": "Empieza con lo que trae la herramienta y añade un complemento cuando falte algo que de verdad necesites, no por tener más opciones."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0138",
+    "CAP-0140",
+    "CAP-0260",
+    "CAP-0085"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10, página 239."
+}

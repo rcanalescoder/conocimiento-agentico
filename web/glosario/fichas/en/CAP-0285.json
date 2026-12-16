@@ -1,0 +1,85 @@
+{
+  "id": "CAP-0285",
+  "definicion": "An entity is an object in the model with an identity of its own: it remains the same even if its data changes, which is why an identifier is needed to tell it apart from another one just like it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The problem it solves",
+      "parrafos": [
+        "In a game with multiball there are several balls on screen, and two of them may briefly share the same position and speed. If the program cannot tell them apart, it cannot know which one hit a brick, and that matters because the reward depends on the speed of that particular ball. The solution from domain modelling (DDD, domain-driven design) is to give the ball an identity: an identifier that is kept for as long as the ball exists."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Ball-2 is still ball-2",
+      "parrafos": [
+        "The balls in multiball each carry their own identifier: ball-1, ball-2, ball-3. When ball-2 bounces off the paddle it changes direction, and when it moves it changes position, but it is still ball-2. Any rule that talks about “the ball that hit the brick” can rely on that identifier."
+      ],
+      "codigo": "ball-1  position (120, 340)   speed 4\nball-2  position (120, 340)   speed 4   ← same data as ball-1, but ==a different ball==\nball-3  position (300, 80)    speed 6",
+      "despues": [
+        "The first two have the same data at this moment and cannot be confused. That is what distinguishes an entity: its data can coincide with another's and the two can still be different things."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Entity and value object, in the same game",
+      "columnas": [
+        "",
+        "Entity",
+        "Value object"
+      ],
+      "filas": [
+        [
+          "How it is recognised",
+          "By its identifier",
+          "By its values, with their unit if they are quantities"
+        ],
+        [
+          "What happens if its data changes",
+          "It is the same one",
+          "It is a different value"
+        ],
+        [
+          "Example",
+          "A ball, with its identifier",
+          "The position (120, 340)"
+        ]
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "The model you ask the agent for should say how each entity is identified. If that is left unwritten, each change may resolve it in a different way."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for a domain model that says which things are entities",
+      "texto": "Before writing code, ask the agent for a document where each concept appears as an entity or as a value object, with the reason and the way each entity is identified. That way the difference is written down and not decided again in every change. The prompt mentions the files docs/glossary.md and docs/domain-model.md: if they do not exist in your project, create them first or remove those references.",
+      "pieza": "P-010"
+    },
+    {
+      "titulo": "Use the same names in the code as in the specification",
+      "texto": "Keep a glossary with the domain terms and ask for the same names to be used in the specification, the scenarios and the code. If one thing is called two different names, the agent may treat it as two concepts.",
+      "pieza": "P-021"
+    },
+    {
+      "titulo": "Check with two identical data objects",
+      "texto": "When reviewing the tests, look for one with two entities that share all their data except the identifier. It is a useful case for seeing whether the code confuses them."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0294",
+    "CAP-0277",
+    "CAP-0300",
+    "CAP-0279"
+  ],
+  "fuentes": [
+    {
+      "texto": "Evans, E. (2003). *Domain-driven design: Tackling complexity in the heart of software*. Addison-Wesley."
+    }
+  ],
+  "libro": "Chapter 3, pages 72 and 73 (Spanish edition).",
+  "huella": "7720c691526b8db7"
+}

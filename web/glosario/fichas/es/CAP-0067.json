@@ -1,0 +1,58 @@
+{
+  "id": "CAP-0067",
+  "definicion": "Pruebas que se repiten en cada cambio con las comprobaciones que ya aceptamos, para avisar enseguida si algo que antes funcionaba ha dejado de funcionar.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué vigilan",
+      "parrafos": [
+        "Una regresión es un fallo en algo que funcionaba antes de un cambio. Aparece porque tocar una parte del programa puede afectar a otra que nadie miró. Las pruebas de regresión no buscan comportamientos nuevos: repiten recorridos y comprobaciones que ya se habían dado por buenos, y se lanzan automáticamente en la integración continua cada vez que alguien propone un cambio. Así, el equipo se entera pocos minutos después de lo que ha roto una nueva versión.",
+        "Para que el esfuerzo de comprobar lo ya construido no crezca con cada funcionalidad, conviene automatizarlas y ejecutarlas en cada integración. Su coste es desigual: se suele hablar de una pirámide, con muchas pruebas unitarias, rápidas y baratas, en la base, menos pruebas de integración en el medio y unas pocas de extremo a extremo, lentas y más frágiles, en la punta."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un ladrillo que puntúa dos veces",
+      "parrafos": [
+        "Una de las reglas del juego de romper ladrillos dice que cada ladrillo destruido puntúa una sola vez. Hay una prueba que lo comprueba desde hace tiempo. Al añadir la multibola, el agente cambia la forma de resolver los impactos y, sin darse cuenta, si dos bolas golpean el mismo ladrillo en el mismo fotograma, la puntuación se suma dos veces.",
+        "Nadie ha pedido tocar la puntuación y nada del cambio la menciona. Si la prueba incluye el caso de dos impactos en el mismo fotograma, fallará al ejecutarse con el resto de la batería. Con la integración continua configurada y la rama protegida para exigir su resultado, el cambio no podrá integrarse hasta que se corrija el fallo."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "La regresión no es lo mismo que la deriva, la distancia que puede aumentar entre lo escrito y lo que hace el programa sin que ninguna prueba falle. Las pruebas de regresión solo avisan de lo que sus comprobaciones llegan a observar."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Automatiza la batería y ejecútala en cada integración",
+      "texto": "Pide una única orden que lance todas las pruebas y configúrala en la integración continua. La petición propuesta hace más: también vigila que no desaparezcan pruebas ni cambien las aprobadas.",
+      "pieza": "P-043"
+    },
+    {
+      "titulo": "No cambies el valor esperado para que pase",
+      "texto": "Cuando falle una prueba antigua, primero decide si el código se ha roto o si la regla ha cambiado de verdad. Pide al agente que pare y te enseñe qué quiere modificar antes de tocar pruebas aprobadas, y protege esas pruebas en el repositorio si quieres que no puedan saltarse la petición.",
+      "pieza": "P-105"
+    },
+    {
+      "titulo": "Añade a la batería lo que descubras explorando",
+      "texto": "Cuando una sesión de exploración encuentre un fallo que importa, convierte el recorrido en una prueba que se repita. Así, si el mismo recorrido vuelve a producir el fallo, la prueba podrá detectarlo cuando se ejecute."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0054",
+    "CAP-0113",
+    "CAP-0116"
+  ],
+  "fuentes": [
+    {
+      "texto": "Cohn, M. (2009). *Succeeding with agile: Software development using Scrum*. Addison-Wesley."
+    },
+    {
+      "texto": "Crispin, L. y Gregory, J. (2009). *Agile testing: A practical guide for testers and agile teams*. Addison-Wesley."
+    }
+  ],
+  "libro": "Capítulo 1, página 24; capítulo 4, páginas 88 y 90; capítulo 19, página 344."
+}

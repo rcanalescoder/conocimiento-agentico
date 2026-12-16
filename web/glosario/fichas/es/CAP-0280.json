@@ -1,0 +1,74 @@
+{
+  "id": "CAP-0280",
+  "definicion": "El ciclo de vida asistido (AI-SDLC) recoge todo lo que le pasa a un programa desde que alguien plantea una necesidad hasta que se usa, falla y se corrige, con la inteligencia artificial interviniendo en todas las fases y no solo al escribir código. Sirve para situar dónde encaja la especificación.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Dónde queda SDD",
+      "parrafos": [
+        "Durante décadas la especificación estuvo al principio del recorrido, como un documento que se aprobaba antes de diseñar y que en muchos proyectos dejaba de actualizarse al empezar la construcción. Prácticas como el desarrollo guiado por el comportamiento (BDD) la acercaron a la verificación, porque lo acordado se convierte en algo ejecutable. Ahora se le piden al agente tareas de todo el ciclo, y para saber qué cubre cada práctica hace falta tener el ciclo completo delante.",
+        "El nombre AI-SDLC es reciente y todavía no tiene un único método detrás. AWS ha propuesto una versión concreta, AI-DLC, que organiza el trabajo en inicio, construcción y operación y reserva a las personas las decisiones críticas. Sus autores muestran después que el recorrido puede adaptarse al tamaño del cambio: una corrección pequeña no necesita la misma exploración que una modificación de los datos.",
+        "SDD se ocupa de acordar un comportamiento y de comprobar con pruebas que el código lo cumple. El descubrimiento previo con usuarios y la operación diaria en producción siguen necesitando sus propias prácticas."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un cambio pequeño de principio a fin",
+      "parrafos": [
+        "Quien diseña el juego pide que el ladrillo especial deje de triplicar las bolas y pase a duplicarlas, con el mismo límite de 200. La petición se registra con su origen. El agente la interpreta y propone que duplicar signifique el menor de dos veces las bolas y 200; la persona responsable lo ratifica, y con ello el requisito FR-001 cambia de versión. El agente convierte el cambio en una tarea que cita FR-001 y modifica el cálculo, la integración continua ejecuta las pruebas (con 2 bolas deben quedar 4, y con 199 deben quedar 200), el equipo integra y publica el juego.",
+        "Semanas después, un jugador se queja de que ahora es demasiado fácil. Esa queja es operación, y vuelve a entrar en el ciclo por el principio, como una necesidad nueva."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "Con el mismo nombre se habla de dos cosas distintas: desarrollar con IA un producto que no la usa, como este juego, o construir un producto que incorpora un modelo, como un asistente que interpreta lo que escribe el usuario. En el segundo caso hay que evaluar además las respuestas del modelo y cómo se comporta ante entradas preparadas para engañarlo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ubica cada petición en el ciclo antes de pedirla",
+      "texto": "Antes de encargar algo, pregúntate en qué parte del ciclo está: acordar el comportamiento, construir, comprobar, integrar o atender lo que aparece en uso. La especificación cubre el primero y el de comprobar con pruebas, y para las demás partes necesitas otras piezas."
+    },
+    {
+      "titulo": "Ajusta el recorrido al tamaño del cambio",
+      "texto": "Una corrección pequeña no pide la misma exploración que un cambio en los datos. Pide al agente que clasifique el cambio antes de empezar: si no toca el comportamiento, basta un solo commit con sus pruebas, y si toca una regla de negocio, primero cambia la especificación y la revisa una persona.",
+      "pieza": "P-048"
+    },
+    {
+      "titulo": "Deja la petición registrada con su origen",
+      "texto": "Cada petición queda escrita con quién la hizo, cuándo y con qué palabras, para que más adelante se pueda comprobar si lo construido responde a ella.",
+      "pieza": "S-registrar-intencion"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0283",
+    "CAP-0288",
+    "CAP-0295",
+    "CAP-0305"
+  ],
+  "fuentes": [
+    {
+      "texto": "Raja SP. (2025, 31 de julio). *AI-driven development life cycle: Reimagining software engineering*. AWS DevOps Blog.",
+      "url": "https://aws.amazon.com/blogs/devops/ai-driven-development-life-cycle/",
+      "etiqueta": "aws.amazon.com"
+    },
+    {
+      "texto": "Matos, W., Jain, R., Jog, S. y Raja SP. (2025, 29 de noviembre). *Open-sourcing adaptive workflows for AI-Driven Development Life Cycle (AI-DLC)*. AWS DevOps Blog.",
+      "url": "https://aws.amazon.com/blogs/devops/open-sourcing-adaptive-workflows-for-ai-driven-development-life-cycle-ai-dlc/",
+      "etiqueta": "aws.amazon.com"
+    },
+    {
+      "texto": "Schmitt, J. (2025, 10 de octubre). *The new AI-driven SDLC*. CircleCI.",
+      "url": "https://circleci.com/blog/ai-sdlc/",
+      "etiqueta": "circleci.com"
+    },
+    {
+      "texto": "Software Engineering Institute. (2025, 26 de junio). *International Workshop on Envisioning the AI-Augmented Software Development Life Cycle* [Taller, FSE 2025].",
+      "url": "https://www.sei.cmu.edu/events/ai-augmented-sdlc/",
+      "etiqueta": "sei.cmu.edu"
+    }
+  ],
+  "libro": "Capítulo 5, página 132, y capítulo 21, página 356."
+}

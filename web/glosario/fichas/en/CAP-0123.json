@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0123",
+  "definicion": "They are two scripts with fixed names, start and stop, that bring up and shut down whatever the project needs. They do not fail if it was already running or already stopped, they leave no hung processes, and they say where the application is.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The problem they avoid",
+      "parrafos": [
+        "An agent working on a project often needs something running, such as the server used to try the game in the browser. If that start-up is done with loose commands, each session writes them differently: a second attempt fails because it was already running, processes are left open at the end, and nobody knows at which address the application is.",
+        "The two scripts fix a predictable behaviour. Start does not fail if something is already running and, either way, says where the application is. Stop does not fail if it was already stopped and leaves no hung processes. They have to be written for each project, because they depend on what each one starts."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Trying the game twice in a row",
+      "parrafos": [
+        "In the brick-breaking game, the agent starts the application to check a change. Later, in another session, it runs the start again without remembering that it was still active.",
+        "With the script, the second call neither gives an error nor opens a second process: it detects that the application is already running and repeats where it can be opened. When the work is done, stop closes what it started, and if it is called again, it finishes without complaint. Neither the person nor the agent has to find out what was left open."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "What it does not guarantee",
+      "parrafos": [
+        "The scripts give a predictable behaviour, but in a long session the agent can still run loose commands. It is worth stating in the instructions that it should use the scripts, and checking that it does."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the two scripts in every project that starts something",
+      "texto": "Say that they should be called start and stop, that they should not fail if it was already running or already stopped, that they should leave no hung processes and that, on starting, they should say where the application is.",
+      "pieza": "P-018",
+      "aparte": "The project context prompt includes much more than the scripts: it describes the product, the technology and the rules. The [start-up prompt](#arranque) asks for them as part of a larger set."
+    },
+    {
+      "titulo": "Try them yourself twice in a row",
+      "texto": "Run start twice and stop twice, and check that no process remains and that the message says where the application is."
+    },
+    {
+      "titulo": "Add their use to the instructions",
+      "texto": "Write in the instructions file that, to start or stop the project, the agent should use those scripts and not commands of its own."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0153",
+    "CAP-0145",
+    "CAP-0075"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 2, page 39 (Spanish edition).",
+  "huella": "32cd027b31c174c7"
+}

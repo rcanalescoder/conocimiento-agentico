@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0274",
+  "definicion": "El fichero openspec/config.yaml de OpenSpec declara el esquema de los documentos de un cambio, el contexto común del proyecto y las reglas que recibirá el asistente al prepararlos. Es la forma de que cada propuesta nazca ya con las convenciones del equipo.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué se escribe en él",
+      "parrafos": [
+        "El fichero tiene tres partes. El esquema nombra el tipo de documentos que se generan para cada cambio. El contexto describe el proyecto en pocas líneas: tecnología y particularidades que el asistente debería tener presentes siempre. Las reglas se reparten por tipo de documento, de modo que se pueden exigir cosas distintas a las especificaciones, al diseño y a las tareas.",
+        "Todo eso es texto que llega al asistente cuando prepara los documentos. Que lo haya seguido hay que comprobarlo después, con la validación y la revisión del cambio."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Las convenciones del juego de los ladrillos",
+      "parrafos": [
+        "El equipo que construye el juego escribe en config.yaml tres cosas. En el contexto, que el juego usa Canvas y ES2022, que la física se calcula sin tocar el DOM y que el generador de números aleatorios lleva semilla. En las reglas de las especificaciones, que cada requisito lleve un escenario verificable y un identificador del tipo FR-NNN. En las de las tareas, que las pruebas candidatas se escriban antes del código y que no se toquen las ratificadas sin aprobación humana. En las del diseño, que toda dependencia nueva requiera un ADR.",
+        "Cuando el agente prepara después el cambio de la multibola, recibe esas condiciones al crear los documentos. Hay que comprobar si las ha seguido: por ejemplo, la validación o la revisión pueden detectar un requisito sin escenario, y una persona debe revisar si la nueva dependencia tiene su decisión registrada."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Orienta, no protege",
+      "parrafos": [
+        "config.yaml no concede permisos ni protege rutas: una regla que dice «no tocar tests ratificados» es un texto que el agente puede leer y no cumplir. Los bloqueos reales hay que añadirlos fuera de OpenSpec, como se explica en la ficha sobre los límites de este fichero."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe un contexto breve y comprobable",
+      "texto": "Pide que describa en pocas líneas qué es el producto, con qué tecnología se construye y dónde están el código, las pruebas y la especificación. Revisa qué información conviene incluir en el contexto. La petición también pide preparar scripts de arranque y parada si hacen falta.",
+      "pieza": "P-018"
+    },
+    {
+      "titulo": "Pide los cambios como deltas por capacidad",
+      "texto": "Que cada cambio marque cada requisito como añadido, modificado, eliminado o renombrado y le dé al menos un escenario. Es el formato al que apuntan las reglas de config.yaml sobre las especificaciones.",
+      "pieza": "P-117"
+    },
+    {
+      "titulo": "Comprueba si el contexto ayuda",
+      "texto": "Resuelve la misma tarea con el contexto cargado y sin él, con las mismas pruebas, y compara cuántas pasan y cuántos tokens se gastan. La petición habla de una skill, así que adáptala para el fichero de configuración.",
+      "pieza": "P-127"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0238",
+    "CAP-0242",
+    "CAP-0271",
+    "CAP-0153"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 13, página 284."
+}

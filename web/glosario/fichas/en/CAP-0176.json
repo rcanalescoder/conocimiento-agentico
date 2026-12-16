@@ -1,0 +1,80 @@
+{
+  "id": "CAP-0176",
+  "definicion": "Splitting a task among several agents in parallel can pay off when the parts are sufficiently independent. If they share rules or data, you have to weigh the coordination needed and the detail that may be lost when the results are summarised. You also have to fix which files each one may touch.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "When splitting works well and when it does not",
+      "parrafos": [
+        "A subagent is an auxiliary agent that the main session launches with its own context; it does one part of the work and returns a summary. That return has a price: the summary loses detail, and the subagent adds its own loop of calls to the model, with more latency. Anthropic's guide to building agents recommends keeping them for three situations: when the main agent's context grows so large that its performance measurably worsens, when there are independent tasks that can run in parallel, and when a single agent chooses tools badly or receives instructions that clash. In its comparisons with several customers, a single agent with skills usually answered better, and often with less cost and latency per task (Anthropic, 2026).",
+        "The criterion for splitting in parallel is independence: each piece with its own module and its own tests. That is why splitting by topic works badly when the work shares data."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Two ways of splitting the same change in the example bank",
+      "columnas": [
+        "",
+        "Can be parallelised",
+        "Does not pay off"
+      ],
+      "filas": [
+        [
+          "Split",
+          "Review fees on accounts, transfers and cards, one subagent per area",
+          "One subagent for the fee and another for the daily limit of the same transaction"
+        ],
+        [
+          "Why",
+          "Each area has its own module and its own tests",
+          "Both need the same transaction and would have to pass information to each other constantly"
+        ],
+        [
+          "What is at risk",
+          "Little: the main session gathers what they find",
+          "Losing detail at each handoff"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Two subagents in the brick-breaking game",
+      "parrafos": [
+        "You might think of one subagent for the ball physics and another for the scoreboard. But both depend on the moment a brick breaks, so that rule would have to be coordinated and the results of both checked to see that they fit. By contrast, a subagent that only reads the logs of several games to locate where the bounce fails does fit: those logs are bulky and the main session only needs to know at which moment it fails. That subagent does not need permission to edit.",
+        "With a parallel split, it is best to decide beforehand what each one may touch. If two agents edit the same file, the result of one may overwrite the other's."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask whether it is worth it before delegating",
+      "texto": "Ask the agent to tell you what it needs each subagent for, with which tools, and whether it could do it itself while spending less. Do not allow more than two at a time without consulting you, because they share the quota of the main session.",
+      "pieza": "P-085"
+    },
+    {
+      "titulo": "Measure a subagent before making it permanent",
+      "texto": "Run between five and ten real tasks with it and without it, twice each, and compare the result, the time and the consumption. Pay special attention to the tasks whose result changes.",
+      "pieza": "P-086"
+    },
+    {
+      "titulo": "Declare the scope of each task",
+      "texto": "Save the plan in the change folder before the first edit and, when closing, ask it to declare any file touched that the plan did not mention. An undeclared change is not merged.",
+      "pieza": "P-054"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0156",
+    "CAP-0194",
+    "CAP-0141",
+    "CAP-0199"
+  ],
+  "fuentes": [
+    {
+      "texto": "Anthropic (2026). *Building agents: When to fold subagents into your main agent loop*.",
+      "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
+      "etiqueta": "claude.com"
+    }
+  ],
+  "libro": "Chapter 10, page 228 and Appendix A, page 401 (Spanish edition).",
+  "huella": "668e1938f17a06de"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0155",
+  "definicion": "Claude Code saves each session in a file on your machine and deletes it after thirty days, unless you change the corresponding setting. So that you can later review what the agent read and decided, when a change is closed a copy of that session, with no secrets, is kept alongside the test log.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What is saved and why it is copied",
+      "parrafos": [
+        "The session file contains the messages, the tools the agent used and the files it touched. It is the closest thing to a recording of how it reached a result, and that is why it is useful when something goes wrong and you want to know what it read and what it decided before making a mistake. The problem is that it lives in the program's data folder, outside the repository, and automatic clean-up deletes it after that period. The setting that controls it is called cleanupPeriodDays; since options change, it is worth confirming it in the documentation for the version you use.",
+        "The copy saved when a change is closed goes into the repository, next to the test log and the closing note. Before saving it, the secrets have to be removed: the agent may have read a file with keys or seen a password in terminal output, and all of that stays in the session. The decisions the agent took without anyone having ratified them are listed separately in the closing note, so that the reviewer does not have to discover them by reading the diff."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A failure that appears three weeks later",
+      "parrafos": [
+        "A change in an online shop modifies how shipping costs are calculated. It is merged, and weeks later a customer notices that shipments to the islands are being charged wrongly. Someone asks what data the agent had when it decided to treat them like the rest of the country, and whether it asked or assumed.",
+        "If the closing saved a copy of the session, it is opened and you can see that the agent read the rates table, did not find the islands and carried on without asking. That decision was among the unratified ones in the note. Without a copy, the file might have been deleted by the automatic clean-up, and you would have to turn to other available evidence, such as the diff and the agent's summary."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "A copy is not proof",
+      "parrafos": [
+        "The session says what the agent read and stated, not whether the result is correct. That is what the test log and running the tests on the commit are for. And if the copy contains personal data or secrets that were not removed, saving it in the repository creates a new risk."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Save the copy when closing each change",
+      "texto": "Have the closing include a copy of the session next to the test log, and go over its contents before saving it to remove keys, passwords and personal data."
+    },
+    {
+      "titulo": "Link the real log of the run",
+      "texto": "Ask the agent to leave in the closing note the log captured by whatever runs the tests, with the command, the commit and the result, with secrets removed. This prompt covers the test log; the copy of the session is saved as well.",
+      "pieza": "P-062"
+    },
+    {
+      "titulo": "List separately what it decided without permission",
+      "texto": "Ask for anything the agent decides without your having asked to be noted as an assumption so that you can review it, and when closing, move that list to a section of its own in the note. The prompt covers the record of assumptions; you add the section in the note to your own closing template.",
+      "pieza": "P-032"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0185",
+    "CAP-0092",
+    "CAP-0059",
+    "CAP-0109"
+  ],
+  "fuentes": [],
+  "libro": "Appendix C, page 461 (Spanish edition).",
+  "huella": "07b2ec0388e3c641"
+}

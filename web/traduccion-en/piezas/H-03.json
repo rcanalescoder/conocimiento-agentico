@@ -1,4 +1,5 @@
 {
   "id": "H-03",
-  "orden": ".claude/hooks/after-edit.sh"
+  "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/after-edit.mjs\"",
+  "programa": "after-edit.mjs"
 }

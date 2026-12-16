@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0037",
+  "definicion": "Un clasificador que se abstiene es un modelo que, ante una petición ambigua, incompleta o que no encaja en ninguna categoría, lo dice y la pasa a una persona en lugar de elegir la categoría más cercana.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Para qué se usa un clasificador y por qué debe poder callarse",
+      "parrafos": [
+        "A veces se emplea un modelo de lenguaje para ordenar las peticiones que llegan al proyecto: decidir qué revisión necesita cada una, quién debe verla o con qué regla se relaciona. Esa clasificación orienta el trabajo, pero no da permiso para cambiar nada. El modelo puede haber entendido mal la petición aunque su respuesta tenga el formato correcto.",
+        "Si el clasificador está obligado a elegir siempre una categoría, un caso dudoso puede convertirse en una asignación equivocada que parece segura. Por eso se le da una salida más: decir que no puede decidir y devolver la petición a una persona."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dos peticiones sobre el juego de los ladrillos",
+      "parrafos": [
+        "Alguien escribe: «que el ladrillo ×3 dé más puntos». El clasificador reconoce que toca la regla de puntuación del ladrillo, que está ratificada, y propone que la revise quien responde de esa regla. La propuesta no cambia nada; encamina la petición.",
+        "Otra persona escribe: «que el juego vaya mejor». Podría tratarse de la velocidad de la bola, de la puntuación o de otra cosa. Aquí el clasificador no debe elegir lo que más se parezca. Responde que la petición es ambigua y la pasa a una persona, que preguntará qué se quería decir."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Cómo saber si funciona",
+      "parrafos": [
+        "Se cuentan dos cifras: cuántas peticiones clasifica mal y cuántas acaba pasando a una persona. Un clasificador que se abstiene en casi todo no ahorra trabajo, y uno que casi nunca lo hace puede dejar pasar errores sin avisar. Si además devuelve una puntuación de confianza, esa cifra la da el propio modelo y hay que contrastarla con los aciertos: de las peticiones que marca con un 90 %, deberían estar bien clasificadas unas nueve de cada diez."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Añade la salida «no lo sé» a las instrucciones",
+      "texto": "Si usas un modelo para clasificar peticiones, escribe en sus instrucciones qué debe hacer cuando la petición sea ambigua, le falte información o no encaje en ninguna categoría: decirlo y pasarla a una persona."
+    },
+    {
+      "titulo": "Cuenta los errores y las derivaciones",
+      "texto": "Prepara un conjunto de peticiones ya clasificadas por una persona, pásalo por el modelo y anota cuántas clasifica mal y cuántas deriva. Repite la medición cuando cambies de modelo o de instrucciones."
+    },
+    {
+      "titulo": "Contrasta su confianza con los aciertos",
+      "texto": "Agrupa los resultados por la confianza que declara y comprueba que cada grupo acierta con una frecuencia parecida a la cifra anunciada. Si no coincide, no uses esa puntuación para decidir."
+    },
+    {
+      "titulo": "Que clasificar no equivalga a autorizar",
+      "texto": "Deja que la clasificación proponga quién revisa, y que sea esa persona quien decida si algo se cambia. Una regla ratificada no debe modificarse porque un modelo haya etiquetado una petición."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0039",
+    "CAP-0147",
+    "CAP-0084",
+    "CAP-0186"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10, página 229."
+}

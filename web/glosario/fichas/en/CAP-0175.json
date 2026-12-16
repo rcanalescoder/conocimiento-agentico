@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0175",
+  "definicion": "This is a prompt that asks the agent to say, for every statement it makes about the project, which file it takes it from. If it finds no support, it has to admit it instead of filling the gap with a reasonable guess.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The gap that fills itself",
+      "parrafos": [
+        "A model is used to giving complete answers. If you ask why a rule is the way it is and the reason is not written down, the usual outcome is that it invents a plausible explanation. It sounds good and may be false. Making it cite the file for each statement changes what is asked of it: it is no longer a matter of explaining, but of pointing to where it is written, and the absence of a source becomes an acceptable answer.",
+        "This works if the project keeps its knowledge in files that can be cited. If the requirements, decisions and tests are in linked notes, the agent has somewhere to look and whoever reviews can open each file that is mentioned."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The limit of 200 balls",
+      "parrafos": [
+        "On a Monday you pick up the multiball work that another session left half done and ask the agent why the maximum is 200. It opens the card for requirement FR-002, which says what maximum was approved and who ratified it, and the test that protects it. Up to there it cites files.",
+        "When it moves on to the reason for the figure, there is no decision record that explains it. With this rule, the agent answers that it is not on record why 200 was chosen and that you would have to ask whoever ratified it. Without it, it might have said that 200 was chosen so that the game does not slow down, something that perhaps nobody decided."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "The agent citing a file does not prove that it has understood it correctly. Open the sources that matter and check that they say what it claims, especially if the rule may have been replaced by a later one."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the source of every statement",
+      "texto": "Add a condition to your questions: each piece of data comes with its file and, when there is no support, the agent says “not on record”. Check that it complies by asking it a question whose answer you know is not written down."
+    },
+    {
+      "titulo": "Separate what has been checked from what has been assumed",
+      "texto": "When it analyses code or documents, ask it to distinguish what it has verified from what it infers and to phrase what it does not know as a question, without presenting it as an agreement.",
+      "pieza": "P-001"
+    },
+    {
+      "titulo": "Note what is missing as a pending question",
+      "texto": "If the reason for a decision is missing, record it as a doubt for the person who ratified it, and do not close it with an explanation from the agent. When it is answered, write the answer as a decision.",
+      "pieza": "P-050"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0174",
+    "CAP-0191",
+    "CAP-0161",
+    "CAP-0183"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 16, page 318 (Spanish edition).",
+  "huella": "60333cc7e22ee246"
+}

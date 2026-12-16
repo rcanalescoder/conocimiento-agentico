@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0264",
+  "definicion": "Jenkins es un servidor de automatización de código abierto que vigila un repositorio y lanza las tareas que se le indican, como construir el proyecto, pasar las pruebas o generar informes. Hace en tu propio ordenador o servidor el trabajo que GitHub Actions hace en los de GitHub.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué hace y qué necesita",
+      "parrafos": [
+        "La integración continua necesita una máquina donde ejecutarse y un componente que vigile el repositorio para saber cuándo empezar. Jenkins cumple los dos papeles. Se configura un suceso que lo active, como la llegada de un commit, y entonces lanza la construcción y las pruebas. Así se deja de depender de que alguien recuerde hacerlo tras cada cambio.",
+        "En un montaje local, GitHub sigue siendo el remoto y Jenkins lo lee con una credencial propia, de solo lectura, guardada en su almacén de credenciales y no en el repositorio. En este montaje, el ordenador doméstico no es accesible desde fuera, así que Jenkins pregunta cada pocos minutos si hay commits nuevos. Cada ejecución se configura para usar un contenedor nuevo de Docker, y los pasos de ci.yml pasan a un Jenkinsfile dentro del repositorio."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dos ordenadores y un servidor de integración",
+      "parrafos": [
+        "Alguien trabaja con el juego de los ladrillos en un portátil y en un ordenador de sobremesa, y quiere que las pruebas se ejecuten sin consumir minutos de GitHub. Instala Jenkins en el sobremesa, que hace de servidor de integración, y los dos ordenadores envían sus cambios al mismo remoto.",
+        "Un día sube un cambio desde el portátil con el sobremesa apagado. El cambio queda esperando en el remoto, sin pruebas, hasta que el sobremesa vuelve a encenderse y Jenkins pregunta si hay commits nuevos. Es la diferencia con los servidores de GitHub, que están siempre disponibles."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Su configuración es parte de la protección",
+      "parrafos": [
+        "El Jenkinsfile es un fichero más del repositorio, y un agente que lo edite puede quitar el paso de las pruebas sin que se note. La configuración de Jenkins debe quedar en su volumen, con permisos de los que el agente carezca, y los cambios del Jenkinsfile deberían pasar por revisión, como los de .github/workflows/."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide el montaje completo, paso a paso",
+      "texto": "La petición pide comprobar Docker, arrancar Jenkins en un contenedor, crear una credencial de lectura, escribir el Jenkinsfile y configurar la consulta periódica del remoto. Incluye dos entornos con aprobación humana antes de producción y pide esperar tu permiso antes de crear credenciales, abrir puertos o modificar ficheros fuera del proyecto.",
+      "pieza": "P-045"
+    },
+    {
+      "titulo": "Revisa quién puede cambiar la política de integración",
+      "texto": "Pide que las pruebas obligatorias y los cambios que detienen el trabajo queden en un fichero de política y que la CI lo evalúe sobre el commit candidato. La petición te indica qué protección de rama activar en la plataforma, y esa parte la haces tú.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Comprueba la integración de principio a fin",
+      "texto": "Una orden única que dé por bueno un cambio solo si pasan las pruebas, si las pruebas aprobadas siguen igual y si no queda nada sin guardar en Git puede usarse como paso del Jenkinsfile.",
+      "pieza": "P-043"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0113",
+    "CAP-0263",
+    "CAP-0221",
+    "CAP-0116"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 6, página 151."
+}

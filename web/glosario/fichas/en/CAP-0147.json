@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0147",
+  "definicion": "When a model accompanies an answer with a confidence percentage, calibrating it means checking with real cases that the figure matches the hits: of the answers marked 90%, about nine in ten should be right.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The model itself supplies the figure",
+      "parrafos": [
+        "A model can be given classification tasks: deciding what type a prompt is, which test corresponds to which rule, what review a change needs. Often it also returns a confidence score. That score is just another output of the model, not an independent measure of how sure one can be, and it can be higher or lower than its hits justify.",
+        "Calibrating it means comparing. You gather a set of cases whose correct answer is known, group the model's answers by the confidence it declared and count in each group how many were correct. If the 90% group is right about nine times in ten, the figure is useful for deciding what to review first. If it is right six times in ten, it is not."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Linking tests to rules in a bank",
+      "parrafos": [
+        "In a bank's project, the fee for a transfer goes up from €2 to €3. A model is asked to read the specification and the tests and to propose which tests correspond to the rule. It suggests that the urgent-fee test corresponds to that rule “with 90% confidence”.",
+        "As long as that percentage is not compared with real hits, there is no way of knowing how often it is wrong. And even if the test and the rule deal with the same matter, the test may still expect €2. To calibrate, someone reviews a set of links by hand, for example those of a module that is already well known, and sees whether those marked with high confidence were really correct. With that result, you decide which threshold requires human review.",
+        "In any case, the suggestion only saves searching. To accept it, the agent has to open the test, run it against the current version of the rule and leave the result, and a person reviews that evidence."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "What it does not solve",
+      "parrafos": [
+        "A good calibration says that, on average, the figure matches the hits. It does not say whether a specific case is right. Nor does it serve as permission to change anything: the classification guides the work, and whatever modifies rules is decided by whoever is responsible for them."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Gather cases with a known answer",
+      "texto": "Before trusting a score, prepare a set of examples for which you already know the correct answer and ask the model to classify them. With what it returns, measure the hits by confidence band."
+    },
+    {
+      "titulo": "Let the model abstain",
+      "texto": "If the prompt is ambiguous or fits no category, the classifier must be able to say so and pass it to a person. Count how many it classifies wrongly and how many it ends up passing to a person, because the two figures together tell you whether it works."
+    },
+    {
+      "titulo": "Use confidence to order the review, not to skip it",
+      "texto": "Order the suggestions for review according to confidence and the risk of being wrong, without accepting them just because the score is high. Ask the agent to open the related artefact, run it and leave the result, and look at that evidence before accepting the link as valid."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0037",
+    "CAP-0193",
+    "CAP-0062",
+    "CAP-0013"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 10, page 229 (Spanish edition).",
+  "huella": "68737b4c11ba82ff"
+}

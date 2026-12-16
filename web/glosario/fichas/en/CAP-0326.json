@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0326",
+  "definicion": "An attempt to keep a model and its code synchronised in both directions, so that a change in either is reflected in the other. It is difficult because code is often corrected by hand and, from the code, it is not always possible to know which design decision produced it.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "A 200 that becomes 100 in the browser",
+      "parrafos": [
+        "The model of the brick-breaking game says that there are never more than 200 balls. The browser version and the desktop version are generated from it. Someone changes the cap to 100 by hand in the browser's JavaScript, and a synchronisation tool reads that code to update the model.",
+        "On seeing the new limit, the tool does not know whether it should update the rule shared by both versions or keep it as a peculiarity of the browser. The same code change admits both explanations, but choosing one or the other changes the scope of the update."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What is done instead",
+      "parrafos": [
+        "The usual alternative is a single direction: changes come in through the model and the generated code is not edited. That is why, in projects that work with agents, the request is that no change be made by hand to generated output. The problem of synchronisation in both directions has been studied in the literature on model transformations (Hettel, Lawley and Raymond, 2008)."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Choose a direction and state it",
+      "texto": "Decide whether changes come in through the model or through the code, and note it in the project's rules file. Keeping both directions at once is what is difficult."
+    },
+    {
+      "titulo": "Ask for the change to go to the right place",
+      "texto": "When generated output needs to be modified, the agent must propose the change in the model or the generator and regenerate. It is an instruction: the check that detects a manual edit is put in place by continuous integration.",
+      "pieza": "P-133"
+    },
+    {
+      "titulo": "If someone edits by hand, decide what it was",
+      "texto": "When a difference appears between the stored output and the regenerated one, decide whether the manual change was a rule, a platform adjustment or a mistake, and apply that decision to the model or the generator, or discard the change.",
+      "pieza": "S-regenerar"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0308",
+    "CAP-0310",
+    "CAP-0314",
+    "CAP-0128"
+  ],
+  "fuentes": [
+    {
+      "texto": "Hettel, T., Lawley, M. and Raymond, K. (2008). *Model synchronisation: Definitions for round-trip engineering*. ICMT 2008.",
+      "url": "https://doi.org/10.1007/978-3-540-69927-9_3",
+      "etiqueta": "ICMT 2008"
+    }
+  ],
+  "libro": "Chapter 5, page 130 (Spanish edition).",
+  "huella": "ff54425488100681"
+}

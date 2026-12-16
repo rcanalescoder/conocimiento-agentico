@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0191",
+  "definicion": "El agente llega a la regla y a su prueba siguiendo enlaces entre notas: CLAUDE.md lo lleva a la carpeta de requisitos, la ficha del requisito indica quién lo ratificó y de ella parte el enlace a la prueba que lo comprueba. Así puede localizar los ficheros relacionados sin abrir toda la carpeta.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Una carpeta de notas y un mapa breve",
+      "parrafos": [
+        "Bober propone una carpeta de ficheros Markdown corrientes, separada por temas, y un CLAUDE.md corto que explique al agente cómo recorrerla (Bober, 2026). Markdown es un formato de texto sencillo que cualquier editor abre. Lo que añade la ruta enlazada es que cada nota declara sus relaciones con otras, por ejemplo en una cabecera con identificador y una lista de enlaces, de modo que el agente no tenga que buscar a ciegas ni leer la carpeta entera.",
+        "Para que el recorrido sea fiable, cada nota debe tratar un asunto que se pueda revisar, enlazar o sustituir por separado. La regla de la multibola y el límite de 200 pueden ir en notas distintas porque cambian por separado."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "De CLAUDE.md a la prueba",
+      "parrafos": [
+        "Un lunes retomas la multibola que otra sesión dejó a medias. El agente ve en el código el límite de 200 bolas, pero no sabe dónde se acordó ni qué lo protege, y podría subirlo para que la pantalla luzca más. Con las notas enlazadas sigue este camino:",
+        "CLAUDE.md le indica la carpeta de requisitos. La ficha FR-002 dice qué máximo se aprobó y quién lo ratificó. Un campo de esa ficha, verified_by, indica dónde está la prueba que comprueba la regla. El agente puede seguir ese enlace y consultar tanto la regla como su prueba."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Cómo saber si funciona",
+      "parrafos": [
+        "Antes de dar por buena esta organización se prueba en un proyecto piloto, haciendo la misma pregunta antes y después de enlazar las notas. Para el límite de 200, una buena respuesta encuentra FR-002 y su prueba, cita la revisión y avisa de que falta el motivo. Se compara el tiempo y las aclaraciones que hicieron falta con el esfuerzo de mantener los enlaces, y se cuenta como fallo citar una regla que ya se sustituyó."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Haz de CLAUDE.md un mapa corto",
+      "texto": "Indica dónde está cada cosa (intenciones, requisitos, decisiones, casos) y cómo seguir las relaciones, y pide que el agente no cargue la carpeta entera. Mantén también en ese fichero las reglas que el equipo revisa de verdad.",
+      "pieza": "P-018"
+    },
+    {
+      "titulo": "Enlaza cada cambio con sus decisiones",
+      "texto": "Si un cambio depende de otra propuesta o de un registro de decisión, enlázalo desde la propuesta y pide que el agente avise si el enlazado ha cambiado desde que se escribió.",
+      "pieza": "P-122"
+    },
+    {
+      "titulo": "Prueba el recorrido con una pregunta real",
+      "texto": "Haz una pregunta de tu proyecto antes y después de enlazar y anota cuántos ficheros abrió el agente, cuánto tardó y si citó alguna regla ya reemplazada."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0145",
+    "CAP-0175",
+    "CAP-0013",
+    "CAP-0173"
+  ],
+  "fuentes": [
+    {
+      "texto": "Bober [@Bober_smart] (2026). *Claude Second Brain & Folder Workflow: The Complete Guide*.",
+      "url": "https://x.com/Bober_smart/status/2078784709253841039",
+      "etiqueta": "X"
+    }
+  ],
+  "libro": "Capítulo 16, página 317."
+}

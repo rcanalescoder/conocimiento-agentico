@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0172",
+  "definicion": "Claude Code guarda por su cuenta apuntes sobre el proyecto en la máquina de cada persona. Esa memoria automática es personal: no viaja con el repositorio, así que lo que el equipo necesita compartir tiene que estar escrito en ficheros versionados del proyecto.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cuatro sitios donde puede estar lo que el agente sabe",
+      "parrafos": [
+        "Un agente maneja varias formas de memoria y cada una tiene un alcance distinto. La conversación sirve para la tarea en curso y se pierde o se resume cuando termina la sesión. El fichero CLAUDE.md y las reglas del proyecto dicen cómo trabajar. La memoria automática de Claude Code se apoya en un índice llamado MEMORY.md, que se guarda en la carpeta ~/.claude/projects/ del ordenador de quien usa la herramienta. Y las decisiones, los requisitos y sus pruebas son la memoria compartida del proyecto, que vive en ficheros del repositorio.",
+        "La diferencia práctica está en quién puede leer cada una. Lo que el agente aprende por su cuenta en un ordenador no llega a las demás personas del equipo, mientras que lo que está en el repositorio lo ve cualquiera que lo descargue."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dos personas, un cambio de la multibola",
+      "parrafos": [
+        "Dos compañeros llevan el cambio de la multibola. A mitad del trabajo se decide que las bolas nuevas hereden la velocidad de la bola original. El agente lo eligió y falta que la persona responsable de las reglas lo ratifique.",
+        "Si esa decisión solo queda en lo que el agente recuerda en el ordenador de uno de ellos, al día siguiente la sesión del otro no sabe que existe. Para evitarlo, la decisión se anota en docs/relevo.md, en el apartado de lo pendiente de ratificar, junto con la tarea activa y el último commit con las pruebas en verde. Cualquier sesión, de cualquiera, empieza leyendo ese fichero."
+      ],
+      "codigo": "## Pendiente de ratificar\n- Las bolas nuevas ==heredan la velocidad== de la bola original.\n  Lo eligió el agente; falta la ratificación de la persona\n  responsable de las reglas."
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "La memoria automática puede ayudar a una persona a retomar su propio trabajo, pero no sustituye al relevo ni a los requisitos. Dónde se guarda y cómo se consulta puede variar entre versiones; la orden /memory permite ver y editar lo que se ha cargado, y la documentación oficial de Claude Code explica el detalle actual."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Lleva al repositorio lo que otros necesiten saber",
+      "texto": "Pide al agente que, al terminar cada tarea, actualice el fichero de relevo con quién lleva el cambio, la tarea activa, lo decidido y lo que queda. Si la sesión se corta sin aviso, el relevo conserva lo anotado hasta la última actualización; puede faltar parte del trabajo y de las decisiones posteriores.",
+      "pieza": "P-019"
+    },
+    {
+      "titulo": "Anota los hallazgos como reglas o scripts",
+      "texto": "Cuando el agente descubra un límite, un defecto o una decisión que no estaba prevista, que lo apunte con lo que cambia en la especificación, el código o una regla, en lugar de dejarlo en la conversación o en su memoria.",
+      "pieza": "P-042"
+    },
+    {
+      "titulo": "Mira de vez en cuando qué ha guardado tu agente",
+      "texto": "Abre con /memory lo que Claude Code tiene cargado para tu proyecto. Si algo debería saberlo todo el equipo, escríbelo en un fichero del repositorio y retíralo de la memoria personal."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0185",
+    "CAP-0135",
+    "CAP-0183",
+    "CAP-0145"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 16, página 318."
+}

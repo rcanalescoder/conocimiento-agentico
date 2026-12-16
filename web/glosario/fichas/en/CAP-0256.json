@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0256",
+  "definicion": "Your own gateway, such as LiteLLM, is an organisation's server through which the agents' calls to the models pass. It decides which providers each call is sent to and keeps the usage log.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What an intermediate server provides",
+      "parrafos": [
+        "Claude Code can talk to any service that understands its calls in the same format as the Anthropic API, and the address it sends them to is changed in its settings. If that address is a server run by the organisation itself, all the requests from all the teams pass through a single point. That point chooses the provider for each one and records who has used what.",
+        "The difference from an external service such as OpenRouter lies in who runs the intermediary. With your own gateway the organisation decides the routing rules and keeps the usage log, and in return it has to set up and maintain that server."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A team that allocates its models from one place",
+      "parrafos": [
+        "A company has several teams building applications with agents, among them the brick-breaking game with its multiball rule. It wants to reserve the most capable models for the tasks that need them, such as designing or changing ratified rules, and to use cheaper ones for searching the code or running tests.",
+        "Instead of handing out a key from each provider to every person, it runs a gateway. Each team's Claude Code settings point to it, and from there it is decided which provider the main session goes to, which the subagents and which the background tasks. The allocation is decided in one place, and the gateway's usage log collects the calls from all the teams."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "What it does not solve by itself",
+      "parrafos": [
+        "The gateway decides where the calls go, but the code still leaves for the providers it chooses. Models that are not from Anthropic also need their own trial with Claude Code, because tool calls or use of the cache may fail."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Define which model does each task",
+      "texto": "Before configuring the allocation, decide with the agent which model plans and which one takes the mechanical tasks, and ask for it to say so in the plan. That prompt organises the work, but it does not configure the gateway: the real allocation is set in its settings.",
+      "pieza": "P-084"
+    },
+    {
+      "titulo": "Note which model did each thing",
+      "texto": "Ask that, when closing each task, the agent leaves in the handover file the Claude Code version, the model used, the subagents launched and the attempts until the tests were green. That handover can complement the gateway's usage log and help to relate the calls to the work carried out.",
+      "pieza": "P-095"
+    },
+    {
+      "titulo": "Keep the keys out of the agent's reach",
+      "texto": "If the gateway credentials are in the project, ask for reading them to be denied to the session and to the subagents. The rule in CLAUDE.md only reminds, while the permission makes it effective on the routes it covers, so also check access through the shell and MCP.",
+      "pieza": "P-087"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0255",
+    "CAP-0247",
+    "CAP-0268",
+    "CAP-0200"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 15, page 304 (Spanish edition).",
+  "huella": "9a97ceb2b9e5bd71"
+}

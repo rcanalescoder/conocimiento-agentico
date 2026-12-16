@@ -1,0 +1,59 @@
+{
+  "id": "CAP-0272",
+  "definicion": "Dafny es un lenguaje de programación con un verificador integrado. Se escribe junto a una función lo que da por supuesto (requires) y lo que promete al terminar (ensures), y el verificador comprueba que el código cumple esas promesas para cualquier entrada admitida, no solo para unos cuantos valores.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué distingue a un verificador de una prueba",
+      "parrafos": [
+        "Una prueba ejecuta el código con unas entradas concretas y mira el resultado. Un verificador razona sobre el código escrito y las condiciones declaradas: si la verificación tiene éxito, queda demostrado que el código las cumple para todas las entradas permitidas. A veces necesita anotaciones adicionales, y el resultado vale lo que valgan las promesas escritas: un contrato incompleto se puede verificar y seguir siendo insuficiente.",
+        "Escribir estas descripciones ha exigido históricamente mucho tiempo y conocimiento especializado, y por eso se han usado sobre todo donde un fallo es especialmente grave. Ahora se puede pedir al agente que proponga las cláusulas a partir de la regla en lenguaje natural y dejar que Dafny compruebe el código."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El tope de 200 bolas",
+      "parrafos": [
+        "La regla de la multibola dice que se triplican las bolas sin pasar de 200. El contrato de la función que la calcula exige que n esté entre 0 y 200 y promete cuatro cosas: nunca más de 200 bolas, nunca menos de las que había, el triple exacto hasta 66 y exactamente 200 a partir de 67. El símbolo ==> se lee «implica»: si ocurre lo de la izquierda, debe cumplirse lo de la derecha.",
+        "Si alguien quita el tope y deja solo r := 3 * n, Dafny rechaza el código y señala la condición que ya no se cumple. Si, en cambio, se quita la última cláusula, una función que triplica hasta 66 y devuelve n para los demás valores cumple las tres promesas restantes y el verificador la acepta, aunque la regla exige 200. El contrato dejaba un hueco, y solo al añadir la cláusula que falta ese código deja de pasar."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Para pocas funciones",
+      "parrafos": [
+        "El procedimiento encaja en las pocas funciones del proyecto que no pueden fallar, como un tope o un cálculo con límites cuya regla ya está ratificada. El contrato se protege como las pruebas ratificadas, de modo que el agente que implementa no pueda editarlo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide el contrato y una implementación equivocada para cada promesa",
+      "texto": "Que el agente escriba precondiciones y poscondiciones para la función que no puede fallar, busque una implementación incorrecta que las cumpla y no debilite una cláusula para que el código pase. Si el contrato acepta esa implementación, falta una cláusula.",
+      "pieza": "P-030"
+    },
+    {
+      "titulo": "Complementa el contrato con propiedades",
+      "texto": "Pide a un agente distinto del que implementó que lea los requisitos sin abrir el código y busque entradas que puedan incumplirlos, sobre todo en los valores límite. La petición le pide escribir esas ideas como pruebas basadas en propiedades, citar el requisito correspondiente y fijar la semilla. Si encuentra un contraejemplo, debe enseñártelo sin tocar el código.",
+      "pieza": "P-013"
+    },
+    {
+      "titulo": "Revisa tú el contrato antes de verificar",
+      "texto": "Lee las cláusulas contra la regla escrita en lenguaje natural. El verificador comprueba con fidelidad lo que le damos, aunque no exija todo lo que queríamos, y esa comparación solo puede hacerla quien conoce la regla."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0043",
+    "CAP-0320",
+    "CAP-0031",
+    "CAP-0267"
+  ],
+  "fuentes": [
+    {
+      "texto": "Leino, K. R. M. (2010). *Dafny: An automatic program verifier for functional correctness*. En LPAR-16 (pp. 348–370). Springer.",
+      "url": "https://doi.org/10.1007/978-3-642-17511-4_20",
+      "etiqueta": "Springer"
+    }
+  ],
+  "libro": "Capítulo 4, páginas 109 y 111."
+}

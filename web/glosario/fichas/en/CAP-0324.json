@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0324",
+  "definicion": "A readable file of tables and rules, written between the prompt and the code, which a business person reviews before the calculation is touched and which a generator can process. It is usually in YAML, JSON or an exported spreadsheet.",
+  "bloques": [
+    {
+      "tipo": "ejemplo",
+      "titulo": "The balance sheet as a PDF versus as an Excel file",
+      "parrafos": [
+        "To prepare a balance sheet, a person can ask a model to deliver the result directly, but will find it hard to check where each figure comes from. They can also ask for a spreadsheet with the data and the formulas in plain view: once reviewed, the program recalculates the balance sheet when the data changes.",
+        "The intermediate representation applies that idea to software. Before touching the code of a calculation, such as a transfer fee, the agent is asked for a file with the tables of bands and the exemption rules, in a format that a business person can read without programming. That person reviews the file, and then a generator turns it into code. Whoever knows about tariffs reviews tariffs, not code."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What advantages it brings and what it requires",
+      "parrafos": [
+        "The file separates two decisions that get mixed up when the agent rewrites the function: what the rule says and how it is programmed. The first is reviewed in the file, and the second is left to a program that is tested like any other. For two runs to give the same result, the generator version and the environment it runs in also have to be fixed."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "It is not the same as an MDA model and does not require any tool from that family: a simple format, a schema to validate it against and a small generator of the team's own are enough."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the file before the calculation",
+      "texto": "When a rule has bands, exemptions or rounding, ask the agent to write the tables and rules first, in a format that someone without programming skills can read, and not to touch the calculation until you approve it."
+    },
+    {
+      "titulo": "Give each value a name and a place",
+      "texto": "Maximums, limits and thresholds have to appear in the file with a name and not be scattered through the code. The prompt asks for this so that a value that changes behaviour is not hidden.",
+      "pieza": "P-025"
+    },
+    {
+      "titulo": "Validate the file before generating",
+      "texto": "Check that the file meets its schema and has no changes pending approval before asking for the code. Without that validation, an error in the file is carried into the generated code."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0314",
+    "CAP-0316",
+    "CAP-0310",
+    "CAP-0329"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 5, page 131 (Spanish edition).",
+  "huella": "b82aaf9a9d572230"
+}

@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0070",
+  "definicion": "A review carried out after implementing, with the help of a model, to detect what work is still pending compared with what was agreed in the specification, the plan and the tasks. Spec Kit offers it as a command of its own.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it does and what it does not do",
+      "parrafos": [
+        "GitHub Spec Kit is a tool that organises work in documents: a specification (spec.md), a plan (plan.md) and a task list (tasks.md). Once the implementation is finished, /speckit-converge checks whether the code matches those documents. If it detects pending work, it adds tasks to tasks.md for a new implementation pass; it does not modify the code itself.",
+        "It is a model-assisted check: it can uncover gaps, but its verdict is not a reproducible test, because another run might point out different things. That is why it does not replace the integration gate, a deterministic continuous integration check that can stop a change from moving forward. Since it is a command and workflow of a tool, it is worth consulting its current documentation."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Multiball with Spec Kit",
+      "parrafos": [
+        "The team has implemented multiball for the brick-breaking game from the Spec Kit specification and tasks. When it finishes, it runs the convergence review. The model compares the code with the documents and adds to tasks.md a task that had been left undone, for example a requirement that no task covered. That task goes through implementation again.",
+        "Separately, continuous integration checks the same change mechanically: it can fail if spec.md still contains NEEDS CLARIFICATION marks or if a requirement such as FR-002 is missing from tasks.md. Each check sees different things. For the continuous integration check to block the merge of the change, it must be configured as mandatory and the branch must require its result."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "The command only exists if you use Spec Kit. Without that tool you can do something similar by asking an agent to compare the code with the project's documents, with the same limitations."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Compare what was implemented with what was agreed",
+      "texto": "When you finish an implementation, ask the agent to compare the code with the agreed changes and with the task list, and to tell you which requirements have neither code nor a test. It must not fix anything.",
+      "pieza": "P-120"
+    },
+    {
+      "titulo": "Review the documents without touching them",
+      "texto": "If you doubt that the documents are up to date, ask for a read-only review that points out requirements with no task, tasks with no requirement and terms with two meanings.",
+      "pieza": "P-103"
+    },
+    {
+      "titulo": "Keep the gate as a mandatory check",
+      "texto": "An assisted review warns, but it does not stop a merge. Configure continuous integration so that the mechanical checks are mandatory, and protect the main branch so that it requires their result.",
+      "pieza": "P-043"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0234",
+    "CAP-0215",
+    "CAP-0091",
+    "CAP-0116"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 11, page 257 (Spanish edition).",
+  "huella": "5639d6a38f5c7ca6"
+}

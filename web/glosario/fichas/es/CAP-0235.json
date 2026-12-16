@@ -1,0 +1,83 @@
+{
+  "id": "CAP-0235",
+  "definicion": "Steering es el nombre que Kiro da al contexto persistente del proyecto: un conjunto de ficheros Markdown, guardados en .kiro/steering/, que cuentan al agente qué producto se construye, con qué tecnología y cómo está organizado el repositorio.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué guardan los ficheros y cuándo entran",
+      "parrafos": [
+        "Kiro reparte las reglas generales del proyecto en varios ficheros, a diferencia de una constitución única. Los tres fundacionales suelen ser product.md (el propósito y el dominio), tech.md (la tecnología y sus restricciones) y structure.md (cómo se organiza el repositorio). Además de decidir qué dice cada fichero, hay que decidir cuándo se incluye en lo que recibe el agente."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Los cuatro modos de inclusión",
+      "columnas": [
+        "Modo",
+        "Cuándo entra el fichero",
+        "Quién lo decide"
+      ],
+      "filas": [
+        [
+          "Siempre",
+          "En todas las tareas; sirve para los principios generales.",
+          "La configuración"
+        ],
+        [
+          "Condicional",
+          "Solo si el trabajo toca rutas que coinciden con un patrón, como tests/ o src/api/.",
+          "El patrón de rutas"
+        ],
+        [
+          "A petición",
+          "Cuando alguien lo menciona en la conversación.",
+          "La persona"
+        ],
+        [
+          "Automático",
+          "Cuando su descripción encaja con la petición.",
+          "El agente"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Reglas del juego de ladrillos repartidas por alcance",
+      "parrafos": [
+        "El equipo deja en el modo siempre la base técnica de su juego: se dibuja en un Canvas, la simulación está separada de la pantalla, el paso de tiempo es constante, solo hay una autoridad de puntuación y las pruebas van primero. Las convenciones para escribir pruebas, en cambio, las marca como condicionales a tests/, para que solo ocupen espacio cuando se trabaja allí. Al pedir la multibola, el agente recibe la base técnica completa y las convenciones de pruebas únicamente cuando toca ese directorio."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Son instrucciones, no controles",
+      "parrafos": [
+        "Cada fichero tiene su alcance y todos se pueden seguir editando. Una regla puede no cargarse en una interacción, quedarse anticuada o cambiar sin una revisión suficiente. Si una regla condiciona la arquitectura, la seguridad o las pruebas, conviene versionarla, revisar sus cambios y no depender solo de que el agente la recuerde."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Reparte las reglas por alcance",
+      "texto": "Separa lo que vale siempre de lo que solo importa en una zona del proyecto, y pide al agente que, al terminar, te diga qué ficheros de reglas tuvo en cuenta. Esa lista te ayuda a revisar qué reglas dice el agente que tuvo en cuenta.",
+      "pieza": "P-111"
+    },
+    {
+      "titulo": "Describe producto, tecnología y estructura en pocas líneas",
+      "texto": "Escribe qué es el producto, con qué se construye y dónde están el código, las pruebas y la especificación. La petición añade scripts de arranque y parada y reglas sobre dónde guardar las preferencias, así que puedes quedarte solo con la parte que necesites.",
+      "pieza": "P-018"
+    },
+    {
+      "titulo": "Revisa de vez en cuando lo que ya no sirve",
+      "texto": "Pide que cada regla indique su motivo y las condiciones en que vale, y repasa las que ya no correspondan al proyecto. Una regla antigua que choca con el código puede desorientar al agente más que ayudarle.",
+      "pieza": "P-055"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0237",
+    "CAP-0153",
+    "CAP-0145",
+    "CAP-0022"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 12, página 269."
+}

@@ -1,0 +1,87 @@
+{
+  "id": "CAP-0259",
+  "definicion": "Son seis preguntas que se hacen igual a cada herramienta de especificaciones que se quiere comparar: dónde guarda la intención, quién da cada paso, qué controles ofrece, cuáles pueden bloquear una integración, cómo resuelve el mismo cambio y qué aporta.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Las seis preguntas",
+      "parrafos": [
+        "Comparar herramientas por su lista de funciones lleva a conclusiones difíciles de contrastar, porque cada una presume de lo suyo. Con las mismas preguntas y el mismo cambio, las diferencias aparecen donde el equipo las va a notar. Para cada herramienta se pregunta lo siguiente:"
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Qué se pregunta y qué se busca",
+      "columnas": [
+        "Pregunta",
+        "Qué se busca en la respuesta"
+      ],
+      "filas": [
+        [
+          "Intención",
+          "Dónde se guarda lo que se quiere conseguir y qué ficheros crea la herramienta"
+        ],
+        [
+          "Pasos",
+          "Cuáles ejecuta el modelo, cuáles una persona y cuáles un programa"
+        ],
+        [
+          "Controles",
+          "Qué comprobaciones son asistidas por el modelo y cuáles se pueden repetir igual"
+        ],
+        [
+          "Bloqueo",
+          "Cuál de esas comprobaciones puede impedir una integración"
+        ],
+        [
+          "Multibola",
+          "Cómo resuelve el mismo cambio de ejemplo, de la petición a la integración"
+        ],
+        [
+          "Aporte",
+          "Qué mecanismo ofrece a quien trabaja con especificaciones y qué deja abierto"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A quién se atribuye el bloqueo",
+      "parrafos": [
+        "Un equipo recorre una herramienta con el cambio de la multibola, la regla por la que al romper un ladrillo x3 se triplican las bolas hasta un máximo de 200. Al responder a la pregunta del bloqueo ve que el cambio se detiene cuando el agente intenta modificar una prueba ratificada, y la primera idea es apuntarlo a favor de la herramienta.",
+        "Al responder a la pregunta de los pasos mira lo que hay debajo. La herramienta deja la escritura del código a un agente como Claude Code, y en este caso el bloqueo lo pone un hook configurado en el entorno del agente. Ese mismo hook puede servir con otras herramientas que usen ese entorno. Si no se separan las dos capas, se atribuye a una lo que hace la otra, o se echa de menos en una herramienta algo que el agente ya ofrece."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Alcance de la comparación",
+      "parrafos": [
+        "Los recorridos no conservan en todos los casos la versión exacta de la herramienta ni el commit de partida, de modo que sirven para explicar el procedimiento de cada una y no como una medición entre ellas. Para repetir uno en tu proyecto, guarda la versión, la configuración y el registro de cada ejecución."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Anota el entorno de cada recorrido",
+      "texto": "Pide que, al cerrar cada tarea, el agente deje en el fichero de relevo la versión de Claude Code, el modelo, los subagentes lanzados y los intentos hasta tener las pruebas en verde. Sin ese registro no podrás repetir un recorrido ni comparar dos.",
+      "pieza": "P-095"
+    },
+    {
+      "titulo": "Separa lo que pone la herramienta de lo que pone el agente",
+      "texto": "Cuando una herramienta parezca bloquear un cambio, comprueba si lo hace ella o el entorno del agente. La petición de política de integración deja por escrito qué pruebas son obligatorias y qué cambios detienen siempre el trabajo, y exige además la protección de rama de la plataforma para que el paso de la CI sea obligatorio.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Anota lo que ninguna comprobación cubre",
+      "texto": "Antes de pedir la integración, haz que el agente enumere lo que el cambio afecta y ninguna prueba comprueba, como el aspecto de la pantalla, y que adjunte lo que necesita una persona para revisarlo. Es la parte que la pregunta del aporte deja abierta en cualquier herramienta.",
+      "pieza": "P-081"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0243",
+    "CAP-0234",
+    "CAP-0237",
+    "CAP-0238"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10, página 216."
+}

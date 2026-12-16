@@ -1,0 +1,58 @@
+{
+  "id": "CAP-0025",
+  "definicion": "En la comunicación por eventos asíncronos, un servicio publica que ha ocurrido algo y los demás reaccionan a su ritmo, sin que el emisor espere ni sepa quién escucha. Esos eventos también son un contrato, porque hay que acordar su nombre, sus campos y su significado.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Petición con respuesta y evento",
+      "parrafos": [
+        "La forma más conocida de comunicar dos programas es la petición con respuesta: uno pregunta y espera. En un sistema dividido en microservicios (servicios pequeños, cada uno con una sola capacidad del negocio, que se despliegan por separado y tienen sus propios datos) muchas veces no se espera. Un servicio publica un evento, por ejemplo «se ha ejecutado una transferencia» o «se ha cobrado un pedido», y los servicios interesados lo reciben y hacen lo suyo cuando pueden.",
+        "El emisor no necesita conocer a quienes escuchan, y se pueden añadir nuevos receptores sin tocarlo. Como los receptores procesan el evento por separado, sus resultados pueden llegar más tarde. Conviene dejar escrito qué significa cada evento para que todos lo interpreten igual."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un pedido cobrado que avisa a otros servicios",
+      "parrafos": [
+        "Supón que, cuando el servicio de pagos cobra un pedido, publica el evento «pedido cobrado». El almacén lo recibe y prepara el envío, y notificaciones avisa al cliente, cada uno cuando le llega.",
+        "Para que los tres servicios coincidan, el equipo acuerda antes de implementar el nombre del evento, los campos que lleva (por ejemplo, el identificador del pedido, el importe y la fecha) y qué significa que exista: que el pedido ya se ha cobrado y no solo que se ha pedido. Esa descripción se escribe en AsyncAPI, que hace con los mensajes lo que OpenAPI hace con las llamadas HTTP. Si luego el servicio de pagos cambia un campo, las pruebas de contrato pueden detectar una incompatibilidad antes de desplegarlo, siempre que cubran ese cambio y se ejecuten antes de la entrega."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué aporta a un agente",
+      "parrafos": [
+        "Con esta división, un agente puede trabajar en un servicio sin cargar en su contexto todo el sistema: le bastan su propio servicio, los contratos de los servicios con los que habla y las reglas que no puede romper. El coste es que hay más piezas que desplegar, vigilar y versionar, y más fronteras donde algo puede fallar."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe el evento como un contrato",
+      "texto": "Antes de implementar, define su nombre, sus campos y su significado, y guárdalo junto a los demás contratos del proyecto. Añade qué debe hacer un receptor si recibe el mismo evento dos veces."
+    },
+    {
+      "titulo": "Separa los servicios solo cuando haga falta",
+      "texto": "No dividas un sistema en servicios por costumbre. Pide al agente que proponga uno nuevo únicamente si hay otro equipo, otro ritmo de entrega o una necesidad de escalado, y que lo justifique en una decisión escrita.",
+      "pieza": "P-033"
+    },
+    {
+      "titulo": "Comprueba las fronteras con pruebas de contrato",
+      "texto": "Pide pruebas que fallen cuando un servicio cambie lo acordado con otro, y ejecútalas en cada cambio. Solo avisan de lo que el contrato describe."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0023",
+    "CAP-0222",
+    "CAP-0019",
+    "CAP-0224"
+  ],
+  "fuentes": [
+    {
+      "texto": "Lewis, J. y Fowler, M. (2014). *Microservices*. martinfowler.com.",
+      "url": "https://martinfowler.com/articles/microservices.html",
+      "etiqueta": "martinfowler.com"
+    }
+  ],
+  "libro": "Capítulo 4, páginas 103 y 106."
+}

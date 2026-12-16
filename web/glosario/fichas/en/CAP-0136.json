@@ -1,0 +1,56 @@
+{
+  "id": "CAP-0136",
+  "definicion": "An instruction that asks the agent, every time it needs you to decide something, to explain in plain words what each option does before asking you. That way you choose knowing what changes, even if you do not know the technical vocabulary.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The problem it solves",
+      "parrafos": [
+        "An agent that builds an application often runs into decisions that the prompt did not settle: which technology to use, what to do in an unusual case, in which order to apply two rules. If it puts these to you with technical names (monolith or services, optimistic or pessimistic locking) and you do not know them, you have two bad ways out: answer whatever sounds best or reply “whatever you think”. In both cases the agent has made the decision, only with your signature on it.",
+        "Asking it in advance to explain each option changes the conversation. It no longer asks which one you choose, but what you want to happen, and it tells you with consequences you can picture. The same instruction works as a safeguard when you delegate: if you tell it to decide, it has to note the chosen option together with the alternatives and leave it pending your ratification."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A daily limit on transfers",
+      "parrafos": [
+        "In a banking application you ask for a daily limit on transfers. The agent notices that the request does not say whether the fee counts towards that limit and raises it with you. Without an explanation, the question would just be whether it includes the fee in the limit calculation, and you would probably answer yes so as not to complicate things.",
+        "With the instruction active, it writes you something like this: “If the fee counts, a customer who has almost used up the limit will not be able to send an amount that would fit on its own, because the fee would push it over. If it does not count, that transfer is accepted and the total leaving the account can exceed the limit once the fees are added. I recommend the first, because the limit is understood as the most that leaves the account”.",
+        "With that explanation you can choose, or say that you prefer to check with whoever is responsible for the bank's rules. The agent notes your answer next to the rule and, if you asked it to decide, marks it as pending ratification."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "An instruction, not a control",
+      "parrafos": [
+        "The explanation depends on the agent following the instruction and writing it accurately. Asking for it does not save you from checking that the consequences it describes are the real ones, especially in decisions that affect money, personal data or business rules."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for an explanation of each option",
+      "texto": "Include in the project's instructions that, when faced with a decision, the agent should explain in everyday language what each option does and which one it recommends. The prompt also adds what it must do if you delegate the decision to it: choose the one it recommends, note it with the alternatives and not present it as approved by you.",
+      "pieza": "P-032"
+    },
+    {
+      "titulo": "Ask for an example of what changes with each option",
+      "texto": "If an explanation still does not make clear what would happen, ask for a specific case for each possible answer, with small numbers. The clarify skill does something similar, but it goes further than this recommendation: it lists all the open decisions, asks one at a time and stops until you answer.",
+      "pieza": "S-aclarar"
+    },
+    {
+      "titulo": "Keep the answer where the next session will read it",
+      "texto": "A decision answered only in the chat may fall outside the context of a later session. Ask for the answer to be written in the specification or in the change note, together with the question that prompted it.",
+      "pieza": "P-050"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0009",
+    "CAP-0084",
+    "CAP-0002",
+    "CAP-0089"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 2, page 40 (Spanish edition).",
+  "huella": "a4afe97dfa93d886"
+}

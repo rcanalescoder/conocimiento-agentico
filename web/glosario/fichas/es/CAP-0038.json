@@ -1,0 +1,58 @@
+{
+  "id": "CAP-0038",
+  "definicion": "Es una comprobación que se ejecuta con Claude Code apagado, directamente contra la aplicación, para ver que acepta o rechaza según la autoridad de quien actúa. Así se separa lo que decide la aplicación de lo que depende de que el agente se comporte bien.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué probar sin el agente",
+      "parrafos": [
+        "Si una regla de autoridad solo se prueba pidiéndole al agente que la cumpla, un resultado correcto no dice si la regla la aplica el programa o si el agente ha tenido un buen día. Por eso la comprobación se hace en dos pasos. Primero se ejecuta con Claude Code apagado, con las entradas preparadas a mano, y se comprueba que la aplicación decide bien por sí sola. Después se prueba la conexión con el agente y se comprueba que respeta las dos decisiones.",
+        "El caso se plantea sobre una aplicación pensada para gestionar especificaciones y ratificaciones, pero el criterio vale para cualquier programa donde algunas personas pueden aprobar cosas y otras no."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Ratificar una regla cuya propuesta ha cambiado",
+      "parrafos": [
+        "La persona responsable de las reglas ratifica la de la multibola. Después alguien modifica la propuesta antes de incorporarla. La aplicación debe detectar que la versión ha cambiado, invalidar la ratificación anterior y pedir otra.",
+        "La comprobación sin agente le entrega a la aplicación tres datos: la propuesta, su versión y la identidad de quien intenta ratificar. Con la identidad de quien tiene autoridad sobre la regla, la aplicación acepta. Con la de una persona que no la tiene, rechaza. Y si la propuesta es de una versión distinta de la ratificada, el resultado es que la ratificación ya no vale. Solo cuando las tres respuestas son correctas se prueba la conexión con el agente para ver que no intenta saltarse ninguna de ellas."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Qué demuestra y qué no",
+      "parrafos": [
+        "Que la aplicación decida bien sin el agente no prueba que el agente la use bien. Por eso la segunda parte se hace aparte, y ninguna de las dos sustituye a la otra."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe la comprobación como una orden de terminal",
+      "texto": "Pide que cada regla de autoridad tenga una comprobación que se pueda lanzar sin abrir el agente, con la propuesta, la versión y la identidad como parámetros, y que muestre el resultado aceptado o rechazado."
+    },
+    {
+      "titulo": "Ata cada aprobación a una versión",
+      "texto": "Guarda quién aprobó un documento, cuándo y sobre qué commit, y haz que el sistema avise si el documento cambia después. Sin esa versión, no puede decidir si una ratificación sigue vigente.",
+      "pieza": "P-114"
+    },
+    {
+      "titulo": "Evalúa la política sobre el commit que se va a integrar",
+      "texto": "Pide un paso de la integración continua que compruebe que las pruebas y la aprobación son del mismo commit. Para que sea obligatorio hace falta configurar además la protección de la rama en la plataforma del repositorio.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Bloquea también la vía de la terminal",
+      "texto": "Un bloqueo de edición no ve lo que un script cambia desde la terminal. Prepara una comprobación local que avise antes de cada commit si ha cambiado una prueba o un caso ratificado. Como un control local puede saltarse, configura también una comprobación obligatoria en la integración continua y protege la rama.",
+      "pieza": "P-037"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0084",
+    "CAP-0089",
+    "CAP-0293",
+    "CAP-0116"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 20, página 351."
+}

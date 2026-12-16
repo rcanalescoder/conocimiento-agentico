@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0222",
+  "definicion": "AsyncAPI es una especificación para describir los mensajes y eventos que se intercambian los servicios, de la misma manera que OpenAPI describe las llamadas HTTP. Acordar el nombre de un evento, sus campos y su significado evita que cada servicio lo interprete a su manera.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Un contrato para lo que se publica y se escucha",
+      "parrafos": [
+        "No toda la comunicación entre servicios es una petición que espera respuesta. Muchas veces es asíncrona: un servicio publica que ha pasado algo, como «se ha ejecutado una transferencia», y otros servicios interesados lo reciben y reaccionan a su ritmo, sin que el emisor sepa quién escucha. Ese evento también es un contrato, porque hay que acordar cómo se llama, qué campos lleva y qué significa cada uno.",
+        "AsyncAPI sirve para escribir ese acuerdo en un formato que se puede revisar y procesar. Con contratos así, un agente que trabaja en un servicio no necesita cargar en su contexto todo el sistema: le bastan su propio servicio, los contratos de los servicios con los que habla y las reglas que no puede romper."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El aviso de una transferencia ejecutada",
+      "parrafos": [
+        "En un banco, el módulo de transferencias graba el apunte en su base de datos y publica un evento para que los servicios de notificaciones y de fraude se enteren. El contrato del evento fija su nombre, el importe, las cuentas implicadas y qué significa cada campo.",
+        "Si más adelante se quiere cambiar el significado de un campo, no basta con tocar un servicio: hay que versionar el contrato, modificar a los que lo consumen y desplegarlos en el orden correcto. Los dos pasos de grabar y publicar no ocurren dentro de la misma operación, de modo que, si el proceso cae entre ambos, el aviso se pierde. Para reducir ese riesgo se usa el patrón outbox, que guarda el evento en una tabla de salida dentro de la misma transacción de la base de datos y lo despacha después. El despacho también necesita reintentos y un tratamiento adecuado de los posibles duplicados."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "parrafos": [
+        "La separación en servicios solo compensa cuando hay otros motivos, como equipos o ritmos de entrega distintos. Un monolito modular puede aislar el trabajo sin tener que versionar eventos entre procesos."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe el contrato del evento antes de implementarlo",
+      "texto": "Acuerda nombre, campos y significado, y guarda el contrato en el repositorio para que se revise como cualquier otro cambio."
+    },
+    {
+      "titulo": "Cambia los contratos sin romper a los consumidores",
+      "texto": "Añade lo nuevo sin quitar lo viejo, publica la versión incompatible como una nueva y ensaya cómo volver atrás antes de desplegar.",
+      "pieza": "P-047"
+    },
+    {
+      "titulo": "Combina el contrato con pruebas de contrato en la CI",
+      "texto": "Cada servicio que consume el evento fija lo que necesita, y el proveedor debe pasar esas expectativas antes de integrar."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0025",
+    "CAP-0023",
+    "CAP-0224",
+    "CAP-0223"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 4, páginas 102 y 104."
+}

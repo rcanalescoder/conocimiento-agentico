@@ -1,0 +1,48 @@
+{
+  "id": "H-08",
+  "alias": [],
+  "tipo": "hook",
+  "papel": null,
+  "titulo": {
+    "es": "Vigilar la terminal",
+    "en": "Watch the terminal"
+  },
+  "descripcion": {
+    "es": "Antes de lanzar una orden de terminal, te pregunta si puede cambiar algo ratificado. Completa a H-02, que solo ve las ediciones. Si un script cambia un fichero ratificado sin que la orden lo nombre, no lo ve: compara también lo ratificado antes de cada commit.",
+    "en": "Before a terminal command runs, asks you if it could change something ratified. It completes H-02, which only sees edits. If a script changes a ratified file that the command does not name, it does not see it: also compare what is ratified before each commit."
+  },
+  "version": "1.0",
+  "huella": "sha256:36eb4ba89d2fcfcd40b0613bc8aa162c7ad6d0b473ef489e5347cb33bc154415",
+  "archivo": "configuracion.json",
+  "versionAnterior": null,
+  "hook": {
+    "evento": "PreToolUse",
+    "matcher": "Bash",
+    "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/vigilar-terminal.mjs\"",
+    "siFalla": "block",
+    "programa": {
+      "fichero": "vigilar-terminal.mjs",
+      "huella": "sha256:c742591fc8630f8f42e5ed4e97050a5a4ee83e8b2c799ca4e14cdccc3c85f514"
+    }
+  },
+  "incompleto": false,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0168",
+    "CAP-0087"
+  ],
+  "aplicabilidad": {
+    "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente. Para que bloquee también cuando el programa no arranca, hace falta Claude Code 2.1.295 o posterior.",
+    "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent. For it to block as well when the program does not start, you need Claude Code 2.1.295 or later."
+  },
+  "relaciones": [
+    {
+      "tipo": "amplia",
+      "pieza": "H-02"
+    }
+  ],
+  "procedencia": {
+    "fuente": "catalogo"
+  },
+  "estado": "propuesta"
+}

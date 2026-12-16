@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0273",
+  "definicion": "claude -p is the way of invoking Claude Code without an interactive session: you give it a prompt, it works and it returns its result. With it, a program or a script (the orchestrator) defines the steps and pauses of the work instead of a person typing in the conversation.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What changes when the agent leaves the conversation",
+      "parrafos": [
+        "In a normal session, the person writes, reads the answer and decides what to do next. With a non-interactive invocation, that sequence is set by the orchestrator, the program that coordinates the phases: how many times the agent is called, with what prompt, at what point it stops to ask for approval and what is done with the result.",
+        "Since nobody watches each turn, it is advisable to set limits. With claude -p --max-turns N --max-budget-usd X you cap the number of turns and the budget. The latter is an estimate of the API cost, different from the weekly quota shown by /usage. When a limit is reached, you have to check what has been completed and what is still missing with respect to the brief."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A script with a pause for approval",
+      "parrafos": [
+        "To add multiball to the brick-breaking game, a script first launches an invocation that drafts the edge cases and stops. A person reads them and ratifies the rule that the balls triple without going past 200. Only then does the script launch the second invocation, the one that implements, with a cap on turns and budget.",
+        "At the end, what the agent says about itself is not enough. The result and the budget spent are declared separately, and the tests are run by the program and not by the agent. The pause between the two invocations is what keeps a person between the rule and the code."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "The orchestrator is not a judge",
+      "parrafos": [
+        "In a study with a flow of gates per artefact, the orchestrator, which was an agent, judged its own checks: it detected undeclared changes in some of the work blocks and only stopped the work in some of those cases. If the orchestrator is a script and the checks are commands run by a program, the agent cannot approve its own review."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Split the brief into units before automating it",
+      "texto": "Ask for a long task to be divided into small units, each with what will be seen, the requirements it covers, the files it touches and how it is checked. Each unit will be one invocation of the script, with its own limit.",
+      "pieza": "P-024"
+    },
+    {
+      "titulo": "Estimate the cost before launching a batch",
+      "texto": "Ask for an estimate of calls and subagents and compare it with what /usage shows. The prompt gives an indication, not the exact quota, and waits for your go-ahead before starting.",
+      "pieza": "P-088"
+    },
+    {
+      "titulo": "Make the checks give the same verdict every time",
+      "texto": "Pin the environment versions and the seed of anything random, and mark as unstable a test that gives different results on the same commit. This helps to repeat the checks, although it does not by itself eliminate all causes of variation.",
+      "pieza": "P-075"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0209",
+    "CAP-0231",
+    "CAP-0217",
+    "CAP-0251"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 10, page 239 (Spanish edition).",
+  "huella": "90ce2762f2b89b1b"
+}

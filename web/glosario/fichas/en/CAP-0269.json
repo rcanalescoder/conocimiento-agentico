@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0269",
+  "definicion": "DMN (Decision Model and Notation) is an OMG standard for describing business decisions with decision tables: each row combines some conditions with the result they produce. A business person can read them and a program can run them.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The problem they solve",
+      "parrafos": [
+        "Some calculations change when a business rule changes, such as a rate. If an agent is asked each time to rewrite the function, it may produce different code on each attempt, with nuances that nobody asked for. Describing the calculation as data and rules, in a notation with a precise meaning, separates what the business decides from what the program does.",
+        "A decision table has one row per case. The columns on the left hold the conditions (type of operation, amount, channel, customer profile) and the one on the right the result. DMN fixes how these tables are written, and the rules engines used in banking and insurance follow a similar idea."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The fee for a transfer",
+      "parrafos": [
+        "At a bank, the fee for a transfer depends on the type of operation (ordinary, urgent or international), the amount, the channel and the customer profile, and on that basis bands, exemptions and roundings are applied. A note arrives with the new rate.",
+        "The language model helps to turn that note into tables, a business person reviews them without needing to know how to program, and a program with no AI converts them into code or runs them. With the same file, the generator always writes the same code. When the rate changes, the change enters through the tables and the generator is not touched."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "You do not need to adopt the whole standard",
+      "parrafos": [
+        "To work this way you do not need any model-driven development tool. It is enough to ask the agent for a file with the band tables and the exemption rules in a simple format, such as YAML, JSON or an exported spreadsheet, and a small generator that reads it. The text calls this way of working rule-based spec-as-source. The generator is reviewed and tested like any other program in the project."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "First gather all the examples of the rule",
+      "texto": "Before turning a rule into a table, ask the agent to look for examples of that rule in the specification, scenarios, tests and issues and to point out the inputs that give different results depending on where you look. The prompt does not modify anything or decide which one is correct; that is for you to decide.",
+      "pieza": "P-011"
+    },
+    {
+      "titulo": "Regenerate the code from the table and compare it",
+      "texto": "Ask it to regenerate the module from its specification package on a new branch, without touching tests, examples or contract, and to compare the output of the old module with that of the new one on the same recorded inputs. That comparison detects changes even when the tests stay green.",
+      "pieza": "P-067"
+    },
+    {
+      "titulo": "Do not edit generated files by hand",
+      "texto": "If the code comes from a generator, a change is proposed in the table or in the generator and the code is generated again. The prompt tells the agent this, but it only prevents manual editing if someone checks or if a block is configured.",
+      "pieza": "P-133"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0128",
+    "CAP-0011",
+    "CAP-0317",
+    "CAP-0020"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 5, page 131 (Spanish edition).",
+  "huella": "e1f7d645a417b3a1"
+}
