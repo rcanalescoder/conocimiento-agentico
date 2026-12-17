@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0015",
+  "definicion": "It is a folder for everything the agent needs for a while and then no longer needs: loose tests, intermediate files, screenshots or long logs. The rule is that the whole folder can be deleted at any moment without losing anything.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why separate what is left over",
+      "parrafos": [
+        "An agent produces many files while it works. If it leaves them at the root, within two weeks nobody knows which ones belong to the program and which are leftovers, and the next session reads them all as if they mattered. An old draft may end up being taken for the good version.",
+        "The folder is excluded from Git, so it does not reach anyone else. Its name does not matter as long as everyone knows what it means; what makes it useful is the promise that nothing outside depends on what is inside."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The deletion that broke nothing, and the one that did",
+      "parrafos": [
+        "In a library's application, the agent saves in the folder a script that converts the old catalogue to the new format. As it was going to be used only once, that seemed the right place for it. A month later somebody deletes the folder and the nightly loading of books stops working, because it had got used to calling that script.",
+        "The mistake was not deleting it, which was allowed. The script had become necessary and nobody had moved it. When they rewrite it, they keep it with the rest of the programs, with its test, and add a check: if anything in the project mentions the throwaway folder, the gate (the check every change goes through before it is merged) does not let it in."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "A simple check",
+      "parrafos": [
+        "From time to time, delete the folder in a copy of the project and run all the tests. If they stay green, that is a good sign. Also search for the name of the folder in the rest of the project, because something without tests may be using it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask the agent to separate and to clean up",
+      "texto": "Use this prompt in the permanent instructions. Besides the folder, it asks the agent not to read more than it needs and to trim long outputs. When something in the folder becomes necessary, the agent moves it to its proper place first.",
+      "pieza": "P-020"
+    },
+    {
+      "titulo": "Take out anything you are going to cite",
+      "texto": "If a document, a test or a decision mentions a file in the folder, that file is no longer throwaway. Move it at that moment and cite its new location."
+    },
+    {
+      "titulo": "Exclude it from Git from the start",
+      "texto": "It is one line in the `.gitignore` file. If it is added late, the leftovers will already be in the history and in everyone else's copies."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0018",
+    "CAP-0134",
+    "CAP-0165",
+    "CAP-0092"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2, 4 and 18, pages 39, 117 and 337 (Spanish edition).",
+  "huella": "0802cc249063c6e9"
+}

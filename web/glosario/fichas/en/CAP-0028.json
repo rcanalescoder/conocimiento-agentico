@@ -1,0 +1,63 @@
+{
+  "id": "CAP-0028",
+  "definicion": "A mutant is a copy of the code with a small mistake put in on purpose. The tests are run on it: if one fails, they have detected the mistake; if they all pass, there is probably something the tests are not watching.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Where they come from and what is done with them",
+      "parrafos": [
+        "There are programs that make mutants automatically, such as Stryker for JavaScript or PIT for Java. They change a sign, remove a condition or replace a number, run the tests and note the result. Those that nobody detects are called survivors.",
+        "Not all survivors point to a problem. Some are equivalent, meaning that the change does not alter what the program does and no test could tell them apart. Separating them from the rest takes time, and an agent helps a good deal there, provided somebody checks its classification before ruling any out."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The discount for ten units",
+      "parrafos": [
+        "A shop applies a 5% discount from 10 units upwards. The tests look at one order of 3 and another of 20, and both pass. A mutant changes a single sign in the condition:"
+      ],
+      "codigo": "// original code\nif (units >= 10) applyDiscount();\n\n// mutant\nif (units > 10) applyDiscount();",
+      "despues": [
+        "The tests still pass, because the only order that changes is the one for exactly 10 units and none of them looks at it. If somebody made that mistake for real, they would not give a warning either.",
+        "It is fixed by adding the missing case: an order of 10 units, which according to the requirement gets a discount. When the test is run again on the mutant, it now fails, which is what was wanted."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Try first with a change made by hand",
+      "texto": "To begin with you do not need any tool. Use this prompt each time you add an important test: the agent spoils the value that test watches, checks that it fails and puts it back as it was. Then look at the diff to make sure the change has not been left in.",
+      "pieza": "P-071"
+    },
+    {
+      "titulo": "Take mutants from the requirements",
+      "texto": "This works well when the same agent has written both the tests and the code. Ask for it in a different session: it proposes plausible mistakes from what the requirements say, such as applying the discount to a single product. It only describes them, so you need a program to apply them and run the tests.",
+      "pieza": "P-015"
+    },
+    {
+      "titulo": "Hand over the reading of the report",
+      "texto": "Use it after running Stryker, PIT or a similar tool, when the list of survivors is long. The agent classifies them and proposes a test for each gap, without touching anything. What it proposes is a draft that you have to review.",
+      "pieza": "P-014"
+    },
+    {
+      "titulo": "Keep track of which test protects each requirement",
+      "texto": "The skill maintains that list and repeats the check of the change made by hand with each new test. It makes sense when there are already ratified requirements that you do not want broken; with one still in draft, it stops.",
+      "pieza": "S-diente"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0081",
+    "CAP-0030",
+    "CAP-0026",
+    "CAP-0071"
+  ],
+  "fuentes": [
+    {
+      "texto": "Foster, C. et al. (2025). *Mutation-guided LLM-based test generation at Meta*.",
+      "url": "https://doi.org/10.1145/3696630.3728544",
+      "etiqueta": "FSE Companion ’25"
+    }
+  ],
+  "libro": "Chapter 4, pages 109 and 110; chapter 8, page 190 (Spanish edition).",
+  "huella": "3fd78b9496912068"
+}

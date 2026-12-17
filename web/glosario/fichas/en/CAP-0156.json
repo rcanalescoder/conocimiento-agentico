@@ -1,0 +1,78 @@
+{
+  "id": "CAP-0156",
+  "definicion": "A subagent is another agent that is given part of the work. It works separately and returns a result. It is worth it when there is a lot to read for a short answer, or when there are tasks that really do not depend on each other.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What you gain and what it costs",
+      "parrafos": [
+        "The main advantage is space. If sixty files have to be read to find out where a tax is calculated, the subagent does it and one line reaches your conversation. Your session stays clean.",
+        "The price is that it usually starts out knowing nothing. You have to explain the task to it, it reads again what you had already read, and it returns a summary in which you cannot see what it has left out. For a short task, explaining it and checking it costs more than doing it. And if two of them change the same file, somebody will have to sort out where they clash."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Three tasks in a postal application",
+      "parrafos": [
+        "A mail delivery company is working on how postcodes are calculated. Over the course of a morning three tasks come up, and only one deserves a subagent: searching 400 files for where the old code is used, because there is a lot to read and the answer fits in nine lines."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "To delegate or not to delegate",
+      "columnas": [
+        "Task",
+        "What it returns",
+        "Decision"
+      ],
+      "filas": [
+        [
+          "Search 400 files for where the old postcode is used",
+          "A list of 9 places",
+          "Subagent, read only"
+        ],
+        [
+          "Correct the rounding in a file already open",
+          "One changed line",
+          "In the same session"
+        ],
+        [
+          "Change the form and its validation at once",
+          "Two changes that depend on each other",
+          "In the same session, one after the other"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "How the first one went",
+      "parrafos": [
+        "The subagent read the 400 files and returned nine paths with their line. The main session opened those nine and checked that they were right. Otherwise it would have filled half the conversation with code nobody needed to see again."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask it to justify each delegation",
+      "texto": "Use this prompt in the project instructions. Before launching a subagent, the agent says what it needs it for and whether it could do the job itself for less. It also limits how many there can be at once without asking you.",
+      "pieza": "P-085"
+    },
+    {
+      "titulo": "Ask for a result and not an exploration",
+      "texto": "“See how registration works” returns three pages. “Tell me which files the password is stored in” returns what you need."
+    },
+    {
+      "titulo": "Check what it returns",
+      "texto": "A subagent can miss something too. Ask for the list of what it has read and open a couple of cases."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0268",
+    "CAP-0194",
+    "CAP-0176",
+    "CAP-0200"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 10 and appendices A and C, pages 227, 235, 246, 378 and 470 (Spanish edition).",
+  "huella": "256a21732d69aa49"
+}

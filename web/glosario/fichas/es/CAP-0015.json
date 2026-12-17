@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0015",
+  "definicion": "Es una carpeta para todo lo que el agente necesita un rato y luego sobra: pruebas sueltas, ficheros intermedios, capturas o registros largos. La regla es que se pueda borrar entera en cualquier momento sin perder nada.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Para qué separar lo que sobra",
+      "parrafos": [
+        "Un agente produce muchos ficheros mientras trabaja. Si los deja en la raíz, a las dos semanas nadie sabe cuáles son del programa y cuáles son restos, y la siguiente sesión los lee todos como si importaran. Un borrador antiguo puede acabar tomándose por la versión buena.",
+        "La carpeta se excluye de Git, de modo que no llega a los demás. Su nombre da igual mientras todos sepan qué significa; lo que la hace útil es la promesa de que nada de fuera depende de lo que hay dentro."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El borrado que no rompió nada, y el que sí",
+      "parrafos": [
+        "En la aplicación de una biblioteca, el agente guarda en la carpeta un guion que convierte el catálogo antiguo al formato nuevo. Como solo iba a usarse una vez, parecía su sitio. Un mes después alguien borra la carpeta y la carga nocturna de libros deja de funcionar, porque se había acostumbrado a llamar a aquel guion.",
+        "El fallo no fue borrar, que estaba permitido. El guion había pasado a hacer falta y nadie lo había movido. Al rehacerlo, lo guardan con el resto de los programas, con su prueba, y añaden una comprobación: si algo del proyecto nombra la carpeta de desechables, la verja (la comprobación que pasa todo cambio antes de integrarse) no lo deja entrar."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Una comprobación sencilla",
+      "parrafos": [
+        "De vez en cuando, borra la carpeta en una copia del proyecto y pasa todas las pruebas. Si siguen en verde, es buena señal. Busca también el nombre de la carpeta en el resto del proyecto, porque puede usarla algo que no tenga pruebas."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide al agente que separe y que limpie",
+      "texto": "Usa esta petición en las instrucciones permanentes. Además de la carpeta, le pide que no lea de más y que recorte las salidas largas. Cuando algo de la carpeta pasa a hacer falta, lo mueve antes a su sitio.",
+      "pieza": "P-020"
+    },
+    {
+      "titulo": "Saca de ahí lo que vas a citar",
+      "texto": "Si un documento, una prueba o una decisión menciona un fichero de la carpeta, ese fichero ya no es desechable. Trasládalo en ese momento y cita su sitio nuevo."
+    },
+    {
+      "titulo": "Exclúyela de Git desde el principio",
+      "texto": "Es una línea en el fichero `.gitignore`. Si se añade tarde, los restos ya estarán en el historial y en las copias de los demás."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0018",
+    "CAP-0134",
+    "CAP-0165",
+    "CAP-0092"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2, 4 y 18, páginas 39, 117 y 337."
+}

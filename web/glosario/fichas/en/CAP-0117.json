@@ -1,0 +1,78 @@
+{
+  "id": "CAP-0117",
+  "definicion": "Rollback is the way to return to the earlier version when the new one fails. With the program it is usually simple. With the data it has to be prepared beforehand, because it may have changed while the new version was running.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why data makes it harder",
+      "parrafos": [
+        "Putting yesterday's program back takes minutes if the package was kept. But if today's version has removed a column or changed the date format, yesterday's program will find data it does not understand.",
+        "The way to avoid this is to add the new without removing the old. For a time the two things live side by side, and either version can work. The old one is withdrawn later, once it has been checked that nobody uses it."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Splitting the name in two",
+      "parrafos": [
+        "A mountain club stores its members' full names in a single field and wants to separate the surnames in order to sort the lists. First it adds the new fields without removing the old one, then it uses them while keeping both up to date and, two months later, it withdraws the old one. After either of the first two releases it can go back without losing anything."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "The club's three releases",
+      "columnas": [
+        "Release",
+        "What it does with the data",
+        "Can you go back"
+      ],
+      "filas": [
+        [
+          "4.1",
+          "Adds “first name” and “surnames”, fills them in along with the old field and goes on reading the latter",
+          "Yes: 4.0 still reads its own"
+        ],
+        [
+          "4.2",
+          "Uses the new fields and goes on filling in the old one",
+          "Yes: the old one is up to date"
+        ],
+        [
+          "5.0, two months later",
+          "Removes the old field",
+          "No: people are told, a backup is made and the club decides"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What happened with 4.2",
+      "parrafos": [
+        "It failed when printing membership cards, and they went back to 4.1 in six minutes. The members registered that morning were still there with their full names, because 4.2 had filled in both fields."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Add before you remove",
+      "texto": "Use this prompt when a change touches the structure of the data or a service used by others. It asks for the steps for going back to be written and rehearsed, for a backup to be made and for you to be told if something cannot be undone.",
+      "pieza": "P-047"
+    },
+    {
+      "titulo": "Rehearse going back with the data already changed",
+      "texto": "Many rehearsals go back with the database untouched, and that always works. Try it after using the new version for a while."
+    },
+    {
+      "titulo": "Decide beforehand what would make you go back",
+      "texto": "“If one in every hundred payments fails for ten minutes, we go back.” With the condition in writing, there is no need to argue about it during the outage."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0120",
+    "CAP-0114",
+    "CAP-0111",
+    "CAP-0127"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 6 and appendix A, pages 157, 171 and 372 (Spanish edition).",
+  "huella": "7dd870a65e043631"
+}

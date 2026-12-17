@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0078",
+  "definicion": "When a fault appears, a test that reproduces it is written first, and you check that it fails for that reason. Then the fault is fixed. The test stays in the project and gives a warning if the fault comes back.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why not fix it directly",
+      "parrafos": [
+        "An agent can read the description of a fault, find something suspicious, change it and say it is solved. Perhaps it has corrected something else. Without having seen the fault, nobody knows whether it has gone.",
+        "The test also forces you to understand it. To reproduce it you need to know with what data it happens and what should have happened. If the requirement does not say, the fault has uncovered a pending decision, and it has to be made before touching the code."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Birthdays on 29 February",
+      "parrafos": [
+        "A toy shop sends a birthday voucher, and a father complains that his daughter never gets hers. She was born on 29 February. The agent reproduces the complaint with a test before opening the program that sends the vouchers:"
+      ],
+      "codigo": "FR-016: born on 29/02/2020, year 2026\n  expected: one voucher on ==28/02/2026==\n  obtained: none\n\n✗ Fails. Reproduces complaint no. 482.",
+      "despues": [
+        "The requirement only said “on their birthday”. What to do in years without a 29 February was not written down, so the shop had to choose the 28th before the expected result could be filled in. With the correction, the test passes and stays with the others, carrying the complaint number."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the red test before the fix",
+      "texto": "Use this prompt as soon as somebody reports a fault. The agent shows you the test failing for the right reason, makes the correction and leaves the test saved with a reference. If the requirement does not say what the right result was, decide that yourself first.",
+      "pieza": "P-072"
+    },
+    {
+      "titulo": "Check that it fails for that reason",
+      "texto": "A test that fails because a piece of data is missing reproduces nothing. The message has to be about the same problem described by the person who complained."
+    },
+    {
+      "titulo": "Look for similar faults",
+      "texto": "When you find one, think about where else the same thing is done. If the vouchers failed on 29 February, the renewal reminders may too."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0029",
+    "CAP-0067",
+    "CAP-0076",
+    "CAP-0054"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2 and 4, pages 39 and 83 (Spanish edition).",
+  "huella": "b7eda6375e478068"
+}

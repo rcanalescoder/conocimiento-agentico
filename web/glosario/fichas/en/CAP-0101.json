@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0101",
+  "definicion": "Passwords and the other keys a program uses to get into other services are kept outside the code and the repository. The program reads them from a protected place when it starts, and only the name of the key appears in the code.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why deleting it is not enough",
+      "parrafos": [
+        "Git keeps the complete history. If a key goes into one commit and is deleted in the next, it is still in the earlier one, and anyone who downloads the repository can recover it. In public repositories there are programs that look for keys in new commits and use them within minutes. That is why, when a key has been shared, it is revoked in the service that issued it and another is created, as well as removing the file."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The mail key that was about to end up in a test",
+      "parrafos": [
+        "A medical appointments application sends reminders through a mail service, and the key to that service is in an `.env` file that Git does not store. One day the reminders stop going out and the agent, in order to reproduce the fault, copies the key into a test. A program that looks for keys before each commit detects it and does not let the change be saved.",
+        "When it is corrected, the test uses a simulated mail service and the code goes on reading the key by its name:"
+      ],
+      "codigo": "const key = process.env.==MAIL_KEY==;"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What changes when an agent does the work",
+      "parrafos": [
+        "The agent reads configuration files in order to understand problems, and what it reads may end up in a reply, a log or a new file without anyone intending it. Nor does it need to see the key for things to work: Git, for example, can use your credential when pushing without showing it to the agent. That does not make it inaccessible, and to keep it out of reach you have to configure the permissions."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Tell it from day one not to read or copy keys",
+      "texto": "This prompt goes in the project instructions, and it is best to add it before the first key exists. It also asks the agent to check what is about to go into each commit and to run a program that looks for keys. You need to have that program installed, because the prompt does not include it.",
+      "pieza": "P-038"
+    },
+    {
+      "titulo": "Take away its access once there are keys in the folder",
+      "texto": "The previous prompt depends on the agent doing as it is told. With this one you ask it to deny reading of those files, for subagents too, and to go over other routes, such as the terminal. The permission protects only the routes it covers, so check that the agent really cannot read them.",
+      "pieza": "P-087"
+    },
+    {
+      "titulo": "Add the key file to .gitignore before creating it",
+      "texto": "If Git is already tracking it, adding it to `.gitignore` changes nothing and it has to be taken out of the index. So that newcomers know which keys are needed, leave an example file in the repository with the names and without the values."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0086",
+    "CAP-0105",
+    "CAP-0106",
+    "CAP-0278"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 4, page 122; chapter 6, pages 148 and 149 (Spanish edition).",
+  "huella": "ce81ed541f5b71f8"
+}

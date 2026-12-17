@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0109",
+  "definicion": "Los datos sensibles son los que hacen daño si se ven donde no deben: datos de salud, documentos de identidad, contraseñas o sueldos. Se marcan en el modelo, y después se comprueba que esa marca se respeta en las pantallas, los registros y los datos de prueba.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por dónde se escapan",
+      "parrafos": [
+        "La pantalla principal suele estar bien, porque es donde todos miran. Los datos se escapan por los lados: un registro de errores que guarda el formulario completo, un informe que se exporta con todas las columnas o un fichero de pruebas copiado de la base de datos real.",
+        "Cuando el código sale de un generador, el riesgo se multiplica. El generador trata todas las columnas igual si nadie le dice cuáles son delicadas, y un dato marcado solo en una pantalla aparecerá entero en las otras nueve. Por eso la marca se pone en el modelo, una vez."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La ficha de un centro de fisioterapia",
+      "parrafos": [
+        "Un centro de fisioterapia marca en su modelo qué campos son delicados y qué se puede hacer con cada uno. Después de añadir un campo nuevo y regenerar, una comprobación sigue cada marca por todos los sitios donde aparece el dato:"
+      ],
+      "codigo": "modelo: Paciente\n  nombre        normal\n  dni           sensible: mostrar solo 3 cifras\n  diagnóstico   sensible: nunca en registros\n\nComprobación tras regenerar\n  pantalla de ficha     correcto\n  exportación a CSV     ==dni completo==\n  registro de errores   ==contiene «diagnóstico»==\n  datos de prueba       correcto: inventados",
+      "despues": [
+        "Los dos fallos estaban en ficheros generados. Se corrige la plantilla del generador, y todos los informes quedan bien a la vez. Arreglarlo en cada uno habría durado hasta la siguiente generación."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Marca el dato donde se define",
+      "texto": "En el modelo o, si no lo hay, en el vocabulario del proyecto, con lo que se permite hacer con él. El catálogo propone una skill, «datos-sensibles», que sigue cada dato marcado por el código, los registros y las pruebas; está pendiente de revisión."
+    },
+    {
+      "titulo": "Inventa los datos de prueba",
+      "texto": "Una copia de los reales acaba en el ordenador de alguien o en la conversación con un agente. Unos inventados que se parezcan sirven igual."
+    },
+    {
+      "titulo": "Busca en los registros un dato conocido",
+      "texto": "Crea un paciente falso con un nombre raro, usa el programa un rato y busca ese nombre en los registros. Si aparece, ya sabes por dónde se escapa."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0101",
+    "CAP-0024",
+    "CAP-0106",
+    "CAP-0020"
+  ],
+  "fuentes": [],
+  "libro": "Apéndice B, páginas 432 y 441."
+}

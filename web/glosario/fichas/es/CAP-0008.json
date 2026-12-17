@@ -1,0 +1,87 @@
+{
+  "id": "CAP-0008",
+  "definicion": "Los actores son las personas y los programas que se relacionan con el sistema: quien lo usa a diario, quien lo administra, quien atiende las quejas y los otros sistemas con los que intercambia datos. Enumerarlos antes de escribir los requisitos evita olvidar lo que necesitan los menos visibles.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Los que se quedan fuera",
+      "parrafos": [
+        "Casi todas las historias se escriben pensando en el usuario principal, porque es quien aparece en la petición. Los demás se descubren tarde, cuando el programa ya está en marcha y alguien de atención al cliente no encuentra la forma de ver por qué se cobró una cantidad.",
+        "Un agente tampoco los echará en falta si nadie se los nombra. Construye lo que dice la petición, y si la petición habla del comprador, hará las pantallas del comprador. Por eso ayuda repasar siempre la misma lista: administración, soporte, operación, auditoría, quien entra por primera vez y los sistemas externos."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Las bicicletas de alquiler de una ciudad",
+      "parrafos": [
+        "Un ayuntamiento pide una aplicación para alquilar bicicletas, y todas las historias hablan de quien las alquila. Antes de construir, el equipo repasa los actores y apunta qué necesitaría cada uno. De la lista salen tres historias que no estaban, entre ellas la de quien repara, que necesita marcar una bicicleta averiada para que nadie la alquile."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Quién se relaciona con el alquiler",
+      "columnas": [
+        "Actor",
+        "Qué necesita",
+        "Tenía historia"
+      ],
+      "filas": [
+        [
+          "Quien alquila",
+          "Encontrar una bicicleta y pagar el trayecto",
+          "Sí"
+        ],
+        [
+          "Quien repara",
+          "Marcar una bicicleta averiada para que nadie la alquile",
+          "No"
+        ],
+        [
+          "Atención al público",
+          "Ver un trayecto y devolver un cobro equivocado",
+          "No"
+        ],
+        [
+          "Quien entra por primera vez",
+          "Saber cuánto cuesta antes de registrarse",
+          "No"
+        ],
+        [
+          "El banco",
+          "Recibir cada cobro con un número que no se repita",
+          "Sí, dentro del pago"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué se hace con la lista",
+      "parrafos": [
+        "Cada actor sin historia se convierte en una decisión. El equipo añade la de las averías, porque sin ella se alquilarían bicicletas rotas, y la de los cobros. La del precio se deja para la segunda versión, y queda escrito que se ha aplazado."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Enumera los actores antes de especificar",
+      "texto": "Usa esta petición al empezar una funcionalidad o al repasar la lista de historias. El agente propone quién se relaciona con el sistema y comprueba si cada uno tiene la suya. Revisa la lista con alguien que conozca el trabajo diario, porque el agente solo ve lo que está escrito.",
+      "pieza": "P-022"
+    },
+    {
+      "titulo": "Incluye a los otros programas",
+      "texto": "Un banco, un servicio de correo o la aplicación de contabilidad también piden cosas, y suelen hacerlo con un formato y unos plazos que no puedes negociar."
+    },
+    {
+      "titulo": "Apunta a quién has decidido no atender",
+      "texto": "Aplazar un actor es razonable. Si lo dejas escrito, nadie pensará más adelante que fue un descuido."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0001",
+    "CAP-0094",
+    "CAP-0027",
+    "CAP-0004"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 3, 4, 9 y 13 y apéndice A, páginas 72, 120, 197, 284 y 367."
+}

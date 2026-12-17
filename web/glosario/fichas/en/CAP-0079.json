@@ -1,0 +1,50 @@
+{
+  "id": "CAP-0079",
+  "definicion": "When an approved test fails, the program is corrected and the test stays as it is. If somebody thinks it is the test that is wrong, they say so and wait, because changing the expected result means changing what had been agreed.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The temptation to change the test",
+      "parrafos": [
+        "An agent is asked to get the tests green. It can manage that by fixing the program or by changing the number the test expected, and the second way is much quicker. No bad intention is needed for this to happen: if the goal is the colour, either one achieves it.",
+        "The damage cannot be seen. The test is still there, with the same name and green, but it no longer protects the agreement. The next time the program gets it wrong, the test will agree with the mistake."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The test that asked for 14 days",
+      "parrafos": [
+        "In a furniture shop an order can be returned within 14 days. After a change to the dates, a test fails because the program accepts only 13. The agent proposes editing the test, and the project instruction stops it:"
+      ],
+      "codigo": "tests/returns.test.js\n  ==- expected: day 14 is accepted==\n  ==+ expected: day 13 is accepted==\n\nStopped: this test protects FR-010 v2,\n  approved on 04/02. It cannot be changed.\n\nAgent's proposal: the calculation counts the day\n  of delivery as day 1. Correct src/dates.js.",
+      "despues": [
+        "Unable to touch the test, the agent looks for the cause and finds the real fault. With the test modified, the shop would have refused returns its customers were entitled to."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Forbid changing what is ratified without permission",
+      "texto": "Put this prompt in the project's permanent instructions. The agent stops if a change touches an approved test and shows you what it would modify. Adding new tests needs no permission.",
+      "pieza": "P-105"
+    },
+    {
+      "titulo": "Check that the test detects the mistake",
+      "texto": "Use this other one when a new test arrives. The agent deliberately changes the value it watches, confirms that it fails and undoes the change. Protecting a test that never fails is not much use.",
+      "pieza": "P-071"
+    },
+    {
+      "titulo": "Add a barrier that does not depend on memory",
+      "texto": "An instruction can be forgotten in a long session. Have continuous integration compare the approved tests with those on the main branch and warn you if any has changed."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0076",
+    "CAP-0028",
+    "CAP-0087",
+    "CAP-0080"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2, 4, 8 and 12 and appendices B and C, pages 39, 82, 188, 273, 425, 427, 433 and 489 (Spanish edition).",
+  "huella": "c7ccd0d5c97046d5"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "CAP-0057",
+  "definicion": "The testing guide is a short project document that says how tests are written: what each one checks, where the expected value comes from, what may be replaced and what they are called. The agent reads it every time it touches one.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What an agent does without a guide",
+      "parrafos": [
+        "It writes tests the way it has seen them most often. That includes good and bad habits: checking five things in one, replacing half the program with imitations or copying the result the code itself gives. Each session may choose a different style, and within a few weeks the project has four.",
+        "One page is enough. What works is for each rule to say what to do in a specific case, with one good example and one bad one. “Write quality tests” guides nobody."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A concert application's guide",
+      "parrafos": [
+        "An application that sells concert tickets had tests that failed on some days and not on others, because they used the real time. The team writes its guide after finding that fault, and the first rule comes from it:"
+      ],
+      "codigo": "# Testing guide\n\n1. ==The time is set in the test.== Never the computer's.\n2. A test checks one thing only.\n3. The expected value comes from cases/, not from the code.\n4. Replaced by doubles: time, chance, network, payments.\n   The price calculation, never.\n5. The name carries the requirement:\n   “FR-007 does not sell ticket 501 for a 500-seat hall”.",
+      "despues": [
+        "The fifth rule saves time when something fails. The name of the test already says what is no longer being met and where to read the rule, without opening the code."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write the tests with the skill",
+      "texto": "Use this skill every time the agent creates or modifies tests. It follows the project guide, takes the results from the approved cases and writes the test before the code. If the case has no approved result, it asks.",
+      "pieza": "S-escribir-pruebas"
+    },
+    {
+      "titulo": "Start with three rules if you have no guide",
+      "texto": "This prompt sums up the minimum: one thing per test, checked by what can be seen, and with the result taken from the specification.",
+      "pieza": "P-007"
+    },
+    {
+      "titulo": "Add a rule when something fails",
+      "texto": "The best ones come from a problem you have already had. Write the rule with the case that led to it, and people will understand why it is there."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0071",
+    "CAP-0048",
+    "CAP-0036",
+    "CAP-0030"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 4 and appendices A and C, pages 88, 89, 117, 122, 363, 402 and 454 (Spanish edition).",
+  "huella": "edc85a169eee5aea"
+}

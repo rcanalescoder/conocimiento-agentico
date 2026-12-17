@@ -1,0 +1,50 @@
+{
+  "id": "CAP-0154",
+  "definicion": "Un agente puede recibir instrucciones de más sitios que el fichero del proyecto: de carpetas superiores, de tu configuración personal o de la empresa. Conviene saber cuáles está leyendo, porque pueden contradecirse o venir de otro trabajo.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cómo llegan sin que las veas",
+      "parrafos": [
+        "Claude Code busca ficheros `CLAUDE.md` en la carpeta en la que trabajas y en las que la contienen, además del tuyo personal. Es útil, porque una norma común se escribe una sola vez. También hace que un fichero olvidado en la carpeta de todos tus proyectos opine en cada uno de ellos.",
+        "El síntoma suele ser raro. El agente responde en otro idioma, usa una herramienta que no has nombrado o insiste en una costumbre que nadie recuerda haber pedido. Si el fichero del proyecto no lo dice, hay que mirar más arriba."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El agente que escribía en inglés",
+      "parrafos": [
+        "En una aplicación para una granja escuela, el agente escribe en inglés los mensajes de los commits, aunque el proyecto pide castellano. Antes de repetirle la orden por tercera vez, le piden la lista de todo lo que está leyendo:"
+      ],
+      "codigo": "~/.claude/CLAUDE.md\n   tus preferencias de redacción\n~/proyectos/CLAUDE.md\n   ==«Commit messages in English»==\n   no es de este proyecto: es de un cliente de 2025\n~/proyectos/granja/CLAUDE.md\n   «Todo en castellano»\n\nChocan la segunda y la tercera.",
+      "despues": [
+        "El fichero se había quedado en la carpeta común después de un encargo antiguo. Lo mueven al proyecto de aquel cliente, y el problema desaparece en la granja y en otros dos proyectos donde nadie lo había relacionado."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide la lista de instrucciones que se cargan",
+      "texto": "Usa esta petición cuando el agente haga algo que no te explicas, y también al empezar en un ordenador nuevo. Enumera los ficheros, dice qué pide cada uno y señala los que chocan, sin modificar nada.",
+      "pieza": "P-082"
+    },
+    {
+      "titulo": "Comprueba que un fichero excluido no se lee",
+      "texto": "Esta petición hace una prueba con una instrucción inofensiva en una copia aparte. Sirve cuando has excluido un fichero y necesitas estar seguro de que ya no influye.",
+      "pieza": "P-083"
+    },
+    {
+      "titulo": "Busca el respaldo de cada instrucción",
+      "texto": "Esta otra revisa el fichero del proyecto y señala lo que no se apoya en un requisito, una decisión o una prueba, para que lo importante esté guardado donde le corresponde.",
+      "pieza": "P-098"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0137",
+    "CAP-0165",
+    "CAP-0253",
+    "CAP-0075"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 10 y 15 y apéndices A y B, páginas 226, 234, 311, 377, 382, 417 y 421."
+}

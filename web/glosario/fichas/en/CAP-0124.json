@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0124",
+  "definicion": "Legacy code is code that works and is in use, but that nobody can fully explain and that has no tests to protect it. Before changing it, what it does today with some fixed data is saved, so that you know afterwards whether something has been altered by accident.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why people are afraid to touch it",
+      "parrafos": [
+        "The program has been running for years and has decisions inside that nobody remembers. Some are mistakes people have learned to live with. Others look like mistakes and come from an agreement. Reading the code does not always let you tell them apart.",
+        "An agent will read it quickly and propose reasonable improvements. If it fixes along the way an oddity that the accounts depended on, the problem will appear when the month is closed. With today's outputs saved, any difference in those cases can be seen at once, and a person decides whether it was a fault or a rule."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A ceramics factory's payroll",
+      "parrafos": [
+        "A factory calculates its payroll with a fifteen-year-old program. Before changing the bonus, the agent runs it with twenty made-up payslips and saves the result, without judging it:"
+      ],
+      "codigo": "tests/characterisation/payroll.json\n  describes what it does today, not what it should do\n\n  case 7   night shift, 8 h     €104.00\n  case 12  night shift, 4 h     ==€60.00==\n\nQuestion: in case 12, half a night shift pays\n  more than half. It may be a mistake\n  or an agreement. I have not touched it.",
+      "despues": [
+        "It is an agreement with the trade union from 2014. If the agent had corrected it, twenty people would have been underpaid. It is added to the specification with its origin, and then the bonus is changed."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Save what it does before changing it",
+      "texto": "Use this prompt when you are about to touch a module without tests. The agent fixes some inputs, saves today's outputs and notes as a question whatever seems odd. It marks them as a description, because nobody has said yet that they are correct.",
+      "pieza": "P-002"
+    },
+    {
+      "titulo": "Start with the part you are going to touch",
+      "texto": "Trying to understand everything takes months. Protect the piece you need to change and what depends on it."
+    },
+    {
+      "titulo": "Look for whoever uses it every day",
+      "texto": "They usually know what each oddity is for, and what they tell you in half an hour is not written anywhere."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0126",
+    "CAP-0289",
+    "CAP-0054",
+    "CAP-0131"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2, 4 and 10 and appendix A, pages 41, 42, 44, 122, 221, 361 and 386 (Spanish edition).",
+  "huella": "96ba4a29ebbeea62"
+}

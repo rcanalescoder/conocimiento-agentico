@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0027",
+  "definicion": "A usage scenario tells one specific case in three steps: how everything is at the start, what somebody does and what has to happen. It is written with the words Given, When and Then, so that people who do not program can understand it too.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why write it like this",
+      "parrafos": [
+        "A request passes through several hands, and each one understands it slightly in its own way. A scenario forces you to put in data, and with data it is hard for two people to believe they agree when they do not. The most useful part is often the conversation needed to fill it in.",
+        "Afterwards, each step can be connected to code and the scenario becomes a test. In this way, the text the business approved and what is checked on every change are the same thing."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Returning a book late",
+      "parrafos": [
+        "In a school library's application, the rule says that anyone who returns a book late cannot borrow another for a few days. The librarian and the agent write a scenario, and in the last step they realise that the rule does not say how many days that is:"
+      ],
+      "codigo": "Scenario: returned three days late\n  Given that Lucy has a book\n    that was due on 10 March\n  When she returns it on 13 March\n  Then she cannot borrow books\n    ==until 16 March==",
+      "despues": [
+        "The librarian decides that the penalty is one day for each day late. The date in the scenario comes from that decision, which is also added to the requirement. With “a few days”, the test could not have been written."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for scenarios for each rule",
+      "texto": "Use this prompt when you have the rules written and want to discuss them with someone who knows the business. The agent proposes the scenarios and notes separately the questions the specification does not answer. Those questions are the first thing worth reading.",
+      "pieza": "P-028"
+    },
+    {
+      "titulo": "Say what the person wants, not which buttons",
+      "texto": "“When they press the third button” stops being valid as soon as the screen changes. “When they return a book” remains true."
+    },
+    {
+      "titulo": "Write one scenario per behaviour",
+      "texto": "If you need two Whens, there are probably two scenarios. When they are separate, a failure points directly to what is not working."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0052",
+    "CAP-0055",
+    "CAP-0229",
+    "CAP-0011"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 4 and 11, pages 90, 91 and 258 (Spanish edition).",
+  "huella": "1a3981025ff0a6bf"
+}

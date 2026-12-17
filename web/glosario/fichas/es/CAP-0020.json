@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0020",
+  "definicion": "El modelo de dominio describe los conceptos del negocio, qué datos tiene cada uno, cómo se relacionan y qué reglas no se pueden romper. Se acuerda antes de escribir el código, porque después el código se organiza a su alrededor.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué preguntas contesta",
+      "parrafos": [
+        "La primera es qué se reconoce por su identidad y qué solo por su valor. Un paciente sigue siendo el mismo aunque cambie de teléfono, así que es una entidad. Una dosis de 5 mililitros se puede sustituir por otra igual, así que es un objeto valor.",
+        "La segunda es qué cosas tienen que cambiar a la vez para que los datos no se contradigan. Ese grupo se llama agregado y tiene una regla que protege. Si el modelo no lo dice, el agente guardará cada cosa por su lado, y tarde o temprano una se guardará sin la otra."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Las mesas de un banquete",
+      "parrafos": [
+        "Un salón de bodas quiere una aplicación para sentar a los invitados. Antes de programar, el agente propone el modelo con las palabras del vocabulario del proyecto, y la encargada lo corrige leyendo una página de texto, sin ver código:"
+      ],
+      "codigo": "Invitado (entidad): se identifica por su número.\n  Puede cambiar de nombre y de menú.\nMenú (objeto valor): tipo y alergias.\nMesa (agregado): número, plazas y sus invitados.\n  ==Regla que protege: nunca hay más invitados\n  que plazas.==\n\nDuda: un niño en trona ocupa plaza o no.",
+      "despues": [
+        "La encargada contesta que la trona no ocupa plaza, pero que no caben más de dos por mesa. Con ese dato cambia la regla que protege la mesa. Haberlo descubierto en una página cuesta una frase; con las pantallas hechas habría costado varios días."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide el modelo antes que el código",
+      "texto": "Usa esta petición cuando una funcionalidad traiga conceptos nuevos. El agente propone entidades, valores y reglas, deja las dudas escritas y no programa hasta que revises. Si ya tienes un vocabulario del proyecto, partirá de él.",
+      "pieza": "P-010"
+    },
+    {
+      "titulo": "Separa el modelo de lo que se programa aparte",
+      "texto": "Esta skill es para proyectos con un generador de código, cuando el cambio añade o modifica entidades. Distingue lo que cabe en el modelo de lo que hay que escribir y probar aparte.",
+      "pieza": "S-modelo-dominio"
+    },
+    {
+      "titulo": "Empieza por lo que pide la funcionalidad",
+      "texto": "Un modelo que intenta representar el negocio entero tarda semanas y se equivoca en lo que nadie ha necesitado todavía. Añade conceptos cuando un requisito los use."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0007",
+    "CAP-0285",
+    "CAP-0294",
+    "CAP-0277"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 3, 4 y 5 y apéndices A y C, páginas 73, 75, 104, 116, 132, 362, 398 y 454."
+}

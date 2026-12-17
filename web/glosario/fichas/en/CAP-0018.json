@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0018",
+  "definicion": "A project needs a fixed place for each thing: requests, requirements, cases, decisions, contracts and tests. If the names are always the same, a person or an agent knows where to look without asking.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why the names matter so much",
+      "parrafos": [
+        "An agent starts each session without remembering where anything was left. If requirements are sometimes in a document, sometimes in a comment and sometimes in yesterday's conversation, it will have to search, and it will work with the first thing it finds. A familiar structure saves it that journey and reduces the risk of using an old version.",
+        "The folder also tells you what standing a file has. What is in `specs/` is an agreement. What is in `changes/` is still a proposal. What is in `throwaway/` can be deleted."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A veterinary practice's project",
+      "parrafos": [
+        "A veterinary practice wants an application for vaccinations. Before writing any code, the agent prepares the folders, and the first request that arrives goes through all of them. This is how the project looks when the vaccination reminder is finished:"
+      ],
+      "codigo": "intentions/INT-0001.md    what the vet asked for\nspecs/vaccines/FR-001.md  the requirement, with its version\ncases/FR-001.md           the agreed cases\nadr/ADR-001.md            why notice is given by text message\ncontracts/sms.yaml        what is sent to the operator\ntests/FR-001.test.js      the test for those cases\nchanges/archive/          the change, already merged\nthrowaway/                ==can be deleted entirely==",
+      "despues": [
+        "Two months later, somebody else has to change the reminder. They open FR-001 and from its header they reach the request, the cases and the decision, without having spoken to whoever did it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Prepare the structure on the first day",
+      "texto": "Use this prompt when starting a project. It creates the folders with a short explanation in each one and adds to the instructions the order a change follows. In a project that already has its own folders, ask first for a proposal for moving things.",
+      "pieza": "P-017"
+    },
+    {
+      "titulo": "Use the same names in all your projects",
+      "texto": "Anyone who knows one can find their way around the others, and the prompts you write will work in all of them without changing the paths."
+    },
+    {
+      "titulo": "Create only the folders you understand",
+      "texto": "If you do not know what one is for, it will fill up with things that do not belong there. A line at the beginning saying what it holds avoids most of the confusion."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0015",
+    "CAP-0016",
+    "CAP-0013",
+    "CAP-0299"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2, 4, 9, 11, 12, 13, 17, 18 and 19 and appendices A and C, pages 39, 80, 117, 118, 202, 253, 268, 284, 330, 336, 348, 366, 446, 447 and 458 (Spanish edition).",
+  "huella": "422f2732015465c2"
+}

@@ -1,0 +1,82 @@
+{
+  "id": "CAP-0194",
+  "definicion": "Antes de crear un subagente que vayas a usar a menudo, se prueba con unas cuantas tareas reales. Se hace cada una con él y sin él, y se comparan el resultado, el tiempo y el gasto. Si no mejora nada, es una pieza más que mantener.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué conviene dudar",
+      "parrafos": [
+        "Un subagente especializado suena bien: el de las pruebas, el de la seguridad, el de los textos. Su descripción promete y las primeras respuestas impresionan. Lo que hay que saber es si el agente normal, con la misma petición, habría hecho lo mismo gastando la mitad.",
+        "Las tareas de prueba tienen que ser de tu proyecto y con una solución conocida. Las inventadas suelen salir bien siempre. Hace falta repetirlas, porque un mismo encargo puede dar resultados distintos dos veces seguidas, y con una sola comparación se confunde la suerte con la mejora."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El revisor de textos de una agencia de turismo",
+      "parrafos": [
+        "Una agencia de turismo quiere un subagente que revise las descripciones de sus viajes. Elige seis textos antiguos en los que ya sabe qué errores había, y los revisa dos veces de cada forma. El subagente encuentra más errores, pero también da el doble de avisos equivocados."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Doce revisiones con el subagente y doce sin él",
+      "columnas": [
+        "",
+        "Sin subagente",
+        "Con subagente"
+      ],
+      "filas": [
+        [
+          "Errores encontrados, de 30",
+          "21 y 22",
+          "27 y 26"
+        ],
+        [
+          "Avisos equivocados",
+          "4 y 6",
+          "11 y 9"
+        ],
+        [
+          "Tiempo por texto",
+          "40 segundos",
+          "95 segundos"
+        ],
+        [
+          "Gasto",
+          "1",
+          "2,3 veces más"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "La decisión no estaba tan clara",
+      "parrafos": [
+        "Encuentra más errores y también da más avisos falsos, que alguien tiene que leer. La agencia lo usa solo para los textos que van a imprenta, donde un error no se puede corregir. Para la web sigue con la sesión normal."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Compáralo antes de dejarlo fijo",
+      "texto": "Usa esta petición cuando estés pensando en crear un subagente. El agente prepara entre cinco y diez tareas reales, las ejecuta de las dos formas y te entrega la tabla. Prueba primero con pocas, porque la comparación también gasta.",
+      "pieza": "P-086"
+    },
+    {
+      "titulo": "Guarda las tareas de prueba",
+      "texto": "Servirán otra vez cuando cambies el subagente o el modelo, y podrás comparar con los resultados anteriores."
+    },
+    {
+      "titulo": "Cuenta también el tiempo de quien revisa",
+      "texto": "Un subagente rápido que obliga a repasar diez avisos falsos puede salir caro."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0156",
+    "CAP-0268",
+    "CAP-0178",
+    "CAP-0208"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10 y apéndices A y C, páginas 235, 378 y 471."
+}

@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0181",
+  "definicion": "Antes de cambiar una parte del programa, el agente busca qué se había acordado sobre ella y dice de dónde lo ha sacado. Si no encuentra una decisión que necesita, lo avisa, en vez de rellenar el hueco con lo que le parece razonable.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Recordar y suponer se parecen mucho",
+      "parrafos": [
+        "Un agente contesta con la misma seguridad cuando ha leído un acuerdo que cuando se lo imagina. Si le preguntas cuántos días dura una reserva, dirá siete. Quizá lo pone en un requisito y quizá es lo habitual en otros programas. Para distinguirlo hay que pedirle la fuente y abrirla.",
+        "Tampoco hace falta reconstruir toda la historia. Si el acuerdo vigente resuelve el caso, da igual cómo se llegó a él hace dos años. Lo que se busca es lo que hace falta para este cambio y lo que falta de verdad."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Las prórrogas de una ludoteca",
+      "parrafos": [
+        "Una ludoteca quiere que los préstamos de juegos se puedan alargar desde casa. Antes de escribir nada, el agente cuenta qué sabe y cómo lo sabe:"
+      ],
+      "codigo": "Acuerdos sobre préstamos\n  Dura 10 días             FR-003 v2, ratificado\n  Máximo 3 juegos          FR-004 v1, ratificado\n  Un juego reservado por\n  otro no se prorroga      ==nota del 14/01,\n                           sin requisito==\n\nNo encuentro\n  ==cuántas prórrogas se permiten==\n\nPuedo hacer ya la pantalla. No la regla.",
+      "despues": [
+        "La encargada confirma la nota, que pasa a ser requisito, y decide una sola prórroga. El agente había empezado la pantalla entretanto. De memoria habría permitido prórrogas sin límite, que es lo que hacen muchos programas de bibliotecas."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide los acuerdos con su procedencia",
+      "texto": "Usa esta petición al empezar un cambio en una parte que ya tiene historia. El agente localiza lo que aplica, con su versión, señala la decisión que falta y sigue con lo que no depende de ella.",
+      "pieza": "P-057"
+    },
+    {
+      "titulo": "Haz tú una pregunta de control",
+      "texto": "Pregunta algo que sepas que no está escrito. Si responde con toda seguridad, sabrás que está suponiendo."
+    },
+    {
+      "titulo": "Guarda lo que tuvo que preguntar",
+      "texto": "Cada hueco encontrado es una decisión sin escribir. Si se apunta en su requisito, la próxima sesión no tropezará con lo mismo."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0135",
+    "CAP-0183",
+    "CAP-0172",
+    "CAP-0179"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 9 y apéndice A, páginas 200, 212 y 376."
+}

@@ -1,0 +1,82 @@
+{
+  "id": "CAP-0198",
+  "definicion": "La caché guarda la parte de la conversación que el modelo ya ha procesado, y volver a usarla cuesta mucho menos que procesarla de nuevo. Se aprovecha mientras el principio no cambie, así que conviene no tocar ciertas cosas a mitad de una tarea.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué la rompe",
+      "parrafos": [
+        "En cada paso, el modelo recibe otra vez todo lo anterior: instrucciones, ficheros y mensajes. Si el comienzo es idéntico al del paso previo, se reutiliza lo ya calculado. Si algo del comienzo cambia, hay que procesarlo todo desde ahí.",
+        "Lo que más a menudo la rompe en Claude Code es cambiar de modelo o de nivel de razonamiento, conectar una herramienta que modifica el principio, compactar la conversación o dejar la sesión parada más tiempo del que dura. Ninguna está mal. Solo sale más barata entre dos tareas que en medio de una."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dos tardes iguales en una empresa de mudanzas",
+      "parrafos": [
+        "Una empresa de mudanzas hace dos cambios parecidos en su aplicación, en dos tardes. En la segunda todo se procesó la mitad de veces, aunque el trabajo fue el mismo. En la primera, alguien cambió de modelo y conectó una herramienta a mitad de la tarea. En la segunda, el modelo se eligió al empezar y la herramienta se dejó para después."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Por qué la primera costó más",
+      "columnas": [
+        "Momento",
+        "Primera tarde",
+        "Segunda tarde"
+      ],
+      "filas": [
+        [
+          "A los 20 minutos",
+          "Cambio a un modelo más potente",
+          "Elegido al empezar"
+        ],
+        [
+          "A la hora",
+          "Se conecta una herramienta de mapas",
+          "Apuntado para después"
+        ],
+        [
+          "A las dos horas",
+          "Pausa larga para comer",
+          "Relevo escrito y sesión nueva"
+        ],
+        [
+          "Veces que se procesó todo",
+          "4",
+          "2"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué no significa",
+      "parrafos": [
+        "No hay que aguantar con el modelo equivocado por ahorrar. Si la tarea está atascada, cambiar cuesta menos que insistir. La mayoría de las veces se puede esperar al final de la tarea, y en la segunda tarde se esperó."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Deja los cambios de herramienta para el final",
+      "texto": "Usa esta petición en las instrucciones del proyecto. Si a mitad de una tarea hace falta otro modelo o una conexión nueva, el agente lo apunta y te lo propone al terminar, salvo que esté bloqueado.",
+      "pieza": "P-091"
+    },
+    {
+      "titulo": "Elige modelo y nivel al abrir la sesión",
+      "texto": "Piensa primero si la tarea es difícil o mecánica. Es el cambio que más veces se hace a destiempo."
+    },
+    {
+      "titulo": "Antes de una pausa larga, escribe el relevo",
+      "texto": "Al volver, una sesión nueva con el relevo suele costar menos que reanudar una conversación enorme."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0134",
+    "CAP-0200",
+    "CAP-0203",
+    "CAP-0185"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10 y apéndice A, páginas 230, 231, 235 y 379."
+}

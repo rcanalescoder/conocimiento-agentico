@@ -1,0 +1,45 @@
+{
+  "id": "CAP-0005",
+  "definicion": "Cuando los requisitos se cuentan por cientos, una lista única deja de servir para encontrar nada. Agruparlos por dominios, que son las áreas del negocio, permite saber a qué parte afecta un cambio y quién tiene que aprobarlo.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué se gana al agruparlos",
+      "parrafos": [
+        "Con veinte requisitos basta una lista numerada. Con quinientos, una persona no recuerda cuáles hablan de lo mismo, y un agente tiene que leerlos todos para estar seguro de no contradecir ninguno. Si están repartidos en carpetas, lee la del área que va a tocar y las reglas que valen para todas.",
+        "El identificador también ayuda cuando lleva delante el nombre del área. ENV-014 dice que el requisito es de envíos sin abrirlo. Si un cambio toca dos áreas, se ve enseguida a qué dos responsables hay que preguntar."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una empresa de paquetería con 400 requisitos",
+      "parrafos": [
+        "Una empresa de paquetería tiene 400 requisitos en una sola lista, numerados en el orden en que llegaron. El agente propone cuatro áreas: recogidas, envíos, reclamaciones y facturación. Coloca 370 con claridad y aparta 30 que no sabe dónde poner, con el motivo de cada duda.",
+        "Uno de los dudosos dice que, si un paquete llega roto, se devuelve el importe. Encaja en reclamaciones y también en facturación. Las responsables de las dos áreas deciden que la regla viva en reclamaciones y que facturación la cite. Solo entonces se cambian los identificadores, y el antiguo se guarda como alias: FR-212 pasa a ser REC-031, y las pruebas que nombraban FR-212 siguen encontrando su requisito."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide una clasificación sin mover nada",
+      "texto": "Usa esta petición cuando tengas una lista larga y desordenada. El agente propone las áreas, coloca cada requisito con su motivo y aparta los que no encajan. No cambia ningún nombre hasta que apruebes el reparto.",
+      "pieza": "P-005"
+    },
+    {
+      "titulo": "Deja en la raíz lo que vale para todos",
+      "texto": "El vocabulario común o los límites generales no pertenecen a ninguna área. Si los copias en cada carpeta, tarde o temprano dirán cosas distintas."
+    },
+    {
+      "titulo": "Espera a que haga falta",
+      "texto": "En un proyecto pequeño, las carpetas casi vacías estorban. Crea la primera cuando notes que buscar un requisito cuesta más que leerlo."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0007",
+    "CAP-0020",
+    "CAP-0013",
+    "CAP-0018"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 3 y apéndice A, páginas 60 y 362."
+}

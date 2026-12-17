@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0168",
+  "definicion": "Es un hook, un programa que Claude Code pone en marcha solo, en este caso justo antes de que el agente haga algo, como editar un fichero o lanzar una orden. Puede dejarlo pasar, pedirte confirmación, impedirlo con un motivo o darle información que necesita.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "El único momento en que todavía se puede evitar",
+      "parrafos": [
+        "Muchos hooks llegan cuando ya ha ocurrido. Este se adelanta, y por eso se reserva para lo que no debería ocurrir. El programa recibe qué herramienta se va a usar y con qué datos, por ejemplo la ruta del fichero, y decide.",
+        "El motivo que devuelve lo lee el agente. «Prohibido» lo deja buscando otro camino, quizá uno peor. «Esta prueba protege FR-012; si la regla ha cambiado, prepara la propuesta» le dice qué hacer. También hay que decidir qué pasa si el propio programa falla. En lo importante, lo prudente es bloquear."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Tres acciones en una tienda de bicicletas",
+      "parrafos": [
+        "Una tienda de bicicletas protege sus tarifas aprobadas. En una misma tarde, el agente intenta tres cosas que tienen que ver con ellas, y el hook responde de una forma distinta a cada una:"
+      ],
+      "codigo": "editar src/precios.js\n  → permitido. Aviso: lo regulan FR-003 y ADR-002\n\neditar tests/aprobadas/precios.test.js\n  → ==bloqueado==. Protege FR-003 v2. Si la regla\n    cambia, prepara la propuesta para Óscar.\n\nnpm run actualizar-precios\n  → permitido. ==No sé qué ficheros cambia.==",
+      "despues": [
+        "La tercera enseña el punto débil. El hook ve la orden, pero no lo que hará el guion por dentro. Ese guion reescribía también la prueba aprobada, y quien lo descubrió fue la verja del repositorio (la comprobación que pasa todo cambio antes de integrarse) al comparar con la rama principal."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Usa uno para las ediciones y otro para la terminal",
+      "texto": "Cada uno ve cosas distintas. El catálogo propone «Proteger lo ratificado» y «Vigilar la terminal», y un tercero que solo informa, «Enseñar qué afecta a un fichero». Los tres están pendientes de revisión."
+    },
+    {
+      "titulo": "Escribe el mensaje pensando en quien lo lee",
+      "texto": "Di qué regla hay detrás y qué puede hacer el agente en vez de lo que intentaba."
+    },
+    {
+      "titulo": "Repite la comprobación al integrar",
+      "texto": "Lo que se escape por un guion o por otro ordenador lo tiene que detener el repositorio."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0087",
+    "CAP-0170",
+    "CAP-0085",
+    "CAP-0086"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2 y 4 y apéndice A, páginas 36, 122 y 369."
+}

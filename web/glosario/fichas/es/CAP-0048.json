@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0048",
+  "definicion": "Un doble de prueba ocupa el lugar de algo que el programa usa y que en la prueba no conviene que sea real, como el reloj, el correo o un pago. Permite comprobar una regla sin esperar, sin gastar dinero y sin depender de otros.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué se sustituye y qué no",
+      "parrafos": [
+        "Se sustituye lo que no controlas: la hora, el azar, la red, el disco y los servicios de otras empresas. La regla que quieres comprobar tiene que ser la de verdad. Un agente que sustituye también el cálculo acaba comprobando que su imitación devuelve lo que él mismo le dijo que devolviera.",
+        "Hay varias clases. Unos dobles solo dan una respuesta preparada, como un reloj parado a las doce. Otros guardan lo que se les pide, y sirven para saber si se mandó un correo y con qué texto. En inglés se los suele llamar *stub* y *mock*."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El aviso de renovación de una revista",
+      "parrafos": [
+        "Una revista avisa a sus suscriptores quince días antes de que termine la suscripción. Comprobarlo con el reloj y el correo reales obligaría a esperar y mandaría mensajes a gente de verdad. La prueba sustituye solo esas dos cosas y usa la regla auténtica:"
+      ],
+      "codigo": "reloj  = relojFalso('2026-03-10')\ncorreo = correoFalso()   // guarda lo que se envía\n\nsuscripción termina el 25/03/2026\nejecutar ==avisosDeHoy==(reloj, correo)  // código real\n\nesperado: 1 correo, a ana@ejemplo.es\n\nreloj = relojFalso('2026-03-11')\nesperado: ningún correo",
+      "despues": [
+        "La prueba tarda milésimas y da siempre lo mismo. Falta saber si el servicio de correo auténtico acepta esos mensajes, y eso se comprueba aparte, con un envío real a una dirección del equipo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe la lista de lo que se puede sustituir",
+      "texto": "Ponla en la guía de pruebas del proyecto: tiempo, azar, red, disco y servicios de fuera. El catálogo propone una petición, «Dobles de prueba», que le pide al agente ceñirse a esa lista; está pendiente de revisión."
+    },
+    {
+      "titulo": "Deja al menos una prueba con lo auténtico",
+      "texto": "Un doble responde como tú creías que respondía el servicio. Si el servicio cambia, todas las pruebas con dobles seguirán en verde."
+    },
+    {
+      "titulo": "Desconfía de una prueba con cinco dobles",
+      "texto": "Suele indicar que la regla está demasiado mezclada con lo que la rodea. Separarla hace que la prueba sea más corta y el programa, más fácil de cambiar."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0057",
+    "CAP-0265",
+    "CAP-0017",
+    "CAP-0040"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 4 y 9 y apéndice A, páginas 86, 87, 88, 122, 205 y 369."
+}

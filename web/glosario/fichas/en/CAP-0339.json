@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0339",
+  "definicion": "The knowledge core is the set of a project's rules, decisions, cases and tests, kept in files linked to one another. It is still there when the conversation is closed, the team changes or a tool is no longer used.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What sets it apart from having documents",
+      "parrafos": [
+        "Almost every project has documents. The hard part is getting to the one you need and knowing whether it still holds. In a core, each thing has an identifier and cites the others: the rule leads to its decision, the decision to whoever made it and the test to the rule it protects.",
+        "It is kept in plain text, normally Markdown, and in Git. That way it can be read by a person, an agent or a program that does not exist yet, and you know what has changed and when. Tools for viewing it as a map help you find your way around, but the truth is in the files."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The cancellations rule in a hostel chain",
+      "parrafos": [
+        "A hostel chain opens another one and the person who runs it asks why same-day cancellation cannot be free. Nobody who decided it is still at the company. The agent starts with the rule and follows the links:"
+      ],
+      "codigo": "FR-011 Same-day cancellation: one night is charged\n  decision:  ==ADR-005==, 2023\n    reason: in 2022, 140 beds were left empty\n    discarded: charging half\n  test:      tests/FR-011, green\n  question:  INT-0031, Cádiz management\n  exception: ==FR-019, ticket cancelled by\n             the airline==",
+      "despues": [
+        "In five minutes, the new person knows the rule, the reason, what was discarded and an exception that will be very useful to them. They may disagree and propose something else, but they do not have to start from scratch."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Keep in files what is now in conversations",
+      "texto": "Start with the decisions you have been asked about most often. A short sheet with the reason is worth more than the minutes of the meeting."
+    },
+    {
+      "titulo": "Link with identifiers",
+      "texto": "The title of a document changes. An identifier can always be searched for, and it allows a program to warn you of broken links."
+    },
+    {
+      "titulo": "Keep how you work as well",
+      "texto": "The procedure is part of what is known. The catalogue proposes a prompt that turns it into a skill with its version number, “Procedure as a versioned skill”, awaiting review."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0013",
+    "CAP-0204",
+    "CAP-0332",
+    "CAP-0094"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 15, page 312 (Spanish edition).",
+  "huella": "59b33781fee5b5b8"
+}

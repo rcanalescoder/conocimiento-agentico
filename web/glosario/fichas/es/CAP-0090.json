@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0090",
+  "definicion": "Un delta describe solo lo que cambia respecto a la especificación vigente: qué requisitos se añaden, cuáles se modifican, cuáles se retiran y cuáles cambian de nombre. Quien revisa lee unas líneas en vez del documento completo.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué se evita al no reescribirlo todo",
+      "parrafos": [
+        "Si le pides al agente que actualice la especificación, puede devolver el documento entero con una redacción nueva. Entre cien líneas retocadas hay una que cambia una obligación, y nadie la ve. Con un delta, esa línea es casi lo único que hay.",
+        "Además, la especificación vigente no se toca mientras se discute. Las propuestas viven en su carpeta, puede haber varias a la vez, y solo cuando una se aprueba pasa a formar parte de lo acordado."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El servicio urgente de una tintorería",
+      "parrafos": [
+        "Una tintorería añade un servicio de limpieza en el mismo día. Al escribirlo como delta, se ve que hay algo más que un servicio nuevo. El cambio modifica el plazo de siempre y deja sin sentido un requisito antiguo:"
+      ],
+      "codigo": "changes/servicio-urgente/deltas.md\n\n==AÑADIDO== FR-022 Limpieza en el día\n  CUANDO la prenda llegue antes de las 10:00,\n  EL SISTEMA DEBERÁ ofrecer la recogida a las 19:00.\n\n==MODIFICADO== FR-004 Plazo normal (v1 → v2)\n  antes: 48 horas    ahora: 72 horas\n\n==ELIMINADO== FR-009 Recargo por prisa\n  motivo: la prisa pasa a ser el servicio FR-022",
+      "despues": [
+        "La dueña aprueba el servicio y se detiene en el segundo punto. Pasar de 48 a 72 horas era una sugerencia del encargado para hacer sitio a las urgencias, y ella no la conocía. Lo rechaza y el resto sigue adelante."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide siempre el cambio y no el documento nuevo",
+      "texto": "Usa esta petición como norma del proyecto. Cada petición se apunta con su fecha y, si altera una obligación, aparece como delta con su motivo. Evita los arreglos que solo existen en el código.",
+      "pieza": "P-027"
+    },
+    {
+      "titulo": "Marca cada requisito con lo que le ocurre",
+      "texto": "Esta petición concreta la forma de escribirlo: añadido, modificado, eliminado o renombrado, con un escenario y el texto completo de los modificados.",
+      "pieza": "P-117"
+    },
+    {
+      "titulo": "Separa los datos del comportamiento",
+      "texto": "Cuando el cambio traiga datos nuevos y también cálculos, esta petición ayuda a distinguir qué va en el modelo y qué hay que escribir y probar aparte.",
+      "pieza": "P-131"
+    },
+    {
+      "titulo": "Deja un cambio por carpeta",
+      "texto": "Dos novedades en el mismo delta obligan a aprobarlas o rechazarlas juntas."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0093",
+    "CAP-0099",
+    "CAP-0097",
+    "CAP-0301"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 3, 4, 9, 13 y 14 y apéndices A y C, páginas 57, 58, 59, 60, 121, 196, 282, 284, 294, 301, 368, 380, 382 y 459."
+}

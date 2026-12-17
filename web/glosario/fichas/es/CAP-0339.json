@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0339",
+  "definicion": "El núcleo de conocimiento es el conjunto de reglas, decisiones, casos y pruebas de un proyecto, guardados en ficheros enlazados entre sí. Sigue ahí cuando se cierra la conversación, cambia el equipo o se deja de usar una herramienta.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué lo distingue de tener documentos",
+      "parrafos": [
+        "Casi todos los proyectos tienen documentos. Lo difícil es llegar al que hace falta y saber si todavía vale. En un núcleo, cada cosa tiene un identificador y cita a las demás: la regla lleva a su decisión, la decisión a quien la tomó y la prueba a la regla que protege.",
+        "Se guarda en texto sencillo, normalmente Markdown, y en Git. Así lo puede leer una persona, un agente o un programa que todavía no existe, y se sabe qué ha cambiado y cuándo. Las herramientas para verlo como un mapa ayudan a recorrerlo, pero la verdad está en los ficheros."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La regla de las anulaciones en una cadena de hostales",
+      "parrafos": [
+        "Una cadena de hostales abre otro y quien lo dirige pregunta por qué no se puede anular gratis el mismo día. Nadie de los que lo decidieron sigue en la empresa. El agente empieza por la regla y sigue los enlaces:"
+      ],
+      "codigo": "FR-011 Anulación el mismo día: se cobra una noche\n  decisión:  ==ADR-005==, 2023\n    motivo: en 2022 quedaron vacías 140 camas\n    descartado: cobrar la mitad\n  prueba:    tests/FR-011, en verde\n  pregunta:  INT-0031, dirección de Cádiz\n  excepción: ==FR-019, billete cancelado por\n             la aerolínea==",
+      "despues": [
+        "En cinco minutos, la persona nueva sabe la regla, el motivo, lo que se descartó y una excepción que le será muy útil. Puede estar en desacuerdo y proponer otra cosa, pero no tiene que empezar de cero."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Guarda en ficheros lo que hoy está en conversaciones",
+      "texto": "Empieza por las decisiones que más veces te han preguntado. Una ficha corta con el motivo vale más que el acta de la reunión."
+    },
+    {
+      "titulo": "Enlaza con identificadores",
+      "texto": "El título de un documento cambia. Un identificador se puede buscar siempre, y permite que un programa avise de los enlaces rotos."
+    },
+    {
+      "titulo": "Guarda también cómo trabajáis",
+      "texto": "El procedimiento forma parte de lo que se sabe. El catálogo propone una petición que lo convierte en una skill con su número de versión, «Procedimiento como skill versionada», pendiente de revisión."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0013",
+    "CAP-0204",
+    "CAP-0332",
+    "CAP-0094"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 15, página 312."
+}

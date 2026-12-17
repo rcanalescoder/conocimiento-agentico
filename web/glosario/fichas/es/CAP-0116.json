@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0116",
+  "definicion": "La verja de integración es una comprobación automática que un cambio tiene que superar para entrar en la rama principal. Si una prueba falla o ha cambiado algo aprobado sin permiso, el cambio se queda fuera, lo haya escrito quien lo haya escrito.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué tiene que obligar",
+      "parrafos": [
+        "Unas pruebas en rojo no detienen nada por sí solas. Alguien puede verlas, tener prisa e integrar igualmente. La verja convierte el resultado en una condición, y quien la impone es el repositorio, que no tiene prisa.",
+        "También hay que cuidar con qué compara. Si la lista de pruebas aprobadas está en la misma carpeta en la que trabaja el agente, quien hace el cambio puede cambiar la lista. Por eso la verja mira lo que hay en la rama principal del repositorio remoto, incluidos sus propios guiones."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un precio en la aplicación de una lavandería",
+      "parrafos": [
+        "El agente corrige un cálculo en la aplicación de una lavandería y propone integrarlo. Las 140 pruebas están en verde. La verja compara además las pruebas con las aprobadas y lo detiene:"
+      ],
+      "codigo": "pruebas                     140 de 140\ntodo guardado en Git        sí\npruebas aprobadas           ==1 ha cambiado==\n\n  tests/FR-006.test.js\n    en la rama principal: 10 kg = 18 €\n    en este cambio:       10 kg = 16 €\n  protege: FR-006 v1, sin cambios\n  responde: Teresa, tarifas\n\n==No se integra.==",
+      "despues": [
+        "El precio había bajado de verdad, pero solo en una conversación. Teresa actualiza el requisito y aprueba la prueba en la misma propuesta. La verja vuelve a pasar sobre esa versión y la deja entrar."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Monta la verja con una sola orden",
+      "texto": "Usa esta petición cuando ya tengas pruebas aprobadas que proteger. El agente prepara una orden que pasa las pruebas, compara las pruebas y los casos aprobados con los de la rama principal y exige que no quede nada sin guardar en Git. Si alguno cambia, lo aprueba en el repositorio quien responde de él. Para que la orden sea obligatoria, tendrás que activar la protección en tu repositorio.",
+      "pieza": "P-043"
+    },
+    {
+      "titulo": "Enséñale cuatro trampas antes de fiarte",
+      "texto": "Borra una prueba, apágala, cambia un resultado y deja un fichero sin guardar en Git. Si alguna pasa, la verja tiene un hueco."
+    },
+    {
+      "titulo": "Di también qué no comprueba",
+      "texto": "Una pantalla confusa pasa en verde. Escribe al lado de la verja qué tiene que mirar una persona, y nadie tomará el verde por un visto bueno completo."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0122",
+    "CAP-0041",
+    "CAP-0113",
+    "CAP-0115"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 4, 6, 8 y 11 y apéndices A, B y C, páginas 82, 123, 146, 154, 183, 184, 260, 370, 434, 472 y 477."
+}

@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0018",
+  "definicion": "Un proyecto necesita un sitio fijo para cada cosa: las peticiones, los requisitos, los casos, las decisiones, los contratos y las pruebas. Con los mismos nombres siempre, una persona o un agente saben dónde buscar sin preguntar.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué los nombres importan tanto",
+      "parrafos": [
+        "Un agente empieza cada sesión sin recordar dónde quedó nada. Si los requisitos están unas veces en un documento, otras en un comentario y otras en la conversación de ayer, tendrá que buscar, y trabajará con lo primero que encuentre. Una estructura conocida le ahorra ese recorrido y reduce el riesgo de que use una versión antigua.",
+        "Además, la carpeta dice qué valor tiene un fichero. Lo que está en `specs/` es un acuerdo. Lo que está en `changes/` todavía es una propuesta. Lo que está en `desechables/` se puede borrar."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El proyecto de una consulta veterinaria",
+      "parrafos": [
+        "Una consulta veterinaria quiere una aplicación para las vacunas. Antes de escribir código, el agente prepara las carpetas, y la primera petición que llega recorre todas. Así queda el proyecto cuando el aviso de vacunación está terminado:"
+      ],
+      "codigo": "intentions/INT-0001.md   lo que pidió la veterinaria\nspecs/vacunas/FR-001.md  el requisito, con su versión\ncases/FR-001.md          los casos acordados\nadr/ADR-001.md           por qué se avisa por SMS\ncontracts/sms.yaml       lo que se envía al operador\ntests/FR-001.test.js     la prueba de esos casos\nchanges/archivo/         el cambio, ya integrado\ndesechables/             ==se puede borrar entera==",
+      "despues": [
+        "Dos meses después, otra persona tiene que cambiar el aviso. Abre FR-001 y desde su cabecera llega a la petición, a los casos y a la decisión, sin haber hablado con quien lo hizo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Prepara la estructura el primer día",
+      "texto": "Usa esta petición al empezar un proyecto. Crea las carpetas con una explicación breve en cada una y añade a las instrucciones el orden que sigue un cambio. En un proyecto que ya tiene sus carpetas, pide primero una propuesta de traslado.",
+      "pieza": "P-017"
+    },
+    {
+      "titulo": "Usa los mismos nombres en todos tus proyectos",
+      "texto": "Quien conoce uno se orienta en los demás, y las peticiones que escribas servirán en todos sin cambiar las rutas."
+    },
+    {
+      "titulo": "Crea solo las carpetas que entiendas",
+      "texto": "Si una no sabes para qué sirve, se llenará de cosas que no tocan. Una línea al principio que diga qué guarda evita la mayoría de las confusiones."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0015",
+    "CAP-0016",
+    "CAP-0013",
+    "CAP-0299"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2, 4, 9, 11, 12, 13, 17, 18 y 19 y apéndices A y C, páginas 39, 80, 117, 118, 202, 253, 268, 284, 330, 336, 348, 366, 446, 447 y 458."
+}

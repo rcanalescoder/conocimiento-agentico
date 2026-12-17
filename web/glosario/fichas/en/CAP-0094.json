@@ -1,0 +1,56 @@
+{
+  "id": "CAP-0094",
+  "definicion": "Each change records who asked for it, in what words, when and what problem they wanted to solve. At the end, what was done and where is added. With that, months later you can understand a decision without looking for whoever made it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What is lost when you summarise",
+      "parrafos": [
+        "A request is transformed each time somebody retells it. “Customers get mixed up with the dates” becomes “change the date format”, and what reaches the programmer is “write the month as a word”. Each step is reasonable, and the solution may not solve what was happening to people.",
+        "That is why the original words are kept. If the solution does not work, you go back to them and read the problem again. A why is also needed at the end of the journey: whoever reviews a change made by an agent needs to understand it, and the code tells them only the how."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A travel agency's dates",
+      "parrafos": [
+        "A travel agency receives a complaint by phone. Instead of opening a task that says “change the date format”, the agent records the request as it arrived and asks for what is missing:"
+      ],
+      "codigo": "INT-0023\n  who: Carmen, customer service\n  when: 09/04, after three calls\n  their words: “They turn up at the airport\n    a day late, especially for night flights”\n  problem: customers think ==the 00:30 flight on Tuesday\n    leaves on Tuesday night==\n  solved when: people stop calling about this",
+      "despues": [
+        "With the original task, the month would have been written as a word and the calls would have continued. With the problem in view, the solution is a different one: the ticket says “the night of Monday to Tuesday” and gives a reminder of what time to be at the airport."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Record the request before proposing anything",
+      "texto": "Use this skill when a request, a complaint or a piece of usage data arrives that may end in a change. It copies the words, looks for the problem behind them and sees whether anyone had already asked for it.",
+      "pieza": "S-registrar-intencion"
+    },
+    {
+      "titulo": "Close with a note for the reviewer",
+      "texto": "This prompt asks for an explanation of what changed, in which requirement and in which part of the code, with two or three questions that the reviewer must be able to answer.",
+      "pieza": "P-063"
+    },
+    {
+      "titulo": "Link to what was run",
+      "texto": "This other one asks for the facts that prove the work: what was read, what was touched, the command launched and its result.",
+      "pieza": "P-062"
+    },
+    {
+      "titulo": "Ask for a quick summary before committing",
+      "texto": "The skill reads the changes that have not been saved in Git yet and points out risks, such as a missing test. It does not see new files you have not yet added to Git. It helps you start reading and does not replace the review.",
+      "pieza": "S-resumen-cambios"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0092",
+    "CAP-0013",
+    "CAP-0292",
+    "CAP-0099"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 5, 9 and 18 and appendices A, B and C, pages 133, 205, 212, 213, 338, 384, 387, 424, 452, 455 and 460 (Spanish edition).",
+  "huella": "0e8210730d267b75"
+}

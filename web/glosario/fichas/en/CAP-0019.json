@@ -1,0 +1,50 @@
+{
+  "id": "CAP-0019",
+  "definicion": "Boundaries between modules say which parts of the program may use which others. When they are written as a check, a change that crosses them does not get in, even if it works.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Where to cut a program",
+      "parrafos": [
+        "In 1972 David Parnas proposed a criterion that still holds: keep together what changes together and hide its details from the rest. If an account's balance and its transactions have to change at the same time, they go in the same part. If a screen only displays them, it can go in another.",
+        "Agents cross these boundaries easily, because they look for the shortest route until the test passes. The change comes out fine today. What is lost is the ability to modify one part without breaking another, and that is noticed months later, when there are already a hundred shortcuts."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The shortcut in a recipe application",
+      "parrafos": [
+        "In a recipe application, the calorie calculations are separate from the screens, and a rule forbids the calculations from using anything in them. The agent needs the user's language in order to round, and reads it directly from the settings screen. The tests pass, but the boundary check goes red:"
+      ],
+      "codigo": "Rule: calculations/ cannot use anything from screens/\n\ncalculations/calories.js, line 12\n  ==import { language } from '../screens/settings.js'==\n\n1 violation. The change is not merged.",
+      "despues": [
+        "The solution is to pass the language to the calculation as one more piece of data. It takes just as long, and the calculation can still be used in the weekly report, which has no screen at all."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Turn the boundary into a check",
+      "texto": "Use this prompt once you know which parts must not be mixed. The agent writes the rule and continuous integration counts the violations; with a single one, the change does not get in. If your program already has many, the prompt does not cover that case: ask separately for the existing ones to be listed and for it to fail only on new ones.",
+      "pieza": "P-076"
+    },
+    {
+      "titulo": "Keep the program as a single service while you can",
+      "texto": "This prompt stops the agent from splitting into separate services things that change together. Splitting is justified when there is another team, another release pace or much more load, and then a written decision is left.",
+      "pieza": "P-033"
+    },
+    {
+      "titulo": "Watch for files without an owner too",
+      "texto": "A new file that does not belong to any part escapes all the rules. The catalogue proposes a prompt that checks this and the changes to shared functions, still awaiting review."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0014",
+    "CAP-0021",
+    "CAP-0020",
+    "CAP-0016"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 4, 5 and 8 and appendices A and C, pages 103, 105, 106, 121, 139, 191, 369, 374 and 477 (Spanish edition).",
+  "huella": "ba5351cec1c52d76"
+}

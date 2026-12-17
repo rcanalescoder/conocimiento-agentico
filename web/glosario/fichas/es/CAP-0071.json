@@ -1,0 +1,50 @@
+{
+  "id": "CAP-0071",
+  "definicion": "Es la lectura de las pruebas nuevas, hecha por alguien que no las ha escrito, para saber si detectarían un fallo. Puede hacerla una persona u otro agente en una sesión distinta, con la regla y la guía de pruebas delante.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué las revisa otro",
+      "parrafos": [
+        "Quien ha escrito una prueba la relee pensando en lo que quería comprobar, y ve su intención aunque no esté en el texto. Otro lector solo tiene lo que hay escrito. Con un agente basta con abrir otra sesión: no habrá visto la conversación anterior ni heredará sus suposiciones.",
+        "La revisión busca tres cosas sobre todo. Comprobaciones vacías, que pasan con cualquier resultado. Pruebas apagadas, marcadas para no ejecutarse. Y valores esperados copiados del programa, que dan por bueno lo que ya hace."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Las pruebas de unas clases de natación",
+      "parrafos": [
+        "Una piscina municipal añade las listas de espera a su aplicación. El agente entrega cuatro pruebas en verde. Otra sesión las revisa, con el requisito y los cambios delante, y deja esta lista sin modificar nada:"
+      ],
+      "codigo": "tests/espera.test.js\n  línea 14  Solo mira que la lista no sea nula.\n            ==Pasaría con una lista vacía.==\n  línea 31  Espera 3 avisos. El requisito FR-012\n            dice 1. El 3 es lo que hace el código.\n  línea 47  Marcada para no ejecutarse, sin motivo.\n\nLas tres las habría dejado pasar la integración continua.",
+      "despues": [
+        "La línea 31 descubre un fallo del programa: avisaba a tres personas por cada plaza libre, y las tres corrían a apuntarse. La prueba estaba de acuerdo con el error porque había salido de él."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Abre otra sesión para revisar las pruebas",
+      "texto": "Usa esta petición antes de integrar cualquier cambio que traiga pruebas. Dale a esa sesión la guía, la regla y las líneas que cambian, y nada de la conversación en la que se escribieron.",
+      "pieza": "P-008"
+    },
+    {
+      "titulo": "Pide una lista y ninguna corrección",
+      "texto": "Esta petición convierte al agente en un revisor que señala fichero, línea y motivo. También dice qué hallazgos no detecta la integración continua, y esos son candidatos a una comprobación nueva.",
+      "pieza": "P-064"
+    },
+    {
+      "titulo": "Revisa también los documentos del cambio",
+      "texto": "Si trabajas con una especificación, un plan y una lista de tareas, esta petición busca requisitos sin tarea, tareas sin requisito y palabras con dos sentidos.",
+      "pieza": "P-103"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0139",
+    "CAP-0034",
+    "CAP-0057",
+    "CAP-0061"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 4 y 9 y apéndice A, páginas 88, 89, 123, 213, 363 y 377."
+}

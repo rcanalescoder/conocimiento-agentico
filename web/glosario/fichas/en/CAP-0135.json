@@ -1,0 +1,75 @@
+{
+  "id": "CAP-0135",
+  "definicion": "A new conversation with the agent does not remember what was said in the previous one. There is continuity between sessions when the new one can pick up the work where it was left, because what was decided and what is pending are kept in project files.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "Where to find what the next session needs",
+      "columnas": [
+        "What it needs to know",
+        "Where it is kept"
+      ],
+      "filas": [
+        [
+          "How work is done in this project",
+          "In the instructions the agent reads at the start (`CLAUDE.md` or `AGENTS.md`)"
+        ],
+        [
+          "What the application has to do",
+          "In the requirements and their cases (`specs/` and `cases/`)"
+        ],
+        [
+          "Why a technical solution was chosen",
+          "In the decisions (`adr/`)"
+        ],
+        [
+          "Where the work was left",
+          "In a handover file, for example `docs/handover.md`"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Some half-finished coupons",
+      "parrafos": [
+        "An online shop is going to accept discount coupons and the work has been divided into four tasks. On Friday the agent's usage quota runs out with two finished and the third started. This is what remains in the handover file:"
+      ],
+      "codigo": "Active task: 3 of 4, apply the coupon to the total\nDone: create coupons and check their expiry\nLast commit with the tests green: a41c9e2\nDecided: ==only one coupon per order==, before shipping\nLeft: the message for an expired coupon\nWatch out: amounts are stored in cents",
+      "despues": [
+        "On Monday another session takes over. It reads the handover, runs the tests to see that everything is as it was left and goes on with the third task. Without that file it would have to work out the situation from the code, and nothing there would tell it that only one coupon was to be accepted."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "The handover may be out of date",
+      "parrafos": [
+        "The agent may forget to update it, or the session may be cut off before saving. When picking up the work, it is worth comparing it with the latest commits and with the test results, which tell you what is really in the project."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the handover at each task and not only at the end",
+      "texto": "Put this prompt in the instructions when a job is going to take more than one session or be handled by several people. As the agent updates the handover at the end of each task, an unexpected interruption leaves little unrecorded. The prompt does not say what the file is called, so tell the agent where to keep it.",
+      "pieza": "P-019"
+    },
+    {
+      "titulo": "Before touching something old, look for what was agreed",
+      "texto": "The handover covers the latest. If you go back to a part that has been quiet for months, with this prompt the agent first finds the agreements that affect it and warns you if one needed for the change is missing.",
+      "pieza": "P-057"
+    },
+    {
+      "titulo": "Run the tests before going on",
+      "texto": "Do it on opening the session, before changing anything. If one was already failing, you will know from the start and will not blame that day's change."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0185",
+    "CAP-0179",
+    "CAP-0162",
+    "CAP-0092"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 2, page 30; chapter 4, page 119; chapter 5, page 134; chapter 10, page 221 (Spanish edition).",
+  "huella": "4dd4147491a13c73"
+}

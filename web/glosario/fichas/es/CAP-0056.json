@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0056",
+  "definicion": "Un programa puede comprobar que un documento tiene todas sus partes y que los enlaces funcionan. Que lo que dice sea lo que se quería solo puede confirmarlo una persona. Las dos revisiones hacen falta, y una no sustituye a la otra.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Dos preguntas distintas",
+      "parrafos": [
+        "La comprobación de la forma es rápida y se puede repetir en cada cambio. Detecta un requisito sin escenario, un identificador repetido o un apartado vacío. Es un trabajo pesado que las personas hacen mal cuando llevan diez páginas leídas.",
+        "La revisión del fondo mira otra cosa: si la regla resuelve el problema, si el importe es el acordado, si alguien ha olvidado un caso. Un documento puede tener una forma impecable y contener una decisión equivocada. El peligro aparece cuando un aviso en verde se toma por una aprobación."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El límite de los préstamos rápidos",
+      "parrafos": [
+        "Una financiera cambia el importe máximo de sus préstamos rápidos. El agente prepara el cambio, pasa la validación, corrige dos errores de estructura y la repite. Después separa lo que ya está comprobado de lo que tiene que decidir alguien:"
+      ],
+      "codigo": "Forma: ==válida==\n  corregido: FR-021 no tenía escenario\n  corregido: el enlace a ADR-009 estaba roto\n\nDecisiones para ti\n  1. El máximo pasa de 3.000 a 30.000 euros.\n  2. A los clientes nuevos se les aplica el mismo.",
+      "despues": [
+        "La responsable lee la primera línea y descubre que la cifra está mal: el máximo acordado eran 6.000 euros. El validador no podía saberlo, porque 30.000 es un número tan correcto como 6.000."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Corrige la forma antes de pedir la revisión",
+      "texto": "Usa esta petición si trabajas con OpenSpec. El agente pasa el validador, arregla los errores de estructura y te entrega solo las decisiones de contenido. Con otra herramienta la idea es la misma: cambia la orden que se ejecuta.",
+      "pieza": "P-118"
+    },
+    {
+      "titulo": "Llama a cada cosa por su nombre",
+      "texto": "Escribe «validado» para lo que ha pasado el programa y «ratificado» para lo que ha aprobado una persona. Si usas la misma palabra para las dos, alguien dará por aprobado lo que solo está bien escrito."
+    },
+    {
+      "titulo": "Dedica la revisión a lo que cambia el resultado",
+      "texto": "Importes, plazos, permisos y excepciones. El formato ya lo ha mirado la máquina."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0089",
+    "CAP-0271",
+    "CAP-0084",
+    "CAP-0293"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 13 y 16 y apéndices A y C, páginas 288, 323, 380 y 477."
+}

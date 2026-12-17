@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0122",
+  "definicion": "La rama principal contiene la versión aceptada del proyecto. Protegerla significa que nadie puede escribir en ella directamente: todo llega como una propuesta que pasa las comprobaciones y recibe la aprobación de quien corresponda.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué se configura",
+      "parrafos": [
+        "La protección se activa en la plataforma donde está el repositorio, como GitHub. Allí se dice qué comprobaciones son obligatorias, cuántas aprobaciones hacen falta y si los administradores también tienen que cumplirlo. Las plataformas suelen dejarlos fuera si no se indica lo contrario.",
+        "Con un agente aparece una dificultad propia. Si trabaja con tu misma cuenta, el repositorio no distingue lo que haces tú de lo que hace él, y una aprobación suya parecerá tuya. Hace falta que tenga su propia identidad o que apruebe otra persona."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La regla que no se aplicaba al jefe",
+      "parrafos": [
+        "Una cooperativa de taxis tiene la rama protegida desde hace un año. Al revisar la configuración con el agente, encuentran dos huecos. Por el de los administradores entró la semana anterior un cambio sin pruebas:"
+      ],
+      "codigo": "rama principal\n  comprobaciones obligatorias    sí: pruebas y verja\n  aprobaciones necesarias        1\n  caduca si se sube algo nuevo   ==no==\n  se aplica a administradores    ==no==\n\nÚltimas 30 integraciones\n  28 con propuesta aprobada\n  1 aprobada y modificada después\n  1 escrita directamente, cuenta de administración",
+      "despues": [
+        "Los dos huecos tenían una explicación inocente: una prisa y un descuido. Cierran las dos opciones y hacen una propuesta de prueba que debería rechazarse. Se rechaza."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe la política en el repositorio",
+      "texto": "Usa esta petición para dejar por escrito qué pruebas son obligatorias, qué carpetas necesitan revisión y qué detiene siempre el trabajo. El agente añade el paso que lo comprueba y te dice qué tienes que activar tú en la plataforma.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Pon un responsable a lo que está aprobado",
+      "texto": "Requisitos, casos y pruebas ratificadas deberían tener el nombre de quien puede cambiarlos. El catálogo propone una petición para preparar ese fichero, «Responsables de lo aprobado», pendiente de revisión."
+    },
+    {
+      "titulo": "Intenta saltártela",
+      "texto": "Una vez al mes, prueba a integrar algo que no debería entrar. Las configuraciones cambian sin que nadie lo cuente."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0116",
+    "CAP-0230",
+    "CAP-0088",
+    "CAP-0121"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 6, 8, 12 y 19 y apéndices A, B y C, páginas 144, 157, 186, 272, 348, 373, 427 y 484."
+}

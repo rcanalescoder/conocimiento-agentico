@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0167",
+  "definicion": "Es un hook, un programa que Claude Code pone en marcha solo, en este caso cuando el agente da por terminada su respuesta. Se usa para mirar si queda algo pendiente, y puede avisarte o pedirle al agente que siga antes de parar.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Avisar o no dejar parar",
+      "parrafos": [
+        "Los agentes se detienen a veces con el trabajo a medias y un resumen optimista. Un programa que mire la lista de tareas en ese momento lo descubre casi siempre, porque no se fía de lo que dice el resumen.",
+        "Hay dos maneras de usarlo. La suave te avisa y deja que el agente termine. La estricta le devuelve el trabajo con el motivo. Esta segunda necesita una salida: si el agente no puede avanzar, hay que dejarle parar, o dará vueltas gastando sin conseguir nada."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una lista con dos casillas vacías",
+      "parrafos": [
+        "El agente de una aplicación de escaleras de vecinos responde que el reparto de gastos está terminado. El hook abre la lista de tareas antes de aceptar el final y encuentra otra cosa:"
+      ],
+      "codigo": "Agente: «El reparto de gastos está completo».\n\nHook al terminar\n  changes/reparto/tareas.md\n  [x] 1  [x] 2  [x] 3\n  [ ] ==4 Locales sin ascensor no lo pagan==\n  [ ] ==5 Redondeo a céntimos==\n  Se le devuelve el trabajo: quedan 2 tareas.\n\nSegunda vez: queda 1, la tarea 4.\n  «Falta saber si el bajo B es un local.»\n  Se le deja parar y se avisa a la persona.",
+      "despues": [
+        "La quinta se había olvidado. La cuarta no dependía del agente, porque hacía falta preguntar al administrador de la finca. Insistirle otra vez solo habría servido para que se inventara una respuesta."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Empieza por la versión que solo avisa",
+      "texto": "Así verás cuántas veces se detiene antes de tiempo. El catálogo propone las dos, «Avisar de lo pendiente» y la estricta «No terminar con pendientes», las dos pendientes de revisión."
+    },
+    {
+      "titulo": "Limita los reintentos",
+      "texto": "Si en una vuelta no se ha cerrado ninguna tarea más, es momento de que mire una persona."
+    },
+    {
+      "titulo": "Mantén la lista al día",
+      "texto": "El hook lee lo que está escrito. Si las tareas no se marcan, o se marcan sin comprobar, avisará mal en los dos sentidos."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0143",
+    "CAP-0171",
+    "CAP-0085",
+    "CAP-0170"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 4 y apéndice A, páginas 123 y 370."
+}

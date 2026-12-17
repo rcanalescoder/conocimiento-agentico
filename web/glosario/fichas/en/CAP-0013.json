@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0013",
+  "definicion": "Traceability lets you follow a requirement backwards, to who asked for it and why, and forwards, to the code that fulfils it and the test that checks it. You get it by giving each thing an identifier and citing it in the others.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The two stretches",
+      "parrafos": [
+        "Gotel and Finkelstein studied this problem in 1994 with more than a hundred practitioners. They saw that teams usually linked the requirement well with the design and the tests, and that they failed in the earlier stretch: hardly anyone could say where a requirement had come from or who could explain it.",
+        "With an agent, both stretches are used every day. When it is about to change a file, it needs to know which requirements rely on it. When a test fails, it has to find the rule the test protects. And when the rule seems absurd, somebody has to be able to ask the person who requested it before removing it."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A hardware shop's odd discount",
+      "parrafos": [
+        "In a hardware shop's online store, the agent finds a 3% discount that applies only on Tuesdays and proposes removing it because it looks like something left over from testing. Before doing so, it follows the identifier in the code and reaches the origin:"
+      ],
+      "codigo": "src/prices.js       // ==FR-027==: Tuesday discount\nspecs/FR-027.md     Origin: intention INT-014,\n                    deal with the plumbers' association\ntests/FR-027.test   3 cases, green\nintentions/INT-014  Requested by Purchasing on 03/02.\n                    Ends on 31/12.",
+      "despues": [
+        "The discount comes from a deal that is still in force, so it stays. The search has also turned up something useful: it ends at the end of the year, and nobody had written down what should happen that day."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Leave every failure you fix linked",
+      "texto": "Use this prompt when something does not work as its requirement says. The agent writes a test that reproduces it, fixes it and leaves a reference to the failure in the test, so that later on you know why that test exists.",
+      "pieza": "P-072"
+    },
+    {
+      "titulo": "Fix things starting from the requirement",
+      "texto": "This skill covers the whole route when the failure contradicts a requirement: what it does today, what it should do and what must not change. It stops until you confirm all three. If that part has no tests, what it does today has to be saved first.",
+      "pieza": "S-corregir-fallo"
+    },
+    {
+      "titulo": "Cite the identifier and not the title",
+      "texto": "Titles get corrected and files get moved. An identifier such as FR-027 stays the same, and a search finds it in the code, in the tests and in the commits."
+    },
+    {
+      "titulo": "Check the links with a program",
+      "texto": "A table of links written by hand goes out of date within weeks. It is better for a check to warn you if a requirement has no test or if something cites one that no longer exists."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0094",
+    "CAP-0060",
+    "CAP-0112",
+    "CAP-0188"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 3, 6, 8, 18 and 19 and appendices A, B and C, pages 57, 62, 64, 158, 190, 339, 343, 350, 373, 393, 404, 420, 421, 425, 455 and 488 (Spanish edition).",
+  "huella": "4170ef9d225a2556"
+}

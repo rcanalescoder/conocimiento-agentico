@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0181",
+  "definicion": "Before changing a part of the program, the agent looks for what had been agreed about it and says where it found it. If it cannot find a decision it needs, it tells you, instead of filling the gap with whatever seems reasonable to it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Remembering and assuming look very alike",
+      "parrafos": [
+        "An agent answers with the same confidence when it has read an agreement as when it imagines one. If you ask it how many days a reservation lasts, it will say seven. Perhaps a requirement says so, and perhaps it is what other programs usually do. To tell, you have to ask it for the source and open it.",
+        "Nor is it necessary to piece together the whole history. If the current agreement settles the case, it does not matter how it was reached two years ago. What you are looking for is what this change needs and what is really missing."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A toy library's extensions",
+      "parrafos": [
+        "A toy library wants game loans to be extendable from home. Before writing anything, the agent says what it knows and how it knows it:"
+      ],
+      "codigo": "Agreements on loans\n  Lasts 10 days            FR-003 v2, ratified\n  Maximum 3 games          FR-004 v1, ratified\n  A game reserved by\n  someone else is not\n  extended                 ==note of 14/01,\n                           no requirement==\n\nI cannot find\n  ==how many extensions are allowed==\n\nI can do the screen now. Not the rule.",
+      "despues": [
+        "The manager confirms the note, which becomes a requirement, and decides on a single extension. Meanwhile, the agent had started the screen. From memory it would have allowed unlimited extensions, which is what many library programs do."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the agreements with their source",
+      "texto": "Use this prompt when starting a change in a part that already has a history. The agent finds what applies, with its version, points out the decision that is missing and goes on with whatever does not depend on it.",
+      "pieza": "P-057"
+    },
+    {
+      "titulo": "Ask a control question yourself",
+      "texto": "Ask about something you know is not written down. If it answers with complete confidence, you will know that it is assuming."
+    },
+    {
+      "titulo": "Save what it had to ask",
+      "texto": "Each gap found is an unwritten decision. If it is noted in its requirement, the next session will not trip over the same thing."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0135",
+    "CAP-0183",
+    "CAP-0172",
+    "CAP-0179"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 9 and appendix A, pages 200, 212 and 376 (Spanish edition).",
+  "huella": "f61cde20d7945b50"
+}

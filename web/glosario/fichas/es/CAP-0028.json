@@ -1,0 +1,62 @@
+{
+  "id": "CAP-0028",
+  "definicion": "Un mutante es una copia del código con un pequeño error puesto a propósito. Se ejecutan las pruebas sobre ella: si alguna falla, han detectado el error; si todas pasan, es probable que haya algo que las pruebas no están vigilando.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "De dónde salen y qué se hace con ellos",
+      "parrafos": [
+        "Hay programas que fabrican mutantes de forma automática, como Stryker para JavaScript o PIT para Java. Cambian un signo, quitan una condición o sustituyen un número, pasan las pruebas y apuntan el resultado. Los que nadie detecta se llaman supervivientes.",
+        "No todos los supervivientes señalan un problema. Algunos son equivalentes, es decir, el cambio no altera lo que hace el programa y ninguna prueba podría distinguirlos. Separarlos del resto lleva tiempo, y ahí un agente ayuda bastante, siempre que alguien compruebe su clasificación antes de descartar ninguno."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El descuento por diez unidades",
+      "parrafos": [
+        "Una tienda aplica un 5 % de descuento a partir de 10 unidades. Las pruebas miran un pedido de 3 y otro de 20, y las dos pasan. Un mutante cambia un solo signo en la condición:"
+      ],
+      "codigo": "// código original\nif (unidades >= 10) aplicaDescuento();\n\n// mutante\nif (unidades > 10) aplicaDescuento();",
+      "despues": [
+        "Las pruebas siguen pasando, porque el único pedido que cambia es el de 10 unidades justas y ninguna lo mira. Si alguien cometiera ese error de verdad, tampoco avisarían.",
+        "Se arregla añadiendo el caso que falta: un pedido de 10 unidades, que según el requisito lleva descuento. Al repetir la prueba con el mutante, ahora falla, y eso es lo que se buscaba."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Prueba primero con un cambio a mano",
+      "texto": "Para empezar no necesitas ninguna herramienta. Usa esta petición cada vez que añadas una prueba importante: el agente estropea el valor que esa prueba vigila, comprueba que falla y lo deja como estaba. Mira después el diff para asegurarte de que el cambio no se ha quedado dentro.",
+      "pieza": "P-071"
+    },
+    {
+      "titulo": "Saca mutantes de los requisitos",
+      "texto": "Va bien cuando las pruebas y el código los ha escrito el mismo agente. Pídelo en una sesión distinta: propone errores verosímiles a partir de lo que dicen los requisitos, como aplicar el descuento a un solo producto. Solo los describe, así que necesitas un programa que los aplique y pase las pruebas.",
+      "pieza": "P-015"
+    },
+    {
+      "titulo": "Encarga la lectura del informe",
+      "texto": "Úsala después de pasar Stryker, PIT u otra herramienta parecida, cuando la lista de supervivientes sea larga. El agente los clasifica y propone una prueba para cada hueco, sin tocar nada. Lo que te propone es un borrador que tienes que revisar.",
+      "pieza": "P-014"
+    },
+    {
+      "titulo": "Lleva la cuenta de qué prueba protege cada requisito",
+      "texto": "La skill mantiene esa lista y repite la comprobación del cambio a mano con cada prueba nueva. Tiene sentido cuando ya hay requisitos ratificados que no quieres que se rompan; con uno en borrador se detiene.",
+      "pieza": "S-diente"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0081",
+    "CAP-0030",
+    "CAP-0026",
+    "CAP-0071"
+  ],
+  "fuentes": [
+    {
+      "texto": "Foster, C. y otros (2025). *Mutation-guided LLM-based test generation at Meta*.",
+      "url": "https://doi.org/10.1145/3696630.3728544",
+      "etiqueta": "FSE Companion ’25"
+    }
+  ],
+  "libro": "Capítulo 4, páginas 109 y 110; capítulo 8, página 190."
+}

@@ -1,0 +1,86 @@
+{
+  "id": "CAP-0187",
+  "definicion": "En un proyecto con un agente intervienen varias manos: alguien propone, un programa comprueba la forma, una persona aprueba el significado y otro paso integra. Escribir quién hace cada cosa evita que dos crean que era tarea del otro.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué ocurre cuando no está escrito",
+      "parrafos": [
+        "Los huecos aparecen en los límites. La persona cree que el programa ha comprobado las reglas, pero solo ha mirado que el documento esté completo. El agente cree que tiene permiso para integrar, porque nadie le ha dicho lo contrario. Cada uno ha hecho lo suyo y nadie ha hecho lo que faltaba.",
+        "El reparto tiene sentido si se apoya en lo que cada uno hace bien. Un programa comprueba lo mismo cien veces sin cansarse. Un agente redacta y busca deprisa. Una persona sabe para qué se hace y responde de ello. La dificultad del trabajo importa menos que quién puede asumir sus consecuencias."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Los menús de un comedor de empresa",
+      "parrafos": [
+        "Un comedor de empresa trabaja con un agente en la aplicación de los menús semanales. Después de que un plato saliera sin sus alérgenos, escriben quién se ocupa de cada cosa. El agente propone el menú, un programa mira que no falte ninguna ficha y Ana, la dietista, decide si la ficha es correcta."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Quién hace qué en el comedor",
+      "columnas": [
+        "Tarea",
+        "Quién",
+        "Cómo se ve que está hecho"
+      ],
+      "filas": [
+        [
+          "Proponer el menú y sus fichas",
+          "El agente",
+          "Un borrador en la carpeta del cambio"
+        ],
+        [
+          "Mirar que cada plato tenga ficha de alérgenos",
+          "Un programa",
+          "Falla si falta una"
+        ],
+        [
+          "Decidir si la ficha es correcta",
+          "Ana, dietista",
+          "Su nombre y la fecha en la ficha"
+        ],
+        [
+          "Publicar el menú",
+          "Un programa, con el sí de Ana",
+          "La versión publicada"
+        ],
+        [
+          "Rehacer el listado para la web",
+          "Un programa",
+          "Se genera solo, nadie lo edita"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "El hueco que encontraron",
+      "parrafos": [
+        "El plato que había fallado tenía su ficha, y estaba vacía. El programa la daba por buena, y Ana pensaba que el programa lo miraba. Ahora falla también con las vacías, y Ana sabe que la exactitud depende de ella."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Haz la tabla con los nombres reales",
+      "texto": "Una persona por tarea. Si pones «el equipo», no lo hará nadie en concreto."
+    },
+    {
+      "titulo": "Conviértela en permisos",
+      "texto": "Lo que el agente no debe hacer se le deniega en la configuración. Para los proyectos que generan código, el catálogo propone además una petición, «Permisos del agente sobre el modelo», que le pide tu visto bueno antes de modificar el modelo o generar; está pendiente de revisión."
+    },
+    {
+      "titulo": "Revísala cuando algo falle",
+      "texto": "Pregúntate en qué fila tendría que haberse detenido el problema. A menudo la respuesta es que esa fila no existía."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0186",
+    "CAP-0084",
+    "CAP-0192",
+    "CAP-0122"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 17, página 332."
+}

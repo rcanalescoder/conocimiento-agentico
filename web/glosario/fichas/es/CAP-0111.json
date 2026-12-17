@@ -1,0 +1,89 @@
+{
+  "id": "CAP-0111",
+  "definicion": "El número de una versión dice a quien la usa qué puede esperar al actualizar. Con un criterio acordado, un cambio en la primera cifra avisa de que algo puede dejar de funcionar, y en la última, de que solo se ha corregido un error.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué significa cada cifra",
+      "parrafos": [
+        "El sistema más extendido usa tres números. En 2.4.1, el 1 es el parche y sube al corregir un fallo sin estropear nada a quien lo usa. El 4 es el menor y sube al añadir algo compatible con lo anterior. El 2 es el mayor y sube cuando quien lo usa tendrá que cambiar algo por su parte.",
+        "La dificultad está en reconocer qué rompe la compatibilidad. Quitar un dato es evidente. Cambiar su significado sin cambiar el nombre es peor, porque nada falla y los resultados son otros. Un agente mira el código que ha tocado y puede no pensar en quién lo estaba usando."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Los horarios de un servicio de trenes",
+      "parrafos": [
+        "Una empresa de trenes ofrece sus horarios a otras aplicaciones, y tres de ellas los leen cada minuto. En una semana hace cuatro cambios. El que más importa numerar bien es el que pasa la hora local a hora universal: el dato se llama igual, pero significa otra cosa, así que la versión sube de 3.2.0 a 4.0.0."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Cuatro cambios y sus números",
+      "columnas": [
+        "Cambio",
+        "De",
+        "A",
+        "Motivo"
+      ],
+      "filas": [
+        [
+          "Un tren aparecía dos veces",
+          "3.1.0",
+          "3.1.1",
+          "Corrige un error"
+        ],
+        [
+          "Se añade el número de vía",
+          "3.1.1",
+          "3.2.0",
+          "Dato nuevo, los demás siguen igual"
+        ],
+        [
+          "La hora pasa de local a universal",
+          "3.2.0",
+          "4.0.0",
+          "Mismo nombre, otro significado"
+        ],
+        [
+          "Se corrige una tilde en la ayuda interna",
+          "4.0.0",
+          "4.0.0",
+          "No cambia lo que se publica"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "El que casi se escapa",
+      "parrafos": [
+        "El agente había puesto 3.3.0 al tercer cambio, porque el dato se seguía llamando igual y nada daba error. En invierno, las otras aplicaciones habrían mostrado todos los trenes una hora antes."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide que explique el número que elige",
+      "texto": "Usa esta petición al terminar cada cambio. El agente compara lo que ofrece el programa con la versión anterior, escribe por qué ha elegido ese número y pregunta cuando no está seguro de si rompe algo.",
+      "pieza": "P-046"
+    },
+    {
+      "titulo": "Coordina programa, datos y servicios",
+      "texto": "Esta skill sirve cuando el cambio toca la estructura de los datos o un servicio que usan otros. Mantiene de acuerdo las versiones de las tres partes y comprueba que se pueda volver atrás.",
+      "pieza": "S-versiones-coordinadas"
+    },
+    {
+      "titulo": "Apunta también la versión de tus herramientas",
+      "texto": "Si cambian el agente o el modelo, los resultados pueden variar. Esta petición compara sus versiones con las de la última sesión y repite una tarea conocida antes de seguir.",
+      "pieza": "P-096"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0114",
+    "CAP-0120",
+    "CAP-0023",
+    "CAP-0117"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 6 y apéndices A y C, páginas 168, 169, 170, 372, 406, 407 y 455."
+}

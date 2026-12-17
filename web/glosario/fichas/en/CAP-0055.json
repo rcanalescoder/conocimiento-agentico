@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0055",
+  "definicion": "These are mistakes that keep appearing when scenarios are written: steps that talk about buttons, results nobody can see, missing starting data or several rules in a single case. The scenario seems correct and yet does not check what it says.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "How they slip in",
+      "parrafos": [
+        "A scenario reads like an ordinary sentence, so it is reviewed with less care than code. Besides, behind each step there is a function that somebody has written, and it may check less than the text promises. “Then the customer receives the refund” is very clear, even if the function only looks at whether an error has appeared.",
+        "Agents write scenarios very fluently and in large numbers. That is where the risk lies: twenty well-written cases give a sense of safety, and perhaps eight of them repeat the same thing in other words."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A scenario from a taxi application",
+      "parrafos": [
+        "In a taxi application, the rule says that cancelling the ride is free during the first two minutes. The first scenario the agent writes has four of these faults. The second tells the same case and can be checked:"
+      ],
+      "codigo": "Before\n  Given a ride\n  When I press the red button and then Accept\n  Then ==rideStatus is 3==\n    and everything works fine\n\nAfter\n  Given a ride requested 1 minute 59 seconds ago\n  When the customer cancels it\n  Then they are not charged anything\n    and the driver receives the notice",
+      "despues": [
+        "The first does not say how much time has passed, which is precisely what decides the result. The steps depend on the buttons, status 3 means nothing to a customer and “works fine” cannot be checked."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Review the scenarios before approving them",
+      "texto": "Use this prompt when new scenarios arrive, preferably in a different session from the one that wrote them. The agent points out words outside the vocabulary, ambiguous steps, results that cannot be seen and functions that check less than they say. It does not modify any of them.",
+      "pieza": "P-009"
+    },
+    {
+      "titulo": "Read the Then first",
+      "texto": "If it does not describe something the user can notice, the scenario is wrong even if everything else is perfect."
+    },
+    {
+      "titulo": "Merge the steps that say the same thing",
+      "texto": "“Given a registered customer” and “Given there is a user who has signed up” will end up with two different functions. Choose one wording and reuse it."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0027",
+    "CAP-0052",
+    "CAP-0229",
+    "CAP-0034"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 4 and appendix A, pages 92, 93, 94 and 364 (Spanish edition).",
+  "huella": "876d32ccf90647d4"
+}

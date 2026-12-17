@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0009",
+  "definicion": "Las decisiones abiertas son las cosas de una funcionalidad que todavía no ha decidido nadie. Se enumeran antes de construir para que las resuelva una persona, porque si llegan sin resolver al código las resolverá el agente al escribirlo.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Dónde se esconden",
+      "parrafos": [
+        "Una decisión abierta rara vez parece una duda. Suele estar en una frase que todos dan por clara y que se complica al juntarla con otra regla que ya existía. Se encuentran buscando en tres sitios: los límites, lo que puede ocurrir a la vez y lo que pasa cuando algo falla.",
+        "También hay que separarlas de las decisiones técnicas. Qué biblioteca se usa puede esperar al plan. Si un pago rechazado cancela el pedido o lo deja en espera es una decisión del negocio, y tiene que estar en la especificación."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Las listas de espera de una escuela de música",
+      "parrafos": [
+        "Una escuela de música pide que, si una clase está llena, los alumnos puedan apuntarse a una lista de espera. Al combinarlo con lo que ya hace el programa, el agente encuentra tres decisiones que nadie ha tomado y las deja marcadas en la especificación:"
+      ],
+      "codigo": "FR-018: Si una clase está llena, el alumno puede\n  apuntarse a la lista de espera.\n\n==[NECESITA ACLARACIÓN]== Cuánto tiempo tiene el alumno\n  avisado para aceptar la plaza.\n==[NECESITA ACLARACIÓN]== Si un alumno que debe un recibo\n  puede entrar desde la lista.\n==[NECESITA ACLARACIÓN]== Si los hermanos de alumnos\n  tienen preferencia, como en la matrícula.",
+      "despues": [
+        "La directora resuelve las dos primeras: 48 horas y no, hasta que pague. La tercera tiene que consultarla, así que se queda marcada. El agente construye lo que ya está decidido y deja ese punto sin hacer, porque sabe que no debe inventarlo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Marca la duda en el propio requisito",
+      "texto": "Escribe [NECESITA ACLARACIÓN] y la pregunta concreta en el lugar donde falta la respuesta. Al leer la especificación se ve qué está acordado y qué no. El catálogo propone una petición para que el agente lo haga, «Especificar sin decidir la tecnología», todavía pendiente de revisión."
+    },
+    {
+      "titulo": "Ponle a cada duda un responsable",
+      "texto": "«Pendiente» no dice a quién hay que preguntar. Con un nombre al lado, la duda llega a alguien que puede resolverla."
+    },
+    {
+      "titulo": "No dejes que una duda pare todo lo demás",
+      "texto": "Separa el trabajo que depende de la respuesta del que no. Lo segundo puede avanzar mientras esperas."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0002",
+    "CAP-0006",
+    "CAP-0012",
+    "CAP-0084"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 3, 11 y 18 y apéndice B, páginas 56, 63, 251, 339, 424 y 437."
+}

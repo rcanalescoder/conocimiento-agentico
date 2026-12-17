@@ -1,0 +1,89 @@
+{
+  "id": "CAP-0026",
+  "definicion": "Edge cases are the ones right at the border of a rule: zero, the maximum allowed and the values one step above or below. They are where you discover the decisions nobody had made.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why failures gather at the edges",
+      "parrafos": [
+        "In the middle of a rule, almost everyone understands the same thing. The doubts are at the border: whether “up to 10” includes 10, whether an empty list is an error or whether two limits at once add up. A program can pass all the normal tests and be wrong right there.",
+        "The borders are not always written down, and sometimes they have to be worked out. If a card allows €1,000 a month and 940 have already been spent, the edge is at €60. That number does not appear in any document, and it is the one worth testing."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A coach company's luggage allowance",
+      "parrafos": [
+        "A coach company accepts one suitcase of up to 20 kilos per passenger and charges €5 for each extra kilo, even if it is only a part of one. Before writing the tests, a table is prepared with the edges: 0, 20, 20.1 and 40.1 kilos. Filling it in raises a question the rule did not answer, whether there is a maximum weight."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "The suitcase table",
+      "columnas": [
+        "Weight",
+        "Surcharge",
+        "Decision it settles"
+      ],
+      "filas": [
+        [
+          "0 kg",
+          "€0",
+          "Travelling without a suitcase is normal, not an error"
+        ],
+        [
+          "20 kg",
+          "€0",
+          "The limit is included"
+        ],
+        [
+          "20.1 kg",
+          "€5",
+          "Each part of a kilo counts as a whole one"
+        ],
+        [
+          "21 kg",
+          "€5",
+          "Exactly one extra kilo"
+        ],
+        [
+          "40.1 kg",
+          "Doubtful",
+          "Nobody has said whether there is a maximum"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What was done with the doubtful one",
+      "parrafos": [
+        "The company replied that above 32 kilos the suitcase does not travel, to protect the backs of those who load it. It was a safety rule that all the drivers knew and nobody had mentioned. The table was corrected with that limit and with its own edges, 32 and 32.1."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the table before the tests",
+      "texto": "Use this prompt as soon as a rule has a number or a limit. The agent prepares the cases, marks the ones it cannot settle and waits. If the tests are written first, the agent will have decided the doubtful results.",
+      "pieza": "P-029"
+    },
+    {
+      "titulo": "Use the skill if the rule is already in the specification",
+      "texto": "It covers the whole route: it works out the borders, groups what behaves in the same way and saves the table you approve. It is also useful when a maximum changes, because it says which cases now give a different result.",
+      "pieza": "S-casos-limite"
+    },
+    {
+      "titulo": "Look at limits that coincide",
+      "texto": "Two rules that are right separately may clash when both apply at once. Add at least one case in which both happen."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0011",
+    "CAP-0031",
+    "CAP-0036",
+    "CAP-0003"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 4 and 10 and appendices A and C, pages 83, 84, 85, 97, 121, 246, 368, 396, 453 and 460 (Spanish edition).",
+  "huella": "e4f73bcf3641d1f8"
+}

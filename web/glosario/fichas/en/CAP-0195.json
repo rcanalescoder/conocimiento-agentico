@@ -1,0 +1,86 @@
+{
+  "id": "CAP-0195",
+  "definicion": "A long job is divided into small parts, and for each one you write what will be seen when it is done, which requirements it covers, which files it touches and how it is checked. The agent can do them one after another and you can review any of them.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why those four facts",
+      "parrafos": [
+        "The first makes sure that the part is good for something: if it cannot be shown, it has been cut in the wrong place. The requirements say what it exists for. The files warn you whether two parts are going to get in each other's way. And the check avoids arguing about whether it is finished.",
+        "With the plan approved, the agent does not need to wait for you after each part. It moves on, and in each one leaves something you can try when you have a moment. If the third is wrong, one has been lost, and the earlier ones are still good."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A garden centre's basket",
+      "parrafos": [
+        "A garden centre wants customers to reserve plants and collect them from the shop. Instead of asking for everything at once, the agent proposes three parts: saving the reservation, notifying the garden centre and making the screen with photos. Each one ends with something the owner can try."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "The parts of the job",
+      "columnas": [
+        "Part",
+        "What will be seen",
+        "Requirement",
+        "Files",
+        "How it is checked"
+      ],
+      "filas": [
+        [
+          "1",
+          "A saved reservation, without a pretty screen",
+          "FR-061",
+          "src/reservations",
+          "5 cases"
+        ],
+        [
+          "2",
+          "The notice to the garden centre when one arrives",
+          "FR-062",
+          "src/notices",
+          "2 cases and a real email"
+        ],
+        [
+          "3",
+          "The screen with photos and availability",
+          "FR-063",
+          "src/shop",
+          "Screenshots on a phone"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "The change of order",
+      "parrafos": [
+        "The agent had put the screen second. The owner preferred the notice, because with a simple page she could already start taking reservations, as long as she found out about them. Within a week she had fourteen, and the screen was still not done."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the division before a long job",
+      "texto": "Use this prompt when the job does not fit in a short session. The agent proposes the parts with their four facts and, once the plan is approved, does them one after another, leaving something to try in each.",
+      "pieza": "P-024"
+    },
+    {
+      "titulo": "Review the order as well as the content",
+      "texto": "The first part should be the one that clears up most doubts or the one that is useful to somebody soonest."
+    },
+    {
+      "titulo": "Give the same facts to a subagent",
+      "texto": "If you delegate a part, add what is left out and how much it can spend. Without those limits, it will extend the part by itself."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0093",
+    "CAP-0143",
+    "CAP-0098",
+    "CAP-0156"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 4 and appendix A, pages 120 and 367 (Spanish edition).",
+  "huella": "e786fdcf28d57300"
+}

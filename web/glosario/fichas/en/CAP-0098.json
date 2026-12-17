@@ -1,0 +1,83 @@
+{
+  "id": "CAP-0098",
+  "definicion": "When a change is too big to review in one go, it is split into several that can be understood, tested and merged separately. Each piece leaves the program working and carries its requirement, its code and its tests.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "How to tell that it is too big",
+      "parrafos": [
+        "One clear sign is that explaining the change takes half a screen of context. Another is that whoever reviews it starts out reading carefully and ends up turning pages. It affects an agent too: with many things in hand it loses sight of the first ones, and a mistake at the beginning is carried through to the end.",
+        "Where you cut matters as much as the size. If the whole database is done first, then the server and finally the screens, nobody can try anything until the third piece. It is better for each one to do something complete, even if it is small."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A university library's digital card",
+      "parrafos": [
+        "A library wants to replace the plastic card with one on the phone. The first change the agent prepares touches 41 files, and nobody dares to approve it. It is split into four, and each one can be used as soon as it is merged: viewing the card, opening the turnstile, borrowing books and cancelling the card on a lost phone."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "The four pieces of the card",
+      "columnas": [
+        "Piece",
+        "What can be done when it is finished",
+        "Requirement"
+      ],
+      "filas": [
+        [
+          "1",
+          "View the card on the phone, without using it for anything",
+          "FR-040"
+        ],
+        [
+          "2",
+          "Open the entrance turnstile with it",
+          "FR-041"
+        ],
+        [
+          "3",
+          "Borrow books",
+          "FR-042"
+        ],
+        [
+          "4",
+          "Cancel the card on a lost phone",
+          "FR-043"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What came to light on splitting it",
+      "parrafos": [
+        "In such a short list you notice that the fourth has to go before the second. If people can get in with a phone and a stolen one cannot be cancelled, there is a problem from day one. Among 41 files, nobody had seen that detail."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Put the requirement and the code in each piece",
+      "texto": "Use this prompt when preparing each part. It stops the requirement from going in one piece and the code in another, and asks for an explanation of why the specification does not need touching when the work changes no agreement. How the change is split is up to you.",
+      "pieza": "P-060"
+    },
+    {
+      "titulo": "Cut by what can be shown",
+      "texto": "Ask yourself what somebody could try at the end of each piece. If the answer is nothing, join that piece to the next one."
+    },
+    {
+      "titulo": "Separate fixes from new work",
+      "texto": "Tidying the code and adding a feature at the same time hides which of the two has changed the behaviour. Do one first and then the other."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0096",
+    "CAP-0001",
+    "CAP-0182",
+    "CAP-0100"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2, 10 and 14 and appendices A and C, pages 44, 243, 246, 298, 301, 376, 383, 401, 479 and 486 (Spanish edition).",
+  "huella": "ff9d335920aa60ec"
+}

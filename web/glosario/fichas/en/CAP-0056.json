@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0056",
+  "definicion": "A program can check that a document has all its parts and that the links work. Only a person can confirm that what it says is what was wanted. Both reviews are needed, and one does not replace the other.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Two different questions",
+      "parrafos": [
+        "Checking the form is quick and can be repeated on every change. It detects a requirement without a scenario, a repeated identifier or an empty section. It is tedious work that people do badly once they have read ten pages.",
+        "Reviewing the substance looks at something else: whether the rule solves the problem, whether the amount is the agreed one, whether somebody has forgotten a case. A document can have impeccable form and contain a wrong decision. The danger appears when a green message is taken for an approval."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The limit on quick loans",
+      "parrafos": [
+        "A finance company changes the maximum amount of its quick loans. The agent prepares the change, runs the validation, corrects two structural errors and runs it again. It then separates what has already been checked from what somebody has to decide:"
+      ],
+      "codigo": "Form: ==valid==\n  corrected: FR-021 had no scenario\n  corrected: the link to ADR-009 was broken\n\nDecisions for you\n  1. The maximum goes from €3,000 to €30,000.\n  2. The same applies to new customers.",
+      "despues": [
+        "The person in charge reads the first line and discovers that the figure is wrong: the agreed maximum was €6,000. The validator could not know, because 30,000 is as correct a number as 6,000."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Correct the form before asking for the review",
+      "texto": "Use this prompt if you work with OpenSpec. The agent runs the validator, fixes the structural errors and hands you only the decisions about content. With another tool the idea is the same: change the command that is run.",
+      "pieza": "P-118"
+    },
+    {
+      "titulo": "Call each thing by its name",
+      "texto": "Write “validated” for what the program has passed and “ratified” for what a person has approved. If you use the same word for both, somebody will take as approved what is only well written."
+    },
+    {
+      "titulo": "Spend the review on what changes the result",
+      "texto": "Amounts, deadlines, permissions and exceptions. The machine has already looked at the format."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0089",
+    "CAP-0271",
+    "CAP-0084",
+    "CAP-0293"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 13 and 16 and appendices A and C, pages 288, 323, 380 and 477 (Spanish edition).",
+  "huella": "49f5057be4a0aefc"
+}

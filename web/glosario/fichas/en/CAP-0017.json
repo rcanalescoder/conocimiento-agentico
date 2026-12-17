@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0017",
+  "definicion": "An external dependency is a service run by others that your program needs in order to work: a bank, a map, a mail service. Since you do not control it, you have to decide in writing what your program will do when it is slow, fails or changes.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What happens when the other side does not answer",
+      "parrafos": [
+        "While you are building, the external service almost always responds and nobody thinks about the opposite. The agent writes the call, tests it and moves on. The day that service is slow, your program is left waiting, requests pile up and the whole thing ends up going down because of something that perhaps only showed tomorrow's weather.",
+        "There are three decisions to make: how long to wait before giving up, what the user is told then, and when to stop trying for a while. The last one is usually handled with a circuit breaker: after several failures in a row, the program stops calling and, after some time, tries again."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A plant shop's delivery costs",
+      "parrafos": [
+        "A plant shop asks the delivery company how much each parcel costs to send. Before writing the call, the team decides what will happen if the carrier does not respond, and puts it in the contract next to the data that is exchanged:"
+      ],
+      "codigo": "service: carrier rates\nmaximum wait: 2 seconds\nif it fails: ==the flat rate of €6.50 is charged==\n  and the customer is told it is an estimate\nretries: 1\ncircuit breaker: 5 failures in a row, 60 seconds without calling\nlog: each activation, with date and duration",
+      "despues": [
+        "The flat rate is chosen by the person who runs the shop, because it means losing a little money on some deliveries in exchange for not losing the order. The agent could have shown an error, which also works, and the shop would have stopped selling during the outage."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Decide on the failure when you write the contract",
+      "texto": "Use this prompt before the agent connects to any outside service. It asks it to write down the response in case of failure and to add the circuit breaker with its log. What the customer is told is for you to decide.",
+      "pieza": "P-034"
+    },
+    {
+      "titulo": "Cause the breakdown on purpose",
+      "texto": "Ask for one test in which the service takes too long and another in which it returns an error. These are the two situations that are hardly ever seen while programming."
+    },
+    {
+      "titulo": "Keep what belongs to the other side in one place",
+      "texto": "If the calls to the carrier are spread around the code, changing company means touching everything. With a single part in charge of talking to it, the change stays there."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0043",
+    "CAP-0265",
+    "CAP-0048",
+    "CAP-0019"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 4 and appendix A, pages 101, 102, 121 and 369 (Spanish edition).",
+  "huella": "f6d02c7246f38383"
+}

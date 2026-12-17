@@ -1,0 +1,90 @@
+{
+  "id": "CAP-0134",
+  "definicion": "The context is everything the agent has in front of it while it works: your instructions, the files it has read, the output of the commands and the conversation. It holds a limited amount, and the fuller it is, the more each step costs and the easier it is for something to slip past.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "How it fills up without you noticing",
+      "parrafos": [
+        "It is rarely because of your messages. It fills up with a thousand-line log opened to look for one error, with files opened just in case and with detours that are no longer of interest. As the model processes all of that again at each step, the surplus is paid for many times.",
+        "Nor is the space shared out fairly. A short instruction from the beginning may be buried under a hundred pages of output. The agent does not disobey it on purpose; it has too many things in front of it."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "An afternoon on a campsite's application",
+      "parrafos": [
+        "A campsite asks the agent to find out why a booking comes out twice. By mid-afternoon, the agent is answering slowly and has forgotten that it was not to touch the rates. Looking at what is taking up the context explains why. Almost half is a server log of which only twelve lines were needed, and the project instructions are 4%."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "What was in the context",
+      "columnas": [
+        "Content",
+        "Share of the space",
+        "Was it needed"
+      ],
+      "filas": [
+        [
+          "Complete server log",
+          "46%",
+          "Only 12 lines"
+        ],
+        [
+          "Open files",
+          "31%",
+          "3 out of 19"
+        ],
+        [
+          "Conversation about another matter",
+          "15%",
+          "No"
+        ],
+        [
+          "Project instructions",
+          "4%",
+          "Yes"
+        ],
+        [
+          "The duplicate booking",
+          "4%",
+          "Yes"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "The second session",
+      "parrafos": [
+        "They note what has been discovered in the handover and open a new session. This time the agent searches for the booking number in the log, reads the twelve lines and opens three files. It finds the cause in a quarter of an hour: two clicks in a row on the booking button."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask it to search before opening",
+      "texto": "Use this prompt in the permanent instructions. The agent searches for what it needs, trims long outputs, saves them in a file and opens a new session at the end of each batch.",
+      "pieza": "P-020"
+    },
+    {
+      "titulo": "Divide the specification by area",
+      "texto": "If it is divided into folders, this prompt asks the agent to read the general part and the one for the area it is about to touch, and the whole of the requirement that changes. A summary will not do for that.",
+      "pieza": "P-058"
+    },
+    {
+      "titulo": "Load the rules only where they are needed",
+      "texto": "This other one separates the general rules from those that matter in only one folder, such as the ones for tests, so that they do not take up space in every session.",
+      "pieza": "P-111"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0165",
+    "CAP-0203",
+    "CAP-0249",
+    "CAP-0145"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2, 4, 9, 10, 12 and 15 and appendices A and B, pages 44, 120, 200, 212, 227, 240, 269, 280, 281, 306, 367, 376, 380 and 435 (Spanish edition).",
+  "huella": "a52a106b0f2ddf9e"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0086",
+  "definicion": "The agent's permissions are divided into three groups: what it can do without asking, what it has to ask about each time and what it can never do. They are written in a project file, so that they are decided calmly and not in the middle of the work.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "How to divide them",
+      "parrafos": [
+        "With everything forbidden, the agent asks a hundred times a day and you end up accepting without reading. With everything allowed, a mistake of yours or its own goes a long way. The criterion for dividing them is what it costs to undo each thing. Reading a file or running the tests leaves no trace. Installing a program can be reversed, though it takes work. Publishing or deleting data may be beyond repair.",
+        "In Claude Code these groups are called `allow`, `ask` and `deny`. The rules recognise specific commands, so they do not cover everything: a permitted script may do something inside that you would not have accepted if you had been asked."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Permissions in an auction application",
+      "parrafos": [
+        "An auction house works with an agent on its bidding application. It divides up the actions in half an hour, before the first session. This is the file, with the lines they discussed most highlighted:"
+      ],
+      "codigo": "{\n  \"permissions\": {\n    \"allow\": [\"Bash(npm test)\", \"Edit(src/**)\"],\n    \"ask\":   [\"Bash(npm install *)\", ==\"Edit(specs/**)\"==],\n    \"deny\":  [==\"Bash(git push *)\"==, \"Edit(tests/ratified/**)\"]\n  }\n}",
+      "despues": [
+        "Modifying the requirements has to be asked about, because it is sometimes needed and they always want to know. Pushing changes is forbidden outright: in that team a person does it after reading them. The rest of the day, the agent works without interrupting."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Protect what is approved and what cannot be undone",
+      "texto": "Use this prompt when preparing the project. Besides the blocks, it asks for a check before each commit, because a script can change a protected file without the permission noticing. List what always needs your yes.",
+      "pieza": "P-037"
+    },
+    {
+      "titulo": "Review what you accept without thinking",
+      "texto": "If you have been saying yes to the same thing for a week, see whether you can allow it always. If in some case it would do harm, keep the question or write a narrower rule."
+    },
+    {
+      "titulo": "Keep the file with the project",
+      "texto": "That way everyone shares it and changes to it are reviewed. Remember that each person may also have their own settings, which are not in that file."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0105",
+    "CAP-0210",
+    "CAP-0278",
+    "CAP-0152"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 4, 10, 12 and 19 and appendices A and C, pages 122, 244, 270, 349, 369, 467 and 469 (Spanish edition).",
+  "huella": "d40361ec2c3c87e7"
+}

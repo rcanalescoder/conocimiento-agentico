@@ -1,0 +1,50 @@
+{
+  "id": "CAP-0126",
+  "definicion": "Cuando un programa ya funciona y nadie escribió qué debía hacer, se puede sacar un borrador de especificación leyendo el código y las pruebas. Ese borrador cuenta lo que hace hoy. Una persona decide después qué parte era lo que se quería.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Lo que el código no puede decir",
+      "parrafos": [
+        "El código enseña que un descuento se aplica a partir de 12 unidades. No dice si alguien lo eligió, si fue un error al teclear o si era por las cajas de doce. Un borrador que lo presente como una regla convierte una casualidad en un acuerdo.",
+        "Por eso conviene separar tres cosas: lo que se ha comprobado ejecutándolo, lo que se deduce leyendo y lo que no se sabe. Las preguntas del tercer grupo son la parte más útil del trabajo, porque indican con quién hay que hablar."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Las rebajas de una zapatería",
+      "parrafos": [
+        "Una zapatería con una tienda en línea de 2016 quiere cambiar las rebajas y no tiene nada escrito. El agente lee el módulo y entrega un borrador en el que se ve qué grado de certeza tiene cada frase:"
+      ],
+      "codigo": "Candidatos, sin ratificar\n\nHECHO       En los 5 pedidos probados, la rebaja\n            se aplica al precio con IVA.\nDEDUCCIÓN   Los calcetines no se rebajan.\n            El código salta la categoría 14.\n==ANOMALÍA==    El 31 de enero se cobra sin rebaja.\n            El cartel de la web dice «hasta el 31».\nPREGUNTA    Por qué la categoría 14 está excluida.",
+      "despues": [
+        "La dueña aclara que los calcetines no se rebajan por contrato con el fabricante, y que lo del día 31 es un fallo que les costaba discusiones cada año. Lo primero pasa a ser requisito. Lo segundo se corrige, con su prueba."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Saca el borrador antes del primer cambio",
+      "texto": "Usa esta skill al llegar a un módulo sin requisitos. Clasifica cada comportamiento, deja escritas las preguntas y espera a que alguien que conozca el producto decida qué se acepta.",
+      "pieza": "S-extraer-especificacion"
+    },
+    {
+      "titulo": "Usa la petición para una primera mirada",
+      "texto": "Hace lo mismo de forma más ligera. Te sirve para saber qué hay dentro antes de decidir si merece la pena el trabajo completo.",
+      "pieza": "P-001"
+    },
+    {
+      "titulo": "Protege el comportamiento si vas a tocarlo",
+      "texto": "Esta otra skill guarda las salidas de hoy como pruebas. La especificación dice qué hace, y estas pruebas avisan si deja de hacerlo.",
+      "pieza": "S-caracterizar"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0124",
+    "CAP-0293",
+    "CAP-0131",
+    "CAP-0289"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2, 7, 9, 12, 13 y 16 y apéndices A, B y C, páginas 41, 42, 43, 44, 175, 203, 205, 278, 283, 326, 361, 385, 386, 424, 439, 447 y 451."
+}

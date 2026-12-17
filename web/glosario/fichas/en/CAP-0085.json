@@ -1,0 +1,77 @@
+{
+  "id": "CAP-0085",
+  "definicion": "A hook is a program of yours that Claude Code runs by itself at set moments: before editing a file, after editing it, when a session starts or when it ends. It is for what must always happen, without relying on the agent to remember.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Three parts and one caution",
+      "parrafos": [
+        "Each hook says when it runs, in which cases and what command it launches. The program receives the details of what is about to happen and can let it go ahead, give a warning or prevent it. Hooks are configured in a project file, so the whole team has the same ones.",
+        "It is worth knowing how far they reach. They work on each person's computer and can be turned off. A hook that watches edits does not see what is changed by a script launched from the terminal either. They warn early, and what really prevents a change from being merged is the repository gate, the check that every change has to pass."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Three hooks in a payroll application",
+      "parrafos": [
+        "An accountancy firm sets up three hooks in its payroll application. The first prevents the approved tests from being changed, the second runs the fast tests after each edit and the third gives a reminder at the end to note what was done. In the table they also note what each one does not see."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "The firm's hooks",
+      "columnas": [
+        "Moment",
+        "What it does",
+        "What it does not see"
+      ],
+      "filas": [
+        [
+          "Before editing",
+          "Prevents changes to tests already approved",
+          "A script that changes them from the terminal"
+        ],
+        [
+          "After editing",
+          "Runs the fast tests for the calculation",
+          "Changes made outside Claude Code"
+        ],
+        [
+          "At the end",
+          "Gives a reminder to note in the notebook what has been done",
+          "Whether what was noted is true"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "How they put them to work",
+      "parrafos": [
+        "They set them up one at a time. With each one they did the full test: one action on which it had to act and another on which it did not. The second did not work, because the test command had a different name in that project, and they found out there and then, not on the day it was needed."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Start with a single hook",
+      "texto": "Choose the action that would do most damage, which is usually modifying an approved test. The catalogue proposes a prompt, “Set up the hooks in the project”, which adapts them to your folders and leaves them ready for you to copy; it is awaiting review."
+    },
+    {
+      "titulo": "Prove that it acts and that it lets people work",
+      "texto": "A hook that never blocks does not protect, and one that blocks too much will end up turned off. Check both cases in a new session."
+    },
+    {
+      "titulo": "Repeat in the repository whatever is important",
+      "texto": "The same check, in continuous integration, applies to every computer and cannot be switched off from one of them."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0169",
+    "CAP-0087",
+    "CAP-0163",
+    "CAP-0291"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2 and 10, pages 36 and 239 (Spanish edition).",
+  "huella": "77d4e20cbc3a56c9"
+}

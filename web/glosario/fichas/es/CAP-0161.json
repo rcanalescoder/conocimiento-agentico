@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0161",
+  "definicion": "Cuando el agente pregunta algo y tú contestas, la respuesta se escribe en la especificación y no se queda en la conversación. Si se queda en el chat, la siguiente sesión puede volver a preguntarlo o, peor, decidirlo por su cuenta.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "La conversación se pierde",
+      "parrafos": [
+        "Al cerrar la sesión, lo hablado deja de estar a la vista. También ocurre dentro de una misma sesión larga, cuando la herramienta resume lo anterior para hacer sitio: puede quedar que se habló del plazo y perderse que eran diez días.",
+        "Cada respuesta tiene dos destinos. La decisión va al requisito, para que quien lo lea sepa qué está acordado. La pregunta y la respuesta completas van a la nota del cambio, para que se entienda de dónde salió. Con la primera se trabaja. La segunda se consulta cuando alguien se extraña."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El redondeo en una tienda de telas",
+      "parrafos": [
+        "Una tienda de telas vende por metros. El agente pregunta qué hacer cuando un cliente pide 1,23 metros, y la dueña contesta en el chat: «Siempre a la decena de arriba, que las tijeras no son un láser». El agente lo escribe en los dos sitios:"
+      ],
+      "codigo": "specs/venta/FR-017.md\n  CUANDO se pida una medida con centímetros sueltos,\n  EL SISTEMA DEBERÁ ==redondear a los 10 cm\n  siguientes== (1,23 m se cobra como 1,30 m).\n\nchanges/venta-metros/nota.md\n  P: qué hacer con 1,23 m\n  R: Pilar, 03/11. «Siempre a la decena de arriba,\n     que las tijeras no son un láser.»",
+      "despues": [
+        "En enero, otra sesión se ocupa de las devoluciones y encuentra la regla en el requisito. No pregunta nada. Cuando un cliente se queja, quien le atiende lee la nota y sabe explicarle el motivo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe esta costumbre en las instrucciones",
+      "texto": "Usa esta petición en el proyecto. El agente pregunta solo cuando la especificación no resuelve la duda y guarda cada respuesta como una decisión, con su copia en la nota del cambio.",
+      "pieza": "P-050"
+    },
+    {
+      "titulo": "Contesta como si lo fuera a leer otra persona",
+      "texto": "«Sí, como siempre» no se puede guardar. Una frase con el dato y el motivo ahorra la siguiente pregunta."
+    },
+    {
+      "titulo": "Repasa el chat antes de cerrarlo",
+      "texto": "Busca las decisiones que hayas tomado de pasada. Suelen ser dos o tres, y casi nunca se apuntan solas."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0002",
+    "CAP-0009",
+    "CAP-0092",
+    "CAP-0135"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 9 y 10 y apéndice A, páginas 211, 249 y 375."
+}

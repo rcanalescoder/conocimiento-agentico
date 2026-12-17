@@ -1,0 +1,88 @@
+{
+  "id": "CAP-0258",
+  "definicion": "Un método es portable cuando puedes seguir trabajando igual con otro modelo, otra herramienta u otro proveedor. Se consigue si lo importante está en ficheros del proyecto que cualquiera puede leer, y no en las funciones de un producto concreto.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué te ata sin que lo notes",
+      "parrafos": [
+        "Los requisitos en texto, las pruebas y las decisiones se leen igual en cualquier sitio. Lo que ata suele ser más pequeño: una instrucción que solo entiende una herramienta, un procedimiento guardado en la cuenta de alguien o una comprobación que solo existe como función de un programa de pago.",
+        "Ser portable no obliga a renunciar a lo propio de cada herramienta. Los hooks de Claude Code son útiles y en otra tendrán otra forma. Lo que hace falta es que la regla que vigilan esté escrita aparte, para poder montar lo equivalente en otro lado."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La mudanza de una empresa de jardines",
+      "parrafos": [
+        "Una empresa de mantenimiento de jardines quiere saber cuánto le costaría cambiar de herramienta. En lugar de suponerlo, repasa pieza por pieza qué se llevaría. Los requisitos y las pruebas se van sin tocar nada. El procedimiento de las facturas no, porque solo está en la cuenta personal de una persona."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Qué se puede llevar a otra herramienta",
+      "columnas": [
+        "Pieza",
+        "Dónde está",
+        "Se lleva"
+      ],
+      "filas": [
+        [
+          "Requisitos y casos",
+          "Ficheros de texto en el repositorio",
+          "Sí"
+        ],
+        [
+          "Pruebas y comprobaciones",
+          "Guiones del proyecto",
+          "Sí"
+        ],
+        [
+          "Instrucciones del agente",
+          "CLAUDE.md",
+          "Sí, con otro nombre"
+        ],
+        [
+          "Tres hooks",
+          "Configuración de Claude Code",
+          "La regla sí; hay que rehacer el disparo"
+        ],
+        [
+          "El procedimiento de las facturas",
+          "La cuenta personal de Iván",
+          "No: se copia al repositorio"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Lo que hicieron esa misma tarde",
+      "parrafos": [
+        "No cambiaron de herramienta. Copiaron el procedimiento de Iván, que era el único que podía usarlo y se iba de vacaciones esa semana. La pregunta por el cambio había descubierto un problema que ya tenían."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Repite un cambio con otro modelo",
+      "texto": "Usa esta skill antes de cambiar de entorno, y de vez en cuando para saber cuánto dependes del actual. Parte de un cambio cerrado, reconstruye el entorno solo con el repositorio y compara los resultados. Espera a que elijas el modelo.",
+      "pieza": "S-portabilidad"
+    },
+    {
+      "titulo": "Pide el mismo ensayo sin la skill",
+      "texto": "Esta petición contiene los pasos esenciales y vale para una primera prueba.",
+      "pieza": "P-099"
+    },
+    {
+      "titulo": "Escribe la regla antes que el automatismo",
+      "texto": "Primero el texto que dice qué no puede ocurrir, y después el hook o la función que lo vigila. El texto es lo que sobrevive al cambio."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0133",
+    "CAP-0157",
+    "CAP-0336",
+    "CAP-0218"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 15 y 21 y apéndices A y B, páginas 309, 311, 357, 382, 417, 420 y 442."
+}

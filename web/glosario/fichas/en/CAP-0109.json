@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0109",
+  "definicion": "Sensitive data is data that does harm if it is seen where it should not be: health data, identity documents, passwords or salaries. It is marked in the model, and then you check that the mark is respected on the screens, in the logs and in the test data.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Where it leaks out",
+      "parrafos": [
+        "The main screen is usually fine, because it is where everyone looks. Data leaks out at the sides: an error log that stores the complete form, a report exported with all its columns or a test file copied from the live database.",
+        "When the code comes from a generator, the risk multiplies. The generator treats all columns alike if nobody tells it which ones are delicate, and a piece of data marked on only one screen will appear in full on the other nine. That is why the mark is put in the model, once."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A physiotherapy centre's patient record",
+      "parrafos": [
+        "A physiotherapy centre marks in its model which fields are delicate and what can be done with each one. After adding a new field and regenerating, a check follows each mark through all the places where the data appears:"
+      ],
+      "codigo": "model: Patient\n  name         normal\n  national_id  sensitive: show only 3 digits\n  diagnosis    sensitive: never in logs\n\nCheck after regenerating\n  record screen    correct\n  CSV export       ==full national_id==\n  error log        ==contains “diagnosis”==\n  test data        correct: made up",
+      "despues": [
+        "Both faults were in generated files. The generator's template is corrected, and all the reports come out right at once. Fixing each one would have lasted until the next generation."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Mark the data where it is defined",
+      "texto": "In the model or, if there is none, in the project vocabulary, with what may be done with it. The catalogue proposes a skill, “sensitive-data”, which follows each marked item through the code, the logs and the tests; it is awaiting review."
+    },
+    {
+      "titulo": "Make up the test data",
+      "texto": "A copy of the real data ends up on somebody's computer or in the conversation with an agent. Made-up data that looks similar works just as well."
+    },
+    {
+      "titulo": "Search the logs for a known value",
+      "texto": "Create a fake patient with an unusual name, use the program for a while and search for that name in the logs. If it appears, you know where the leak is."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0101",
+    "CAP-0024",
+    "CAP-0106",
+    "CAP-0020"
+  ],
+  "fuentes": [],
+  "libro": "Appendix B, pages 432 and 441 (Spanish edition).",
+  "huella": "9d7e99c707aa64fa"
+}

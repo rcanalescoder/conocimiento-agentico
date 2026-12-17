@@ -1,0 +1,85 @@
+{
+  "id": "CAP-0195",
+  "definicion": "Un trabajo largo se divide en partes pequeñas, y de cada una se escribe qué se verá cuando esté hecha, qué requisitos cubre, qué ficheros toca y cómo se comprueba. El agente puede hacerlas seguidas y tú puedes revisar cualquiera de ellas.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué esos cuatro datos",
+      "parrafos": [
+        "El primero obliga a que la parte sirva para algo: si no se puede enseñar, está mal cortada. Los requisitos dicen para qué existe. Los ficheros avisan de si dos partes se van a estorbar. Y la comprobación evita discutir si está terminada.",
+        "Con el plan aprobado, el agente no necesita esperarte después de cada parte. Avanza, y deja en cada una algo que puedas probar cuando tengas un rato. Si la tercera está mal, se ha perdido una, y las anteriores siguen valiendo."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El carrito de un vivero",
+      "parrafos": [
+        "Un vivero quiere que los clientes reserven plantas y las recojan en la tienda. En lugar de pedirlo todo a la vez, el agente propone tres partes: guardar la reserva, avisar al vivero y hacer la pantalla con fotos. Cada una termina con algo que la dueña puede probar."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Las partes del encargo",
+      "columnas": [
+        "Parte",
+        "Qué se verá",
+        "Requisito",
+        "Ficheros",
+        "Cómo se comprueba"
+      ],
+      "filas": [
+        [
+          "1",
+          "Una reserva guardada, sin pantalla bonita",
+          "FR-061",
+          "src/reservas",
+          "5 casos"
+        ],
+        [
+          "2",
+          "El aviso al vivero cuando llega una",
+          "FR-062",
+          "src/avisos",
+          "2 casos y un correo real"
+        ],
+        [
+          "3",
+          "La pantalla con fotos y disponibilidad",
+          "FR-063",
+          "src/tienda",
+          "Capturas en móvil"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "El cambio de orden",
+      "parrafos": [
+        "El agente había puesto la pantalla en segundo lugar. La dueña prefirió el aviso, porque con una página sencilla ya podía empezar a recibir reservas, siempre que se enterase de ellas. A la semana tenía catorce, y la pantalla todavía no estaba hecha."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide la división antes de un trabajo largo",
+      "texto": "Usa esta petición cuando el encargo no quepa en una sesión corta. El agente propone las partes con sus cuatro datos y, aprobado el plan, las hace seguidas dejando algo que probar en cada una.",
+      "pieza": "P-024"
+    },
+    {
+      "titulo": "Revisa el orden además del contenido",
+      "texto": "La primera parte debería ser la que más dudas quite o la que antes sirva a alguien."
+    },
+    {
+      "titulo": "Da los mismos datos a un subagente",
+      "texto": "Si delegas una parte, añade lo que queda fuera y cuánto puede gastar. Sin esos límites, la ampliará por su cuenta."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0093",
+    "CAP-0143",
+    "CAP-0098",
+    "CAP-0156"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 4 y apéndice A, páginas 120 y 367."
+}

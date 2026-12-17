@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0027",
+  "definicion": "Un escenario de uso cuenta un caso concreto en tres pasos: cómo está todo al principio, qué hace alguien y qué tiene que pasar. Se escribe con las palabras Dado, Cuando y Entonces, de forma que lo entienda también quien no programa.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Para qué sirve escribirlo así",
+      "parrafos": [
+        "Lo que se pide pasa por varias manos, y cada una lo entiende un poco a su manera. Un escenario obliga a poner datos, y con datos es difícil que dos personas crean estar de acuerdo sin estarlo. La parte más útil suele ser la conversación que hace falta para poder rellenarlo.",
+        "Después, cada paso se puede conectar con código y el escenario se convierte en una prueba. Así, el texto que aprobó el negocio y lo que se comprueba en cada cambio son la misma cosa."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Devolver un libro con retraso",
+      "parrafos": [
+        "En la aplicación de una biblioteca escolar, la regla dice que quien devuelve tarde no puede sacar otro libro durante unos días. El bibliotecario y el agente escriben un escenario, y en el último paso se dan cuenta de que la regla no dice cuántos días son:"
+      ],
+      "codigo": "Escenario: devolución con tres días de retraso\n  Dado que Lucía tiene un libro\n    que vencía el 10 de marzo\n  Cuando lo devuelve el 13 de marzo\n  Entonces no puede sacar libros\n    ==hasta el 16 de marzo==",
+      "despues": [
+        "El bibliotecario decide que se penaliza un día por cada día de retraso. La fecha del escenario sale de esa decisión, que se añade también al requisito. Con «unos días», la prueba no se habría podido escribir."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide escenarios para cada regla",
+      "texto": "Usa esta petición cuando tengas las reglas escritas y quieras hablarlas con quien conoce el negocio. El agente propone los escenarios y apunta aparte las preguntas que la especificación no contesta. Esas preguntas son lo primero que conviene leer.",
+      "pieza": "P-028"
+    },
+    {
+      "titulo": "Cuenta lo que quiere la persona, no los botones",
+      "texto": "«Cuando pulsa el tercer botón» deja de valer en cuanto cambia la pantalla. «Cuando devuelve un libro» sigue siendo cierto."
+    },
+    {
+      "titulo": "Escribe un escenario por comportamiento",
+      "texto": "Si necesitas dos Cuando, probablemente haya dos escenarios. Al separarlos, un fallo señala directamente qué es lo que no funciona."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0052",
+    "CAP-0055",
+    "CAP-0229",
+    "CAP-0011"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 4 y 11, páginas 90, 91 y 258."
+}

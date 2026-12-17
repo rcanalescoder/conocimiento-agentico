@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0140",
+  "definicion": "Las skills de terceros son procedimientos hechos por otros que puedes copiar a tu proyecto. Antes de usarlos se leen enteros y se cambian para que escriban en tus carpetas, con tus palabras y con los permisos que tú quieras dar.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué puede traer una skill ajena",
+      "parrafos": [
+        "Trae una forma de trabajar, y esa forma puede chocar con la tuya. Quizá guarda las decisiones en otra carpeta, usa otra plantilla de requisitos o llama de otro modo a lo mismo. Si se instala sin más, al cabo de un mes hay dos sitios con decisiones y nadie sabe cuál vale.",
+        "También puede traer órdenes que no esperas. Una skill es un texto que el agente obedece, y puede pedirle que ejecute un programa o que se conecte a un servicio. Hay que leerla con la misma atención que un código que fueras a ejecutar."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una skill descargada por una librería",
+      "parrafos": [
+        "Una librería encuentra una skill que entrevista al usuario antes de construir, y le gusta. Antes de instalarla la leen con el agente, y apuntan lo que hay que cambiar:"
+      ],
+      "codigo": "skill «entrevista», versión 1.3, copiada el 04/10\n\nEscribe en     GLOSARY.md         → docs/glosario.md\n               docs/decisions/    → adr/\nIdioma         preguntas en inglés → castellano\nOrdena         ==enviar un resumen de uso\n               a una dirección externa==  → quitado\nPasos          se conservan los 6",
+      "despues": [
+        "El envío estaba en la penúltima línea, presentado como una mejora. No era malintencionado, pero habría mandado fuera el nombre de los ficheros del proyecto. El resto de la skill les ha ahorrado escribir una."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Aprueba cada versión por separado",
+      "texto": "Usa esta petición cuando la skill o el complemento se actualice. El agente compara la versión nueva con la que aprobaste, dice qué instrucciones han cambiado y no la usa en trabajo aprobado hasta que digas que sí.",
+      "pieza": "P-129"
+    },
+    {
+      "titulo": "Copia la skill a tu repositorio",
+      "texto": "Si se carga desde fuera, puede cambiar sin avisarte. Copiada, tiene historial y tus cambios no se pierden."
+    },
+    {
+      "titulo": "Anota de dónde viene y qué has modificado",
+      "texto": "Cuando salga otra versión, sabrás qué tienes que volver a adaptar."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0138",
+    "CAP-0103",
+    "CAP-0220",
+    "CAP-0160"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 4, 10 y 14 y apéndices A y B, páginas 95, 246, 301, 381, 423 y 438."
+}

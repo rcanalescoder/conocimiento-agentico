@@ -1,0 +1,83 @@
+{
+  "id": "CAP-0081",
+  "definicion": "Every important rule in the project has something that gives a warning when it is broken: a test, a code analyser or a person who reviews it. If nobody watches it, it is wishful thinking, and it is worth knowing that.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why an instruction is not enough",
+      "parrafos": [
+        "What you write in the instructions guides the agent but does not force it. It almost always complies and, in a long session or with many rules, one slips through. Nobody notices, because breaking a rule makes no noise.",
+        "A watchman turns the broken rule into something visible. To decide which one is needed, it helps to have a list with three facts per rule: which requirement it comes from, what checks it and what value it expects. The empty boxes are the work still to do."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The rules of a care home",
+      "parrafos": [
+        "A care home has an application for giving out medication. After a scare, the team lists the rules that have to survive any change. Two of them were watched by nobody, one being that a change of dose is signed by a doctor."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Rules that have to hold",
+      "columnas": [
+        "Rule",
+        "What watches it",
+        "Value it expects"
+      ],
+      "filas": [
+        [
+          "The same medicine is not given twice within 4 hours",
+          "Test FR-003",
+          "Rejection at 3 h 59 min"
+        ],
+        [
+          "Each dose carries the name of whoever gave it",
+          "Test FR-005",
+          "Error if the name is missing"
+        ],
+        [
+          "A change of dose is signed by a doctor",
+          "Nothing",
+          "Pending"
+        ],
+        [
+          "Allergies appear in red",
+          "Nothing: it is decided that a person will look at it",
+          "Review before release"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What they did with the gaps",
+      "parrafos": [
+        "For the doctor's signature, they wrote a test that same day. The colour of the allergies was left to a nurse who reviews each version, and her name is on the list. Both solutions are valid. What was not valid was assuming that somebody was taking care of it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "List what cannot be broken",
+      "texto": "Use this prompt when you already have approved rules and want to know which are protected. The agent says where each one comes from, which test watches it and what value it expects. It also points out the ones without a test, without inventing rules to fill the list.",
+      "pieza": "P-069"
+    },
+    {
+      "titulo": "Choose the cheapest watchman that works",
+      "texto": "An analyser is right for what can be seen in the text of the code. A test, for what can be seen when it runs. A person, for what calls for judgement."
+    },
+    {
+      "titulo": "Check that the watchman wakes up",
+      "texto": "Break the rule on purpose and see whether it warns you. A control that has never failed may be switched off."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0028",
+    "CAP-0164",
+    "CAP-0137",
+    "CAP-0116"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 2 and appendices B and C, pages 40, 432 and 482 (Spanish edition).",
+  "huella": "2ac8a1fcab0ae2c5"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0127",
+  "definicion": "An emergency switch lets you suspend a delicate operation by hand without turning off the rest of the program. What it stops, what the user is told and who can use it are decided calmly, so that nobody has to improvise during a problem.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What sets it apart from other protections",
+      "parrafos": [
+        "A circuit breaker trips by itself when a service fails. The switch is thrown by a person, because they have seen something a program does not recognise: a fraud under way, a wrong price, a piece of news. It is best if they do not share configuration, so that one does not turn off what the other turned on.",
+        "The scope is the most important decision. If the only thing you can do is turn off the entire application, nobody will dare to use it until it is too late. If it stops exactly what is needed, it gets used in time."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A supermarket's fake vouchers",
+      "parrafos": [
+        "One Saturday a supermarket discovers that somebody has been spreading a 50-euro voucher that can be used without limit. The voucher switch had been planned for months, and this is what happens when it is turned on:"
+      ],
+      "codigo": "SWITCH discount-vouchers: ==ON==\n  who: Javier Ortiz, on duty on Saturday\n  reason: voucher WELCOME50 used repeatedly\n  time: 16:42\n\nSuspended    applying any voucher\nWorking      buying, paying, returning\nThe customer sees “Vouchers are not available\n  right now. Your voucher is kept.”\n\nTurned off by: ==the same role, with a reason==",
+      "despues": [
+        "The shop goes on selling all afternoon. On Monday the fault is corrected and the vouchers are turned on again. The log tells how long it lasted and who decided it, and nobody has to piece it together from memory."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Prepare one for each critical operation",
+      "texto": "Use this prompt once you have listed the operations that cannot afford a problem. For each one, the agent proposes what it suspends, what it replies and who authorises it, in a separate document that you review before anything is built.",
+      "pieza": "P-012"
+    },
+    {
+      "titulo": "Try the switch without an emergency",
+      "texto": "Turn it on one Tuesday morning in the test environment. You will check that it works and that whoever is on duty knows where it is."
+    },
+    {
+      "titulo": "Set a time limit",
+      "texto": "Decide how long it can stay on without anyone reviewing it. A forgotten suspension is an outage too."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0117",
+    "CAP-0017",
+    "CAP-0088",
+    "CAP-0105"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 4 and appendix A, pages 102, 103 and 365 (Spanish edition).",
+  "huella": "6577be4d63f92929"
+}

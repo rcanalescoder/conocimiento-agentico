@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0201",
+  "definicion": "Consiste en anotar, al cerrar cada tarea, qué modelo y qué versión de la herramienta la hicieron, cuántos intentos hicieron falta y cuántos ayudantes se usaron. Con esos datos se puede explicar por qué un trabajo salió distinto a otro.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Para qué sirve saberlo",
+      "parrafos": [
+        "Las herramientas se actualizan solas y los modelos cambian. Un lunes, la misma petición que funcionaba empieza a dar peores resultados, y la primera reacción es culpar a la petición. Si está apuntado que el viernes se trabajaba con otra versión, la búsqueda empieza por el sitio correcto.",
+        "También ayuda a decidir. Después de veinte tareas apuntadas se ve cuáles necesitan siempre tres intentos. Suelen ser las que están mal especificadas o las que piden otro modelo, y sin datos cada uno tiene su propia impresión."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El misterio de los informes largos",
+      "parrafos": [
+        "Una clínica de fisioterapia genera informes con un agente. Desde hace unos días salen el doble de largos y nadie ha tocado la petición. En el relevo hay una pista:"
+      ],
+      "codigo": "12/03  informe de alta\n  herramienta 2.1.270 · modelo A\n  ayudantes 0 · intentos 1\n\n14/03  informe de alta\n  herramienta ==2.1.285== · modelo A\n  ayudantes 0 · intentos 1\n\n17/03  informe de alta\n  herramienta 2.1.285 · ==modelo B==\n  ayudantes 2 · intentos 3",
+      "despues": [
+        "El día 14 cambió la herramienta y los informes siguieron igual. El 17 cambió el modelo, porque alguien había elegido otro para una tarea distinta y se quedó puesto. Lo devuelven a su sitio, los informes recuperan su tamaño y escriben en la petición cuántas líneas quieren, para que no dependa de eso."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Anota el entorno al cerrar cada tarea",
+      "texto": "Usa esta petición en las instrucciones del proyecto. El agente apunta en el relevo la versión, el modelo, los subagentes y los intentos. Es una línea por tarea.",
+      "pieza": "P-095"
+    },
+    {
+      "titulo": "Saca los datos de la herramienta",
+      "texto": "Un agente puede equivocarse al decir qué modelo es. Cuando se pueda, pide que copie lo que devuelve una orden o lo que guarda el registro de la sesión."
+    },
+    {
+      "titulo": "Mira los datos una vez al mes",
+      "texto": "Sirven si alguien los lee. Busca las tareas con más intentos y pregúntate qué les falta."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0200",
+    "CAP-0202",
+    "CAP-0133",
+    "CAP-0155"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2 y 10 y apéndices A y B, páginas 39, 233, 236, 242, 379, 383, 420 y 426."
+}

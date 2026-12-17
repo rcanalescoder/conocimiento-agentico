@@ -1,0 +1,89 @@
+{
+  "id": "CAP-0134",
+  "definicion": "El contexto es todo lo que el agente tiene delante mientras trabaja: tus instrucciones, los ficheros que ha leído, las salidas de las órdenes y la conversación. Cabe una cantidad limitada, y cuanto más lleno está, más cuesta cada paso y más fácil es que se le escape algo.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cómo se llena sin darse cuenta",
+      "parrafos": [
+        "Rara vez es por tus mensajes. Se llena con un registro de mil líneas para buscar un error, con ficheros abiertos por si acaso y con vueltas que ya no interesan. Como el modelo vuelve a procesar todo eso en cada paso, lo que sobra se paga muchas veces.",
+        "El espacio tampoco se reparte con justicia. Una instrucción corta del principio puede quedar enterrada bajo cien páginas de salida. El agente no la desobedece a propósito; tiene demasiadas cosas delante."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una tarde en la aplicación de un camping",
+      "parrafos": [
+        "Un camping pide al agente que averigüe por qué una reserva sale duplicada. A media tarde, el agente responde con lentitud y ha olvidado que no debía tocar las tarifas. Al mirar qué ocupa el contexto, se entiende por qué. Casi la mitad es un registro del servidor del que solo hacían falta doce líneas, y las instrucciones del proyecto son un 4 %."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Qué había en el contexto",
+      "columnas": [
+        "Contenido",
+        "Parte del espacio",
+        "Hacía falta"
+      ],
+      "filas": [
+        [
+          "Registro completo del servidor",
+          "46 %",
+          "Solo 12 líneas"
+        ],
+        [
+          "Ficheros abiertos",
+          "31 %",
+          "3 de 19"
+        ],
+        [
+          "Conversación sobre otro asunto",
+          "15 %",
+          "No"
+        ],
+        [
+          "Instrucciones del proyecto",
+          "4 %",
+          "Sí"
+        ],
+        [
+          "La reserva duplicada",
+          "4 %",
+          "Sí"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "La segunda sesión",
+      "parrafos": [
+        "Apuntan en el relevo lo descubierto y abren una sesión nueva. Esta vez el agente busca el número de la reserva en el registro, lee las doce líneas y abre tres ficheros. Encuentra la causa en un cuarto de hora: dos pulsaciones seguidas en el botón de reservar."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide que busque antes de abrir",
+      "texto": "Usa esta petición en las instrucciones permanentes. El agente busca lo que necesita, recorta las salidas largas, las guarda en un fichero y abre una sesión nueva al terminar cada tanda.",
+      "pieza": "P-020"
+    },
+    {
+      "titulo": "Reparte la especificación por áreas",
+      "texto": "Si está dividida en carpetas, esta petición le pide leer la general y la del área que va a tocar, y entero el requisito que cambia. Un resumen no vale para eso.",
+      "pieza": "P-058"
+    },
+    {
+      "titulo": "Carga las reglas solo donde hacen falta",
+      "texto": "Esta otra separa las normas generales de las que solo importan en una carpeta, como las de las pruebas, para que no ocupen sitio en todas las sesiones.",
+      "pieza": "P-111"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0165",
+    "CAP-0203",
+    "CAP-0249",
+    "CAP-0145"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2, 4, 9, 10, 12 y 15 y apéndices A y B, páginas 44, 120, 200, 212, 227, 240, 269, 280, 281, 306, 367, 376, 380 y 435."
+}

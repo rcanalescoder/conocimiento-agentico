@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0077",
+  "definicion": "Cada vez que el agente modifica un fichero de código, se le da formato y se pasan las pruebas rápidas. El error aparece en el momento, cuando el agente todavía sabe qué acaba de tocar.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Lo que cambia al enterarse enseguida",
+      "parrafos": [
+        "Si las pruebas se pasan al final, el agente ha hecho quince cambios y tiene que averiguar cuál de ellos rompió algo. Mientras tanto ha seguido construyendo encima del error. Cuando el aviso llega tras cada edición, el primer sospechoso está claro.",
+        "Tienen que ser pruebas rápidas. Si cada edición cuesta tres minutos, el trabajo se hace insoportable y alguien acabará desactivándolas. Las lentas se dejan para antes de integrar."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El cálculo de un presupuesto de pintura",
+      "parrafos": [
+        "Una empresa de pintura calcula presupuestos por metros cuadrados. El agente está cambiando la forma de restar las ventanas y, justo después de guardar el fichero, ve esta salida. Han pasado cuatro segundos desde la edición:"
+      ],
+      "codigo": "editado: src/superficie.js\nformato: corregido\npruebas rápidas: 38 pasan, ==1 falla==\n\n✗ FR-006 una pared sin ventanas\n  esperado: 12 m²   obtenido: NaN",
+      "despues": [
+        "El fallo está en la línea que acaba de escribir, porque un momento antes pasaban las 39. El agente la corrige y sigue. Si lo hubiera descubierto al terminar, habría buscado también en el precio de la pintura y en el redondeo, que no tenían nada que ver."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide la comprobación tras cada edición",
+      "texto": "Pon esta petición en las instrucciones del proyecto. Además de formatear y probar, le pone un tamaño máximo a ficheros y funciones y le prohíbe desactivar una regla para que el resultado salga en verde.",
+      "pieza": "P-039"
+    },
+    {
+      "titulo": "Pásalo a un hook cuando el agente se olvide",
+      "texto": "Una instrucción depende de que el agente la recuerde; un hook se ejecuta siempre. El catálogo propone uno, «Comprobar después de editar», pendiente de revisión, que no ve lo que se cambia desde la terminal."
+    },
+    {
+      "titulo": "Elige bien las pruebas rápidas",
+      "texto": "Deberían terminar en pocos segundos y cubrir la parte que más se toca. El resto se ejecuta antes de integrar, sin excepciones."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0169",
+    "CAP-0074",
+    "CAP-0113",
+    "CAP-0241"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2, 4, 10 y 12 y apéndices A y C, páginas 36, 38, 122, 124, 247, 271, 273, 370 y 467."
+}

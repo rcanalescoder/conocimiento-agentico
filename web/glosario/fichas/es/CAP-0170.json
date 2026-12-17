@@ -1,0 +1,81 @@
+{
+  "id": "CAP-0170",
+  "definicion": "Un hook, el programa que se ejecuta solo mientras el agente trabaja, únicamente ve aquello para lo que se ha configurado. Si vigila las ediciones del agente, no se entera de lo que cambia un guion, una persona con otro programa o una sesión en otro ordenador. Por eso la regla se repite al integrar.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por dónde se escapa",
+      "parrafos": [
+        "El caso más habitual es el guion. El hook impide editar un fichero, y el agente lanza una orden que lo modifica por dentro. No suele ser una trampa: quizá esa orden actualiza cien ficheros y uno de ellos era el protegido.",
+        "Otro caso es que el hook no se ejecute. El programa tiene un error, cambia de sitio o alguien lo desactiva para una prueba y no lo vuelve a activar. Desde fuera, un hook apagado y otro que no encuentra nada que decir se ven igual."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Cuatro caminos hasta el mismo fichero",
+      "parrafos": [
+        "Un club de tenis protege con un hook el fichero de las cuotas aprobadas. Para saber hasta dónde llega, el equipo intenta cambiarlo de cuatro formas distintas. El hook solo detiene la edición directa del agente. Las otras tres las detiene la comparación que se hace al integrar."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "La prueba del club de tenis",
+      "columnas": [
+        "Cómo se intenta",
+        "Hook",
+        "Comparación al integrar"
+      ],
+      "filas": [
+        [
+          "El agente edita el fichero",
+          "Lo impide",
+          "No hace falta"
+        ],
+        [
+          "El agente lanza un guion que lo cambia",
+          "No lo ve",
+          "Lo detiene"
+        ],
+        [
+          "Una persona lo cambia con otro editor",
+          "No lo ve",
+          "Lo detiene"
+        ],
+        [
+          "El programa del hook tiene un error",
+          "Deja pasar",
+          "Lo detiene"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Lo que cambiaron",
+      "parrafos": [
+        "Cambiaron el último caso para que el programa bloquee cuando encuentra un error que puede detectar, en lugar de dejar pasar. Los otros dos no tienen arreglo en el ordenador de cada uno. Para eso ya estaba la comparación con la rama principal."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Intenta saltarte tu propio hook",
+      "texto": "Haz la misma prueba del ejemplo con lo que más te importe. En diez minutos sabrás qué protege y qué no."
+    },
+    {
+      "titulo": "Repite la regla sobre el commit",
+      "texto": "En la integración continua da igual cómo se haya cambiado el fichero, porque se mira el resultado. Es el sitio donde la regla tiene que estar siempre."
+    },
+    {
+      "titulo": "Decide qué ocurre cuando el hook falla",
+      "texto": "También en los que vigilan el final del trabajo. El catálogo propone uno que no deja terminar con tareas abiertas, «No terminar con pendientes», pendiente de revisión, y conviene saber de antemano qué hará si no puede leer la lista."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0168",
+    "CAP-0169",
+    "CAP-0116",
+    "CAP-0122"
+  ],
+  "fuentes": [],
+  "libro": "Apéndice C, página 467."
+}

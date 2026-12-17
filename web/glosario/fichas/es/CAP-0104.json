@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0104",
+  "definicion": "El inventario de componentes es la lista completa de lo que lleva dentro tu programa: cada biblioteca, con su versión, su licencia y quién la publica, incluidas las que llegan a través de otras. Se conoce por sus siglas en inglés, SBOM.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Para qué sirve una lista así",
+      "parrafos": [
+        "Instalas una biblioteca y, sin verlo, llegan otras veinte que ella necesita. Un agente añade dependencias con mucha facilidad, así que la lista crece sin que nadie lo decida. El día que se anuncia un fallo grave en una de ellas, hay que contestar enseguida si tú la usas.",
+        "Con el inventario se busca el nombre y se sabe en un minuto. La lista la genera una herramienta a partir del fichero de versiones, en un formato común como SPDX o CycloneDX, y conviene hacerlo en cada construcción, para que corresponda a lo que se ha entregado y no a lo que había hace un mes."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El aviso de un viernes por la tarde",
+      "parrafos": [
+        "Se publica un fallo grave en una biblioteca que descomprime ficheros. Una empresa de mensajería no la ha instalado nunca y, según el equipo, no le afecta. La búsqueda en el inventario de la última versión entregada dice otra cosa:"
+      ],
+      "codigo": "buscar «descomprime» en sbom-*.json\n\n  ==descomprime 3.1.2==   licencia MIT\n  llega a través de:\n    informes 5.0.0 → hoja-de-calculo 2.2.0 → descomprime\n\n  versiones de la aplicación que la incluyen:\n    2.12.0, 2.13.0, 2.14.0",
+      "despues": [
+        "La usaba el módulo que exporta informes, tres niveles más abajo. En media hora saben qué versiones están afectadas y a qué clientes hay que avisar. Sin la lista, habrían contestado que no y se habrían ido a casa."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Genera el inventario en cada construcción",
+      "texto": "Usa esta petición para saber si tu integración continua ya lo hace y qué faltaría. El agente propone los pasos, compara la lista con los fallos conocidos y las licencias permitidas, y deja en tus manos qué riesgo se acepta.",
+      "pieza": "P-044"
+    },
+    {
+      "titulo": "Vigila también el inventario de pruebas",
+      "texto": "Esta petición se ocupa de otra lista, la de las pruebas que protegen los acuerdos. Falla si una de ellas cambia sin justificación y sin aprobación.",
+      "pieza": "P-074"
+    },
+    {
+      "titulo": "Guarda el inventario junto a cada versión entregada",
+      "texto": "Los clientes no siempre usan la última. Cuando aparezca un fallo, necesitarás saber qué llevaba la que tienen ellos."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0102",
+    "CAP-0107",
+    "CAP-0110",
+    "CAP-0114"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 6, 8 y 9 y apéndices A, B y C, páginas 159, 160, 162, 165, 190, 199, 371, 373, 413, 439 y 477."
+}

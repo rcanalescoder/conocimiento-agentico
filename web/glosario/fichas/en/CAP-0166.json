@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0166",
+  "definicion": "It is a program that Claude Code launches by itself when a session is opened, when it is resumed and after a long conversation has been summarised. These programs are called hooks. It is used so that the agent starts out knowing the project rules and where the work was left, without anyone telling it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What is worth loading at the start",
+      "parrafos": [
+        "What the hook's program writes becomes part of what the agent has in front of it. It is an opportunity and also an expense, because it is paid for in every session. Two well-chosen pages help. Dumping the entire documentation makes what matters get lost.",
+        "Three things are usually enough: the rules that cannot be broken, the handover from the last session and the state of Git. This last one avoids a frequent misunderstanding, which is believing that something was saved when it had been left half done."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Mondays on a choirs' application",
+      "parrafos": [
+        "A federation of choirs works on its application two afternoons a week. Before, the first fifteen minutes went on remembering where they were. Now, on opening the session, the agent has already received this:"
+      ],
+      "codigo": "== Rules ==\n  No data about minors is published.\n  Irene approves every new rule.\n\n== Thursday's handover ==\n  Done: choir registration (FR-022)\n  Half done: rehearsal notices, 2 cases missing\n  ==Waiting for Irene: whether parents are notified==\n\n== Git ==\n  branch notices, 1 uncommitted file",
+      "despues": [
+        "The first thing the agent says is that Irene has not replied and that, in the meantime, it can finish the two cases that do not depend on her. Nobody has had to explain anything to it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Start by loading the handover",
+      "texto": "It is what saves most time. The catalogue proposes one, “Load the constitution and the handover at start”, awaiting review. Until then, a line in the instructions asking for the handover to be read does almost the same."
+    },
+    {
+      "titulo": "Measure how much space it takes",
+      "texto": "If the text goes over a couple of pages, summarise or link. The agent can open the rest when it needs it."
+    },
+    {
+      "titulo": "Have it warn you if something is missing",
+      "texto": "When the handover does not exist or is a month old, the program should say so. Silence is taken to mean that everything is in order."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0185",
+    "CAP-0184",
+    "CAP-0085",
+    "CAP-0153"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 2 and appendices A and C, pages 36, 367 and 464 (Spanish edition).",
+  "huella": "911896f62c5dd4ec"
+}

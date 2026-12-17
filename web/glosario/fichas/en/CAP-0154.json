@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0154",
+  "definicion": "An agent can receive instructions from more places than the project file: from parent folders, from your personal configuration or from the company. It is worth knowing which ones it is reading, because they may contradict each other or come from another job.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "How they arrive without you seeing them",
+      "parrafos": [
+        "Claude Code looks for `CLAUDE.md` files in the folder you are working in and in the ones that contain it, as well as your personal one. This is useful, because a common rule is written only once. It also means that a file forgotten in the folder holding all your projects has its say in every one of them.",
+        "The symptom is usually odd. The agent replies in another language, uses a tool you have not mentioned or insists on a habit nobody remembers asking for. If the project file does not say so, you have to look further up."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The agent that wrote in English",
+      "parrafos": [
+        "In an application for an educational farm in Spain, the agent writes its commit messages in English, although the project asks for Spanish. Before repeating the order for the third time, they ask it for the list of everything it is reading:"
+      ],
+      "codigo": "~/.claude/CLAUDE.md\n   your writing preferences\n~/projects/CLAUDE.md\n   ==“Commit messages in English”==\n   not from this project: from a 2025 client\n~/projects/farm/CLAUDE.md\n   “Everything in Spanish”\n\nThe second and the third clash.",
+      "despues": [
+        "The file had been left in the common folder after an old job. They move it to that client's project, and the problem disappears on the farm and in two other projects where nobody had made the connection."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the list of instructions being loaded",
+      "texto": "Use this prompt when the agent does something you cannot explain, and also when starting on a new computer. It lists the files, says what each one asks for and points out the ones that clash, without modifying anything.",
+      "pieza": "P-082"
+    },
+    {
+      "titulo": "Check that an excluded file is not read",
+      "texto": "This prompt runs a test with a harmless instruction in a separate copy. It is useful when you have excluded a file and need to be sure that it no longer has any influence.",
+      "pieza": "P-083"
+    },
+    {
+      "titulo": "Look for what backs each instruction",
+      "texto": "This other one goes over the project file and points out whatever is not supported by a requirement, a decision or a test, so that what matters is kept where it belongs.",
+      "pieza": "P-098"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0137",
+    "CAP-0165",
+    "CAP-0253",
+    "CAP-0075"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 10 and 15 and appendices A and B, pages 226, 234, 311, 377, 382, 417 and 421 (Spanish edition).",
+  "huella": "c9c7e0117e9d7bf3"
+}

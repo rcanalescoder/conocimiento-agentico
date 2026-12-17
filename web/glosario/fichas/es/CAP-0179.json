@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0179",
+  "definicion": "Para saber si un relevo sirve, se abre una sesión nueva que solo pueda leer ese fichero, lo que diga Git y el resultado de las pruebas. Si dice correctamente qué se estaba haciendo y cuál es el siguiente paso, el relevo está bien.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Quien lo escribe no puede juzgarlo",
+      "parrafos": [
+        "Al terminar el día todo parece claro. Escribes «seguir con lo de los recibos» y sabes perfectamente a qué te refieres. El martes, otra persona u otra sesión no lo sabe, y tú quizá tampoco.",
+        "La prueba imita esa situación. Se quita la ayuda de la conversación y se mira qué queda. Los huecos salen solos: falta el motivo de una decisión, no se dice que una prueba fallaba a propósito o se da por guardado un fichero que no lo está."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El relevo de una aplicación de camiones",
+      "parrafos": [
+        "Una empresa de camiones lleva dos semanas cambiando sus hojas de ruta. Antes de un puente largo, abren una sesión nueva y le piden que cuente dónde están, leyendo solo esas tres cosas:"
+      ],
+      "codigo": "Tarea activa: horas de descanso (FR-044)     bien\nÚltimo acuerdo: 45 minutos cada 4 horas y media  bien\nSiguiente paso: terminar el caso nocturno     bien\n\nNo he podido saber\n  ==por qué hay una prueba desactivada==\n  ==si «esperar a Ramón» sigue vigente==\n\nGit: 2 ficheros sin commit que el relevo\n  no menciona",
+      "despues": [
+        "Tardan cinco minutos en completar el relevo, porque todavía se acuerdan. Ramón había contestado esa mañana. Después del puente, cualquiera de las tres dudas habría costado media jornada."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Haz la prueba antes de una pausa larga",
+      "texto": "Vacaciones, un cambio de persona o un proyecto que se aparca. Para el día a día basta con hacerla una vez al mes."
+    },
+    {
+      "titulo": "Pide que diga lo que no sabe",
+      "texto": "La lista de huecos es más útil que el resumen. Si la sesión nueva lo contesta todo con seguridad, comprueba un par de datos."
+    },
+    {
+      "titulo": "Anota solo lo que cambia deprisa",
+      "texto": "La rama, el último commit y los ficheros sin guardar en Git se pueden apuntar con un programa. El catálogo propone un hook para ello, «Anotar el relevo al cerrar», pendiente de revisión. El motivo de las decisiones tiene que escribirlo quien las tomó."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0185",
+    "CAP-0135",
+    "CAP-0181",
+    "CAP-0166"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10 y apéndices A y C, páginas 221, 377 y 476."
+}

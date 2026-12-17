@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0105",
+  "definicion": "Some actions cannot be reversed or cost a lot to undo: deleting data, publishing, installing programs or spending money. The agent stops before each one, explains what is going to happen and waits for a yes.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why it happens with good intentions",
+      "parrafos": [
+        "When an agent deletes something that was needed, it was normally trying to help. It finds a folder that looks old, some test data that gets in the way or a file that prevents it from finishing, and removes it. From its point of view, it has tidied up.",
+        "The question is useful if it gives information. When it only asks for permission to continue, people answer yes out of habit. A good question says what is going to be deleted, how much there is, whether there is a copy and what would happen if it were not deleted."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Cleaning up a database",
+      "parrafos": [
+        "The agent of a mountain route application finds thousands of routes with no name and thinks they are left over from testing. Before deleting them, it asks, with the facts in view:"
+      ],
+      "codigo": "I am going to delete from the LIVE database:\n  4,312 routes with no name\n  created between 2021 and today, ==the latest, 2 hours ago==\n\nBackup: last night's, 03:00\nIf they are not deleted: the list takes 4 seconds longer\n\nI have deleted nothing. I am waiting for your answer.",
+      "despues": [
+        "The person in charge notices the latest one, from two hours before. They are the routes people record while walking and have not named yet. The solution was not to delete them, but to stop showing them in the list."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write down what always needs your permission",
+      "texto": "Use this prompt in the project instructions. It lists the actions that are never carried out without an express yes, such as publishing, deleting data, installing or spending, and adds a check for what a script could change without being noticed.",
+      "pieza": "P-037"
+    },
+    {
+      "titulo": "Work with a copy of the data",
+      "texto": "The agent does not need the live database for almost anything. If it cannot reach it, no question is worth more than that."
+    },
+    {
+      "titulo": "Check that you know how to recover",
+      "texto": "A backup that has never been restored is a hope. Do the rehearsal before you need it."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0086",
+    "CAP-0088",
+    "CAP-0117",
+    "CAP-0015"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2, 6, 10 and 19 and appendices B and C, pages 40, 148, 222, 243, 348, 423, 441, 442, 464 and 465 (Spanish edition).",
+  "huella": "63532c3414173396"
+}

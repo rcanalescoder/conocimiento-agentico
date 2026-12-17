@@ -1,0 +1,56 @@
+{
+  "id": "CAP-0093",
+  "definicion": "Before touching the code, the agent writes in a file what it is going to do, which files it will touch and in what order. At the end, what was done is compared with that plan, and anything that was not foreseen has to be explained.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it is for once it has been approved",
+      "parrafos": [
+        "A plan that stays in the conversation helps you think and then disappears. Saved with the change, it is useful three times over: to correct the idea while that is still cheap, so that another session can pick up where the last one left off, and to check at the end whether what was said has been done.",
+        "The final comparison is the part most often forgotten. Agents tend to fix things along the way. Sometimes they are right, but a touched file that the plan does not name is a change nobody has thought of reviewing."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A cinema chain's points",
+      "parrafos": [
+        "A cinema chain wants to give points for each ticket. The agent proposes a plan, which is approved and saved. When it finishes, a comparison with the changed files reveals one that was not there:"
+      ],
+      "codigo": "changes/points/plan.md\n  1. src/points.js     work out the points (new)\n  2. src/purchase.js   add them on payment\n  3. tests/points.js   cases for FR-030\n\nFiles changed\n  src/points.js     planned\n  src/purchase.js   planned\n  tests/points.js   planned\n  ==src/refund.js     NOT PLANNED==",
+      "despues": [
+        "The agent explains that if somebody returned a ticket, the points had to be taken away. It is right, and it is also a rule nobody had written. It is added to the plan and the requirements, with its case, before merging."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Save the plan and compare it at the end",
+      "texto": "Use this prompt for any change that touches more than a couple of files. It leaves the plan in the change folder and requires anything touched outside it to be declared.",
+      "pieza": "P-054"
+    },
+    {
+      "titulo": "Prepare the proposal before planning",
+      "texto": "This skill creates the change folder with its reason, its scope and what it modifies in the specification, without touching what is approved.",
+      "pieza": "S-proponer-cambio"
+    },
+    {
+      "titulo": "First look at what is there",
+      "texto": "This prompt asks the agent to read and tell you the options without creating any file. It works well when you do not yet know what you want.",
+      "pieza": "P-115"
+    },
+    {
+      "titulo": "Compare the plan with the project rules",
+      "texto": "If you have a constitution, the agent goes over each rule and justifies any it needs to break before you approve. When the change is finished and approved, the skill “incorporate-change” prepares its move into the specification.",
+      "pieza": "P-102"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0099",
+    "CAP-0090",
+    "CAP-0254",
+    "CAP-0091"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 5, 9 and 11 and appendices A and C, pages 134, 207, 211, 259, 260, 375, 379, 380, 412, 452 and 456 (Spanish edition).",
+  "huella": "dd8afc9e7564e9a3"
+}

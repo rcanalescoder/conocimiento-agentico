@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0106",
+  "definicion": "Security checks are part of every task, even if the request does not mention them. Nobody expressly asks for a screen not to show other people's data, because everyone assumes that it will not.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What is taken for granted and left unsaid",
+      "parrafos": [
+        "When you ask for an invoice search, you describe what you want to find. You do not say that a customer must not see another's invoices by changing a number in the address. An agent builds what was described, checks it and delivers something that works with all the cases in the request.",
+        "In an experiment by Marri, from 2026, the same banking application was built with a list of security principles and without one. With the list, the weaknesses found went down from 11 to 3. The first code in the project is what deserves most care, because the agent will take it as a model for the rest."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A test laboratory's search",
+      "parrafos": [
+        "A laboratory asks for patients to be able to download their results. Nobody mentions security. As the project checks it in every task, the analysis runs just the same and stops the change:"
+      ],
+      "codigo": "Tests for FR-017: 9 pass\n\nSecurity analysis\n  ✗ src/downloads.js, line 22\n    ==The report number comes from the address\n    and nobody checks whose it is.==\n  ✗ src/search.js, line 40\n    The query joins in text typed by the user.\n\nThe change is not merged.",
+      "despues": [
+        "The nine tests were correct and none of them asked what happens if somebody requests another person's report. Both lines are corrected, and the case is added as a test: a patient who is logged in requests someone else's report and receives a “not found”."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Have the analysis run every time",
+      "texto": "Use this prompt in the project instructions. Every task includes the code analysis and the review of the libraries, and a failure is treated like a broken test. It also asks for more care in the first modules, which are the ones copied later.",
+      "pieza": "P-052"
+    },
+    {
+      "titulo": "Try it with an account that should not be able to",
+      "texto": "For each screen with people's data, try to see it as another user and without logging in. These are two short tests that are hardly ever written."
+    },
+    {
+      "titulo": "Go over the risks of each delicate change",
+      "texto": "The catalogue proposes a skill, “security”, which goes through a well-known list of risks and turns the ones that apply into requirements with their test. It is awaiting review."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0108",
+    "CAP-0022",
+    "CAP-0103",
+    "CAP-0101"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 6 and 9 and appendices A and C, pages 162, 196, 197, 199, 209, 211, 375, 394 and 480 (Spanish edition).",
+  "huella": "6eb9989a93f3a83c"
+}

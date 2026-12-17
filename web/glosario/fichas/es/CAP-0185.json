@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0185",
+  "definicion": "El relevo es un fichero corto del proyecto que dice en qué punto está el trabajo: qué cambio está abierto, qué tarea toca, qué se ha decidido, qué espera respuesta y cuál es el siguiente paso. Lo lee quien continúa, sea una persona o una sesión nueva.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué tiene que llevar",
+      "parrafos": [
+        "Casi todos los relevos cuentan bien lo que se ha hecho y casi ninguno lo que más falta hace: el último punto en el que todo funcionaba, lo que se ha intentado sin éxito y lo que está esperando a alguien. Con esos tres datos se evita repetir un camino que ya se sabe que no lleva a ningún sitio.",
+        "Se escribe al terminar cada tarea y al tomar cada decisión. Dejarlo para el final de la sesión supone que la sesión va a terminar bien, y a veces se corta la luz o se acaba la cuota."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El relevo de una aplicación de apicultores",
+      "parrafos": [
+        "Una cooperativa de apicultores lleva en su aplicación el control de las colmenas. El agente actualiza el relevo después de cada tarea, y el del martes queda así:"
+      ],
+      "codigo": "# Relevo · martes, 17:20\n\nCambio abierto: alerta de temperatura (FR-037)\nHecho: lectura del sensor, 6 pruebas\nAhora: aviso al móvil, sin terminar\nÚltimo commit en verde: 5b20e7a\n\nEspera respuesta\n  Rosa: si se avisa también de noche\nTrampa conocida\n  ==El sensor 4 da 0 grados cuando pierde la señal.==\n  No es frío.\nSiguiente paso: prueba del aviso con el sensor 2",
+      "despues": [
+        "El miércoles trabaja otra persona. Ve que el sensor 4 marca cero y no pierde la mañana investigando una helada en pleno julio. A los diez minutos está haciendo la prueba del aviso."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide que se actualice en cada tarea",
+      "texto": "Escríbelo en las instrucciones del proyecto, con la lista de apartados que quieres. Si lo dejas a criterio del agente, cada relevo tendrá una forma distinta y será más difícil encontrar lo que buscas."
+    },
+    {
+      "titulo": "Guárdalo con el cambio",
+      "texto": "En el mismo commit que el código, para que los dos cuenten lo mismo. Un relevo que habla de un código que nadie encuentra confunde más que ayuda."
+    },
+    {
+      "titulo": "Automatiza los datos que no necesitan explicación",
+      "texto": "La rama, el último commit y los ficheros sin guardar en Git. El catálogo propone tres hooks que los apuntan al compactar y al cerrar, y los cargan al abrir, los tres pendientes de revisión."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0135",
+    "CAP-0179",
+    "CAP-0092",
+    "CAP-0166"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 10, 17 y 19 y apéndices A y C, páginas 221, 234, 330, 348, 377, 446, 472, 473 y 476."
+}

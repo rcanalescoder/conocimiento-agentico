@@ -1,0 +1,76 @@
+{
+  "id": "CAP-0085",
+  "definicion": "Un hook es un programa tuyo que Claude Code ejecuta solo en momentos determinados: antes de editar un fichero, después de editarlo, al empezar una sesión o al terminar. Sirve para lo que tiene que ocurrir siempre, sin confiar en que el agente se acuerde.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Tres piezas y un aviso",
+      "parrafos": [
+        "Cada hook dice cuándo se ejecuta, en qué casos y qué orden lanza. El programa recibe los datos de lo que va a pasar y puede dejarlo seguir, avisar o impedirlo. Se configuran en un fichero del proyecto, de modo que todo el equipo tiene los mismos.",
+        "Conviene saber hasta dónde llegan. Funcionan en el ordenador de cada persona y se pueden desactivar. Un hook que vigila las ediciones tampoco ve lo que cambia un guion lanzado desde la terminal. Avisan pronto, y lo que de verdad impide integrar un cambio es la verja del repositorio, la comprobación que todo cambio tiene que pasar."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Tres hooks en una aplicación de nóminas",
+      "parrafos": [
+        "Una asesoría pone tres hooks en su aplicación de nóminas. El primero impide cambiar las pruebas aprobadas, el segundo pasa las pruebas rápidas después de cada edición y el tercero recuerda apuntar lo hecho al terminar. En la tabla anotan también lo que cada uno no ve."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Los hooks de la asesoría",
+      "columnas": [
+        "Momento",
+        "Qué hace",
+        "Qué no ve"
+      ],
+      "filas": [
+        [
+          "Antes de editar",
+          "Impide cambiar las pruebas ya aprobadas",
+          "Un guion que las cambie desde la terminal"
+        ],
+        [
+          "Después de editar",
+          "Pasa las pruebas rápidas del cálculo",
+          "Los cambios hechos fuera de Claude Code"
+        ],
+        [
+          "Al terminar",
+          "Recuerda apuntar en el cuaderno lo que se ha hecho",
+          "Si lo apuntado es verdad"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Cómo los pusieron en marcha",
+      "parrafos": [
+        "Los colocaron de uno en uno. Con cada uno hicieron la prueba completa: una acción en la que tenía que actuar y otra en la que no. El segundo no funcionaba, porque la orden de las pruebas tenía otro nombre en ese proyecto, y lo descubrieron en ese momento y no el día que hacía falta."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Empieza por un solo hook",
+      "texto": "Elige la acción que más daño haría, que suele ser modificar una prueba aprobada. El catálogo propone una petición, «Colocar los hooks en el proyecto», que los adapta a tus carpetas y te los deja preparados para que los copies tú; está pendiente de revisión."
+    },
+    {
+      "titulo": "Demuestra que actúa y que deja trabajar",
+      "texto": "Un hook que nunca bloquea no protege, y otro que bloquea de más acabará desactivado. Comprueba los dos casos en una sesión nueva."
+    },
+    {
+      "titulo": "Repite en el repositorio lo que sea importante",
+      "texto": "La misma comprobación, en la integración continua, vale para todos los ordenadores y no se puede apagar desde uno de ellos."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0169",
+    "CAP-0087",
+    "CAP-0163",
+    "CAP-0291"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2 y 10, páginas 36 y 239."
+}

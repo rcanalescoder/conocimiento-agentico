@@ -1,0 +1,82 @@
+{
+  "id": "CAP-0044",
+  "definicion": "Cada cualidad que le pidas al programa necesita tres datos: cómo se mide, qué límite tiene que cumplir y qué comprobación o persona responde de ella. Si falta el último, nadie se enterará cuando deje de cumplirse.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "De una buena intención a un compromiso",
+      "parrafos": [
+        "Que una web sea accesible o que un informe tarde poco son cosas que todos apoyan y que se pierden sin que nadie lo decida. Cada cambio empeora un poco el tiempo de respuesta y ninguno parece grave. Al cabo de un año, el informe tarda cuarenta segundos.",
+        "Con un responsable, el primer cambio que se pasa del límite hace sonar una alarma. Si la cualidad se puede medir, responde una prueba. Si depende de una opinión, responde una persona con nombre y con una fecha en la que vuelve a mirarlo."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Lo que promete la web de un aeropuerto",
+      "parrafos": [
+        "Un aeropuerto pequeño repasa las cualidades que anuncia en su web de salidas. Al rellenar la última columna aparecen dos promesas que nadie estaba vigilando. Una es que los retrasos se publican antes de un minuto, y cuando se mide resulta que tardan cuatro."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Las cualidades y quién responde",
+      "columnas": [
+        "Cualidad",
+        "Medida y límite",
+        "Quién responde"
+      ],
+      "filas": [
+        [
+          "Rapidez",
+          "La lista de vuelos se ve en menos de 3 segundos con 4G",
+          "Una prueba en cada cambio"
+        ],
+        [
+          "Puntualidad del dato",
+          "El retraso se publica antes de 60 segundos",
+          "Nadie, hasta ahora"
+        ],
+        [
+          "Accesibilidad",
+          "Se puede consultar con un lector de pantalla",
+          "Una prueba automática y una persona ciega, dos veces al año"
+        ],
+        [
+          "Claridad",
+          "Se entiende sin saber español ni inglés",
+          "Nadie, hasta ahora"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué cambió",
+      "parrafos": [
+        "La puntualidad se empezó a medir y resultó que los retrasos tardaban cuatro minutos en aparecer. Que un aviso esté claro no lo puede decidir un programa, así que pasó a ser tarea de la responsable de atención al viajero, que la revisa cada trimestre con un grupo de pasajeros."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Repasa las cualidades con su vigilancia",
+      "texto": "Usa esta skill cuando los requisitos de lo que hace el programa ya estén escritos. Recorre las características de calidad, pregunta por las que nadie ha pensado y deja cada una con su medida, su límite y su prueba. Tú decides cuáles importan.",
+      "pieza": "S-calidad"
+    },
+    {
+      "titulo": "Anota el equipo en el que se mide",
+      "texto": "Tres segundos en tu portátil no son tres segundos en el móvil de un viajero. El límite solo significa algo si dice con qué aparato, conexión y datos."
+    },
+    {
+      "titulo": "Pon fecha a lo que revisa una persona",
+      "texto": "Una revisión sin fecha acaba por no hacerse. Apunta quién la hace, cada cuánto y cuándo fue la última."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0004",
+    "CAP-0129",
+    "CAP-0081",
+    "CAP-0116"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 3 y apéndices A y B, páginas 65, 392 y 434."
+}

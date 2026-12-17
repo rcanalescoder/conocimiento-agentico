@@ -1,0 +1,81 @@
+{
+  "id": "CAP-0144",
+  "definicion": "Son dos maneras de trabajar en Kiro, la herramienta de AWS. En Autopilot, el agente modifica ficheros sin pedir permiso en cada paso. En Supervised, se detiene y espera tu autorización. Se puede pasar de una a otra durante el trabajo.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cuánta libertad dar",
+      "parrafos": [
+        "Es una decisión que aparece en todas las herramientas, aunque cambien los nombres. Con libertad, el agente avanza deprisa y tú revisas al final. Con permisos a cada paso, ves lo que hace mientras lo hace, pero si hay cincuenta preguntas terminarás por aceptarlas sin leer.",
+        "El riesgo del cambio orienta mejor que la confianza en el agente. Kiro ha añadido una opción intermedia que aprueba lo rutinario y pregunta en lo dudoso. Estos modos ayudan a quien programa, pero no sustituyen a las pruebas ni a la protección del repositorio, porque solo afectan a esa sesión."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Dos tardes en la aplicación de una bodega",
+      "parrafos": [
+        "Una bodega usa los dos modos en la misma semana. El lunes ordena las pantallas, que es un trabajo largo con muchas pruebas detrás. El martes cambia el cálculo de los impuestos del vino, que son pocas líneas y delicadas. Para lo primero usa Autopilot y revisa al final; para lo segundo, Supervised, y autoriza cada paso."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Qué modo en cada tarea",
+      "columnas": [
+        "Tarea",
+        "Modo",
+        "Por qué"
+      ],
+      "filas": [
+        [
+          "Ordenar 30 pantallas",
+          "Autopilot",
+          "Hay pruebas, se ve a simple vista y se deshace fácil"
+        ],
+        [
+          "Cambiar el impuesto",
+          "Supervised",
+          "Un error se paga con Hacienda"
+        ],
+        [
+          "Corregir textos",
+          "Autopilot",
+          "Bajo riesgo, se revisa al final"
+        ],
+        [
+          "Retocar los permisos de los usuarios",
+          "Supervised",
+          "Un fallo enseña datos ajenos"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Lo que hicieron el lunes",
+      "parrafos": [
+        "A media tarde, el agente había cambiado un color que no debía en veintidós pantallas. Volvieron al punto guardado antes de ese paso, le explicaron el límite y siguió. Con el modo supervisado habrían aceptado treinta veces lo mismo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Elige el modo por el riesgo de la tarea",
+      "texto": "Decide antes de empezar y cámbialo si la tarea cambia. El catálogo propone una petición, «Autonomía según el riesgo», que deja editar el código y pide permiso para requisitos, pruebas aprobadas y configuración; está pendiente de revisión."
+    },
+    {
+      "titulo": "Crea puntos a los que volver",
+      "texto": "Trabajar con libertad solo es cómodo si se puede deshacer. Guarda el estado antes de cada tanda larga."
+    },
+    {
+      "titulo": "Pon lo importante fuera del modo",
+      "texto": "Lo que nunca deba ocurrir se impide con permisos y con la verja del repositorio (la comprobación previa a integrar), que siguen ahí aunque alguien cambie de modo."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0237",
+    "CAP-0086",
+    "CAP-0088",
+    "CAP-0096"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 12, página 270."
+}

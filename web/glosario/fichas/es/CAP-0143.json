@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0143",
+  "definicion": "El agente hace las tareas de una lista por orden y marca cada una al terminarla. Si una obliga a cambiar un requisito, se detiene. La lista dice en cada momento qué está hecho y por dónde seguir.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Para qué sirve marcar",
+      "parrafos": [
+        "Con una lista guardada en el proyecto, cualquiera puede ver el estado sin preguntar, y otra sesión puede continuar donde se quedó la anterior. También evita un fallo habitual en trabajos largos, que es dejar una tarea para después y no volver a ella.",
+        "Marcar significa que se ha comprobado, y no que se ha escrito el código. Por eso ayuda que cada tarea diga qué requisito cubre y cómo se sabe que está terminada. «Hacer los avisos» se puede marcar en cualquier momento. «El cliente recibe el aviso dos horas antes, prueba FR-012» solo cuando es verdad."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Los avisos de una lavandería de hospital",
+      "parrafos": [
+        "La lavandería de un hospital quiere avisar a cada planta cuando su ropa está lista. El agente va por la cuarta tarea y se encuentra con algo que el requisito no contempla:"
+      ],
+      "codigo": "changes/avisos/tareas.md\n\n[x] 1 Detectar que el lote ha terminado (FR-050)\n[x] 2 Escribir el mensaje (FR-051)\n[x] 3 Enviarlo a la planta (FR-051)\n[ ] 4 No avisar de noche (FR-052)\n    ==PARADO: urgencias trabaja de noche.\n    FR-052 dice «ninguna planta de 22 a 7».==\n[ ] 5 Guardar cuándo se envió (FR-053)",
+      "despues": [
+        "La supervisora confirma que urgencias necesita el aviso a cualquier hora. Se cambia el requisito, se aprueba y el agente sigue con la cuarta tarea. Si hubiera añadido la excepción por su cuenta, el programa y el requisito dirían cosas distintas desde ese día."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide que pare si cambia un requisito",
+      "texto": "Usa esta petición cuando el plan esté aprobado y dividido en tareas. El agente las hace en orden, las marca y, si alguna obliga a cambiar un requisito, se detiene y escribe antes ese cambio en la propuesta.",
+      "pieza": "P-119"
+    },
+    {
+      "titulo": "Escribe tareas que se puedan comprobar",
+      "texto": "Cada una con su requisito y con lo que se verá al acabarla. Si una ocupa más de una mañana, seguramente son dos."
+    },
+    {
+      "titulo": "Revisa las marcas al final",
+      "texto": "Elige dos al azar y compruébalas. Si alguna no es cierta, repasa todas."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0093",
+    "CAP-0042",
+    "CAP-0195",
+    "CAP-0323"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 13 y apéndice A, páginas 294 y 381."
+}

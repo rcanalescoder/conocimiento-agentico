@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0108",
+  "definicion": "An abuse case describes what somebody who wants to take advantage of the program or damage it would try to do, and what must happen then. It is written like the other cases, with its data and its expected result.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Thinking like someone who cheats",
+      "parrafos": [
+        "Normal cases describe people who want the same as you: to buy, to book, to look something up. An abuse case starts from another intention. Somebody wants to get in without paying, see other people's data or take a thousand vouchers from an offer meant for one each.",
+        "You do not need to be a specialist to write the first ones. Whoever deals with the public usually knows what tricks people try. To avoid leaving gaps, you can go through a well-known list, such as OWASP's ten most common risks, and rule out with a reason the ones that do not apply."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "An ice cream shop's welcome voucher",
+      "parrafos": [
+        "An ice cream shop gives a free ice cream to anyone registering for the first time. The normal case is written and tested. The person at the counter says straight away what is going to happen, and that gives the first abuse case:"
+      ],
+      "codigo": "Scenario: the same customer tries again\n  Given that luis@example.com has already used his voucher\n  When he registers as ==luis+2@example.com==\n    with the same phone number\n  Then the account is created\n    and he does not receive another voucher\n\nMissing requirement: FR-025, one voucher per phone number",
+      "despues": [
+        "The case has uncovered a decision nobody had made, what identifies a customer. The shop chooses the phone number and accepts that somebody with two lines will get two ice creams. It is not worth chasing."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Add an abuse case to every delicate change",
+      "texto": "At the very least, to those that touch money, permissions, personal data or gifts. The catalogue proposes a skill, “security”, which goes through a list of risks and turns them into requirements with their test; it is awaiting review."
+    },
+    {
+      "titulo": "Ask whoever deals with customers",
+      "texto": "In ten minutes they will tell you more real tricks than a generic list. And they will know which ones happen every week."
+    },
+    {
+      "titulo": "Decide how far it is worth going",
+      "texto": "Preventing everything makes the program awkward for everyone else. Write down which abuse you accept and why, so that nobody takes it for an oversight."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0106",
+    "CAP-0103",
+    "CAP-0026",
+    "CAP-0027"
+  ],
+  "fuentes": [],
+  "libro": "Appendix A, page 394 (Spanish edition).",
+  "huella": "4647e194877fdc7d"
+}

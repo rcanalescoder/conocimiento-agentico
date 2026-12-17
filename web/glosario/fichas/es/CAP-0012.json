@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0012",
+  "definicion": "EARS es una forma de escribir requisitos con frases de estructura fija. Cada frase separa cuándo ocurre algo, en qué condiciones y qué tiene que hacer el programa, de modo que los huecos se ven a simple vista.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Las cinco formas de la frase",
+      "parrafos": [
+        "El nombre viene de las siglas en inglés de «enfoque sencillo para la sintaxis de requisitos», y lo propusieron Alistair Mavin y sus compañeros de Rolls-Royce en 2009. La idea es usar siempre las mismas palabras para lo mismo: CUANDO para lo que desencadena la acción, MIENTRAS para una situación que dura, SI para lo que sale mal y DONDE para lo que solo existe en algunas versiones. Cuando no hay condición, la frase dice lo que el sistema hace siempre.",
+        "La plantilla no garantiza que la regla sea correcta, pero ayuda a descubrir lo que falta. Si escribes «CUANDO el cliente pague» y no sabes cómo seguir si el pago se rechaza, has encontrado un requisito pendiente."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La puerta de un garaje",
+      "parrafos": [
+        "Una comunidad de vecinos quiere abrir la puerta del garaje con el móvil. La petición era una sola frase: que se abra con la aplicación y sea segura. Escrita con las plantillas, se convierte en cuatro requisitos, y cada uno se puede probar por separado:"
+      ],
+      "codigo": "==CUANDO== un vecino pulse «Abrir», EL SISTEMA DEBERÁ\n  abrir la puerta en menos de 3 segundos.\n==MIENTRAS== haya un coche en el paso, EL SISTEMA DEBERÁ\n  mantener la puerta abierta.\n==SI== el móvil no tiene conexión, EL SISTEMA DEBERÁ\n  avisar de que la orden no se ha enviado.\n==DONDE== haya cámara instalada, EL SISTEMA DEBERÁ\n  guardar una foto de cada entrada.",
+      "despues": [
+        "Al escribir la segunda, los vecinos se dan cuenta de que nadie había hablado del coche parado en el paso. Era el caso más peligroso y no estaba en la petición."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide los criterios en este formato",
+      "texto": "Usa esta petición cuando trabajes con un documento de requisitos por funcionalidad. El agente escribe las historias con sus criterios en EARS, incluye los errores y se detiene a esperar tu aprobación antes de pasar al diseño.",
+      "pieza": "P-107"
+    },
+    {
+      "titulo": "Escribe primero la frase de lo que sale mal",
+      "texto": "Las que empiezan por SI suelen faltar. Por cada CUANDO, piensa qué ocurre si la acción no se puede completar."
+    },
+    {
+      "titulo": "No fuerces la plantilla",
+      "texto": "Una fórmula o una tabla de casos se entiende mejor tal cual. Usa EARS para lo que se puede contar en una frase con su condición."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0003",
+    "CAP-0011",
+    "CAP-0302",
+    "CAP-0026"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 3, 4, 12 y 18 y apéndices A y B, páginas 67, 113, 115, 272, 280, 339, 380 y 428."
+}

@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0100",
+  "definicion": "El diff es la lista de líneas que un cambio añade y quita. Leerlo antes de integrar permite ver lo que se ha hecho de verdad, incluidas las cosas que el resumen no menciona.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por dónde empezar a leer",
+      "parrafos": [
+        "Leerlo de arriba abajo cansa, y lo importante puede estar al final. Ayuda mirar primero la lista de ficheros. Si el cambio trataba de los descuentos y aparece uno de los permisos, hay que saber por qué. Después, las pruebas, que cuentan qué se espera. El código, al final, ya con esa idea.",
+        "Merecen una lectura lenta las líneas que se quitan. Una comprobación que desaparece no da ningún error. También hay partes que se pueden leer por encima, como los ficheros que escribe un generador, siempre que algo compruebe que coinciden con su fuente."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una línea menos en la web de una autoescuela",
+      "parrafos": [
+        "Una autoescuela pide que la lista de prácticas cargue antes. El resumen del agente dice que ha mejorado la consulta, y es verdad. El diff ocupa treinta líneas, y entre ellas está esta:"
+      ],
+      "codigo": "src/practicas.js\n\n  async function listar(alumno, sesion) {\n==-   if (alumno.id !== sesion.id) throw sinPermiso();==\n    return consulta(`\n-     SELECT * FROM practicas\n+     SELECT fecha, hora, profesor FROM practicas\n      WHERE alumno = ?`, alumno.id);",
+      "despues": [
+        "Al quitar la comprobación, cualquier alumno podía ver las prácticas de otro cambiando un número en la dirección. Las pruebas pasaban, porque ninguna intentaba hacerlo. Quien revisa devuelve la línea a su sitio y pide esa prueba."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Aparta lo generado de lo que hay que leer",
+      "texto": "Si tu proyecto genera código, esta petición le dice al agente que no lo retoque a mano. Así, en la revisión puedes fijarte en el modelo o en el generador, que es donde se decide, y dejar que una comprobación se ocupe de la salida.",
+      "pieza": "P-133"
+    },
+    {
+      "titulo": "Compara la lista de ficheros con el plan",
+      "texto": "Es la lectura más rápida y la que más sorpresas da. Pregunta por cada fichero que no esperabas."
+    },
+    {
+      "titulo": "Explica el cambio con tus palabras",
+      "texto": "Si después de leerlo no puedes contar qué hace distinto el programa, todavía no está revisado. Pide que lo dividan o que te lo expliquen."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0093",
+    "CAP-0250",
+    "CAP-0091",
+    "CAP-0094"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 7, 10 y 14 y apéndice A, páginas 179, 244, 301, 382 y 388."
+}

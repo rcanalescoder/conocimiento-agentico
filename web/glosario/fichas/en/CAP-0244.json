@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0244",
+  "definicion": "Two habits come together here. The ideas that occur to the agent are noted as proposals and are not built without permission. And when you criticise something, the agent explains what it has understood before redoing it and, if it does not agree, says so.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Neither adding things by itself nor always agreeing",
+      "parrafos": [
+        "It costs an agent little to add things. You ask for a form and it arrives with a search box, an export button and three colours. Each addition looks like a gift, but it has to be tested, maintained and explained. If it was a good idea, it will still be one tomorrow, when somebody approves it.",
+        "Something similar happens with criticism. Many agents apologise and change everything, even when the person had misunderstood. Or they correct exactly the example you gave and leave the other ten cases as they were. Explaining first what has been understood avoids both things."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Criticism of a restaurant menu",
+      "parrafos": [
+        "A restaurant owner looks at the menu the agent has prepared for the website and says: “This is awful, the soup can't come after the fish”. Before moving the soup, the agent answers:"
+      ],
+      "codigo": "I have understood: the order should follow a meal.\nI suspect it is not only the soup: ==the salad and\nthe bread are wrong too==.\n\nWhy it is like this: I sorted by price, as in\n  the printed menu you gave me.\nYour order seems better to me, except in the group\n  menus, where the price helps people choose.\n\nSeparate proposal, not done: photos of the dishes.",
+      "despues": [
+        "She confirms the order, agrees with it about the groups and rejects the photos. An agent that had moved only the soup would have received two more complaints that same afternoon."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write both habits into the project",
+      "texto": "Use this prompt in the permanent instructions. The agent does not add behaviour nobody has asked for, notes its ideas separately, explains what it has understood from your criticism and looks for the general problem behind each example.",
+      "pieza": "P-040"
+    },
+    {
+      "titulo": "Review the proposals calmly",
+      "texto": "Look at them once a week and answer them all, even if the answer is no. If nobody reads them, it is better not to ask for them."
+    },
+    {
+      "titulo": "Say what bothers you and who it affects",
+      "texto": "“It's awful” forces people to guess. “A customer wouldn't find the dessert” makes it possible to fix it properly."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0136",
+    "CAP-0193",
+    "CAP-0096",
+    "CAP-0010"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 3 and 4 and appendix A, pages 70, 123 and 370 (Spanish edition).",
+  "huella": "328c196b9857e70e"
+}

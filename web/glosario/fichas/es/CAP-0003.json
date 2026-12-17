@@ -1,0 +1,72 @@
+{
+  "id": "CAP-0003",
+  "definicion": "Un requisito es comprobable cuando dos personas que miran el mismo programa llegan a la misma conclusión sobre si lo cumple. Para conseguirlo se cambian las palabras sin medida, como «rápido» o «adecuado», por cifras y condiciones concretas.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué un agente necesita esa precisión",
+      "parrafos": [
+        "Una persona que lee «la búsqueda debe ir rápida» suele preguntar cuánto es rápido, o lo ajusta cuando alguien protesta. Un agente entrega algo que le parece rápido y lo da por terminado, y nadie puede decirle que se equivoca, porque el requisito no marca ningún límite.",
+        "Con una cifra cambia el trabajo de todos: quien pide sabe qué ha pedido, el agente sabe cuándo ha terminado y la prueba puede dar un resultado. Además, si un valor cambia el comportamiento, como el máximo de fotos por anuncio, conviene darle un nombre y un sitio en la especificación, para no encontrarlo después repartido por el código."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La búsqueda de una inmobiliaria",
+      "parrafos": [
+        "La petición original decía que la búsqueda de pisos tenía que ser rápida y mostrar un número adecuado de resultados. El equipo la reescribe con medidas, y cada una sale de una necesidad: los clientes buscan desde el móvil y se cansan de bajar por la pantalla. «Rápida» pasa a ser menos de 2 segundos con 10.000 pisos cargados, y «un número adecuado», 20 pisos por página. Con eso, cualquiera puede comprobar si se cumple."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "De palabras a medidas",
+      "columnas": [
+        "Como se pidió",
+        "Como queda",
+        "Cómo se comprueba"
+      ],
+      "filas": [
+        [
+          "La búsqueda es rápida",
+          "Los resultados aparecen en menos de 2 segundos con 10.000 pisos cargados",
+          "Una prueba mide el tiempo con esos datos"
+        ],
+        [
+          "Se muestra un número adecuado de pisos",
+          "Se muestran 20 pisos por página",
+          "Una prueba busca con 21 pisos y mira que salgan 20 en la primera página y uno en la segunda"
+        ],
+        [
+          "Las fotos no pesan demasiado",
+          "Cada foto ocupa 500 KB como máximo",
+          "Una prueba sube una foto mayor y espera que se reduzca"
+        ]
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide una cifra para cada palabra vaga",
+      "texto": "Usa esta petición mientras se redactan los requisitos, antes de que haya código. El agente señala las palabras sin medida y propone un valor. La propuesta es solo un punto de partida, y la cifra buena la decide quien conoce a los usuarios.",
+      "pieza": "P-025"
+    },
+    {
+      "titulo": "Acuerda cómo se sabrá que una tarea ha terminado",
+      "texto": "Esta otra petición sirve al empezar una tarea: si la condición para terminar no dice con qué orden se comprueba, el agente propone una, y no da la tarea por acabada hasta que enseña su salida.",
+      "pieza": "P-094"
+    },
+    {
+      "titulo": "No empieces con requisitos a medias",
+      "texto": "Escribe en el proyecto qué tiene que tener un requisito para empezar a construirlo y pide al agente que pare si falta algo. La petición pone la norma, pero la lista la tienes que escribir tú.",
+      "pieza": "P-023"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0004",
+    "CAP-0011",
+    "CAP-0002",
+    "CAP-0206"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 3, 4, 10 y 20 y apéndices A y B, páginas 65, 69, 70, 117, 120, 236, 353, 367, 379 y 430."
+}

@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0345",
+  "definicion": "It is a place where what is learned in each project is kept, with its origin and the conditions in which it worked, so that it can be consulted from the others. What is found there is treated as a precedent. It enters another project only through a reviewed change.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Making use of it without copying blindly",
+      "parrafos": [
+        "When a problem appears, it is likely that somebody in the organisation has already solved it. Finding that solution saves weeks. Copying it as it stands may bring a new problem, because that solution depended on things that are different here: the size, the law, the type of customers.",
+        "That is why each lesson is kept with four facts: which project it comes from, why it was decided, in what conditions it held and what evidence proved it. With them you can compare. Without them it is a piece of advice, and advice gets applied where it does not belong."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A cooperative with two applications",
+      "parrafos": [
+        "A farming cooperative has an application for its fruit deliveries and is starting another for oil. The question comes up of what to do if a customer is not at home, and the agent looks for whether it has already been settled:"
+      ],
+      "codigo": "Question: customer not in for an oil delivery\n\nPrecedent found\n  project: fruit delivery, APR-014\n  decision: ==the order is not left at the door==\n  reason: in the heat, the fruit went off\n  evidence: 3 complaints in July\n\nDifferences here\n  the oil keeps, but ==the box weighs 20 kilos\n  and is worth €180==",
+      "despues": [
+        "The answer may be the same, with a different reason. The cooperative decides to leave the order only if the customer has authorised it beforehand. It writes this as a requirement of the oil project, which cites the precedent, and tests it with its own cases."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Look for precedents with a specific question",
+      "texto": "“What do we know about deliveries” returns too much. “What do we do if nobody is in” finds what is useful. The catalogue proposes a skill for doing this, “find-precedents”, awaiting review."
+    },
+    {
+      "titulo": "Write the conditions when saving",
+      "texto": "A year from now, what worked will matter less than knowing where it worked and why."
+    },
+    {
+      "titulo": "Put it through the usual review",
+      "texto": "That another team has approved it does not approve it in yours. Prepare the change, adapt it and test it with your data."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0204",
+    "CAP-0130",
+    "CAP-0330",
+    "CAP-0347"
+  ],
+  "fuentes": [],
+  "libro": "Appendix B, page 424 (Spanish edition).",
+  "huella": "9acd435e9347551f"
+}

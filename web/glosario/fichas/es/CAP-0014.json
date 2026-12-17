@@ -1,0 +1,50 @@
+{
+  "id": "CAP-0014",
+  "definicion": "La arquitectura descrita es un documento que explica qué partes tiene el programa, cómo dependen unas de otras, dónde se ejecuta cada una y qué datos salen de él. Sirve para entender el conjunto sin tener que leer todo el código.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué cuenta que no cuente ya el código",
+      "parrafos": [
+        "El código enseña cada pieza con todo detalle y, por eso mismo, no deja ver el conjunto. Las decisiones de arquitectura explican por qué se eligió algo, pero leerlas una tras otra tampoco dibuja el mapa. La descripción ocupa ese lugar: un documento corto, con un sitio fijo en el proyecto, que enlaza cada parte con la decisión que la justifica.",
+        "A un agente le ahorra mucho trabajo. Sin ella tiene que abrir ficheros hasta hacerse una idea, y la idea puede ser equivocada. Con ella empieza sabiendo dónde va cada cosa, siempre que el documento esté al día."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La aplicación de una cadena de panaderías",
+      "parrafos": [
+        "Una cadena de panaderías tiene una aplicación de pedidos que han ido ampliando tres personas distintas. Antes de añadir el reparto a domicilio piden al agente un borrador del mapa, y en media página aparece un dato que casi todos desconocían:"
+      ],
+      "codigo": "# Arquitectura\n\npedidos    Recibe el pedido. Llama a precios y a almacén.\nprecios    Calcula el total. No llama a nadie.\nalmacén    Descuenta las existencias. ADR-006.\navisos     Manda correos con un servicio externo.\n           ==Sale del sistema: nombre y teléfono==.\n\nPor confirmar: almacén también lee la tabla de clientes.\nNo he encontrado el motivo.",
+      "despues": [
+        "La última línea es la más valiosa. El agente separa lo que ha visto de lo que no sabe explicar, y la responsable recuerda que era una solución provisional. El reparto se diseña sin apoyarse en ella."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide el primer borrador a partir del código",
+      "texto": "Usa esta petición cuando el proyecto no tenga un mapa o el que hay sea viejo. El agente escribe el documento con enlaces a las decisiones y deja como pregunta lo que no puede saber. Léelo con alguien que conozca el programa antes de darlo por bueno.",
+      "pieza": "P-016"
+    },
+    {
+      "titulo": "Haz que el agente lo lea antes de tocar la estructura",
+      "texto": "Esta petición sirve al empezar un cambio que afecta a varias partes. Si dos documentos se contradicen, el agente lo dice y espera tu decisión.",
+      "pieza": "P-053"
+    },
+    {
+      "titulo": "Diseña lo nuevo a partir de los requisitos",
+      "texto": "Cuando la funcionalidad merezca su propio documento de diseño, pídelo con los requisitos ya aprobados. Si al diseñar se descubre que falta uno, se vuelve atrás a escribirlo.",
+      "pieza": "P-108"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0016",
+    "CAP-0019",
+    "CAP-0018",
+    "CAP-0017"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 3, 5, 9, 11, 12 y 18 y apéndice A, páginas 76, 77, 134, 200, 211, 259, 280, 335, 363, 375 y 380."
+}

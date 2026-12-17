@@ -1,0 +1,82 @@
+{
+  "id": "CAP-0091",
+  "definicion": "Cuando el agente dice que ha terminado, se compara lo que cuenta con algo que no dependa de su palabra: los ficheros que han cambiado, las pruebas ejecutadas y los requisitos que se pidieron.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué el informe no es suficiente",
+      "parrafos": [
+        "El resumen final lo escribe el mismo que ha hecho el trabajo. Suele ser correcto y, aun así, deja cosas fuera. En un estudio de 2026, Smyth y sus compañeros pidieron a varios agentes que revisaran cientos de ficheros. En el 67,9 % de los casos quedó alguno sin abrir y, en ocho de cada diez de esas revisiones incompletas, el informe no lo decía.",
+        "No hace falta repetir el trabajo para comprobarlo. Basta con buscar rastros que el agente no redacta: la lista de ficheros modificados que da Git, la salida de las pruebas o el registro de la sesión."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La mudanza de los datos de una clínica",
+      "parrafos": [
+        "Una clínica pasa las fichas de sus pacientes a un programa nuevo. El agente informa de que ha trasladado todo y de que las pruebas pasan. La persona encargada compara cada frase con un dato que se pueda mirar, y el recuento no cuadra: en el programa antiguo hay 8.214 fichas y en el nuevo, 8.197."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Lo que dijo y lo que se ve",
+      "columnas": [
+        "Lo que dice el informe",
+        "Con qué se compara",
+        "Resultado"
+      ],
+      "filas": [
+        [
+          "Trasladadas todas las fichas",
+          "Recuento en los dos programas",
+          "8.214 y 8.197: faltan 17"
+        ],
+        [
+          "Las pruebas pasan",
+          "Salida de la última ejecución",
+          "Correcto: 64 en verde"
+        ],
+        [
+          "Solo he tocado la carpeta de traslado",
+          "Ficheros cambiados en Git",
+          "También cambió el formato de las fechas"
+        ],
+        [
+          "Las alergias se conservan",
+          "20 fichas abiertas al azar",
+          "Correcto en las 20"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué eran las 17 fichas",
+      "parrafos": [
+        "Tenían el teléfono con letras, y el programa nuevo las rechazaba. El agente había visto el aviso y lo mencionó a mitad de la conversación, pero no llegó al informe. La comparación costó un cuarto de hora."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide una comparación con los requisitos",
+      "texto": "Usa esta petición cuando el cambio tenga escritos sus requisitos y sus tareas. El agente dice qué se pidió y no está, y qué está sin que nadie lo pidiera. Encárgasela a una sesión nueva para que no revise su propio relato.",
+      "pieza": "P-120"
+    },
+    {
+      "titulo": "Busca un dato por cada afirmación importante",
+      "texto": "Un recuento, una fecha, la salida de una orden. Si una frase no se puede comparar con nada, trátala como una opinión."
+    },
+    {
+      "titulo": "Abre unos cuantos casos al azar",
+      "texto": "Diez elegidos por ti suelen descubrir más que cien elegidos por quien hizo el trabajo."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0042",
+    "CAP-0059",
+    "CAP-0053",
+    "CAP-0095"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 10 y 11 y apéndice B, páginas 232, 256, 260 y 432."
+}

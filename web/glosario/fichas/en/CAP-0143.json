@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0143",
+  "definicion": "The agent does the tasks on a list in order and ticks each one off when it finishes. If one of them forces a requirement to change, it stops. At any moment the list says what is done and where to carry on.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What ticking off is for",
+      "parrafos": [
+        "With a list saved in the project, anyone can see the status without asking, and another session can carry on where the last one left off. It also avoids a common fault in long jobs, which is leaving a task for later and never coming back to it.",
+        "A tick means that it has been checked, and not that the code has been written. That is why it helps for each task to say which requirement it covers and how you know it is finished. “Do the notices” can be ticked at any time. “The customer receives the notice two hours before, test FR-012” can be ticked only when it is true."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A hospital laundry's notices",
+      "parrafos": [
+        "A hospital's laundry wants to tell each ward when its linen is ready. The agent is on the fourth task and comes across something the requirement does not cover:"
+      ],
+      "codigo": "changes/notices/tasks.md\n\n[x] 1 Detect that the batch has finished (FR-050)\n[x] 2 Write the message (FR-051)\n[x] 3 Send it to the ward (FR-051)\n[ ] 4 Do not notify at night (FR-052)\n    ==STOPPED: A&E works at night.\n    FR-052 says “no ward from 22:00 to 7:00”.==\n[ ] 5 Record when it was sent (FR-053)",
+      "despues": [
+        "The supervisor confirms that A&E needs the notice at any hour. The requirement is changed and approved, and the agent goes on with the fourth task. If it had added the exception by itself, the program and the requirement would have said different things from that day on."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask it to stop if a requirement changes",
+      "texto": "Use this prompt when the plan is approved and divided into tasks. The agent does them in order, ticks them off and, if one forces a requirement to change, stops and first writes that change in the proposal.",
+      "pieza": "P-119"
+    },
+    {
+      "titulo": "Write tasks that can be checked",
+      "texto": "Each one with its requirement and with what will be seen when it is finished. If one takes more than a morning, it is probably two."
+    },
+    {
+      "titulo": "Review the ticks at the end",
+      "texto": "Choose two at random and check them. If either is not true, go over them all."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0093",
+    "CAP-0042",
+    "CAP-0195",
+    "CAP-0323"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 13 and appendix A, pages 294 and 381 (Spanish edition).",
+  "huella": "d7beebb773a5ac96"
+}

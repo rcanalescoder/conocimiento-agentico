@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0024",
+  "definicion": "El código generado es el que escribe un programa a partir de una fuente, como un modelo o un contrato. La regla es no corregirlo a mano: si algo está mal, se cambia la fuente o el generador y se vuelve a generar.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué ocurre cuando se retoca a mano",
+      "parrafos": [
+        "El arreglo funciona hasta que alguien vuelve a generar, y entonces desaparece sin avisar. Mientras tanto, el programa y su fuente cuentan cosas distintas, y nadie sabe cuál de las dos manda.",
+        "Un agente cae en esto con facilidad, porque para él es un fichero más. Encuentra el error, ve la línea y la cambia. Hace falta decirle qué carpetas salen de un generador y, sobre todo, comprobar que lo que hay en el repositorio coincide con lo que produciría la fuente."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El campo que volvía a desaparecer",
+      "parrafos": [
+        "Una empresa de autobuses genera las pantallas de sus rutas a partir de un modelo. Alguien añadió el andén directamente en una pantalla generada, y en la siguiente generación se perdió. Desde entonces, la integración continua vuelve a generar en cada cambio y compara el resultado con lo guardado:"
+      ],
+      "codigo": "Regenerando desde modelo/rutas.yaml ... hecho\nComparando 42 ficheros\n\n  generado/ruta-detalle.html\n    ==- <span>Andén: 7</span>==   está en el repositorio,\n                              no sale de la fuente\n\n1 fichero distinto. El cambio no se integra.",
+      "despues": [
+        "El aviso dice dónde está la diferencia. Al añadir el andén al modelo, aparece en las pantallas, en el listado y en el formulario a la vez, y la siguiente generación ya no lo borra."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Compara lo generado en cada cambio",
+      "texto": "Usa esta petición cuando tu proyecto tenga código que sale de un modelo o de un contrato. Vuelve a generar, compara y, si hay diferencias, busca de dónde vienen: a veces cambia la fuente, y otras, la versión del generador.",
+      "pieza": "P-078"
+    },
+    {
+      "titulo": "Lleva al generador lo que se repite",
+      "texto": "Si corriges lo mismo en todos los módulos, pide que esa costumbre pase al generador. El agente te enseña antes qué ficheros cambiarían, porque la corrección llega a todos de golpe.",
+      "pieza": "P-135"
+    },
+    {
+      "titulo": "Separa en carpetas lo generado y lo escrito",
+      "texto": "Una carpeta propia para lo generado evita dudas a las personas y permite prohibir al agente que escriba en ella."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0317",
+    "CAP-0328",
+    "CAP-0128",
+    "CAP-0322"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 8, 9, 14 y 21 y apéndice A, páginas 191, 194, 301, 357, 374 y 382."
+}

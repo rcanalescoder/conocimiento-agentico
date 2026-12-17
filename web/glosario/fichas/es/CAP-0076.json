@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0076",
+  "definicion": "Cuando hay que cambiar una regla que ya estaba ratificada, es decir, aprobada por quien responde de ella, se cambia primero el requisito y se vuelve a aprobar. La prueba y el código se actualizan después, para que los tres digan lo mismo.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Dos situaciones que se confunden",
+      "parrafos": [
+        "Una prueba protegida empieza a fallar. Puede ser que el código haya dejado de cumplir la regla, y entonces se corrige el código. También puede ser que el negocio haya cambiado y la regla ya no valga, y entonces hay que cambiar el requisito. Desde fuera las dos se ven igual: una prueba en rojo.",
+        "Si se le pide al agente que las pruebas pasen, puede resolver cualquiera de las dos cambiando el valor esperado. En la primera habría tapado un fallo, y en la segunda nadie habría aprobado el cambio ni sabría después por qué se hizo."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El préstamo de la biblioteca pasa de 15 a 21 días",
+      "parrafos": [
+        "En la aplicación de una biblioteca, el requisito FR-009 dice que un préstamo dura 15 días, y la dirección decide ampliarlo a 21. El agente no toca todavía la prueba: escribe el requisito completo con el valor nuevo y con el motivo, enseña a qué afecta y espera a que la responsable de préstamos lo apruebe.",
+        "Al buscar a qué afecta aparecen dos cosas. Un libro devuelto el día 18, que antes llegaba tarde, ahora llega a tiempo. Y el aviso por correo, que sale dos días antes del vencimiento, pasará del día 13 al 19. La responsable confirma las dos y aprueba el cambio.",
+        "Entonces se actualizan en el mismo commit el requisito, sus casos y el valor que espera la prueba. La prueba falla, porque el código sigue contando 15 días, y al corregir el código vuelve a pasar. Quien mire el historial dentro de un año encontrará juntos el cambio y su motivo."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Si la que está mal es la prueba",
+      "parrafos": [
+        "A veces la regla no ha cambiado y lo que ocurre es que la prueba la comprobaba mal. En ese caso se corrige la prueba, también con el permiso de su responsable, y el requisito se queda como está."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Usa la skill cuando cambie un valor protegido",
+      "texto": "Sirve cuando el cambio afecta a un requisito ratificado que ya tiene su prueba en el inventario (`tests/dientes.yaml`). Lleva al agente por todo el recorrido: propuesta, casos afectados, espera y actualización. Si el requisito todavía es un borrador, o si lo que falla es el código, no es la skill adecuada.",
+      "pieza": "S-cambiar-regla"
+    },
+    {
+      "titulo": "Deja la norma escrita aunque no tengas inventario",
+      "texto": "La petición resume lo esencial en un par de frases y se puede poner en las instrucciones del proyecto desde el principio. Le dice al agente que proponga el cambio y espere, en lugar de tocar la prueba. Como cualquier instrucción, puede olvidarla.",
+      "pieza": "P-073"
+    },
+    {
+      "titulo": "Haz que el repositorio compruebe que hubo aprobación",
+      "texto": "La verja compara las pruebas y los casos con los de la rama principal, y no deja pasar un cambio que nadie haya aprobado. Pide bastantes cosas más, así que conviene montarla cuando el proyecto ya tenga repositorio remoto, y tendrás que activar tú la protección de la rama.",
+      "pieza": "P-043"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0079",
+    "CAP-0089",
+    "CAP-0090",
+    "CAP-0078"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 8, página 190; apéndice A, página 373."
+}

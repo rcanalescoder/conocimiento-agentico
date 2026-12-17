@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0115",
+  "definicion": "A verdict is repeatable when the same version of the program, checked twice, gives the same result. If it sometimes comes out green and sometimes red without anyone having touched anything, the check is no longer any use for deciding.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Where the changes of mind come from",
+      "parrafos": [
+        "The causes are usually few: the computer's time, random numbers, a library that has updated itself, tests that depend on their order or an outside service that is slow today. They are fixed by pinning down each thing, with a made-up time, a seed and exact versions.",
+        "The easy way out is to repeat until it comes out green. It works that day and does a lot of harm, because the team learns that a red result may mean nothing. The day it does mean something, they will repeat it too."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The test that failed on Mondays",
+      "parrafos": [
+        "In a cleaning company's application, a test fails on some mornings and passes when it is repeated. Instead of going on repeating it, the agent runs it twenty times on the same commit and keeps all the results:"
+      ],
+      "codigo": "commit 3fe20c7, 20 runs\n  17 green, ==3 red==\n\nThe red ones: all between 00:00 and 01:00\nCause: the test uses the computer's time;\n  the CI works on London time\n\nStatus: marked as unstable, with a warning\nNext step: set the time in the test\n  and repeat it at 00:30",
+      "despues": [
+        "There was a real fault behind it. For an hour each night, the application assigned shifts to the previous day. The repeats had hidden it for two months."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pin down everything that can vary",
+      "texto": "Use this prompt when preparing the project's tests. The agent fixes versions, environment and seeds, and marks as unstable any test whose result changes. It can be repeated to investigate, provided all the results are kept.",
+      "pieza": "P-075"
+    },
+    {
+      "titulo": "Treat an unstable test as a fault",
+      "texto": "Give it an owner and a deadline. If it spends months switched off or marked, it is as if it did not exist, and somebody believes it protects something."
+    },
+    {
+      "titulo": "Keep the data needed to repeat it",
+      "texto": "The seed, the version and the time used. With them, another person can cause the same failure on their computer."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0040",
+    "CAP-0073",
+    "CAP-0116",
+    "CAP-0113"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 8 and 10 and appendices A, B and C, pages 191, 247, 373, 428, 434, 441, 479 and 486 (Spanish edition).",
+  "huella": "d1cb501c93ce35a9"
+}

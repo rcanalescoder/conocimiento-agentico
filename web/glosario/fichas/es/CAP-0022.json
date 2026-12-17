@@ -1,0 +1,81 @@
+{
+  "id": "CAP-0022",
+  "definicion": "La constitución es un documento breve con las reglas que ningún cambio del proyecto puede romper, sea cual sea la funcionalidad. Por ejemplo, que las contraseñas nunca aparezcan en los registros o que cada operación compruebe los permisos.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "En qué se diferencia de los requisitos",
+      "parrafos": [
+        "Un requisito habla de una funcionalidad y puede cambiar cuando cambia lo que se necesita. Las reglas de la constitución valen para todas a la vez, incluidas las que todavía no existen. Por eso se leen al principio de cada cambio y son pocas.",
+        "El nombre lo usan herramientas como GitHub Spec Kit, que guarda este documento en una ruta fija y lo consulta al planificar. Conviene recordar que es un fichero de texto. Que una regla esté escrita no impide incumplirla, y cualquiera que pueda editar el fichero puede quitarla. La regla se sostiene cuando hay una comprobación que la vigila y alguien tiene que aprobar sus cambios."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Las cinco reglas de una farmacia en línea",
+      "parrafos": [
+        "Una farmacia en línea escribe su constitución en media página. Al añadir una columna con la comprobación de cada regla, descubre que una no la vigila ningún programa: que los textos para el paciente se entiendan. Desde entonces los lee una farmacéutica antes de publicar."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Reglas y quién las vigila",
+      "columnas": [
+        "Regla",
+        "Comprobación"
+      ],
+      "filas": [
+        [
+          "Las consultas a la base de datos llevan parámetros, nunca texto unido",
+          "Un analizador del código"
+        ],
+        [
+          "Ninguna contraseña ni receta aparece en los registros",
+          "Una prueba que busca datos de ejemplo en los registros"
+        ],
+        [
+          "Toda operación comprueba los permisos",
+          "Una prueba por operación, con una cuenta sin permiso"
+        ],
+        [
+          "No se añade una biblioteca sin una decisión escrita",
+          "Una comprobación automática compara la lista de bibliotecas antes de integrar"
+        ],
+        [
+          "Los textos para el paciente se entienden",
+          "Ninguna: los lee una farmacéutica antes de publicar"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Lo que hicieron con la última",
+      "parrafos": [
+        "Ningún programa puede asegurar que un texto se entiende. En vez de borrar la regla, escribieron quién la revisa y cuándo. Así se sabe que depende de una persona y que, si esa persona no está, la regla se queda sin nadie."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe cada regla con su comprobación al lado",
+      "texto": "Usa esta petición al empezar un proyecto o cuando las reglas de seguridad solo estén en la cabeza de alguien. El agente mantiene el documento y te avisa si una regla no tiene quien la vigile.",
+      "pieza": "P-051"
+    },
+    {
+      "titulo": "Déjala en una página",
+      "texto": "Con cincuenta reglas, el agente las leerá todas y no atenderá igual a cada una. Las que afectan solo a una parte del programa van en los requisitos de esa parte."
+    },
+    {
+      "titulo": "Protege el fichero",
+      "texto": "Pide que cualquier cambio en la constitución lo revise una persona concreta, igual que se hace con las pruebas aprobadas."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0106",
+    "CAP-0081",
+    "CAP-0137",
+    "CAP-0234"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 11 y apéndices A y C, páginas 254, 375 y 446."
+}

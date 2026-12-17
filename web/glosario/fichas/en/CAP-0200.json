@@ -1,0 +1,84 @@
+{
+  "id": "CAP-0200",
+  "definicion": "This means using for each task the cheapest model that does it well, and keeping the most capable one for what is difficult. What counts is the cost of reaching an accepted result, including the retries and the reviewer's time.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "How to choose",
+      "parrafos": [
+        "Searching the files for a text, making an inventory or summarising test failures are tasks in which a small model is nearly always right, and a mistake is seen at once. Designing a new part, reviewing security or changing an approved rule are another matter, because a mistake may take weeks to appear.",
+        "The price per word is misleading. If the cheap model needs three attempts and somebody has to correct it, it has turned out expensive. Conversely, paying for the best model to rename forty files does not improve the result."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A week at a catering company",
+      "parrafos": [
+        "For a week, a catering company notes which model did each task and how much it cost until somebody accepted the result. In one of them, the cheap one turned out more expensive: changing how tips are shared took it four attempts and an hour of review, and the large one did it first time, with ten minutes of review."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Cost up to the accepted result",
+      "columnas": [
+        "Task",
+        "Small model",
+        "Large model",
+        "Choice"
+      ],
+      "filas": [
+        [
+          "Find where a rate is used",
+          "1 attempt, 1 cent",
+          "1 attempt, 14 cents",
+          "Small"
+        ],
+        [
+          "Write help texts",
+          "2 attempts, 6 cents",
+          "1 attempt, 30 cents",
+          "Small"
+        ],
+        [
+          "Change how tips are shared",
+          "4 attempts, 70 cents and an hour of review",
+          "1 attempt, 90 cents and ten minutes of review",
+          "Large"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "The rule that came out of it",
+      "parrafos": [
+        "They wrote a short list: the small one for searching, sorting and summarising; the large one for whatever touches money or rules. If the small one fails twice at the same task, it goes to the large one without further discussion."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Decide the model in the plan",
+      "texto": "Use this prompt when starting a change. The agent plans with the session's model, delegates the mechanical work to a cheaper one and says beforehand which it will use for each part.",
+      "pieza": "P-084"
+    },
+    {
+      "titulo": "Switch to saving mode when little is left",
+      "texto": "This prompt is useful if the quota is running out. The agent works without parallelism, with the cheapest model that will do, and updates the handover in case it has to stop.",
+      "pieza": "P-089"
+    },
+    {
+      "titulo": "Check which model handles each thing",
+      "texto": "If you use Claude Code with a model that is not from Anthropic, this other one reads the configuration and tells you which one handles the session, the subagents and the background tasks.",
+      "pieza": "P-097"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0199",
+    "CAP-0207",
+    "CAP-0201",
+    "CAP-0133"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2, 10 and 15 and appendices A and B, pages 39, 228, 234, 235, 303, 310, 378, 382 and 423 (Spanish edition).",
+  "huella": "b7c1e53a061a231b"
+}

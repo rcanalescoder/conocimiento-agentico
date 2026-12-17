@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0088",
+  "definicion": "Una puerta humana es un punto del trabajo en el que el agente se detiene hasta que una persona autorizada dice que sí. Se coloca donde seguir sin permiso sería caro de deshacer: antes de construir, antes de integrar y antes de publicar.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué hace falta para que la puerta cierre",
+      "parrafos": [
+        "Pedirle al agente que espere es el primer paso. En un estudio de Abdo y Brom, de 2026, el agente que coordinaba el trabajo juzgaba sus propias comprobaciones: encontró cambios no declarados en 11 bloques de trabajo de 247 y solo se detuvo en 4. Si quien quiere pasar es quien abre, la puerta no cierra del todo.",
+        "Lo que se pueda comprobar con un programa debería comprobarlo un programa, y la persona decide lo demás. También tiene que saber qué está aprobando. Una puerta que muestra cuarenta páginas se cruza sin leer."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Publicar los precios de un hotel",
+      "parrafos": [
+        "Un hotel cambia las tarifas de verano con ayuda de un agente. Hay dos puertas. En la primera, la directora aprueba la tabla de precios antes de que se toque nada. En la segunda, el jefe de recepción autoriza publicarla, cuando las pruebas ya han pasado sobre esa misma versión.",
+        "Entre las dos, alguien corrige el precio de una habitación en la tabla. Al llegar a la segunda puerta, el agente compara la versión con la que aprobó la directora, ve que no coincide y vuelve a pedirle el sí, enseñándole solo la línea que ha cambiado. La directora tarda diez segundos, y el hotel no publica un precio que nadie había aprobado."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Cuántas poner",
+      "parrafos": [
+        "Con dos o tres suele bastar. Si hay que autorizar cada paso, la gente aprueba por costumbre, y las puertas importantes se vuelven invisibles entre las demás."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Exige comprobación y autorización sobre la misma versión",
+      "texto": "Usa esta petición para el momento de integrar un cambio ya aprobado. El agente prepara la versión candidata y solo la integra si la integración continua ha pasado sobre ella y tiene permiso. Da el trabajo por cerrado cuando ve que ha llegado a la rama principal.",
+      "pieza": "P-121"
+    },
+    {
+      "titulo": "Escribe quién puede abrir cada puerta",
+      "texto": "Sin un nombre o un cargo, la abrirá quien esté delante. Apunta también quién sustituye a esa persona en vacaciones."
+    },
+    {
+      "titulo": "Enseña lo que cambia y no todo lo que hay",
+      "texto": "Quien aprueba necesita ver la diferencia con lo último que aprobó y las dudas que quedan. Con eso puede decidir de verdad."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0084",
+    "CAP-0089",
+    "CAP-0122",
+    "CAP-0231"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 8, 9, 12, 13, 14, 19 y 20 y apéndices A y B, páginas 185, 207, 274, 292, 298, 349, 353, 381, 423 y 431."
+}

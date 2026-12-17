@@ -1,0 +1,87 @@
+{
+  "id": "CAP-0011",
+  "definicion": "Un ejemplo de una regla es un caso con sus datos y con el resultado que se espera. Permite comprobar que todos entienden la regla de la misma manera y, cuando se aprueba, sirve para escribir la prueba.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Para qué hacen falta si la regla ya está escrita",
+      "parrafos": [
+        "Una regla explica qué pasa en general, y las diferencias de interpretación suelen aparecer al ponerle números. «Los pedidos de más de 50 euros no pagan envío» parece clara hasta que llega un pedido de 50 euros justos, o uno de 55 con un descuento que lo deja en 49. Quien escribió la frase quizá lo tenía decidido y no lo dijo; el agente que la lee elegirá una de las dos opciones, y puede que no avise."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El envío gratis de una tienda",
+      "parrafos": [
+        "En una tienda en línea, la regla dice que el envío es gratis en los pedidos de más de 50 euros. Antes de pedir el código, quien lleva la tienda y el agente rellenan juntos unos cuantos casos y descubren que faltaban dos decisiones: qué pasa con 50 euros justos y si el importe se mira antes o después del descuento.",
+        "Con las respuestas, la regla se corrige: cuenta lo que el cliente paga por los productos, ya con el descuento, y tiene que pasar de 50 euros. Los casos acordados quedan así:"
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Los casos acordados",
+      "columnas": [
+        "Productos",
+        "Descuento",
+        "Paga envío",
+        "Qué aclara"
+      ],
+      "filas": [
+        [
+          "49,99 €",
+          "0 €",
+          "Sí",
+          "El caso normal por debajo del límite"
+        ],
+        [
+          "50,00 €",
+          "0 €",
+          "Sí",
+          "Con 50 euros justos todavía se paga"
+        ],
+        [
+          "50,01 €",
+          "0 €",
+          "No",
+          "El primer importe con envío gratis"
+        ],
+        [
+          "55,00 €",
+          "6,00 €",
+          "Sí",
+          "Cuenta lo que se paga después del descuento"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Cuando el mismo ejemplo está en varios sitios",
+      "parrafos": [
+        "Los ejemplos acaban repartidos entre el requisito, los casos, las pruebas y las incidencias que abrió algún usuario. Si la regla cambia y solo se corrigen algunos, el proyecto se contradice y el agente puede hacer caso al que no toca. Ayuda tener los casos aprobados en un único fichero, por ejemplo `cases/FR-012.md`, y sacar de él los valores de las pruebas."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Busca los ejemplos que se contradicen",
+      "texto": "Usa esta petición cuando la regla lleve tiempo en el proyecto, o cuando dos personas esperen resultados distintos del mismo caso. El agente reúne los ejemplos en una tabla y te dice de dónde sale cada uno. No corrige ninguno: elegir el bueno te toca a ti.",
+      "pieza": "P-011"
+    },
+    {
+      "titulo": "Si la regla es nueva, empieza por los casos límite",
+      "texto": "Todavía no hay ejemplos que comparar, así que pide una tabla con los valores justo por debajo, en el límite y justo por encima. El agente marca los que no tiene claros y espera tu respuesta antes de escribir las pruebas.",
+      "pieza": "P-029"
+    },
+    {
+      "titulo": "Que los revise alguien que conozca el negocio",
+      "texto": "Si el mismo agente escribe la regla, los ejemplos y el código, los tres pueden compartir el mismo malentendido y aun así cuadrar entre sí. Basta con que una persona que sepa cómo funciona la tienda lea la tabla y confirme los resultados."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0052",
+    "CAP-0026",
+    "CAP-0030"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 4, páginas 97 y 98."
+}

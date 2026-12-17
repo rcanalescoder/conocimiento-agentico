@@ -1,0 +1,94 @@
+{
+  "id": "CAP-0060",
+  "definicion": "The coverage matrix is a table that sets the requirements against their tests. At a glance you can see what is checked, what is not, and which tests no longer answer to any requirement.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why the percentage is not enough",
+      "parrafos": [
+        "Tools give a coverage figure that usually refers to the lines of the program the tests have passed through. 90% says that almost everything has been run, but not that the result has been checked, nor whether what is missing is the tax calculation or a goodbye message.",
+        "The matrix looks from the other side, from what was asked for. It also allows you to say that something is not checked and why, which is information that a percentage hides."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A school canteen's application",
+      "parrafos": [
+        "A school canteen has 92% line coverage and the team feels safe. On making the table by requirements, it discovers that the most delicate one of all has no test: not serving a dish with something the pupil is allergic to."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "The canteen's requirements and tests",
+      "columnas": [
+        "Requirement",
+        "Agreed cases",
+        "Tests",
+        "Status"
+      ],
+      "filas": [
+        [
+          "FR-001 Sign up before 9:30",
+          "4",
+          "4",
+          "Checked"
+        ],
+        [
+          "FR-002 Do not serve a dish with an allergen of the pupil's",
+          "6",
+          "0",
+          "Not checked"
+        ],
+        [
+          "FR-003 Charge only for the days they eat",
+          "5",
+          "3",
+          "2 cases missing"
+        ],
+        [
+          "FR-004 The menu is easy to read on a phone",
+          "—",
+          "—",
+          "A person looks at it"
+        ],
+        [
+          "None",
+          "—",
+          "2",
+          "Tests for a feature that was removed"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What the 92% was counting",
+      "parrafos": [
+        "The allergen code was run by other tests, which passed through it while preparing the data. It counted as covered without anyone looking at the result. The team writes those six tests first and deletes the two that no longer protect anything."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for a statement of what has been reviewed",
+      "texto": "Use this prompt when finishing a review or when filling in the table with an agent's help. It requires the agent to separate the files it had to look at from the ones it really opened, so that a ticked box means something.",
+      "pieza": "P-093"
+    },
+    {
+      "titulo": "Build the table from the identifiers",
+      "texto": "If each test carries in its name the requirement it checks, a script can match them against the list of cases and build the table on every change. Written by hand, it will stop being true within weeks."
+    },
+    {
+      "titulo": "Always say what the figure measures",
+      "texto": "Lines, branches, requirements and cases are different measures. “90% coverage”, with nothing else, can be understood in four ways."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0013",
+    "CAP-0032",
+    "CAP-0034",
+    "CAP-0068"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 4, 10 and 18 and appendix B, pages 82, 83, 232, 236, 337 and 425 (Spanish edition).",
+  "huella": "11109b9d8a1b6faf"
+}

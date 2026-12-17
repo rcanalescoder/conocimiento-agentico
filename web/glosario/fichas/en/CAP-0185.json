@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0185",
+  "definicion": "The handover is a short project file that says where the work stands: which change is open, which task is next, what has been decided, what is waiting for an answer and what the next step is. It is read by whoever carries on, be it a person or a new session.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it has to contain",
+      "parrafos": [
+        "Almost all handovers do a good job of telling what has been done, and almost none tell what is needed most: the last point at which everything worked, what has been tried without success and what is waiting for somebody. Those three facts save people from going again down a path already known to lead nowhere.",
+        "It is written at the end of each task and whenever a decision is made. Leaving it for the end of the session assumes that the session is going to end well, and sometimes the power goes out or the quota runs out."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A beekeepers' application handover",
+      "parrafos": [
+        "A beekeepers' cooperative keeps track of its hives in its application. The agent updates the handover after each task, and Tuesday's ends up like this:"
+      ],
+      "codigo": "# Handover · Tuesday, 17:20\n\nOpen change: temperature alert (FR-037)\nDone: sensor reading, 6 tests\nNow: phone notice, unfinished\nLast green commit: 5b20e7a\n\nWaiting for an answer\n  Rosa: whether to notify at night as well\nKnown trap\n  ==Sensor 4 gives 0 degrees when it loses the signal.==\n  It is not cold.\nNext step: test the notice with sensor 2",
+      "despues": [
+        "On Wednesday somebody else is working. They see that sensor 4 reads zero and do not waste the morning investigating a frost in the middle of July. Ten minutes later they are testing the notice."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for it to be updated at each task",
+      "texto": "Write it in the project instructions, with the list of sections you want. If you leave it to the agent, each handover will have a different shape and it will be harder to find what you are looking for."
+    },
+    {
+      "titulo": "Save it with the change",
+      "texto": "In the same commit as the code, so that the two tell the same story. A handover about code nobody can find confuses more than it helps."
+    },
+    {
+      "titulo": "Automate the facts that need no explanation",
+      "texto": "The branch, the last commit and the files not saved in Git. The catalogue proposes three hooks that note them when compacting and when closing, and load them when opening, all three awaiting review."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0135",
+    "CAP-0179",
+    "CAP-0092",
+    "CAP-0166"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 10, 17 and 19 and appendices A and C, pages 221, 234, 330, 348, 377, 446, 472, 473 and 476 (Spanish edition).",
+  "huella": "ea127673ac03448a"
+}

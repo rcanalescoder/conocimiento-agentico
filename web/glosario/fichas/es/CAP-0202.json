@@ -1,0 +1,77 @@
+{
+  "id": "CAP-0202",
+  "definicion": "Al terminar una serie de trabajos, se dedican unos minutos a mirar cómo ha ido: qué se leyó sin necesidad, qué órdenes devolvieron demasiado texto y qué se puede hacer más barato la próxima vez. Se llama así por las retrospectivas de los equipos ágiles.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "En qué fijarse",
+      "parrafos": [
+        "Cuando el trabajo ha salido bien, nadie mira cuánto ha costado. Sin embargo, suele haber dos o tres cosas que se llevan casi todo el gasto, y se repiten en cada tanda. Encontrarlas una vez ahorra en todas las siguientes.",
+        "La pregunta útil es qué sobró. El agente puede repasar la sesión y señalar el fichero enorme que abrió para leer diez líneas, la orden que escribió tres mil o el rodeo que dio por no saber dónde estaba algo. De cada hallazgo debe salir un cambio pequeño y concreto."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La tanda de los albaranes",
+      "parrafos": [
+        "Una distribuidora de fruta ha terminado de cambiar sus albaranes en cuatro sesiones. Antes de empezar lo siguiente, le pide al agente que repase en qué se fue el espacio. Tres cosas suman más de la mitad, y la primera es la salida completa de las pruebas, que se había leído once veces para mirar solo los fallos."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Qué sobró y qué se cambia",
+      "columnas": [
+        "Qué ocupó",
+        "Cuánto hacía falta",
+        "La próxima vez"
+      ],
+      "filas": [
+        [
+          "La salida completa de las pruebas, 11 veces",
+          "Las líneas de los fallos",
+          "Un guion que solo enseña los fallos"
+        ],
+        [
+          "El catálogo de frutas, 4.000 líneas",
+          "6 productos",
+          "Buscar por nombre antes de abrir"
+        ],
+        [
+          "Explicar otra vez cómo se numeran los albaranes",
+          "Una frase",
+          "Escribirlo en el requisito FR-009"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "La tercera era la más interesante",
+      "parrafos": [
+        "Las dos primeras ahorran gasto. La tercera ha descubierto que faltaba un acuerdo por escrito, y que cada sesión lo había reconstruido a su manera. En dos de ellas, de forma distinta."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide el repaso al cerrar la tanda",
+      "texto": "Usa esta petición después de un trabajo largo, en la misma sesión, mientras la información sigue ahí. El agente dice qué contexto sobró, qué órdenes devolvieron demasiado y cómo recortarlas.",
+      "pieza": "P-092"
+    },
+    {
+      "titulo": "Elige un solo cambio",
+      "texto": "Haz el que más ahorre y compruébalo en la siguiente tanda. Una lista de diez mejoras suele quedarse en lista."
+    },
+    {
+      "titulo": "Compara con la tanda anterior",
+      "texto": "Si lo que sobra es siempre lo mismo, el cambio no ha funcionado o nadie lo ha hecho."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0197",
+    "CAP-0203",
+    "CAP-0134",
+    "CAP-0207"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10 y apéndice A, páginas 236 y 379."
+}

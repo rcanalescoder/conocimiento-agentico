@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0001",
+  "definicion": "Una historia pequeña cuenta una sola necesidad de quien usará el programa, y se puede construir, probar y enseñar por separado. Cuando es demasiado grande se parte en otras que también le sirvan de algo a esa persona.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cómo se nota que una historia es demasiado grande",
+      "parrafos": [
+        "Una historia de usuario dice quién pide algo, qué quiere y para qué. Para revisarla se suele usar INVEST, una lista de Bill Wake con seis condiciones: que sea independiente de las demás, que se pueda negociar, que aporte valor, que se pueda estimar, que sea pequeña y que se pueda comprobar.",
+        "Las condiciones se ayudan entre sí. Si no sabes decir cómo comprobarías una historia, o si depende de otras tres, es probable que dentro haya más de una. Un agente puede aceptarla tal cual y construirla entera, y entonces te toca revisar muchos comportamientos a la vez, sin saber bien cuál es el que falla."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Las reservas de un restaurante, en tres historias",
+      "parrafos": [
+        "El dueño de un restaurante pide: «Como cliente, quiero gestionar mis reservas desde el móvil». Parece una sola historia, pero gestionar incluye reservar mesa, cambiar la hora y cancelar. Al partirla salen tres, y cada una se puede construir y enseñar por su cuenta.",
+        "Cada una tiene además sus propias condiciones. En la de reservar, si no quedan mesas a esa hora, la aplicación lo dice y no guarda nada. En la de cambiar la hora, la reserva anterior se mantiene hasta que la nueva esté confirmada. En la de cancelar, la mesa vuelve a quedar libre.",
+        "Se construye primero la de reservar y se le enseña al dueño, que al verla cuenta que los grupos de más de ocho personas tienen que llamar por teléfono. Ese dato entra en la historia de reservar cuando las otras dos todavía no se han empezado, y sale mucho más barato que descubrirlo con todo hecho."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Repasa tus historias antes de elegir la primera",
+      "texto": "Usa esta petición cuando tengas varias historias escritas y todavía no hayas empezado a construir. El agente te dice qué condición de INVEST no cumple cada una y propone maneras de partir las grandes. Lo deja en un fichero aparte, así que tu lista no cambia hasta que tú decidas.",
+      "pieza": "P-006"
+    },
+    {
+      "titulo": "Comprueba que la historia está lista para empezar",
+      "texto": "Está lista cuando se entiende para qué sirve, sus condiciones están acordadas y no depende de algo pendiente. Escribe esa lista en las instrucciones del proyecto: la petición le dice al agente que la respete, pero no la trae hecha.",
+      "pieza": "P-023"
+    },
+    {
+      "titulo": "Parte por lo que la persona podrá ver",
+      "texto": "Separar la base de datos, el servidor y la pantalla también da trozos pequeños, pero ninguno se le puede enseñar a quien hizo la petición. Busca trozos que esa persona pueda probar, aunque el primero haga pocas cosas."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0010",
+    "CAP-0008",
+    "CAP-0098",
+    "CAP-0003"
+  ],
+  "fuentes": [
+    {
+      "texto": "Wake, B. (2003). *INVEST in good stories, and SMART tasks*.",
+      "url": "https://xp123.com/articles/invest-in-good-stories-and-smart-tasks/",
+      "etiqueta": "XP123"
+    }
+  ],
+  "libro": "Capítulo 3, páginas 69 y 71 a 73."
+}

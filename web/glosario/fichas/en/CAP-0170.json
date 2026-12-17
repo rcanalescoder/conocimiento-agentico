@@ -1,0 +1,82 @@
+{
+  "id": "CAP-0170",
+  "definicion": "A hook, the program that runs by itself while the agent works, sees only what it has been configured for. If it watches the agent's edits, it does not notice what is changed by a script, by a person using another program or by a session on another computer. That is why the rule is repeated when merging.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Where things slip through",
+      "parrafos": [
+        "The most common case is the script. The hook prevents a file from being edited, and the agent launches a command that modifies it from within. It is not usually a trick: perhaps that command updates a hundred files and one of them was the protected one.",
+        "Another case is that the hook does not run. The program has an error, it is moved, or somebody turns it off for a test and does not turn it on again. From outside, a hook that is switched off and one that finds nothing to say look the same."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Four routes to the same file",
+      "parrafos": [
+        "A tennis club uses a hook to protect the file with its approved fees. To find out how far it reaches, the team tries to change the file in four different ways. The hook stops only the agent's direct edit. The other three are stopped by the comparison made when merging."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "The tennis club's test",
+      "columnas": [
+        "How it is tried",
+        "Hook",
+        "Comparison when merging"
+      ],
+      "filas": [
+        [
+          "The agent edits the file",
+          "Prevents it",
+          "Not needed"
+        ],
+        [
+          "The agent launches a script that changes it",
+          "Does not see it",
+          "Stops it"
+        ],
+        [
+          "A person changes it with another editor",
+          "Does not see it",
+          "Stops it"
+        ],
+        [
+          "The hook's program has an error",
+          "Lets it through",
+          "Stops it"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What they changed",
+      "parrafos": [
+        "They changed the last case so that the program blocks when it finds an error it can detect, instead of letting things through. The other two cannot be fixed on each person's computer. The comparison with the main branch was already there for that."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Try to get round your own hook",
+      "texto": "Do the same test as in the example with whatever matters most to you. In ten minutes you will know what it protects and what it does not."
+    },
+    {
+      "titulo": "Repeat the rule on the commit",
+      "texto": "In continuous integration it does not matter how the file was changed, because what is examined is the result. It is the place where the rule always has to be."
+    },
+    {
+      "titulo": "Decide what happens when the hook fails",
+      "texto": "That includes the ones that watch the end of the work. The catalogue proposes one that does not let the agent finish with open tasks, “Do not finish with pending work”, awaiting review, and it is worth knowing beforehand what it will do if it cannot read the list."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0168",
+    "CAP-0169",
+    "CAP-0116",
+    "CAP-0122"
+  ],
+  "fuentes": [],
+  "libro": "Appendix C, page 467 (Spanish edition).",
+  "huella": "370d1ebe2bf173de"
+}

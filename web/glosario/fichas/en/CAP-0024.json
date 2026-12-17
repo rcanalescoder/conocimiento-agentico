@@ -1,0 +1,50 @@
+{
+  "id": "CAP-0024",
+  "definicion": "Generated code is code written by a program from a source, such as a model or a contract. The rule is not to correct it by hand: if something is wrong, you change the source or the generator and generate again.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What happens when it is edited by hand",
+      "parrafos": [
+        "The fix works until somebody generates again, and then it disappears without warning. In the meantime, the program and its source say different things, and nobody knows which of the two is in charge.",
+        "An agent falls into this easily, because to the agent it is just another file. It finds the error, sees the line and changes it. You need to tell it which folders come out of a generator and, above all, check that what is in the repository matches what the source would produce."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The field that kept disappearing",
+      "parrafos": [
+        "A bus company generates the screens for its routes from a model. Somebody added the platform directly to a generated screen, and it was lost the next time the screens were generated. Since then, continuous integration generates everything again on each change and compares the result with what is stored:"
+      ],
+      "codigo": "Regenerating from model/routes.yaml ... done\nComparing 42 files\n\n  generated/route-detail.html\n    ==- <span>Platform: 7</span>==   is in the repository,\n                                 does not come from the source\n\n1 different file. The change is not merged.",
+      "despues": [
+        "The message says where the difference is. When the platform is added to the model, it appears on the screens, in the list and in the form all at once, and the next generation no longer removes it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Compare what is generated on every change",
+      "texto": "Use this prompt when your project has code that comes from a model or a contract. It generates again, compares and, if there are differences, looks for where they come from: sometimes the source has changed, and sometimes the generator's version.",
+      "pieza": "P-078"
+    },
+    {
+      "titulo": "Move what is repeated into the generator",
+      "texto": "If you correct the same thing in every module, ask for that habit to go into the generator. The agent first shows you which files would change, because the correction reaches all of them at once.",
+      "pieza": "P-135"
+    },
+    {
+      "titulo": "Keep generated and written code in separate folders",
+      "texto": "A folder of its own for generated code avoids doubts for people and lets you forbid the agent from writing in it."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0317",
+    "CAP-0328",
+    "CAP-0128",
+    "CAP-0322"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 8, 9, 14 and 21 and appendix A, pages 191, 194, 301, 357, 374 and 382 (Spanish edition).",
+  "huella": "f6870ea00dacf0b8"
+}

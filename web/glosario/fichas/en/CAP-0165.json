@@ -1,0 +1,83 @@
+{
+  "id": "CAP-0165",
+  "definicion": "Context hygiene means keeping the instructions the agent reads short, clear and up to date. Over the months, old, repeated or contradictory rules pile up, and the agent half follows all of them.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "How an instruction file ages",
+      "parrafos": [
+        "Every time something goes wrong, somebody adds a line. Hardly anyone removes one. After a year there are eighty, among them one that asks for a library that is no longer there. The agent does not know which are still alive, so it tries to respect that one as well.",
+        "A rule lasts better if it says what to do, why, and when it does not apply. The reason lets you know later whether it still makes sense. “Do not use dates” is a mystery. “Pass the date in as data, because the tests failed at midnight” can be discussed."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Cleaning up a football pools application",
+      "parrafos": [
+        "A football pools syndicate goes over its project's 64 rules with the agent, which compares each one with the code. They keep 21. Among those that go are the one asking for a library withdrawn a year ago and the one saying that the code should be clean without explaining how. The one about storing amounts in cents stays, now with its reason."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Four rules in the review",
+      "columnas": [
+        "Rule",
+        "What happens today",
+        "Decision"
+      ],
+      "filas": [
+        [
+          "Use Moment for dates",
+          "Removed a year ago",
+          "Delete"
+        ],
+        [
+          "Do not touch prizes.js",
+          "Nobody knows why; it has 12 tests",
+          "Ask whoever wrote it"
+        ],
+        [
+          "Write clean code",
+          "Does not say what to do",
+          "Delete"
+        ],
+        [
+          "Amounts in cents",
+          "It is followed and prevented a fault",
+          "Keep, with its reason"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "The one that was nearly deleted",
+      "parrafos": [
+        "The one about prizes.js looked like a leftover. The person who wrote it explained that the share-out has to match the official one, even if it looks wrongly calculated. The rule stayed, now with that explanation, and the reason also went into a written decision."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write each rule with its reason and its limit",
+      "texto": "Use this prompt to write the instructions and to review them every so often. The agent points out what seems outdated compared with the code and proposes how to fix it, without changing requirements or approved decisions by itself.",
+      "pieza": "P-055"
+    },
+    {
+      "titulo": "Delete one at a time",
+      "texto": "If you remove thirty rules at once and something gets worse, you will not know which one was needed."
+    },
+    {
+      "titulo": "Take out what is not a rule",
+      "texto": "Long explanations and procedures take up space in every session. Move them to a document or a skill and leave a link."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0137",
+    "CAP-0134",
+    "CAP-0058",
+    "CAP-0178"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 9 and appendices A and C, pages 210, 211, 375, 377 and 450 (Spanish edition).",
+  "huella": "5b6fab2d03cbaff3"
+}

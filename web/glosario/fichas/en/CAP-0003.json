@@ -1,0 +1,73 @@
+{
+  "id": "CAP-0003",
+  "definicion": "A requirement is checkable when two people looking at the same program reach the same conclusion about whether it is met. To achieve that, words with no measure, such as “fast” or “suitable”, are replaced with figures and specific conditions.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why an agent needs that precision",
+      "parrafos": [
+        "A person who reads “the search should be fast” usually asks how fast, or adjusts it when somebody complains. An agent delivers something it considers fast and calls it finished, and nobody can tell it that it is wrong, because the requirement sets no limit.",
+        "A figure changes the work for everyone: the person asking knows what they have asked for, the agent knows when it has finished and the test can give a result. Besides, if a value changes the behaviour, such as the maximum number of photos per advert, it is worth giving it a name and a place in the specification, so that you do not find it scattered around the code later."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "An estate agent's search",
+      "parrafos": [
+        "The original request said that the property search had to be fast and show a suitable number of results. The team rewrites it with measurements, and each one comes from a need: customers search on their phones and get tired of scrolling. “Fast” becomes less than 2 seconds with 10,000 properties loaded, and “a suitable number”, 20 properties per page. With that, anyone can check whether it is met."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "From words to measurements",
+      "columnas": [
+        "As requested",
+        "As it stands now",
+        "How it is checked"
+      ],
+      "filas": [
+        [
+          "The search is fast",
+          "Results appear in less than 2 seconds with 10,000 properties loaded",
+          "A test measures the time with that data"
+        ],
+        [
+          "A suitable number of properties is shown",
+          "20 properties are shown per page",
+          "A test searches with 21 properties and checks that 20 appear on the first page and one on the second"
+        ],
+        [
+          "Photo files are not too large",
+          "Each photo takes up 500 KB at most",
+          "A test uploads a bigger photo and expects it to be reduced"
+        ]
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for a figure for every vague word",
+      "texto": "Use this prompt while the requirements are being written, before there is any code. The agent points out the words with no measure and proposes a value. The proposal is only a starting point, and the right figure is decided by whoever knows the users.",
+      "pieza": "P-025"
+    },
+    {
+      "titulo": "Agree how you will know that a task is finished",
+      "texto": "This other prompt is useful when starting a task: if the condition for finishing does not say which command checks it, the agent proposes one, and it does not call the task done until it shows the output.",
+      "pieza": "P-094"
+    },
+    {
+      "titulo": "Do not start with half-written requirements",
+      "texto": "Write down in the project what a requirement must have before it can be built, and ask the agent to stop if something is missing. The prompt sets the rule, but you have to write the list.",
+      "pieza": "P-023"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0004",
+    "CAP-0011",
+    "CAP-0002",
+    "CAP-0206"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 3, 4, 10 and 20 and appendices A and B, pages 65, 69, 70, 117, 120, 236, 353, 367, 379 and 430 (Spanish edition).",
+  "huella": "28b79b5a4166e964"
+}

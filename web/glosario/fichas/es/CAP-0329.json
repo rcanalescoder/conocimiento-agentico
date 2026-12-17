@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0329",
+  "definicion": "Cuando el código sale de un modelo, se comprueba el modelo antes de generar nada. Un error en él se copia a todos los ficheros que salgan, así que es mucho más barato encontrarlo mientras sigue siendo una página de texto.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué se puede comprobar y qué no",
+      "parrafos": [
+        "Un validador descubre los errores de forma: una relación que apunta a algo que no existe, un campo sin tipo, un nombre repetido. Es rápido y conviene pasarlo siempre.",
+        "Otras cosas no las ve. Si el modelo dice que un paciente tiene un solo teléfono, el validador lo acepta, aunque en la clínica todos tengan dos. Y hay reglas que el modelo no puede expresar, como que un alta necesite la firma del médico de guardia. Esas hay que sacarlas a la luz, porque un comentario dentro del modelo no genera ningún código y da la impresión de que está resuelto."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El modelo de una escuela de conducir",
+      "parrafos": [
+        "Una autoescuela genera su aplicación a partir de un modelo. Antes de lanzar la generación, el agente lo valida y separa lo que ha corregido de lo que necesita una decisión:"
+      ],
+      "codigo": "Validación de modelo/autoescuela.yaml\n\nCorregido\n  Clase.profesor apuntaba a «Profesores»,\n  que no existe. Es «Profesor».\n\nFalta un valor: ==máximo de clases al día==\n  No lo invento.\n\nNo cabe en el modelo\n  «Un alumno no conduce con dos profesores\n  distintos en la primera semana.»\n  ==Hay que escribirlo y probarlo aparte.==",
+      "despues": [
+        "La directora pone el máximo en dos. La última regla se convierte en un requisito con su prueba. Si se hubiera quedado como comentario, la aplicación se habría generado sin ella y nadie lo habría notado hasta la primera queja."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Valida antes de cada generación",
+      "texto": "Usa esta petición cuando el proyecto tenga un modelo del que sale código. El agente corrige los errores de forma y te avisa de lo que no se puede expresar, sin esconderlo en un comentario.",
+      "pieza": "P-132"
+    },
+    {
+      "titulo": "Haz que el paso sea obligatorio",
+      "texto": "Pon la validación dentro de la orden que genera. Si el modelo falla, no sale ningún fichero."
+    },
+    {
+      "titulo": "Enseña el modelo a quien conoce el negocio",
+      "texto": "Una tabla o un dibujo sencillo con las relaciones basta para que alguien diga que eso no es así."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0024",
+    "CAP-0322",
+    "CAP-0056",
+    "CAP-0271"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 14 y apéndice A, páginas 301 y 382."
+}

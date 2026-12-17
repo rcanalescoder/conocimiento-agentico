@@ -1,0 +1,82 @@
+{
+  "id": "CAP-0022",
+  "definicion": "The constitution is a short document with the rules that no change to the project may break, whatever the feature. For example, that passwords never appear in the logs or that every operation checks permissions.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "How it differs from the requirements",
+      "parrafos": [
+        "A requirement is about one feature and can change when the need changes. The rules in the constitution apply to all features at once, including those that do not exist yet. That is why they are read at the start of every change and there are few of them.",
+        "The name is used by tools such as GitHub Spec Kit, which keeps this document at a fixed path and consults it when planning. It is worth remembering that it is a text file. Writing a rule down does not prevent anyone from breaking it, and whoever can edit the file can remove it. The rule holds when there is a check watching it and somebody has to approve its changes."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "An online pharmacy's five rules",
+      "parrafos": [
+        "An online pharmacy writes its constitution in half a page. On adding a column with the check for each rule, it discovers that no program watches one of them: that the texts for patients can be understood. Since then, a pharmacist reads them before they are published."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Rules and who watches them",
+      "columnas": [
+        "Rule",
+        "Check"
+      ],
+      "filas": [
+        [
+          "Database queries use parameters, never text joined together",
+          "A code analyser"
+        ],
+        [
+          "No password or prescription appears in the logs",
+          "A test that looks for sample data in the logs"
+        ],
+        [
+          "Every operation checks permissions",
+          "One test per operation, with an account that has no permission"
+        ],
+        [
+          "No library is added without a written decision",
+          "An automatic check compares the list of libraries before merging"
+        ],
+        [
+          "The texts for patients can be understood",
+          "None: a pharmacist reads them before publication"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What they did with the last one",
+      "parrafos": [
+        "No program can guarantee that a text is understood. Instead of deleting the rule, they wrote down who reviews it and when. That way it is known that it depends on a person and that, if that person is away, nobody is looking after the rule."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write each rule with its check beside it",
+      "texto": "Use this prompt when starting a project or when the security rules exist only in somebody's head. The agent maintains the document and warns you if a rule has nothing watching it.",
+      "pieza": "P-051"
+    },
+    {
+      "titulo": "Keep it to one page",
+      "texto": "With fifty rules, the agent will read them all and will not pay the same attention to each one. Those that affect only one part of the program go in the requirements for that part."
+    },
+    {
+      "titulo": "Protect the file",
+      "texto": "Ask for any change to the constitution to be reviewed by a specific person, just as you do with the approved tests."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0106",
+    "CAP-0081",
+    "CAP-0137",
+    "CAP-0234"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 11 and appendices A and C, pages 254, 375 and 446 (Spanish edition).",
+  "huella": "6533054d149c7bf3"
+}

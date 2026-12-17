@@ -1,0 +1,80 @@
+{
+  "id": "CAP-0004",
+  "definicion": "Un requisito de calidad dice cómo de bien tiene que hacer su trabajo el programa: cuánto tarda, quién puede ver los datos, si se puede usar sin ratón o qué pasa cuando algo falla. Suelen olvidarse porque quien pide una funcionalidad habla de lo que hará, y da por hecho lo demás.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "De dónde sale la lista",
+      "parrafos": [
+        "Para no depender de la memoria se usa una lista ya hecha. La norma ISO/IEC 25010 reparte la calidad de un programa en nueve características, entre ellas la eficiencia, la fiabilidad, la seguridad, la facilidad de uso y la de mantenimiento. Con esa lista delante se repasa cada funcionalidad y se decide qué importa en ella.",
+        "No todas hacen falta siempre. Una herramienta que usan tres personas en una oficina quizá no necesite soportar mil visitas a la vez. Lo útil es escribir que no aplica, porque así se distingue lo que se descartó a propósito de lo que nadie pensó."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La entrega de trabajos de un instituto",
+      "parrafos": [
+        "Un instituto pide que los alumnos suban sus trabajos desde casa. La funcionalidad se describe en una frase, pero al repasar la lista aparecen cuatro requisitos que nadie había dicho. El primero es que tiene que admitir 300 entregas en la última media hora, y evita un problema serio la noche en que termina el plazo."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Lo que faltaba por pedir",
+      "columnas": [
+        "Característica",
+        "Requisito",
+        "Decisión"
+      ],
+      "filas": [
+        [
+          "Eficiencia",
+          "Admite 300 entregas en la última media hora del plazo",
+          "Se comprueba con una prueba de carga"
+        ],
+        [
+          "Fiabilidad",
+          "Si se corta la conexión, el alumno ve que el trabajo no ha llegado",
+          "Se comprueba cortando la subida a la mitad"
+        ],
+        [
+          "Seguridad",
+          "Cada alumno ve solo sus propios trabajos",
+          "Se comprueba con dos cuentas"
+        ],
+        [
+          "Accesibilidad",
+          "Se puede entregar usando solo el teclado",
+          "Se comprueba recorriendo la página con el tabulador"
+        ],
+        [
+          "Compatibilidad con versiones antiguas",
+          "No aplica: es la primera versión",
+          "Queda escrito"
+        ]
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Repasa la calidad en cada funcionalidad",
+      "texto": "Usa esta petición cuando estés escribiendo los requisitos de algo nuevo. El agente recorre la lista de características y marca las que no aplican. Te devuelve una propuesta: las cifras y las renuncias las decides tú.",
+      "pieza": "P-026"
+    },
+    {
+      "titulo": "Da a cada requisito de calidad una medida",
+      "texto": "«Seguro» o «accesible» no se pueden comprobar tal cual. Escribe qué se mide, dónde y con qué límite, igual que harías con cualquier otro requisito."
+    },
+    {
+      "titulo": "Empieza por los que más costaría añadir después",
+      "texto": "Los permisos y el tratamiento de los datos personales condicionan todo el programa, y cambiarlos con la aplicación en uso sale caro. El tiempo de respuesta suele poder mejorarse más tarde."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0003",
+    "CAP-0044",
+    "CAP-0106",
+    "CAP-0129"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 3, 4, 5, 9 y 20 y apéndices A y B, páginas 64, 65, 120, 134, 197, 353, 368, 422 y 440."
+}

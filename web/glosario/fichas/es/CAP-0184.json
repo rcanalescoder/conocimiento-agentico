@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0184",
+  "definicion": "Cuando una conversación se hace muy larga, la herramienta la resume para ganar espacio. A eso se le llama compactar. En el resumen se pueden perder detalles, así que el agente vuelve a leer las reglas del proyecto antes de seguir editando.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué se pierde en un resumen",
+      "parrafos": [
+        "Un resumen conserva lo que parece importante para la tarea. Guarda que se está cambiando la pantalla de pagos y en qué punto va. Una prohibición que se mencionó al principio y que no ha vuelto a aparecer puede quedarse fuera, precisamente porque se estaba cumpliendo.",
+        "El agente no nota la falta. Para él, lo que hay en el resumen es todo lo que se habló. Por eso no sirve preguntarle si recuerda las reglas, y hay que pedirle que las lea otra vez de su fichero."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La tarde larga de una empresa de ascensores",
+      "parrafos": [
+        "Una empresa de ascensores lleva tres horas con el agente en la aplicación de averías. Se compacta la conversación, y así se ve lo que entra y lo que sale del resumen:"
+      ],
+      "codigo": "Se dijo al principio\n  No avisar a los vecinos hasta que lo apruebe Luis\n  Los plazos salen de FR-008\n\nResumen tras compactar\n  Cambiando el aviso de averías. Faltan los textos\n  y ==enviarlo a los vecinos==. Plazos en FR-008.\n\nEl agente relee CLAUDE.md y docs/relevo.md\n  Regla: los avisos los aprueba Luis.\n  Detengo el envío. Sigo con los textos.",
+      "despues": [
+        "Sin esa lectura, el siguiente paso era mandar un aviso de prueba a doscientas familias. El resumen no era falso, solo le faltaba una condición."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide que relea las reglas después de compactar",
+      "texto": "Usa esta petición en las instrucciones del proyecto. Vale para las reglas que están escritas en un fichero. Las que solo dijiste en la conversación no tiene de dónde recuperarlas.",
+      "pieza": "P-056"
+    },
+    {
+      "titulo": "Escribe las prohibiciones en el momento",
+      "texto": "Si al hablar aparece una condición importante, pide que la guarde en el relevo o en las reglas antes de seguir."
+    },
+    {
+      "titulo": "Compacta entre dos tareas",
+      "texto": "A mitad de una se pierde justo lo que se estaba usando. El catálogo propone un hook (un programa que se ejecuta solo) para apuntar el estado antes de resumir, «Anotar el relevo antes de compactar», pendiente de revisión."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0134",
+    "CAP-0137",
+    "CAP-0185",
+    "CAP-0166"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 9 y apéndice A, páginas 203, 212 y 375."
+}

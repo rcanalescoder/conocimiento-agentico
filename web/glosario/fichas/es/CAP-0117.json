@@ -1,0 +1,77 @@
+{
+  "id": "CAP-0117",
+  "definicion": "La vuelta atrás es la forma de regresar a la versión anterior cuando la nueva falla. Con el programa suele ser sencillo. Con los datos hay que prepararlo antes, porque pueden haber cambiado mientras la versión nueva estaba en marcha.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué los datos lo complican",
+      "parrafos": [
+        "Volver a poner el programa de ayer se hace en minutos si se guardó el paquete. Pero si la versión de hoy ha quitado una columna o ha cambiado el formato de las fechas, el programa de ayer se encontrará unos datos que no entiende.",
+        "La forma de evitarlo es añadir lo nuevo sin quitar lo viejo. Durante un tiempo conviven las dos cosas, y cualquiera de las dos versiones puede trabajar. Lo antiguo se retira más tarde, cuando se ha comprobado que nadie lo usa."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Partir el nombre en dos",
+      "parrafos": [
+        "Un club de montaña guarda el nombre completo de sus socios en un solo campo y quiere separar los apellidos para ordenar las listas. Primero añade los campos nuevos sin quitar el antiguo, después los usa manteniendo los dos al día y, pasados dos meses, retira el viejo. En las dos primeras entregas se puede volver atrás sin perder nada."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Las tres entregas del club",
+      "columnas": [
+        "Entrega",
+        "Qué hace con los datos",
+        "Se puede volver atrás"
+      ],
+      "filas": [
+        [
+          "4.1",
+          "Añade «nombre» y «apellidos», los rellena a la vez que el campo antiguo y sigue leyendo este",
+          "Sí: la 4.0 sigue leyendo el suyo"
+        ],
+        [
+          "4.2",
+          "Usa los campos nuevos y sigue rellenando el antiguo",
+          "Sí: el antiguo está al día"
+        ],
+        [
+          "5.0, dos meses después",
+          "Quita el campo antiguo",
+          "No: se avisa, se hace una copia y decide el club"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Lo que pasó con la 4.2",
+      "parrafos": [
+        "Fallaba al imprimir los carnés, y volvieron a la 4.1 en seis minutos. Los socios apuntados esa mañana seguían ahí con su nombre completo, porque la 4.2 había rellenado los dos campos."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Añade antes de quitar",
+      "texto": "Usa esta petición cuando un cambio toque la estructura de los datos o un servicio que usan otros. Pide escribir y ensayar los pasos para volver, hacer una copia y avisarte si algo no se puede deshacer.",
+      "pieza": "P-047"
+    },
+    {
+      "titulo": "Ensaya la vuelta con los datos ya cambiados",
+      "texto": "Muchos ensayos vuelven atrás con la base de datos intacta, y así siempre funciona. Pruébalo después de haber usado un rato la versión nueva."
+    },
+    {
+      "titulo": "Decide antes qué te haría volver",
+      "texto": "«Si uno de cada cien pagos falla durante diez minutos, volvemos». Con la condición escrita, no hay que discutirlo durante la avería."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0120",
+    "CAP-0114",
+    "CAP-0111",
+    "CAP-0127"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 6 y apéndice A, páginas 157, 171 y 372."
+}

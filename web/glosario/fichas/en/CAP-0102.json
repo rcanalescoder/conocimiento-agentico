@@ -1,0 +1,83 @@
+{
+  "id": "CAP-0102",
+  "definicion": "A program uses libraries made by others, and each one goes its own way: it releases new versions, fixes faults and one day stops being maintained. Keeping them up to date means knowing which ones you use, which version they are on and what would change if you updated them.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Neither leaving it alone nor updating everything",
+      "parrafos": [
+        "A library nobody touches seems to cause no trouble until a security fault appears. Then you have to jump four years of versions in an afternoon. The opposite extreme does not work either: updating them all at once can break the program without anyone knowing which one did it.",
+        "The practical thing is to look at them every so often and sort them into three groups. Those that fix a security fault go first. Those that are compatible are updated together and the tests are run. Those that change something are treated like any other change, with a plan."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Reviewing a yoga application",
+      "parrafos": [
+        "A yoga studio has not reviewed its application's libraries in a year. It asks the agent for a report before touching anything, and out of 31 libraries only four need a decision. The payments one fixes a security fault, so it is updated that same day and by itself."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "What has to be decided",
+      "columnas": [
+        "Library",
+        "Situation",
+        "Proposal"
+      ],
+      "filas": [
+        [
+          "The payments one",
+          "Fixes a security fault",
+          "Update today, by itself"
+        ],
+        [
+          "The calendar one",
+          "Two compatible versions behind",
+          "Update with the tests"
+        ],
+        [
+          "The charts one",
+          "The new version changes how they are drawn",
+          "Plan it for next month"
+        ],
+        [
+          "The icons one",
+          "Not maintained for three years",
+          "Look for another"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "One at a time",
+      "parrafos": [
+        "They update the payments one, run the tests and release. With the calendar one a test fails, and they know where to start looking. If they had updated all 31 at once, they would have had to search through all of them."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask before adding a library",
+      "texto": "Use this prompt every time the agent wants to bring one in, and also to review the ones you already have. It checks that the library exists, who maintains it and under what licence, and shows you what would change before installing or updating.",
+      "pieza": "P-044"
+    },
+    {
+      "titulo": "Do the review on a fixed date",
+      "texto": "Once a month or before each release. The catalogue proposes a skill for doing it, “check-dependencies”, awaiting review."
+    },
+    {
+      "titulo": "Keep the exact version of each one",
+      "texto": "The lock file makes all computers use the same ones. Without it, the program may fail on one and work on another without anyone having changed anything."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0104",
+    "CAP-0107",
+    "CAP-0017",
+    "CAP-0111"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2 and 9, pages 39 and 208 (Spanish edition).",
+  "huella": "b46d4027ae76d7cc"
+}

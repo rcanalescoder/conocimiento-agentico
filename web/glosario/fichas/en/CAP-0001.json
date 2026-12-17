@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0001",
+  "definicion": "A small story describes a single need of the person who will use the program, and it can be built, tested and shown on its own. When a story is too big, it is split into others that are still useful to that person.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "How to tell that a story is too big",
+      "parrafos": [
+        "A user story says who is asking for something, what they want and why. A common way to review one is INVEST, a list by Bill Wake with six conditions: the story should be independent of the others, negotiable, valuable, possible to estimate, small and testable.",
+        "The conditions support each other. If you cannot say how you would check a story, or if it depends on three others, there is probably more than one story inside it. An agent may accept it as it stands and build the whole thing, and then you have to review many behaviours at once without really knowing which one is failing."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Restaurant bookings, in three stories",
+      "parrafos": [
+        "A restaurant owner asks: “As a customer, I want to manage my bookings from my phone”. It looks like a single story, but managing includes booking a table, changing the time and cancelling. Splitting it gives three, and each one can be built and shown on its own.",
+        "Each one also has its own conditions. When booking, if there are no tables left at that time, the application says so and saves nothing. When changing the time, the earlier booking is kept until the new one is confirmed. When cancelling, the table becomes free again.",
+        "Booking is built first and shown to the owner, who on seeing it mentions that groups of more than eight people have to phone. That detail goes into the booking story before the other two have been started, which is much cheaper than finding out when everything is finished."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Go over your stories before choosing the first",
+      "texto": "Use this prompt when you have several stories written and have not started building yet. The agent tells you which INVEST condition each one fails and suggests ways to split the big ones. It leaves this in a separate file, so your list does not change until you decide.",
+      "pieza": "P-006"
+    },
+    {
+      "titulo": "Check that the story is ready to start",
+      "texto": "It is ready when its purpose is clear, its conditions are agreed and it does not depend on something unfinished. Write that list in the project instructions: the prompt tells the agent to respect it, but does not supply it.",
+      "pieza": "P-023"
+    },
+    {
+      "titulo": "Split by what the person will be able to see",
+      "texto": "Separating the database, the server and the screen also gives small pieces, but none of them can be shown to the person who made the request. Look for pieces that person can try, even if the first one does very little."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0010",
+    "CAP-0008",
+    "CAP-0098",
+    "CAP-0003"
+  ],
+  "fuentes": [
+    {
+      "texto": "Wake, B. (2003). *INVEST in good stories, and SMART tasks*.",
+      "url": "https://xp123.com/articles/invest-in-good-stories-and-smart-tasks/",
+      "etiqueta": "XP123"
+    }
+  ],
+  "libro": "Chapter 3, pages 69 and 71 to 73 (Spanish edition).",
+  "huella": "798da152534e2bbd"
+}

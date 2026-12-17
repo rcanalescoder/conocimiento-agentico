@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0088",
+  "definicion": "A human gate is a point in the work where the agent stops until an authorised person says yes. It is placed where going on without permission would be expensive to undo: before building, before merging and before releasing.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it takes for the gate to close",
+      "parrafos": [
+        "Asking the agent to wait is the first step. In a study by Abdo and Brom, from 2026, the agent coordinating the work judged its own checks: it found undeclared changes in 11 blocks of work out of 247 and stopped in only 4. If the one who wants to get through is the one who opens, the gate does not close properly.",
+        "What a program can check should be checked by a program, and the person decides the rest. They also have to know what they are approving. A gate that shows forty pages is crossed without reading."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Publishing a hotel's prices",
+      "parrafos": [
+        "A hotel changes its summer rates with an agent's help. There are two gates. At the first, the manager approves the price table before anything is touched. At the second, the head of reception authorises its release, once the tests have passed on that same version.",
+        "Between the two, somebody corrects the price of one room in the table. On reaching the second gate, the agent compares the version with the one the manager approved, sees that it does not match and asks for the yes again, showing only the line that has changed. The manager takes ten seconds, and the hotel does not publish a price nobody had approved."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "How many to have",
+      "parrafos": [
+        "Two or three are usually enough. If every step has to be authorised, people approve out of habit, and the important gates become invisible among the others."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Require checks and authorisation on the same version",
+      "texto": "Use this prompt for the moment of merging a change that has already been approved. The agent prepares the candidate version and merges it only if continuous integration has passed on it and it has permission. It considers the work closed when it sees that it has reached the main branch.",
+      "pieza": "P-121"
+    },
+    {
+      "titulo": "Write down who can open each gate",
+      "texto": "Without a name or a role, it will be opened by whoever is there. Also note who stands in for that person during holidays."
+    },
+    {
+      "titulo": "Show what changes and not everything there is",
+      "texto": "Whoever approves needs to see the difference from the last thing they approved and the doubts that remain. With that they can really decide."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0084",
+    "CAP-0089",
+    "CAP-0122",
+    "CAP-0231"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 8, 9, 12, 13, 14, 19 and 20 and appendices A and B, pages 185, 207, 274, 292, 298, 349, 353, 381, 423 and 431 (Spanish edition).",
+  "huella": "3c5188b386484a0d"
+}

@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0108",
+  "definicion": "Un caso de abuso cuenta qué intentaría hacer alguien que quiere aprovecharse del programa o estropearlo, y qué debe ocurrir entonces. Se escribe igual que los demás casos, con sus datos y con su resultado esperado.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Pensar como quien hace trampas",
+      "parrafos": [
+        "Los casos normales describen a personas que quieren lo mismo que tú: comprar, reservar, consultar. Un caso de abuso parte de otra intención. Alguien quiere entrar sin pagar, ver datos ajenos o llevarse mil vales de un descuento pensado para uno.",
+        "No hace falta ser especialista para escribir los primeros. Quien atiende al público suele saber qué trucos intenta la gente. Para no dejar huecos se puede recorrer una lista conocida, como la de los diez riesgos más comunes de OWASP, y descartar con un motivo los que no aplican."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El vale de bienvenida de una heladería",
+      "parrafos": [
+        "Una heladería regala un helado a quien se registre por primera vez. El caso normal está escrito y probado. Quien atiende el mostrador dice enseguida qué va a pasar, y de ahí sale el primer caso de abuso:"
+      ],
+      "codigo": "Escenario: el mismo cliente intenta repetir\n  Dado que luis@ejemplo.es ya gastó su vale\n  Cuando se registra como ==luis+2@ejemplo.es==\n    con el mismo teléfono\n  Entonces la cuenta se crea\n    y no recibe otro vale\n\nRequisito que faltaba: FR-025, un vale por teléfono",
+      "despues": [
+        "El caso ha descubierto una decisión que nadie había tomado, qué identifica a un cliente. La heladería elige el teléfono y acepta que alguien con dos líneas consiga dos helados. No merece la pena perseguirlo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Añade un caso de abuso a cada cambio delicado",
+      "texto": "Como mínimo, en los que tocan dinero, permisos, datos personales o regalos. El catálogo propone una skill, «seguridad», que recorre una lista de riesgos y los convierte en requisitos con su prueba; está pendiente de revisión."
+    },
+    {
+      "titulo": "Pregunta a quien trata con los clientes",
+      "texto": "En diez minutos te contará más trucos reales que una lista genérica. Y sabrá cuáles ocurren todas las semanas."
+    },
+    {
+      "titulo": "Decide hasta dónde merece la pena",
+      "texto": "Evitarlo todo hace el programa incómodo para los demás. Escribe qué abuso aceptas y por qué, para que nadie lo tome por un descuido."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0106",
+    "CAP-0103",
+    "CAP-0026",
+    "CAP-0027"
+  ],
+  "fuentes": [],
+  "libro": "Apéndice A, página 394."
+}

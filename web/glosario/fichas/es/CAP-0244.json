@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0244",
+  "definicion": "Aquí se juntan dos costumbres. Las ideas que se le ocurren al agente se apuntan como propuestas y no se construyen sin permiso. Y cuando tú criticas algo, el agente explica qué ha entendido antes de rehacerlo y, si no está de acuerdo, lo dice.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Ni añadir por su cuenta ni dar la razón siempre",
+      "parrafos": [
+        "A un agente le cuesta poco añadir cosas. Pides un formulario y llega con un buscador, un botón para exportar y tres colores. Cada añadido parece un regalo, pero hay que probarlo, mantenerlo y explicarlo. Si era buena idea, seguirá siéndolo mañana, cuando alguien la apruebe.",
+        "Con las críticas ocurre algo parecido. Muchos agentes se disculpan y lo cambian todo, incluso cuando la persona había entendido mal. O corrigen exactamente el ejemplo que has puesto y dejan igual los otros diez casos. Explicar primero lo entendido evita las dos cosas."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La crítica a una carta de restaurante",
+      "parrafos": [
+        "Una restauradora mira la carta que ha preparado el agente para la web y dice: «Esto está fatal, la sopa no puede ir después del pescado». Antes de mover la sopa, el agente contesta:"
+      ],
+      "codigo": "He entendido: el orden debe seguir el de una comida.\nSospecho que no es solo la sopa: ==también están\nmal la ensalada y el pan==.\n\nPor qué está así: ordené por precio, como en\n  la carta impresa que me pasaste.\nMe parece mejor tu orden, salvo en los menús\n  de grupo, donde el precio ayuda a elegir.\n\nPropuesta aparte, sin hacer: fotos de los platos.",
+      "despues": [
+        "Ella confirma el orden, le da la razón en los grupos y rechaza las fotos. Un agente que hubiera movido solo la sopa habría recibido otras dos quejas esa misma tarde."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe las dos costumbres en el proyecto",
+      "texto": "Usa esta petición en las instrucciones permanentes. El agente no añade comportamiento que nadie ha pedido, apunta sus ideas aparte, explica lo que ha entendido de tus críticas y busca el problema general detrás de cada ejemplo.",
+      "pieza": "P-040"
+    },
+    {
+      "titulo": "Revisa las propuestas con calma",
+      "texto": "Míralas una vez por semana y contesta a todas, aunque sea con un no. Si nadie las lee, es mejor no pedirlas."
+    },
+    {
+      "titulo": "Di qué te molesta y para quién",
+      "texto": "«Está fatal» obliga a adivinar. «Un cliente no encontraría el postre» permite arreglarlo bien."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0136",
+    "CAP-0193",
+    "CAP-0096",
+    "CAP-0010"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 3 y 4 y apéndice A, páginas 70, 123 y 370."
+}

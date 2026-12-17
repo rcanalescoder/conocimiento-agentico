@@ -1,0 +1,77 @@
+{
+  "id": "CAP-0199",
+  "definicion": "Antes de empezar un trabajo grande, se calcula a ojo cuánto va a gastar y se compara con lo que queda de la cuota. Así no se acaba a mitad, con los ficheros a medias y sin poder seguir hasta el día siguiente.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Una estimación, no una factura",
+      "parrafos": [
+        "Las suscripciones suelen tener límites por horas y por semana, y el pago por uso tiene un presupuesto. En los dos casos, un trabajo con varios agentes puede gastar en una hora lo que normalmente dura tres días.",
+        "El agente no sabe exactamente cuánto te queda ni cuánto consumirá. Puede contar los pasos que prevé, comparar con una tarea parecida y decirte si va justo. Con eso basta para decidir si se hace entero, por partes o la semana que viene."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Traducir el archivo de un periódico local",
+      "parrafos": [
+        "Un periódico local quiere traducir 600 artículos de su archivo. Antes de lanzarlo, el agente traduce diez, mide lo que han costado y calcula que todos juntos gastarían el 85 % de la cuota semanal, cuando solo queda un 40 %. El periódico decide repartirlos en tres semanas."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Tres formas de hacerlo",
+      "columnas": [
+        "Opción",
+        "Gasto estimado",
+        "Qué pasa con la semana"
+      ],
+      "filas": [
+        [
+          "Los 600 hoy",
+          "El 85 % de la cuota semanal",
+          "Queda un 40 %: no llega"
+        ],
+        [
+          "Los 200 más leídos",
+          "Un 28 %",
+          "Llega y sobra para lo demás"
+        ],
+        [
+          "Los 600 en tres semanas",
+          "Un 28 % cada una",
+          "Llega, con entregas parciales"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Lo que se vio con los diez primeros",
+      "parrafos": [
+        "Costaron el doble de lo que se había supuesto, porque los artículos antiguos tenían las notas al pie mezcladas con el texto. Sin la muestra, la estimación habría sido otra y el trabajo se habría parado a los dos días. El periódico elige la tercera opción, y empieza por los más leídos."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide la estimación antes de lanzar",
+      "texto": "Usa esta petición en las instrucciones del proyecto. Para una tarea grande, el agente calcula llamadas y subagentes, lo compara con lo que le digas que marca `/usage` y espera tu visto bueno. Tómalo como una orientación.",
+      "pieza": "P-088"
+    },
+    {
+      "titulo": "Mide con una muestra",
+      "texto": "Haz una parte pequeña, con casos de varios tipos, y multiplica. Es más fiable que cualquier cálculo previo, y además enseña los casos raros."
+    },
+    {
+      "titulo": "Prepara un punto en el que parar",
+      "texto": "Divide el trabajo para que, si la cuota se acaba, lo hecho hasta ahí se pueda usar."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0200",
+    "CAP-0171",
+    "CAP-0202",
+    "CAP-0209"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2, 10 y 15 y apéndices A, B y C, páginas 39, 230, 235, 304, 305, 306, 378, 423, 435 y 446."
+}

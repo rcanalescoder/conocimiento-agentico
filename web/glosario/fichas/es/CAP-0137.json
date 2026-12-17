@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0137",
+  "definicion": "Son las instrucciones que el agente lee al empezar cada sesión sin que nadie se las repita. Se guardan en un fichero del proyecto y recogen lo que vale para cualquier tarea: qué es el producto, cómo se prueba y qué no se puede tocar.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué merece estar en ese fichero",
+      "parrafos": [
+        "El agente empieza cada sesión sin recordar la anterior. Lo que le dijiste ayer en la conversación no existe hoy. Escribirlo una vez ahorra repetirlo, pero cada línea ocupa espacio en todas las sesiones, incluidas aquellas en las que no hace falta.",
+        "Una prueba sencilla es pensar qué pasaría si la línea no estuviera. Si el agente se equivocaría a menudo, se queda. Si solo importa al publicar, va en una skill que se lea entonces. Si es algo que no admite un descuido, necesita además una comprobación, porque una instrucción orienta y no obliga."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El fichero de una aplicación de aparcamientos",
+      "parrafos": [
+        "Una empresa de aparcamientos tenía unas instrucciones de cuatro páginas que el agente cumplía a medias. Las reducen a esto, y pasan el resto a ficheros aparte que se leen cuando tocan:"
+      ],
+      "codigo": "# Aparcamientos Centro\n\nAplicación para reservar plaza. JavaScript y Node.\n\n- Pruebas: npm test. Antes y después de cada cambio.\n- Requisitos en specs/. Léelos antes de cambiar nada\n  que el usuario note.\n- ==Las pruebas de tests/aprobadas/ no se modifican.==\n- Los importes van en céntimos.\n- Para publicar, sigue docs/publicar.md.",
+      "despues": [
+        "La tercera regla es la única que protegen también con programas: un hook, que avisa durante la sesión, y la verja, que revisa el cambio antes de integrarlo. En las demás, un olvido se ve enseguida y se corrige. En esa, podría pasar desapercibido durante meses."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe el mapa y las normas del proyecto",
+      "texto": "Usa esta petición al empezar. El agente describe el producto, dice dónde está cada cosa y reparte las reglas entre las que valen para todos tus proyectos, las de este y las de una tarea concreta. Lee lo que haya escrito antes de darlo por bueno.",
+      "pieza": "P-018"
+    },
+    {
+      "titulo": "Quita una línea por cada línea nueva",
+      "texto": "O, al menos, repásalo cada mes. Los ficheros de instrucciones crecen con facilidad y casi nunca adelgazan."
+    },
+    {
+      "titulo": "Haz que el relevo también se lea al empezar",
+      "texto": "El catálogo propone un hook que carga las reglas y el estado de la sesión anterior al abrir otra, «Cargar la constitución y el relevo al empezar», pendiente de revisión."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0145",
+    "CAP-0153",
+    "CAP-0081",
+    "CAP-0184"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2, 11 y 19, páginas 31, 36, 39, 40, 258 y 347."
+}

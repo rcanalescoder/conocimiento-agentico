@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0031",
+  "definicion": "A property-based test checks a statement that must always be true, using lots of data made up by the computer. Instead of writing a case with its result, you write the condition and the tool looks for an example that breaks it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it finds that examples do not",
+      "parrafos": [
+        "Examples are chosen by a person, so they cover what that person has thought of. A tool of this kind tries hundreds of combinations, including the odd ones. When one fails, it keeps reducing it until it reaches the smallest one that still fails, which can usually be understood at a glance.",
+        "The hard part is finding the statement. It has to hold for any input and must not repeat the program's calculation, because then it would share its mistakes. Statements about what is preserved usually work: the total does not change, the number is never negative, doing something twice gives the same as doing it once."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Splitting the bill for a dinner",
+      "parrafos": [
+        "An application divides the bill for a dinner among the diners. The examples written by hand all pass. The team adds a property, that the shares add up exactly to the total, and the tool tries it with random amounts and groups:"
+      ],
+      "codigo": "Property: the sum of the shares equals the total\n  500 cases tried\n\n✗ Counterexample, reduced from €8,417.93 among 11:\n    ==total €0.01, 2 people== → shares €0.01 and €0.01\n    sum €0.02\n  Seed: 48213",
+      "despues": [
+        "With one cent between two people, the program charged two. Nobody would have written that example, but the same mistake appeared with ordinary bills that do not divide exactly. The seed allows the same search to be repeated tomorrow."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for properties taken from the requirements",
+      "texto": "Use this prompt for calculations, limits and rules that apply at the same time to the same data. The agent reads the requirements without looking at the code, writes the properties and shows you what it finds without correcting anything. It works better with a different agent from the one that did the programming.",
+      "pieza": "P-013"
+    },
+    {
+      "titulo": "Turn each counterexample into a fixed case",
+      "texto": "The random search may not pass that way again. If you save the example as a normal test, the failure is always watched."
+    },
+    {
+      "titulo": "Fix the seed in the checks",
+      "texto": "Without it, the same version may pass in the morning and fail in the afternoon, and the team will end up ignoring it."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0026",
+    "CAP-0030",
+    "CAP-0054",
+    "CAP-0040"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 4 and 12 and appendix A, pages 106, 107, 108, 113, 273 and 365 (Spanish edition).",
+  "huella": "e4a1534358c991b0"
+}

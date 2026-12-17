@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0105",
+  "definicion": "Hay acciones que no tienen vuelta atrás o que cuestan mucho deshacer: borrar datos, publicar, instalar programas o gastar dinero. El agente se detiene antes de cada una, explica qué va a pasar y espera un sí.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué pasa con buenas intenciones",
+      "parrafos": [
+        "Cuando un agente borra algo que hacía falta, normalmente estaba intentando ayudar. Encuentra una carpeta que parece vieja, unos datos de prueba que estorban o un fichero que impide terminar, y lo quita. Desde su punto de vista, ha hecho limpieza.",
+        "La pregunta sirve si da información. Cuando solo pide permiso para continuar, se responde que sí por costumbre. Una buena pregunta dice qué se va a borrar, cuánto hay, si existe copia y qué ocurriría si no se borrase."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La limpieza de una base de datos",
+      "parrafos": [
+        "El agente de una aplicación de rutas de montaña encuentra miles de rutas sin nombre y cree que son restos de pruebas. Antes de borrarlas, pregunta con los datos a la vista:"
+      ],
+      "codigo": "Voy a borrar de la base de datos REAL:\n  4.312 rutas sin nombre\n  creadas entre 2021 y hoy, ==la última, hace 2 horas==\n\nCopia de seguridad: la de anoche, 03:00\nSi no se borran: la lista tarda 4 segundos más\n\nNo he borrado nada. Espero tu respuesta.",
+      "despues": [
+        "La responsable se fija en la última, de hacía dos horas. Son las rutas que la gente graba caminando y todavía no ha titulado. La solución no era borrarlas, sino dejar de mostrarlas en la lista."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe qué necesita siempre tu permiso",
+      "texto": "Usa esta petición en las instrucciones del proyecto. La petición enumera las acciones que nunca se hacen sin un sí expreso, como publicar, borrar datos, instalar o gastar, y añade una comprobación para lo que un guion podría cambiar sin que se note.",
+      "pieza": "P-037"
+    },
+    {
+      "titulo": "Trabaja con una copia de los datos",
+      "texto": "El agente no necesita la base de datos real para casi nada. Si no puede llegar a ella, no hay pregunta que valga más."
+    },
+    {
+      "titulo": "Comprueba que sabes recuperar",
+      "texto": "Una copia de seguridad que nunca se ha restaurado es una esperanza. Haz el ensayo antes de necesitarlo."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0086",
+    "CAP-0088",
+    "CAP-0117",
+    "CAP-0015"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2, 6, 10 y 19 y apéndices B y C, páginas 40, 148, 222, 243, 348, 423, 441, 442, 464 y 465."
+}

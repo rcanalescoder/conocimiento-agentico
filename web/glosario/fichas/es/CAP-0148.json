@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0148",
+  "definicion": "Si le has pedido al agente lo mismo en varias sesiones, conviene escribirlo una vez como procedimiento y reutilizarlo. Así se pide con una palabra, se siguen siempre los mismos pasos y las mejoras no se pierden.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cuándo merece la pena",
+      "parrafos": [
+        "La primera vez todavía estás descubriendo qué quieres. La segunda, repites con algún cambio. A la tercera ya sabes qué partes son fijas y cuáles dependen del caso, y ese es buen momento para escribirlo. Hacerlo antes suele dar un procedimiento que no se vuelve a usar.",
+        "La repetición a veces se disfraza. No pides siempre lo mismo con las mismas palabras, pero corriges siempre lo mismo: que falta la fecha, que el tono es demasiado formal, que se ha olvidado un apartado. Esas correcciones son el contenido más valioso del procedimiento."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El parte semanal de una empresa de jardinería",
+      "parrafos": [
+        "Una empresa de jardinería pide cada viernes al agente un resumen de los trabajos para sus clientes. Durante tres semanas, la encargada hace las mismas tres correcciones: quitar los nombres de los jardineros, decir las horas en números redondos y añadir qué se hará la semana siguiente.",
+        "A la cuarta, el agente propone convertirlo en una skill y enseña un borrador con esas tres correcciones ya incluidas. La encargada cambia una frase y lo aprueba. Desde entonces pide «el parte», y lo que antes llevaba media hora de ajustes llega bien a la primera. Cuando un cliente solicita fotos, se añade un paso, y todos los partes las llevan desde ese viernes."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Qué hay que mirar en el borrador",
+      "parrafos": [
+        "Sobre todo, cuándo dice que debe usarse. Si la descripción es vaga, el agente no la cargará en el momento adecuado o la usará cuando no toca."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Deja que el agente te avise",
+      "texto": "Usa esta petición en las instrucciones permanentes. Cuando detecta que le pides lo mismo en varias sesiones, propone una skill y te enseña el borrador antes de crearla.",
+      "pieza": "P-004"
+    },
+    {
+      "titulo": "Guarda las correcciones que repites",
+      "texto": "Apúntalas aunque todavía no haya procedimiento. Dentro de dos semanas serán la mejor parte del borrador."
+    },
+    {
+      "titulo": "Retira las que nadie use",
+      "texto": "Un procedimiento viejo que el agente encuentra por casualidad puede hacer más daño que no tener ninguno."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0138",
+    "CAP-0197",
+    "CAP-0160",
+    "CAP-0177"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 2 y apéndice A, páginas 49, 361, 417 y 418."
+}

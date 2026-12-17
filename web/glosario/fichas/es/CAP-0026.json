@@ -1,0 +1,88 @@
+{
+  "id": "CAP-0026",
+  "definicion": "Los casos límite son los que están justo en el borde de una regla: el cero, el máximo permitido y los valores que quedan un paso por encima o por debajo. En ellos se descubren las decisiones que nadie había tomado.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué los fallos se juntan en los bordes",
+      "parrafos": [
+        "En el centro de una regla casi todos entienden lo mismo. Las dudas están en la frontera: si «hasta 10» incluye el 10, si una lista vacía es un error o si dos límites a la vez se suman. Un programa puede pasar todas las pruebas normales y equivocarse justo ahí.",
+        "Las fronteras no siempre están escritas, y a veces hay que calcularlas. Si una tarjeta permite gastar 1.000 euros al mes y ya se han gastado 940, el borde está en 60 euros. Ese número no aparece en ningún documento y es el que interesa probar."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El equipaje de una compañía de autobuses",
+      "parrafos": [
+        "Una compañía de autobuses admite una maleta de hasta 20 kilos por viajero y cobra 5 euros por cada kilo de más, aunque esté solo empezado. Antes de escribir las pruebas se prepara una tabla con los bordes: 0, 20, 20,1 y 40,1 kilos. Al rellenarla aparece una pregunta que la regla no contestaba, si hay un peso máximo."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "La tabla de la maleta",
+      "columnas": [
+        "Peso",
+        "Recargo",
+        "Decisión que fija"
+      ],
+      "filas": [
+        [
+          "0 kg",
+          "0 €",
+          "Viajar sin maleta es normal, no un error"
+        ],
+        [
+          "20 kg",
+          "0 €",
+          "El límite está incluido"
+        ],
+        [
+          "20,1 kg",
+          "5 €",
+          "Cada kilo empezado cuenta entero"
+        ],
+        [
+          "21 kg",
+          "5 €",
+          "Un kilo justo de más"
+        ],
+        [
+          "40,1 kg",
+          "Dudoso",
+          "Nadie ha dicho si hay un máximo"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué se hizo con el dudoso",
+      "parrafos": [
+        "La compañía contestó que por encima de 32 kilos la maleta no viaja, por la espalda de quien carga. Era una norma de seguridad que todos los conductores conocían y que nadie había contado. La tabla se corrigió con ese límite y con sus propios bordes, 32 y 32,1."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide la tabla antes que las pruebas",
+      "texto": "Usa esta petición en cuanto una regla tenga un número o un límite. El agente prepara los casos, marca los que no sabe resolver y espera. Si las pruebas se escriben antes, los resultados dudosos los habrá decidido él.",
+      "pieza": "P-029"
+    },
+    {
+      "titulo": "Usa la skill si la regla ya está en la especificación",
+      "texto": "Hace el recorrido completo: calcula las fronteras, agrupa lo que se comporta igual y guarda la tabla que apruebes. También sirve cuando cambia un máximo, porque dice qué casos dan ahora otro resultado.",
+      "pieza": "S-casos-limite"
+    },
+    {
+      "titulo": "Mira los límites que coinciden",
+      "texto": "Dos reglas correctas por separado pueden chocar cuando se cumplen a la vez. Añade al menos un caso en el que ocurran las dos."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0011",
+    "CAP-0031",
+    "CAP-0036",
+    "CAP-0003"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 4 y 10 y apéndices A y C, páginas 83, 84, 85, 97, 121, 246, 368, 396, 453 y 460."
+}

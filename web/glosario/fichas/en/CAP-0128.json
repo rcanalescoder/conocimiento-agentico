@@ -1,0 +1,50 @@
+{
+  "id": "CAP-0128",
+  "definicion": "Regenerating a module means writing it again in full from its specification, its cases and its tests, instead of going on correcting the existing one. The two are then compared with the same data to see how they differ.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "When it is worth it",
+      "parrafos": [
+        "A module with many patches reaches a point at which each fix causes another. If what it has to do is well written down, an agent can do it again in a short time. If it is not, regenerating amounts to building it blind, and it is better to obtain the specification of what exists first.",
+        "That the tests pass is not enough to swap one for the other. The old module does things nobody wrote down, and the new one will not do them. That is why real inputs are recorded, both are run and each difference is examined. Some will be improvements, and others, requirements that were missing."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The routes of a refuse service",
+      "parrafos": [
+        "A city council regenerates the module that shares out the streets among the refuse lorries, after five years of patches. The new one passes all 48 tests. When the two are compared with a month's routes, three differences appear:"
+      ],
+      "codigo": "30 days of recorded routes\n  same         27 days\n  different    ==3 days==\n\n  12/03 and 19/03  the new one saves 4 km. Expected.\n  24/03            the old one does not go down\n                   the High Street; ==the new one does==.\n\nQuestion: there is no requirement about the High Street.",
+      "despues": [
+        "That was the day of the procession, and somebody had put the exception into the code by hand. The council decides that it must be possible to mark closed streets, and adds that as a requirement. The new module goes into service the following week."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Regenerate on a branch and compare",
+      "texto": "Use this prompt when the module has its specification, its cases and its tests up to date. The agent writes it again without touching that material, runs the test suite and runs both modules with the same inputs.",
+      "pieza": "P-067"
+    },
+    {
+      "titulo": "Use the skill if the code comes from a generator",
+      "texto": "That is a different case: the module is not written by an agent but by a program, from a model. The skill generates again, compares and asks you about the differences you had not requested.",
+      "pieza": "S-regenerar"
+    },
+    {
+      "titulo": "Record the inputs before starting",
+      "texto": "A month of real use shows cases nobody would make up. Remove the personal data before saving them."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0024",
+    "CAP-0126",
+    "CAP-0124",
+    "CAP-0310"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 5, 7 and 14 and appendices A, B and C, pages 132, 177, 179, 298, 372, 405, 432 and 455 (Spanish edition).",
+  "huella": "f58636edba98637b"
+}

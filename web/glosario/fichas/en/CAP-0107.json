@@ -1,0 +1,81 @@
+{
+  "id": "CAP-0107",
+  "definicion": "Known vulnerabilities are security faults that have already been published, with a number and with the versions they affect. Comparing your libraries with those lists tells you which ones you have inside. What to do about each one is decided by a person.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "How to read the results",
+      "parrafos": [
+        "Each published fault comes with a severity, normally with a score from 0 to 10. That score is about the fault in general, not about your program. A very serious one in a function you do not use can wait, and a medium one on the login screen cannot.",
+        "The query is made by sending a public service, such as OSV, the name and version of each library and the registry it comes from (npm or PyPI, for example). Nothing else needs to be sent, and it is worth making sure that nothing else is. As the list grows daily, a clean result is valid only for the date on which it was obtained."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Three alerts in a note-sharing application",
+      "parrafos": [
+        "An application for sharing notes compares its 58 libraries with the public list and receives three alerts. Sorted by score, the first would be the most urgent. On looking at how each library is used, the order changes. The one with the highest score is used only in the tests, and the urgent one is the second, because it opens files that anyone uploads."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "From the score to the decision",
+      "columnas": [
+        "Library",
+        "Score",
+        "How it is used here",
+        "Decision"
+      ],
+      "filas": [
+        [
+          "The one that reads images",
+          "9.8",
+          "Only in the tests, never released",
+          "Update this week"
+        ],
+        [
+          "The one that opens uploaded PDFs",
+          "6.5",
+          "With files that anyone uploads",
+          "Update today"
+        ],
+        [
+          "The one for dates",
+          "5.3",
+          "In a function that is not called",
+          "Accepted until June, with a reason"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "The exception is written down too",
+      "parrafos": [
+        "Accepting an alert is a reasonable decision if it carries a reason, a name and a date for looking at it again. If it is only silenced, the next person who sees it will not know whether somebody thought about it or nobody noticed."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Consult the list on every change and every week",
+      "texto": "On every change, because a new library may come in. Every week, because the alert may be new even if your code has not changed. The catalogue proposes for this the prompt “Security” and the skill “detect-vulnerabilities”, both awaiting review."
+    },
+    {
+      "titulo": "Agree beforehand what stops a release",
+      "texto": "Decide calmly from what severity things stop and who can authorise an exception. On release day, everyone will be in a hurry."
+    },
+    {
+      "titulo": "Note how each affected library is used",
+      "texto": "It is the fact that turns a general score into a decision for your program. The agent can look for it in the code and show you."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0104",
+    "CAP-0102",
+    "CAP-0106",
+    "CAP-0110"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 6, page 163 (Spanish edition).",
+  "huella": "05a463b1e6a0efdf"
+}

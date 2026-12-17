@@ -1,0 +1,82 @@
+{
+  "id": "CAP-0098",
+  "definicion": "Cuando un cambio es demasiado grande para revisarlo de una vez, se parte en varios que se puedan entender, probar e integrar por separado. Cada trozo deja el programa funcionando y lleva su requisito, su código y sus pruebas.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cómo saber que es demasiado grande",
+      "parrafos": [
+        "Una señal clara es que explicar el cambio exige media pantalla de contexto. Otra, que quien lo revisa empieza leyendo con atención y acaba pasando páginas. A un agente también le afecta: con muchas cosas entre manos pierde de vista las primeras, y un error al principio se arrastra hasta el final.",
+        "El corte importa tanto como el tamaño. Si se hace primero toda la base de datos, luego el servidor y por último las pantallas, nadie puede probar nada hasta el tercer trozo. Es mejor que cada uno haga algo completo, aunque sea poco."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El carné digital de una biblioteca universitaria",
+      "parrafos": [
+        "Una biblioteca quiere sustituir el carné de plástico por uno en el móvil. El primer cambio que prepara el agente toca 41 ficheros, y nadie se atreve a aprobarlo. Lo dividen en cuatro, y cada uno se puede usar en cuanto se integra: ver el carné, abrir el torno, sacar libros y anular el de un móvil perdido."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Los cuatro trozos del carné",
+      "columnas": [
+        "Trozo",
+        "Qué se puede hacer al terminarlo",
+        "Requisito"
+      ],
+      "filas": [
+        [
+          "1",
+          "Ver el carné en el móvil, sin usarlo para nada",
+          "FR-040"
+        ],
+        [
+          "2",
+          "Abrir el torno de entrada con él",
+          "FR-041"
+        ],
+        [
+          "3",
+          "Sacar libros",
+          "FR-042"
+        ],
+        [
+          "4",
+          "Anular el carné de un móvil perdido",
+          "FR-043"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Lo que se vio al partirlo",
+      "parrafos": [
+        "En una lista tan corta se nota que el cuarto tiene que ir antes que el segundo. Si se puede entrar con el móvil y no se puede anular uno robado, hay un problema desde el primer día. Entre 41 ficheros, ese detalle no lo había visto nadie."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pon en cada trozo su requisito y su código",
+      "texto": "Usa esta petición al preparar cada parte. Evita que el requisito vaya en un trozo y el código en otro, y pide explicar por qué no hace falta tocar la especificación cuando el trabajo no cambia ningún acuerdo. Cómo se parte el cambio lo decides tú.",
+      "pieza": "P-060"
+    },
+    {
+      "titulo": "Corta por lo que se puede enseñar",
+      "texto": "Pregúntate qué podría probar alguien al acabar cada trozo. Si la respuesta es que nada, une ese trozo con el siguiente."
+    },
+    {
+      "titulo": "Separa los arreglos de lo nuevo",
+      "texto": "Ordenar el código y añadir una función a la vez hace que no se vea cuál de las dos cosas ha cambiado el comportamiento. Primero una y después la otra."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0096",
+    "CAP-0001",
+    "CAP-0182",
+    "CAP-0100"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2, 10 y 14 y apéndices A y C, páginas 44, 243, 246, 298, 301, 376, 383, 401, 479 y 486."
+}

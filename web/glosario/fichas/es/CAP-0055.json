@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0055",
+  "definicion": "Son errores que se repiten al escribir escenarios: pasos que hablan de botones, resultados que nadie puede ver, datos de partida que faltan o varias reglas en un solo caso. El escenario parece correcto y, sin embargo, no comprueba lo que dice.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cómo se cuelan",
+      "parrafos": [
+        "Un escenario se lee como una frase normal, y eso hace que se revise con menos cuidado que el código. Además, detrás de cada paso hay una función que alguien ha escrito, y puede comprobar menos de lo que promete el texto. «Entonces el cliente recibe el reembolso» queda muy claro, aunque la función solo mire que no haya aparecido un error.",
+        "Los agentes escriben escenarios con mucha soltura y en gran cantidad. Ahí está el riesgo: veinte casos bien redactados dan sensación de seguridad, y puede que ocho repitan lo mismo con otras palabras."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un escenario de una aplicación de taxis",
+      "parrafos": [
+        "En una aplicación de taxis, la regla dice que anular el viaje es gratis durante los dos primeros minutos. El primer escenario que escribe el agente tiene cuatro de estos fallos. El segundo cuenta el mismo caso y sí se puede comprobar:"
+      ],
+      "codigo": "Antes\n  Dado un viaje\n  Cuando pulso el botón rojo y después Aceptar\n  Entonces ==estadoViaje vale 3==\n    y todo funciona bien\n\nDespués\n  Dado un viaje pedido hace 1 minuto y 59 segundos\n  Cuando el cliente lo anula\n  Entonces no se le cobra nada\n    y el conductor recibe el aviso",
+      "despues": [
+        "En el primero falta cuánto tiempo ha pasado, que es justo lo que decide el resultado. Los pasos dependen de los botones, el estado 3 no significa nada para un cliente y «funciona bien» no se puede comprobar."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Revisa los escenarios antes de aprobarlos",
+      "texto": "Usa esta petición cuando lleguen escenarios nuevos, mejor en una sesión distinta de la que los escribió. El agente señala palabras fuera del vocabulario, pasos ambiguos, resultados que no se ven y funciones que comprueban menos de lo que dicen. No modifica ninguno.",
+      "pieza": "P-009"
+    },
+    {
+      "titulo": "Lee primero el Entonces",
+      "texto": "Si no describe algo que el usuario pueda notar, el escenario está mal aunque lo demás sea perfecto."
+    },
+    {
+      "titulo": "Junta los pasos que dicen lo mismo",
+      "texto": "«Dado un cliente registrado» y «Dado que hay un usuario dado de alta» acabarán teniendo dos funciones distintas. Elige una redacción y reutilízala."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0027",
+    "CAP-0052",
+    "CAP-0229",
+    "CAP-0034"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 4 y apéndice A, páginas 92, 93, 94 y 364."
+}

@@ -1,0 +1,77 @@
+{
+  "id": "CAP-0096",
+  "definicion": "Antes de empezar, se decide cuánto control necesita un cambio según lo que toca. Corregir una errata no exige lo mismo que modificar cómo se cobra, y aplicar el mismo proceso a los dos acaba haciendo que nadie lo siga.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué decide el tamaño",
+      "parrafos": [
+        "El tamaño no se mide en líneas. Una sola línea puede cambiar un impuesto, y quinientas pueden ser un cambio de nombre sin ningún efecto. Lo que cuenta es si cambia lo que hace el programa y a quién afecta un error: dinero, identidad, datos personales o una regla del negocio.",
+        "Los cambios pequeños también dejan rastro. Si se corrigen directamente en el código sin mirar la especificación, al cabo de unos meses las dos cuentan cosas distintas. El control se reduce, pero no se apaga."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Tres cambios de una mañana en una tienda de vinos",
+      "parrafos": [
+        "Una tienda de vinos en línea recibe tres peticiones la misma mañana. Las tres se resuelven tocando una línea. La errata se corrige sin más, y subir la edad mínima para comprar pasa primero por la especificación y por la dueña, porque es una obligación legal."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "El camino de cada cambio",
+      "columnas": [
+        "Petición",
+        "Qué toca",
+        "Qué se hace"
+      ],
+      "filas": [
+        [
+          "Corregir «vino tino» en la portada",
+          "Un texto",
+          "Se guarda en Git, con las pruebas en verde"
+        ],
+        [
+          "Mostrar 30 vinos por página en vez de 20",
+          "Un comportamiento con requisito",
+          "Se actualiza el requisito y su prueba, y lo revisa alguien"
+        ],
+        [
+          "Pedir 18 años en lugar de 16 para comprar",
+          "Una obligación legal",
+          "Primero la especificación, aprobada por la dueña; después el código y todas las comprobaciones"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Quién pone la etiqueta",
+      "parrafos": [
+        "El agente había clasificado la tercera como pequeña, porque solo cambiaba un número. La especificación decía que la edad era una regla del negocio, y eso es lo que manda. Si la decisión quedara en manos de quien hace el cambio, habría una tentación constante de rebajarla."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Clasifica el cambio antes de empezar",
+      "texto": "Usa esta petición en las instrucciones del proyecto. El agente mira si el cambio toca el comportamiento, sigue el camino corto o el largo según lo que encuentre y no puede rebajar el tipo que dice la especificación.",
+      "pieza": "P-048"
+    },
+    {
+      "titulo": "Escribe qué partes son delicadas",
+      "texto": "Enumera en tu proyecto las que siempre necesitan revisión. Pagos, permisos y datos personales suelen estar en la lista; las demás dependen de tu negocio."
+    },
+    {
+      "titulo": "Mira si el camino corto se usa de más",
+      "texto": "Si casi todos los cambios salen como pequeños, revisa unos cuantos. O el proyecto está muy tranquilo, o la clasificación se ha relajado."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0098",
+    "CAP-0068",
+    "CAP-0090",
+    "CAP-0088"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 3, 9, 11, 12 y 21 y apéndices A, B y C, páginas 54, 194, 203, 210, 256, 267, 270, 271, 356, 374, 404, 431 y 490."
+}

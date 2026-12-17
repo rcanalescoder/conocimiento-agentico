@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0110",
+  "definicion": "A file's fingerprint, or hash, is a code that changes if any part of the file changes. Its provenance says who built it, with what code and in what process. Together they let you know whether what you are about to install is what was checked.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Two questions that get confused",
+      "parrafos": [
+        "The hash answers whether this file is the same as that one. It is worked out from the contents, and two files with the same hash are the same for practical purposes. What it does not say is whether the original could be trusted.",
+        "Provenance answers where it comes from. It is a document, normally signed, that links the package to the code it came from and to the build that made it. You need the hash to know which package you are talking about, and the provenance to know whether it deserves your trust, provided the signature belongs to whoever it claims."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The software in a car park's pay machines",
+      "parrafos": [
+        "A car park company is about to install a new version on its pay machines. Before doing so, it compares the file it has received with what is stated by the build that passed the tests, and they do not match:"
+      ],
+      "codigo": "paymachine-3.2.0.zip\n  hash received:   sha256:9f2c…a71\n  hash published:  ==sha256:41bd…0e8==\n\nPublished provenance\n  code: commit 7d1e9b4\n  built by: continuous integration, 14/09, 10:12\n  tests: 212 green\n\n==It is not the same file. Installation stopped.==",
+      "despues": [
+        "There was no attack. A technician had repackaged the program on their laptop to add a configuration file. Even so, nobody had tested that version, and it was discarded."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Build the packages in a single place",
+      "texto": "If they always come out of continuous integration, the provenance can be generated automatically and compared later. With a package made on a laptop, it is much harder to prove where it comes from."
+    },
+    {
+      "titulo": "Compare the hash before installing",
+      "texto": "It is one command and takes seconds. Put it in the installation script so that it does not depend on somebody remembering."
+    },
+    {
+      "titulo": "Read what your agent installs",
+      "texto": "Skills and plugins are packages too. The catalogue proposes two pieces, “Reviewing a package before installing it” and “audit-agent”, still awaiting review."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0104",
+    "CAP-0216",
+    "CAP-0114",
+    "CAP-0140"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 6, pages 158, 161 and 163 (Spanish edition).",
+  "huella": "6417981a8e7c3371"
+}

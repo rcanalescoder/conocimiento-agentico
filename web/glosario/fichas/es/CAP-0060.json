@@ -1,0 +1,93 @@
+{
+  "id": "CAP-0060",
+  "definicion": "La matriz de cobertura es una tabla que cruza los requisitos con sus pruebas. De un vistazo se ve qué está comprobado, qué no, y qué pruebas ya no responden a ningún requisito.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué no basta con el porcentaje",
+      "parrafos": [
+        "Las herramientas dan una cifra de cobertura que suele referirse a las líneas del programa por las que han pasado las pruebas. Un 90 % dice que se ha ejecutado casi todo, pero no que se haya comprobado el resultado, ni si lo que falta es el cálculo de los impuestos o un mensaje de despedida.",
+        "La matriz mira desde el otro lado, desde lo que se pidió. Además admite decir que algo no se comprueba y por qué, que es una información que un porcentaje esconde."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La aplicación de un comedor escolar",
+      "parrafos": [
+        "Un comedor escolar tiene una cobertura del 92 % de las líneas y el equipo está tranquilo. Al hacer la tabla por requisitos, descubre que el más delicado de todos no tiene ninguna prueba: no servir un plato con algo a lo que el alumno es alérgico."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Requisitos y pruebas del comedor",
+      "columnas": [
+        "Requisito",
+        "Casos acordados",
+        "Prueba",
+        "Estado"
+      ],
+      "filas": [
+        [
+          "FR-001 Apuntarse antes de las 9:30",
+          "4",
+          "4",
+          "Comprobado"
+        ],
+        [
+          "FR-002 No servir un plato con un alérgeno del alumno",
+          "6",
+          "0",
+          "Sin comprobar"
+        ],
+        [
+          "FR-003 Cobrar solo los días que come",
+          "5",
+          "3",
+          "Faltan 2 casos"
+        ],
+        [
+          "FR-004 El menú se lee bien en el móvil",
+          "—",
+          "—",
+          "Lo mira una persona"
+        ],
+        [
+          "Ninguno",
+          "—",
+          "2",
+          "Pruebas de una función retirada"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué contaba el 92 %",
+      "parrafos": [
+        "El código de los alérgenos se ejecutaba en otras pruebas, que pasaban por él al preparar los datos. Contaba como cubierto sin que nadie mirase el resultado. El equipo escribe primero esas seis pruebas y borra las dos que ya no protegen nada."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide que se declare lo que se ha revisado",
+      "texto": "Usa esta petición al terminar una revisión o al rellenar la tabla con ayuda de un agente. Le exige separar los ficheros que tenía que mirar de los que abrió de verdad, para que una casilla marcada signifique algo.",
+      "pieza": "P-093"
+    },
+    {
+      "titulo": "Saca la tabla de los identificadores",
+      "texto": "Si cada prueba lleva en el nombre el requisito que comprueba, un guion puede cruzarlas con la lista de casos y construir la tabla en cada cambio. Escrita a mano, dejará de ser cierta en pocas semanas."
+    },
+    {
+      "titulo": "Di siempre qué mide la cifra",
+      "texto": "Líneas, ramas, requisitos o casos son medidas distintas. «Cobertura del 90 %», sin más, se puede entender de cuatro maneras."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0013",
+    "CAP-0032",
+    "CAP-0034",
+    "CAP-0068"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 4, 10 y 18 y apéndice B, páginas 82, 83, 232, 236, 337 y 425."
+}

@@ -1,0 +1,84 @@
+{
+  "id": "CAP-0197",
+  "definicion": "Cada fallo, límite o sorpresa del trabajo se apunta y, sobre todo, se convierte en algo que evite que se repita: una regla, una prueba, una comprobación o un paso de una skill. Apuntarlo sin hacer nada más solo deja constancia.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Del apunte al cambio",
+      "parrafos": [
+        "Muchos equipos tienen un documento de lecciones aprendidas que nadie vuelve a abrir. El problema se repite, alguien recuerda que ya pasó y se añade otra línea. Lo que falta es decidir dónde tiene que vivir esa lección para que actúe sola.",
+        "El destino depende de lo que haya fallado. Si el programa hacía algo mal, una prueba. Si fue un descuido que no se puede permitir, una comprobación automática. Si faltaba un paso en un procedimiento, la skill que lo describe. Si valía para cualquier tarea, una línea en las instrucciones. Y a veces la conclusión es que no merece la pena hacer nada."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Un mes en la aplicación de una tintorería",
+      "parrafos": [
+        "Una tintorería con cinco locales repasa los apuntes del último mes. Para cada uno se pregunta qué lo habría evitado y decide dónde tiene que vivir. El vestido marcado como pantalón acaba en una prueba, y la versión que falló un sábado, en un paso nuevo de la skill de entregas."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Qué pasó y dónde quedó",
+      "columnas": [
+        "Qué pasó",
+        "Qué lo habría evitado",
+        "Dónde queda"
+      ],
+      "filas": [
+        [
+          "Un vestido marcado como pantalón",
+          "Que el lector rechace códigos repetidos",
+          "Una prueba"
+        ],
+        [
+          "Se publicó un viernes y falló el sábado",
+          "No publicar si no hay nadie al día siguiente",
+          "Un paso en la skill de entregas"
+        ],
+        [
+          "El agente escribió «cliente» y «usuario»",
+          "Avisar al encontrar la palabra retirada",
+          "Una comprobación antes de integrar"
+        ],
+        [
+          "Un proveedor cambió su logotipo",
+          "Nada razonable",
+          "Descartado"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Cómo saben si funcionó",
+      "parrafos": [
+        "Un mes después, miran si los tres primeros han vuelto a ocurrir. El del vocabulario sí, en los textos de los correos, que la comprobación no revisaba. La amplían. Un aprendizaje se da por bueno cuando el problema deja de aparecer."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Lleva cada apunte a su sitio",
+      "texto": "Usa esta skill al terminar una serie de cambios o cuando algo falle por segunda vez. Propone un destino para cada apunte, explica cómo habría evitado el fallo y espera a que lo apruebes o lo descartes.",
+      "pieza": "S-aplicar-aprendizaje"
+    },
+    {
+      "titulo": "Apunta mientras trabajas",
+      "texto": "Esta petición pide registrar cada hallazgo con lo que cambia, y señalar al final qué debería hacer un programa en vez de repetirse en la conversación.",
+      "pieza": "P-042"
+    },
+    {
+      "titulo": "Recógelos al cerrar cada cambio",
+      "texto": "La skill de cierre deja la nota con las pruebas, lo que tiene que saber quien revisa y los aprendizajes, antes de pedir que se integre.",
+      "pieza": "S-cierre"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0202",
+    "CAP-0058",
+    "CAP-0081",
+    "CAP-0148"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2, 4, 5, 10 y 14 y apéndices A, B y C, páginas 34, 123, 136, 228, 297, 370, 410, 415, 416, 438 y 456."
+}

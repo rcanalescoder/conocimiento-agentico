@@ -1,0 +1,78 @@
+{
+  "id": "CAP-0199",
+  "definicion": "Before starting a big job, you make a rough calculation of how much it is going to use and compare it with what is left of the quota. That way you do not end up stuck halfway, with files half done and unable to go on until the next day.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "An estimate, not a bill",
+      "parrafos": [
+        "Subscriptions usually have hourly and weekly limits, and pay-as-you-go has a budget. In both cases, a job with several agents can use in an hour what normally lasts three days.",
+        "The agent does not know exactly how much you have left or how much it will use. It can count the steps it foresees, compare with a similar task and tell you whether it will be tight. That is enough to decide whether to do it whole, in parts or next week."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Translating a local newspaper's archive",
+      "parrafos": [
+        "A local newspaper wants to translate 600 articles from its archive. Before launching the job, the agent translates ten, measures what they have cost and calculates that all of them together would use 85% of the weekly quota, when only 40% is left. The newspaper decides to spread them over three weeks."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Three ways of doing it",
+      "columnas": [
+        "Option",
+        "Estimated use",
+        "What happens to the week"
+      ],
+      "filas": [
+        [
+          "All 600 today",
+          "85% of the weekly quota",
+          "40% is left: not enough"
+        ],
+        [
+          "The 200 most read",
+          "28%",
+          "Enough, with some to spare for the rest"
+        ],
+        [
+          "All 600 over three weeks",
+          "28% each week",
+          "Enough, with partial deliveries"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What the first ten showed",
+      "parrafos": [
+        "They cost twice what had been assumed, because the old articles had their footnotes mixed in with the text. Without the sample, the estimate would have been different and the job would have stopped after two days. The newspaper chooses the third option, and starts with the most read."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the estimate before launching",
+      "texto": "Use this prompt in the project instructions. For a big task, the agent calculates calls and subagents, compares that with what you tell it `/usage` shows and waits for your approval. Treat it as a guide.",
+      "pieza": "P-088"
+    },
+    {
+      "titulo": "Measure with a sample",
+      "texto": "Do a small part, with cases of several kinds, and multiply. It is more reliable than any calculation made beforehand, and it also shows you the odd cases."
+    },
+    {
+      "titulo": "Prepare a point at which to stop",
+      "texto": "Divide the work so that, if the quota runs out, what has been done so far can be used."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0200",
+    "CAP-0171",
+    "CAP-0202",
+    "CAP-0209"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2, 10 and 15 and appendices A, B and C, pages 39, 230, 235, 304, 305, 306, 378, 423, 435 and 446 (Spanish edition).",
+  "huella": "c2f164ba8d6a868a"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0089",
+  "definicion": "To ratify with a version is to approve an exact text and note who did so, when and on which version. If what the text says changes afterwards, the approval is no longer valid and has to be asked for again.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The problem with “I already approved it”",
+      "parrafos": [
+        "Somebody reads a proposal and gives the go-ahead. The next day, the agent touches up a sentence to make it clearer, and the clarification may change a deadline. The document still carries the word “approved”, although the person who approved it has never seen that deadline.",
+        "Git helps, because it gives each saved version an identifier that changes if a single letter changes. With that identifier beside the name and the date, a program can compare today's text with the approved one and say whether they are the same."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A nursery's conditions",
+      "parrafos": [
+        "A nursery approves the rule on late collections, and the approval is kept in the requirement's header. Two days later the agent improves the wording, and a check detects that the text is no longer the one that was approved:"
+      ],
+      "codigo": "FR-019 Late collection\n  version: 2\n  ratified by: Marta Gil, 12/05/2026\n  on commit: 4e1c0a7\n\nCheck on 14/05:\n  - From 17:30 onwards, €5 is charged.\n  + ==From 17:00 onwards==, €5 is charged.\n\n==The approval is no longer valid.== Ask Marta Gil\nfor another.",
+      "despues": [
+        "The agent had corrected the time on seeing that opening hours ended at five. The half-hour margin was an agreement with the families. Marta explains it, the earlier text is restored and this time the reason is added."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Tie each approval to its version",
+      "texto": "Use this prompt when you approve requirements, a design or a plan. The agent notes who, when and on which version, and warns you if it modifies the document later. The warning depends on the agent remembering it and does not cover changes made by others, so add an automatic check if the project is important.",
+      "pieza": "P-114"
+    },
+    {
+      "titulo": "Raise the number when the meaning changes",
+      "texto": "Correcting an accent does not need another version of the rule. Changing a deadline does. When in doubt, ask whoever approved it."
+    },
+    {
+      "titulo": "Keep the earlier versions",
+      "texto": "They let you know which rule was in force on the day of a complaint. With Git you already have them, as long as you cite the version."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0084",
+    "CAP-0088",
+    "CAP-0076",
+    "CAP-0293"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 3, 8, 9, 11, 12, 19, 20 and 21 and appendices C, A and B, pages 10, 53, 71, 186, 193, 254, 263, 264, 277, 278, 281, 350, 351, 355, 380, 425, 430 and 442 (Spanish edition).",
+  "huella": "6487b5c37628cf95"
+}

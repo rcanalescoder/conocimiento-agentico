@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0101",
+  "definicion": "Las contraseñas y las demás claves con las que un programa entra en otros servicios se guardan fuera del código y del repositorio. El programa las lee al arrancar desde un sitio protegido, y en el código solo aparece el nombre de la clave.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué no basta con borrarla",
+      "parrafos": [
+        "Git conserva la historia completa. Si una clave entra en un commit y se borra en el siguiente, sigue estando en el anterior, y cualquiera que descargue el repositorio puede recuperarla. En un repositorio público hay programas que buscan claves en los commits nuevos y las usan en cuestión de minutos. Por eso, cuando una clave se ha compartido, se anula en el servicio que la emitió y se crea otra, además de retirar el fichero."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La clave del correo que iba a acabar en una prueba",
+      "parrafos": [
+        "Una aplicación de citas médicas manda recordatorios con un servicio de correo, y la clave de ese servicio está en un fichero `.env` que Git no guarda. Un día los recordatorios dejan de salir y el agente, para reproducir el fallo, copia la clave en una prueba. Un programa que busca claves antes de cada commit la detecta y no deja guardar el cambio.",
+        "Al corregirlo, la prueba usa un servicio de correo simulado y el código sigue leyendo la clave por su nombre:"
+      ],
+      "codigo": "const clave = process.env.==CLAVE_CORREO==;"
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué cambia cuando trabaja un agente",
+      "parrafos": [
+        "El agente lee ficheros de configuración para entender los problemas, y lo que lee puede acabar en una respuesta, en un registro o en un fichero nuevo sin que nadie lo pretenda. Tampoco necesita ver la clave para que las cosas funcionen: Git, por ejemplo, puede usar tu credencial al publicar sin enseñársela. Eso no la hace inaccesible, y para apartarla hay que configurar los permisos."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Dile desde el primer día que no lea ni copie claves",
+      "texto": "Esta petición va en las instrucciones del proyecto y conviene ponerla antes de que exista la primera clave. También le pide revisar qué va a entrar en cada commit y pasar un programa que busque claves. Ese programa tienes que tenerlo instalado, porque la petición no lo incluye.",
+      "pieza": "P-038"
+    },
+    {
+      "titulo": "Quítale el acceso cuando ya haya claves en la carpeta",
+      "texto": "La petición anterior depende de que el agente haga caso. Con esta le pides que deniegue la lectura de esos ficheros, también a los subagentes, y que revise otros caminos, como la terminal. El permiso solo protege las vías que cubre, así que comprueba que de verdad no puede leerlos.",
+      "pieza": "P-087"
+    },
+    {
+      "titulo": "Apunta el fichero de claves en .gitignore antes de crearlo",
+      "texto": "Si Git ya lo está siguiendo, añadirlo a `.gitignore` no cambia nada y hay que sacarlo del índice. Para que quien llegue nuevo sepa qué claves hacen falta, deja en el repositorio un fichero de ejemplo con los nombres y sin los valores."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0086",
+    "CAP-0105",
+    "CAP-0106",
+    "CAP-0278"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 4, página 122; capítulo 6, páginas 148 y 149."
+}

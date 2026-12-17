@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0203",
+  "definicion": "Las órdenes que ejecuta el agente pueden devolver miles de líneas, y todas ocupan sitio en la conversación. Recortarlas es quedarse con lo que hace falta para decidir y guardar el resto en un fichero, por si más tarde se necesita.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué importa tanto",
+      "parrafos": [
+        "Una salida no se paga una vez. Se queda en la conversación, y el modelo la vuelve a procesar en cada paso posterior. Tres mil líneas de pruebas correctas a primera hora siguen costando por la tarde, y además esconden la línea que sí importaba.",
+        "Recortar mal también tiene peligro. Si solo se miran las últimas veinte líneas, puede quedarse fuera el primer error, que suele ser el que explica los demás. Hay que elegir qué se busca, y decir que se ha recortado, para que nadie tome el trozo por el total."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Las pruebas de una empresa de autobuses escolares",
+      "parrafos": [
+        "Una empresa de autobuses escolares tiene 1.200 pruebas. Al ejecutarlas, el agente guarda la salida completa en un fichero y trae a la conversación solo esto:"
+      ],
+      "codigo": "1.200 pruebas: 1.198 pasan, ==2 fallan==\nsalida completa: desechables/pruebas-0412.log (3.140 líneas)\n\n✗ FR-014 la ruta 7 recoge a 52 alumnos\n  esperado: 2 autobuses   obtenido: 1\n  src/rutas.js:88\n✗ FR-015 reparto de la ruta 7\n  falla porque falta el segundo autobús",
+      "despues": [
+        "Con nueve líneas se entiende que hay un solo problema y dónde está. Las 1.198 que pasan se resumen en un número. Si hiciera falta algo más, el fichero está ahí y se puede buscar en él."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide solo los fallos y su explicación",
+      "texto": "Usa esta petición en las instrucciones del proyecto. Además de recortar, el agente te avisa cuando la conversación arrastra salidas que ya no sirven, para compactar o empezar otra sesión.",
+      "pieza": "P-090"
+    },
+    {
+      "titulo": "Prepara un guion que resuma",
+      "texto": "Si la orden de las pruebas ya devuelve el resumen, no depende de que el agente se acuerde de recortar."
+    },
+    {
+      "titulo": "Di siempre cuánto se ha dejado fuera",
+      "texto": "«2 de 1.200» informa. «Hay dos fallos» deja la duda de si se han mirado todas."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0134",
+    "CAP-0198",
+    "CAP-0202",
+    "CAP-0177"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 4 y 10 y apéndice A, páginas 120, 232, 235 y 378."
+}

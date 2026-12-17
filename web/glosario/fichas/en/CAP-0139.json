@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0139",
+  "definicion": "An agent that has not taken part in the work reads the change with the specification to hand and points out what does not fit. Because it starts from scratch, it does not share the assumptions of whoever wrote it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it adds and what it does not",
+      "parrafos": [
+        "An agent that reviews its own work remembers why it made each decision, and they all seem reasonable to it. A new one sees only the result. It asks about things the first one took as obvious, and that gap is usually where the faults are.",
+        "The review is a help for the person who decides. Another agent, or another day, may reach a different conclusion, so it is not suitable for blocking a change automatically the way a test does. Besides, if both are the same model, they may share the same mistake."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A museum's family discount",
+      "parrafos": [
+        "A museum adds a price for families. The agent that builds it delivers the change with the tests green. A new session receives the requirement, the changed lines and the order not to correct anything:"
+      ],
+      "codigo": "Requirement: family = ==1 or 2 adults== and at least 1 child\n\nReview\n  1. src/prices.js, line 18\n     Requires 2 adults. A father alone with his\n     daughter does not get the discount.\n  2. tests/prices.test.js\n     All 5 cases have 2 adults.\n  3. No findings on the purchase screen.",
+      "despues": [
+        "The first agent had imagined a family with two parents and wrote the code and the tests with that idea. Everything agreed with itself and went against the requirement. The missing case is added and the line is corrected."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask it to review the tests",
+      "texto": "Use this prompt in a new session, with the guide, the rule and the lines that change. It looks for empty checks, tests that are switched off and values copied from the code, which is where having written both things shows most.",
+      "pieza": "P-008"
+    },
+    {
+      "titulo": "Do not tell it what you think",
+      "texto": "If you tell it that the change looks right to you, it will tend to agree. Give it the requirement and the change, and let it get there by itself."
+    },
+    {
+      "titulo": "Check each finding before correcting",
+      "texto": "A reviewer makes mistakes too. Ask for the file, the line and the reason, and see whether it is true."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0071",
+    "CAP-0192",
+    "CAP-0268",
+    "CAP-0038"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 4, 5, 9, 10, 14 and 19 and appendices B and C, pages 88, 108, 135, 206, 246, 296, 348, 426 and 470 (Spanish edition).",
+  "huella": "55cf9b5d49c0103b"
+}

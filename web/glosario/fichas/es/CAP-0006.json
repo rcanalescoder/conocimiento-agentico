@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0006",
+  "definicion": "Un supuesto es algo que el agente ha decidido por su cuenta porque nadie se lo había dicho. Apuntarlo, con su motivo, permite que una persona lo encuentre, lo revise y lo confirme o lo corrija antes de que el programa dependa de él.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué no basta con prohibirlos",
+      "parrafos": [
+        "Por muy detallada que sea una petición, siempre queda algo por concretar: el orden de una lista, qué hacer con un campo vacío, cuántos intentos se permiten. Si el agente tuviera que parar en cada detalle, el trabajo no avanzaría. Muchas de esas elecciones son razonables y no pasa nada por dejarlas.",
+        "El problema aparece cuando no se distinguen de lo que tú pediste. Al cabo de un mes, nadie sabe si los tres intentos salieron de una norma de la empresa o de una ocurrencia del agente. Un supuesto apuntado conserva esa diferencia: está en el programa, pero todavía no lo ha aprobado nadie."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El registro de visitas de un museo",
+      "parrafos": [
+        "Un museo pide una pantalla para apuntar las visitas de los colegios. El agente la construye y deja, en el cuaderno del proyecto, los supuestos que ha tenido que hacer para terminarla:"
+      ],
+      "codigo": "## Supuestos por revisar · 14/05\n\n1. Un grupo tiene 30 alumnos como máximo.\n   Motivo: no se indicó límite; es el tamaño de una clase.\n2. Las visitas se ordenan por fecha, la más próxima primero.\n   Motivo: es lo que se consulta al abrir la pantalla.\n3. Un colegio puede reservar ==dos visitas el mismo día==.\n   Motivo: nada lo prohíbe en la petición.",
+      "despues": [
+        "La responsable del museo los lee en dos minutos. Acepta el segundo, corrige el primero, porque la sala admite 25 personas, y rechaza el tercero. Los dos que cambian pasan a ser requisitos, con su caso y su prueba, y la lista se queda sin nada pendiente."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide que las decisiones delegadas queden marcadas",
+      "texto": "Usa esta petición en las instrucciones del proyecto o cuando le digas al agente que decida él. Cada elección queda apuntada con sus alternativas y pendiente de que la apruebes, y el trabajo que depende de ella espera.",
+      "pieza": "P-032"
+    },
+    {
+      "titulo": "Revisa la lista al terminar cada cambio",
+      "texto": "Los supuestos se entienden mejor el mismo día que se hicieron. Si se acumulan treinta, es fácil aprobarlos en bloque sin leerlos."
+    },
+    {
+      "titulo": "Convierte en requisito lo que aceptes",
+      "texto": "Cuando un supuesto te parece bien y cambia lo que hace el programa, pásalo a la especificación. Mientras siga en la lista, el agente puede volver a decidirlo de otra forma."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0009",
+    "CAP-0002",
+    "CAP-0084",
+    "CAP-0092"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 2, página 39."
+}

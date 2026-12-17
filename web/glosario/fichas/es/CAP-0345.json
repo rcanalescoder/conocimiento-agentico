@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0345",
+  "definicion": "Es un lugar donde se guarda lo aprendido en cada proyecto, con su origen y con las condiciones en que funcionó, para consultarlo desde los demás. Lo que se encuentra allí se trata como un antecedente. Solo entra en otro proyecto mediante un cambio revisado.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Aprovechar sin copiar a ciegas",
+      "parrafos": [
+        "Cuando aparece un problema, es probable que alguien de la casa ya lo haya resuelto. Encontrarlo ahorra semanas. Copiarlo tal cual puede traer un problema nuevo, porque aquella solución dependía de cosas que aquí son distintas: el tamaño, la ley, el tipo de clientes.",
+        "Por eso cada aprendizaje se guarda con cuatro datos: de qué proyecto sale, por qué se decidió, en qué condiciones valía y qué prueba lo demostró. Con ellos se puede comparar. Sin ellos es un consejo, y los consejos se aplican donde no tocan."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una cooperativa con dos aplicaciones",
+      "parrafos": [
+        "Una cooperativa agrícola tiene una aplicación para los repartos de fruta y empieza otra para los de aceite. Surge la duda de qué hacer si un cliente no está en casa, y el agente busca si ya se resolvió:"
+      ],
+      "codigo": "Pregunta: cliente ausente en el reparto de aceite\n\nAntecedente encontrado\n  proyecto: reparto de fruta, APR-014\n  decisión: ==no se deja el pedido en la puerta==\n  motivo: con el calor, la fruta se estropeaba\n  prueba: 3 reclamaciones de julio\n\nDiferencias aquí\n  el aceite aguanta, pero ==la caja pesa 20 kilos\n  y vale 180 euros==",
+      "despues": [
+        "La respuesta puede ser la misma, con un motivo distinto. La cooperativa decide dejarlo solo si el cliente lo ha autorizado antes. Lo escribe como un requisito del proyecto del aceite, que cita el antecedente, y lo prueba con sus propios casos."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Busca antecedentes con una pregunta concreta",
+      "texto": "«Qué sabemos de repartos» devuelve demasiado. «Qué hacemos si no hay nadie» encuentra lo que sirve. El catálogo propone una skill para hacerlo, «consultar-antecedentes», pendiente de revisión."
+    },
+    {
+      "titulo": "Escribe las condiciones al guardar",
+      "texto": "Dentro de un año, lo que funcionó importará menos que saber dónde funcionó y por qué."
+    },
+    {
+      "titulo": "Haz que pase por la revisión de siempre",
+      "texto": "Que otro equipo lo haya aprobado no lo aprueba en el tuyo. Prepara el cambio, adáptalo y pruébalo con tus datos."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0204",
+    "CAP-0130",
+    "CAP-0330",
+    "CAP-0347"
+  ],
+  "fuentes": [],
+  "libro": "Apéndice B, página 424."
+}

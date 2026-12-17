@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0179",
+  "definicion": "To find out whether a handover works, you open a new session that can read only that file, what Git says and the test results. If it correctly says what was being done and what the next step is, the handover is good.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Whoever writes it cannot judge it",
+      "parrafos": [
+        "At the end of the day everything seems clear. You write “carry on with the receipts thing” and know perfectly well what you mean. On Tuesday, another person or another session does not, and perhaps you do not either.",
+        "The test imitates that situation. The help of the conversation is removed and you see what is left. The gaps show up by themselves: the reason for a decision is missing, nobody says that a test was failing on purpose or a file is taken as saved when it is not."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A lorry application's handover",
+      "parrafos": [
+        "A haulage company has spent two weeks changing its route sheets. Before a long weekend, they open a new session and ask it to say where they are, reading only those three things:"
+      ],
+      "codigo": "Active task: rest periods (FR-044)                   right\nLast agreement: 45 minutes every 4 and a half hours  right\nNext step: finish the night-time case                right\n\nI could not find out\n  ==why one test is switched off==\n  ==whether “wait for Ramón” still applies==\n\nGit: 2 uncommitted files that the handover\n  does not mention",
+      "despues": [
+        "It takes them five minutes to complete the handover, because they still remember. Ramón had replied that morning. After the long weekend, any of the three doubts would have cost half a day."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Run the test before a long break",
+      "texto": "Holidays, a change of person or a project that is being shelved. For everyday work, once a month is enough."
+    },
+    {
+      "titulo": "Ask it to say what it does not know",
+      "texto": "The list of gaps is more useful than the summary. If the new session answers everything with confidence, check a couple of facts."
+    },
+    {
+      "titulo": "Note automatically only what changes quickly",
+      "texto": "The branch, the last commit and the files not saved in Git can be noted by a program. The catalogue proposes a hook for this, “Write the handover at session end”, awaiting review. The reason for the decisions has to be written by whoever made them."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0185",
+    "CAP-0135",
+    "CAP-0181",
+    "CAP-0166"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 10 and appendices A and C, pages 221, 377 and 476 (Spanish edition).",
+  "huella": "a0628417f375cf33"
+}

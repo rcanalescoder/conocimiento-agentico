@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0093",
+  "definicion": "Antes de tocar el código, el agente escribe en un fichero qué va a hacer, qué ficheros tocará y en qué orden. Al terminar, se compara lo hecho con ese plan, y lo que no estaba previsto tiene que explicarse.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Para qué sirve después de aprobarlo",
+      "parrafos": [
+        "Un plan que se queda en la conversación ayuda a pensar y desaparece. Guardado con el cambio sirve tres veces: para corregir la idea cuando todavía es barata, para que otra sesión siga por donde iba la anterior y para comprobar al final si se ha hecho lo que se dijo.",
+        "La comparación final es la que más se olvida. Los agentes tienden a arreglar cosas de paso. A veces aciertan, pero un fichero tocado que el plan no nombra es un cambio que nadie ha pensado revisar."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Los puntos de una cadena de cines",
+      "parrafos": [
+        "Una cadena de cines quiere dar puntos por cada entrada. El agente propone un plan, se aprueba y se guarda. Cuando termina, una comparación con los ficheros cambiados descubre uno que no estaba:"
+      ],
+      "codigo": "changes/puntos/plan.md\n  1. src/puntos.js     calcular los puntos (nuevo)\n  2. src/compra.js     sumarlos al pagar\n  3. tests/puntos.js   casos de FR-030\n\nFicheros cambiados\n  src/puntos.js     previsto\n  src/compra.js     previsto\n  tests/puntos.js   previsto\n  ==src/devolucion.js  NO PREVISTO==",
+      "despues": [
+        "El agente explica que, si alguien devuelve la entrada, había que quitarle los puntos. Tiene razón, y además es una regla que nadie había escrito. Se añade al plan y a los requisitos, con su caso, antes de integrar."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Guarda el plan y compáralo al final",
+      "texto": "Usa esta petición en cualquier cambio que toque más de un par de ficheros. Deja el plan en la carpeta del cambio y exige declarar lo que se haya tocado fuera de él.",
+      "pieza": "P-054"
+    },
+    {
+      "titulo": "Prepara la propuesta antes de planificar",
+      "texto": "Esta skill crea la carpeta del cambio con su motivo, su alcance y lo que modifica de la especificación, sin tocar lo aprobado.",
+      "pieza": "S-proponer-cambio"
+    },
+    {
+      "titulo": "Mira primero qué hay",
+      "texto": "Esta petición pide al agente que lea y te cuente las opciones sin crear ningún fichero. Va bien cuando todavía no sabes qué quieres.",
+      "pieza": "P-115"
+    },
+    {
+      "titulo": "Compara el plan con las reglas del proyecto",
+      "texto": "Si tienes una constitución, el agente repasa cada regla y justifica la que necesite incumplir antes de que apruebes. Cuando el cambio esté terminado y aprobado, la skill «incorporar-cambio» prepara su paso a la especificación.",
+      "pieza": "P-102"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0099",
+    "CAP-0090",
+    "CAP-0254",
+    "CAP-0091"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 5, 9 y 11 y apéndices A y C, páginas 134, 207, 211, 259, 260, 375, 379, 380, 412, 452 y 456."
+}

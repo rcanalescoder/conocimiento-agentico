@@ -1,0 +1,83 @@
+{
+  "id": "CAP-0206",
+  "definicion": "An imprecise request is paid for later, in rounds. The agent builds something, it is not what was wanted, it is corrected and tried again. Each round uses up time, money and patience, and it almost always costs more than clarifying it beforehand.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Where it shows",
+      "parrafos": [
+        "With agents, getting it wrong seems cheap, because redoing something takes minutes. The cost is spread over places nobody adds up: the tokens for each attempt, the time of whoever tries it out, the argument about whether that was what had been asked for and the tests that have to be changed.",
+        "Nor is it worth being precise about everything. Writing three pages for a screen that will be thrown away on Friday is another useless expense. It is worth clarifying anything that, if misunderstood, would mean redoing work: the figures, the limits, who can do what and what happens when something fails."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A suit hire company's list",
+      "parrafos": [
+        "A suit hire company asks for “a list of the suits that are out”. After the fourth attempt, it notes how much each round has cost. It has been two hours, and almost all of it would have been saved with three sentences: what “out” means, in what order they are shown and who can see them."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Four rounds for one list",
+      "columnas": [
+        "Round",
+        "What had not been said",
+        "Time"
+      ],
+      "filas": [
+        [
+          "1",
+          "Out means hired, not at the dry cleaner's",
+          "35 min"
+        ],
+        [
+          "2",
+          "With the return date, and the late ones first",
+          "25 min"
+        ],
+        [
+          "3",
+          "Only those of the shop of whoever is looking",
+          "50 min, permissions had to be touched"
+        ],
+        [
+          "4",
+          "Correct",
+          "10 min"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "The three sentences",
+      "parrafos": [
+        "Writing them at the start would have taken five minutes. The third was the most expensive, because it meant changing something already built underneath. Since then, before asking for a list they answer three questions: what goes in, in what order and who sees it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Measure instead of arguing",
+      "texto": "Use this prompt when closing a series of changes. The agent reports on how requirements and code move together, and on whether what it says matches what was run. These are signs to investigate, and not a mark for the team.",
+      "pieza": "P-066"
+    },
+    {
+      "titulo": "Note why each round was repeated",
+      "texto": "If the same thing is missing most of the time, add it to what a request has to include before starting."
+    },
+    {
+      "titulo": "Be precise about what is expensive to change",
+      "texto": "Permissions, data and calculations first. Colours and texts are corrected in a moment."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0003",
+    "CAP-0002",
+    "CAP-0207",
+    "CAP-0202"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 3 and 9 and appendix A, pages 65, 66, 195, 213 and 377 (Spanish edition).",
+  "huella": "a2d405556dcf843d"
+}

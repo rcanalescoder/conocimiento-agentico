@@ -1,0 +1,54 @@
+{
+  "id": "CAP-0052",
+  "definicion": "It is a way of working in which each rule is agreed by discussing specific examples with someone who knows the business. The useful ones are kept next to the rule, become tests and go on serving as an explanation once the program is running.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it adds to having a few examples",
+      "parrafos": [
+        "Examples can be written at the end, to illustrate something already decided. Here they come first and are used to decide. Someone from the business, someone who programs and someone who thinks about what can go wrong look at the same case, and each one sees different things. In a small team, one person can play two of those parts.",
+        "The agent helps to prepare the conversation and to put what was agreed in order. What it must not do is choose the result. If it writes the rule, the examples and the code, the examples confirm its own interpretation, even when it is wrong."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Swapping shifts in a hospital",
+      "parrafos": [
+        "In a hospital, two nurses can swap a shift if neither works more than 12 hours in a row. The agent proposes an example: Rosa finishes at 8 in the morning and takes the shift that starts at 6 in the evening that same day. According to the rule this is allowed, because the hours are not consecutive.",
+        "The supervisor sees it and says no: there must be at least 12 hours of rest between two shifts, and besides, one of the two was on back-up duty. A single example brings out two conditions that nobody had mentioned. They are added to the rule, the example is kept with the correct result and two more are prepared, one with exactly 12 hours and another with 11."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "When the examples change",
+      "parrafos": [
+        "If the rule changes, the affected examples are discussed again and approved with it. Modifying an example so that the program passes takes away all its value."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Bring prepared scenarios to the meeting",
+      "texto": "Use this skill when the requirements are written. It proposes cases with Given, When and Then for each rule and notes the unanswered questions, which are the ones to take to whoever knows the business.",
+      "pieza": "S-escenarios"
+    },
+    {
+      "titulo": "Ask for a single example when you doubt a rule",
+      "texto": "This prompt is lighter and works for a single rule, without preparing an entire change.",
+      "pieza": "P-028"
+    },
+    {
+      "titulo": "Keep a few that teach something",
+      "texto": "Ten examples that each clarify a decision get read. A hundred similar ones are approved without looking."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0011",
+    "CAP-0027",
+    "CAP-0055",
+    "CAP-0026"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 4 and appendices A and C, pages 91, 93, 94, 95, 96, 114, 121, 368, 395 and 453 (Spanish edition).",
+  "huella": "8d954ee9f3908a00"
+}

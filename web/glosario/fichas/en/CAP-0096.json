@@ -1,0 +1,78 @@
+{
+  "id": "CAP-0096",
+  "definicion": "Before starting, you decide how much control a change needs according to what it touches. Correcting a typo does not call for the same as modifying how people are charged, and applying the same process to both ends up with nobody following it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What decides the size",
+      "parrafos": [
+        "Size is not measured in lines. A single line can change a tax, and five hundred may be a change of name with no effect at all. What counts is whether it changes what the program does and who a mistake affects: money, identity, personal data or a business rule.",
+        "Small changes leave a trace too. If they are corrected directly in the code without looking at the specification, within a few months the two say different things. Control is reduced, but not switched off."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Three changes in one morning at a wine shop",
+      "parrafos": [
+        "An online wine shop receives three requests on the same morning. All three are solved by touching one line. The typo is simply corrected, while raising the minimum age for buying goes first through the specification and the owner, because it is a legal obligation."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "The path of each change",
+      "columnas": [
+        "Request",
+        "What it touches",
+        "What is done"
+      ],
+      "filas": [
+        [
+          "Correct “rde wine” on the home page",
+          "A text",
+          "Saved in Git, with the tests green"
+        ],
+        [
+          "Show 30 wines per page instead of 20",
+          "A behaviour with a requirement",
+          "The requirement and its test are updated, and somebody reviews it"
+        ],
+        [
+          "Require 18 years of age instead of 16 to buy",
+          "A legal obligation",
+          "First the specification, approved by the owner; then the code and all the checks"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Who puts the label on",
+      "parrafos": [
+        "The agent had classed the third as small, because it only changed a number. The specification said that the age was a business rule, and that is what counts. If the decision were left to whoever makes the change, there would be a constant temptation to downgrade it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Classify the change before starting",
+      "texto": "Use this prompt in the project instructions. The agent looks at whether the change touches behaviour, follows the short or the long path according to what it finds, and cannot downgrade the type stated in the specification.",
+      "pieza": "P-048"
+    },
+    {
+      "titulo": "Write down which parts are delicate",
+      "texto": "List in your project the ones that always need review. Payments, permissions and personal data are usually on the list; the others depend on your business."
+    },
+    {
+      "titulo": "See whether the short path is being overused",
+      "texto": "If almost all changes come out as small, review a few. Either the project is very quiet, or the classification has become lax."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0098",
+    "CAP-0068",
+    "CAP-0090",
+    "CAP-0088"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 3, 9, 11, 12 and 21 and appendices A, B and C, pages 54, 194, 203, 210, 256, 267, 270, 271, 356, 374, 404, 431 and 490 (Spanish edition).",
+  "huella": "a95a601f3987d7b9"
+}

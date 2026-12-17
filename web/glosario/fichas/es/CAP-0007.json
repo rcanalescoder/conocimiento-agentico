@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0007",
+  "definicion": "Un vocabulario común es la lista de las palabras importantes del proyecto con lo que significa cada una. Se usan las mismas en los requisitos, en los casos, en el código y al hablar, para que nadie tenga que adivinar si dos nombres distintos se refieren a lo mismo.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cómo se separan las palabras sin que nadie lo note",
+      "parrafos": [
+        "En una reunión se dice «cliente», en un requisito aparece «usuario» y en el código alguien ha escrito «cuenta». Las personas que llevan tiempo en el proyecto lo entienden. Quien acaba de llegar no, y un agente tampoco: puede crear una segunda tabla para guardar los usuarios cuando los clientes ya existían.",
+        "También ocurre lo contrario, que una sola palabra signifique dos cosas. Es un fallo más difícil de ver, porque todos creen estar de acuerdo. Escribir la definición obliga a descubrirlo."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Qué es un socio en un gimnasio",
+      "parrafos": [
+        "En la aplicación de un gimnasio, recepción llama socio a cualquiera que tenga ficha, y administración solo a quien está al corriente de pago. El agente prepara un informe de socios activos y los dos números no coinciden: a recepción le salen 840 y a administración, 610.",
+        "Al escribir el vocabulario se deciden dos palabras. Una persona inscrita es la que tiene ficha, y un socio es una persona inscrita con la cuota del mes pagada. Desde ese momento, el requisito del informe dice «socios», el código usa el mismo nombre y la prueba crea una persona inscrita sin pagar para confirmar que no se cuenta."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Dónde se guarda",
+      "parrafos": [
+        "Basta un fichero en el proyecto, con una línea por término. Conviene apuntar también las palabras que se han decidido no usar y cuál ocupa su lugar, porque son las que el agente va a encontrar en documentos antiguos."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide que el agente cuide el vocabulario",
+      "texto": "Usa esta petición en las instrucciones permanentes del proyecto. El agente mantiene la lista, usa esos nombres en lo que escribe y te avisa cuando aparece un sinónimo. El significado de cada palabra lo sigue decidiendo quien conoce el negocio.",
+      "pieza": "P-021"
+    },
+    {
+      "titulo": "Empieza por las palabras que ya han dado problemas",
+      "texto": "Cinco términos bien definidos sirven más que cincuenta copiados de un diccionario. Los mejores candidatos son los que han provocado una discusión."
+    },
+    {
+      "titulo": "Cambia la palabra en todas partes a la vez",
+      "texto": "Si corriges solo el documento, el código seguirá enseñando el nombre antiguo, y el agente aprenderá de los dos."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0020",
+    "CAP-0005",
+    "CAP-0003",
+    "CAP-0016"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2, 3, 4 y 21 y apéndices A y B, páginas 39, 51, 57, 73, 117, 120, 355, 367 y 437."
+}

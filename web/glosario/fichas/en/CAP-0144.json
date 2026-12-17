@@ -1,0 +1,82 @@
+{
+  "id": "CAP-0144",
+  "definicion": "These are two ways of working in Kiro, the AWS tool. In Autopilot, the agent modifies files without asking permission at each step. In Supervised, it stops and waits for your authorisation. You can move from one to the other during the work.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "How much freedom to give",
+      "parrafos": [
+        "It is a decision that comes up in every tool, even if the names change. With freedom, the agent moves quickly and you review at the end. With permission at each step, you see what it does while it does it, but if there are fifty questions you will end up accepting them without reading.",
+        "The risk of the change is a better guide than your trust in the agent. Kiro has added an option in between that approves the routine and asks when in doubt. These modes help whoever is programming, but do not replace the tests or the protection of the repository, because they affect only that session."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Two afternoons on a winery's application",
+      "parrafos": [
+        "A winery uses both modes in the same week. On Monday it tidies up the screens, a long job with many tests behind it. On Tuesday it changes the wine tax calculation, which is a few delicate lines. For the first it uses Autopilot and reviews at the end; for the second, Supervised, authorising each step."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Which mode for each task",
+      "columnas": [
+        "Task",
+        "Mode",
+        "Why"
+      ],
+      "filas": [
+        [
+          "Tidy 30 screens",
+          "Autopilot",
+          "There are tests, it can be seen at a glance and is easy to undo"
+        ],
+        [
+          "Change the tax",
+          "Supervised",
+          "A mistake means trouble with the tax office"
+        ],
+        [
+          "Correct texts",
+          "Autopilot",
+          "Low risk, reviewed at the end"
+        ],
+        [
+          "Adjust user permissions",
+          "Supervised",
+          "A fault shows other people's data"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What they did on Monday",
+      "parrafos": [
+        "By mid-afternoon, the agent had changed a colour it should not have on twenty-two screens. They went back to the point saved before that step, explained the limit and it carried on. In supervised mode they would have accepted the same thing thirty times."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Choose the mode by the risk of the task",
+      "texto": "Decide before starting and change it if the task changes. The catalogue proposes a prompt, “Autonomy according to risk”, which allows code to be edited and asks permission for requirements, approved tests and configuration; it is awaiting review."
+    },
+    {
+      "titulo": "Create points you can go back to",
+      "texto": "Working with freedom is comfortable only if it can be undone. Save the state before each long batch."
+    },
+    {
+      "titulo": "Keep what matters outside the mode",
+      "texto": "Whatever must never happen is prevented with permissions and with the repository gate (the check before merging), which are still there even if somebody changes mode."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0237",
+    "CAP-0086",
+    "CAP-0088",
+    "CAP-0096"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 12, page 270 (Spanish edition).",
+  "huella": "97ed3826d0bed145"
+}

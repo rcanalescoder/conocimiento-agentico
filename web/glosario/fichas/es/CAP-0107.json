@@ -1,0 +1,80 @@
+{
+  "id": "CAP-0107",
+  "definicion": "Las vulnerabilidades conocidas son fallos de seguridad que ya se han publicado, con un número y con las versiones a las que afectan. Comparar tus bibliotecas con esas listas dice cuáles tienes dentro. Qué hacer con cada una lo decide una persona.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cómo se leen los resultados",
+      "parrafos": [
+        "Cada fallo publicado trae una gravedad, normalmente con una nota del 0 al 10. Esa nota habla del fallo en general, no de tu programa. Uno muy grave en una función que no utilizas puede esperar, y otro mediano en la pantalla de acceso, no.",
+        "La consulta se hace enviando a un servicio público, como OSV, el nombre y la versión de cada biblioteca y el registro del que viene (npm o PyPI, por ejemplo). No hace falta mandar nada más, y conviene vigilar que no se mande. Como la lista crece a diario, un resultado limpio solo vale para la fecha en que se hizo."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Tres avisos en una aplicación de apuntes",
+      "parrafos": [
+        "Una aplicación para compartir apuntes compara sus 58 bibliotecas con la lista pública y recibe tres avisos. Ordenados por la nota, el primero sería el más urgente. Al mirar cómo se usa cada biblioteca, el orden cambia. La de la nota más alta solo se usa en las pruebas, y la urgente es la segunda, porque abre los ficheros que sube cualquiera."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "De la nota a la decisión",
+      "columnas": [
+        "Biblioteca",
+        "Nota",
+        "Cómo se usa aquí",
+        "Decisión"
+      ],
+      "filas": [
+        [
+          "La que lee imágenes",
+          "9,8",
+          "Solo en las pruebas, nunca se publica",
+          "Actualizar esta semana"
+        ],
+        [
+          "La que abre los PDF subidos",
+          "6,5",
+          "Con ficheros que sube cualquiera",
+          "Actualizar hoy"
+        ],
+        [
+          "La de las fechas",
+          "5,3",
+          "En una función que no se llama",
+          "Aceptada hasta junio, con motivo"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "La excepción también se escribe",
+      "parrafos": [
+        "Aceptar un aviso es una decisión razonable si lleva un motivo, un nombre y una fecha para volver a mirarlo. Si solo se silencia, el próximo que lo vea no sabrá si alguien lo pensó o si nadie se dio cuenta."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Consulta la lista en cada cambio y cada semana",
+      "texto": "En cada cambio, porque puede entrar una biblioteca nueva. Cada semana, porque el aviso puede ser nuevo aunque tu código no haya cambiado. El catálogo propone para esto la petición «Seguridad» y la skill «detectar-vulnerabilidades», las dos pendientes de revisión."
+    },
+    {
+      "titulo": "Acuerda antes qué detiene una entrega",
+      "texto": "Decide con calma a partir de qué gravedad se para y quién puede autorizar una excepción. El día de la entrega, todos tendrán prisa."
+    },
+    {
+      "titulo": "Anota cómo se usa cada biblioteca afectada",
+      "texto": "Es el dato que convierte una nota general en una decisión para tu programa. El agente puede buscarlo en el código y enseñártelo."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0104",
+    "CAP-0102",
+    "CAP-0106",
+    "CAP-0110"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 6, página 163."
+}

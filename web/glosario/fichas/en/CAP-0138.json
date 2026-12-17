@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0138",
+  "definicion": "A skill is a written procedure that the agent loads when the task calls for it, such as preparing a release or writing tests. It lives in the project, next to the code, so the whole team works in the same way and it can be reviewed and improved.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What goes in a skill and what does not",
+      "parrafos": [
+        "General instructions are always read. A skill is read only when it is needed, so it can be longer and go into detail: the steps in order, which files to use, a good example and when to stop and ask.",
+        "The agent decides whether to use it from its description, which is all it sees before loading it. If that says “helps with tests”, it will not know when it applies. If it says “use every time a test is created or modified”, it will."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A garage's quotes skill",
+      "parrafos": [
+        "A garage often asks the agent to prepare the template for a new quote. Each person asked in their own way and the results were different. They put it into a skill that begins like this:"
+      ],
+      "codigo": "---\nname: quote\ndescription: ==Create or change a quote template.\n  Use when a service is added\n  or the rates change.==\n---\nDo not use when: only a single price changes.\nRead: rates.json and the last approved template.\n1. Copy the most similar template.\n2. Separate parts, labour and taxes.\n3. WAIT: the manager reviews the wording.",
+      "despues": [
+        "The third step was added after a quote went out with a guarantee the garage did not offer. Now anyone at the garage gets the same result, and the correction has reached everyone at once."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Turn what you repeat into a skill",
+      "texto": "Use this prompt in the permanent instructions. The agent tells you when you have asked for the same thing in several sessions and shows you a draft before creating anything.",
+      "pieza": "P-004"
+    },
+    {
+      "titulo": "Look after the ones you already have",
+      "texto": "This skill is for creating, reviewing and measuring the others. It compares versions and solves the same task with the skill and without it, to find out whether it really helps.",
+      "pieza": "S-mantener-skills"
+    },
+    {
+      "titulo": "Look at a complete example",
+      "texto": "The planning one shows how to write a procedure with conditions, steps and stops. Use it for what it says too: preparing the plan for a change once its requirements are approved.",
+      "pieza": "S-planificar"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0148",
+    "CAP-0160",
+    "CAP-0137",
+    "CAP-0140"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2, 10 and 19 and appendices A and C, pages 32, 33, 236, 250, 348, 400, 416, 451 and 454 (Spanish edition).",
+  "huella": "767cb3d4ee4db5be"
+}

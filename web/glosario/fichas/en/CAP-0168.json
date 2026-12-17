@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0168",
+  "definicion": "It is a hook, a program that Claude Code launches by itself, in this case just before the agent does something, such as editing a file or launching a command. It can let it through, ask you for confirmation, prevent it with a reason or give the agent information it needs.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The only moment when it can still be avoided",
+      "parrafos": [
+        "Many hooks arrive when it has already happened. This one gets there first, so it is reserved for what should not happen. The program receives which tool is going to be used and with what data, for example the path of the file, and decides.",
+        "The reason it returns is read by the agent. “Forbidden” leaves it looking for another way, perhaps a worse one. “This test protects FR-012; if the rule has changed, prepare the proposal” tells it what to do. You also have to decide what happens if the program itself fails. For what matters, the prudent thing is to block."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Three actions in a bicycle shop",
+      "parrafos": [
+        "A bicycle shop protects its approved rates. In a single afternoon, the agent tries three things that have to do with them, and the hook responds differently to each one:"
+      ],
+      "codigo": "edit src/prices.js\n  → allowed. Note: governed by FR-003 and ADR-002\n\nedit tests/approved/prices.test.js\n  → ==blocked==. Protects FR-003 v2. If the rule\n    changes, prepare the proposal for Óscar.\n\nnpm run update-prices\n  → allowed. ==I do not know which files it changes.==",
+      "despues": [
+        "The third shows the weak point. The hook sees the command, but not what the script will do inside. That script also rewrote the approved test, and what discovered it was the repository gate (the check every change goes through before it is merged) when comparing with the main branch."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Use one for edits and another for the terminal",
+      "texto": "Each one sees different things. The catalogue proposes “Protect what has been ratified” and “Watch the terminal”, and a third that only informs, “Show what applies to a file”. All three are awaiting review."
+    },
+    {
+      "titulo": "Write the message with its reader in mind",
+      "texto": "Say what rule is behind it and what the agent can do instead of what it was trying."
+    },
+    {
+      "titulo": "Repeat the check when merging",
+      "texto": "Whatever slips through by way of a script or another computer has to be stopped by the repository."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0087",
+    "CAP-0170",
+    "CAP-0085",
+    "CAP-0086"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2 and 4 and appendix A, pages 36, 122 and 369 (Spanish edition).",
+  "huella": "18ab2562e894baf4"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0113",
+  "definicion": "La integración continua consiste en juntar el trabajo de todos con frecuencia y, cada vez, comprobarlo en un ordenador neutral que descarga el código, lo construye y pasa las pruebas. Se la suele llamar CI, por sus siglas en inglés.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué problema resuelve",
+      "parrafos": [
+        "Si tres personas trabajan dos semanas por separado y lo juntan todo un viernes, aparecen los problemas de golpe y nadie sabe cuál los ha causado. Al juntar cada día, los errores llegan de uno en uno y se arreglan cuando todavía se recuerda lo que se hizo.",
+        "El ordenador neutral importa. «En mi máquina funciona» suele significar que allí hay algo instalado que nadie más tiene. Además, allí las pruebas se ejecutan las pida el agente o no, siempre que no se le deje cambiar esa configuración por su cuenta."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una panadería y un fichero olvidado",
+      "parrafos": [
+        "El agente termina los pedidos por encargo de una panadería, pasa las pruebas en el portátil y sube el cambio. A los dos minutos, la integración continua responde:"
+      ],
+      "codigo": "descargar el código       correcto\ninstalar dependencias     correcto\nrevisar el estilo         correcto\npasar las pruebas         ==1 de 87 falla==\n\n✗ FR-021 calcula la fecha de recogida\n  No se encuentra config/festivos.json",
+      "despues": [
+        "El fichero con los días festivos existía en el portátil y nadie lo había guardado en Git. Allí todo funcionaba. Si el cambio se hubiera publicado, la web habría fallado en el primer pedido."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Móntala en tu ordenador si no quieres depender de un servicio",
+      "texto": "Esta petición prepara un sistema de integración y entrega local con Jenkins y Docker, y usa GitHub solo para guardar el código. Es un trabajo de cierto tamaño. Si tu repositorio ya ofrece un servicio de integración, empezar por él es más rápido.",
+      "pieza": "P-045"
+    },
+    {
+      "titulo": "Empieza con lo que ya ejecutas a mano",
+      "texto": "Instalar, revisar y probar. Con esos tres pasos automáticos ya habrás ganado casi todo, y lo demás se añade cuando haga falta."
+    },
+    {
+      "titulo": "Haz que sea rápida",
+      "texto": "Si tarda cuarenta minutos, la gente dejará de esperar el resultado. Pon primero las comprobaciones cortas y reparte las largas."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0116",
+    "CAP-0115",
+    "CAP-0264",
+    "CAP-0074"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 3, 5, 6 y 17 y apéndices A y C, páginas 60, 135, 150, 152, 165, 166, 332, 371, 477 y 479."
+}

@@ -1,0 +1,68 @@
+{
+  "id": "CAP-0087",
+  "definicion": "Un hook es un programa que la herramienta del agente pone en marcha por su cuenta en un momento fijado, por ejemplo antes de editar un fichero. Si la acción está prohibida, puede pararla o pedirte permiso, aunque el agente haya olvidado la instrucción.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "Hasta dónde llega cada protección",
+      "columnas": [
+        "",
+        "Qué hace",
+        "Qué se le escapa"
+      ],
+      "filas": [
+        [
+          "Instrucción escrita (`CLAUDE.md` o una skill)",
+          "Le dice al agente qué no debe hacer",
+          "El agente puede no seguirla"
+        ],
+        [
+          "Hook",
+          "Se ejecuta sin que el agente lo decida y puede parar la acción",
+          "Está en tu ordenador: se puede desactivar y no ve lo que se hace fuera de esa herramienta"
+        ],
+        [
+          "Comprobación en el repositorio, con la rama principal protegida",
+          "Rechaza el cambio de cualquiera al intentar integrarlo",
+          "Avisa tarde, cuando el trabajo ya está hecho"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Las tarifas de un aparcamiento",
+      "parrafos": [
+        "En la aplicación de un aparcamiento, las tarifas aprobadas están en `cases/FR-004.md`. Una prueba falla por unos céntimos y el agente intenta corregir la tarifa en ese fichero para que cuadre. Antes de que lo edite, un hook ve que está ratificado y le pregunta a la persona, que contesta que no: lo que hay que arreglar es el redondeo del código.",
+        "Ese hook vigila las ediciones. Si el agente hubiera cambiado el fichero con una orden de terminal, no se habría enterado, y para eso hace falta otro que mire las órdenes. Aun con los dos, un script que cambie el fichero sin nombrarlo en la orden pasaría sin aviso. Ese caso lo detecta la comprobación del repositorio, que compara las tarifas con las que hay en la rama principal."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Vigila a la vez las ediciones y la terminal",
+      "texto": "El catálogo propone dos hooks para Claude Code, «Proteger lo ratificado» y «Vigilar la terminal», que todavía están pendientes de revisión. Están pensados para ir juntos cuando ya tengas requisitos, casos o pruebas aprobados: antes de que el agente los cambie, te preguntan. Necesitan Node instalado."
+    },
+    {
+      "titulo": "Decide antes qué quieres prohibir",
+      "texto": "Empieza por pocas cosas que de verdad no deban pasar sin tu permiso, como cambiar una prueba aprobada, publicar o borrar datos. Esta petición trae una lista de partida y pide, además, una comprobación antes de cada commit para lo que el bloqueo no vea.",
+      "pieza": "P-037"
+    },
+    {
+      "titulo": "Lleva al repositorio lo que tenga que cumplirse siempre",
+      "texto": "El hook avisa pronto y ahorra trabajo, pero solo protege tu ordenador. La verja hace la comprobación para todos los cambios, vengan de donde vengan, siempre que actives la protección de la rama principal.",
+      "pieza": "P-043"
+    },
+    {
+      "titulo": "Provoca el caso prohibido una vez",
+      "texto": "Que el hook esté configurado no demuestra que pare nada. Pide al agente que intente editar uno de los ficheros protegidos y mira si el aviso aparece. Si el agente se niega antes de intentarlo, el hook sigue sin probar."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0086",
+    "CAP-0168",
+    "CAP-0170",
+    "CAP-0116"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 4, página 124; capítulo 9, página 204; capítulo 10, página 250."
+}

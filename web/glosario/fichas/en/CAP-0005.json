@@ -1,0 +1,46 @@
+{
+  "id": "CAP-0005",
+  "definicion": "When there are hundreds of requirements, a single list is no longer any use for finding things. Grouping them by domain, meaning by area of the business, lets you know which part a change affects and who has to approve it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What you gain by grouping them",
+      "parrafos": [
+        "With twenty requirements, a numbered list is enough. With five hundred, a person cannot remember which ones deal with the same thing, and an agent has to read them all to be sure of not contradicting any. If they are divided into folders, it reads the one for the area it is about to touch and the rules that apply to all of them.",
+        "The identifier also helps when it starts with the name of the area. SHP-014 tells you that the requirement is about shipping without opening it. If a change touches two areas, you can see straight away which two people in charge need to be asked."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A parcel company with 400 requirements",
+      "parrafos": [
+        "A parcel company has 400 requirements in a single list, numbered in the order they arrived. The agent proposes four areas: collections, shipping, claims and billing. It places 370 clearly and sets aside 30 that it does not know where to put, with the reason for each doubt.",
+        "One of the doubtful ones says that if a parcel arrives broken, the money is refunded. It fits in claims and also in billing. The people responsible for the two areas decide that the rule should live in claims and that billing should cite it. Only then are the identifiers changed, and the old one is kept as an alias: FR-212 becomes CLM-031, and the tests that mentioned FR-212 can still find their requirement."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for a classification without moving anything",
+      "texto": "Use this prompt when you have a long, untidy list. The agent proposes the areas, places each requirement with its reason and sets aside the ones that do not fit. It does not change any name until you approve the arrangement.",
+      "pieza": "P-005"
+    },
+    {
+      "titulo": "Leave what applies to everything at the root",
+      "texto": "Shared vocabulary or general limits do not belong to any one area. If you copy them into every folder, sooner or later they will say different things."
+    },
+    {
+      "titulo": "Wait until you need it",
+      "texto": "In a small project, folders that are almost empty get in the way. Create the first one when you notice that finding a requirement takes longer than reading it."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0007",
+    "CAP-0020",
+    "CAP-0013",
+    "CAP-0018"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 3 and appendix A, pages 60 and 362 (Spanish edition).",
+  "huella": "c8d71883d6234298"
+}

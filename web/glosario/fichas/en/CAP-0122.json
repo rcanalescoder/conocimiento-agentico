@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0122",
+  "definicion": "The main branch contains the accepted version of the project. Protecting it means that nobody can write to it directly: everything arrives as a pull request that passes the checks and receives the approval of the right person.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What is configured",
+      "parrafos": [
+        "Protection is turned on in the platform where the repository lives, such as GitHub. There you say which checks are compulsory, how many approvals are needed and whether administrators have to comply too. Platforms usually leave them out unless told otherwise.",
+        "With an agent there is a difficulty of its own. If it works with your own account, the repository cannot tell what you do from what it does, and an approval it gives will look like yours. It needs its own identity, or another person has to approve."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The rule that did not apply to the boss",
+      "parrafos": [
+        "A taxi cooperative has had its branch protected for a year. On going over the configuration with the agent, they find two gaps. Through the one for administrators, a change got in without tests the week before:"
+      ],
+      "codigo": "main branch\n  compulsory checks              yes: tests and gate\n  approvals needed               1\n  expires if changes are pushed  ==no==\n  applies to administrators      ==no==\n\nLast 30 merges\n  28 with an approved pull request\n  1 approved and modified afterwards\n  1 written directly, administrator account",
+      "despues": [
+        "Both gaps had an innocent explanation: a rush and an oversight. They close both options and open a test pull request that ought to be rejected. It is rejected."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write the policy in the repository",
+      "texto": "Use this prompt to leave in writing which tests are compulsory, which folders need review and what always stops the work. The agent adds the step that checks it and tells you what you have to turn on in the platform yourself.",
+      "pieza": "P-068"
+    },
+    {
+      "titulo": "Give an owner to whatever is approved",
+      "texto": "Ratified requirements, cases and tests should carry the name of whoever can change them. The catalogue proposes a prompt for preparing that file, “Owners of what is approved”, awaiting review."
+    },
+    {
+      "titulo": "Try to get round it",
+      "texto": "Once a month, try to merge something that should not get in. Configurations change without anyone mentioning it."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0116",
+    "CAP-0230",
+    "CAP-0088",
+    "CAP-0121"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 6, 8, 12 and 19 and appendices A, B and C, pages 144, 157, 186, 272, 348, 373, 427 and 484 (Spanish edition).",
+  "huella": "28f425ad7e5b1b2f"
+}

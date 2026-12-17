@@ -1,0 +1,89 @@
+{
+  "id": "CAP-0258",
+  "definicion": "A method is portable when you can go on working in the same way with another model, another tool or another provider. This is achieved if what matters is in project files that anyone can read, and not in the features of a specific product.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What ties you down without you noticing",
+      "parrafos": [
+        "Requirements in text, tests and decisions read the same anywhere. What ties you down is usually smaller: an instruction that only one tool understands, a procedure kept in somebody's account or a check that exists only as a feature of a paid program.",
+        "Being portable does not mean giving up what is special to each tool. Claude Code's hooks are useful, and in another tool they will take another form. What is needed is for the rule they watch over to be written separately, so that the equivalent can be set up elsewhere."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A garden maintenance company's move",
+      "parrafos": [
+        "A garden maintenance company wants to know how much it would cost to change tools. Instead of assuming, it goes over piece by piece what it would take with it. The requirements and the tests go without touching anything. The procedure for invoices does not, because it exists only in one person's personal account."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "What can be taken to another tool",
+      "columnas": [
+        "Piece",
+        "Where it is",
+        "Can it be taken"
+      ],
+      "filas": [
+        [
+          "Requirements and cases",
+          "Text files in the repository",
+          "Yes"
+        ],
+        [
+          "Tests and checks",
+          "Project scripts",
+          "Yes"
+        ],
+        [
+          "Agent instructions",
+          "CLAUDE.md",
+          "Yes, under another name"
+        ],
+        [
+          "Three hooks",
+          "Claude Code configuration",
+          "The rule, yes; the trigger has to be redone"
+        ],
+        [
+          "The procedure for invoices",
+          "Iván's personal account",
+          "No: it is copied to the repository"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What they did that same afternoon",
+      "parrafos": [
+        "They did not change tools. They copied the procedure belonging to Iván, who was the only one who could use it and was going on holiday that week. The question about the change had uncovered a problem they already had."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Repeat a change with another model",
+      "texto": "Use this skill before changing environment, and from time to time to find out how much you depend on the current one. It starts from a closed change, rebuilds the environment only with the repository and compares the results. It waits for you to choose the model.",
+      "pieza": "S-portabilidad"
+    },
+    {
+      "titulo": "Ask for the same rehearsal without the skill",
+      "texto": "This prompt contains the essential steps and will do for a first trial.",
+      "pieza": "P-099"
+    },
+    {
+      "titulo": "Write the rule before the automation",
+      "texto": "First the text that says what must not happen, and then the hook or the feature that watches over it. The text is what survives the change."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0133",
+    "CAP-0157",
+    "CAP-0336",
+    "CAP-0218"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 15 and 21 and appendices A and B, pages 309, 311, 357, 382, 417, 420 and 442 (Spanish edition).",
+  "huella": "d2b75074bb79f46b"
+}

@@ -1,0 +1,82 @@
+{
+  "id": "CAP-0131",
+  "definicion": "Las convenciones observadas son las costumbres que un proyecto ya sigue sin haberlas escrito: cómo se llaman los ficheros, cómo se avisa de un error o dónde van las pruebas. Se sacan del código antes de redactar normas nuevas.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Observar antes de ordenar",
+      "parrafos": [
+        "Cuando se prepara un proyecto para trabajar con un agente, es tentador escribir unas normas ideales. Si el código sigue otras, el agente verá una cosa en las instrucciones y otra en los ficheros, y cada sesión elegirá una. Partir de lo que hay evita esa contradicción.",
+        "También hay que distinguir una costumbre de un descuido repetido. Que en cuarenta ficheros se ignoren los errores de conexión no lo convierte en una norma. Puede que sea un problema pendiente, y escribirlo en las instrucciones lo extendería a todo lo nuevo."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Las costumbres de una aplicación de karts",
+      "parrafos": [
+        "Un circuito de karts hereda una aplicación y pide al agente que describa cómo está hecha, con ejemplos y sin proponer cambios. De las cuatro costumbres que encuentra, dos pasan a ser norma, como guardar los importes en céntimos. Las otras dos eran un descuido repetido y algo que había traído una biblioteca."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Lo observado y lo decidido",
+      "columnas": [
+        "Costumbre",
+        "Dónde se ve",
+        "Decisión"
+      ],
+      "filas": [
+        [
+          "Los importes se guardan en céntimos",
+          "En los 23 ficheros que tratan dinero",
+          "Norma"
+        ],
+        [
+          "Las pruebas van junto al código",
+          "En 31 de 33 casos",
+          "Norma, y se mueven las otras dos"
+        ],
+        [
+          "Los errores se escriben en inglés",
+          "Solo en la parte de pagos",
+          "No: los copió una biblioteca"
+        ],
+        [
+          "Los errores de conexión se ignoran",
+          "En 14 ficheros",
+          "No: se apunta como problema"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Para qué sirvió la primera",
+      "parrafos": [
+        "Nadie había escrito que los importes iban en céntimos. Un agente nuevo habría guardado euros con decimales en la siguiente pantalla, y la suma de la caja habría fallado por cantidades muy pequeñas, de las que cuesta días encontrar."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Mira cómo encaja lo nuevo con lo que ya hay",
+      "texto": "Usa esta petición antes de construir una funcionalidad en un proyecto que tiene sus propias reglas. El agente enumera lo que queda sin decidir al juntarlas y te entrega todas las preguntas a la vez. No redacta la lista de costumbres; eso tienes que pedirlo aparte.",
+      "pieza": "P-003"
+    },
+    {
+      "titulo": "Pide dónde ha visto cada costumbre",
+      "texto": "Una lista sin ejemplos puede ser lo que el agente espera encontrar, y no lo que hay. Con el fichero y el número de casos se comprueba en un momento."
+    },
+    {
+      "titulo": "Aprueba la lista antes de escribirla en las instrucciones",
+      "texto": "Decide una por una cuáles son norma, cuáles están por corregir y cuáles no importan."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0124",
+    "CAP-0137",
+    "CAP-0153",
+    "CAP-0018"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2 y 14 y apéndice A, páginas 45, 300, 361 y 381."
+}

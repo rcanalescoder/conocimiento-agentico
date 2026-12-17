@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0124",
+  "definicion": "El código heredado es el que funciona y se usa, pero nadie puede explicar del todo ni tiene pruebas que lo protejan. Antes de cambiarlo se guarda lo que hace hoy con unos datos fijos, para saber después si se ha alterado algo sin querer.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué da miedo tocarlo",
+      "parrafos": [
+        "El programa lleva años en marcha y tiene dentro decisiones que nadie recuerda. Algunas son errores con los que la gente ha aprendido a vivir. Otras parecen errores y responden a un acuerdo. Leyendo el código no siempre se distinguen.",
+        "Un agente lo leerá deprisa y propondrá mejoras razonables. Si arregla de paso una rareza de la que dependía la contabilidad, el problema aparecerá al cerrar el mes. Con las salidas de hoy guardadas, cualquier diferencia en esos casos se ve al momento, y una persona decide si era un fallo o una regla."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Las nóminas de una fábrica de cerámica",
+      "parrafos": [
+        "Una fábrica calcula las nóminas con un programa de hace quince años. Antes de cambiar la paga extra, el agente lo ejecuta con veinte nóminas inventadas y guarda el resultado, sin juzgarlo:"
+      ],
+      "codigo": "tests/caracterizacion/nominas.json\n  describe lo que hace hoy, no lo que debería hacer\n\n  caso 7   turno de noche, 8 h     104,00 €\n  caso 12  turno de noche, 4 h      ==60,00 €==\n\nPregunta: en el caso 12, medio turno de noche paga\n  más de la mitad. Puede ser un error\n  o un acuerdo. No lo he tocado.",
+      "despues": [
+        "Es un acuerdo con el sindicato de 2014. Si el agente lo hubiera corregido, veinte personas habrían cobrado de menos. Se añade a la especificación con su origen, y entonces se cambia la paga extra."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Guarda lo que hace antes de cambiarlo",
+      "texto": "Usa esta petición cuando vayas a tocar un módulo sin pruebas. El agente fija unas entradas, guarda las salidas de hoy y apunta como pregunta lo que le parezca raro. Las marca como descripción, porque todavía nadie ha dicho que sean correctas.",
+      "pieza": "P-002"
+    },
+    {
+      "titulo": "Empieza por la parte que vas a tocar",
+      "texto": "Intentar entenderlo todo lleva meses. Protege el trozo que necesitas cambiar y lo que depende de él."
+    },
+    {
+      "titulo": "Busca a quien lo usa a diario",
+      "texto": "Suele saber para qué está cada rareza, y lo que cuente en media hora no está escrito en ningún sitio."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0126",
+    "CAP-0289",
+    "CAP-0054",
+    "CAP-0131"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2, 4 y 10 y apéndice A, páginas 41, 42, 44, 122, 221, 361 y 386."
+}

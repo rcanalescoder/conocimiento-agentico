@@ -1,0 +1,83 @@
+{
+  "id": "CAP-0194",
+  "definicion": "Before creating a subagent you are going to use often, you try it out on a few real tasks. Each one is done with it and without it, and the result, the time and the cost are compared. If it improves nothing, it is one more piece to maintain.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why it is worth doubting",
+      "parrafos": [
+        "A specialised subagent sounds good: the one for tests, the one for security, the one for texts. Its description is promising and the first answers are impressive. What you need to know is whether the ordinary agent, with the same prompt, would have done the same for half the cost.",
+        "The trial tasks have to come from your project and have a known solution. Made-up ones almost always go well. They have to be repeated, because the same task can give different results twice in a row, and with a single comparison luck is mistaken for improvement."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A travel agency's text reviewer",
+      "parrafos": [
+        "A travel agency wants a subagent to review the descriptions of its trips. It chooses six old texts in which it already knows what errors there were, and reviews them twice each way. The subagent finds more errors, but also gives twice as many wrong warnings."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Twelve reviews with the subagent and twelve without it",
+      "columnas": [
+        "",
+        "Without a subagent",
+        "With a subagent"
+      ],
+      "filas": [
+        [
+          "Errors found, out of 30",
+          "21 and 22",
+          "27 and 26"
+        ],
+        [
+          "Wrong warnings",
+          "4 and 6",
+          "11 and 9"
+        ],
+        [
+          "Time per text",
+          "40 seconds",
+          "95 seconds"
+        ],
+        [
+          "Cost",
+          "1",
+          "2.3 times as much"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "The decision was not so clear",
+      "parrafos": [
+        "It finds more errors and also gives more false warnings, which somebody has to read. The agency uses it only for texts going to print, where an error cannot be corrected. For the website it goes on with the normal session."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Compare it before making it permanent",
+      "texto": "Use this prompt when you are thinking of creating a subagent. The agent prepares between five and ten real tasks, runs them both ways and gives you the table. Try a few first, because the comparison costs money too.",
+      "pieza": "P-086"
+    },
+    {
+      "titulo": "Keep the trial tasks",
+      "texto": "They will be useful again when you change the subagent or the model, and you will be able to compare with the earlier results."
+    },
+    {
+      "titulo": "Count the reviewer's time too",
+      "texto": "A fast subagent that forces somebody to go over ten false warnings can turn out expensive."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0156",
+    "CAP-0268",
+    "CAP-0178",
+    "CAP-0208"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 10 and appendices A and C, pages 235, 378 and 471 (Spanish edition).",
+  "huella": "e2e21713c1d84a01"
+}

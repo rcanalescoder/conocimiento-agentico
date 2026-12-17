@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0043",
+  "definicion": "Un contrato verificable dice qué necesita una función para trabajar y qué promete a cambio, escrito de forma que una herramienta pueda comprobarlo. Se reserva para las pocas partes del programa donde un error sale muy caro.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Condiciones de entrada y de salida",
+      "parrafos": [
+        "Las condiciones de entrada, o precondiciones, son lo que se da por supuesto: que el importe sea positivo, por ejemplo. Las de salida, o poscondiciones, son lo que se garantiza al terminar: que el saldo nunca quede por debajo de cero. Si se cumplen las primeras, la función responde de las segundas.",
+        "La dificultad está en que el contrato lo diga todo. Una herramienta demuestra lo que has escrito y no avisa de lo que se te olvidó. La forma de descubrirlo es buscar una versión equivocada del programa que cumpla el contrato. Si existe, falta una condición."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La dosis máxima de una bomba de insulina",
+      "parrafos": [
+        "Un equipo trabaja en el cálculo de la dosis de una bomba de insulina. El contrato inicial promete que la dosis nunca pasa del máximo. El agente busca una versión mala que lo cumpla y la encuentra enseguida:"
+      ],
+      "codigo": "función dosis(pedida, máximo)\n  entrada: pedida ≥ 0, máximo > 0\n  salida:  resultado ≤ máximo\n\nVersión equivocada que el contrato acepta:\n  ==devuelve siempre 0==\n\nCondiciones que faltaban:\n  si pedida ≤ máximo, resultado = pedida\n  si pedida > máximo, resultado = máximo",
+      "despues": [
+        "No administrar nada cumplía la promesa y habría sido peligroso. Con las dos condiciones nuevas, la versión que devuelve cero se rechaza, y la correcta pasa. El contrato lo aprueba una persona, y a partir de ahí el agente que programa no puede modificarlo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Busca la versión equivocada que pasaría",
+      "texto": "Usa esta skill en una función crítica cuya regla ya esté aprobada. Separa lo que se supone de lo que se promete y prueba el contrato con versiones malas, para añadir las condiciones que falten. Después espera a que lo revises.",
+      "pieza": "S-contratos-verificables"
+    },
+    {
+      "titulo": "Prohíbe rebajar las condiciones",
+      "texto": "Esta petición resume la idea y añade una regla importante: si el código no cumple el contrato, se corrige el código. Quitar una condición para que pase es como cambiar la nota del examen.",
+      "pieza": "P-030"
+    },
+    {
+      "titulo": "Elige muy pocas funciones",
+      "texto": "Escribir y mantener estos contratos lleva tiempo. Tienen sentido en un límite de dinero, una dosis o un permiso; para ordenar un listado bastan las pruebas normales."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0023",
+    "CAP-0272",
+    "CAP-0320",
+    "CAP-0026"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 4 y apéndices A y C, páginas 110, 112, 121, 368, 397 y 453."
+}

@@ -1,0 +1,74 @@
+{
+  "id": "CAP-0135",
+  "definicion": "Una conversación nueva con el agente no recuerda lo que se habló en la anterior. Hay continuidad entre sesiones cuando la nueva puede seguir el trabajo donde quedó, porque lo decidido y lo pendiente están guardados en ficheros del proyecto.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "Dónde está lo que la siguiente sesión necesita",
+      "columnas": [
+        "Qué necesita saber",
+        "Dónde se guarda"
+      ],
+      "filas": [
+        [
+          "Cómo se trabaja en este proyecto",
+          "En las instrucciones que el agente lee al empezar (`CLAUDE.md` o `AGENTS.md`)"
+        ],
+        [
+          "Qué tiene que hacer la aplicación",
+          "En los requisitos y sus casos (`specs/` y `cases/`)"
+        ],
+        [
+          "Por qué se eligió una solución técnica",
+          "En las decisiones (`adr/`)"
+        ],
+        [
+          "En qué punto se quedó el trabajo",
+          "En un fichero de relevo, por ejemplo `docs/relevo.md`"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Unos cupones a medio hacer",
+      "parrafos": [
+        "Una tienda en línea va a admitir cupones de descuento y el trabajo se ha dividido en cuatro tareas. El viernes se agota el cupo de uso del agente con dos terminadas y la tercera empezada. En el fichero de relevo queda esto:"
+      ],
+      "codigo": "Tarea activa: 3 de 4, aplicar el cupón al total\nHecho: crear cupones y comprobar su caducidad\nÚltimo commit con las pruebas en verde: a41c9e2\nDecidido: ==un solo cupón por pedido==, antes del envío\nQueda: el mensaje para un cupón caducado\nCuidado: los importes se guardan en céntimos",
+      "despues": [
+        "El lunes lo retoma otra sesión. Lee el relevo, pasa las pruebas para ver que todo sigue como se dejó y continúa con la tercera tarea. Sin ese fichero tendría que deducir la situación a partir del código, y nada en él le diría que se había decidido admitir un solo cupón."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "El relevo puede estar atrasado",
+      "parrafos": [
+        "El agente puede olvidarse de actualizarlo, o la sesión puede cortarse antes de guardar. Al retomar el trabajo conviene compararlo con los últimos commits y con el resultado de las pruebas, que cuentan lo que de verdad hay en el proyecto."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide el relevo en cada tarea y no solo al final",
+      "texto": "Pon esta petición en las instrucciones cuando un trabajo vaya a ocupar más de una sesión o vayan a llevarlo varias personas. Como el agente actualiza el relevo al terminar cada tarea, un corte inesperado deja poco sin apuntar. La petición no dice cómo se llama el fichero, así que indícale tú dónde guardarlo.",
+      "pieza": "P-019"
+    },
+    {
+      "titulo": "Antes de tocar algo antiguo, busca qué se acordó",
+      "texto": "El relevo cuenta lo último. Si vuelves a una parte que lleva meses quieta, con esta petición el agente localiza primero los acuerdos que le afectan y te avisa si falta alguno que haga falta para el cambio.",
+      "pieza": "P-057"
+    },
+    {
+      "titulo": "Pasa las pruebas antes de seguir",
+      "texto": "Hazlo al abrir la sesión, antes de cambiar nada. Si alguna ya fallaba, lo sabrás desde el principio y no culparás al cambio de ese día."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0185",
+    "CAP-0179",
+    "CAP-0162",
+    "CAP-0092"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 2, página 30; capítulo 4, página 119; capítulo 5, página 134; capítulo 10, página 221."
+}

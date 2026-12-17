@@ -1,0 +1,82 @@
+{
+  "id": "CAP-0102",
+  "definicion": "Un programa usa bibliotecas hechas por otros, y cada una sigue su propio camino: saca versiones nuevas, corrige fallos y un día deja de mantenerse. Tenerlas al día es saber cuáles usas, en qué versión están y qué cambiaría al actualizarlas.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Ni dejarlo estar ni actualizar todo",
+      "parrafos": [
+        "Una biblioteca que nadie toca parece no dar problemas hasta que aparece un fallo de seguridad. Entonces hay que saltar cuatro años de versiones en una tarde. El extremo contrario tampoco funciona: actualizar todas a la vez puede romper el programa sin que se sepa cuál ha sido.",
+        "Lo práctico es mirarlas cada cierto tiempo y separarlas en tres grupos. Las que corrigen un fallo de seguridad van primero. Las que son compatibles se actualizan juntas y se pasan las pruebas. Las que cambian algo se tratan como un cambio más, con su plan."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La revisión de una aplicación de yoga",
+      "parrafos": [
+        "Un estudio de yoga no ha revisado las bibliotecas de su aplicación en un año. Pide al agente un informe antes de tocar nada, y de 31 bibliotecas solo cuatro necesitan una decisión. La de los pagos corrige un fallo de seguridad, así que se actualiza ese mismo día y ella sola."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Lo que hay que decidir",
+      "columnas": [
+        "Biblioteca",
+        "Situación",
+        "Propuesta"
+      ],
+      "filas": [
+        [
+          "La de los pagos",
+          "Corrige un fallo de seguridad",
+          "Actualizar hoy, sola"
+        ],
+        [
+          "La del calendario",
+          "Dos versiones compatibles por delante",
+          "Actualizar con las pruebas"
+        ],
+        [
+          "La de los gráficos",
+          "La versión nueva cambia cómo se dibujan",
+          "Planificarlo para el mes que viene"
+        ],
+        [
+          "La de los iconos",
+          "Sin mantenimiento desde hace tres años",
+          "Buscar otra"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Una de cada vez",
+      "parrafos": [
+        "Actualizan la de los pagos, pasan las pruebas y publican. Con la del calendario falla una prueba, y saben por dónde empezar a mirar. Si hubieran actualizado las 31 de golpe, habrían tenido que buscar entre todas."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pregunta antes de añadir una biblioteca",
+      "texto": "Usa esta petición cada vez que el agente quiera incorporar una y también para revisar las que ya tienes. Comprueba que existe, quién la mantiene y con qué licencia, y te enseña qué cambiaría antes de instalar o actualizar.",
+      "pieza": "P-044"
+    },
+    {
+      "titulo": "Haz la revisión con una fecha fija",
+      "texto": "Una vez al mes o antes de cada entrega. El catálogo propone una skill para hacerla, «comprobar-dependencias», pendiente de revisión."
+    },
+    {
+      "titulo": "Guarda la versión exacta de cada una",
+      "texto": "El fichero de bloqueo consigue que todos los ordenadores usen las mismas. Sin él, el programa puede fallar en uno y funcionar en otro sin que nadie haya cambiado nada."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0104",
+    "CAP-0107",
+    "CAP-0017",
+    "CAP-0111"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2 y 9, páginas 39 y 208."
+}

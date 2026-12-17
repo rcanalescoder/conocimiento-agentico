@@ -1,0 +1,85 @@
+{
+  "id": "CAP-0197",
+  "definicion": "Each fault, limit or surprise in the work is noted and, above all, turned into something that stops it from happening again: a rule, a test, a check or a step in a skill. Noting it without doing anything else only leaves a record.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "From the note to the change",
+      "parrafos": [
+        "Many teams have a lessons learned document that nobody opens again. The problem is repeated, somebody remembers that it has happened before and another line is added. What is missing is deciding where that lesson has to live so that it acts by itself.",
+        "The destination depends on what went wrong. If the program was doing something wrong, a test. If it was a slip that cannot be allowed, an automatic check. If a step was missing from a procedure, the skill that describes it. If it applied to any task, a line in the instructions. And sometimes the conclusion is that it is not worth doing anything."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A month in a dry cleaner's application",
+      "parrafos": [
+        "A dry cleaner's with five shops goes over the last month's notes. For each one they ask what would have prevented it and decide where it has to live. The dress tagged as trousers ends up in a test, and the version that failed one Saturday, in a new step of the releases skill."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "What happened and where it ended up",
+      "columnas": [
+        "What happened",
+        "What would have prevented it",
+        "Where it ends up"
+      ],
+      "filas": [
+        [
+          "A dress tagged as trousers",
+          "The reader rejecting repeated codes",
+          "A test"
+        ],
+        [
+          "A version was released on a Friday and failed on Saturday",
+          "Not releasing if nobody is there the next day",
+          "A step in the releases skill"
+        ],
+        [
+          "The agent wrote “customer” and “user”",
+          "A warning on finding the withdrawn word",
+          "A check before merging"
+        ],
+        [
+          "A supplier changed its logo",
+          "Nothing reasonable",
+          "Discarded"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "How they know whether it worked",
+      "parrafos": [
+        "A month later, they look at whether the first three have happened again. The vocabulary one has, in the text of the emails, which the check did not cover. They extend it. A lesson is accepted as good when the problem stops appearing."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Take each note to its place",
+      "texto": "Use this skill at the end of a series of changes or when something fails for the second time. It proposes a destination for each note, explains how it would have prevented the fault and waits for you to approve or discard it.",
+      "pieza": "S-aplicar-aprendizaje"
+    },
+    {
+      "titulo": "Take notes as you work",
+      "texto": "This prompt asks for each finding to be recorded with what it changes, and for a final indication of what a program should do instead of it being repeated in conversation.",
+      "pieza": "P-042"
+    },
+    {
+      "titulo": "Collect them when closing each change",
+      "texto": "The closing skill leaves the note with the tests, what the reviewer needs to know and the lessons, before asking for the change to be merged.",
+      "pieza": "S-cierre"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0202",
+    "CAP-0058",
+    "CAP-0081",
+    "CAP-0148"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2, 4, 5, 10 and 14 and appendices A, B and C, pages 34, 123, 136, 228, 297, 370, 410, 415, 416, 438 and 456 (Spanish edition).",
+  "huella": "7fc80a8099b31911"
+}

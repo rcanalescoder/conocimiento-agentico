@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0201",
+  "definicion": "This means noting, when closing each task, which model and which version of the tool did it, how many attempts were needed and how many helpers were used. With those facts you can explain why one job came out differently from another.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it is good for",
+      "parrafos": [
+        "Tools update themselves and models change. One Monday, the same prompt that used to work starts giving worse results, and the first reaction is to blame the prompt. If it is noted that on Friday the work was being done with another version, the search starts in the right place.",
+        "It also helps you decide. After twenty tasks have been noted, you can see which ones always need three attempts. Those are usually the ones that are badly specified or that call for another model, and without data everyone has their own impression."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The mystery of the long reports",
+      "parrafos": [
+        "A physiotherapy clinic generates reports with an agent. For some days they have been coming out twice as long and nobody has touched the prompt. There is a clue in the handover:"
+      ],
+      "codigo": "12/03  discharge report\n  tool 2.1.270 · model A\n  helpers 0 · attempts 1\n\n14/03  discharge report\n  tool ==2.1.285== · model A\n  helpers 0 · attempts 1\n\n17/03  discharge report\n  tool 2.1.285 · ==model B==\n  helpers 2 · attempts 3",
+      "despues": [
+        "On the 14th the tool changed and the reports stayed the same. On the 17th the model changed, because somebody had chosen another one for a different task and it had been left on. They put it back, the reports return to their usual length and they write in the prompt how many lines they want, so that it does not depend on that."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Note the environment when closing each task",
+      "texto": "Use this prompt in the project instructions. The agent notes in the handover the version, the model, the subagents and the attempts. It is one line per task.",
+      "pieza": "P-095"
+    },
+    {
+      "titulo": "Get the facts from the tool",
+      "texto": "An agent can be wrong when it says which model it is. Where possible, ask it to copy what a command returns or what the session log holds."
+    },
+    {
+      "titulo": "Look at the data once a month",
+      "texto": "It is useful if somebody reads it. Look for the tasks with most attempts and ask yourself what they are missing."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0200",
+    "CAP-0202",
+    "CAP-0133",
+    "CAP-0155"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2 and 10 and appendices A and B, pages 39, 233, 236, 242, 379, 383, 420 and 426 (Spanish edition).",
+  "huella": "89f245b0dbe34331"
+}

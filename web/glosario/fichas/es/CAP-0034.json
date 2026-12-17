@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0034",
+  "definicion": "La aserción es la línea de una prueba que compara lo que ha salido con lo que tenía que salir. Sin ella, la prueba ejecuta el programa y termina en verde aunque el resultado sea un disparate.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Pruebas que no comprueban nada",
+      "parrafos": [
+        "Una prueba sin aserción solo falla si el programa se rompe del todo. Hay una variante más difícil de ver, la que compara un valor consigo mismo o con algo calculado por el propio programa. Siempre pasa, y en el informe cuenta como una prueba más.",
+        "Los agentes las escriben con cierta frecuencia, sobre todo cuando se les pide llegar a un porcentaje de cobertura. La cobertura mide qué líneas se han ejecutado, y una prueba sin aserción las ejecuta igual. Se puede tener un 90 % y no estar comprobando casi nada."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Tres pruebas del mismo descuento",
+      "parrafos": [
+        "En la web de un teatro, los menores de 25 años pagan la mitad. El agente entrega tres pruebas y las tres salen en verde. Al leerlas, solo la última detectaría que el descuento ha dejado de funcionar:"
+      ],
+      "codigo": "// 1. No comprueba nada\nprecio(30, 20);\n\n// 2. Compara el programa consigo mismo\nigual(precio(30, 20), precio(30, 20));\n\n// 3. Compara con el valor del requisito FR-011\nigual(precio(30, 20), ==15==);",
+      "despues": [
+        "El 15 de la tercera sale del requisito: la mitad de 30 euros para alguien de 20 años. Para confirmarlo, el equipo quita el descuento a propósito. Las dos primeras siguen en verde y la tercera falla."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Rechaza las pruebas que no comparan",
+      "texto": "Pon esta petición en las instrucciones permanentes del proyecto. El agente deja de escribir pruebas sin comprobación y señala las que encuentre. También le pide que mire antes si la comparación está en una función auxiliar, para no acusar a una prueba correcta.",
+      "pieza": "P-065"
+    },
+    {
+      "titulo": "Comprueba de dónde sale el valor esperado",
+      "texto": "Tiene que venir del requisito o de un caso acordado. Si sale de ejecutar el programa, la prueba repite lo que el programa ya hace."
+    },
+    {
+      "titulo": "Rompe el programa y mira qué pasa",
+      "texto": "Es la forma más rápida de saber si una prueba sirve. Quita la regla durante un momento: si todo sigue en verde, ninguna prueba la está vigilando."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0062",
+    "CAP-0028",
+    "CAP-0030",
+    "CAP-0071"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 4 y 9 y apéndice A, páginas 81, 207, 213 y 377."
+}

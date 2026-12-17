@@ -1,0 +1,83 @@
+{
+  "id": "CAP-0044",
+  "definicion": "Every quality you ask of the program needs three things: how it is measured, what limit it has to meet and which check or person answers for it. If the last one is missing, nobody will notice when it stops being met.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "From good intention to commitment",
+      "parrafos": [
+        "That a website is accessible or that a report takes little time are things everyone supports, and they are lost without anyone deciding so. Each change makes the response time slightly worse and none of them seems serious. After a year, the report takes forty seconds.",
+        "With an owner, the first change that goes over the limit sets off an alarm. If the quality can be measured, a test answers for it. If it depends on an opinion, the answer comes from a named person, with a date on which they look at it again."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "What an airport's website promises",
+      "parrafos": [
+        "A small airport goes over the qualities it announces on its departures website. Filling in the last column brings out two promises that nobody was watching. One is that delays are published in less than a minute, and when it is measured they turn out to take four."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "The qualities and who answers for them",
+      "columnas": [
+        "Quality",
+        "Measure and limit",
+        "Who answers for it"
+      ],
+      "filas": [
+        [
+          "Speed",
+          "The list of flights can be seen in less than 3 seconds over 4G",
+          "A test on every change"
+        ],
+        [
+          "Timeliness of the data",
+          "A delay is published in less than 60 seconds",
+          "Nobody, until now"
+        ],
+        [
+          "Accessibility",
+          "It can be consulted with a screen reader",
+          "An automatic test and a blind person, twice a year"
+        ],
+        [
+          "Clarity",
+          "It can be understood without knowing Spanish or English",
+          "Nobody, until now"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What changed",
+      "parrafos": [
+        "Timeliness began to be measured, and delays turned out to take four minutes to appear. No program can decide whether a notice is clear, so that became a task for the head of passenger services, who reviews it every quarter with a group of passengers."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Go over the qualities together with who watches them",
+      "texto": "Use this skill when the requirements for what the program does are already written. It goes through the quality characteristics, asks about the ones nobody has thought of and leaves each one with its measure, its limit and its test. You decide which ones matter.",
+      "pieza": "S-calidad"
+    },
+    {
+      "titulo": "Note the device it is measured on",
+      "texto": "Three seconds on your laptop are not three seconds on a traveller's phone. The limit means something only if it says with which device, connection and data."
+    },
+    {
+      "titulo": "Put a date on what a person reviews",
+      "texto": "A review without a date ends up not being done. Note who does it, how often and when the last one was."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0004",
+    "CAP-0129",
+    "CAP-0081",
+    "CAP-0116"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 3 and appendices A and B, pages 65, 392 and 434 (Spanish edition).",
+  "huella": "1c63f346515f77ae"
+}

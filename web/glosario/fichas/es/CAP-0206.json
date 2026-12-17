@@ -1,0 +1,82 @@
+{
+  "id": "CAP-0206",
+  "definicion": "Una petición poco precisa se paga después, en vueltas. El agente construye algo, no es lo que se quería, se corrige y se vuelve a probar. Cada vuelta gasta tiempo, dinero y paciencia, y casi siempre cuesta más que haberlo aclarado antes.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Dónde se nota",
+      "parrafos": [
+        "Con agentes parece que equivocarse sale barato, porque rehacer algo lleva minutos. El gasto está repartido en sitios que no se suman: los tokens de cada intento, el rato de quien prueba, la discusión sobre si era eso lo que se pidió y las pruebas que hay que cambiar.",
+        "Tampoco compensa precisarlo todo. Escribir tres páginas para una pantalla que se va a tirar el viernes es otro gasto inútil. Merece la pena aclarar lo que, si se entiende mal, obliga a rehacer: las cifras, los límites, quién puede hacer qué y qué pasa cuando algo falla."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El listado de una empresa de alquiler de trajes",
+      "parrafos": [
+        "Una empresa de alquiler de trajes pide «un listado de los trajes que están fuera». Después del cuarto intento, apunta cuánto ha costado cada vuelta. Han sido dos horas, y casi todas se habrían ahorrado con tres frases: qué significa «fuera», en qué orden se ven y quién puede verlos."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Cuatro vueltas para un listado",
+      "columnas": [
+        "Vuelta",
+        "Qué faltaba por decir",
+        "Tiempo"
+      ],
+      "filas": [
+        [
+          "1",
+          "Fuera significa alquilado, no en la tintorería",
+          "35 min"
+        ],
+        [
+          "2",
+          "Con la fecha de vuelta, y los retrasados primero",
+          "25 min"
+        ],
+        [
+          "3",
+          "Solo los de la tienda de quien lo mira",
+          "50 min, hubo que tocar permisos"
+        ],
+        [
+          "4",
+          "Correcto",
+          "10 min"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Las tres frases",
+      "parrafos": [
+        "Escribirlas al principio habría llevado cinco minutos. La tercera fue la más cara, porque obligó a cambiar algo que ya estaba construido debajo. Desde entonces, antes de pedir un listado contestan a tres preguntas: qué entra, en qué orden y quién lo ve."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Mide en vez de discutir",
+      "texto": "Usa esta petición al cerrar una serie de cambios. El agente informa de cómo se mueven juntos los requisitos y el código, y de si lo que dice coincide con lo que se ejecutó. Son señales para investigar, y no una nota para el equipo.",
+      "pieza": "P-066"
+    },
+    {
+      "titulo": "Apunta por qué se repitió cada vuelta",
+      "texto": "Si la mayoría de las veces falta lo mismo, añádelo a lo que tiene que llevar una petición antes de empezar."
+    },
+    {
+      "titulo": "Dedica la precisión a lo caro de cambiar",
+      "texto": "Los permisos, los datos y los cálculos, primero. Los colores y los textos se corrigen en un momento."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0003",
+    "CAP-0002",
+    "CAP-0207",
+    "CAP-0202"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 3 y 9 y apéndice A, páginas 65, 66, 195, 213 y 377."
+}

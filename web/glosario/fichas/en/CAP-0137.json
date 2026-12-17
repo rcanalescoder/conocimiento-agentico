@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0137",
+  "definicion": "These are the instructions the agent reads at the start of each session without anyone repeating them. They are kept in a project file and hold what applies to any task: what the product is, how it is tested and what must not be touched.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What deserves to be in that file",
+      "parrafos": [
+        "The agent starts each session without remembering the last. What you told it in conversation yesterday does not exist today. Writing it once saves repeating it, but each line takes up space in every session, including those where it is not needed.",
+        "A simple test is to think what would happen if the line were not there. If the agent would often get it wrong, it stays. If it only matters when releasing, it goes in a skill that is read then. If it is something that allows no slip, it also needs a check, because an instruction guides but does not oblige."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A parking application's file",
+      "parrafos": [
+        "A parking company had four pages of instructions that the agent followed only in part. They cut them down to this, and move the rest to separate files that are read when needed:"
+      ],
+      "codigo": "# City Centre Parking\n\nApplication for booking a space. JavaScript and Node.\n\n- Tests: npm test. Before and after each change.\n- Requirements in specs/. Read them before changing\n  anything the user will notice.\n- ==The tests in tests/approved/ are not modified.==\n- Amounts are in cents.\n- To release, follow docs/release.md.",
+      "despues": [
+        "The third rule is the only one they also protect with programs: a hook, which warns during the session, and the gate, which checks the change before it is merged. With the others, a slip is seen straight away and corrected. With that one, it could go unnoticed for months."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write the project's map and rules",
+      "texto": "Use this prompt at the start. The agent describes the product, says where everything is and sorts the rules into those that apply to all your projects, those for this one and those for a specific task. Read what it has written before accepting it.",
+      "pieza": "P-018"
+    },
+    {
+      "titulo": "Remove a line for every new line",
+      "texto": "Or at least go over it every month. Instruction files grow easily and almost never slim down."
+    },
+    {
+      "titulo": "Have the handover read at the start too",
+      "texto": "The catalogue proposes a hook that loads the rules and the state of the previous session when another is opened, “Load the constitution and the handover at start”, awaiting review."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0145",
+    "CAP-0153",
+    "CAP-0081",
+    "CAP-0184"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2, 11 and 19, pages 31, 36, 39, 40, 258 and 347 (Spanish edition).",
+  "huella": "0d7024e521634b18"
+}

@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0126",
+  "definicion": "When a program already works and nobody wrote down what it was supposed to do, a draft specification can be obtained by reading the code and the tests. That draft says what it does today. A person then decides which part was what was wanted.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What the code cannot say",
+      "parrafos": [
+        "The code shows that a discount applies from 12 units upwards. It does not say whether somebody chose that, whether it was a typing mistake or whether it was because of the boxes of twelve. A draft that presents it as a rule turns a coincidence into an agreement.",
+        "That is why it helps to separate three things: what has been checked by running it, what is deduced by reading and what is not known. The questions in the third group are the most useful part of the work, because they point to the people you need to talk to."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A shoe shop's sales",
+      "parrafos": [
+        "A shoe shop with an online store from 2016 wants to change its sales and has nothing in writing. The agent reads the module and delivers a draft in which you can see how certain each statement is:"
+      ],
+      "codigo": "Candidates, not ratified\n\nFACT        In the 5 orders tested, the reduction\n            is applied to the price including VAT.\nDEDUCTION   Socks are not reduced.\n            The code skips category 14.\n==ANOMALY==     On 31 January no reduction is applied.\n            The website banner says “until the 31st”.\nQUESTION    Why category 14 is excluded.",
+      "despues": [
+        "The owner explains that socks are not reduced because of a contract with the manufacturer, and that the one about the 31st is a fault that led to arguments every year. The first becomes a requirement. The second is corrected, with its test."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Get the draft before the first change",
+      "texto": "Use this skill on reaching a module without requirements. It classifies each behaviour, leaves the questions in writing and waits for somebody who knows the product to decide what is accepted.",
+      "pieza": "S-extraer-especificacion"
+    },
+    {
+      "titulo": "Use the prompt for a first look",
+      "texto": "It does the same in a lighter way. It lets you know what is inside before deciding whether the full job is worth it.",
+      "pieza": "P-001"
+    },
+    {
+      "titulo": "Protect the behaviour if you are going to touch it",
+      "texto": "This other skill saves today's outputs as tests. The specification says what it does, and these tests warn you if it stops doing it.",
+      "pieza": "S-caracterizar"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0124",
+    "CAP-0293",
+    "CAP-0131",
+    "CAP-0289"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2, 7, 9, 12, 13 and 16 and appendices A, B and C, pages 41, 42, 43, 44, 175, 203, 205, 278, 283, 326, 361, 385, 386, 424, 439, 447 and 451 (Spanish edition).",
+  "huella": "b90d40c395778189"
+}

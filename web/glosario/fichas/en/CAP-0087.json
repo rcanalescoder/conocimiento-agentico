@@ -1,0 +1,69 @@
+{
+  "id": "CAP-0087",
+  "definicion": "A hook is a program that the agent's tool launches by itself at a set moment, for example before editing a file. If the action is forbidden, it can stop it or ask you for permission, even if the agent has forgotten the instruction.",
+  "bloques": [
+    {
+      "tipo": "tabla",
+      "titulo": "How far each protection reaches",
+      "columnas": [
+        "",
+        "What it does",
+        "What escapes it"
+      ],
+      "filas": [
+        [
+          "Written instruction (`CLAUDE.md` or a skill)",
+          "Tells the agent what it must not do",
+          "The agent may not follow it"
+        ],
+        [
+          "Hook",
+          "Runs without the agent deciding it and can stop the action",
+          "It is on your computer: it can be turned off and does not see what is done outside that tool"
+        ],
+        [
+          "Check in the repository, with the main branch protected",
+          "Rejects anyone's change when they try to merge it",
+          "It warns late, when the work is already done"
+        ]
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A car park's rates",
+      "parrafos": [
+        "In a car park's application, the approved rates are in `cases/FR-004.md`. A test fails by a few cents and the agent tries to correct the rate in that file to make it add up. Before it makes the edit, a hook sees that the file is ratified and asks the person, who says no: what needs fixing is the rounding in the code.",
+        "That hook watches edits. If the agent had changed the file with a terminal command, it would not have noticed, and another one that looks at commands is needed for that. Even with both, a script that changes the file without naming it in the command would go through without warning. That case is detected by the repository check, which compares the rates with those on the main branch."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Watch edits and the terminal at the same time",
+      "texto": "The catalogue proposes two hooks for Claude Code, “Protect what has been ratified” and “Watch the terminal”, which are still awaiting review. They are meant to work together once you have approved requirements, cases or tests: before the agent changes them, they ask you. They need Node installed."
+    },
+    {
+      "titulo": "First decide what you want to forbid",
+      "texto": "Start with a few things that really must not happen without your permission, such as changing an approved test, publishing or deleting data. This prompt brings a starting list and also asks for a check before each commit, for whatever the block does not see.",
+      "pieza": "P-037"
+    },
+    {
+      "titulo": "Move to the repository whatever must always hold",
+      "texto": "The hook warns early and saves work, but it protects only your computer. The gate performs the check for all changes, wherever they come from, provided you turn on the protection of the main branch.",
+      "pieza": "P-043"
+    },
+    {
+      "titulo": "Cause the forbidden case once",
+      "texto": "That the hook is configured does not prove that it stops anything. Ask the agent to try to edit one of the protected files and see whether the warning appears. If the agent refuses before trying, the hook is still untested."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0086",
+    "CAP-0168",
+    "CAP-0170",
+    "CAP-0116"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 4, page 124; chapter 9, page 204; chapter 10, page 250 (Spanish edition).",
+  "huella": "348c582d097d1e98"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0113",
+  "definicion": "Continuous integration means bringing everyone's work together frequently and, each time, checking it on a neutral computer that downloads the code, builds it and runs the tests. It is usually called CI for short.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What problem it solves",
+      "parrafos": [
+        "If three people work separately for two weeks and put everything together on a Friday, the problems all appear at once and nobody knows which piece has caused them. When work is brought together every day, errors arrive one at a time and are fixed while people still remember what they did.",
+        "The neutral computer matters. “It works on my machine” usually means that something is installed there that nobody else has. Besides, the tests run there whether the agent asks for them or not, as long as it is not allowed to change that configuration by itself."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A bakery and a forgotten file",
+      "parrafos": [
+        "The agent finishes a bakery's made-to-order feature, runs the tests on the laptop and pushes the change. Two minutes later, continuous integration replies:"
+      ],
+      "codigo": "download the code        correct\ninstall dependencies     correct\ncheck the style          correct\nrun the tests            ==1 of 87 fails==\n\n✗ FR-021 works out the collection date\n  Cannot find config/holidays.json",
+      "despues": [
+        "The file with the public holidays existed on the laptop and nobody had saved it in Git. Everything worked there. If the change had been released, the website would have failed on the first order."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Set it up on your computer if you do not want to depend on a service",
+      "texto": "This prompt prepares a local integration and delivery system with Jenkins and Docker, and uses GitHub only to store the code. It is a job of some size. If your repository already offers an integration service, starting with that is quicker.",
+      "pieza": "P-045"
+    },
+    {
+      "titulo": "Start with what you already run by hand",
+      "texto": "Install, check and test. With those three steps automated you will already have gained almost everything, and the rest is added when it is needed."
+    },
+    {
+      "titulo": "Make it fast",
+      "texto": "If it takes forty minutes, people will stop waiting for the result. Put the short checks first and spread out the long ones."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0116",
+    "CAP-0115",
+    "CAP-0264",
+    "CAP-0074"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 3, 5, 6 and 17 and appendices A and C, pages 60, 135, 150, 152, 165, 166, 332, 371, 477 and 479 (Spanish edition).",
+  "huella": "8dad23c324985d78"
+}

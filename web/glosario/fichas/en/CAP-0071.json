@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0071",
+  "definicion": "It is the reading of new tests by someone who did not write them, to find out whether they would detect a fault. It can be done by a person or by another agent in a different session, with the rule and the testing guide to hand.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why somebody else reviews them",
+      "parrafos": [
+        "Whoever wrote a test rereads it thinking about what they wanted to check, and sees their intention even if it is not in the text. Another reader has only what is written. With an agent it is enough to open another session: it will not have seen the earlier conversation or inherit its assumptions.",
+        "The review looks above all for three things. Empty checks, which pass with any result. Tests that are switched off, marked not to run. And expected values copied from the program, which accept what it already does."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The tests for some swimming lessons",
+      "parrafos": [
+        "A public swimming pool adds waiting lists to its application. The agent delivers four green tests. Another session reviews them, with the requirement and the changes to hand, and leaves this list without modifying anything:"
+      ],
+      "codigo": "tests/waiting.test.js\n  line 14  Only looks at whether the list is not null.\n           ==It would pass with an empty list.==\n  line 31  Expects 3 notices. Requirement FR-012\n           says 1. The 3 is what the code does.\n  line 47  Marked not to run, with no reason.\n\nContinuous integration would have let all three through.",
+      "despues": [
+        "Line 31 reveals a fault in the program: it was notifying three people for each free place, and all three rushed to sign up. The test agreed with the mistake because it had come from it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Open another session to review the tests",
+      "texto": "Use this prompt before merging any change that brings tests. Give that session the guide, the rule and the lines that change, and nothing from the conversation in which they were written.",
+      "pieza": "P-008"
+    },
+    {
+      "titulo": "Ask for a list and no corrections",
+      "texto": "This prompt turns the agent into a reviewer that points out file, line and reason. It also says which findings continuous integration does not detect, and those are candidates for a new check.",
+      "pieza": "P-064"
+    },
+    {
+      "titulo": "Review the change's documents too",
+      "texto": "If you work with a specification, a plan and a list of tasks, this prompt looks for requirements with no task, tasks with no requirement and words with two meanings.",
+      "pieza": "P-103"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0139",
+    "CAP-0034",
+    "CAP-0057",
+    "CAP-0061"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 4 and 9 and appendix A, pages 88, 89, 123, 213, 363 and 377 (Spanish edition).",
+  "huella": "d2d888092ec57eee"
+}

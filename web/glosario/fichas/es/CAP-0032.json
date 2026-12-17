@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0032",
+  "definicion": "Al terminar un cambio, el agente dice qué partes ha comprobado y cuáles no ha podido comprobar nadie. Esa lista indica a la persona que revisa dónde tiene que mirar ella misma.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Lo que un resultado en verde no cuenta",
+      "parrafos": [
+        "«Todas las pruebas pasan» es una frase cierta que se malinterpreta con facilidad. Dice que lo que se ha comprobado funciona, y no menciona lo demás. Que un texto se lea bien, que una pantalla no canse o que el sonido llegue a tiempo suele quedar fuera.",
+        "Ocurre lo mismo con las revisiones. Un agente puede informar de que ha revisado el proyecto habiendo abierto la mitad de los ficheros, y no porque quiera engañar: resume lo que ha hecho y omite lo que se quedó sin hacer. Pedirle la lista de lo que falta cambia la respuesta."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El cambio de color en una web de citas médicas",
+      "parrafos": [
+        "Un centro de salud pide cambiar el color de los avisos de su web para que se distingan mejor. El agente entrega el cambio con las pruebas en verde y, debajo, lo que esas pruebas no ven:"
+      ],
+      "codigo": "Comprobado\n  Los avisos aparecen en las 6 pantallas (pruebas)\n  El contraste es de 5,1 a 1 (medido)\n\nSin comprobar\n  ==Cómo se ve con el móvil al sol==\n  Si un daltónico distingue aviso y error\n  La pantalla de la sala de espera: no tengo acceso\n\nAdjunto 6 capturas para revisarlas.",
+      "despues": [
+        "La persona que revisa dedica sus diez minutos a esos tres puntos. En la pantalla de la sala de espera, que es antigua, los dos colores se ven casi iguales. Con un simple «todo en verde» habría mirado las capturas y aprobado el cambio."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide la lista antes de integrar",
+      "texto": "Usa esta petición al final de cada cambio que afecte a lo que ven o usan las personas. El agente enumera lo que ninguna prueba comprueba y adjunta capturas o una grabación para que alguien lo mire.",
+      "pieza": "P-081"
+    },
+    {
+      "titulo": "Exige la lista de ficheros abiertos en las revisiones",
+      "texto": "Esta otra petición sirve cuando lo que encargas es revisar. El agente separa los ficheros que debía revisar de los que ha abierto de verdad, y hace lo mismo con los de sus ayudantes.",
+      "pieza": "P-093"
+    },
+    {
+      "titulo": "Pasa a prueba lo que se repite",
+      "texto": "Si el mismo punto sale sin comprobar tres veces seguidas, quizá merezca una prueba. Lo que dependa del gusto de una persona seguirá en la lista, y está bien que siga."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0060",
+    "CAP-0065",
+    "CAP-0059",
+    "CAP-0084"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2, 4 y 8 y apéndices A y C, páginas 39, 81, 191, 374 y 461."
+}

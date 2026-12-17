@@ -1,0 +1,83 @@
+{
+  "id": "CAP-0200",
+  "definicion": "Consiste en usar en cada tarea el modelo más barato que la haga bien, y reservar el más capaz para lo difícil. Lo que cuenta es lo que cuesta llegar a un resultado aceptado, incluidas las repeticiones y el tiempo de quien revisa.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cómo se elige",
+      "parrafos": [
+        "Buscar un texto en los ficheros, hacer un inventario o resumir los fallos de las pruebas son tareas en las que un modelo pequeño acierta casi siempre, y un error se ve enseguida. Diseñar una parte nueva, revisar la seguridad o cambiar una regla aprobada son otra cosa, porque un error puede tardar semanas en aparecer.",
+        "El precio por palabra engaña. Si el modelo barato necesita tres intentos y alguien tiene que corregirlo, ha salido caro. Y al contrario, pagar el mejor modelo para renombrar cuarenta ficheros no mejora el resultado."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una semana en una empresa de catering",
+      "parrafos": [
+        "Una empresa de catering apunta durante una semana qué modelo hizo cada tarea y cuánto costó hasta que alguien dio el resultado por bueno. En una de ellas, el barato salió más caro: cambiar el reparto de propinas le costó cuatro intentos y una hora de revisión, y el grande lo hizo a la primera, con diez minutos de revisión."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Coste hasta el resultado aceptado",
+      "columnas": [
+        "Tarea",
+        "Modelo pequeño",
+        "Modelo grande",
+        "Elección"
+      ],
+      "filas": [
+        [
+          "Buscar dónde se usa una tarifa",
+          "1 intento, 1 céntimo",
+          "1 intento, 14 céntimos",
+          "Pequeño"
+        ],
+        [
+          "Escribir textos de ayuda",
+          "2 intentos, 6 céntimos",
+          "1 intento, 30 céntimos",
+          "Pequeño"
+        ],
+        [
+          "Cambiar el reparto de propinas",
+          "4 intentos, 70 céntimos y una hora de revisión",
+          "1 intento, 90 céntimos y diez minutos de revisión",
+          "Grande"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "La regla que salió de ahí",
+      "parrafos": [
+        "Escribieron una lista corta: el pequeño para buscar, ordenar y resumir; el grande para lo que toca dinero o reglas. Si el pequeño falla dos veces en la misma tarea, se pasa al grande sin discutirlo más."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Decide el modelo en el plan",
+      "texto": "Usa esta petición al empezar un cambio. El agente planifica con el modelo de la sesión, delega lo mecánico en uno más barato y dice de antemano cuál usará en cada parte.",
+      "pieza": "P-084"
+    },
+    {
+      "titulo": "Cambia a modo ahorro cuando quede poco",
+      "texto": "Esta petición sirve si la cuota se está acabando. El agente trabaja sin paralelismo, con el modelo más barato que sirva, y actualiza el relevo por si hay que parar.",
+      "pieza": "P-089"
+    },
+    {
+      "titulo": "Comprueba qué modelo atiende cada cosa",
+      "texto": "Si usas Claude Code con un modelo que no es de Anthropic, esta otra lee la configuración y te dice cuál se ocupa de la sesión, de los subagentes y de las tareas de fondo.",
+      "pieza": "P-097"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0199",
+    "CAP-0207",
+    "CAP-0201",
+    "CAP-0133"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2, 10 y 15 y apéndices A y B, páginas 39, 228, 234, 235, 303, 310, 378, 382 y 423."
+}

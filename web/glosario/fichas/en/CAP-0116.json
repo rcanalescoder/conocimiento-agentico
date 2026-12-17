@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0116",
+  "definicion": "The integration gate is an automatic check that a change has to pass to enter the main branch. If a test fails, or something approved has changed without permission, the change stays out, whoever wrote it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why it has to be compulsory",
+      "parrafos": [
+        "Red tests stop nothing by themselves. Somebody can see them, be in a hurry and merge all the same. The gate turns the result into a condition, and it is imposed by the repository, which is never in a hurry.",
+        "You also have to be careful about what it compares with. If the list of approved tests is in the same folder the agent works in, whoever makes the change can change the list. That is why the gate looks at what is on the main branch of the remote repository, including its own scripts."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A price in a laundry's application",
+      "parrafos": [
+        "The agent corrects a calculation in a laundry's application and proposes merging it. All 140 tests are green. The gate also compares the tests with the approved ones and stops it:"
+      ],
+      "codigo": "tests                       140 of 140\neverything saved in Git     yes\napproved tests              ==1 has changed==\n\n  tests/FR-006.test.js\n    on the main branch: 10 kg = €18\n    in this change:     10 kg = €16\n  protects: FR-006 v1, unchanged\n  owner: Teresa, rates\n\n==Not merged.==",
+      "despues": [
+        "The price really had gone down, but only in a conversation. Teresa updates the requirement and approves the test in the same proposal. The gate runs again on that version and lets it in."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Set up the gate with a single command",
+      "texto": "Use this prompt when you already have approved tests to protect. The agent prepares a command that runs the tests, compares the approved tests and cases with those on the main branch and requires everything to be saved in Git. If one changes, whoever is responsible for it approves it in the repository. To make the command compulsory, you will have to turn on the protection in your repository.",
+      "pieza": "P-043"
+    },
+    {
+      "titulo": "Show it four traps before trusting it",
+      "texto": "Delete a test, switch one off, change a result and leave a file out of Git. If any of them gets through, the gate has a gap."
+    },
+    {
+      "titulo": "Say what it does not check as well",
+      "texto": "A confusing screen comes out green. Write beside the gate what a person has to look at, and nobody will take green for complete approval."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0122",
+    "CAP-0041",
+    "CAP-0113",
+    "CAP-0115"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 4, 6, 8 and 11 and appendices A, B and C, pages 82, 123, 146, 154, 183, 184, 260, 370, 434, 472 and 477 (Spanish edition).",
+  "huella": "ba3920404c4b877b"
+}

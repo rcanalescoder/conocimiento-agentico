@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0014",
+  "definicion": "A described architecture is a document that explains what parts the program has, how they depend on one another, where each one runs and what data leaves it. It lets you understand the whole without having to read all the code.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What it tells you that the code does not",
+      "parrafos": [
+        "The code shows each piece in full detail and, for that very reason, hides the whole. Architecture decisions explain why something was chosen, but reading them one after another does not draw the map either. The description fills that place: a short document, in a fixed spot in the project, that links each part to the decision behind it.",
+        "It saves an agent a lot of work. Without it, the agent has to open files until it forms an idea, and the idea may be wrong. With it, the agent starts out knowing where everything goes, as long as the document is up to date."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A bakery chain's application",
+      "parrafos": [
+        "A bakery chain has an ordering application that three different people have extended over time. Before adding home delivery, they ask the agent for a draft of the map, and in half a page a fact appears that almost nobody knew:"
+      ],
+      "codigo": "# Architecture\n\norders     Takes the order. Calls prices and stock.\nprices     Works out the total. Calls nobody.\nstock      Deducts what is sold. ADR-006.\nnotices    Sends emails through an external service.\n           ==Leaves the system: name and phone==.\n\nTo be confirmed: stock also reads the customers table.\nI have not found the reason.",
+      "despues": [
+        "The last line is the most valuable. The agent separates what it has seen from what it cannot explain, and the person in charge remembers that it was a temporary solution. Delivery is designed without relying on it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the first draft from the code",
+      "texto": "Use this prompt when the project has no map or the one it has is old. The agent writes the document with links to the decisions and leaves what it cannot know as a question. Read it with someone who knows the program before accepting it.",
+      "pieza": "P-016"
+    },
+    {
+      "titulo": "Have the agent read it before touching the structure",
+      "texto": "This prompt is useful when starting a change that affects several parts. If two documents contradict each other, the agent says so and waits for your decision.",
+      "pieza": "P-053"
+    },
+    {
+      "titulo": "Design what is new from the requirements",
+      "texto": "When the feature deserves its own design document, ask for it once the requirements are approved. If the design shows that one is missing, you go back and write it.",
+      "pieza": "P-108"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0016",
+    "CAP-0019",
+    "CAP-0018",
+    "CAP-0017"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 3, 5, 9, 11, 12 and 18 and appendix A, pages 76, 77, 134, 200, 211, 259, 280, 335, 363, 375 and 380 (Spanish edition).",
+  "huella": "ca65503fe46bdee0"
+}

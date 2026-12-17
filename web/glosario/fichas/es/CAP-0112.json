@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0112",
+  "definicion": "Cuando un cambio modifica lo que hace el programa, la especificación, el código y las pruebas se actualizan en la misma entrega. Así, lo que está escrito y lo que hace el programa no se van separando con cada cambio.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué pasa cuando van por separado",
+      "parrafos": [
+        "Casi siempre empieza con una buena razón. Corre prisa, se cambia el código y se deja para luego el documento. Ese «luego» no llega, y a los pocos meses la especificación describe un programa que ya no existe. Entonces deja de consultarse, incluso en las partes que seguían siendo ciertas.",
+        "Para un agente es peor, porque la lee y se la cree. Si encuentra en los requisitos un plazo de 14 días y en el código uno de 30, puede «corregir» el código y deshacer un cambio que alguien había pedido."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El horario de una clínica veterinaria",
+      "parrafos": [
+        "Una clínica veterinaria amplía las citas de urgencia hasta medianoche. El cambio llega en un solo commit que se puede leer de principio a fin, desde la regla hasta la prueba:"
+      ],
+      "codigo": "commit c81e0f4\n  Urgencias hasta las 24:00 (FR-013 v3)\n\n  specs/citas/FR-013.md     22:00 → ==24:00==\n  cases/FR-013.md           2 casos nuevos: 23:59 y 00:00\n  tests/FR-013.test.js      los mismos 2 casos\n  src/urgencias.js          el cambio\n\n  Ratificó FR-013 v3: Nuria Vidal, 18/06",
+      "despues": [
+        "Si la semana siguiente hay que deshacerlo, se deshace entero. Si el requisito hubiera ido en otro commit, al volver atrás el código, la especificación habría seguido prometiendo urgencias hasta las doce."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide que el cambio vaya completo",
+      "texto": "Usa esta petición en las instrucciones del proyecto. El agente actualiza el requisito en la misma entrega que el código y, cuando el trabajo no cambia ningún acuerdo, explica por qué no lo toca.",
+      "pieza": "P-060"
+    },
+    {
+      "titulo": "No añadas cambios de relleno",
+      "texto": "Si una comprobación exige tocar la carpeta de requisitos en cada commit, acabarán apareciendo espacios en blanco. Es preferible pedir una línea que diga por qué no hacía falta."
+    },
+    {
+      "titulo": "Aprueba el requisito antes de integrar",
+      "texto": "Que vayan juntos no significa que se aprueben a la vez. La persona responsable aprueba la regla, y después el código y las pruebas se preparan para cumplirla."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0090",
+    "CAP-0013",
+    "CAP-0309",
+    "CAP-0122"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 9 y apéndices B y C, páginas 194, 427, 449 y 477."
+}

@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0153",
+  "definicion": "This is the short introduction an agent needs to find its bearings: what the product is, what it is made with, where everything is and how to start it. Without it, the agent spends the beginning of each session guessing.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What you would tell somebody on their first day",
+      "parrafos": [
+        "When a person joins, you do not hand them the code and walk away. You explain who the program is for, what parts it has, how to get it running and who to ask. The agent arrives new every morning and needs that same conversation, but in writing.",
+        "What is usually missing is what already seems obvious to you. That the `old/` folder is not used. That the tests need a database running. That “customer” means the shop and not the person buying. Each of those things costs twenty minutes to somebody who does not know it."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Half a page for a hairdressers' application",
+      "parrafos": [
+        "A company makes an application used by seventy hairdressers. In each new session, the agent started the wrong program. They solve it with half a page:"
+      ],
+      "codigo": "Diary for small hairdressers. Used by\n70 shops; almost all of them from a tablet.\n\nsrc/diary/     appointments and opening hours\nsrc/till/      payments. Delicate: ask for review\nspecs/         requirements, one per file\n==src/old/       not used. Do not read it.==\n\nstart.sh       leaves the application at localhost:4000\nstop.sh        can be run even if it is already stopped\nnpm test       needs the database running",
+      "despues": [
+        "The line about the tablet looks like a sales detail and changes the work: the agent starts making the buttons bigger without anyone asking it to."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Have the agent write the first version",
+      "texto": "Use this prompt when starting or inheriting a project. It describes the product, says where everything is and prepares the scripts for starting and stopping. Correct the part about the users yourself, because that is not in the code.",
+      "pieza": "P-018"
+    },
+    {
+      "titulo": "Write down what you are asked twice",
+      "texto": "If a person or an agent trips over the same thing, a line is missing. It is the best way to know what to add."
+    },
+    {
+      "titulo": "Check it with a new session",
+      "texto": "Ask it to start the program and explain what it does, without help. Wherever it gets stuck is what still needs to be told."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0137",
+    "CAP-0145",
+    "CAP-0123",
+    "CAP-0178"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 4 and appendix A, pages 119 and 366 (Spanish edition).",
+  "huella": "3f84ca8a6f7bb489"
+}

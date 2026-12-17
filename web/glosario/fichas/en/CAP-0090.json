@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0090",
+  "definicion": "A delta describes only what changes compared with the current specification: which requirements are added, which are modified, which are withdrawn and which change their name. The reviewer reads a few lines instead of the complete document.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What you avoid by not rewriting everything",
+      "parrafos": [
+        "If you ask the agent to update the specification, it may return the whole document with new wording. Among a hundred retouched lines there is one that changes an obligation, and nobody sees it. With a delta, that line is almost the only thing there is.",
+        "Besides, the current specification is not touched while the change is being discussed. Proposals live in their own folder, there can be several at once, and only when one is approved does it become part of what is agreed."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A dry cleaner's urgent service",
+      "parrafos": [
+        "A dry cleaner's adds a same-day cleaning service. Writing it as a delta shows that there is more to it than a new service. The change modifies the usual turnaround and leaves an old requirement without a purpose:"
+      ],
+      "codigo": "changes/urgent-service/deltas.md\n\n==ADDED== FR-022 Same-day cleaning\n  WHEN the garment arrives before 10:00,\n  THE SYSTEM SHALL offer collection at 19:00.\n\n==MODIFIED== FR-004 Normal turnaround (v1 → v2)\n  before: 48 hours    now: 72 hours\n\n==REMOVED== FR-009 Rush surcharge\n  reason: rush jobs become service FR-022",
+      "despues": [
+        "The owner approves the service and stops at the second point. Going from 48 to 72 hours was a suggestion from the manager to make room for urgent jobs, and she had not been told. She rejects it and the rest goes ahead."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Always ask for the change and not the new document",
+      "texto": "Use this prompt as a project rule. Each request is noted with its date and, if it alters an obligation, appears as a delta with its reason. It avoids fixes that exist only in the code.",
+      "pieza": "P-027"
+    },
+    {
+      "titulo": "Mark each requirement with what happens to it",
+      "texto": "This prompt spells out how to write it: added, modified, removed or renamed, with a scenario and the full text of the modified ones.",
+      "pieza": "P-117"
+    },
+    {
+      "titulo": "Separate data from behaviour",
+      "texto": "When the change brings new data and also calculations, this prompt helps to tell what goes in the model and what has to be written and tested separately.",
+      "pieza": "P-131"
+    },
+    {
+      "titulo": "Keep one change per folder",
+      "texto": "Two new features in the same delta have to be approved or rejected together."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0093",
+    "CAP-0099",
+    "CAP-0097",
+    "CAP-0301"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 3, 4, 9, 13 and 14 and appendices A and C, pages 57, 58, 59, 60, 121, 196, 282, 284, 294, 301, 368, 380, 382 and 459 (Spanish edition).",
+  "huella": "d39040d93c05ec7b"
+}

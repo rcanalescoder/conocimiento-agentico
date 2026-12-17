@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0017",
+  "definicion": "Una dependencia externa es un servicio de otros que tu programa necesita para funcionar: un banco, un mapa, un servicio de correo. Como no la controlas, hay que decidir por escrito qué hará tu programa cuando tarde, falle o cambie.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Lo que pasa cuando el otro no contesta",
+      "parrafos": [
+        "Mientras se construye, el servicio externo casi siempre responde y nadie piensa en lo contrario. El agente escribe la llamada, la prueba y sigue. El día que ese servicio va lento, tu programa se queda esperando, las peticiones se acumulan y acaba cayendo entero por algo que quizá solo servía para mostrar el tiempo que hará mañana.",
+        "Hay tres decisiones que tomar. Cuánto se espera antes de rendirse, qué se le responde entonces al usuario y cuándo se deja de intentar durante un rato. Esta última se suele resolver con un cortacircuitos: tras varios fallos seguidos, el programa deja de llamar y, pasado un tiempo, prueba otra vez."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Los gastos de envío de una tienda de plantas",
+      "parrafos": [
+        "Una tienda de plantas pregunta a la empresa de transporte cuánto cuesta cada envío. Antes de escribir la llamada, el equipo decide qué ocurrirá si el transportista no responde, y lo deja en el contrato junto a los datos que se intercambian:"
+      ],
+      "codigo": "servicio: tarifas del transportista\nespera máxima: 2 segundos\nsi falla: ==se cobra la tarifa fija de 6,50 €==\n  y se avisa al cliente de que es una estimación\nreintentos: 1\ncortacircuitos: 5 fallos seguidos, 60 segundos sin llamar\nregistro: cada activación, con fecha y duración",
+      "despues": [
+        "La tarifa fija la elige quien lleva la tienda, porque supone perder algo de dinero en algunos envíos a cambio de no perder el pedido. El agente podría haber mostrado un error, que también funciona, y la tienda habría dejado de vender durante la avería."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Decide el fallo al escribir el contrato",
+      "texto": "Usa esta petición antes de que el agente conecte con cualquier servicio de fuera. Le pide que deje escrita la respuesta en caso de fallo y que añada el cortacircuitos con su registro. Qué se responde al cliente lo tienes que decidir tú.",
+      "pieza": "P-034"
+    },
+    {
+      "titulo": "Prueba la avería a propósito",
+      "texto": "Pide una prueba en la que el servicio tarde demasiado y otra en la que devuelva un error. Son las dos situaciones que casi nunca se ven mientras se programa."
+    },
+    {
+      "titulo": "Guarda en un solo sitio lo que es del otro",
+      "texto": "Si las llamadas al transportista están repartidas por el código, cambiar de empresa obliga a tocarlo todo. Con una sola parte encargada de hablar con él, el cambio se queda ahí."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0043",
+    "CAP-0265",
+    "CAP-0048",
+    "CAP-0019"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 4 y apéndice A, páginas 101, 102, 121 y 369."
+}

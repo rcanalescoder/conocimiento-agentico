@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0012",
+  "definicion": "EARS is a way of writing requirements with sentences of a fixed structure. Each sentence separates when something happens, under what conditions and what the program has to do, so that the gaps can be seen at a glance.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The five forms of the sentence",
+      "parrafos": [
+        "The name stands for Easy Approach to Requirements Syntax, and it was proposed by Alistair Mavin and his colleagues at Rolls-Royce in 2009. The idea is to always use the same words for the same thing: WHEN for what triggers the action, WHILE for a situation that lasts, IF for what goes wrong and WHERE for what exists only in some versions. When there is no condition, the sentence says what the system always does.",
+        "The template does not guarantee that the rule is right, but it helps you find what is missing. If you write “WHEN the customer pays” and do not know how to go on if the payment is rejected, you have found a pending requirement."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A garage door",
+      "parrafos": [
+        "A block of flats wants to open the garage door from a phone. The request was a single sentence: it should open with the app and be safe. Written with the templates, it becomes four requirements, and each one can be tested separately:"
+      ],
+      "codigo": "==WHEN== a resident taps “Open”, THE SYSTEM SHALL\n  open the door in less than 3 seconds.\n==WHILE== there is a car in the way, THE SYSTEM SHALL\n  keep the door open.\n==IF== the phone has no connection, THE SYSTEM SHALL\n  warn that the order has not been sent.\n==WHERE== a camera is installed, THE SYSTEM SHALL\n  save a photo of each entry.",
+      "despues": [
+        "On writing the second, the residents realise that nobody had mentioned a car stopped in the doorway. It was the most dangerous case and it was not in the request."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the criteria in this format",
+      "texto": "Use this prompt when you work with one requirements document per feature. The agent writes the stories with their criteria in EARS, includes the errors and stops to wait for your approval before moving on to the design.",
+      "pieza": "P-107"
+    },
+    {
+      "titulo": "Write the sentence about what goes wrong first",
+      "texto": "The ones that begin with IF are often missing. For each WHEN, think about what happens if the action cannot be completed."
+    },
+    {
+      "titulo": "Do not force the template",
+      "texto": "A formula or a table of cases is easier to understand as it is. Use EARS for what can be said in one sentence with its condition."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0003",
+    "CAP-0011",
+    "CAP-0302",
+    "CAP-0026"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 3, 4, 12 and 18 and appendices A and B, pages 67, 113, 115, 272, 280, 339, 380 and 428 (Spanish edition).",
+  "huella": "8fc354e4b2e59b8d"
+}

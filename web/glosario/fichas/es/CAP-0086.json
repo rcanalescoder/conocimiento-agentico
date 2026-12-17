@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0086",
+  "definicion": "Los permisos del agente se reparten en tres grupos: lo que puede hacer sin preguntar, lo que tiene que consultar cada vez y lo que no puede hacer nunca. Se escriben en un fichero del proyecto, para decidirlos con calma y no en mitad del trabajo.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cómo se reparten",
+      "parrafos": [
+        "Con todo prohibido, el agente pregunta cien veces al día y acabas aceptando sin leer. Con todo permitido, un error tuyo o suyo llega lejos. El criterio para repartir es qué cuesta deshacer cada cosa. Leer un fichero o pasar las pruebas no deja huella. Instalar un programa se puede quitar, aunque con trabajo. Publicar o borrar datos quizá no tenga arreglo.",
+        "En Claude Code estos grupos se llaman `allow`, `ask` y `deny`. Las reglas reconocen órdenes concretas, así que no lo cubren todo: un guion permitido puede hacer por dentro algo que no habrías aceptado si te lo hubiera preguntado."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Los permisos en una aplicación de subastas",
+      "parrafos": [
+        "Una casa de subastas trabaja con un agente en la aplicación de pujas. Reparte las acciones en media hora, antes de la primera sesión. Este es el fichero, con las líneas que más discutieron señaladas:"
+      ],
+      "codigo": "{\n  \"permissions\": {\n    \"allow\": [\"Bash(npm test)\", \"Edit(src/**)\"],\n    \"ask\":   [\"Bash(npm install *)\", ==\"Edit(specs/**)\"==],\n    \"deny\":  [==\"Bash(git push *)\"==, \"Edit(tests/ratificadas/**)\"]\n  }\n}",
+      "despues": [
+        "Modificar los requisitos se consulta, porque a veces hace falta y siempre quieren enterarse. Subir cambios se prohíbe del todo: en ese equipo lo hace una persona después de leerlos. El resto del día, el agente trabaja sin interrumpir."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Protege lo aprobado y lo que no tiene vuelta atrás",
+      "texto": "Usa esta petición al preparar el proyecto. Además de los bloqueos, pide una comprobación antes de cada commit, porque un guion puede cambiar un fichero protegido sin que el permiso lo note. Enumera lo que siempre necesita tu sí.",
+      "pieza": "P-037"
+    },
+    {
+      "titulo": "Revisa lo que aceptas sin pensar",
+      "texto": "Si llevas una semana diciendo que sí a lo mismo, mira si puedes permitirlo siempre. Si en algún caso haría daño, deja la pregunta o escribe una regla más estrecha."
+    },
+    {
+      "titulo": "Guarda el fichero con el proyecto",
+      "texto": "Así lo comparten todos y sus cambios se revisan. Recuerda que cada persona puede tener además sus propios ajustes, que no están en ese fichero."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0105",
+    "CAP-0210",
+    "CAP-0278",
+    "CAP-0152"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 4, 10, 12 y 19 y apéndices A y C, páginas 122, 244, 270, 349, 369, 467 y 469."
+}

@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0084",
+  "definicion": "The agent proposes, writes and checks, but the approval of a rule is given by a person. When the agent decides something because nobody had answered, that decision is noted as pending, and not as agreed.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Where the difference lies",
+      "parrafos": [
+        "To ratify is to approve an exact version of a rule, with a name and a date, and to answer for it. An agent can write “approved” in a file, and the text will be identical to what a person would have written. That is why you have to take care over where the approval comes from, as well as whether it is there.",
+        "It usually happens without anyone meaning it to. You tell the agent “do whatever you think best”, it chooses a reasonable option and writes it in the specification. A month later everyone reads that line as a company agreement, and nobody remembers having made it."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A gym's welcome gift",
+      "parrafos": [
+        "A gym wants to give new customers a few free days and asks the agent to decide how many while they talk it over. The agent chooses seven so that it can carry on with the screens, and records the status of that decision:"
+      ],
+      "codigo": "DEC-012 Free welcome days\n  options: 3, 7 or 14 days\n  chosen by the agent: 7, because it covers a full\n    week of classes\n  status: ==awaiting ratification==\n  to be decided by: the gym's management\n  meanwhile: screens finished, ==not merged==",
+      "despues": [
+        "The manager chooses three days, because another centre had already tried fourteen and seven and hardly anyone stayed on. Changing the number takes a minute. If it had been written down as agreed, the campaign would have gone out with seven."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Mark what the agent decides",
+      "texto": "Use this prompt in the project instructions. The agent explains each option in simple words and, if you let it choose, records the choice as pending and carries on only with what does not depend on it. It merges nothing as if you had approved it.",
+      "pieza": "P-032"
+    },
+    {
+      "titulo": "Ask for the change to be kept apart from what is approved",
+      "texto": "If the agent writes directly in the current specification, what is proposed and what is agreed get mixed up. The catalogue proposes a prompt for separating them, “Separating the ratified from the proposed”, awaiting review."
+    },
+    {
+      "titulo": "Approve something specific",
+      "texto": "“Looks good to me” may refer to three things. Say which rule and which version you approve, so that it can be noted without anyone having to interpret you."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0089",
+    "CAP-0006",
+    "CAP-0088",
+    "CAP-0186"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2, 3, 4, 10 and 16 and appendices C, A and B, pages 10, 40, 53, 121, 124, 247, 321, 369, 431, 440, 461, 485, 487, 489 and 490 (Spanish edition).",
+  "huella": "282224e4ccec2e3b"
+}

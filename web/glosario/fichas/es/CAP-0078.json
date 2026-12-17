@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0078",
+  "definicion": "Cuando aparece un fallo, primero se escribe una prueba que lo reproduzca y se comprueba que falla por ese motivo. Después se corrige. La prueba se queda en el proyecto, y si el fallo vuelve, avisa.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué no arreglarlo directamente",
+      "parrafos": [
+        "Un agente puede leer la descripción de un fallo, encontrar algo sospechoso, cambiarlo y decir que está resuelto. Quizá ha corregido otra cosa. Sin haber visto el fallo, nadie sabe si ha desaparecido.",
+        "La prueba obliga además a entenderlo. Para reproducirlo hay que saber con qué datos ocurre y qué tendría que haber pasado. Si el requisito no lo dice, el fallo ha descubierto una decisión pendiente, y hay que tomarla antes de tocar el código."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Los cumpleaños del 29 de febrero",
+      "parrafos": [
+        "Una juguetería manda un vale por el cumpleaños, y un padre se queja de que a su hija nunca le llega. Nació un 29 de febrero. El agente reproduce la queja con una prueba antes de abrir el programa que manda los vales:"
+      ],
+      "codigo": "FR-016: nacida el 29/02/2020, año 2026\n  esperado: un vale el ==28/02/2026==\n  obtenido: ninguno\n\n✗ Falla. Reproduce la queja nº 482.",
+      "despues": [
+        "El requisito solo decía «el día del cumpleaños». Qué hacer en los años sin 29 de febrero no estaba escrito, así que la tienda tuvo que elegir el 28 antes de poder poner el resultado esperado. Con la corrección, la prueba pasa y se queda junto a las demás, con el número de la queja."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide la prueba en rojo antes del arreglo",
+      "texto": "Usa esta petición en cuanto alguien informe de un fallo. El agente te enseña la prueba fallando por el motivo correcto, corrige y la deja guardada con una referencia. Si el requisito no dice cuál era el resultado bueno, decídelo tú antes.",
+      "pieza": "P-072"
+    },
+    {
+      "titulo": "Comprueba que falla por ese motivo",
+      "texto": "Una prueba que falla porque falta un dato no reproduce nada. El mensaje tiene que hablar del mismo problema que contó quien se quejó."
+    },
+    {
+      "titulo": "Busca fallos parecidos",
+      "texto": "Cuando encuentres uno, piensa dónde más se hace lo mismo. Si los vales fallaban con el 29 de febrero, los recordatorios de renovación quizá también."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0029",
+    "CAP-0067",
+    "CAP-0076",
+    "CAP-0054"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2 y 4, páginas 39 y 83."
+}

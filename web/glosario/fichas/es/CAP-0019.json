@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0019",
+  "definicion": "Las fronteras entre módulos dicen qué partes del programa pueden usar a cuáles. Cuando están escritas como una comprobación, un cambio que se las salta no entra, aunque funcione.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por dónde se corta un programa",
+      "parrafos": [
+        "David Parnas propuso en 1972 un criterio que sigue valiendo: juntar lo que cambia junto y esconder sus detalles al resto. Si el saldo de una cuenta y sus movimientos tienen que cambiar a la vez, van en la misma parte. Si una pantalla solo los muestra, puede ir en otra.",
+        "Los agentes cruzan estas fronteras con facilidad, porque buscan el camino más corto hasta que la prueba pasa. El cambio sale bien hoy. Lo que se pierde es la posibilidad de modificar una parte sin romper otra, y eso se nota meses después, cuando ya hay cien atajos."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El atajo en una aplicación de recetas",
+      "parrafos": [
+        "En una aplicación de recetas, los cálculos de calorías están separados de las pantallas, y una regla prohíbe que los cálculos usen nada de ellas. El agente necesita el idioma del usuario para redondear y lo lee directamente de la pantalla de ajustes. Las pruebas pasan, pero la comprobación de fronteras se pone en rojo:"
+      ],
+      "codigo": "Regla: calculos/ no puede usar nada de pantallas/\n\ncalculos/calorias.js, línea 12\n  ==import { idioma } from '../pantallas/ajustes.js'==\n\n1 infracción. El cambio no se integra.",
+      "despues": [
+        "La solución es pasarle el idioma al cálculo como un dato más. Se tarda lo mismo, y el cálculo se puede seguir usando en el informe semanal, que no tiene ninguna pantalla."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Convierte la frontera en una comprobación",
+      "texto": "Usa esta petición cuando ya sepas qué partes no deben mezclarse. El agente escribe la regla y la integración continua cuenta las infracciones; con una sola, el cambio no entra. Si tu programa ya tiene muchas, la petición no prevé ese caso: pide aparte que se apunten las que hay y que falle solo con las nuevas.",
+      "pieza": "P-076"
+    },
+    {
+      "titulo": "Mantén el programa en un solo servicio mientras puedas",
+      "texto": "Esta petición evita que el agente separe en servicios distintos lo que cambia a la vez. Dividir se justifica cuando hay otro equipo, otro ritmo de entrega o mucha más carga, y entonces se deja una decisión escrita.",
+      "pieza": "P-033"
+    },
+    {
+      "titulo": "Vigila también los ficheros sin dueño",
+      "texto": "Un fichero nuevo que no pertenece a ninguna parte se salta todas las reglas. El catálogo propone una petición que comprueba eso y los cambios en las funciones compartidas, todavía pendiente de revisión."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0014",
+    "CAP-0021",
+    "CAP-0020",
+    "CAP-0016"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 4, 5 y 8 y apéndices A y C, páginas 103, 105, 106, 121, 139, 191, 369, 374 y 477."
+}

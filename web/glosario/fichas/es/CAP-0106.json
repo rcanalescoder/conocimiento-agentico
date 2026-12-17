@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0106",
+  "definicion": "Las comprobaciones de seguridad forman parte de todas las tareas, aunque la petición no las mencione. Nadie pide expresamente que una pantalla no deje ver los datos de otros, porque todos suponen que será así.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Lo que se da por supuesto y no se dice",
+      "parrafos": [
+        "Cuando pides un buscador de facturas, describes lo que quieres encontrar. No dices que un cliente no debe ver las de otro cambiando un número en la dirección. Un agente construye lo descrito, lo comprueba y entrega algo que funciona con todos los casos de la petición.",
+        "En un experimento de Marri, de 2026, la misma aplicación bancaria se construyó con una lista de principios de seguridad y sin ella. Con la lista, las debilidades encontradas bajaron de 11 a 3. El primer código del proyecto es el que más cuidado merece, porque el agente lo tomará como modelo para el resto."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El buscador de un laboratorio de análisis",
+      "parrafos": [
+        "Un laboratorio pide que los pacientes puedan descargar sus resultados. Nadie menciona la seguridad. Como el proyecto la comprueba en todas las tareas, el análisis se ejecuta igual y detiene el cambio:"
+      ],
+      "codigo": "Pruebas de FR-017: 9 pasan\n\nAnálisis de seguridad\n  ✗ src/descargas.js, línea 22\n    ==El número de informe llega de la dirección\n    y no se comprueba de quién es.==\n  ✗ src/buscar.js, línea 40\n    La consulta une texto escrito por el usuario.\n\nEl cambio no se integra.",
+      "despues": [
+        "Las nueve pruebas eran correctas y ninguna preguntaba qué pasa si alguien pide el informe de otra persona. Se corrigen las dos líneas, y el caso se añade como prueba: un paciente con la sesión abierta pide un informe ajeno y recibe un «no encontrado»."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Haz que el análisis se pase siempre",
+      "texto": "Usa esta petición en las instrucciones del proyecto. Cada tarea incluye el análisis del código y la revisión de las bibliotecas, y un fallo se trata como una prueba rota. Pide además más cuidado en los primeros módulos, que son los que después se copian.",
+      "pieza": "P-052"
+    },
+    {
+      "titulo": "Prueba con una cuenta que no debería poder",
+      "texto": "Por cada pantalla con datos de personas, intenta verla con otro usuario y sin iniciar sesión. Son dos pruebas cortas que casi nunca se escriben."
+    },
+    {
+      "titulo": "Repasa los riesgos de cada cambio delicado",
+      "texto": "El catálogo propone una skill, «seguridad», que recorre una lista conocida de riesgos y convierte los que aplican en requisitos con su prueba. Está pendiente de revisión."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0108",
+    "CAP-0022",
+    "CAP-0103",
+    "CAP-0101"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 6 y 9 y apéndices A y C, páginas 162, 196, 197, 199, 209, 211, 375, 394 y 480."
+}

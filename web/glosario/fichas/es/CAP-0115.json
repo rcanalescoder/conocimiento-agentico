@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0115",
+  "definicion": "Un veredicto es repetible cuando la misma versión del programa, comprobada dos veces, da el mismo resultado. Si unas veces sale en verde y otras en rojo sin que nadie haya tocado nada, la comprobación ha dejado de servir para decidir.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "De dónde vienen los cambios de opinión",
+      "parrafos": [
+        "Las causas suelen ser pocas: la hora del ordenador, números al azar, una biblioteca que se ha actualizado sola, pruebas que dependen del orden o un servicio de fuera que hoy va lento. Se arreglan fijando cada cosa, es decir, una hora inventada, una semilla, versiones exactas.",
+        "La salida fácil es repetir hasta que salga verde. Funciona ese día y hace mucho daño, porque el equipo aprende que un rojo puede no significar nada. El día que signifique algo, también repetirán."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La prueba que fallaba los lunes",
+      "parrafos": [
+        "En la aplicación de una empresa de limpieza, una prueba falla algunas mañanas y pasa al repetirla. En vez de seguir repitiendo, el agente la ejecuta veinte veces sobre el mismo commit y guarda todos los resultados:"
+      ],
+      "codigo": "commit 3fe20c7, 20 ejecuciones\n  17 verdes, ==3 rojas==\n\nLas rojas: todas entre las 00:00 y la 01:00\nCausa: la prueba usa la hora del ordenador;\n  la CI trabaja con la hora de Londres\n\nEstado: marcada como inestable, con aviso\nSiguiente paso: fijar la hora en la prueba\n  y repetirla a las 00:30",
+      "despues": [
+        "Detrás había un fallo de verdad. Durante una hora cada noche, la aplicación asignaba los turnos al día anterior. Las repeticiones lo habían escondido durante dos meses."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Fija todo lo que pueda variar",
+      "texto": "Usa esta petición al preparar las pruebas del proyecto. El agente fija versiones, entorno y semillas, y marca como inestable la prueba que cambie de resultado. Se puede repetir para investigar, siempre que se guarden todos los resultados.",
+      "pieza": "P-075"
+    },
+    {
+      "titulo": "Trata una prueba inestable como un fallo",
+      "texto": "Ponle dueño y plazo. Si se queda meses apagada o marcada, es como si no existiera, y alguien cree que protege algo."
+    },
+    {
+      "titulo": "Guarda los datos necesarios para repetirla",
+      "texto": "La semilla, la versión y la hora usada. Con ellos, otra persona puede provocar el mismo fallo en su ordenador."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0040",
+    "CAP-0073",
+    "CAP-0116",
+    "CAP-0113"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 8 y 10 y apéndices A, B y C, páginas 191, 247, 373, 428, 434, 441, 479 y 486."
+}

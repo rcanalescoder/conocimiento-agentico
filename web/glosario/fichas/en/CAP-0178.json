@@ -1,0 +1,78 @@
+{
+  "id": "CAP-0178",
+  "definicion": "This means checking whether an instruction or a skill improves the agent's work. You ask for the same task with it and without it, run the same tests and compare the results and the cost.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why not trust your impression",
+      "parrafos": [
+        "A new instruction seems to work because the next job comes out well. Perhaps it would have come out well anyway. As each line is read in every session, the ones that contribute nothing cost money and take attention away from the rest.",
+        "Asking the agent whether the instruction helps it does not settle the matter either. It will answer something convincing, but it cannot measure how much influence it has had. Test figures can be compared, as long as you repeat several times, because the same task does not come out the same twice in a row."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A theatre's accessibility guide",
+      "parrafos": [
+        "A theatre wrote a three-page skill so that its screens could be used with a screen reader. Before accepting it, they order the same screen six times, three with the skill and three without it. With the skill, about 19 of the 20 checks pass; without it, about 13."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "With the skill and without it",
+      "columnas": [
+        "",
+        "Without the skill",
+        "With the skill"
+      ],
+      "filas": [
+        [
+          "Checks passed",
+          "13, 14 and 13 out of 20",
+          "19, 18 and 19 out of 20"
+        ],
+        [
+          "Cost, in tokens (pieces of text)",
+          "41,000 on average",
+          "58,000 on average"
+        ],
+        [
+          "Faults that are repeated",
+          "Images without a description",
+          "Tab order"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What they did with the result",
+      "parrafos": [
+        "The skill helps, and the extra cost seems reasonable to them. The fault that remains tells them what to add. Then they try removing the third page, which was about videos: the results are the same and the cost goes down. The screen had no videos."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Compare with the instruction and without it",
+      "texto": "Use this prompt when creating or changing a skill. The agent solves the task both ways, with the same tests, and tells you how many pass and how much it has used. Ask for several repeats, because a single one may be chance.",
+      "pieza": "P-127"
+    },
+    {
+      "titulo": "Choose a task with a clear result",
+      "texto": "If you cannot say which of the two jobs is better, the comparison is no use. The tests have to be written beforehand."
+    },
+    {
+      "titulo": "Try removing things too",
+      "texto": "From time to time, withdraw an old instruction and repeat two or three known tasks. If nothing gets worse, it was probably no longer needed."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0165",
+    "CAP-0138",
+    "CAP-0249",
+    "CAP-0208"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2 and 14 and appendix A, pages 44, 301 and 381 (Spanish edition).",
+  "huella": "e3ce0ae4eafe0aa8"
+}

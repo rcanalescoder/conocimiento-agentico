@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0166",
+  "definicion": "Es un programa que Claude Code pone en marcha solo al abrir una sesión, al reanudarla y después de resumir una conversación larga. A estos programas se les llama hooks. Se usa para que el agente empiece sabiendo las reglas del proyecto y en qué punto quedó el trabajo, sin que nadie se lo cuente.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué conviene cargar al principio",
+      "parrafos": [
+        "Lo que escribe el programa del hook pasa a formar parte de lo que el agente tiene delante. Es una oportunidad y también un gasto, porque se paga en todas las sesiones. Dos páginas bien elegidas ayudan. Volcar la documentación entera hace que lo importante se pierda.",
+        "Suele bastar con tres cosas: las reglas que no se pueden romper, el relevo de la última sesión y el estado de Git. Este último evita un malentendido frecuente, que es creer que algo estaba guardado cuando se había quedado a medias."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Los lunes en una aplicación de coros",
+      "parrafos": [
+        "Una federación de coros trabaja en su aplicación dos tardes por semana. Antes, los primeros quince minutos se iban en recordar dónde estaban. Ahora, al abrir la sesión, el agente ya ha recibido esto:"
+      ],
+      "codigo": "== Reglas ==\n  No se publican datos de menores.\n  Toda regla nueva la aprueba Irene.\n\n== Relevo del jueves ==\n  Hecho: inscripción de coros (FR-022)\n  A medias: aviso de ensayos, faltan 2 casos\n  ==Pendiente de Irene: si se avisa a los padres==\n\n== Git ==\n  rama avisos, 1 fichero sin commit",
+      "despues": [
+        "La primera frase del agente es que Irene no ha contestado y que, mientras tanto, puede terminar los dos casos que no dependen de ella. Nadie ha tenido que explicarle nada."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Empieza por cargar el relevo",
+      "texto": "Es lo que más tiempo ahorra. El catálogo propone uno, «Cargar la constitución y el relevo al empezar», pendiente de revisión. Hasta entonces, una línea en las instrucciones que pida leer el relevo hace casi lo mismo."
+    },
+    {
+      "titulo": "Mide lo que ocupa",
+      "texto": "Si el texto pasa de un par de páginas, resume o enlaza. El agente puede abrir el resto cuando lo necesite."
+    },
+    {
+      "titulo": "Haz que avise si falta algo",
+      "texto": "Cuando el relevo no existe o tiene un mes, el programa debería decirlo. Un silencio se interpreta como que todo está en orden."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0185",
+    "CAP-0184",
+    "CAP-0085",
+    "CAP-0153"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 2 y apéndices A y C, páginas 36, 367 y 464."
+}

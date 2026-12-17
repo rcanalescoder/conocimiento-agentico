@@ -1,0 +1,84 @@
+{
+  "id": "CAP-0125",
+  "definicion": "Es la documentación pensada para alguien que no ha leído el código: quien usa el programa, quien lo mantiene y quien tiene que decidir sobre él. Cuenta qué se puede hacer y cómo, y se actualiza en el mismo cambio que la hace falta.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Tres lectores con preguntas distintas",
+      "parrafos": [
+        "Quien usa el programa quiere saber cómo se hace algo. Quien lo mantiene, qué mirar cuando falla. Quien decide, para qué sirve y hasta dónde llega. Un solo documento para los tres termina siendo demasiado técnico para uno y demasiado vago para otro.",
+        "Los agentes escriben documentación con facilidad, y ese es parte del problema. Copian la especificación, enumeran las funciones del código o describen algo que tenían previsto y no llegaron a hacer. Cada frase tendría que poder comprobarse usando el programa."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Anular una clase en una academia de baile",
+      "parrafos": [
+        "Una academia de baile permite desde hoy recuperar una clase perdida. El mismo cambio se explica de tres maneras. A los alumnos se les dice qué botón pulsar, a quien la mantiene, dónde está el plazo y qué mirar si falla, y a la dirección, para qué sirve."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Una novedad y tres lectores",
+      "columnas": [
+        "Lector",
+        "Dónde",
+        "Qué dice"
+      ],
+      "filas": [
+        [
+          "Alumnos",
+          "Guía de uso",
+          "Si avisas hasta dos horas antes, puedes elegir otra clase de la misma semana. Pulsa «No puedo ir» y después «Recuperar»"
+        ],
+        [
+          "Quien la mantiene",
+          "Mantenimiento",
+          "El plazo está en la configuración. Si no aparecen plazas, mira si el aforo de la clase está puesto"
+        ],
+        [
+          "La dirección",
+          "Resumen",
+          "Los alumnos recuperan clases sin llamar. No vale para los bonos sueltos"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Cómo se comprobó",
+      "parrafos": [
+        "Alguien que no había participado siguió la guía de los alumnos paso a paso. El botón se llamaba en realidad «Recuperar clase», y además solo aparecía si quedaban plazas. Las dos cosas se corrigieron en el texto antes de integrar."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Actualiza los tres documentos al terminar",
+      "texto": "Usa esta skill cuando las pruebas pasen, no queden tareas abiertas y el repaso final no encuentre huecos. Decide a qué lector afecta el cambio, actualiza su documento, comprueba cada frase con el programa y espera a que una persona lea la guía de usuario.",
+      "pieza": "S-documentar"
+    },
+    {
+      "titulo": "Pide como mínimo la guía de uso",
+      "texto": "Si no tienes tres documentos, esta petición pide actualizar el que haya en el mismo commit, con un ejemplo y escrito para alguien que no conoce el código.",
+      "pieza": "P-061"
+    },
+    {
+      "titulo": "Haz que el agente lea la documentación correcta",
+      "texto": "Al usar una biblioteca, el agente puede recordar otra versión. Esta petición le pide consultar la documentación de la que tienes instalada.",
+      "pieza": "P-123"
+    },
+    {
+      "titulo": "Repasa lo que queda antes de cerrar",
+      "texto": "Esta otra repasa las tareas abiertas y lo que se pidió. Sirve para no documentar como hecho algo que está a medias.",
+      "pieza": "P-041"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0112",
+    "CAP-0295",
+    "CAP-0119",
+    "CAP-0145"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2, 4, 9, 10 y 14 y apéndices A, B y C, páginas 39, 45, 123, 212, 219, 300, 370, 376, 381, 409, 411, 422, 426, 438, 456 y 478."
+}

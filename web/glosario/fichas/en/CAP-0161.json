@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0161",
+  "definicion": "When the agent asks something and you answer, the answer is written in the specification and does not stay in the conversation. If it stays in the chat, the next session may ask again or, worse, decide by itself.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The conversation is lost",
+      "parrafos": [
+        "When you close the session, what was said is no longer in view. It also happens within a single long session, when the tool summarises what came before to make room: the fact that the deadline was discussed may remain, and the fact that it was ten days may be lost.",
+        "Each answer has two destinations. The decision goes to the requirement, so that whoever reads it knows what is agreed. The full question and answer go to the change's note, so that people understand where it came from. The first is what you work with. The second is consulted when somebody is puzzled."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Rounding in a fabric shop",
+      "parrafos": [
+        "A fabric shop sells by the metre. The agent asks what to do when a customer requests 1.23 metres, and the owner answers in the chat: “Always up to the next ten, scissors are not a laser”. The agent writes it in both places:"
+      ],
+      "codigo": "specs/sales/FR-017.md\n  WHEN a length with odd centimetres is requested,\n  THE SYSTEM SHALL ==round up to the next\n  10 cm== (1.23 m is charged as 1.30 m).\n\nchanges/sale-by-metre/note.md\n  Q: what to do with 1.23 m\n  A: Pilar, 03/11. “Always up to the next ten,\n     scissors are not a laser.”",
+      "despues": [
+        "In January, another session deals with returns and finds the rule in the requirement. It does not ask anything. When a customer complains, whoever serves them reads the note and can explain the reason."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write this habit in the instructions",
+      "texto": "Use this prompt in the project. The agent asks only when the specification does not settle the doubt and saves each answer as a decision, with a copy in the change's note.",
+      "pieza": "P-050"
+    },
+    {
+      "titulo": "Answer as if another person were going to read it",
+      "texto": "“Yes, as usual” cannot be saved. A sentence with the fact and the reason saves the next question."
+    },
+    {
+      "titulo": "Go over the chat before closing it",
+      "texto": "Look for the decisions you have made in passing. There are usually two or three, and they hardly ever get noted by themselves."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0002",
+    "CAP-0009",
+    "CAP-0092",
+    "CAP-0135"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 9 and 10 and appendix A, pages 211, 249 and 375 (Spanish edition).",
+  "huella": "e54fe0785d3a3822"
+}

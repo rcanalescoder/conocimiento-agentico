@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0084",
+  "definicion": "El agente propone, escribe y comprueba, pero la aprobación de una regla la da una persona. Cuando el agente decide algo porque nadie había respondido, esa decisión queda apuntada como pendiente, y no como acordada.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Dónde está la diferencia",
+      "parrafos": [
+        "Ratificar es aprobar una versión exacta de una regla, con nombre y fecha, y responder de ella. Un agente puede escribir «aprobado» en un fichero, y el texto será idéntico al que habría escrito una persona. Por eso hay que cuidar de dónde viene la aprobación y no solo que aparezca.",
+        "Suele ocurrir sin que nadie lo busque. Le dices al agente «haz lo que te parezca», elige una opción razonable y la escribe en la especificación. Un mes más tarde todos leen esa línea como un acuerdo de la empresa, y nadie recuerda haberlo tomado."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El regalo de bienvenida de un gimnasio",
+      "parrafos": [
+        "Un gimnasio quiere dar unos días gratis a los nuevos clientes y le pide al agente que decida cuántos mientras lo hablan. El agente elige siete para poder seguir con las pantallas, y deja escrito en qué estado está esa decisión:"
+      ],
+      "codigo": "DEC-012 Días gratis de bienvenida\n  opciones: 3, 7 o 14 días\n  elegida por el agente: 7, porque cubre una semana\n    completa de clases\n  estado: ==pendiente de ratificar==\n  decide: dirección del gimnasio\n  mientras tanto: pantallas hechas, ==sin integrar==",
+      "despues": [
+        "La directora elige tres días, porque catorce y siete ya los probó otro centro y casi nadie se quedaba. Cambiar el número cuesta un minuto. Si hubiera estado escrito como acordado, la campaña habría salido con siete."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Marca lo que decida el agente",
+      "texto": "Usa esta petición en las instrucciones del proyecto. El agente explica cada opción con palabras sencillas y, si le dejas elegir, lo registra como pendiente y sigue solo con lo que no depende de ello. No integra nada como si lo hubieras aprobado.",
+      "pieza": "P-032"
+    },
+    {
+      "titulo": "Pide que el cambio vaya aparte de lo aprobado",
+      "texto": "Si el agente escribe directamente en la especificación vigente, lo propuesto y lo acordado se mezclan. El catálogo propone una petición para separarlos, «Separar lo ratificado de lo propuesto», pendiente de revisión."
+    },
+    {
+      "titulo": "Aprueba algo concreto",
+      "texto": "«Me parece bien» puede referirse a tres cosas. Di qué regla y qué versión apruebas, para que se pueda apuntar sin interpretarte."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0089",
+    "CAP-0006",
+    "CAP-0088",
+    "CAP-0186"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2, 3, 4, 10 y 16 y apéndices C, A y B, páginas 10, 40, 53, 121, 124, 247, 321, 369, 431, 440, 461, 485, 487, 489 y 490."
+}

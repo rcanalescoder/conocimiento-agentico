@@ -1,0 +1,85 @@
+{
+  "id": "CAP-0125",
+  "definicion": "This is documentation meant for someone who has not read the code: the person who uses the program, the one who maintains it and the one who has to make decisions about it. It says what can be done and how, and is updated in the same change that makes it necessary.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Three readers with different questions",
+      "parrafos": [
+        "The person who uses the program wants to know how something is done. The one who maintains it, what to look at when it fails. The one who decides, what it is for and how far it goes. A single document for all three ends up too technical for one and too vague for another.",
+        "Agents write documentation easily, and that is part of the problem. They copy the specification, list the functions in the code or describe something they had planned and never did. It should be possible to check every sentence by using the program."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Cancelling a class at a dance school",
+      "parrafos": [
+        "From today, a dance school allows a missed class to be made up. The same change is explained in three ways. Students are told which button to press, whoever maintains it is told where the deadline is and what to look at if it fails, and the management is told what it is for."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "One new feature and three readers",
+      "columnas": [
+        "Reader",
+        "Where",
+        "What it says"
+      ],
+      "filas": [
+        [
+          "Students",
+          "User guide",
+          "If you let us know at least two hours before, you can choose another class in the same week. Press “I can't come” and then “Make up”"
+        ],
+        [
+          "Whoever maintains it",
+          "Maintenance",
+          "The deadline is in the configuration. If no places appear, check whether the capacity of the class is set"
+        ],
+        [
+          "The management",
+          "Summary",
+          "Students make up classes without phoning. It does not apply to single-class passes"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "How it was checked",
+      "parrafos": [
+        "Somebody who had not taken part followed the students' guide step by step. The button was really called “Make up class”, and besides, it appeared only if there were places left. Both things were corrected in the text before merging."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Update the three documents at the end",
+      "texto": "Use this skill when the tests pass, there are no open tasks and the final review finds no gaps. It decides which reader the change affects, updates their document, checks every sentence against the program and waits for a person to read the user guide.",
+      "pieza": "S-documentar"
+    },
+    {
+      "titulo": "Ask for the user guide as a minimum",
+      "texto": "If you do not have three documents, this prompt asks for the existing one to be updated in the same commit, with an example and written for somebody who does not know the code.",
+      "pieza": "P-061"
+    },
+    {
+      "titulo": "Have the agent read the right documentation",
+      "texto": "When using a library, the agent may be remembering another version. This prompt asks it to consult the documentation for the one you have installed.",
+      "pieza": "P-123"
+    },
+    {
+      "titulo": "Go over what is left before closing",
+      "texto": "This other one goes over the open tasks and what was asked for. It helps you avoid documenting as done something that is half finished.",
+      "pieza": "P-041"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0112",
+    "CAP-0295",
+    "CAP-0119",
+    "CAP-0145"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2, 4, 9, 10 and 14 and appendices A, B and C, pages 39, 45, 123, 212, 219, 300, 370, 376, 381, 409, 411, 422, 426, 438, 456 and 478 (Spanish edition).",
+  "huella": "9351e1511c916a02"
+}

@@ -1,0 +1,83 @@
+{
+  "id": "CAP-0133",
+  "definicion": "Switching models means starting to work with a different one, whether because the current one goes up in price, is withdrawn or goes down, or because another does a task better. So that it does not come as a shock, the work is kept in the project and the switch is rehearsed beforehand.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What stays and what is lost",
+      "parrafos": [
+        "What is written in the repository stays: requirements, tests, decisions and instructions. What depended on a specific model is lost, such as a long conversation, a prompt adjusted to its way of answering or a habit nobody noted down.",
+        "Two models can solve the same task and behave differently. One asks more, another touches more files, another skips a long instruction. Published scores are a guide, but only a task of your own tells you how it does in your project."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "An estate agency's rehearsal",
+      "parrafos": [
+        "An estate agency wants to know whether it could go on working with another model if its own stopped being available. It chooses a change already finished, goes back to the starting point and gives it to each model twice, with the same tests. The alternative solves it in one of the two attempts, takes almost twice as long and needs to be reminded of the rules."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "The same brief with two models",
+      "columnas": [
+        "",
+        "Usual model",
+        "Alternative model"
+      ],
+      "filas": [
+        [
+          "Tests passed",
+          "24 and 24 out of 24",
+          "24 and 21 out of 24"
+        ],
+        [
+          "Time",
+          "11 and 13 minutes",
+          "19 and 26 minutes"
+        ],
+        [
+          "Files not planned",
+          "0 and 0",
+          "2 and 0"
+        ],
+        [
+          "Help needed",
+          "None",
+          "Reminding it of the rules twice"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What they decided",
+      "parrafos": [
+        "The alternative will do for an emergency, with more review. The rehearsal also uncovered a problem of their own: the command for running the tests was not written down anywhere. The usual model knew it from other sessions, and the new one had to guess it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Rehearse with a change you have already finished",
+      "texto": "Use this prompt before you need it. The agent sets up the environment only with what is in the repository, repeats the brief on both models and notes times, differences and help. You choose the alternative model.",
+      "pieza": "P-099"
+    },
+    {
+      "titulo": "Write down what the model knows by heart",
+      "texto": "Commands, paths and habits. Each thing you have to explain to the new model is something the project was missing."
+    },
+    {
+      "titulo": "Switch when it suits you too",
+      "texto": "You do not need an emergency. A simple task can go to a cheaper model, and a difficult one to a more capable one."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0258",
+    "CAP-0157",
+    "CAP-0200",
+    "CAP-0201"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 15, page 304 (Spanish edition).",
+  "huella": "c7fe74e5f3e2da02"
+}

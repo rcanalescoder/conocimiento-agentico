@@ -1,0 +1,83 @@
+{
+  "id": "CAP-0131",
+  "definicion": "Observed conventions are the habits a project already follows without having written them down: what files are called, how an error is reported or where the tests go. They are taken from the code before new rules are written.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Observe before you tidy",
+      "parrafos": [
+        "When a project is being prepared for working with an agent, it is tempting to write some ideal rules. If the code follows others, the agent will see one thing in the instructions and another in the files, and each session will choose one. Starting from what exists avoids that contradiction.",
+        "You also have to tell a habit from a repeated oversight. That connection errors are ignored in forty files does not make it a rule. It may be a pending problem, and writing it in the instructions would spread it to everything new."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The habits of a karting application",
+      "parrafos": [
+        "A karting track inherits an application and asks the agent to describe how it is made, with examples and without proposing changes. Of the four habits it finds, two become rules, such as storing amounts in cents. The other two were a repeated oversight and something that had come with a library."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "What was observed and what was decided",
+      "columnas": [
+        "Habit",
+        "Where it can be seen",
+        "Decision"
+      ],
+      "filas": [
+        [
+          "Amounts are stored in cents",
+          "In all 23 files that deal with money",
+          "Rule"
+        ],
+        [
+          "Tests go next to the code",
+          "In 31 out of 33 cases",
+          "Rule, and the other two are moved"
+        ],
+        [
+          "Errors are written in English",
+          "Only in the payments part",
+          "No: they were copied by a library"
+        ],
+        [
+          "Connection errors are ignored",
+          "In 14 files",
+          "No: it is noted as a problem"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What the first one was good for",
+      "parrafos": [
+        "Nobody had written down that amounts were in cents. A new agent would have stored euros with decimals on the next screen, and the till total would have been wrong by very small amounts, the kind that take days to find."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "See how the new fits with what is already there",
+      "texto": "Use this prompt before building a feature in a project that has its own rules. The agent lists what is left undecided when the two are put together and hands you all the questions at once. It does not write the list of habits; you have to ask for that separately.",
+      "pieza": "P-003"
+    },
+    {
+      "titulo": "Ask where it has seen each habit",
+      "texto": "A list without examples may be what the agent expects to find, and not what is there. With the file and the number of cases, it can be checked in a moment."
+    },
+    {
+      "titulo": "Approve the list before writing it in the instructions",
+      "texto": "Decide one by one which are rules, which need correcting and which do not matter."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0124",
+    "CAP-0137",
+    "CAP-0153",
+    "CAP-0018"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2 and 14 and appendix A, pages 45, 300, 361 and 381 (Spanish edition).",
+  "huella": "672ec6be315f085f"
+}

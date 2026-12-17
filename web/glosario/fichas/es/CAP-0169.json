@@ -1,0 +1,81 @@
+{
+  "id": "CAP-0169",
+  "definicion": "Los hooks son programas que se ejecutan solos mientras el agente trabaja y le avisan pronto de un fallo. Lo que hace obligatoria una regla es la verja, la comprobación que el repositorio exige antes de integrar. Hace falta saber qué papel tiene cada uno para no confiar de más en el primero.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Avisar pronto y obligar al final",
+      "parrafos": [
+        "Un hook ahorra tiempo. El agente se entera del error a los pocos segundos y lo corrige antes de construir encima. Pero vive en la configuración de un ordenador, y quien trabaja en él puede quitarlo, tener otra versión o usar otra herramienta que no lo conoce.",
+        "La comprobación del repositorio llega más tarde y, si la rama está protegida, no se puede esquivar desde un portátil. Tener las dos no es repetir trabajo. El hook reduce las veces que la verja dice que no, y la verja asegura que nadie depende de que el hook esté puesto."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Una misma regla en dos sitios",
+      "parrafos": [
+        "Una aplicación de recetas médicas exige que ninguna pantalla muestre el documento de identidad completo. La regla se comprueba en el ordenador de cada persona y también al integrar. En una semana, el hook avisó dos veces al agente en pocos segundos, y la verja detuvo otros dos cambios hechos en equipos donde el hook no estaba."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Una semana con las dos comprobaciones",
+      "columnas": [
+        "Día",
+        "Qué pasó",
+        "Quién lo vio"
+      ],
+      "filas": [
+        [
+          "Lunes",
+          "El agente lo muestra en un listado",
+          "El hook, a los 3 segundos"
+        ],
+        [
+          "Martes",
+          "Lo mismo en un informe",
+          "El hook"
+        ],
+        [
+          "Jueves",
+          "Una persona edita a mano desde otro programa",
+          "La verja, al integrar"
+        ],
+        [
+          "Viernes",
+          "Alguien estrena portátil, sin hooks",
+          "La verja, al integrar"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "La conclusión del equipo",
+      "parrafos": [
+        "Con solo la verja, los fallos del lunes y el martes habrían aparecido una hora después. Con solo el hook, los del jueves y el viernes habrían llegado a los pacientes."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pon la regla en la verja primero",
+      "texto": "Es la que protege de verdad. Después añade el hook para enterarte antes. El catálogo propone «Comprobar después de editar» y una petición que coloca los hooks en el proyecto, las dos pendientes de revisión."
+    },
+    {
+      "titulo": "Usa el mismo programa en los dos sitios",
+      "texto": "Si el hook y la verja tienen cada uno su versión, acabarán dando respuestas distintas y nadie sabrá a cuál creer."
+    },
+    {
+      "titulo": "Escribe qué no ve cada hook",
+      "texto": "Una línea junto a la configuración evita que alguien piense que ya está todo vigilado."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0085",
+    "CAP-0077",
+    "CAP-0116",
+    "CAP-0170"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2 y 12 y apéndices B y C, páginas 36, 37, 278, 424 y 464."
+}

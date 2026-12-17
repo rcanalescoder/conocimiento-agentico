@@ -1,0 +1,82 @@
+{
+  "id": "CAP-0165",
+  "definicion": "La higiene del contexto consiste en mantener cortas, claras y al día las instrucciones que el agente lee. Con los meses se acumulan normas viejas, repetidas o contradictorias, y el agente las cumple todas a medias.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cómo envejece un fichero de instrucciones",
+      "parrafos": [
+        "Cada vez que algo sale mal, alguien añade una línea. Casi nadie quita ninguna. Al año hay ochenta, y entre ellas una que pide usar una biblioteca que ya no está. El agente no sabe cuáles siguen vivas, así que intenta respetar también esa.",
+        "Una norma aguanta mejor si cuenta qué hay que hacer, por qué y cuándo no se aplica. El motivo permite saber más adelante si todavía tiene sentido. «No uses fechas» es un misterio. «Pasa la fecha como dato, porque las pruebas fallaban a medianoche» se puede discutir."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La limpieza de una aplicación de quinielas",
+      "parrafos": [
+        "Una peña de quinielas repasa las 64 normas de su proyecto con el agente, que compara cada una con el código. Se quedan en 21. Se van, por ejemplo, la que pedía una biblioteca retirada hace un año y la que decía que el código fuera limpio sin explicar cómo. Se queda la de guardar los importes en céntimos, ahora con su motivo."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Cuatro normas en la revisión",
+      "columnas": [
+        "Norma",
+        "Qué pasa hoy",
+        "Decisión"
+      ],
+      "filas": [
+        [
+          "Usa Moment para las fechas",
+          "Se quitó hace un año",
+          "Borrar"
+        ],
+        [
+          "No toques premios.js",
+          "Nadie sabe por qué; tiene 12 pruebas",
+          "Preguntar a quien la escribió"
+        ],
+        [
+          "Escribe código limpio",
+          "No dice qué hacer",
+          "Borrar"
+        ],
+        [
+          "Los importes, en céntimos",
+          "Se cumple y evitó un fallo",
+          "Dejar, con su motivo"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "La que estuvo a punto de borrarse",
+      "parrafos": [
+        "La de premios.js parecía un resto. Quien la escribió contó que el reparto tiene que coincidir con el oficial, aunque parezca mal calculado. La norma se quedó, ahora con esa explicación, y el motivo pasó también a una decisión escrita."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe cada norma con su motivo y su límite",
+      "texto": "Usa esta petición para redactar las instrucciones y para revisarlas cada cierto tiempo. El agente señala lo que parece anticuado frente al código y propone cómo arreglarlo, sin cambiar requisitos ni decisiones aprobadas por su cuenta.",
+      "pieza": "P-055"
+    },
+    {
+      "titulo": "Borra de una en una",
+      "texto": "Si quitas treinta normas de golpe y algo empeora, no sabrás cuál hacía falta."
+    },
+    {
+      "titulo": "Saca lo que no son normas",
+      "texto": "Las explicaciones largas y los procedimientos ocupan espacio en todas las sesiones. Llévalos a un documento o a una skill y deja un enlace."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0137",
+    "CAP-0134",
+    "CAP-0058",
+    "CAP-0178"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 9 y apéndices A y C, páginas 210, 211, 375, 377 y 450."
+}

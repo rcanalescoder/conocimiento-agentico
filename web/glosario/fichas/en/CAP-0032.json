@@ -1,0 +1,50 @@
+{
+  "id": "CAP-0032",
+  "definicion": "When it finishes a change, the agent says which parts it has checked and which ones nobody has been able to check. That list tells the person reviewing where they have to look for themselves.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What a green result does not tell you",
+      "parrafos": [
+        "“All the tests pass” is a true sentence that is easily misunderstood. It says that what has been checked works, and does not mention the rest. Whether a text reads well, a screen is tiring or a sound arrives on time is usually left out.",
+        "The same happens with reviews. An agent may report that it has reviewed the project after opening half of the files, and not because it wants to deceive: it summarises what it has done and leaves out what was not done. Asking it for the list of what is missing changes the answer."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The colour change on a medical appointments website",
+      "parrafos": [
+        "A health centre asks for the colour of the notices on its website to be changed so that they stand out better. The agent delivers the change with the tests green and, below, what those tests do not see:"
+      ],
+      "codigo": "Checked\n  The notices appear on all 6 screens (tests)\n  The contrast is 5.1 to 1 (measured)\n\nNot checked\n  ==How it looks on a phone in sunlight==\n  Whether a colour-blind person can tell notice from error\n  The waiting room screen: I have no access\n\nI attach 6 screenshots for review.",
+      "despues": [
+        "The person reviewing spends their ten minutes on those three points. On the waiting room screen, which is old, the two colours look almost the same. With a simple “everything green”, they would have looked at the screenshots and approved the change."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the list before merging",
+      "texto": "Use this prompt at the end of every change that affects what people see or use. The agent lists what no test checks and attaches screenshots or a recording for somebody to look at.",
+      "pieza": "P-081"
+    },
+    {
+      "titulo": "Insist on the list of opened files in reviews",
+      "texto": "This other prompt is useful when what you are asking for is a review. The agent separates the files it was supposed to review from the ones it has really opened, and does the same with those of its helpers.",
+      "pieza": "P-093"
+    },
+    {
+      "titulo": "Turn what keeps coming back into a test",
+      "texto": "If the same point comes out unchecked three times in a row, it may deserve a test. Whatever depends on a person's taste will stay on the list, and it is fine for it to stay there."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0060",
+    "CAP-0065",
+    "CAP-0059",
+    "CAP-0084"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2, 4 and 8 and appendices A and C, pages 39, 81, 191, 374 and 461 (Spanish edition).",
+  "huella": "c2c14b52cfa76fa9"
+}

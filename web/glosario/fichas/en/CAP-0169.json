@@ -1,0 +1,82 @@
+{
+  "id": "CAP-0169",
+  "definicion": "Hooks are programs that run by themselves while the agent works and warn it early of a fault. What makes a rule compulsory is the gate, the check the repository requires before merging. You need to know what part each one plays so as not to rely too much on the first.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Warn early and enforce at the end",
+      "parrafos": [
+        "A hook saves time. The agent learns of the mistake within seconds and corrects it before building on top. But it lives in one computer's configuration, and whoever works there can remove it, have another version or use another tool that does not know about it.",
+        "The repository check arrives later and, if the branch is protected, cannot be avoided from a laptop. Having both is not repeating work. The hook reduces the number of times the gate says no, and the gate makes sure that nobody depends on the hook being in place."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The same rule in two places",
+      "parrafos": [
+        "A medical prescriptions application requires that no screen shows the full identity document number. The rule is checked on each person's computer and also when merging. In one week, the hook warned the agent twice within seconds, and the gate stopped two other changes made on computers where the hook was not in place."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "A week with both checks",
+      "columnas": [
+        "Day",
+        "What happened",
+        "Who saw it"
+      ],
+      "filas": [
+        [
+          "Monday",
+          "The agent shows it in a list",
+          "The hook, within 3 seconds"
+        ],
+        [
+          "Tuesday",
+          "The same in a report",
+          "The hook"
+        ],
+        [
+          "Thursday",
+          "A person edits by hand from another program",
+          "The gate, when merging"
+        ],
+        [
+          "Friday",
+          "Somebody has a new laptop, without hooks",
+          "The gate, when merging"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "The team's conclusion",
+      "parrafos": [
+        "With only the gate, Monday's and Tuesday's faults would have appeared an hour later. With only the hook, Thursday's and Friday's would have reached the patients."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Put the rule in the gate first",
+      "texto": "It is the one that really protects. Then add the hook to find out sooner. The catalogue proposes “Check after editing” and a prompt that sets up the hooks in the project, both awaiting review."
+    },
+    {
+      "titulo": "Use the same program in both places",
+      "texto": "If the hook and the gate each have their own version, they will end up giving different answers and nobody will know which to believe."
+    },
+    {
+      "titulo": "Write down what each hook does not see",
+      "texto": "A line next to the configuration stops anyone from thinking that everything is already being watched."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0085",
+    "CAP-0077",
+    "CAP-0116",
+    "CAP-0170"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2 and 12 and appendices B and C, pages 36, 37, 278, 424 and 464 (Spanish edition).",
+  "huella": "6ab79ce7326f810c"
+}

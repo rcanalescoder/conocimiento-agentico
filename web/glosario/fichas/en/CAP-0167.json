@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0167",
+  "definicion": "It is a hook, a program that Claude Code launches by itself, in this case when the agent considers its answer finished. It is used to see whether anything is pending, and it can warn you or ask the agent to go on before stopping.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Warning or not letting it stop",
+      "parrafos": [
+        "Agents sometimes stop with the work half done and an optimistic summary. A program that looks at the task list at that moment nearly always finds out, because it does not rely on what the summary says.",
+        "There are two ways of using it. The gentle one warns you and lets the agent finish. The strict one gives the work back with the reason. This second one needs a way out: if the agent cannot make progress, it must be allowed to stop, or it will go round in circles, spending without achieving anything."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A list with two empty boxes",
+      "parrafos": [
+        "The agent of an application for blocks of flats replies that the sharing of costs is finished. The hook opens the task list before accepting that and finds something else:"
+      ],
+      "codigo": "Agent: “The sharing of costs is complete”.\n\nHook at the end\n  changes/sharing/tasks.md\n  [x] 1  [x] 2  [x] 3\n  [ ] ==4 Business premises without a lift do not pay==\n  [ ] ==5 Rounding to cents==\n  The work is given back: 2 tasks left.\n\nSecond time: 1 left, task 4.\n  “I need to know whether ground floor B is business premises.”\n  It is allowed to stop and the person is told.",
+      "despues": [
+        "The fifth had been forgotten. The fourth did not depend on the agent, because the building's manager had to be asked. Insisting again would only have led it to make up an answer."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Start with the version that only warns",
+      "texto": "That way you will see how many times it stops too early. The catalogue proposes both, “Warn about pending work” and the strict “Do not finish with pending work”, both awaiting review."
+    },
+    {
+      "titulo": "Limit the retries",
+      "texto": "If no further task has been closed in one round, it is time for a person to look."
+    },
+    {
+      "titulo": "Keep the list up to date",
+      "texto": "The hook reads what is written. If tasks are not ticked, or are ticked without checking, it will give wrong warnings in both directions."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0143",
+    "CAP-0171",
+    "CAP-0085",
+    "CAP-0170"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 4 and appendix A, pages 123 and 370 (Spanish edition).",
+  "huella": "bd215d84ced24228"
+}

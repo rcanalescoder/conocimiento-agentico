@@ -1,0 +1,88 @@
+{
+  "id": "CAP-0011",
+  "definicion": "An example of a rule is a case with its data and the expected result. It lets you check that everyone understands the rule in the same way and, once approved, it is used to write the test.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why they are needed if the rule is already written",
+      "parrafos": [
+        "A rule explains what happens in general, and differences of interpretation usually appear when you put numbers to it. “Orders over €50 have free delivery” seems clear until an order arrives for exactly €50, or one for 55 with a discount that brings it down to 49. The person who wrote the sentence may have decided and not said so; the agent reading it will choose one of the two options, and may not tell you."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A shop's free delivery",
+      "parrafos": [
+        "In an online shop, the rule says that delivery is free on orders over €50. Before asking for the code, the person who runs the shop and the agent fill in a few cases together and find that two decisions were missing: what happens with exactly €50, and whether the amount is checked before or after the discount.",
+        "With the answers, the rule is corrected: what counts is what the customer pays for the products, after the discount, and it has to be more than €50. The agreed cases look like this:"
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "The agreed cases",
+      "columnas": [
+        "Products",
+        "Discount",
+        "Pays delivery",
+        "What it clarifies"
+      ],
+      "filas": [
+        [
+          "€49.99",
+          "€0",
+          "Yes",
+          "The normal case below the limit"
+        ],
+        [
+          "€50.00",
+          "€0",
+          "Yes",
+          "With exactly €50, delivery is still charged"
+        ],
+        [
+          "€50.01",
+          "€0",
+          "No",
+          "The first amount with free delivery"
+        ],
+        [
+          "€55.00",
+          "€6.00",
+          "Yes",
+          "What counts is the amount paid after the discount"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "When the same example is in several places",
+      "parrafos": [
+        "Examples end up spread between the requirement, the cases, the tests and the issues opened by some user. If the rule changes and only some are corrected, the project contradicts itself and the agent may follow the wrong one. It helps to keep the approved cases in a single file, for example `cases/FR-012.md`, and take the test values from it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Look for examples that contradict each other",
+      "texto": "Use this prompt when the rule has been in the project for a while, or when two people expect different results from the same case. The agent gathers the examples in a table and tells you where each one comes from. It does not correct any of them: choosing the right one is up to you.",
+      "pieza": "P-011"
+    },
+    {
+      "titulo": "If the rule is new, start with the edge cases",
+      "texto": "There are no examples to compare yet, so ask for a table with the values just below, at and just above the limit. The agent marks the ones it is not sure about and waits for your answer before writing the tests.",
+      "pieza": "P-029"
+    },
+    {
+      "titulo": "Have them reviewed by someone who knows the business",
+      "texto": "If the same agent writes the rule, the examples and the code, all three may share the same misunderstanding and still agree with each other. It is enough for a person who knows how the shop works to read the table and confirm the results."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0052",
+    "CAP-0026",
+    "CAP-0030"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 4, pages 97 and 98 (Spanish edition).",
+  "huella": "fcbb84f2ded7be8e"
+}

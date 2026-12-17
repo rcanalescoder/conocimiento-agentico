@@ -1,0 +1,46 @@
+{
+  "id": "CAP-0002",
+  "definicion": "Before building, the agent reads the request, looks for what nobody has decided yet and asks about it. That way a person makes the decisions, and the answers are written down next to the requirement they affect.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What happens when it does not ask",
+      "parrafos": [
+        "Hardly any request arrives complete. The person writing it takes for granted things they have not mentioned, and the agent, which needs to write specific code, fills those gaps with whatever seems most likely. The result works and looks fine, so the decision goes unnoticed until somebody trips over it.",
+        "Asking has a reasonable limit. If the specification already gives the answer, the agent should carry on without interrupting; if the request can be read in two ways that lead to different programs, it has to stop. Edwards and Schuster found in 2026 that an agent with an incomplete task description and permission to ask solved almost as many tasks as one with the full description: 69.4% compared with 70.8%."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A dental clinic's reminders",
+      "parrafos": [
+        "A clinic wants the application to send a reminder the day before each appointment. The agent reads the request and finds three things undecided: what time it is sent, what happens with Monday appointments if the clinic is closed on Sunday, and what someone receives if they booked that same morning. It asks all three before writing any code.",
+        "The clinic replies that it goes out at ten in the morning, that it is also sent on Sundays, and that anyone booking for the same day receives nothing. All three answers are added to the reminders requirement, and each one later gives a case to check. Without the questions, the agent would have chosen by itself, and the clinic would have found out through a patient's complaint."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the questions before the plan",
+      "texto": "Use this skill when a new feature arrives or when a requirement carries the mark [NEEDS CLARIFICATION]. The agent gathers what is still undecided, explains what the code would do in each case and asks one question at a time. If the rule is already approved and what you want is to change it, a different skill applies.",
+      "pieza": "S-aclarar"
+    },
+    {
+      "titulo": "Write the answer next to the requirement",
+      "texto": "An answer that stays in the conversation is lost when you open another session. Ask for each one to be noted in the affected requirement, with your decision and the date."
+    },
+    {
+      "titulo": "Answer “I don't know yet” when it is true",
+      "texto": "An open doubt in writing is more useful than an improvised answer. The agent can carry on with whatever does not depend on it, and you have time to find out."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0009",
+    "CAP-0006",
+    "CAP-0011",
+    "CAP-0003"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2, 4, 9, 10 and 11 and appendices A and C, pages 39, 93, 94, 196, 245, 255, 259, 389 and 452 (Spanish edition).",
+  "huella": "6ecf7aefffd4bf4a"
+}

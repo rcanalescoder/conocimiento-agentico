@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0077",
+  "definicion": "Every time the agent modifies a code file, the file is formatted and the fast tests are run. The error appears at once, while the agent still knows what it has just touched.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What changes when you find out straight away",
+      "parrafos": [
+        "If the tests are run at the end, the agent has made fifteen changes and has to find out which of them broke something. In the meantime it has gone on building on top of the error. When the warning comes after each edit, the first suspect is clear.",
+        "They have to be fast tests. If each edit costs three minutes, the work becomes unbearable and somebody will end up turning them off. The slow ones are left for before merging."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Working out a painting quote",
+      "parrafos": [
+        "A painting company works out quotes by the square metre. The agent is changing the way windows are subtracted and, just after saving the file, it sees this output. Four seconds have passed since the edit:"
+      ],
+      "codigo": "edited: src/area.js\nformat: corrected\nfast tests: 38 pass, ==1 fails==\n\n✗ FR-006 a wall with no windows\n  expected: 12 m²   obtained: NaN",
+      "despues": [
+        "The fault is in the line it has just written, because a moment earlier all 39 were passing. The agent corrects it and carries on. If it had found out at the end, it would also have searched in the price of paint and in the rounding, which had nothing to do with it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the check after each edit",
+      "texto": "Put this prompt in the project instructions. Besides formatting and testing, it sets a maximum size for files and functions and forbids the agent from turning off a rule to get a green result.",
+      "pieza": "P-039"
+    },
+    {
+      "titulo": "Move it to a hook when the agent forgets",
+      "texto": "An instruction depends on the agent remembering it; a hook always runs. The catalogue proposes one, “Check after editing”, awaiting review, which does not see what is changed from the terminal."
+    },
+    {
+      "titulo": "Choose the fast tests well",
+      "texto": "They should finish in a few seconds and cover the part that is touched most. The rest are run before merging, without exceptions."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0169",
+    "CAP-0074",
+    "CAP-0113",
+    "CAP-0241"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2, 4, 10 and 12 and appendices A and C, pages 36, 38, 122, 124, 247, 271, 273, 370 and 467 (Spanish edition).",
+  "huella": "286376174cf47653"
+}

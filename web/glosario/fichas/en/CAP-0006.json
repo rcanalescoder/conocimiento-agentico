@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0006",
+  "definicion": "An assumption is something the agent has decided by itself because nobody had told it. Noting it down, with its reason, lets a person find it, review it and confirm or correct it before the program depends on it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why forbidding them is not enough",
+      "parrafos": [
+        "However detailed a request is, there is always something left to settle: the order of a list, what to do with an empty field, how many attempts are allowed. If the agent had to stop at every detail, the work would not move forward. Many of those choices are reasonable and there is no harm in leaving them.",
+        "The problem appears when they cannot be told apart from what you asked for. A month later, nobody knows whether the three attempts came from a company rule or from an idea of the agent's. An assumption that has been noted keeps that difference: it is in the program, but nobody has approved it yet."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A museum's visitor register",
+      "parrafos": [
+        "A museum asks for a screen to record school visits. The agent builds it and leaves, in the project notebook, the assumptions it had to make in order to finish:"
+      ],
+      "codigo": "## Assumptions to review · 14/05\n\n1. A group has 30 pupils at most.\n   Reason: no limit was given; it is the size of a class.\n2. Visits are sorted by date, the nearest first.\n   Reason: it is what people look up on opening the screen.\n3. A school can book ==two visits on the same day==.\n   Reason: nothing in the request forbids it.",
+      "despues": [
+        "The person in charge at the museum reads them in two minutes. They accept the second, correct the first, because the room holds 25 people, and reject the third. The two that change become requirements, each with its case and its test, and the list is left with nothing outstanding."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for delegated decisions to be marked",
+      "texto": "Use this prompt in the project instructions or when you tell the agent to decide for itself. Each choice is noted with its alternatives and left pending your approval, and the work that depends on it waits.",
+      "pieza": "P-032"
+    },
+    {
+      "titulo": "Review the list at the end of each change",
+      "texto": "Assumptions are easier to understand on the day they were made. If thirty pile up, it is easy to approve them all at once without reading them."
+    },
+    {
+      "titulo": "Turn what you accept into a requirement",
+      "texto": "When an assumption seems right to you and changes what the program does, move it to the specification. While it stays on the list, the agent may decide it differently next time."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0009",
+    "CAP-0002",
+    "CAP-0084",
+    "CAP-0092"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 2, page 39 (Spanish edition).",
+  "huella": "fbd0a739f4e3dd18"
+}

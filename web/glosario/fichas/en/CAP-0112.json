@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0112",
+  "definicion": "When a change modifies what the program does, the specification, the code and the tests are updated in the same delivery. That way, what is written and what the program does do not drift apart with each change.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What happens when they go separately",
+      "parrafos": [
+        "It almost always starts with a good reason. There is a rush, the code is changed and the document is left for later. That “later” never comes, and within a few months the specification describes a program that no longer exists. Then people stop consulting it, even for the parts that were still true.",
+        "For an agent it is worse, because it reads the specification and believes it. If it finds a 14-day deadline in the requirements and a 30-day one in the code, it may “correct” the code and undo a change somebody had asked for."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A veterinary clinic's opening hours",
+      "parrafos": [
+        "A veterinary clinic extends its emergency appointments until midnight. The change arrives in a single commit that can be read from beginning to end, from the rule to the test:"
+      ],
+      "codigo": "commit c81e0f4\n  Emergencies until 24:00 (FR-013 v3)\n\n  specs/appointments/FR-013.md  22:00 → ==24:00==\n  cases/FR-013.md               2 new cases: 23:59 and 00:00\n  tests/FR-013.test.js          the same 2 cases\n  src/emergencies.js            the change\n\n  FR-013 v3 ratified by: Nuria Vidal, 18/06",
+      "despues": [
+        "If it has to be undone the following week, it is undone as a whole. If the requirement had gone in another commit, when the code was rolled back the specification would have gone on promising emergency care until midnight."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the change to be complete",
+      "texto": "Use this prompt in the project instructions. The agent updates the requirement in the same delivery as the code and, when the work changes no agreement, explains why it does not touch it.",
+      "pieza": "P-060"
+    },
+    {
+      "titulo": "Do not add padding changes",
+      "texto": "If a check requires the requirements folder to be touched in every commit, blank spaces will end up appearing. It is better to ask for a line saying why it was not necessary."
+    },
+    {
+      "titulo": "Approve the requirement before merging",
+      "texto": "Going together does not mean being approved at the same time. The person responsible approves the rule, and then the code and the tests are prepared to meet it."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0090",
+    "CAP-0013",
+    "CAP-0309",
+    "CAP-0122"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 9 and appendices B and C, pages 194, 427, 449 and 477 (Spanish edition).",
+  "huella": "c91fb6c8a17762b7"
+}

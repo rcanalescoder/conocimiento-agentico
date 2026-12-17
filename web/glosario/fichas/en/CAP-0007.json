@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0007",
+  "definicion": "A shared vocabulary is the list of the project's important words with what each one means. The same words are used in the requirements, in the cases, in the code and in conversation, so that nobody has to guess whether two different names refer to the same thing.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "How words drift apart without anyone noticing",
+      "parrafos": [
+        "In a meeting people say “customer”, a requirement says “user” and in the code somebody has written “account”. People who have been on the project for a while understand it. Someone who has just arrived does not, and neither does an agent: it may create a second table to store the users when the customers already existed.",
+        "The opposite also happens, when a single word means two things. This fault is harder to see, because everyone believes they agree. Writing the definition forces you to discover it."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "What a member is at a gym",
+      "parrafos": [
+        "In a gym's application, reception calls anyone with a record a member, and the office uses the word only for people whose payments are up to date. The agent prepares a report of active members and the two numbers do not match: reception gets 840 and the office, 610.",
+        "When the vocabulary is written, two words are settled. A registered person is someone with a record, and a member is a registered person who has paid this month's fee. From then on, the report requirement says “members”, the code uses the same name and the test creates a registered person who has not paid, to confirm that they are not counted."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Where it is kept",
+      "parrafos": [
+        "One file in the project is enough, with one line per term. It is also worth noting the words you have decided not to use and which one takes their place, because those are the ones the agent will find in old documents."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask the agent to look after the vocabulary",
+      "texto": "Use this prompt in the project's permanent instructions. The agent maintains the list, uses those names in what it writes and warns you when a synonym appears. What each word means is still decided by whoever knows the business.",
+      "pieza": "P-021"
+    },
+    {
+      "titulo": "Start with the words that have already caused trouble",
+      "texto": "Five well-defined terms are more use than fifty copied from a dictionary. The best candidates are the ones that have started an argument."
+    },
+    {
+      "titulo": "Change the word everywhere at once",
+      "texto": "If you correct only the document, the code will go on showing the old name, and the agent will learn from both."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0020",
+    "CAP-0005",
+    "CAP-0003",
+    "CAP-0016"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 2, 3, 4 and 21 and appendices A and B, pages 39, 51, 57, 73, 117, 120, 355, 367 and 437 (Spanish edition).",
+  "huella": "7b61a7be52d89833"
+}

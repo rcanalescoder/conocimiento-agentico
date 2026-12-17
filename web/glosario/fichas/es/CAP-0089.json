@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0089",
+  "definicion": "Ratificar con versión es aprobar un texto exacto y dejar apuntado quién lo hizo, cuándo y sobre qué versión. Si después cambia lo que dice el texto, la aprobación deja de valer y hay que pedirla otra vez.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "El problema del «ya lo aprobé»",
+      "parrafos": [
+        "Alguien lee una propuesta y da el visto bueno. Al día siguiente, el agente retoca una frase para aclararla, y quizá la aclaración cambia un plazo. El documento sigue llevando la palabra «aprobado», aunque la persona que lo aprobó nunca ha visto ese plazo.",
+        "Git ayuda, porque da a cada versión guardada un identificador que cambia si cambia una sola letra. Con ese identificador junto al nombre y la fecha, un programa puede comparar el texto de hoy con el aprobado y decir si son el mismo."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Las condiciones de una guardería",
+      "parrafos": [
+        "Una guardería aprueba la regla de las recogidas tardías, y la aprobación queda en la cabecera del requisito. Dos días más tarde el agente mejora la redacción, y una comprobación detecta que el texto ya no es el que se aprobó:"
+      ],
+      "codigo": "FR-019 Recogida tardía\n  versión: 2\n  ratificó: Marta Gil, 12/05/2026\n  sobre el commit: 4e1c0a7\n\nComprobación del 14/05:\n  - A partir de las 17:30 se cobran 5 €.\n  + ==A partir de las 17:00== se cobran 5 €.\n\n==La aprobación ya no vale.== Pedir otra a Marta Gil.",
+      "despues": [
+        "El agente había corregido la hora al ver que el horario terminaba a las cinco. La media hora de margen era un acuerdo con las familias. Marta lo explica, se recupera el texto anterior y esta vez se añade el motivo."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Une cada aprobación a su versión",
+      "texto": "Usa esta petición cuando apruebes requisitos, un diseño o un plan. El agente apunta quién, cuándo y sobre qué versión, y te avisa si después modifica él el documento. El aviso depende de que el agente lo recuerde y no cubre los cambios de otros, así que añade una comprobación automática si el proyecto es importante.",
+      "pieza": "P-114"
+    },
+    {
+      "titulo": "Sube el número cuando cambie el significado",
+      "texto": "Corregir una tilde no necesita otra versión de la regla. Cambiar un plazo, sí. Cuando dudes, pregunta a quien la aprobó."
+    },
+    {
+      "titulo": "Guarda las versiones anteriores",
+      "texto": "Permiten saber qué regla estaba en vigor el día de una reclamación. Con Git ya las tienes, siempre que cites la versión."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0084",
+    "CAP-0088",
+    "CAP-0076",
+    "CAP-0293"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 3, 8, 9, 11, 12, 19, 20 y 21 y apéndices C, A y B, páginas 10, 53, 71, 186, 193, 254, 263, 264, 277, 278, 281, 350, 351, 355, 380, 425, 430 y 442."
+}

@@ -1,0 +1,62 @@
+{
+  "id": "CAP-0016",
+  "definicion": "An architecture decision is a technical choice that shapes the rest of the program, such as where the data is stored or which part can call which. It is noted in a short record, called an ADR (architecture decision record), with the reason and the options that were ruled out.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What is lost if it is not written down",
+      "parrafos": [
+        "The code shows what was chosen, but hardly ever why. Months later, somebody finds a solution that looks slower or odder than it needs to be and changes it, without knowing that there was a reason for it. This happens even more easily to an agent, because each new session starts without remembering earlier conversations.",
+        "The record holds the status (proposed, accepted or superseded), the situation that made a decision necessary, the options, the decision and its consequences. If people change their minds later, the old record is kept, marked as superseded, and another is written, so that the reasoning can be followed."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Who assigns the invoice number",
+      "parrafos": [
+        "In an invoicing application, two people can issue invoices at the same time and the numbers cannot be repeated. The team decides that the database should assign the number, and puts it in writing:"
+      ],
+      "codigo": "# ADR-004: The database assigns the invoice number\n\nStatus: accepted\nContext: two people can issue invoices at the same time\n  and the number cannot be repeated.\nOptions ruled out:\n- Working it out in the application: two invoices issued\n  at once could get the same number.\n- Reserving a block of numbers for each person:\n  it would leave gaps in the numbering.\nDecision: the database assigns it on saving.\nConsequences: ==issuing requires a connection==.",
+      "despues": [
+        "Later on, the agent is asked to make issuing faster, and an easy way out would be to work out the number in the application. If it reads the ADR first, it will see that this option has already been ruled out and why. It can look for another improvement or propose an ADR to supersede this one, but then the decision goes back to a person."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Have the agent read the decisions before changing the design",
+      "texto": "Put this instruction in the file the agent reads at the start (`CLAUDE.md` or `AGENTS.md`) as soon as you have the first ADR. It asks the agent to stop if what it is about to do contradicts one of them or adds a new piece to the system. Since it is an instruction, the agent may skip it; review the changes that touch the design yourself.",
+      "pieza": "P-031"
+    },
+    {
+      "titulo": "Ask for the record when there is something to decide",
+      "texto": "The skill covers the whole decision: it compares the options, writes the ADR, links it to the change and waits for a person to accept it. It is also useful if you delegate the choice, because it notes it as awaiting ratification. For details such as the name of a variable it is not needed.",
+      "pieza": "S-decisiones"
+    },
+    {
+      "titulo": "Link the change to the decisions it depends on",
+      "texto": "It is useful if you prepare each change in a written proposal and several are open at once. The agent warns you when a linked decision has changed after the proposal was written. The prompt mentions `proposal.md`; if your file has another name, change it.",
+      "pieza": "P-122"
+    },
+    {
+      "titulo": "Use a test to watch over whatever can be checked",
+      "texto": "The ADR explains the reason, but does not stop anyone from going against it. If the decision divides the program into parts that must not depend on each other, ask for an executable rule that fails when one calls another that it should not.",
+      "pieza": "P-076"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0014",
+    "CAP-0019",
+    "CAP-0009",
+    "CAP-0084"
+  ],
+  "fuentes": [
+    {
+      "texto": "Nygard, M. (2011). *Documenting architecture decisions*.",
+      "url": "https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions",
+      "etiqueta": "Cognitect"
+    }
+  ],
+  "libro": "Chapter 3, pages 75 to 78 (Spanish edition).",
+  "huella": "05d992b6a4537fa1"
+}

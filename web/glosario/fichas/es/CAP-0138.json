@@ -1,0 +1,50 @@
+{
+  "id": "CAP-0138",
+  "definicion": "Una skill es un procedimiento escrito que el agente carga cuando la tarea lo pide, como preparar una entrega o escribir pruebas. Vive en el proyecto, junto al código, así que todo el equipo trabaja de la misma manera y se puede revisar y mejorar.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué va en una skill y qué no",
+      "parrafos": [
+        "Las instrucciones generales se leen siempre. Una skill se lee solo cuando hace falta, y por eso puede ser más larga y entrar en detalles: los pasos en orden, qué ficheros usar, un ejemplo bueno y cuándo parar a preguntar.",
+        "El agente decide si la usa a partir de su descripción, que es lo único que ve antes de cargarla. Si dice «ayuda con las pruebas», no sabrá cuándo toca. Si dice «usar cada vez que se cree o modifique una prueba», sí."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La skill de presupuestos de un taller",
+      "parrafos": [
+        "Un taller mecánico pide a menudo que el agente prepare la plantilla de un presupuesto nuevo. Cada persona lo pedía a su manera y salían distintos. Lo recogen en una skill que empieza así:"
+      ],
+      "codigo": "---\nname: presupuesto\ndescription: ==Crear o cambiar una plantilla de\n  presupuesto. Usar cuando se añada un servicio\n  o cambien las tarifas.==\n---\nNo usar cuando: solo cambia un precio suelto.\nLee: tarifas.json y la última plantilla aprobada.\n1. Copia la plantilla más parecida.\n2. Separa piezas, mano de obra e impuestos.\n3. ESPERA: el encargado revisa los textos.",
+      "despues": [
+        "El tercer paso lo añadieron después de que saliera un presupuesto con una garantía que el taller no ofrecía. Ahora cualquiera del taller obtiene el mismo resultado, y la corrección les ha llegado a todos a la vez."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Convierte en skill lo que repites",
+      "texto": "Usa esta petición en las instrucciones permanentes. El agente te avisa cuando le has pedido lo mismo en varias sesiones y te enseña un borrador antes de crear nada.",
+      "pieza": "P-004"
+    },
+    {
+      "titulo": "Cuida las que ya tienes",
+      "texto": "Esta skill sirve para crear, revisar y medir las demás. Compara versiones y resuelve la misma tarea con la skill y sin ella, para saber si de verdad ayuda.",
+      "pieza": "S-mantener-skills"
+    },
+    {
+      "titulo": "Mira un ejemplo completo",
+      "texto": "La de planificar enseña cómo se escribe un procedimiento con condiciones, pasos y paradas. Úsala también para lo que dice: preparar el plan de un cambio cuando sus requisitos ya estén aprobados.",
+      "pieza": "S-planificar"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0148",
+    "CAP-0160",
+    "CAP-0137",
+    "CAP-0140"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2, 10 y 19 y apéndices A y C, páginas 32, 33, 236, 250, 348, 400, 416, 451 y 454."
+}

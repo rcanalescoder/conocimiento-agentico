@@ -1,0 +1,50 @@
+{
+  "id": "CAP-0043",
+  "definicion": "A verifiable contract says what a function needs in order to work and what it promises in return, written so that a tool can check it. It is kept for the few parts of the program where a mistake is very costly.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Conditions on the way in and on the way out",
+      "parrafos": [
+        "The conditions on the way in, or preconditions, are what is taken for granted: that the amount is positive, for example. Those on the way out, or postconditions, are what is guaranteed at the end: that the balance never falls below zero. If the former are met, the function answers for the latter.",
+        "The difficulty lies in making the contract say everything. A tool proves what you have written and does not warn you about what you forgot. The way to find out is to look for a wrong version of the program that meets the contract. If there is one, a condition is missing."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The maximum dose of an insulin pump",
+      "parrafos": [
+        "A team is working on the dose calculation for an insulin pump. The initial contract promises that the dose never goes over the maximum. The agent looks for a bad version that meets it and finds one straight away:"
+      ],
+      "codigo": "function dose(requested, maximum)\n  in:  requested ≥ 0, maximum > 0\n  out: result ≤ maximum\n\nWrong version that the contract accepts:\n  ==always returns 0==\n\nConditions that were missing:\n  if requested ≤ maximum, result = requested\n  if requested > maximum, result = maximum",
+      "despues": [
+        "Delivering nothing met the promise and would have been dangerous. With the two new conditions, the version that returns zero is rejected and the correct one passes. A person approves the contract, and from then on the agent doing the programming cannot modify it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Look for the wrong version that would pass",
+      "texto": "Use this skill on a critical function whose rule is already approved. It separates what is assumed from what is promised and tries the contract with bad versions, so as to add the conditions that are missing. Then it waits for you to review it.",
+      "pieza": "S-contratos-verificables"
+    },
+    {
+      "titulo": "Forbid weakening the conditions",
+      "texto": "This prompt sums up the idea and adds an important rule: if the code does not meet the contract, the code is corrected. Removing a condition to make it pass is like changing the mark on the exam.",
+      "pieza": "P-030"
+    },
+    {
+      "titulo": "Choose very few functions",
+      "texto": "Writing and maintaining these contracts takes time. They make sense for a money limit, a dose or a permission; for sorting a list, normal tests are enough."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0023",
+    "CAP-0272",
+    "CAP-0320",
+    "CAP-0026"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 4 and appendices A and C, pages 110, 112, 121, 368, 397 and 453 (Spanish edition).",
+  "huella": "99608aa6e4accae4"
+}

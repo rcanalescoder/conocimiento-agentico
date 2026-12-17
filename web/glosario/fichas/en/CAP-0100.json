@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0100",
+  "definicion": "The diff is the list of lines that a change adds and removes. Reading it before merging lets you see what has really been done, including the things the summary does not mention.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Where to start reading",
+      "parrafos": [
+        "Reading it from top to bottom is tiring, and the important part may be at the end. It helps to look first at the list of files. If the change was about discounts and one about permissions appears, you need to know why. Next come the tests, which say what is expected. The code comes last, once you have that in mind.",
+        "The lines that are removed deserve a slow read. A check that disappears gives no error. There are also parts that can be skimmed, such as files written by a generator, provided something checks that they match their source."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "One line fewer on a driving school's website",
+      "parrafos": [
+        "A driving school asks for the list of lessons to load faster. The agent's summary says that it has improved the query, and that is true. The diff takes up thirty lines, and among them is this one:"
+      ],
+      "codigo": "src/lessons.js\n\n  async function list(student, session) {\n==-   if (student.id !== session.id) throw noPermission();==\n    return query(`\n-     SELECT * FROM lessons\n+     SELECT date, time, instructor FROM lessons\n      WHERE student = ?`, student.id);",
+      "despues": [
+        "With the check removed, any student could see another's lessons by changing a number in the address. The tests passed, because none of them tried to do so. The reviewer puts the line back in its place and asks for that test."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Set generated code aside from what has to be read",
+      "texto": "If your project generates code, this prompt tells the agent not to edit it by hand. That way, in the review you can concentrate on the model or the generator, which is where things are decided, and let a check take care of the output.",
+      "pieza": "P-133"
+    },
+    {
+      "titulo": "Compare the list of files with the plan",
+      "texto": "It is the quickest read and the one that gives most surprises. Ask about every file you were not expecting."
+    },
+    {
+      "titulo": "Explain the change in your own words",
+      "texto": "If after reading it you cannot say what the program does differently, it has not been reviewed yet. Ask for it to be split up or explained to you."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0093",
+    "CAP-0250",
+    "CAP-0091",
+    "CAP-0094"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 7, 10 and 14 and appendix A, pages 179, 244, 301, 382 and 388 (Spanish edition).",
+  "huella": "8a365fed0868bef1"
+}

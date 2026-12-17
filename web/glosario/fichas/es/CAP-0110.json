@@ -1,0 +1,47 @@
+{
+  "id": "CAP-0110",
+  "definicion": "La huella de un fichero es un código que cambia si cambia cualquier parte de él. La procedencia cuenta quién lo construyó, con qué código y en qué proceso. Juntas permiten saber si lo que vas a instalar es lo que se comprobó.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Dos preguntas que se confunden",
+      "parrafos": [
+        "La huella responde a si este fichero es el mismo que aquel. Se calcula a partir de su contenido, y dos ficheros con la misma huella son iguales en la práctica. Lo que no dice es si el original era de fiar.",
+        "La procedencia responde a de dónde viene. Es un documento, normalmente firmado, que relaciona el paquete con el código del que salió y con la construcción que lo hizo. Hace falta la huella para saber de qué paquete se está hablando, y la procedencia para saber si conviene fiarse de él, siempre que la firma sea de quien dice ser."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El programa de los cajeros de un aparcamiento",
+      "parrafos": [
+        "Una empresa de aparcamientos va a instalar una versión nueva en sus cajeros. Antes de hacerlo compara el fichero que le ha llegado con lo que dice la construcción que pasó las pruebas, y no coincide:"
+      ],
+      "codigo": "cajero-3.2.0.zip\n  huella recibida:  sha256:9f2c…a71\n  huella publicada: ==sha256:41bd…0e8==\n\nProcedencia publicada\n  código: commit 7d1e9b4\n  construido por: integración continua, 14/09, 10:12\n  pruebas: 212 en verde\n\n==No es el mismo fichero. Instalación detenida.==",
+      "despues": [
+        "No había ningún ataque. Un técnico había vuelto a empaquetar el programa en su portátil para añadir un fichero de configuración. Aun así, esa versión no la había probado nadie, y se descartó."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Construye los paquetes en un solo sitio",
+      "texto": "Si salen siempre de la integración continua, la procedencia se puede generar sola y comparar después. Con un paquete hecho en un portátil es mucho más difícil demostrar de dónde viene."
+    },
+    {
+      "titulo": "Compara la huella antes de instalar",
+      "texto": "Es una orden y tarda segundos. Ponla en el guion de instalación para que no dependa de que alguien se acuerde."
+    },
+    {
+      "titulo": "Lee lo que instala tu agente",
+      "texto": "Las skills y los complementos también son paquetes. El catálogo propone dos piezas, «Revisar un paquete antes de instalarlo» y «auditar-agente», todavía pendientes de revisión."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0104",
+    "CAP-0216",
+    "CAP-0114",
+    "CAP-0140"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 6, páginas 158, 161 y 163."
+}

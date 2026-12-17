@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0013",
+  "definicion": "La trazabilidad permite seguir un requisito hacia atrás, hasta quién lo pidió y por qué, y hacia delante, hasta el código que lo cumple y la prueba que lo comprueba. Se consigue poniendo a cada cosa un identificador y citándolo en las demás.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Los dos tramos",
+      "parrafos": [
+        "Gotel y Finkelstein estudiaron este problema en 1994 con más de cien profesionales. Vieron que los equipos solían enlazar bien el requisito con el diseño y las pruebas, y que fallaban en el tramo anterior: casi nadie sabía decir de dónde había salido un requisito ni quién podía explicarlo.",
+        "Con un agente, los dos tramos se usan a diario. Cuando va a cambiar un fichero, necesita saber qué requisitos se apoyan en él. Cuando una prueba falla, tiene que encontrar la regla que protege. Y cuando la regla parece absurda, alguien tiene que poder preguntar a quien la pidió antes de quitarla."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El descuento raro de una ferretería",
+      "parrafos": [
+        "En la tienda en línea de una ferretería, el agente encuentra un descuento del 3 % que solo se aplica los martes y propone quitarlo porque parece un resto de pruebas. Antes de hacerlo sigue el identificador que hay en el código y llega hasta el origen:"
+      ],
+      "codigo": "src/precios.js      // ==FR-027==: descuento de los martes\nspecs/FR-027.md     Origen: petición PET-014,\n                    acuerdo con la asociación de fontaneros\ntests/FR-027.test   3 casos, en verde\nintenciones/PET-014 Lo pidió Compras el 03/02.\n                    Termina el 31/12.",
+      "despues": [
+        "El descuento responde a un acuerdo que sigue en vigor, así que se queda. La búsqueda ha descubierto además algo útil: termina a final de año, y nadie había escrito qué tenía que pasar ese día."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Deja enlazado cada fallo que corrijas",
+      "texto": "Usa esta petición cuando algo no funcione como dice su requisito. El agente escribe una prueba que lo reproduce, lo corrige y deja en ella una referencia al fallo, de manera que más tarde se sabe por qué existe esa prueba.",
+      "pieza": "P-072"
+    },
+    {
+      "titulo": "Corrige partiendo del requisito",
+      "texto": "Esta skill hace el recorrido entero cuando el fallo contradice un requisito: qué hace hoy, qué debería hacer y qué no debe cambiar. Se detiene hasta que confirmas las tres cosas. Si esa parte no tiene pruebas, antes hay que guardar lo que hace hoy.",
+      "pieza": "S-corregir-fallo"
+    },
+    {
+      "titulo": "Cita el identificador y no el título",
+      "texto": "Los títulos se corrigen y los ficheros se mueven. Un identificador como FR-027 se mantiene, y una búsqueda lo encuentra en el código, en las pruebas y en los commits."
+    },
+    {
+      "titulo": "Comprueba los enlaces con un programa",
+      "texto": "Una tabla de enlaces escrita a mano envejece en pocas semanas. Es preferible que una comprobación avise si un requisito no tiene prueba o si se cita uno que ya no existe."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0094",
+    "CAP-0060",
+    "CAP-0112",
+    "CAP-0188"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 3, 6, 8, 18 y 19 y apéndices A, B y C, páginas 57, 62, 64, 158, 190, 339, 343, 350, 373, 393, 404, 420, 421, 425, 455 y 488."
+}

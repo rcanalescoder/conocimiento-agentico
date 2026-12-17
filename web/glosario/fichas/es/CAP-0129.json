@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0129",
+  "definicion": "Un requisito de rendimiento es medible cuando dice cuánto trabajo hay, en qué equipo se mide, qué se mide y qué límite no se puede pasar. Con esos cuatro datos se puede escribir una prueba que falle cuando el programa se vuelve lento.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué hacen falta los cuatro",
+      "parrafos": [
+        "«Menos de dos segundos» parece preciso y no lo es. Con cien productos, cualquier programa lo cumple; con cien mil, quizá ninguno. El mismo programa es rápido en un ordenador nuevo y lento en el móvil de un cliente. Y la media puede ser buena mientras una de cada veinte personas espera diez segundos.",
+        "Los programas se vuelven lentos poco a poco. Ningún cambio parece culpable, porque cada uno añade unas milésimas. Una prueba con un límite señala el cambio que lo sobrepasa, y en ese momento todavía se puede corregir."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La búsqueda de una tienda de repuestos",
+      "parrafos": [
+        "Una tienda de repuestos de coche quiere que su búsqueda vaya rápida también los lunes, cuando llaman todos los talleres. El requisito queda así, y la prueba detiene un cambio a los pocos días:"
+      ],
+      "codigo": "FR-033 Búsqueda de repuestos\n  carga: 80.000 piezas, 50 búsquedas a la vez\n  equipo: servidor de pruebas, el mismo siempre\n  medida: tiempo de respuesta de cada búsqueda\n  límite: 800 milisegundos en 95 de cada 100\n\nCambio «mostrar piezas compatibles»\n  antes:   410 ms\n  después: ==1.950 ms==   No se integra.",
+      "despues": [
+        "El cambio hacía una consulta a la base de datos por cada pieza encontrada. Con las diez piezas de las pruebas normales no se notaba. Se juntan en una sola consulta y la búsqueda queda en 460."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe los cuatro datos y la prueba",
+      "texto": "Usa esta petición para cada requisito de rendimiento. El agente fija la carga, el equipo, la medida y el límite, añade la prueba y te avisa si el ordenador de la integración continua no sirve como referencia.",
+      "pieza": "P-077"
+    },
+    {
+      "titulo": "Mide antes de poner el límite",
+      "texto": "Si hoy tarda 400 milisegundos, un límite de 5 segundos no protege nada, y uno de 300 fallará mañana. Parte de lo que hay y de lo que el usuario nota."
+    },
+    {
+      "titulo": "Vigila pocas cosas",
+      "texto": "Dos o tres operaciones que la gente usa a diario valen más que medirlo todo. Estas pruebas tardan, y si son muchas acabarán apagadas."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0004",
+    "CAP-0044",
+    "CAP-0115",
+    "CAP-0304"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 3 y 8 y apéndices A y C, páginas 65, 185, 191, 374 y 478."
+}

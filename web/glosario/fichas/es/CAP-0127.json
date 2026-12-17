@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0127",
+  "definicion": "Un interruptor de emergencia permite suspender a mano una operación delicada sin apagar el resto del programa. Se decide con calma qué detiene, qué se le dice al usuario y quién puede usarlo, para no improvisar durante un problema.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué lo distingue de otras protecciones",
+      "parrafos": [
+        "Un cortacircuitos salta solo cuando un servicio falla. El interruptor lo acciona una persona, porque ha visto algo que un programa no reconoce: un fraude en marcha, un precio mal puesto, una noticia. Conviene que no compartan configuración, para que uno no apague lo que encendió el otro.",
+        "El alcance es la decisión más importante. Si lo único que se puede hacer es apagar toda la aplicación, nadie se atreverá a usarlo hasta que sea tarde. Si detiene justo lo que hace falta, se usa a tiempo."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Los vales falsos de un supermercado",
+      "parrafos": [
+        "Un supermercado descubre un sábado que alguien ha difundido un vale de 50 euros que se puede usar sin límite. El interruptor de los vales estaba previsto desde hacía meses, y esto es lo que ocurre al activarlo:"
+      ],
+      "codigo": "INTERRUPTOR vales-descuento: ==ACTIVADO==\n  quién: Javier Ortiz, guardia del sábado\n  motivo: vale BIENVENIDA50 repetido\n  hora: 16:42\n\nSuspendido   aplicar cualquier vale\nFunciona     comprar, pagar, devolver\nEl cliente ve «Los vales no están disponibles\n  ahora. Tu vale se conserva.»\n\nLo desactiva: ==el mismo cargo, con su motivo==",
+      "despues": [
+        "La tienda sigue vendiendo toda la tarde. El lunes se corrige el fallo y se vuelven a activar los vales. El registro cuenta cuánto duró y quién lo decidió, y nadie tiene que reconstruirlo de memoria."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Prepara uno para cada operación crítica",
+      "texto": "Usa esta petición cuando tengas hecha la lista de operaciones que no se pueden permitir un problema. El agente propone, para cada una, qué suspende, qué responde y quién lo autoriza, en un documento aparte que tú revisas antes de construir nada.",
+      "pieza": "P-012"
+    },
+    {
+      "titulo": "Prueba el interruptor sin emergencia",
+      "texto": "Actívalo un martes por la mañana en el entorno de pruebas. Comprobarás que funciona y que quien está de guardia sabe dónde está."
+    },
+    {
+      "titulo": "Pon un límite de tiempo",
+      "texto": "Decide cuánto puede estar activado sin que alguien lo revise. Una suspensión olvidada también es una avería."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0117",
+    "CAP-0017",
+    "CAP-0088",
+    "CAP-0105"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 4 y apéndice A, páginas 102, 103 y 365."
+}

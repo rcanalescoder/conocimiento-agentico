@@ -1,0 +1,81 @@
+{
+  "id": "CAP-0004",
+  "definicion": "A quality requirement says how well the program has to do its job: how long it takes, who can see the data, whether it can be used without a mouse or what happens when something fails. They are often forgotten because the person asking for a feature talks about what it will do and takes the rest for granted.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Where the list comes from",
+      "parrafos": [
+        "To avoid relying on memory, you use a ready-made list. The ISO/IEC 25010 standard divides the quality of a program into nine characteristics, among them efficiency, reliability, security, ease of use and ease of maintenance. With that list in front of you, you go over each feature and decide what matters in it.",
+        "Not all of them are always needed. A tool used by three people in an office may not need to handle a thousand visits at once. What helps is to write down that it does not apply, because that separates what was ruled out on purpose from what nobody thought about."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Handing in work at a secondary school",
+      "parrafos": [
+        "A secondary school wants students to upload their work from home. The feature is described in one sentence, but going over the list brings out four requirements that nobody had mentioned. The first is that it has to accept 300 submissions in the last half hour, and it avoids a serious problem on the night of the deadline."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "What had not been asked for",
+      "columnas": [
+        "Characteristic",
+        "Requirement",
+        "Decision"
+      ],
+      "filas": [
+        [
+          "Efficiency",
+          "Accepts 300 submissions in the last half hour before the deadline",
+          "Checked with a load test"
+        ],
+        [
+          "Reliability",
+          "If the connection drops, the student sees that the work has not arrived",
+          "Checked by cutting the upload halfway"
+        ],
+        [
+          "Security",
+          "Each student sees only their own work",
+          "Checked with two accounts"
+        ],
+        [
+          "Accessibility",
+          "Work can be handed in using only the keyboard",
+          "Checked by going through the page with the tab key"
+        ],
+        [
+          "Compatibility with earlier versions",
+          "Does not apply: this is the first version",
+          "Written down"
+        ]
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Go over quality in every feature",
+      "texto": "Use this prompt when you are writing the requirements for something new. The agent goes through the list of characteristics and marks the ones that do not apply. It gives you a proposal: the figures, and what you choose to do without, are up to you.",
+      "pieza": "P-026"
+    },
+    {
+      "titulo": "Give every quality requirement a measure",
+      "texto": "“Secure” or “accessible” cannot be checked as they stand. Write what is measured, where and with what limit, just as you would with any other requirement."
+    },
+    {
+      "titulo": "Start with the ones that would cost most to add later",
+      "texto": "Permissions and the handling of personal data shape the whole program, and changing them once the application is in use is expensive. Response time can usually be improved later."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0003",
+    "CAP-0044",
+    "CAP-0106",
+    "CAP-0129"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 3, 4, 5, 9 and 20 and appendices A and B, pages 64, 65, 120, 134, 197, 353, 368, 422 and 440 (Spanish edition).",
+  "huella": "549f475249c0d8ef"
+}

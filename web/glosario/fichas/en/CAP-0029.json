@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0029",
+  "definicion": "This means writing the test before the program and checking that it fails for the expected reason. The code is then written until it passes. That first failure shows that the test is able to detect what is missing.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What seeing the failure gives you",
+      "parrafos": [
+        "A test written after the code may pass because the code is right or because the test checks nothing, and from outside the two look the same. If you have seen it fail first for the right reason, you know that it tells one case from the other.",
+        "With an agent there is one more risk. If it writes the program first, the test tends to repeat what the program does, mistakes included. Birgitta Böckeler observed in 2026 that some agents asked to work this way skipped the failure or faked it. That is why you have to ask them to show it."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A café's tips",
+      "parrafos": [
+        "A café wants the application to share out the day's tips among those who have worked, rounding to cents. The agent writes the test with the agreed result, runs it against the existing program and shows the output before going on:"
+      ],
+      "codigo": "FR-009: €10.00 among 3 people\n  expected: €3.34, €3.33, €3.33\n  obtained: ==€3.33, €3.33, €3.33==\n\n✗ Fails: 1 cent is lost.",
+      "despues": [
+        "The failure is the expected one, so the test is useful. If it had failed because a file was missing, it would show nothing about the sharing out. With the test approved, the agent corrects the calculation, and the cent left over goes to the first person on the list."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask to be shown the failure before the fix",
+      "texto": "Use this prompt for any change with an agreed expected result. The agent writes the test, runs it against the earlier code and shows it to you for approval. From that moment it must not change the test unless you tell it to.",
+      "pieza": "P-035"
+    },
+    {
+      "titulo": "Take the expected result from the requirement",
+      "texto": "If the agent obtains it by running the program, the test only confirms what it already does. When the requirement does not say, the agent has to ask."
+    },
+    {
+      "titulo": "Keep the output of both runs",
+      "texto": "The history shows that the test was saved first, but not that it failed. Keep the red result and the green result next to the change."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0078",
+    "CAP-0030",
+    "CAP-0079",
+    "CAP-0034"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 3 and 4 and appendices A and B, pages 79, 83, 84, 114, 122, 369 and 426 (Spanish edition).",
+  "huella": "56a185b7021d8130"
+}

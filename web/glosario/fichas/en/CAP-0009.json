@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0009",
+  "definicion": "Open decisions are the things about a feature that nobody has decided yet. They are listed before building so that a person can settle them, because if they reach the code unsettled, the agent will settle them as it writes it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Where they hide",
+      "parrafos": [
+        "An open decision rarely looks like a doubt. It is usually in a sentence that everyone takes as clear and that gets complicated when it meets a rule that already existed. You find them by looking in three places: the limits, what can happen at the same time and what happens when something fails.",
+        "They also have to be separated from technical decisions. Which library is used can wait for the plan. Whether a rejected payment cancels the order or leaves it on hold is a business decision, and it has to be in the specification."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A music school's waiting lists",
+      "parrafos": [
+        "A music school asks that, if a class is full, students can join a waiting list. On combining this with what the program already does, the agent finds three decisions that nobody has made and leaves them marked in the specification:"
+      ],
+      "codigo": "FR-018: If a class is full, the student can join\n  the waiting list.\n\n==[NEEDS CLARIFICATION]== How long a student who has\n  been notified has to accept the place.\n==[NEEDS CLARIFICATION]== Whether a student who owes a\n  fee can get in from the list.\n==[NEEDS CLARIFICATION]== Whether siblings of students\n  have priority, as they do at enrolment.",
+      "despues": [
+        "The head of the school settles the first two: 48 hours, and no, not until they pay. The third has to be discussed with others, so it stays marked. The agent builds what has already been decided and leaves that point undone, because it knows that it must not invent it."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Mark the doubt in the requirement itself",
+      "texto": "Write [NEEDS CLARIFICATION] and the specific question in the place where the answer is missing. Anyone reading the specification can see what is agreed and what is not. The catalogue proposes a prompt that has the agent do this, “Specifying without deciding the technology”, which is still awaiting review."
+    },
+    {
+      "titulo": "Give each doubt an owner",
+      "texto": "“Pending” does not say who has to be asked. With a name beside it, the doubt reaches somebody who can settle it."
+    },
+    {
+      "titulo": "Do not let one doubt stop everything else",
+      "texto": "Separate the work that depends on the answer from the work that does not. The second can move forward while you wait."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0002",
+    "CAP-0006",
+    "CAP-0012",
+    "CAP-0084"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 3, 11 and 18 and appendix B, pages 56, 63, 251, 339, 424 and 437 (Spanish edition).",
+  "huella": "f9fd643592a19c9c"
+}

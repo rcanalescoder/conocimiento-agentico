@@ -1,0 +1,82 @@
+{
+  "id": "CAP-0133",
+  "definicion": "Cambiar de modelo es pasar a trabajar con otro, ya sea porque el actual sube de precio, se retira, se cae o porque hay uno que hace mejor una tarea. Para que no sea un susto, el trabajo se guarda en el proyecto y el cambio se ensaya antes.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué se queda y qué se pierde",
+      "parrafos": [
+        "Se queda lo que está escrito en el repositorio: requisitos, pruebas, decisiones e instrucciones. Se pierde lo que dependía de un modelo concreto, como una conversación larga, una petición ajustada a su manera de responder o una costumbre que nadie apuntó.",
+        "Dos modelos pueden resolver la misma tarea y comportarse de forma distinta. Uno pregunta más, otro toca más ficheros, otro se salta una instrucción larga. Las clasificaciones publicadas orientan, pero solo una tarea tuya dice cómo va en tu proyecto."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El ensayo de una inmobiliaria",
+      "parrafos": [
+        "Una inmobiliaria quiere saber si podría seguir trabajando con otro modelo si el suyo dejara de estar disponible. Elige un cambio ya terminado, vuelve al punto de partida y lo encarga dos veces a cada modelo con las mismas pruebas. El alternativo lo resuelve en uno de los dos intentos, tarda casi el doble y necesita que le recuerden las reglas."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "El mismo encargo con dos modelos",
+      "columnas": [
+        "",
+        "Modelo habitual",
+        "Modelo alternativo"
+      ],
+      "filas": [
+        [
+          "Pruebas superadas",
+          "24 y 24 de 24",
+          "24 y 21 de 24"
+        ],
+        [
+          "Tiempo",
+          "11 y 13 minutos",
+          "19 y 26 minutos"
+        ],
+        [
+          "Ficheros no previstos",
+          "0 y 0",
+          "2 y 0"
+        ],
+        [
+          "Ayuda necesaria",
+          "Ninguna",
+          "Recordarle dos veces las reglas"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué decidieron",
+      "parrafos": [
+        "El alternativo sirve para una emergencia, con más revisión. El ensayo descubrió además un problema propio: la orden para pasar las pruebas no estaba escrita en ninguna parte. El modelo habitual la conocía de otras sesiones, y el nuevo tuvo que adivinarla."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ensaya con un cambio que ya terminaste",
+      "texto": "Usa esta petición antes de necesitarlo. El agente monta el entorno solo con lo que hay en el repositorio, repite el encargo en los dos modelos y anota tiempos, diferencias y ayuda. Tú eliges el modelo alternativo.",
+      "pieza": "P-099"
+    },
+    {
+      "titulo": "Escribe lo que el modelo sabe de memoria",
+      "texto": "Órdenes, rutas y costumbres. Cada cosa que tengas que explicarle al modelo nuevo es algo que faltaba en el proyecto."
+    },
+    {
+      "titulo": "Cambia también cuando convenga",
+      "texto": "No hace falta una emergencia. Una tarea sencilla puede ir a un modelo más barato, y una difícil, a otro más capaz."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0258",
+    "CAP-0157",
+    "CAP-0200",
+    "CAP-0201"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 15, página 304."
+}

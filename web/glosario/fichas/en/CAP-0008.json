@@ -1,0 +1,88 @@
+{
+  "id": "CAP-0008",
+  "definicion": "Actors are the people and programs that deal with the system: those who use it every day, those who administer it, those who handle complaints and the other systems it exchanges data with. Listing them before writing the requirements stops you forgetting what the less visible ones need.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The ones who get left out",
+      "parrafos": [
+        "Almost all stories are written with the main user in mind, because that is who appears in the request. The others are discovered late, when the program is already running and somebody in customer support cannot find a way to see why an amount was charged.",
+        "An agent will not miss them either if nobody mentions them. It builds what the request says, and if the request talks about the buyer, it will make the buyer's screens. That is why it helps to go over the same list every time: administration, support, operations, auditing, first-time visitors and external systems."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A city's hire bikes",
+      "parrafos": [
+        "A city council asks for an application for hiring bikes, and all the stories talk about the person who hires them. Before building, the team goes over the actors and notes what each one would need. The list brings out three stories that were missing, among them the one for whoever does the repairs, who needs to mark a bike as broken so that nobody hires it."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Who deals with bike hire",
+      "columnas": [
+        "Actor",
+        "What they need",
+        "Had a story"
+      ],
+      "filas": [
+        [
+          "Person hiring",
+          "To find a bike and pay for the ride",
+          "Yes"
+        ],
+        [
+          "Person repairing",
+          "To mark a broken bike so that nobody hires it",
+          "No"
+        ],
+        [
+          "Customer service",
+          "To see a ride and refund a wrong charge",
+          "No"
+        ],
+        [
+          "First-time visitor",
+          "To know the price before registering",
+          "No"
+        ],
+        [
+          "The bank",
+          "To receive each charge with a number that is never repeated",
+          "Yes, within payment"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What is done with the list",
+      "parrafos": [
+        "Every actor without a story becomes a decision. The team adds the one for breakdowns, because without it broken bikes would be hired out, and the one for charges. The one about the price is left for the second version, and it is written down that it has been postponed."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "List the actors before specifying",
+      "texto": "Use this prompt when starting a feature or when going over the list of stories. The agent proposes who deals with the system and checks whether each one has a story. Review the list with someone who knows the daily work, because the agent sees only what is written.",
+      "pieza": "P-022"
+    },
+    {
+      "titulo": "Include the other programs",
+      "texto": "A bank, a mail service or the accounting application also make demands, and they usually do so with a format and deadlines that you cannot negotiate."
+    },
+    {
+      "titulo": "Note who you have decided not to serve",
+      "texto": "Postponing an actor is reasonable. If you leave it in writing, nobody will later think it was an oversight."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0001",
+    "CAP-0094",
+    "CAP-0027",
+    "CAP-0004"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 3, 4, 9 and 13 and appendix A, pages 72, 120, 197, 284 and 367 (Spanish edition).",
+  "huella": "62b5caf9d32a564a"
+}

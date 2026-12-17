@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0203",
+  "definicion": "The commands the agent runs can return thousands of lines, and all of them take up space in the conversation. Trimming them means keeping what is needed to decide and saving the rest in a file, in case it is needed later.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why it matters so much",
+      "parrafos": [
+        "An output is not paid for once. It stays in the conversation, and the model processes it again at each later step. Three thousand lines of passing tests first thing in the morning go on costing money in the afternoon, and they also hide the line that did matter.",
+        "Trimming badly has its dangers too. If you look only at the last twenty lines, the first error may be left out, and that is usually the one that explains the others. You have to choose what you are looking for, and say that the output has been trimmed, so that nobody takes the piece for the whole."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A school bus company's tests",
+      "parrafos": [
+        "A school bus company has 1,200 tests. When it runs them, the agent saves the full output in a file and brings only this into the conversation:"
+      ],
+      "codigo": "1,200 tests: 1,198 pass, ==2 fail==\nfull output: throwaway/tests-0412.log (3,140 lines)\n\n✗ FR-014 route 7 picks up 52 pupils\n  expected: 2 buses   obtained: 1\n  src/routes.js:88\n✗ FR-015 sharing out route 7\n  fails because the second bus is missing",
+      "despues": [
+        "Nine lines are enough to understand that there is a single problem and where it is. The 1,198 that pass are summed up in a number. If anything else were needed, the file is there and can be searched."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask only for the failures and their explanation",
+      "texto": "Use this prompt in the project instructions. Besides trimming, the agent tells you when the conversation is dragging along outputs that are no longer useful, so that you can compact it or start another session.",
+      "pieza": "P-090"
+    },
+    {
+      "titulo": "Prepare a script that summarises",
+      "texto": "If the test command already returns the summary, it does not depend on the agent remembering to trim."
+    },
+    {
+      "titulo": "Always say how much has been left out",
+      "texto": "“2 out of 1,200” is informative. “There are two failures” leaves you wondering whether all of them were looked at."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0134",
+    "CAP-0198",
+    "CAP-0202",
+    "CAP-0177"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 4 and 10 and appendix A, pages 120, 232, 235 and 378 (Spanish edition).",
+  "huella": "4cee65902c039223"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "CAP-0020",
+  "definicion": "The domain model describes the concepts of the business, what data each one has, how they are related and which rules cannot be broken. It is agreed before the code is written, because afterwards the code is organised around it.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What questions it answers",
+      "parrafos": [
+        "The first is what is recognised by its identity and what only by its value. A patient is still the same one even if their phone number changes, so it is an entity. A 5-millilitre dose can be replaced by another identical one, so it is a value object.",
+        "The second is which things have to change at the same time so that the data does not contradict itself. That group is called an aggregate, and it has a rule to protect. If the model does not say so, the agent will save each thing separately, and sooner or later one will be saved without the other."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The tables at a banquet",
+      "parrafos": [
+        "A wedding venue wants an application for seating guests. Before programming, the agent proposes the model using the words in the project's vocabulary, and the manager corrects it by reading a page of text, without seeing any code:"
+      ],
+      "codigo": "Guest (entity): identified by their number.\n  Name and menu can change.\nMenu (value object): type and allergies.\nTable (aggregate): number, seats and its guests.\n  ==Rule it protects: there are never more guests\n  than seats.==\n\nQuestion: does a child in a high chair take up a seat?",
+      "despues": [
+        "The manager replies that a high chair does not take up a seat, but that no more than two fit at each table. With that fact, the rule protecting the table changes. Discovering it on a page costs one sentence; with the screens built, it would have cost several days."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the model before the code",
+      "texto": "Use this prompt when a feature brings new concepts. The agent proposes entities, values and rules, leaves the doubts in writing and does not program until you review. If you already have a project vocabulary, it will start from that.",
+      "pieza": "P-010"
+    },
+    {
+      "titulo": "Separate the model from what is programmed on its own",
+      "texto": "This skill is for projects with a code generator, when the change adds or modifies entities. It separates what fits in the model from what has to be written and tested on its own.",
+      "pieza": "S-modelo-dominio"
+    },
+    {
+      "titulo": "Start with what the feature needs",
+      "texto": "A model that tries to represent the entire business takes weeks and gets wrong what nobody has needed yet. Add concepts when a requirement uses them."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0007",
+    "CAP-0285",
+    "CAP-0294",
+    "CAP-0277"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 3, 4 and 5 and appendices A and C, pages 73, 75, 104, 116, 132, 362, 398 and 454 (Spanish edition).",
+  "huella": "9a5a4559bc8e5740"
+}

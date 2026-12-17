@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0034",
+  "definicion": "The assertion is the line of a test that compares what came out with what should have come out. Without it, the test runs the program and ends up green even if the result is nonsense.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Tests that check nothing",
+      "parrafos": [
+        "A test without an assertion fails only if the program breaks completely. There is a variant that is harder to see, the one that compares a value with itself or with something calculated by the program. It always passes, and in the report it counts as one more test.",
+        "Agents write them fairly often, especially when they are asked to reach a coverage percentage. Coverage measures which lines have been run, and a test without an assertion runs them just the same. You can have 90% and be checking almost nothing."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Three tests of the same discount",
+      "parrafos": [
+        "On a theatre's website, people under 25 pay half price. The agent delivers three tests and all three come out green. Reading them shows that only the last would detect that the discount has stopped working:"
+      ],
+      "codigo": "// 1. Checks nothing\nprice(30, 20);\n\n// 2. Compares the program with itself\nequal(price(30, 20), price(30, 20));\n\n// 3. Compares with the value in requirement FR-011\nequal(price(30, 20), ==15==);",
+      "despues": [
+        "The 15 in the third one comes from the requirement: half of €30 for somebody aged 20. To confirm it, the team removes the discount on purpose. The first two stay green and the third fails."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Reject tests that do not compare",
+      "texto": "Put this prompt in the project's permanent instructions. The agent stops writing tests with no check and points out any it finds. It also asks the agent to look first at whether the comparison is in a helper function, so as not to accuse a correct test.",
+      "pieza": "P-065"
+    },
+    {
+      "titulo": "Check where the expected value comes from",
+      "texto": "It has to come from the requirement or from an agreed case. If it comes from running the program, the test repeats what the program already does."
+    },
+    {
+      "titulo": "Break the program and see what happens",
+      "texto": "It is the quickest way to find out whether a test is any use. Remove the rule for a moment: if everything stays green, no test is watching it."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0062",
+    "CAP-0028",
+    "CAP-0030",
+    "CAP-0071"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 4 and 9 and appendix A, pages 81, 207, 213 and 377 (Spanish edition).",
+  "huella": "b970983e18f3730a"
+}

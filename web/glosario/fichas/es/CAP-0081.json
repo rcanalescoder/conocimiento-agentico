@@ -1,0 +1,82 @@
+{
+  "id": "CAP-0081",
+  "definicion": "Cada regla importante del proyecto tiene algo que avisa cuando se incumple: una prueba, un analizador del código o una persona que la revisa. Si nadie la vigila, es un buen deseo, y conviene saberlo.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué una instrucción no basta",
+      "parrafos": [
+        "Lo que escribes en las instrucciones orienta al agente, pero no lo obliga. Casi siempre lo cumple y, en una sesión larga o con muchas normas, alguna se le escapa. Nadie se da cuenta, porque un incumplimiento no hace ruido.",
+        "Un vigilante convierte el incumplimiento en algo visible. Para decidir cuál hace falta ayuda una lista con tres datos por regla: de qué requisito sale, qué la comprueba y qué valor espera. Las casillas vacías son el trabajo pendiente."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Las reglas de una residencia de mayores",
+      "parrafos": [
+        "Una residencia tiene una aplicación para repartir la medicación. Después de un susto, el equipo hace la lista de las reglas que tienen que sobrevivir a cualquier cambio. Dos de ellas no las vigilaba nadie, entre ellas que un cambio de dosis lo firme un médico."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Reglas que tienen que resistir",
+      "columnas": [
+        "Regla",
+        "Qué la vigila",
+        "Valor que espera"
+      ],
+      "filas": [
+        [
+          "No se da la misma medicina dos veces en 4 horas",
+          "Prueba FR-003",
+          "Rechazo a las 3 h 59 min"
+        ],
+        [
+          "Cada toma lleva el nombre de quien la dio",
+          "Prueba FR-005",
+          "Error si falta el nombre"
+        ],
+        [
+          "Un cambio de dosis lo firma un médico",
+          "Nada",
+          "Pendiente"
+        ],
+        [
+          "Las alergias aparecen en rojo",
+          "Nada: se decide que lo mire una persona",
+          "Revisión antes de publicar"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué hicieron con los huecos",
+      "parrafos": [
+        "Para la firma del médico escribieron una prueba ese mismo día. El color de las alergias se quedó a cargo de una enfermera que revisa cada versión, y en la lista figura su nombre. Las dos soluciones valen. La que no valía era suponer que alguien se ocupaba."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Haz la lista de lo que no se puede romper",
+      "texto": "Usa esta petición cuando ya tengas reglas aprobadas y quieras saber cuáles están protegidas. El agente dice de dónde sale cada una, qué prueba la vigila y qué valor espera. También señala las que no tienen prueba, sin inventar reglas para rellenar.",
+      "pieza": "P-069"
+    },
+    {
+      "titulo": "Elige el vigilante más barato que funcione",
+      "texto": "Un analizador sirve para lo que se ve en el texto del código. Una prueba, para lo que se ve al ejecutarlo. Una persona, para lo que exige criterio."
+    },
+    {
+      "titulo": "Comprueba que el vigilante se despierta",
+      "texto": "Incumple la regla a propósito y mira si avisa. Un control que nunca ha fallado puede estar apagado."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0028",
+    "CAP-0164",
+    "CAP-0137",
+    "CAP-0116"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 2 y apéndices B y C, páginas 40, 432 y 482."
+}

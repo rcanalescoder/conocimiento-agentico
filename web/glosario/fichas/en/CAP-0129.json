@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0129",
+  "definicion": "A performance requirement is measurable when it says how much work there is, what machine it is measured on, what is measured and what limit cannot be exceeded. With those four facts you can write a test that fails when the program becomes slow.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why all four are needed",
+      "parrafos": [
+        "“Less than two seconds” seems precise and is not. With a hundred products, any program manages it; with a hundred thousand, perhaps none does. The same program is fast on a new computer and slow on a customer's phone. And the average may be good while one person in twenty waits ten seconds.",
+        "Programs become slow little by little. No change seems to blame, because each one adds a few milliseconds. A test with a limit points to the change that goes over it, and at that moment it can still be corrected."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A spare parts shop's search",
+      "parrafos": [
+        "A car spare parts shop wants its search to be fast on Mondays too, when all the garages ring. The requirement ends up like this, and a few days later the test stops a change:"
+      ],
+      "codigo": "FR-033 Spare parts search\n  load: 80,000 parts, 50 searches at once\n  machine: test server, always the same one\n  measure: response time of each search\n  limit: 800 milliseconds in 95 out of every 100\n\nChange “show compatible parts”\n  before: 410 ms\n  after:  ==1,950 ms==   Not merged.",
+      "despues": [
+        "The change made one database query for each part found. With the ten parts in the normal tests it went unnoticed. They are combined into a single query and the search settles at 460."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write the four facts and the test",
+      "texto": "Use this prompt for each performance requirement. The agent sets the load, the machine, the measure and the limit, adds the test and warns you if the continuous integration computer is no good as a reference.",
+      "pieza": "P-077"
+    },
+    {
+      "titulo": "Measure before setting the limit",
+      "texto": "If it takes 400 milliseconds today, a limit of 5 seconds protects nothing, and one of 300 will fail tomorrow. Start from what there is and from what the user notices."
+    },
+    {
+      "titulo": "Watch a few things",
+      "texto": "Two or three operations that people use every day are worth more than measuring everything. These tests take time, and if there are many they will end up switched off."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0004",
+    "CAP-0044",
+    "CAP-0115",
+    "CAP-0304"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 3 and 8 and appendices A and C, pages 65, 185, 191, 374 and 478 (Spanish edition).",
+  "huella": "460ca0b6a849f11b"
+}

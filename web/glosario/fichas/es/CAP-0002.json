@@ -1,0 +1,45 @@
+{
+  "id": "CAP-0002",
+  "definicion": "Antes de construir, el agente lee la petición, busca lo que nadie ha decidido todavía y lo pregunta. Así las decisiones las toma una persona, y las respuestas quedan escritas junto al requisito al que afectan.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Lo que pasa cuando no pregunta",
+      "parrafos": [
+        "Casi ninguna petición llega completa. Quien la escribe da por sabidas cosas que no ha contado, y el agente, que necesita escribir un código concreto, rellena esos huecos con lo que le parece más probable. El resultado funciona y se ve bien, así que la decisión pasa inadvertida hasta que alguien tropieza con ella.",
+        "Preguntar tiene un límite razonable. Si la especificación ya responde, el agente debe seguir sin interrumpir; si la petición admite dos lecturas que llevan a programas distintos, tiene que parar. Edwards y Schuster comprobaron en 2026 que un agente con el enunciado incompleto y permiso para preguntar resolvía casi las mismas tareas que otro con el enunciado entero: un 69,4 % frente a un 70,8 %."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Los recordatorios de una clínica dental",
+      "parrafos": [
+        "Una clínica pide que la aplicación mande un recordatorio el día antes de cada cita. El agente lee la petición y encuentra tres cosas sin decidir: a qué hora se manda, qué pasa con las citas del lunes si la clínica cierra el domingo y qué recibe quien pidió la cita esa misma mañana. Pregunta las tres antes de escribir código.",
+        "La clínica contesta que a las diez de la mañana, que los domingos también se envía y que quien reserva para el mismo día no recibe nada. Las tres respuestas se añaden al requisito de los recordatorios, y cada una da después un caso que comprobar. Sin las preguntas, el agente habría elegido por su cuenta, y la clínica se habría enterado por la queja de un paciente."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide las preguntas antes que el plan",
+      "texto": "Usa esta skill cuando llegue una funcionalidad nueva o cuando un requisito lleve la marca [NECESITA ACLARACIÓN]. El agente reúne lo que falta por decidir, explica qué haría el código en cada caso y pregunta de una en una. Si la regla ya está aprobada y lo que quieres es cambiarla, corresponde otra skill.",
+      "pieza": "S-aclarar"
+    },
+    {
+      "titulo": "Escribe la respuesta junto al requisito",
+      "texto": "Una respuesta que se queda en la conversación se pierde al abrir otra sesión. Pide que cada una se apunte en el requisito afectado, con tu decisión y la fecha."
+    },
+    {
+      "titulo": "Responde «todavía no lo sé» cuando sea verdad",
+      "texto": "Una duda abierta y escrita es más útil que una respuesta improvisada. El agente puede seguir con lo que no depende de ella y tú tienes tiempo de consultarlo."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0009",
+    "CAP-0006",
+    "CAP-0011",
+    "CAP-0003"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2, 4, 9, 10 y 11 y apéndices A y C, páginas 39, 93, 94, 196, 245, 255, 259, 389 y 452."
+}

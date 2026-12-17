@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0057",
+  "definicion": "La guía de pruebas es un documento corto del proyecto que dice cómo se escriben las pruebas: qué comprueba cada una, de dónde sale el valor esperado, qué se puede sustituir y cómo se llaman. El agente la lee cada vez que toca una.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué hace un agente sin guía",
+      "parrafos": [
+        "Escribe las pruebas como las ha visto más veces. Eso incluye costumbres buenas y malas: comprobar cinco cosas en una, sustituir medio programa por imitaciones o copiar el resultado que da el propio código. Cada sesión puede elegir un estilo distinto, y al cabo de unas semanas el proyecto tiene cuatro.",
+        "Una página basta. Lo que funciona es que cada norma diga qué hacer en un caso concreto y que haya un ejemplo bueno y uno malo. «Escribe pruebas de calidad» no orienta a nadie."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La guía de una aplicación de conciertos",
+      "parrafos": [
+        "Una aplicación que vende entradas para conciertos tenía pruebas que fallaban unos días sí y otros no, porque usaban la hora real. El equipo escribe su guía después de encontrar ese fallo, y la primera norma sale de él:"
+      ],
+      "codigo": "# Guía de pruebas\n\n1. ==La hora se fija en la prueba.== Nunca la del ordenador.\n2. Una prueba comprueba una sola cosa.\n3. El valor esperado sale de cases/, no del código.\n4. Se sustituyen por dobles: hora, azar, red, pagos.\n   El cálculo del precio, nunca.\n5. El nombre lleva el requisito:\n   «FR-007 no vende la entrada 501 de una sala de 500».",
+      "despues": [
+        "La quinta norma ahorra tiempo cuando algo falla. El nombre de la prueba ya dice qué ha dejado de cumplirse y dónde leer la regla, sin abrir el código."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Escribe las pruebas con la skill",
+      "texto": "Usa esta skill cada vez que el agente cree o modifique pruebas. Sigue la guía del proyecto, toma los resultados de los casos aprobados y escribe la prueba antes que el código. Si el caso no tiene un resultado aprobado, lo pregunta.",
+      "pieza": "S-escribir-pruebas"
+    },
+    {
+      "titulo": "Empieza con tres reglas si no tienes guía",
+      "texto": "Esta petición resume lo mínimo: una cosa por prueba, comprobada por lo que se ve, y con el resultado sacado de la especificación.",
+      "pieza": "P-007"
+    },
+    {
+      "titulo": "Añade una norma cuando algo falle",
+      "texto": "Las mejores salen de un problema que ya habéis tenido. Escribe la norma con el caso que la provocó, y se entenderá por qué está."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0071",
+    "CAP-0048",
+    "CAP-0036",
+    "CAP-0030"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 4 y apéndices A y C, páginas 88, 89, 117, 122, 363, 402 y 454."
+}

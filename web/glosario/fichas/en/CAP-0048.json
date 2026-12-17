@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0048",
+  "definicion": "A test double takes the place of something the program uses and that should not be real in a test, such as the clock, email or a payment. It lets you check a rule without waiting, without spending money and without depending on others.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What is replaced and what is not",
+      "parrafos": [
+        "You replace what you do not control: the time, chance, the network, the disk and other companies' services. The rule you want to check has to be the real one. An agent that also replaces the calculation ends up checking that its imitation returns what the agent itself told it to return.",
+        "There are several kinds. Some doubles only give a prepared answer, like a clock stopped at twelve. Others record what they are asked to do, and tell you whether an email was sent and with what text. The first are usually called *stubs* and the second *mocks*."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A magazine's renewal reminder",
+      "parrafos": [
+        "A magazine notifies its subscribers fifteen days before their subscription ends. Checking this with the real clock and real email would mean waiting, and would send messages to real people. The test replaces only those two things and uses the genuine rule:"
+      ],
+      "codigo": "clock = fakeClock('2026-03-10')\nmail  = fakeMail()   // records what is sent\n\nsubscription ends on 25/03/2026\nrun ==todaysReminders==(clock, mail)  // real code\n\nexpected: 1 email, to ana@example.com\n\nclock = fakeClock('2026-03-11')\nexpected: no email",
+      "despues": [
+        "The test takes milliseconds and always gives the same result. What remains is to know whether the real mail service accepts those messages, and that is checked separately, with a real message sent to one of the team's addresses."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Write the list of what may be replaced",
+      "texto": "Put it in the project's testing guide: time, chance, network, disk and outside services. The catalogue proposes a prompt, “Test doubles”, which asks the agent to keep to that list; it is awaiting review."
+    },
+    {
+      "titulo": "Leave at least one test with the real thing",
+      "texto": "A double answers the way you believed the service answered. If the service changes, all the tests with doubles will stay green."
+    },
+    {
+      "titulo": "Be wary of a test with five doubles",
+      "texto": "It usually means that the rule is too mixed up with what surrounds it. Separating it makes the test shorter and the program easier to change."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0057",
+    "CAP-0265",
+    "CAP-0017",
+    "CAP-0040"
+  ],
+  "fuentes": [],
+  "libro": "Chapters 4 and 9 and appendix A, pages 86, 87, 88, 122, 205 and 369 (Spanish edition).",
+  "huella": "cba085983b814b46"
+}

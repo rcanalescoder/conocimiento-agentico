@@ -1,0 +1,83 @@
+{
+  "id": "CAP-0198",
+  "definicion": "The cache keeps the part of the conversation that the model has already processed, and using it again costs much less than processing it afresh. It can be used as long as the beginning does not change, so it is best not to touch certain things in the middle of a task.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What breaks it",
+      "parrafos": [
+        "At each step, the model receives again everything that came before: instructions, files and messages. If the beginning is identical to that of the previous step, what has already been worked out is reused. If something in the beginning changes, everything has to be processed from there on.",
+        "What most often breaks it in Claude Code is changing the model or the reasoning level, connecting a tool that modifies the beginning, compacting the conversation or leaving the session idle for longer than the cache lasts. None of these is wrong. They are simply cheaper between two tasks than in the middle of one."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Two identical afternoons at a removals company",
+      "parrafos": [
+        "A removals company makes two similar changes to its application, on two afternoons. In the second, everything was processed half as many times, although the work was the same. In the first, somebody changed the model and connected a tool in the middle of the task. In the second, the model was chosen at the start and the tool was left for later."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Why the first one cost more",
+      "columnas": [
+        "Moment",
+        "First afternoon",
+        "Second afternoon"
+      ],
+      "filas": [
+        [
+          "After 20 minutes",
+          "Change to a more powerful model",
+          "Chosen at the start"
+        ],
+        [
+          "After an hour",
+          "A maps tool is connected",
+          "Noted for later"
+        ],
+        [
+          "After two hours",
+          "Long lunch break",
+          "Handover written and new session"
+        ],
+        [
+          "Times everything was processed",
+          "4",
+          "2"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What it does not mean",
+      "parrafos": [
+        "You do not have to put up with the wrong model to save money. If the task is stuck, changing costs less than insisting. Most of the time it can wait until the end of the task, and on the second afternoon it did."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Leave tool changes for the end",
+      "texto": "Use this prompt in the project instructions. If another model or a new connection is needed in the middle of a task, the agent notes it and proposes it to you at the end, unless it is blocked.",
+      "pieza": "P-091"
+    },
+    {
+      "titulo": "Choose model and level when opening the session",
+      "texto": "Think first about whether the task is difficult or mechanical. It is the change most often made at the wrong moment."
+    },
+    {
+      "titulo": "Before a long break, write the handover",
+      "texto": "When you come back, a new session with the handover usually costs less than resuming an enormous conversation."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0134",
+    "CAP-0200",
+    "CAP-0203",
+    "CAP-0185"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 10 and appendix A, pages 230, 231, 235 and 379 (Spanish edition).",
+  "huella": "cdf43cbbf75ced8b"
+}

@@ -1,0 +1,56 @@
+{
+  "id": "CAP-0076",
+  "definicion": "When a rule that was already ratified (that is, approved by the person who answers for it) has to change, the requirement is changed first and approved again. The test and the code are updated afterwards, so that all three say the same thing.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Two situations that get confused",
+      "parrafos": [
+        "A protected test starts to fail. The code may have stopped following the rule, and then the code is corrected. Or the business may have changed and the rule may no longer hold, and then the requirement has to change. From outside the two look the same: a red test.",
+        "If the agent is asked to make the tests pass, it can resolve either of them by changing the expected value. In the first it would have covered up a fault, and in the second nobody would have approved the change or would know later why it was made."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The library loan goes from 15 to 21 days",
+      "parrafos": [
+        "In a library's application, requirement FR-009 says that a loan lasts 15 days, and the management decides to extend it to 21. The agent does not touch the test yet: it writes the complete requirement with the new value and the reason, shows what it affects and waits for the person in charge of loans to approve it.",
+        "Looking for what it affects brings up two things. A book returned on day 18, which used to be late, is now on time. And the email reminder, which goes out two days before the due date, will move from day 13 to day 19. The person in charge confirms both and approves the change.",
+        "Then the requirement, its cases and the value the test expects are updated in the same commit. The test fails, because the code still counts 15 days, and once the code is corrected it passes again. Anyone looking at the history a year from now will find the change and its reason together."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "If it is the test that is wrong",
+      "parrafos": [
+        "Sometimes the rule has not changed, and the test was simply checking it badly. In that case the test is corrected, also with its owner's permission, and the requirement stays as it is."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Use the skill when a protected value changes",
+      "texto": "It is useful when the change affects a ratified requirement that already has its test in the inventory (`tests/teeth.yaml`). It takes the agent through the entire route: proposal, affected cases, waiting and updating. If the requirement is still a draft, or if it is the code that fails, this is not the right skill.",
+      "pieza": "S-cambiar-regla"
+    },
+    {
+      "titulo": "Leave the rule in writing even if you have no inventory",
+      "texto": "The prompt sums up the essentials in a couple of sentences and can go in the project instructions from the beginning. It tells the agent to propose the change and wait, instead of touching the test. Like any instruction, it can be forgotten.",
+      "pieza": "P-073"
+    },
+    {
+      "titulo": "Have the repository check that there was approval",
+      "texto": "The gate compares the tests and the cases with those on the main branch, and does not let through a change nobody has approved. It requires quite a few more things, so it is best set up once the project has a remote repository, and you will have to turn on the branch protection yourself.",
+      "pieza": "P-043"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0079",
+    "CAP-0089",
+    "CAP-0090",
+    "CAP-0078"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 8, page 190; appendix A, page 373 (Spanish edition).",
+  "huella": "6bee651ed15187cf"
+}

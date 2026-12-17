@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0119",
+  "definicion": "Delivering a change means taking it from “the tests pass” to “it can now be used”, with its package identified, its explanation and a person who authorises it. A finished change that nobody has delivered yet is no use to anyone.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "The stretch that is often forgotten",
+      "parrafos": [
+        "For the person programming, the work seems over when it is merged. For the person who asked for it, it starts when they can use it. Between the two moments there are questions somebody has to answer: which customers it reaches, whether they need to be told, whether it is turned on for everyone at once and who makes sure all goes well in the first few days.",
+        "An agent can gather almost all the information, because it is in the repository. Authorising the delivery is different. It depends on things the repository does not know, such as a campaign starting on Monday or the support person being on holiday."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A pharmacy's repeat prescriptions",
+      "parrafos": [
+        "A neighbourhood pharmacy asked to be able to repeat a prescription from a phone. The change was merged on a Tuesday with everything green. On Friday, the pharmacist asks when it will be ready, and discovers that nobody had delivered it.",
+        "Preparing the delivery brings up three matters. The screen works, but customers do not know it exists, so a sign has to be put on the counter. In the first week it will be turned on only for twenty people they know. And Elena, who works in the afternoons, will note down what they tell her. With that in writing, the pharmacist says yes. The following week, two of the twenty cannot find the button, it is moved, and the feature is opened to everyone."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "How it differs from publishing a version",
+      "parrafos": [
+        "Publishing a version is about the package: what it carries, where it comes from and how it is undone. Delivering the change looks at whoever asked for it and checks that it has reached them and is useful to them."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Prepare the delivery as soon as the change is merged",
+      "texto": "Use this skill to find out what is going to be released, with which package and how you would go back. It leaves the facts ready and waits for your decision. Telling the users and following up is for you to organise.",
+      "pieza": "S-entregar"
+    },
+    {
+      "titulo": "Tell whoever asked for it",
+      "texto": "It is the cheapest check of all. If the person tries it and it does not solve their problem, you will know on the first day."
+    },
+    {
+      "titulo": "Keep what is learned in the first few days",
+      "texto": "What users say goes back to the beginning as a new request, in their words."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0114",
+    "CAP-0295",
+    "CAP-0117",
+    "CAP-0094"
+  ],
+  "fuentes": [],
+  "libro": "Appendices A and C, pages 413 and 456 (Spanish edition).",
+  "huella": "7233bf8f96107b47"
+}

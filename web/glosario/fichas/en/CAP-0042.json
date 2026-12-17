@@ -1,0 +1,50 @@
+{
+  "id": "CAP-0042",
+  "definicion": "When the tasks of a change are finished, what was asked for is compared with what has been built. You look for two things: requirements that have no code or test, and code that does not answer to any requirement.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Two ways of going wrong",
+      "parrafos": [
+        "What is missing gets noticed sooner or later. What is surplus is quieter. The agent adds an option because it seemed useful, or keeps an attempt it abandoned halfway, and that code stays in the program without anybody having asked for it or tested it.",
+        "A list of ticked tasks is not enough to see this. It says that each task was considered done, and the check consists precisely in seeing whether that is true, with the requirements on one side and the code on the other. It is better if whoever does it corrects nothing, because once they start fixing, they stop looking."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Costume hire",
+      "parrafos": [
+        "A costume shop has asked for booking by the day and charging a deposit. All six tasks are marked as finished. Before the change is reviewed, the agent compares the requirements with what has been built and delivers this list, without touching any file:"
+      ],
+      "codigo": "No code or no test\n  FR-014 The deposit is returned within 48 hours\n         there is code, ==there is no test==\n  FR-015 A costume at the laundry cannot be booked\n         ==there is no code and no test==\n\nNo requirement\n  src/bookings.js, line 88: 10% discount\n  from 5 days. Nobody asks for it.",
+      "despues": [
+        "The laundry requirement had been left out when the tasks were divided up. The owner does like the discount, but on her own conditions, so it becomes a new request and leaves this change."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Make the comparison before asking for the review",
+      "texto": "Use this skill when all the tasks are ticked. It goes over the form of the documents, cross-checks requirements, tasks and code, and orders what it finds by severity. It corrects nothing, so the list is there for you to decide.",
+      "pieza": "S-contrastar"
+    },
+    {
+      "titulo": "Use the short prompt if you have no skills",
+      "texto": "In a single step it looks for requirements with no code or test and for code with no requirement. It is less detailed, and enough for a small change.",
+      "pieza": "P-120"
+    },
+    {
+      "titulo": "Decide what to do with the surplus",
+      "texto": "Code without a requirement has two ways out: it is removed, or it becomes a request that somebody approves. If it simply stays, the next comparison will point it out again."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0091",
+    "CAP-0143",
+    "CAP-0013",
+    "CAP-0060"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 13 and appendices A and C, pages 294, 376, 381, 408 and 455 (Spanish edition).",
+  "huella": "e9389325ac255903"
+}

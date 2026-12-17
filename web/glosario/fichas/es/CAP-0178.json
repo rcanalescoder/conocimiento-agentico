@@ -1,0 +1,77 @@
+{
+  "id": "CAP-0178",
+  "definicion": "Consiste en comprobar si una instrucción o una skill mejora el trabajo del agente. Se le pide la misma tarea con ella y sin ella, se pasan las mismas pruebas y se comparan los resultados y el gasto.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué no fiarse de la impresión",
+      "parrafos": [
+        "Una instrucción nueva parece funcionar porque el siguiente trabajo sale bien. Quizá habría salido bien de todos modos. Como cada línea se lee en todas las sesiones, las que no aportan cuestan dinero y quitan atención a las demás.",
+        "Preguntarle al agente si la instrucción le ayuda tampoco lo resuelve. Responderá algo convincente, pero no sabe medir cuánto ha influido. Los números de las pruebas sí se pueden comparar, siempre que se repita varias veces, porque el mismo encargo no sale igual dos veces seguidas."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La guía de accesibilidad de un teatro",
+      "parrafos": [
+        "Un teatro escribió una skill de tres páginas para que las pantallas se pudieran usar con lector. Antes de darla por buena, encargan la misma pantalla seis veces, tres con la skill y tres sin ella. Con la skill se superan unas 19 de las 20 comprobaciones; sin ella, unas 13."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Con la skill y sin ella",
+      "columnas": [
+        "",
+        "Sin la skill",
+        "Con la skill"
+      ],
+      "filas": [
+        [
+          "Comprobaciones superadas",
+          "13, 14 y 13 de 20",
+          "19, 18 y 19 de 20"
+        ],
+        [
+          "Gasto, en tokens (trozos de texto)",
+          "41.000 de media",
+          "58.000 de media"
+        ],
+        [
+          "Fallos que se repiten",
+          "Imágenes sin descripción",
+          "Orden del tabulador"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Qué hicieron con el resultado",
+      "parrafos": [
+        "La skill ayuda, y el gasto de más les parece razonable. El fallo que queda les dice qué añadir. Después prueban a quitar la tercera página, que hablaba de vídeos: los resultados son los mismos y el gasto baja. La pantalla no tenía ninguno."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Compara con la instrucción y sin ella",
+      "texto": "Usa esta petición al crear o cambiar una skill. El agente resuelve la tarea en los dos casos, con las mismas pruebas, y te dice cuántas pasan y cuánto ha gastado. Pídele varias repeticiones, porque una sola puede ser casualidad.",
+      "pieza": "P-127"
+    },
+    {
+      "titulo": "Elige una tarea con un resultado claro",
+      "texto": "Si no se puede decir cuál de los dos trabajos es mejor, la comparación no sirve. Las pruebas tienen que estar escritas antes."
+    },
+    {
+      "titulo": "Prueba también a quitar",
+      "texto": "De vez en cuando, retira una instrucción antigua y repite dos o tres tareas conocidas. Si nada empeora, probablemente ya no hacía falta."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0165",
+    "CAP-0138",
+    "CAP-0249",
+    "CAP-0208"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2 y 14 y apéndice A, páginas 44, 301 y 381."
+}

@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0148",
+  "definicion": "If you have asked the agent for the same thing in several sessions, it is worth writing it once as a procedure and reusing it. That way you ask for it with one word, the same steps are always followed and the improvements are not lost.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "When it is worth it",
+      "parrafos": [
+        "The first time you are still discovering what you want. The second, you repeat it with some change. By the third you know which parts are fixed and which depend on the case, and that is a good time to write it. Doing it earlier usually gives a procedure that is never used again.",
+        "Repetition is sometimes disguised. You do not always ask for the same thing in the same words, but you always correct the same thing: the date is missing, the tone is too formal, a section has been forgotten. Those corrections are the most valuable content of the procedure."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A gardening company's weekly report",
+      "parrafos": [
+        "Every Friday a gardening company asks the agent for a summary of the work done for its customers. For three weeks, the manager makes the same three corrections: take out the gardeners' names, give the hours in round numbers and add what will be done the following week.",
+        "On the fourth, the agent proposes turning it into a skill and shows a draft with those three corrections already included. The manager changes one sentence and approves it. Since then she asks for “the report”, and what used to take half an hour of adjustments arrives right the first time. When a customer asks for photos, a step is added, and every report has carried them since that Friday."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "What to look at in the draft",
+      "parrafos": [
+        "Above all, when it says it should be used. If the description is vague, the agent will not load it at the right moment or will use it when it does not apply."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Let the agent tell you",
+      "texto": "Use this prompt in the permanent instructions. When the agent detects that you are asking for the same thing in several sessions, it proposes a skill and shows you the draft before creating it.",
+      "pieza": "P-004"
+    },
+    {
+      "titulo": "Keep the corrections you repeat",
+      "texto": "Note them down even if there is no procedure yet. Two weeks from now they will be the best part of the draft."
+    },
+    {
+      "titulo": "Withdraw the ones nobody uses",
+      "texto": "An old procedure that the agent finds by chance can do more harm than having none."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0138",
+    "CAP-0197",
+    "CAP-0160",
+    "CAP-0177"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 2 and appendix A, pages 49, 361, 417 and 418 (Spanish edition).",
+  "huella": "380b4f44cc78ff2b"
+}

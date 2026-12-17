@@ -1,0 +1,61 @@
+{
+  "id": "CAP-0016",
+  "definicion": "Una decisión de arquitectura es una elección técnica que condiciona el resto del programa, como dónde se guardan los datos o qué parte puede llamar a cuál. Se apunta en una ficha breve, llamada ADR por sus siglas en inglés, con el motivo y las opciones que se descartaron.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué se pierde si no se escribe",
+      "parrafos": [
+        "El código enseña lo que se eligió, pero casi nunca por qué. Meses después, alguien encuentra una solución que parece más lenta o más rara de lo necesario y la cambia, sin saber que estaba así por un motivo. A un agente le pasa con más facilidad, porque cada sesión nueva empieza sin recordar las conversaciones anteriores.",
+        "La ficha lleva el estado (propuesta, aceptada o sustituida), la situación que obligó a decidir, las opciones, la decisión y sus consecuencias. Si más adelante se cambia de idea, la ficha antigua se conserva marcada como sustituida y se escribe otra, de modo que se pueda seguir el razonamiento."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Quién pone el número de factura",
+      "parrafos": [
+        "En una aplicación de facturas, dos personas pueden emitir a la vez y los números no se pueden repetir. El equipo decide que el número lo ponga la base de datos y lo deja escrito:"
+      ],
+      "codigo": "# ADR-004: El número de factura lo pone la base de datos\n\nEstado: aceptada\nContexto: dos personas pueden emitir facturas a la vez\n  y el número no se puede repetir.\nOpciones descartadas:\n- Calcularlo en la aplicación: dos emisiones a la vez\n  podrían llevarse el mismo número.\n- Reservar un bloque de números a cada persona:\n  quedarían huecos en la numeración.\nDecisión: lo asigna la base de datos al guardar.\nConsecuencias: ==para emitir hace falta conexión==.",
+      "despues": [
+        "Más adelante se le pide al agente que la emisión vaya más rápida, y una salida fácil sería calcular el número en la aplicación. Si antes lee el ADR, verá que esa opción ya se descartó y por qué. Puede buscar otra mejora o proponer un ADR que sustituya a este, pero entonces la decisión vuelve a una persona."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Haz que el agente lea las decisiones antes de cambiar el diseño",
+      "texto": "Pon esta instrucción en el fichero que el agente lee al empezar (`CLAUDE.md` o `AGENTS.md`) en cuanto tengas el primer ADR. Le pide que pare si lo que va a hacer contradice alguno o añade una pieza nueva al sistema. Como es una instrucción, puede saltársela; revisa tú los cambios que toquen el diseño.",
+      "pieza": "P-031"
+    },
+    {
+      "titulo": "Encarga la ficha cuando haya algo que decidir",
+      "texto": "La skill acompaña la decisión entera: compara las opciones, escribe el ADR, lo enlaza con el cambio y espera a que una persona lo acepte. También sirve si le delegas la elección, porque la deja apuntada como pendiente de ratificar. Para detalles como el nombre de una variable no hace falta.",
+      "pieza": "S-decisiones"
+    },
+    {
+      "titulo": "Enlaza el cambio con las decisiones de las que depende",
+      "texto": "Es útil si preparas cada cambio en una propuesta escrita y varias están abiertas a la vez. El agente te avisa cuando una decisión enlazada ha cambiado después de escribir la propuesta. La petición habla de `proposal.md`; si tu fichero se llama de otra forma, cambia el nombre.",
+      "pieza": "P-122"
+    },
+    {
+      "titulo": "Vigila con una prueba lo que se pueda comprobar",
+      "texto": "El ADR explica el motivo, pero no impide que alguien lo incumpla. Si la decisión reparte el programa en partes que no deben depender unas de otras, pide una regla ejecutable que falle cuando una llame a la que no debe.",
+      "pieza": "P-076"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0014",
+    "CAP-0019",
+    "CAP-0009",
+    "CAP-0084"
+  ],
+  "fuentes": [
+    {
+      "texto": "Nygard, M. (2011). *Documenting architecture decisions*.",
+      "url": "https://www.cognitect.com/blog/2011/11/15/documenting-architecture-decisions",
+      "etiqueta": "Cognitect"
+    }
+  ],
+  "libro": "Capítulo 3, páginas 75 a 78."
+}

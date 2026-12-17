@@ -1,0 +1,77 @@
+{
+  "id": "CAP-0156",
+  "definicion": "Un subagente es otro agente al que se le encarga una parte del trabajo. Trabaja aparte y devuelve un resultado. Compensa cuando hay mucho que leer para una respuesta corta, o cuando hay tareas que de verdad no dependen unas de otras.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Lo que se gana y lo que cuesta",
+      "parrafos": [
+        "La ventaja principal es el espacio. Si hay que leer sesenta ficheros para saber dónde se calcula un impuesto, lo hace el subagente y a tu conversación llega una línea. Tu sesión sigue limpia.",
+        "El precio es que suele empezar sin saber nada. Hay que explicarle el encargo, vuelve a leer lo que tú ya habías leído y te devuelve un resumen del que no ves lo que ha dejado fuera. Para una tarea corta, explicarla y comprobarla cuesta más que hacerla. Y si dos cambian el mismo fichero, habrá que arreglar lo que se pisen."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Tres encargos en una aplicación de correos",
+      "parrafos": [
+        "Una empresa de reparto de correo trabaja en el cálculo de los códigos postales. A lo largo de una mañana surgen tres tareas, y solo una merece un subagente: buscar en 400 ficheros dónde se usa el código antiguo, porque hay mucho que leer y la respuesta cabe en nueve líneas."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "Delegar o no delegar",
+      "columnas": [
+        "Tarea",
+        "Qué devuelve",
+        "Decisión"
+      ],
+      "filas": [
+        [
+          "Buscar en 400 ficheros dónde se usa el código postal antiguo",
+          "Una lista de 9 sitios",
+          "Subagente, solo para leer"
+        ],
+        [
+          "Corregir el redondeo en un fichero ya abierto",
+          "Una línea cambiada",
+          "En la misma sesión"
+        ],
+        [
+          "Cambiar el formulario y su validación a la vez",
+          "Dos cambios que dependen uno del otro",
+          "En la misma sesión, uno detrás de otro"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Cómo fue el primero",
+      "parrafos": [
+        "El subagente leyó los 400 ficheros y devolvió nueve rutas con su línea. La sesión principal abrió esas nueve y comprobó que eran correctas. Le habría costado llenar media conversación con código que no hacía falta volver a ver."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide que justifique cada delegación",
+      "texto": "Usa esta petición en las instrucciones del proyecto. Antes de lanzar un subagente, el agente dice para qué lo necesita y si podría hacerlo él gastando menos. Limita también cuántos puede haber a la vez sin preguntarte.",
+      "pieza": "P-085"
+    },
+    {
+      "titulo": "Encarga un resultado y no una exploración",
+      "texto": "«Mira cómo funciona el registro» devuelve tres páginas. «Dime en qué ficheros se guarda la contraseña» devuelve lo que necesitas."
+    },
+    {
+      "titulo": "Comprueba lo que devuelve",
+      "texto": "Un subagente también puede dejarse algo. Pide la lista de lo que ha leído y abre un par de casos."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0268",
+    "CAP-0194",
+    "CAP-0176",
+    "CAP-0200"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 10 y apéndices A y C, páginas 227, 235, 246, 378 y 470."
+}

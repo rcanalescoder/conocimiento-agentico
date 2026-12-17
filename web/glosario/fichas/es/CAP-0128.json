@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0128",
+  "definicion": "Regenerar un módulo es escribirlo de nuevo entero a partir de su especificación, sus casos y sus pruebas, en vez de seguir corrigiendo el que hay. Después se comparan los dos con los mismos datos para ver en qué se diferencian.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Cuándo compensa",
+      "parrafos": [
+        "Un módulo con muchos parches llega a un punto en el que cada arreglo provoca otro. Si lo que tiene que hacer está bien escrito, un agente puede volver a hacerlo en poco tiempo. Si no lo está, regenerar equivale a construirlo a ciegas, y es preferible sacar antes la especificación de lo que existe.",
+        "Que las pruebas pasen no basta para cambiar uno por otro. El módulo antiguo hace cosas que nadie escribió, y el nuevo no las hará. Por eso se graban entradas reales, se ejecutan los dos y se mira cada diferencia. Algunas serán mejoras, y otras, requisitos que faltaban."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El cálculo de rutas de un servicio de basuras",
+      "parrafos": [
+        "Un ayuntamiento regenera el módulo que reparte las calles entre los camiones de la basura, después de cinco años de parches. El nuevo pasa las 48 pruebas. Al comparar los dos con las rutas de un mes, aparecen tres diferencias:"
+      ],
+      "codigo": "30 días de rutas grabadas\n  iguales      27 días\n  distintas    ==3 días==\n\n  12/03 y 19/03  el nuevo ahorra 4 km. Esperado.\n  24/03          el antiguo no pasa por la calle\n                 Mayor; ==el nuevo, sí==.\n\nPregunta: no hay requisito sobre la calle Mayor.",
+      "despues": [
+        "Ese día era la procesión, y alguien había metido la excepción a mano en el código. El ayuntamiento decide que las calles cortadas deben poder indicarse, y lo añade como requisito. El módulo nuevo entra en servicio la semana siguiente."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Regenera en una rama y compara",
+      "texto": "Usa esta petición cuando el módulo tenga su especificación, sus casos y sus pruebas al día. El agente lo escribe de nuevo sin tocar ese material, pasa la batería y ejecuta los dos módulos con las mismas entradas.",
+      "pieza": "P-067"
+    },
+    {
+      "titulo": "Usa la skill si el código sale de un generador",
+      "texto": "Es un caso distinto: no escribe el módulo un agente, sino un programa a partir de un modelo. La skill vuelve a generar, compara y te pregunta por las diferencias que no habías pedido.",
+      "pieza": "S-regenerar"
+    },
+    {
+      "titulo": "Graba las entradas antes de empezar",
+      "texto": "Un mes de uso real enseña casos que nadie inventaría. Quita los datos personales antes de guardarlas."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0024",
+    "CAP-0126",
+    "CAP-0124",
+    "CAP-0310"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 5, 7 y 14 y apéndices A, B y C, páginas 132, 177, 179, 298, 372, 405, 432 y 455."
+}

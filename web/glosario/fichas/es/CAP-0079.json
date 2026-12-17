@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0079",
+  "definicion": "Cuando una prueba aprobada falla, se corrige el programa y la prueba se queda como está. Si alguien cree que la equivocada es la prueba, lo dice y espera, porque cambiar el resultado esperado es cambiar lo que se había acordado.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "La tentación de cambiar la prueba",
+      "parrafos": [
+        "A un agente se le pide que deje las pruebas en verde. Puede conseguirlo arreglando el programa o cambiando el número que la prueba esperaba, y la segunda forma es mucho más rápida. No hace falta mala intención para que ocurra: si el objetivo es el color, cualquiera de las dos lo cumple.",
+        "El daño no se ve. La prueba sigue ahí, con el mismo nombre y en verde, pero ya no protege el acuerdo. La próxima vez que el programa se equivoque, estará conforme con el error."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La prueba que pedía 14 días",
+      "parrafos": [
+        "En una tienda de muebles se puede devolver un pedido durante 14 días. Tras un cambio en las fechas, una prueba falla porque el programa solo admite 13. El agente propone editar la prueba, y la instrucción del proyecto lo detiene:"
+      ],
+      "codigo": "tests/devoluciones.test.js\n  ==- esperado: se admite el día 14==\n  ==+ esperado: se admite el día 13==\n\nDetenido: esta prueba protege FR-010 v2,\n  aprobado el 04/02. No se puede cambiar.\n\nPropuesta del agente: el cálculo cuenta el día\n  de la entrega como día 1. Corregir src/fechas.js.",
+      "despues": [
+        "Al no poder tocar la prueba, el agente busca la causa y encuentra el fallo real. Con la prueba modificada, la tienda habría negado devoluciones a las que sus clientes tenían derecho."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Prohíbe cambiar lo ratificado sin permiso",
+      "texto": "Pon esta petición en las instrucciones permanentes del proyecto. El agente se detiene si un cambio toca una prueba aprobada y te enseña qué modificaría. Añadir pruebas nuevas no necesita permiso.",
+      "pieza": "P-105"
+    },
+    {
+      "titulo": "Comprueba que la prueba detecta el error",
+      "texto": "Usa esta otra cuando llegue una prueba nueva. El agente cambia a propósito el valor que vigila, confirma que falla y deshace el cambio. Proteger una prueba que nunca falla no sirve de mucho.",
+      "pieza": "P-071"
+    },
+    {
+      "titulo": "Añade una barrera que no dependa de la memoria",
+      "texto": "Una instrucción se puede olvidar en una sesión larga. Haz que la integración continua compare las pruebas aprobadas con las de la rama principal y avise si alguna ha cambiado."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0076",
+    "CAP-0028",
+    "CAP-0087",
+    "CAP-0080"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 2, 4, 8 y 12 y apéndices B y C, páginas 39, 82, 188, 273, 425, 427, 433 y 489."
+}

@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0153",
+  "definicion": "Es la presentación breve que un agente necesita para orientarse: qué es el producto, con qué está hecho, dónde está cada cosa y cómo se arranca. Sin ella dedica el principio de cada sesión a adivinarlo.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Lo mismo que le contarías a alguien el primer día",
+      "parrafos": [
+        "A una persona que se incorpora no le das el código y te vas. Le explicas para quién es el programa, qué partes tiene, cómo se pone en marcha y a quién preguntar. El agente llega nuevo cada mañana y necesita esa misma conversación, pero por escrito.",
+        "Suele faltar lo que a vosotros ya os parece evidente. Que la carpeta `viejo/` no se usa. Que las pruebas necesitan una base de datos en marcha. Que «cliente» es la tienda y no quien compra. Cada una de esas cosas cuesta veinte minutos a quien no la sabe."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Media página para una aplicación de peluquerías",
+      "parrafos": [
+        "Una empresa hace una aplicación que usan setenta peluquerías. Cada sesión nueva, el agente arrancaba el programa equivocado. Lo resuelven con media página:"
+      ],
+      "codigo": "Agenda para peluquerías pequeñas. La usan\n70 locales; casi todos, desde una tableta.\n\nsrc/agenda/    citas y horarios\nsrc/caja/      cobros. Delicado: pide revisión\nspecs/         requisitos, uno por fichero\n==src/viejo/     no se usa. No lo leas.==\n\narrancar.sh    deja la aplicación en localhost:4000\nparar.sh       se puede ejecutar aunque esté parada\nnpm test       necesita la base de datos arrancada",
+      "despues": [
+        "La línea de la tableta parece un detalle de ventas y cambia el trabajo: el agente empieza a hacer los botones más grandes sin que nadie se lo pida."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Encarga la primera versión al agente",
+      "texto": "Usa esta petición al empezar o al heredar un proyecto. Describe el producto, dice dónde está cada cosa y prepara los guiones para arrancar y parar. Corrige tú lo que se refiera a los usuarios, porque eso no está en el código.",
+      "pieza": "P-018"
+    },
+    {
+      "titulo": "Escribe lo que te preguntan dos veces",
+      "texto": "Si una persona o un agente tropieza con lo mismo, falta una línea. Es la mejor manera de saber qué añadir."
+    },
+    {
+      "titulo": "Compruébalo con una sesión nueva",
+      "texto": "Pide que arranque el programa y explique qué hace, sin ayuda. Donde se atasque está lo que falta por contar."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0137",
+    "CAP-0145",
+    "CAP-0123",
+    "CAP-0178"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 4 y apéndice A, páginas 119 y 366."
+}

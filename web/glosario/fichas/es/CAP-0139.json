@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0139",
+  "definicion": "Un agente que no ha participado en el trabajo lee el cambio con la especificación delante y señala lo que no encaja. Al empezar desde cero, no comparte las suposiciones de quien lo escribió.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué aporta y qué no",
+      "parrafos": [
+        "Un agente que revisa su propio trabajo recuerda por qué tomó cada decisión y le parecen todas razonables. Uno nuevo solo ve el resultado. Pregunta por cosas que el primero daba por evidentes, y en ese hueco suelen estar los fallos.",
+        "La revisión es una ayuda para la persona que decide. Otro agente, u otro día, puede llegar a una conclusión diferente, así que no sirve para bloquear un cambio de forma automática como lo hace una prueba. Si los dos son el mismo modelo, además, pueden compartir el mismo error."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El descuento para familias de un museo",
+      "parrafos": [
+        "Un museo añade un precio para familias. El agente que lo construye entrega el cambio con las pruebas en verde. Una sesión nueva recibe el requisito, las líneas cambiadas y la orden de no corregir nada:"
+      ],
+      "codigo": "Requisito: familia = ==1 o 2 adultos== y al menos 1 menor\n\nRevisión\n  1. src/precios.js, línea 18\n     Exige 2 adultos. Un padre solo con su hija\n     no recibe el descuento.\n  2. tests/precios.test.js\n     Los 5 casos tienen 2 adultos.\n  3. Sin hallazgos en la pantalla de compra.",
+      "despues": [
+        "El primer agente había imaginado una familia con dos padres y escribió el código y las pruebas con esa idea. Todo estaba de acuerdo consigo mismo y en contra del requisito. Se añade el caso que faltaba y se corrige la línea."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide que revise las pruebas",
+      "texto": "Usa esta petición en una sesión nueva, con la guía, la regla y las líneas que cambian. Busca comprobaciones vacías, pruebas apagadas y valores copiados del código, que es donde más se nota haber escrito las dos cosas.",
+      "pieza": "P-008"
+    },
+    {
+      "titulo": "No le cuentes lo que piensas",
+      "texto": "Si le dices que el cambio te parece correcto, tenderá a darte la razón. Dale el requisito y el cambio, y deja que llegue solo."
+    },
+    {
+      "titulo": "Comprueba cada hallazgo antes de corregir",
+      "texto": "Un revisor también se equivoca. Pide el fichero, la línea y el motivo, y mira si es verdad."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0071",
+    "CAP-0192",
+    "CAP-0268",
+    "CAP-0038"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 4, 5, 9, 10, 14 y 19 y apéndices B y C, páginas 88, 108, 135, 206, 246, 296, 348, 426 y 470."
+}

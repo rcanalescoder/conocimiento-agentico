@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0329",
+  "definicion": "When the code comes from a model, the model is checked before anything is generated. A mistake in it is copied to every file that comes out, so it is much cheaper to find it while it is still a page of text.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What can be checked and what cannot",
+      "parrafos": [
+        "A validator finds errors of form: a relationship that points to something that does not exist, a field without a type, a repeated name. It is quick and worth running every time.",
+        "There are other things it does not see. If the model says that a patient has a single phone number, the validator accepts it, even if everyone at the clinic has two. And there are rules the model cannot express, such as a discharge needing the signature of the doctor on duty. Those have to be brought into the open, because a comment inside the model generates no code and gives the impression that the matter is settled."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A driving school's model",
+      "parrafos": [
+        "A driving school generates its application from a model. Before launching the generation, the agent validates it and separates what it has corrected from what needs a decision:"
+      ],
+      "codigo": "Validation of model/driving-school.yaml\n\nCorrected\n  Lesson.instructor pointed to “Instructors”,\n  which does not exist. It is “Instructor”.\n\nA value is missing: ==maximum lessons per day==\n  I am not making it up.\n\nDoes not fit in the model\n  “A pupil does not drive with two different\n  instructors in the first week.”\n  ==It has to be written and tested separately.==",
+      "despues": [
+        "The director sets the maximum at two. The last rule becomes a requirement with its test. If it had stayed as a comment, the application would have been generated without it and nobody would have noticed until the first complaint."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Validate before each generation",
+      "texto": "Use this prompt when the project has a model from which code is produced. The agent corrects the errors of form and tells you what cannot be expressed, without hiding it in a comment.",
+      "pieza": "P-132"
+    },
+    {
+      "titulo": "Make the step compulsory",
+      "texto": "Put the validation inside the command that generates. If the model fails, no file comes out."
+    },
+    {
+      "titulo": "Show the model to somebody who knows the business",
+      "texto": "A table or a simple drawing with the relationships is enough for somebody to say that it is not like that."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0024",
+    "CAP-0322",
+    "CAP-0056",
+    "CAP-0271"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 14 and appendix A, pages 301 and 382 (Spanish edition).",
+  "huella": "4958371810d82d9d"
+}

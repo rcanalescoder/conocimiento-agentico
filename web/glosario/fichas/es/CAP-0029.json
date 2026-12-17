@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0029",
+  "definicion": "Consiste en escribir la prueba antes que el programa y comprobar que falla por el motivo esperado. Después se escribe el código hasta que pasa. Ese primer fallo demuestra que la prueba es capaz de detectar lo que falta.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué aporta ver el fallo",
+      "parrafos": [
+        "Una prueba escrita después del código puede pasar porque el código es correcto o porque la prueba no comprueba nada, y desde fuera las dos cosas se ven iguales. Si antes la has visto fallar por la razón correcta, sabes que distingue un caso del otro.",
+        "Con un agente aparece un riesgo más. Si escribe el programa primero, la prueba tiende a repetir lo que el programa hace, incluidos sus errores. Birgitta Böckeler observó en 2026 que algunos agentes a los que se pedía trabajar así se saltaban el fallo o lo fingían. Por eso hay que pedirles que lo enseñen."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La propina de una cafetería",
+      "parrafos": [
+        "Una cafetería quiere que la aplicación reparta la propina del día entre quienes han trabajado, redondeando a céntimos. El agente escribe la prueba con el resultado acordado, la ejecuta contra el programa que hay y enseña la salida antes de seguir:"
+      ],
+      "codigo": "FR-009: 10,00 € entre 3 personas\n  esperado: 3,34 €, 3,33 €, 3,33 €\n  obtenido: ==3,33 €, 3,33 €, 3,33 €==\n\n✗ Falla: se pierde 1 céntimo.",
+      "despues": [
+        "El fallo es el que se esperaba, así que la prueba sirve. Si hubiera fallado porque faltaba un fichero, no demostraría nada sobre el reparto. Con la prueba aprobada, el agente corrige el cálculo, y el céntimo que sobra va a la primera persona de la lista."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide que te enseñe el fallo antes del arreglo",
+      "texto": "Usa esta petición en cualquier cambio que tenga un resultado esperado acordado. El agente escribe la prueba, la ejecuta contra el código anterior y te la enseña para que la apruebes. Desde ese momento no debe cambiarla sin que tú se lo digas.",
+      "pieza": "P-035"
+    },
+    {
+      "titulo": "Saca el resultado esperado del requisito",
+      "texto": "Si el agente lo obtiene ejecutando el programa, la prueba solo confirma lo que ya hace. Cuando el requisito no lo diga, tiene que preguntarlo."
+    },
+    {
+      "titulo": "Guarda la salida de las dos ejecuciones",
+      "texto": "El historial demuestra que la prueba se guardó primero, pero no que fallara. Conserva el resultado en rojo y el resultado en verde junto al cambio."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0078",
+    "CAP-0030",
+    "CAP-0079",
+    "CAP-0034"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 3 y 4 y apéndices A y B, páginas 79, 83, 84, 114, 122, 369 y 426."
+}

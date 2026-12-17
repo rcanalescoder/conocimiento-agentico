@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0114",
+  "definicion": "Publicar una versión es poner en manos de los usuarios un paquete concreto y dejar escrito qué contiene, de qué código sale, qué comprobaciones ha pasado y cómo se vuelve a la anterior si algo va mal.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué hay que saber antes de pulsar el botón",
+      "parrafos": [
+        "La mayoría de los sustos vienen de publicar algo parecido a lo que se comprobó. Se pasan las pruebas, alguien corrige una cosa pequeña y se publica eso último. La versión que llega a los usuarios no la ha probado nadie.",
+        "Por eso se publica un commit exacto (una versión concreta del código guardada en Git), con un paquete que se construyó una sola vez y que se identifica por su huella. Y por eso la vuelta atrás se escribe antes. Cuando la web está caída y suena el teléfono, no es momento de averiguar qué orden había que usar."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La versión de verano de un parque acuático",
+      "parrafos": [
+        "Un parque acuático publica la aplicación con la que vende entradas, la víspera de abrir la temporada. Antes de decidir, la directora recibe esta hoja y solo tiene que contestar sí o no:"
+      ],
+      "codigo": "Entrega 5.2.0\n  commit: a90b3de, pruebas en verde sobre ese commit\n  paquete: parque-5.2.0, huella 77e1…4c\n\nQué cambia\n  FR-031 Entradas de tarde\n  FR-008 v2 Niños gratis hasta 4 años, antes 3\n\nVolver a la 5.1.3\n  orden escrita y ==ensayada el 11/06: 4 minutos==\n  los datos nuevos se conservan\n\nDecide: dirección",
+      "despues": [
+        "La directora pide esperar al lunes, porque el fin de semana no hay nadie en soporte. Es una decisión suya, y la hoja le ha dado lo que necesitaba para tomarla."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Prepara la entrega con la skill",
+      "texto": "Úsala cuando los cambios ya estén en la rama principal y las pruebas hayan pasado sobre ese commit. Reúne los cambios, anota el paquete, escribe la vuelta atrás y espera a que alguien decida. No publica por su cuenta.",
+      "pieza": "S-entregar"
+    },
+    {
+      "titulo": "Escribe los cambios para quien los va a usar",
+      "texto": "«FR-008 v2» le sirve al equipo. A los clientes hay que contarles que los niños de cuatro años ya no pagan."
+    },
+    {
+      "titulo": "Mira la aplicación después de publicar",
+      "texto": "Comprueba a mano o con una prueba corta las dos o tres cosas que no pueden fallar, como comprar una entrada. Si algo no va, vuelve atrás primero e investiga después."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0117",
+    "CAP-0119",
+    "CAP-0066",
+    "CAP-0110"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 5, 6, 18 y 19 y apéndices A y B, páginas 135, 156, 157, 165, 170, 340, 350, 414, 427 y 439."
+}

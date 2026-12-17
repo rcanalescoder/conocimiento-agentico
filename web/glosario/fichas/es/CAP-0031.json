@@ -1,0 +1,48 @@
+{
+  "id": "CAP-0031",
+  "definicion": "Una prueba de propiedades comprueba una frase que debe cumplirse siempre, con muchos datos que inventa el ordenador. En vez de escribir un caso con su resultado, se escribe la condición y la herramienta busca un ejemplo que la rompa.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué encuentra que no encuentran los ejemplos",
+      "parrafos": [
+        "Los ejemplos los elige una persona, y por eso cubren lo que esa persona ha pensado. Una herramienta de este tipo prueba cientos de combinaciones, incluidas las raras. Cuando una falla, la va reduciendo hasta quedarse con la más pequeña que sigue fallando, que suele entenderse de un vistazo.",
+        "Lo difícil es dar con la frase. Tiene que valer para cualquier entrada y no repetir el cálculo del programa, porque entonces compartiría sus errores. Suelen funcionar las que hablan de lo que se conserva: el total no cambia, el número nunca es negativo, hacer algo dos veces da lo mismo que hacerlo una."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Repartir la cuenta de una cena",
+      "parrafos": [
+        "Una aplicación divide la cuenta de una cena entre los comensales. Los ejemplos escritos a mano pasan todos. El equipo añade una propiedad, que las partes sumen exactamente el total, y la herramienta la prueba con importes y grupos al azar:"
+      ],
+      "codigo": "Propiedad: la suma de las partes es igual al total\n  500 casos probados\n\n✗ Contraejemplo, reducido desde 8.417,93 € entre 11:\n    ==total 0,01 €, 2 personas== → partes 0,01 € y 0,01 €\n    suma 0,02 €\n  Semilla: 48213",
+      "despues": [
+        "Con un céntimo entre dos personas, el programa cobraba dos. Nadie habría escrito ese ejemplo, pero el mismo error aparecía con cuentas normales que no se dividen de forma exacta. La semilla permite repetir la misma búsqueda mañana."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide propiedades a partir de los requisitos",
+      "texto": "Usa esta petición en cálculos, límites y reglas que se aplican a la vez sobre los mismos datos. El agente lee los requisitos sin mirar el código, escribe las propiedades y te enseña lo que encuentre sin corregir nada. Da mejor resultado con un agente distinto del que programó.",
+      "pieza": "P-013"
+    },
+    {
+      "titulo": "Convierte cada contraejemplo en un caso fijo",
+      "texto": "La búsqueda al azar puede no volver a pasar por ahí. Si guardas el ejemplo como una prueba normal, el fallo queda vigilado siempre."
+    },
+    {
+      "titulo": "Fija la semilla en las comprobaciones",
+      "texto": "Sin ella, la misma versión puede pasar por la mañana y fallar por la tarde, y el equipo acabará por no hacer caso."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0026",
+    "CAP-0030",
+    "CAP-0054",
+    "CAP-0040"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 4 y 12 y apéndice A, páginas 106, 107, 108, 113, 273 y 365."
+}

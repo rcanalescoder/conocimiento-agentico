@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0184",
+  "definicion": "When a conversation becomes very long, the tool summarises it to gain space. This is called compacting. Details can be lost in the summary, so the agent reads the project rules again before it goes on editing.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What is lost in a summary",
+      "parrafos": [
+        "A summary keeps what seems important for the task. It records that the payments screen is being changed and how far it has got. A prohibition that was mentioned at the beginning and has not come up again may be left out, precisely because it was being respected.",
+        "The agent does not notice that it is missing. For it, what is in the summary is everything that was said. That is why asking it whether it remembers the rules is no use, and you have to ask it to read them again from their file."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "A lift company's long afternoon",
+      "parrafos": [
+        "A lift company has spent three hours with the agent on its breakdowns application. The conversation is compacted, and this is what goes into the summary and what is left out:"
+      ],
+      "codigo": "Said at the beginning\n  Do not notify residents until Luis approves it\n  Deadlines come from FR-008\n\nSummary after compacting\n  Changing the breakdown notice. Still to do: the texts\n  and ==sending it to the residents==. Deadlines in FR-008.\n\nThe agent rereads CLAUDE.md and docs/handover.md\n  Rule: Luis approves the notices.\n  I am stopping the sending. Going on with the texts.",
+      "despues": [
+        "Without that reading, the next step was to send a test notice to two hundred families. The summary was not false; it was only missing a condition."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask it to reread the rules after compacting",
+      "texto": "Use this prompt in the project instructions. It works for the rules that are written in a file. The ones you only mentioned in the conversation cannot be recovered from anywhere.",
+      "pieza": "P-056"
+    },
+    {
+      "titulo": "Write down prohibitions at once",
+      "texto": "If an important condition comes up while you are talking, ask for it to be saved in the handover or in the rules before going on."
+    },
+    {
+      "titulo": "Compact between two tasks",
+      "texto": "In the middle of one, you lose exactly what was being used. The catalogue proposes a hook (a program that runs by itself) to note the state before summarising, “Write the handover before compaction”, awaiting review."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0134",
+    "CAP-0137",
+    "CAP-0185",
+    "CAP-0166"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 9 and appendix A, pages 203, 212 and 375 (Spanish edition).",
+  "huella": "2b62fc8495b6482e"
+}

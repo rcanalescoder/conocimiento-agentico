@@ -1,0 +1,78 @@
+{
+  "id": "CAP-0202",
+  "definicion": "At the end of a series of jobs, you spend a few minutes looking at how it went: what was read without needing to be, which commands returned too much text and what can be done more cheaply next time. The name comes from the retrospectives held by agile teams.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "What to look at",
+      "parrafos": [
+        "When the work has gone well, nobody looks at how much it has cost. Yet there are usually two or three things that take up almost all the cost, and they are repeated in every batch. Finding them once saves money in all the following ones.",
+        "The useful question is what was unnecessary. The agent can go over the session and point out the enormous file it opened to read ten lines, the command that wrote three thousand or the detour it took because it did not know where something was. Each finding should lead to a small, specific change."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The delivery notes batch",
+      "parrafos": [
+        "A fruit distributor has finished changing its delivery notes in four sessions. Before starting the next thing, it asks the agent to go over where the space went. Three things add up to more than half, and the first is the full output of the tests, which had been read eleven times just to look at the failures."
+      ]
+    },
+    {
+      "tipo": "tabla",
+      "titulo": "What was unnecessary and what is changed",
+      "columnas": [
+        "What took up space",
+        "How much was needed",
+        "Next time"
+      ],
+      "filas": [
+        [
+          "The full output of the tests, 11 times",
+          "The lines with the failures",
+          "A script that shows only the failures"
+        ],
+        [
+          "The fruit catalogue, 4,000 lines",
+          "6 products",
+          "Search by name before opening"
+        ],
+        [
+          "Explaining again how delivery notes are numbered",
+          "One sentence",
+          "Write it in requirement FR-009"
+        ]
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "The third was the most interesting",
+      "parrafos": [
+        "The first two save money. The third revealed that a written agreement was missing and that each session had pieced it together in its own way. Two of them had reached different versions."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the review when closing the batch",
+      "texto": "Use this prompt after a long job, in the same session, while the information is still there. The agent says what context was unnecessary, which commands returned too much and how to trim them.",
+      "pieza": "P-092"
+    },
+    {
+      "titulo": "Choose a single change",
+      "texto": "Make the one that saves most and check it in the next batch. A list of ten improvements usually stays a list."
+    },
+    {
+      "titulo": "Compare with the previous batch",
+      "texto": "If what is unnecessary is always the same, the change has not worked or nobody has made it."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0197",
+    "CAP-0203",
+    "CAP-0134",
+    "CAP-0207"
+  ],
+  "fuentes": [],
+  "libro": "Chapter 10 and appendix A, pages 236 and 379 (Spanish edition).",
+  "huella": "2ab80109e5eeb9bb"
+}

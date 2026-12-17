@@ -1,0 +1,49 @@
+{
+  "id": "CAP-0042",
+  "definicion": "Al terminar las tareas de un cambio, se compara lo que se pidió con lo que se ha construido. Se buscan dos cosas: requisitos que no tienen código ni prueba, y código que no responde a ningún requisito.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Dos formas de equivocarse",
+      "parrafos": [
+        "Lo que falta se echa de menos antes o después. Lo que sobra es más discreto. El agente añade una opción porque le parecía útil, o conserva un intento que abandonó a la mitad, y ese código queda en el programa sin que nadie lo haya pedido ni probado.",
+        "Una lista de tareas marcadas no basta para verlo. Dice que cada tarea se dio por hecha, y la comprobación consiste justo en mirar si es verdad, con los requisitos a un lado y el código al otro. Conviene que quien la haga no corrija nada, porque, si empieza a arreglar, deja de buscar."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El alquiler de disfraces",
+      "parrafos": [
+        "Una tienda de disfraces ha pedido reservar por días y cobrar una fianza. Las seis tareas están marcadas como terminadas. Antes de revisar el cambio, el agente compara los requisitos con lo construido y entrega esta lista, sin tocar ningún fichero:"
+      ],
+      "codigo": "Sin código o sin prueba\n  FR-014 La fianza se devuelve en 48 horas\n         hay código, ==no hay prueba==\n  FR-015 No se reserva un disfraz en la lavandería\n         ==no hay código ni prueba==\n\nSin requisito\n  src/reservas.js, línea 88: descuento del 10 %\n  a partir de 5 días. No lo pide nadie.",
+      "despues": [
+        "El requisito de la lavandería se había quedado fuera al dividir las tareas. El descuento sí le gusta a la dueña, pero con sus condiciones, así que pasa a ser una petición nueva y sale de este cambio."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Haz la comparación antes de pedir la revisión",
+      "texto": "Usa esta skill cuando todas las tareas estén marcadas. Repasa la forma de los documentos, cruza requisitos, tareas y código, y ordena lo que encuentra por gravedad. No corrige nada, así que la lista es para que tú decidas.",
+      "pieza": "S-contrastar"
+    },
+    {
+      "titulo": "Usa la petición breve si no tienes skills",
+      "texto": "Busca en un solo paso los requisitos sin código ni prueba y el código sin requisito. Es menos detallada y basta para un cambio pequeño.",
+      "pieza": "P-120"
+    },
+    {
+      "titulo": "Decide qué hacer con lo que sobra",
+      "texto": "El código sin requisito tiene dos salidas: se quita o se convierte en una petición que alguien aprueba. Si se queda sin más, la próxima comparación volverá a señalarlo."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0091",
+    "CAP-0143",
+    "CAP-0013",
+    "CAP-0060"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 13 y apéndices A y C, páginas 294, 376, 381, 408 y 455."
+}

@@ -1,0 +1,53 @@
+{
+  "id": "CAP-0052",
+  "definicion": "Es una forma de trabajar en la que cada regla se acuerda discutiendo ejemplos concretos con quien conoce el negocio. Los que valen se guardan junto a la regla, se convierten en pruebas y siguen sirviendo de explicación cuando el programa ya está en marcha.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Qué añade a tener unos cuantos ejemplos",
+      "parrafos": [
+        "Los ejemplos se pueden escribir al final, para ilustrar algo que ya se decidió. Aquí van primero y sirven para decidir. Alguien del negocio, alguien que programa y alguien que piensa en lo que puede salir mal miran el mismo caso, y cada uno ve cosas distintas. En un equipo pequeño, una persona puede hacer dos de esos papeles.",
+        "El agente ayuda a preparar la conversación y a ordenar lo acordado. Lo que no debe hacer es elegir el resultado. Si él escribe la regla, los ejemplos y el código, los ejemplos confirman su propia interpretación, incluso cuando es equivocada."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "El cambio de turno en un hospital",
+      "parrafos": [
+        "En un hospital, dos enfermeras pueden intercambiar un turno si ninguna trabaja más de 12 horas seguidas. El agente propone un ejemplo: Rosa acaba a las 8 de la mañana y toma el turno de las 6 de la tarde de ese mismo día. Según la regla está permitido, porque no son horas seguidas.",
+        "La supervisora lo ve y dice que no, que entre dos turnos tiene que haber al menos 12 horas de descanso, y que además una de las dos estaba de refuerzo. De un solo ejemplo salen dos condiciones que nadie había mencionado. Se añaden a la regla, el ejemplo se guarda con el resultado correcto y se preparan otros dos, uno con 12 horas justas y otro con 11."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Cuándo se cambian los ejemplos",
+      "parrafos": [
+        "Si la regla cambia, se discuten de nuevo los ejemplos afectados y se aprueban con ella. Modificar un ejemplo para que el programa pase le quita todo su valor."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Lleva escenarios preparados a la reunión",
+      "texto": "Usa esta skill cuando los requisitos estén redactados. Propone casos con Dado, Cuando y Entonces para cada regla y apunta las preguntas sin respuesta, que son las que hay que llevar a quien conoce el negocio.",
+      "pieza": "S-escenarios"
+    },
+    {
+      "titulo": "Pide un ejemplo suelto cuando dudes de una regla",
+      "texto": "Esta petición es más ligera y vale para una sola regla, sin preparar un cambio entero.",
+      "pieza": "P-028"
+    },
+    {
+      "titulo": "Guarda pocos y que enseñen algo",
+      "texto": "Diez ejemplos que aclaran una decisión cada uno se leen. Cien parecidos se aprueban sin mirar."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0011",
+    "CAP-0027",
+    "CAP-0055",
+    "CAP-0026"
+  ],
+  "fuentes": [],
+  "libro": "Capítulo 4 y apéndices A y C, páginas 91, 93, 94, 95, 96, 114, 121, 368, 395 y 453."
+}

@@ -1,0 +1,55 @@
+{
+  "id": "CAP-0094",
+  "definicion": "Cada cambio guarda quién lo pidió, con qué palabras, cuándo y qué problema quería resolver. Al terminar se añade qué se hizo y dónde. Con eso, meses después se puede entender una decisión sin buscar a quien la tomó.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Lo que se pierde al resumir",
+      "parrafos": [
+        "Una petición se transforma cada vez que alguien la cuenta. «Los clientes se lían con las fechas» pasa a ser «cambiar el formato de la fecha», y al programador le llega «poner el mes en letra». Cada paso es razonable, y la solución puede no resolver lo que le ocurría a la gente.",
+        "Por eso se guardan las palabras originales. Si la solución no funciona, se vuelve a ellas y se lee de nuevo el problema. También hace falta un porqué al final del recorrido: quien revisa un cambio hecho por un agente necesita entenderlo, y el código solo le cuenta el cómo."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Las fechas de una agencia de viajes",
+      "parrafos": [
+        "Una agencia de viajes recibe una queja por teléfono. En vez de abrir una tarea que diga «cambiar el formato de la fecha», el agente guarda la petición como llegó y pregunta lo que falta:"
+      ],
+      "codigo": "INT-0023\n  quién: Carmen, atención al cliente\n  cuándo: 09/04, después de tres llamadas\n  sus palabras: «Se presentan en el aeropuerto\n    un día tarde, sobre todo con vuelos de noche»\n  problema: el cliente cree que ==el vuelo de las 00:30\n    del martes sale la noche del martes==\n  sabrá que está resuelto: cuando dejen de llamar por esto",
+      "despues": [
+        "Con la tarea original se habría puesto el mes en letra y las llamadas habrían seguido. Con el problema delante, la solución es otra: el billete dice «noche del lunes al martes» y recuerda a qué hora hay que estar en el aeropuerto."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Guarda la petición antes de proponer nada",
+      "texto": "Usa esta skill cuando llegue una petición, una queja o un dato de uso que pueda acabar en un cambio. Copia las palabras, busca el problema que hay detrás y mira si alguien lo había pedido ya.",
+      "pieza": "S-registrar-intencion"
+    },
+    {
+      "titulo": "Cierra con una nota para quien revisa",
+      "texto": "Esta petición pide explicar qué cambió, en qué requisito y en qué parte del código, con dos o tres preguntas que quien revisa tiene que saber contestar.",
+      "pieza": "P-063"
+    },
+    {
+      "titulo": "Enlaza lo que se ejecutó",
+      "texto": "Esta otra pide dejar los datos que demuestran el trabajo: lo leído, lo tocado, la orden lanzada y su resultado.",
+      "pieza": "P-062"
+    },
+    {
+      "titulo": "Pide un resumen rápido antes de confirmar",
+      "texto": "La skill lee los cambios que todavía no se han guardado en Git y señala riesgos, como una prueba que falta. No ve los ficheros nuevos que aún no has añadido a Git. Es una ayuda para empezar a leer y no sustituye a la revisión.",
+      "pieza": "S-resumen-cambios"
+    }
+  ],
+  "relacionadas": [
+    "CAP-0092",
+    "CAP-0013",
+    "CAP-0292",
+    "CAP-0099"
+  ],
+  "fuentes": [],
+  "libro": "Capítulos 5, 9 y 18 y apéndices A, B y C, páginas 133, 205, 212, 213, 338, 384, 387, 424, 452, 455 y 460."
+}

@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0119",
+  "definicion": "Entregar un cambio es llevarlo de «las pruebas pasan» a «ya se puede usar», con su paquete identificado, su explicación y una persona que lo autoriza. Un cambio terminado que nadie ha entregado todavía no le sirve a nadie.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "El tramo que se suele olvidar",
+      "parrafos": [
+        "Para quien programa, el trabajo parece acabar al integrar. Para quien lo pidió, empieza cuando puede usarlo. Entre los dos momentos hay preguntas que alguien tiene que responder: a qué clientes llega, si hay que avisarlos, si se enciende para todos a la vez y quién mira que vaya bien los primeros días.",
+        "Un agente puede reunir casi toda la información, porque está en el repositorio. Autorizar la entrega es distinto. Depende de cosas que el repositorio no sabe, como que el lunes empieza una campaña o que la persona de soporte está de vacaciones."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "Las recetas repetidas de una farmacia",
+      "parrafos": [
+        "Una farmacia de barrio pidió poder repetir una receta desde el móvil. El cambio se integró un martes con todo en verde. El viernes, la farmacéutica pregunta cuándo estará, y descubre que nadie lo había entregado.",
+        "Al preparar la entrega salen tres asuntos. La pantalla funciona, pero los clientes no saben que existe, así que hay que añadir un cartel en el mostrador. La primera semana se activará solo para veinte personas conocidas. Y Elena, que atiende por las tardes, apuntará lo que le cuenten. Con eso escrito, la farmacéutica da el sí. A la semana siguiente, dos de los veinte no encuentran el botón, se cambia de sitio y se abre para todos."
+      ]
+    },
+    {
+      "tipo": "nota",
+      "titulo": "Qué diferencia hay con publicar una versión",
+      "parrafos": [
+        "Publicar una versión habla del paquete: qué lleva, de dónde sale y cómo se deshace. Entregar el cambio mira a quien lo pidió y comprueba que le ha llegado y que le sirve."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Prepara la entrega en cuanto el cambio esté integrado",
+      "texto": "Usa esta skill para saber qué se va a publicar, con qué paquete y cómo se volvería atrás. Deja los datos listos y espera tu decisión. El aviso a los usuarios y el seguimiento los tienes que organizar tú.",
+      "pieza": "S-entregar"
+    },
+    {
+      "titulo": "Avisa a quien lo pidió",
+      "texto": "Es la comprobación más barata de todas. Si la persona lo prueba y no resuelve su problema, lo sabrás el primer día."
+    },
+    {
+      "titulo": "Guarda lo que se aprende los primeros días",
+      "texto": "Lo que digan los usuarios vuelve al principio como una petición nueva, con sus palabras."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0114",
+    "CAP-0295",
+    "CAP-0117",
+    "CAP-0094"
+  ],
+  "fuentes": [],
+  "libro": "Apéndices A y C, páginas 413 y 456."
+}
