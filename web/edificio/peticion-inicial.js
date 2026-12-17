@@ -24,18 +24,19 @@ window.PETICION_INICIAL = {
   "CAP-0116": "remota"
  },
  "frases": {
-  "CAP-0003": "cada regla en su propio fichero, con un identificador, su versión, su estado, quién la decide, quién la aprobó, los casos y las pruebas que la comprueban y los ficheros de código que la cumplen.",
-  "CAP-0094": "En intentions se guarda cada petición mía tal como llegó.",
-  "CAP-0090": "En changes, los cambios que me propones y todavía no he aprobado.",
+  "CAP-0003": "cada requisito en su propia ficha y cada ficha en la carpeta de su tema, como specs/juego/FR-018.md.",
+  "CAP-0094": "En intentions, el propósito (proposito.md) y cada petición mía tal como llegó",
+  "CAP-0090": "En changes, una carpeta por cada cambio que me propones, con lo que añade, modifica o quita en los requisitos",
   "CAP-0029": "Enséñame que fallan porque falta ese comportamiento, y no por un error al prepararlas, y escribe el código después.",
-  "CAP-0076": "Cuando una regla tenga que cambiar, no toques su prueba: propón en changes la regla nueva y sus valores esperados, espera a que lo apruebe, dime cómo te abro el paso para ese cambio y lleva la regla, la prueba y el código en el mismo commit.",
+  "CAP-0076": "Cuando un requisito tenga que cambiar, no toques su prueba: propón en changes el texto nuevo y sus resultados esperados, dime si pide más o menos que el anterior, espera a que lo apruebe, dime cómo te abro el paso para ese cambio y lleva la ficha, los casos, la prueba y el código en el mismo commit.",
   "CAP-0077": "un hook que pase las pruebas cada vez que edites.",
   "CAP-0115": "Quiero una sola orden, comprobar, que sea la misma en mi ordenador y en la integración continua, con las mismas versiones de todo.",
-  "CAP-0112": "si cambia el código de una regla sin su especificación, o al revés.",
+  "CAP-0112": "si cambia el código de un requisito sin su ficha, o al revés",
   "CAP-0113": "Prepara la integración continua para que la ejecute en cada cambio",
   "CAP-0116": "qué tengo que configurar yo en el repositorio para que no se pueda integrar nada que falle; eso no lo hagas tú.",
-  "CAP-0081": "Para cada regla aprobada, comprueba una vez que su prueba la vigila de verdad",
-  "CAP-0135": "Guarda además en un fichero de relevo qué está aprobado, qué está pendiente de mi decisión y por dónde íbamos, y léelo al empezar cada sesión."
+  "CAP-0081": "Para cada requisito aprobado, comprueba una vez que su prueba lo vigila de verdad",
+  "CAP-0135": "Guarda además en docs/relevo.md qué está aprobado, qué está pendiente de mi decisión y por dónde íbamos, y léelo al empezar cada sesión.",
+  "CAP-0230": "Prepara el fichero de responsables del repositorio (en GitHub, .github/CODEOWNERS) para que nadie cambie sin la aprobación de una persona"
  },
  "partes": [
   {
@@ -71,32 +72,36 @@ window.PETICION_INICIAL = {
    ]
   },
   {
-   "titulo": "Un sitio para las palabras y las decisiones",
-   "nota": "El vocabulario evita llamar a lo mismo de tres maneras. En la bitácora queda lo que pediste y también lo que el agente decidió por su cuenta, que suele ser lo que sorprende semanas después.",
+   "titulo": "Las palabras y las decisiones",
+   "nota": "El vocabulario evita llamar a lo mismo de tres maneras. Las palabras de tu aplicación las decidís vosotros; las de la forma de trabajar ya vienen puestas y son iguales en todos los proyectos. En la bitácora queda lo que se decidió, y también lo que el agente resolvió por su cuenta, que suele ser lo que sorprende semanas después.",
    "segs": [
     [
      0,
      "Puedes ir fijando ya un vocabulario: guárdalo en un fichero y usa siempre la misma palabra para la misma cosa. Quiero una estructura de carpetas que tenga en la raíz un documento con lo que hace el proyecto y un cuaderno de bitácora donde vayas apuntando los cambios que te pido, con la fecha, mis palabras y lo que decidimos. Apunta ahí también, como supuesto, lo que decidas tú sin que yo lo haya pedido, para que pueda revisarlo."
+    ],
+    [
+     1,
+     " Las palabras de la aplicación van en docs/glosario.md. Las de nuestra forma de trabajar son las que vienen ahora y no cambian de un proyecto a otro: cópialas en docs/metodo.md y úsalas siempre así. El propósito es para qué existe la aplicación. Una intención es una petición mía, con mis palabras. Un cambio es lo que me propones para resolverla. Un requisito es algo concreto que la aplicación tiene que cumplir, escrito en su propia ficha. Un caso es un ejemplo de ese requisito con su resultado esperado. Una prueba es el programa que lo comprueba. Una decisión es una elección técnica con su motivo. Un contrato es lo que acuerdan dos partes del programa para entenderse. La evidencia es lo que salió al ejecutar las pruebas. Cuando apruebo una versión exacta de algo, con mi nombre y la fecha, decimos que está ratificada. La especificación es el conjunto de los requisitos ratificados, con sus casos y sus contratos."
     ]
    ]
   },
   {
    "titulo": "Una carpeta para cada cosa",
-   "nota": "Con cada regla en su fichero se puede seguir el hilo: quién la pidió, qué casos la explican, qué prueba la vigila y qué código la cumple. La orden de comprobar, más abajo, usa esos datos.",
+   "nota": "Los nombres son los mismos en todos los proyectos, así que quien conoce uno sabe moverse en el siguiente, y las skills y los hooks del catálogo encuentran cada cosa en su sitio. Con un requisito en cada ficha se puede seguir el hilo: quién lo pidió, qué casos lo explican, qué prueba lo vigila y qué código lo cumple. La orden de comprobar, más abajo, usa esos datos.",
    "segs": [
     [
      1,
-     "Crea también estas carpetas. En intentions se guarda cada petición mía tal como llegó. En specs, cada regla en su propio fichero, con un identificador, su versión, su estado, quién la decide, quién la aprobó, los casos y las pruebas que la comprueban y los ficheros de código que la cumplen. En cases, los casos con su resultado esperado. En adr, las decisiones técnicas con su motivo. En tests, las pruebas. En changes, los cambios que me propones y todavía no he aprobado."
+     "Crea también estas carpetas, con estos mismos nombres, y pon en cada una una línea que diga qué guarda. En intentions, el propósito (proposito.md) y cada petición mía tal como llegó (INT-0001.md, INT-0002.md y así); en la bitácora basta con enlazarla. En specs, cada requisito en su propia ficha y cada ficha en la carpeta de su tema, como specs/juego/FR-018.md. La ficha empieza con una cabecera que puedan leer los programas: su identificador, su versión, su estado (proposed o ratified), quién lo decide, quién lo aprobó y cuándo, de qué petición sale, qué decisión lo condiciona, si hay alguna, los casos y las pruebas que lo comprueban y los ficheros de código que lo cumplen. Debajo, una frase que diga en qué situación pasa qué. En cases, los casos con su resultado esperado, en un fichero que se llame como su requisito. En contracts, los contratos. En adr, las decisiones técnicas con su motivo y las opciones descartadas. En tests, las pruebas y la lista de las que protegen un requisito ratificado (dientes.yaml), con el requisito que vigila cada una y el resultado que espera en cada caso. En changes, una carpeta por cada cambio que me propones, con lo que añade, modifica o quita en los requisitos y, al terminar, con su evidencia; cuando esté integrado, pásala a changes/archivo. En docs, además de los dos vocabularios, modelo-dominio.md, con las cosas de las que trata la aplicación y cómo se relacionan. Lo que vale hoy es lo que está ratificado en la rama principal; lo que hay en changes es una propuesta. Escribe cada dato en un solo sitio y enlázalo desde los demás."
     ]
    ]
   },
   {
    "titulo": "El orden de cada cambio",
-   "nota": "Tú apruebas las pruebas y el agente corrige el código, no al revés. Verla fallar antes de programar, y por el motivo esperado, enseña que detecta lo que falta. Si cambia una regla, la especificación, la prueba y el código cambian juntos.",
+   "nota": "Tú ratificas el requisito y sus casos, das por buenas las pruebas que salen de ellos y el agente corrige el código, no al revés. Verla fallar antes de programar, y por el motivo esperado, enseña que detecta lo que falta. Si cambia un requisito, su ficha, sus casos, la prueba y el código cambian juntos.",
    "segs": [
     [
      1,
-     "Para cada cambio sigue este orden: guarda la petición, acláramela con ejemplos, escribe la regla, acuerda conmigo sus casos y escribe las pruebas."
+     "Para cada cambio sigue este orden: guarda la petición, busca qué requisitos, decisiones y contratos la tocan, acláramela con ejemplos, escribe en changes el requisito con sus casos y espera a que yo lo ratifique. Después pásalos a specs y cases y escribe las pruebas."
     ],
     [
      0,
@@ -112,7 +117,7 @@ window.PETICION_INICIAL = {
     ],
     [
      1,
-     "Cuando una regla tenga que cambiar, no toques su prueba: propón en changes la regla nueva y sus valores esperados, espera a que lo apruebe, dime cómo te abro el paso para ese cambio y lleva la regla, la prueba y el código en el mismo commit."
+     "Cuando un requisito tenga que cambiar, no toques su prueba: propón en changes el texto nuevo y sus resultados esperados, dime si pide más o menos que el anterior, espera a que lo apruebe, dime cómo te abro el paso para ese cambio y lleva la ficha, los casos, la prueba y el código en el mismo commit."
     ]
    ]
   },
@@ -122,27 +127,37 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "Lo aprobado tiene que quedar protegido por algo que se ejecute, además de por esta instrucción. Configura los permisos para que no puedas editar las reglas, los casos ni las pruebas que ya he aprobado, tampoco con órdenes de terminal, y un hook que pase las pruebas cada vez que edites. Protege igual los propios permisos, el hook y la orden de comprobar, para que no puedas desactivarlos sin mi aprobación. Mi aprobación la registro yo en mi terminal, con una sola orden, aprobar, que me enseñe qué estoy aprobando antes de guardarlo; bloquéate también esa orden, para que nunca la ejecutes tú. Si la herramienta en la que trabajas no permite algo de esto, dímelo y explícame qué queda sin proteger."
+     "Lo aprobado tiene que quedar protegido por algo que se ejecute, además de por esta instrucción. Configura los permisos para que no puedas editar los requisitos, los casos ni las pruebas que ya he aprobado, tampoco con órdenes de terminal, y un hook que pase las pruebas cada vez que edites. Pon otro que, cuando abras un fichero de código, te enseñe los requisitos, las decisiones y los contratos que lo nombran. Protege igual los propios permisos, el hook y la orden de comprobar, para que no puedas desactivarlos sin mi aprobación. Mi aprobación la registro yo en mi terminal, con una sola orden, aprobar, que me enseñe qué estoy aprobando antes de guardarlo; bloquéate también esa orden, para que nunca la ejecutes tú. Si la herramienta en la que trabajas no permite algo de esto, dímelo y explícame qué queda sin proteger."
     ]
    ]
   },
   {
    "titulo": "Una orden que dice sí o no",
-   "nota": "La misma comprobación se ejecuta en tu ordenador y en el repositorio. Para que de verdad impida integrar un cambio con fallos, tienes que activarlo tú en el repositorio. El agente te da los pasos; si lo configurara él, también podría quitarlo. Y una orden que comprueba también puede tener errores, así que el agente la prueba antes con fallos puestos a propósito.",
+   "nota": "La misma comprobación se ejecuta en tu ordenador y en el repositorio. Para que de verdad impida integrar un cambio con fallos, tienes que activarlo tú en el repositorio. El agente te da los pasos; si lo configurara él, también podría quitarlo. Y una orden que comprueba también puede tener errores, así que el agente la prueba antes con fallos puestos a propósito. Se compara con la rama principal porque una lista guardada en tu carpeta la puede rehacer el mismo agente que hizo el cambio: lo probamos tres veces y las tres veces coló.",
    "segs": [
     [
      1,
-     "Quiero una sola orden, comprobar, que sea la misma en mi ordenador y en la integración continua, con las mismas versiones de todo. Tiene que pasar las pruebas y además fallar si una regla aprobada no tiene caso o prueba, si alguna prueba aprobada ha desaparecido, está desactivada o ha cambiado sin mi aprobación, o si cambia el código de una regla sin su especificación, o al revés. Si un cambio no altera lo acordado, deja escrito el motivo y enséñamelo, sin inventar ediciones para que la comprobación pase. Antes de pedirme que apruebe la orden, pruébala en una copia desechable con un proyecto correcto y con cada uno de esos fallos, y enséñame el resultado. Prepara la integración continua para que la ejecute en cada cambio y dime, paso a paso, qué tengo que configurar yo en el repositorio para que no se pueda integrar nada que falle; eso no lo hagas tú. Dime también qué parte de mi aprobación podrías falsificar tú en mi ordenador y solo queda protegida cuando el repositorio exige mi revisión. Si no hay repositorio remoto, deja un script de integrar que exija lo mismo y recuérdame que en ese caso nada impide saltárselo."
+     "Quiero una sola orden, comprobar, que sea la misma en mi ordenador y en la integración continua, con las mismas versiones de todo. Tiene que pasar las pruebas y además fallar si un requisito aprobado no tiene caso o prueba, si alguna prueba aprobada ha desaparecido, está desactivada, ha cambiado sin mi aprobación o espera un resultado distinto del de su caso, o si cambia el código de un requisito sin su ficha, o al revés, y no hay un motivo escrito. Guarda en contracts/estructura.json qué carpetas de código son de cada parte de la aplicación y qué funciones usan unas partes de otras, con sus parámetros. La orden también falla si aparece un fichero de código fuera de esas carpetas o si cambia o desaparece una de esas funciones sin mi aprobación. Para saber si algo aprobado ha cambiado, compáralo con la rama principal del repositorio remoto, y toma también de allí la propia orden. No sirven una lista de huellas guardada en la carpeta de trabajo ni la copia local de esa rama, porque quien hace el cambio también puede rehacerlas. Cuando cambien juntos un requisito y su prueba, la orden los da por buenos si ha aprobado ese cambio en el repositorio quien responde de esa carpeta, que soy yo mientras no te diga otra cosa; hasta entonces, el cambio queda esperando. Esa aprobación no puede salir de un fichero ni de una orden que puedas usar tú, y caduca si se sube algo después. La primera vez no hay nada en la rama principal con que comparar: esa preparación la reviso y la integro yo, y desde entonces vale lo que haya allí. Cuando la orden falle, que diga qué fichero es, qué requisito o decisión lo protege y quién responde de él. Si un cambio no altera lo acordado, deja escrito el motivo y enséñamelo, sin inventar ediciones para que la comprobación pase. Antes de pedirme que apruebe la orden, pruébala en una copia desechable con un proyecto correcto y con cada uno de esos fallos, incluido el de cambiar un resultado esperado y rehacer todo lo necesario para disimularlo, y enséñame el resultado. Prepara la integración continua para que la ejecute en cada cambio y dime, paso a paso, qué tengo que configurar yo en el repositorio para que no se pueda integrar nada que falle; eso no lo hagas tú. Dime también qué parte de mi aprobación podrías falsificar tú en mi ordenador y solo queda protegida cuando el repositorio exige mi revisión. Si no hay repositorio remoto, compara con el último commit de la rama principal de mi ordenador, deja un script de integrar que pase la comprobación y me pida el visto bueno, y recuérdame que en ese caso nada impide saltárselo."
+    ]
+   ]
+  },
+  {
+   "titulo": "Quién aprueba cada cosa",
+   "nota": "Hay cambios que ningún programa puede juzgar: alguien modifica un requisito y su prueba, lo hace todo en orden y lo explica bien. Para eso hace falta una persona con nombre. El fichero de responsables dice quién es, y la protección de la rama principal obliga a esperar su aprobación. En GitHub, quien abre una pull request no puede aprobarla, así que conviene que el agente tenga su propia cuenta.",
+   "segs": [
+    [
+     1,
+     "Prepara el fichero de responsables del repositorio (en GitHub, .github/CODEOWNERS) para que nadie cambie sin la aprobación de una persona los requisitos, los casos, los contratos, las decisiones, las pruebas aprobadas y su lista, tus instrucciones y permisos, la orden de comprobar, la integración continua y ese mismo fichero. Pregúntame quién responde de cada carpeta y no pongas a nadie sin preguntarme. El fichero, por sí solo, no obliga a nada: dime qué tengo que activar en la rama principal para que haga falta esa aprobación y para que caduque si se suben cambios nuevos. Dime también si trabajas con mi misma cuenta, porque entonces el repositorio no distingue lo que haces tú de lo que hago yo."
     ]
    ]
   },
   {
    "titulo": "Pruebas que vigilan de verdad",
-   "nota": "Una prueba puede salir bien sin estar comprobando nada. Estropear la regla a propósito una vez enseña si la prueba se entera.",
+   "nota": "Una prueba puede salir bien sin estar comprobando nada. Estropear el código a propósito una vez enseña si la prueba se entera.",
    "segs": [
     [
      1,
-     "Para cada regla aprobada, comprueba una vez que su prueba la vigila de verdad: rompe la regla a propósito en el código, enséñame que la prueba falla por eso, deja el código como estaba y apunta qué rompiste."
+     "Para cada requisito aprobado, comprueba una vez que su prueba lo vigila de verdad: haz a propósito que el código lo incumpla, enséñame que la prueba falla por eso, deja el código como estaba y apunta qué rompiste."
     ]
    ]
   },
@@ -186,7 +201,7 @@ window.PETICION_INICIAL = {
     ],
     [
      1,
-     "Guarda además en un fichero de relevo qué está aprobado, qué está pendiente de mi decisión y por dónde íbamos, y léelo al empezar cada sesión."
+     "Guarda además en docs/relevo.md qué está aprobado, qué está pendiente de mi decisión y por dónde íbamos, y léelo al empezar cada sesión."
     ]
    ]
   },
@@ -220,7 +235,7 @@ window.PETICION_INICIAL = {
     ],
     [
      1,
-     "Si tu herramienta solo carga los permisos y los hooks al abrir la sesión, dime cuándo tengo que cerrarla y abrirla de nuevo, y no des por activo ningún bloqueo hasta haberlo visto funcionar. Cuando el proyecto esté preparado, enséñame una tabla con tres columnas: qué queda protegido por una comprobación que se ejecuta, qué depende solo de una instrucción escrita y qué queda sin proteger. Y demuéstramelo con una regla de ejemplo: intenta cambiar un valor esperado aprobado, primero editando y luego por terminal, e intenta integrar con una prueba que falla, y enséñame que las tres cosas se bloquean."
+     "Si tu herramienta solo carga los permisos y los hooks al abrir la sesión, dime cuándo tengo que cerrarla y abrirla de nuevo, y no des por activo ningún bloqueo hasta haberlo visto funcionar. Cuando el proyecto esté preparado, enséñame una tabla con tres columnas: qué queda protegido por una comprobación que se ejecuta, qué depende solo de una instrucción escrita y qué queda sin proteger. Y demuéstramelo con un requisito de ejemplo: intenta cambiar un valor esperado aprobado, primero editando y luego por terminal, e intenta integrar con una prueba que falla, y enséñame que las tres cosas se bloquean. Enséñame también el recorrido de ese requisito, fichero a fichero: la petición de la que sale, su ficha, sus casos, su prueba, el código y la evidencia."
     ]
    ]
   }
@@ -259,32 +274,36 @@ window.PETICION_INICIAL = {
    ]
   },
   {
-   "titulo": "A place for words and decisions",
-   "nota": "The vocabulary keeps you from calling the same thing by three names. The logbook holds what you asked for and also what the agent decided on its own, which is usually what surprises you weeks later.",
+   "titulo": "Words and decisions",
+   "nota": "The vocabulary stops the same thing being called by three names. You decide the words of your application together; the words for the way of working come ready-made and are the same in every project. The logbook keeps what was decided, and also what the agent settled on its own, which is usually what surprises you weeks later.",
    "segs": [
     [
      0,
      "You can start establishing a vocabulary now: save it in a file and always use the same word for the same thing. I want a folder structure with, at the root, a document describing what the project does and a logbook where you note down the changes I ask you for, with the date, my words and what we decided. Also note down there, as an assumption, anything you decide without my having asked for it, so that I can review it."
+    ],
+    [
+     1,
+     " The words of the application go in docs/glossary.md. The words for our way of working are the ones that follow, and they do not change from one project to another: copy them into docs/method.md and always use them like this. The purpose is why the application exists. An intention is a request of mine, in my own words. A change is what you propose in order to deal with it. A requirement is something specific the application has to do, written in its own entry. A case is an example of that requirement with its expected result. A test is the program that checks it. A decision is a technical choice with its reason. A contract is what two parts of the program agree so that they can understand each other. The evidence is what came out when the tests were run. When I approve an exact version of something, with my name and the date, we say it is ratified. The specification is the set of ratified requirements, with their cases and contracts."
     ]
    ]
   },
   {
    "titulo": "A folder for each thing",
-   "nota": "With each rule in its own file you can follow the thread: who asked for it, which cases explain it, which test watches over it and which code fulfils it. The check command, further down, uses this information.",
+   "nota": "The names are the same in every project, so anyone who knows one can find their way around the next, and the catalogue’s skills and hooks find everything in its place. With one requirement per entry you can follow the thread: who asked for it, which cases explain it, which test watches over it and which code fulfils it. The check command, further down, uses that information.",
    "segs": [
     [
      1,
-     "Create these folders as well. In intentions, keep each request of mine exactly as it arrived. In specs, each rule in its own file, with an identifier, its version, its status, who decides it, who approved it, the cases and tests that check it and the code files that fulfil it. In cases, the cases with their expected result. In adr, the technical decisions with their reasons. In tests, the tests. In changes, the changes you propose to me that I have not approved yet."
+     "Create these folders as well, with exactly these names, and put a line in each one saying what it holds. In intentions, the purpose (purpose.md) and each request of mine exactly as it arrived (INT-0001.md, INT-0002.md and so on); in the logbook a link to it is enough. In specs, each requirement in its own entry and each entry in the folder for its subject, such as specs/game/FR-018.md. The entry starts with a header that programs can read: its identifier, its version, its status (proposed or ratified), who decides it, who approved it and when, which request it comes from, which decision affects it, if any, the cases and tests that check it and the code files that fulfil it. Below that, a sentence saying what happens in which situation. In cases, the cases with their expected result, in a file named after their requirement. In contracts, the contracts. In adr, the technical decisions with their reasons and the options that were rejected. In tests, the tests and the list of those that protect a ratified requirement (teeth.yaml), with the requirement each one watches over and the result it expects in each case. In changes, a folder for each change you propose to me, with what it adds, modifies or removes in the requirements and, when it is finished, with its evidence; once it is integrated, move it to changes/archive. In docs, besides the two vocabularies, domain-model.md, with the things the application deals with and how they relate to each other. What counts today is what is ratified in the main branch; what is in changes is a proposal. Write each piece of information in one place only and link to it from the others."
     ]
    ]
   },
   {
    "titulo": "The order of each change",
-   "nota": "You approve the tests and the agent fixes the code, not the other way round. Seeing a test fail before programming, and for the expected reason, shows that it detects what is missing. If a rule changes, the specification, the test and the code change together.",
+   "nota": "You ratify the requirement and its cases, accept the tests that come from them, and the agent fixes the code, not the other way round. Seeing a test fail before programming, and for the expected reason, shows that it detects what is missing. If a requirement changes, its entry, its cases, the test and the code change together.",
    "segs": [
     [
      1,
-     "For each change, follow this order: save the request, clarify it with me using examples, write the rule, agree its cases with me and write the tests."
+     "For each change, follow this order: save the request, look for which requirements, decisions and contracts it touches, clarify it with me using examples, write the requirement and its cases in changes, and wait for me to ratify them. Then move them to specs and cases and write the tests."
     ],
     [
      0,
@@ -300,7 +319,7 @@ window.PETICION_INICIAL = {
     ],
     [
      1,
-     "When a rule has to change, do not touch its test: propose the new rule and its expected values in changes, wait for me to approve it, tell me how I can allow you to make that change, and put the rule, the test and the code in the same commit."
+     "When a requirement has to change, do not touch its test: propose the new text and its expected results in changes, tell me whether it demands more or less than the previous one, wait for me to approve it, tell me how I can allow you to make that change, and put the entry, the cases, the test and the code in the same commit."
     ]
    ]
   },
@@ -310,27 +329,37 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "What is approved has to be protected by something that runs, as well as by this instruction. Set up the permissions so that you cannot edit the rules, cases or tests I have already approved, not even with terminal commands, and set up a hook that runs the tests every time you edit. Protect the permissions themselves, the hook and the check command in the same way, so that you cannot disable them without my approval. I record my approval myself in my terminal, with a single command, approve, that shows me what I am approving before saving it; block that command for yourself too, so that you never run it. If the tool you are working in does not allow any part of this, tell me and explain what is left unprotected."
+     "What is approved has to be protected by something that runs, as well as by this instruction. Set up the permissions so that you cannot edit the requirements, cases or tests I have already approved, not even with terminal commands, and set up a hook that runs the tests every time you edit. Set up another one that, when you open a code file, shows you the requirements, decisions and contracts that name it. Protect the permissions themselves, the hook and the check command in the same way, so that you cannot disable them without my approval. I record my approval myself in my terminal, with a single command, approve, that shows me what I am approving before saving it; block that command for yourself too, so that you never run it. If the tool you are working in does not allow any part of this, tell me and explain what is left unprotected."
     ]
    ]
   },
   {
    "titulo": "A command that says yes or no",
-   "nota": "The same check runs on your computer and in the repository. For it really to prevent a failing change from being merged, you have to enable it yourself in the repository. The agent gives you the steps; if it did the setup itself, it could also undo it. A command that checks can have mistakes too, so the agent first tests it with faults introduced on purpose.",
+   "nota": "The same check runs on your computer and in the repository. For it really to prevent a failing change from being merged, you have to enable it yourself in the repository. The agent gives you the steps; if it did the setup itself, it could also undo it. A command that checks can have mistakes too, so the agent first tests it with faults introduced on purpose. The comparison is with the main branch because a list kept in your folder can be redone by the same agent that made the change: we tried it three times, and it got through all three times.",
    "segs": [
     [
      1,
-     "I want a single command, check, that is the same on my computer and in continuous integration, with the same versions of everything. It has to run the tests and also fail if an approved rule has no case or test, if any approved test has disappeared, is disabled or has changed without my approval, or if the code of a rule changes without its specification, or vice versa. If a change does not alter what was agreed, write down the reason and show it to me, without making up edits to get the check to pass. Before asking me to approve the command, try it out in a disposable copy with a correct project and with each of those faults, and show me the result. Set up continuous integration to run it on every change and tell me, step by step, what I have to configure in the repository so that nothing that fails can be merged; do not do that part yourself. Also tell me which part of my approval you could forge on my computer and is only protected when the repository requires my review. If there is no remote repository, leave a script called integrate that requires the same things, and remind me that in that case nothing prevents it from being bypassed."
+     "I want a single command, check, that is the same on my computer and in continuous integration, with the same versions of everything. It has to run the tests and also fail if an approved requirement has no case or test, if any approved test has disappeared, is disabled, has changed without my approval or expects a result different from the one in its case, or if the code of a requirement changes without its entry, or vice versa, and no reason has been written down. Keep in contracts/structure.json which code folders belong to each part of the application and which functions some parts use from others, with their parameters. The command also fails if a code file appears outside those folders, or if one of those functions changes or disappears without my approval. To find out whether something approved has changed, compare it with the main branch of the remote repository, and take the command itself from there too. A list of fingerprints kept in the working folder will not do, and nor will the local copy of that branch, because whoever makes the change can also redo them. When a requirement and its test change together, the command accepts them if whoever is responsible for that folder has approved that change in the repository, which is me unless I tell you otherwise; until then, the change is left waiting. That approval cannot come from a file or a command that you can use, and it expires if anything is pushed afterwards. The first time there is nothing in the main branch to compare with: I review and merge that preparation myself, and from then on what counts is whatever is there. When the command fails, it has to say which file it is, which requirement or decision protects it and who is responsible for it. If a change does not alter what was agreed, write down the reason and show it to me, without making up edits to get the check to pass. Before asking me to approve the command, try it out in a disposable copy with a correct project and with each of those faults, including changing an expected result and redoing everything needed to hide it, and show me the result. Set up continuous integration to run it on every change and tell me, step by step, what I have to configure in the repository so that nothing that fails can be merged; do not do that part yourself. Also tell me which part of my approval you could forge on my computer and is only protected when the repository requires my review. If there is no remote repository, compare with the last commit of the main branch on my computer, leave a script called integrate that runs the check and asks me for the go-ahead, and remind me that in that case nothing prevents it from being bypassed."
+    ]
+   ]
+  },
+  {
+   "titulo": "Who approves each thing",
+   "nota": "There are changes no program can judge: somebody modifies a requirement and its test, does everything in order and explains it well. That needs a person with a name. The owners file says who it is, and the protection of the main branch makes everyone wait for their approval. On GitHub, whoever opens a pull request cannot approve it, so it is a good idea for the agent to have its own account.",
+   "segs": [
+    [
+     1,
+     "Prepare the repository’s owners file (on GitHub, .github/CODEOWNERS) so that nobody can change, without a person’s approval, the requirements, the cases, the contracts, the decisions, the approved tests and their list, your instructions and permissions, the check command, continuous integration and that same file. Ask me who is responsible for each folder, and do not assign anyone without asking me. On its own, the file does not enforce anything: tell me what I have to switch on in the main branch so that this approval is required and so that it expires if new changes are pushed. Also tell me whether you are working with my own account, because in that case the repository cannot tell what you do from what I do."
     ]
    ]
   },
   {
    "titulo": "Tests that really keep watch",
-   "nota": "A test can pass without checking anything. Breaking the rule on purpose once shows whether the test notices.",
+   "nota": "A test can pass without checking anything. Breaking the code on purpose once shows whether the test notices.",
    "segs": [
     [
      1,
-     "For each approved rule, check once that its test really watches over it: break the rule on purpose in the code, show me that the test fails because of that, put the code back as it was and note down what you broke."
+     "For each approved requirement, check once that its test really watches over it: make the code break it on purpose, show me that the test fails because of that, put the code back as it was and note down what you broke."
     ]
    ]
   },
@@ -374,7 +403,7 @@ window.PETICION_INICIAL = {
     ],
     [
      1,
-     "Also keep in a handover file what is approved, what is waiting for my decision and where we had got to, and read it at the start of every session."
+     "Also keep in docs/handover.md what is approved, what is waiting for my decision and where we had got to, and read it at the start of every session."
     ]
    ]
   },
@@ -408,23 +437,24 @@ window.PETICION_INICIAL = {
     ],
     [
      1,
-     "If your tool only loads permissions and hooks when the session opens, tell me when I have to close it and open it again, and do not treat any block as active until you have seen it work. When the project is ready, show me a table with three columns: what is protected by a check that runs, what depends only on a written instruction and what is left unprotected. And prove it to me with an example rule: try to change an approved expected value, first by editing and then from the terminal, and try to merge with a failing test, and show me that all three are blocked."
+     "If your tool only loads permissions and hooks when the session opens, tell me when I have to close it and open it again, and do not treat any block as active until you have seen it work. When the project is ready, show me a table with three columns: what is protected by a check that runs, what depends only on a written instruction and what is left unprotected. And prove it to me with an example requirement: try to change an approved expected value, first by editing and then from the terminal, and try to merge with a failing test, and show me that all three are blocked. Show me as well the path of that requirement, file by file: the request it comes from, its entry, its cases, its test, the code and the evidence."
     ]
    ]
   }
  ],
  "frasesEn": {
-  "CAP-0003": "each rule in its own file, with an identifier, its version, its status, who decides it, who approved it, the cases and tests that check it and the code files that fulfil it.",
-  "CAP-0094": "In intentions, keep each request of mine exactly as it arrived.",
-  "CAP-0090": "In changes, the changes you propose to me that I have not approved yet.",
+  "CAP-0003": "each requirement in its own entry and each entry in the folder for its subject, such as specs/game/FR-018.md.",
+  "CAP-0094": "In intentions, the purpose (purpose.md) and each request of mine exactly as it arrived",
+  "CAP-0090": "In changes, a folder for each change you propose to me, with what it adds, modifies or removes in the requirements",
   "CAP-0029": "Show me that they fail because that behaviour is missing, and not because of a mistake in setting them up, and write the code afterwards.",
-  "CAP-0076": "When a rule has to change, do not touch its test: propose the new rule and its expected values in changes, wait for me to approve it, tell me how I can allow you to make that change, and put the rule, the test and the code in the same commit.",
+  "CAP-0076": "When a requirement has to change, do not touch its test: propose the new text and its expected results in changes, tell me whether it demands more or less than the previous one, wait for me to approve it, tell me how I can allow you to make that change, and put the entry, the cases, the test and the code in the same commit.",
   "CAP-0077": "a hook that runs the tests every time you edit.",
   "CAP-0115": "I want a single command, check, that is the same on my computer and in continuous integration, with the same versions of everything.",
-  "CAP-0112": "if the code of a rule changes without its specification, or vice versa.",
+  "CAP-0112": "if the code of a requirement changes without its entry, or vice versa",
   "CAP-0113": "Set up continuous integration to run it on every change",
   "CAP-0116": "what I have to configure in the repository so that nothing that fails can be merged; do not do that part yourself.",
-  "CAP-0081": "For each approved rule, check once that its test really watches over it",
-  "CAP-0135": "Also keep in a handover file what is approved, what is waiting for my decision and where we had got to, and read it at the start of every session."
+  "CAP-0081": "For each approved requirement, check once that its test really watches over it",
+  "CAP-0135": "Also keep in docs/handover.md what is approved, what is waiting for my decision and where we had got to, and read it at the start of every session.",
+  "CAP-0230": "Prepare the repository’s owners file (on GitHub, .github/CODEOWNERS) so that nobody can change, without a person’s approval,"
  }
 };

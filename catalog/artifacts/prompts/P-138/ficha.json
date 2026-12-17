@@ -9,10 +9,13 @@
   },
   "descripcion": null,
   "grupo": "Peticiones para el entorno del agente",
-  "version": "1.0",
-  "huella": "sha256:b3dec218f6b382538c18df41b8355e8bdc8349ee9e9651c17d9ed352d56ea8d1",
+  "version": "1.1",
+  "huella": "sha256:28d72002365341be53d474023d66381da6ddd7e78e304a40d5248100d31c745e",
   "archivo": "peticion.md",
-  "versionAnterior": null,
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:b3dec218f6b382538c18df41b8355e8bdc8349ee9e9651c17d9ed352d56ea8d1"
+  },
   "capacidades": [],
   "capacidadesPropuestas": [
     "CAP-0085",

@@ -82,7 +82,7 @@ function prepararPaginas(carpeta, ruta) {
 // destinos relativos del libro. En el catálogo del equipo se enseña la otra variante y los destinos se escriben desde su
 // carpeta, para que se pueda salir aunque falle el JavaScript (cargar.js solo les añade ?lang=).
 function adaptarParaEquipo(fichero) {
-  const DESTINOS = { explorar: './', libroCat: '../../catalogosdd/', otro: '../../catalogosdd/', equipoCat: './', guia: '../../catalogosdd/guia/', glosario: '../../catalogosdd/glosario/', agentes: '../agentes.html' };
+  const DESTINOS = { explorar: './', libroCat: '../../catalogosdd/', otro: '../../catalogosdd/', equipoCat: './', guia: '../../catalogosdd/guia/', modelo: '../../catalogosdd/modelo/', glosario: '../../catalogosdd/glosario/', agentes: '../agentes.html' };
   let h = fs.readFileSync(fichero, 'utf8');
   const cambia = (re, f, minimo) => { let n = 0; h = h.replace(re, (...a) => { n++; return f(...a); }); if (n < minimo) throw new Error(`equipo/index.html: no encuentro ${re} (${n})`); };
   cambia(/<title>[^<]*<\/title>/, () => '<title>Catálogo del equipo · hardMent</title>', 1);
@@ -112,6 +112,7 @@ fs.copyFileSync(path.join(DIST, 'general/catalogo.json'), path.join(catalogoSdd,
 ponIngles('general', catalogoSdd);
 prepararPaginas(catalogoSdd, 'catalogosdd');
 prepararPaginas(path.join(catalogoSdd, 'glosario'), 'catalogosdd/glosario');
+prepararPaginas(path.join(catalogoSdd, 'modelo'), 'catalogosdd/modelo');
 if (guiaApartada) { fs.renameSync(path.join(guiaApartada, 'guia'), guia); fs.rmSync(guiaApartada, { recursive: true, force: true }); }
 
 // 2. Páginas del sistema
@@ -122,6 +123,7 @@ prepararPaginas(sistema, 'conocimiento-agentico');
 // 3. Catálogo del equipo (local): el mismo edificio con otro índice
 const equipo = path.join(sistema, 'equipo');
 copiar(EDIFICIO, equipo);
+fs.rmSync(path.join(equipo, 'modelo'), { recursive: true, force: true });
 fs.rmSync(path.join(equipo, 'glosario'), { recursive: true, force: true });   // el glosario es uno: vive en el catálogo del libro
 fs.copyFileSync(path.join(MCP, 'buscar.js'), path.join(equipo, 'buscar.js'));
 fs.copyFileSync(path.join(DIST, 'equipo/catalogo.json'), path.join(equipo, 'catalogo.json'));

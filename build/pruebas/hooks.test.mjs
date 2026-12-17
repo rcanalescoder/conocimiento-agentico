@@ -9,9 +9,9 @@ import { fileURLToPath } from 'node:url';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const N = {
-  es: { dir: (id) => path.join(RAIZ, 'catalog/artifacts/hooks', id), inicio: 'inicio', proteger: 'proteger-ratificado', editar: 'tras-editar', pend: 'pendientes', estricto: 'pendientes-estricto', relevo: 'anotar-relevo', terminal: 'vigilar-terminal',
+  es: { dir: (id) => path.join(RAIZ, 'catalog/artifacts/hooks', id), inicio: 'inicio', proteger: 'proteger-ratificado', afecta: 'que-afecta', editar: 'tras-editar', pend: 'pendientes', estricto: 'pendientes-estricto', relevo: 'anotar-relevo', terminal: 'vigilar-terminal',
     dientes: 'tests/dientes', prueba: 'prueba', estado: 'Estado: ratificada', borrador: 'Estado: borrador', constitucion: 'docs/constitucion.md', docRelevo: 'docs/relevo.md', punto: 'desechables/punto-de-trabajo.md', tareas: 'tareas.md', aplaz: '.claude/aplazamientos.txt', env: 'SDD_CAMBIO', conoce: 'Punto de trabajo' },
-  en: { dir: () => path.join(RAIZ, 'web/traduccion-en/programas'), inicio: 'start', proteger: 'protect-ratified', editar: 'after-edit', pend: 'pending', estricto: 'pending-strict', relevo: 'write-handover', terminal: 'watch-terminal',
+  en: { dir: () => path.join(RAIZ, 'web/traduccion-en/programas'), inicio: 'start', proteger: 'protect-ratified', afecta: 'what-applies', editar: 'after-edit', pend: 'pending', estricto: 'pending-strict', relevo: 'write-handover', terminal: 'watch-terminal',
     dientes: 'tests/teeth', prueba: 'test', estado: 'Status: ratified', borrador: 'Status: draft', constitucion: 'docs/constitution.md', docRelevo: 'docs/handover.md', punto: 'throwaway/where-we-left-off.md', tareas: 'tasks.md', aplaz: '.claude/postponed.txt', env: 'SDD_CHANGE', conoce: 'Where we left off' }
 };
 
@@ -57,6 +57,17 @@ for (const [idioma, n] of Object.entries(N)) {
     assert.equal(lanza(n, 'H-02', n.proteger, d, { tool_input: { notebook_path: path.join(d, 'cases/n.ipynb') } }).decision, 'pregunta');
   });
 
+  test(`${idioma}: H-02 y H-08 reconocen una ficha ratificada en su cabecera, en castellano o en inglés`, () => {
+    const ficha = (estado) => `---\nid: FR-018\n${estado}\nversion: 2\n---\n\nTexto del requisito.\n`;
+    const d = proyecto(n, { 'specs/juego/FR-018.md': ficha('status: ratified'), 'specs/juego/FR-019.md': ficha('estado: ratificado'), 'specs/juego/FR-020.md': ficha('status: "approved"'),
+      'specs/juego/FR-021.md': ficha('status: proposed'), 'specs/juego/FR-022.md': ficha('estado: propuesto'),
+      'specs/juego/FR-023.md': ficha('status: ratified-old'), 'specs/juego/FR-024.md': ficha('status: proposed') + '\nEjemplo:\n\nstatus: ratified\n' });
+    const edita = (f) => lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, f) } }).decision;
+    const ordena = (f) => lanza(n, 'H-08', n.terminal, d, { tool_input: { command: `sed -i 's/200/250/' ${f}` } }).decision;
+    for (const x of ['018', '019', '020']) { const f = `specs/juego/FR-${x}.md`; assert.equal(edita(f), 'pregunta', f); assert.equal(ordena(f), 'pregunta', f); }
+    for (const x of ['021', '022', '023', '024']) { const f = `specs/juego/FR-${x}.md`; assert.equal(edita(f), 'deja', f); assert.equal(ordena(f), 'deja', f); }
+  });
+
   test(`${idioma}: H-02 bloquea si no puede comprobarlo`, () => {
     for (const malo of [`- ${n.prueba}: tests/a.test.mjs\n- ${n.prueba}: tests/a.test.mjs\n`, `- ${n.prueba}: tests/no-existe.mjs\n`, '- regla: COM-001\n']) {
       const d = proyecto(n, { [`${n.dientes}.yaml`]: malo });
@@ -79,6 +90,19 @@ for (const [idioma, n] of Object.entries(N)) {
     const en = (cwd, command) => lanza(n, 'H-08', n.terminal, d, { cwd: path.join(d, cwd), tool_input: { command } }).decision;
     assert.equal(en('cases', 'rm COM-001.json'), 'pregunta'); assert.equal(en('cases', 'cat COM-001.json'), 'deja'); assert.equal(en('src', 'rm a.js'), 'deja');
     for (const malo of ['no es json', { tool_input: {} }]) assert.equal(lanza(n, 'H-08', n.terminal, d, malo).decision, 'bloquea');
+  });
+
+  test(`${idioma}: H-09 enseña los requisitos, las decisiones y los contratos que nombran el fichero, y no bloquea nunca`, () => {
+    const d = proyecto(n, { 'src/juego/bolas.js': '', 'src/pantalla/b.js': '', 'specs/juego/FR-018.md': '---\nid: FR-018\nrelations:\n  decided_by: ADR-003\n  implemented_by: src/juego/bolas.js\n---\nComo mucho, 200 bolas.\n',
+      'adr/003-tope.md': '# ADR-003\n\nEl tope se aplica al crear las bolas.\n', 'adr/030-otra.md': 'Otra cosa.', 'contracts/estructura.json': '{"partes":{"juego":["src/juego/**"]}}' });
+    const pide = (f) => lanza(n, 'H-09', n.afecta, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, f) } });
+    const r = pide('src/juego/bolas.js'), t = JSON.parse(r.stdout).hookSpecificOutput;
+    assert.equal(r.status, 0); assert.equal(t.hookEventName, 'PreToolUse'); assert.equal(t.permissionDecision, undefined);
+    for (const x of ['specs/juego/FR-018.md: Como mucho, 200 bolas.', 'adr/003-tope.md: El tope se aplica', 'contracts/estructura.json']) assert.ok(t.additionalContext.includes(x), x);
+    assert.ok(!t.additionalContext.includes('030-otra'));
+    assert.match(JSON.parse(pide('src/juego/nuevo.js').stdout).hookSpecificOutput.additionalContext, /estructura\.json/);
+    for (const f of ['src/pantalla/b.js', 'specs/juego/FR-018.md', 'cases/COM-001.json']) assert.equal(pide(f).stdout, '', f);
+    for (const malo of ['', 'no es json', { tool_input: {} }]) assert.equal(lanza(n, 'H-09', n.afecta, d, malo).status, 0);
   });
 
   test(`${idioma}: H-03 pasa las pruebas al editar código y cuenta el fallo`, () => {

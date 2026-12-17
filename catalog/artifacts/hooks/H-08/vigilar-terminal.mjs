@@ -9,7 +9,13 @@ import { dirname, join, relative, sep } from 'node:path';
 const PROTEGIDO = ['cases/', 'specs/', 'tests/dientes/', 'tests/dientes.yaml', 'docs/constitucion.md', '.claude/'];
 const INVENTARIO = 'tests/dientes.yaml';
 const ESPECIFICACIONES = 'specs';
-const RATIFICADA = /^\W*estado\W+(ratificad|aprobad)[ao]\b/im;
+const RATIFICADA = /^\W*(estado|status)\W+(ratificad[ao]|aprobad[ao]|ratified|approved)(?![\w-])/im;
+// Si la ficha empieza con una cabecera y el estado está ahí, vale ese.
+const estaRatificada = (texto) => {
+  const cabecera = /^---\r?\n([\s\S]*?)\r?\n---/.exec(texto);
+  const campo = cabecera && /^\s*(estado|status)\s*:.*$/im.exec(cabecera[1]);
+  return RATIFICADA.test(campo ? campo[0] : texto);
+};
 
 // Órdenes que solo leen. Cualquier otra que nombre algo protegido pide permiso.
 const SOLO_LEEN = /^(cat|less|more|head|tail|wc|ls|pwd|cd|pushd|popd|grep|rg|diff|cmp|stat|file|echo|printf|test|\[|true|false|shasum|sha256sum|jq|od|xxd|sort|uniq|cut|tr|nl|du|basename|dirname)$/;
@@ -50,7 +56,7 @@ try {
   function soloBorradores(texto) {
     const nombradas = texto.match(/specs\/?[^\s"';|&<>()]*/gi) || [];
     return nombradas.length > 0 && nombradas.every((n) => /^specs\/[\w./-]+\.\w+$/i.test(n) && !n.includes('..')
-      && !(existsSync(join(raiz, n)) && RATIFICADA.test(readFileSync(join(raiz, n), 'utf8'))));
+      && !(existsSync(join(raiz, n)) && estaRatificada(readFileSync(join(raiz, n), 'utf8'))));
   }
   const nombra = (texto) => rutas.filter((r) => new RegExp('(^|[^\\w.-])' + r.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w-])', 'i').test(texto)
     && !(r === ESPECIFICACIONES && soloBorradores(texto)));

@@ -12,7 +12,13 @@ const FILES = ['docs/constitution.md', 'tests/teeth.yaml'];
 const INVENTORY = 'tests/teeth.yaml';
 // A specification is ratified if it says so in a line such as "Status: ratified".
 const SPECIFICATIONS = 'specs/';
-const RATIFIED = /^\W*status\W+(ratified|approved)\b/im;
+const RATIFIED = /^\W*(estado|status)\W+(ratificad[ao]|aprobad[ao]|ratified|approved)(?![\w-])/im;
+// If the entry starts with a header and the status is there, that is the one that counts.
+const isRatified = (text) => {
+  const header = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
+  const field = header && /^\s*(estado|status)\s*:.*$/im.exec(header[1]);
+  return RATIFIED.test(field ? field[0] : text);
+};
 
 function block(reason) {
   console.error('Edit blocked: ' + reason);
@@ -62,7 +68,7 @@ try {
   const isProtected = FOLDERS.some(inside)
     || FILES.some((f) => same(f, file))
     || ratifiedTests(root).some((p) => same(p, file))
-    || (inside(SPECIFICATIONS) && existsSync(path) && RATIFIED.test(readFileSync(path, 'utf8')));
+    || (inside(SPECIFICATIONS) && existsSync(path) && isRatified(readFileSync(path, 'utf8')));
 
   if (isProtected) {
     console.log(JSON.stringify({ hookSpecificOutput: {

@@ -10,9 +10,15 @@ const FICHEROS = ['docs/constitucion.md', 'tests/dientes.yaml'];
 // Las pruebas ratificadas, una por línea: «- prueba: tests/comision.test.mjs».
 // Las que no están en la lista se pueden crear y cambiar sin permiso. Si el proyecto no tiene la lista, no se protege ninguna.
 const INVENTARIO = 'tests/dientes.yaml';
-// Una especificación está ratificada si lo dice en una línea como «Estado: ratificada».
+// Una especificación está ratificada si lo dice en una línea como «Estado: ratificada» o «status: ratified», también en la cabecera de la ficha.
 const ESPECIFICACIONES = 'specs/';
-const RATIFICADA = /^\W*estado\W+(ratificad|aprobad)[ao]\b/im;
+const RATIFICADA = /^\W*(estado|status)\W+(ratificad[ao]|aprobad[ao]|ratified|approved)(?![\w-])/im;
+// Si la ficha empieza con una cabecera y el estado está ahí, vale ese.
+const estaRatificada = (texto) => {
+  const cabecera = /^---\r?\n([\s\S]*?)\r?\n---/.exec(texto);
+  const campo = cabecera && /^\s*(estado|status)\s*:.*$/im.exec(cabecera[1]);
+  return RATIFICADA.test(campo ? campo[0] : texto);
+};
 
 function bloquear(motivo) {
   console.error('Edición bloqueada: ' + motivo);
@@ -62,7 +68,7 @@ try {
   const protegido = CARPETAS.some(dentro)
     || FICHEROS.some((f) => igual(f, fichero))
     || pruebasRatificadas(raiz).some((p) => igual(p, fichero))
-    || (dentro(ESPECIFICACIONES) && existsSync(ruta) && RATIFICADA.test(readFileSync(ruta, 'utf8')));
+    || (dentro(ESPECIFICACIONES) && existsSync(ruta) && estaRatificada(readFileSync(ruta, 'utf8')));
 
   if (protegido) {
     console.log(JSON.stringify({ hookSpecificOutput: {

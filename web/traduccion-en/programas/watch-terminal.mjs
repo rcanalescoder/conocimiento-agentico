@@ -9,7 +9,13 @@ import { dirname, join, relative, sep } from 'node:path';
 const PROTECTED = ['cases/', 'specs/', 'tests/teeth/', 'tests/teeth.yaml', 'docs/constitution.md', '.claude/'];
 const INVENTORY = 'tests/teeth.yaml';
 const SPECIFICATIONS = 'specs';
-const RATIFIED = /^\W*status\W+(ratified|approved)\b/im;
+const RATIFIED = /^\W*(estado|status)\W+(ratificad[ao]|aprobad[ao]|ratified|approved)(?![\w-])/im;
+// If the entry starts with a header and the status is there, that is the one that counts.
+const isRatified = (text) => {
+  const header = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
+  const field = header && /^\s*(estado|status)\s*:.*$/im.exec(header[1]);
+  return RATIFIED.test(field ? field[0] : text);
+};
 
 // Commands that only read. Any other that names something protected asks for permission.
 const READ_ONLY = /^(cat|less|more|head|tail|wc|ls|pwd|cd|pushd|popd|grep|rg|diff|cmp|stat|file|echo|printf|test|\[|true|false|shasum|sha256sum|jq|od|xxd|sort|uniq|cut|tr|nl|du|basename|dirname)$/;
@@ -50,7 +56,7 @@ try {
   function onlyDrafts(text) {
     const mentioned = text.match(/specs\/?[^\s"';|&<>()]*/gi) || [];
     return mentioned.length > 0 && mentioned.every((n) => /^specs\/[\w./-]+\.\w+$/i.test(n) && !n.includes('..')
-      && !(existsSync(join(root, n)) && RATIFIED.test(readFileSync(join(root, n), 'utf8'))));
+      && !(existsSync(join(root, n)) && isRatified(readFileSync(join(root, n), 'utf8'))));
   }
   const named = (text) => paths.filter((r) => new RegExp('(^|[^\\w.-])' + r.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w-])', 'i').test(text)
     && !(r === SPECIFICATIONS && onlyDrafts(text)));

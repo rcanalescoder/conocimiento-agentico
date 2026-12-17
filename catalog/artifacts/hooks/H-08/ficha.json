@@ -8,13 +8,16 @@
     "en": "Watch the terminal"
   },
   "descripcion": {
-    "es": "Antes de lanzar una orden de terminal, te pregunta si puede cambiar algo ratificado. Completa a H-02, que solo ve las ediciones. Si un script cambia un fichero ratificado sin que la orden lo nombre, no lo ve: compara también lo ratificado antes de cada commit.",
-    "en": "Before a terminal command runs, asks you if it could change something ratified. It completes H-02, which only sees edits. If a script changes a ratified file that the command does not name, it does not see it: also compare what is ratified before each commit."
+    "es": "Antes de lanzar una orden de terminal, te pregunta si puede cambiar algo ratificado. Completa a H-02, que solo ve las ediciones. Si un script cambia un fichero ratificado sin que la orden lo nombre, no lo ve: compara también lo ratificado antes de cada commit. Avisa pronto; lo que impide integrar es la verja (P-043), porque compara con la rama principal.",
+    "en": "Before a terminal command runs, asks you if it could change something ratified. It completes H-02, which only sees edits. If a script changes a ratified file that the command does not name, it does not see it: also compare what is ratified before each commit. It warns early; what stops a change from being merged is the gate (P-043), because it compares with the main branch."
   },
-  "version": "1.0",
-  "huella": "sha256:36eb4ba89d2fcfcd40b0613bc8aa162c7ad6d0b473ef489e5347cb33bc154415",
+  "version": "1.1",
+  "huella": "sha256:99d5e04c1db0922d095d54ab0eb08dd2067de550a853e3ed8501859f716b0649",
   "archivo": "configuracion.json",
-  "versionAnterior": null,
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:36eb4ba89d2fcfcd40b0613bc8aa162c7ad6d0b473ef489e5347cb33bc154415"
+  },
   "hook": {
     "evento": "PreToolUse",
     "matcher": "Bash",
@@ -22,7 +25,7 @@
     "siFalla": "block",
     "programa": {
       "fichero": "vigilar-terminal.mjs",
-      "huella": "sha256:c742591fc8630f8f42e5ed4e97050a5a4ee83e8b2c799ca4e14cdccc3c85f514"
+      "huella": "sha256:ff7c241be77f7d66ccd1f31486045ffd8cb42a353ae962715f6678dbe7480833"
     }
   },
   "incompleto": false,

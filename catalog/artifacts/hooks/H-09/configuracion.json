@@ -1,0 +1,9 @@
+{
+  "evento": "PreToolUse",
+  "matcher": "Read|Write",
+  "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/que-afecta.mjs\"",
+  "programa": {
+    "fichero": "que-afecta.mjs",
+    "huella": "sha256:1b9960e8bad09e24b1757a2f183cd37733473989f85b8ef942af044830119893"
+  }
+}

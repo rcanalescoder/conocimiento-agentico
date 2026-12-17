@@ -5,10 +5,10 @@
     "es": "Catálogo del libro",
     "en": "Book catalogue"
   },
-  "version": "1.0.7",
-  "fecha": "2026-12-16",
-  "generado": "2026-12-16",
-  "huella": "sha256:fe7b770fc0962c616ea80309f35ebbfe6b5b6377a96f1a0500b789a9f6a4323b",
+  "version": "1.0.8",
+  "fecha": "2026-12-17",
+  "generado": "2026-12-17",
+  "huella": "sha256:9ccfd52ef747eacfa4bb9462b54d3daf098b6c756c74376b77c17b846df295fa",
   "base": null,
   "procedencia": {
     "libro": {
@@ -53,11 +53,11 @@
     "dimensiones": 14,
     "capacidades": 348,
     "conPieza": 105,
-    "conPiezaPropuesta": 19,
-    "sinPieza": 224,
-    "peticiones": 138,
+    "conPiezaPropuesta": 21,
+    "sinPieza": 222,
+    "peticiones": 141,
     "skills": 34,
-    "hooks": 8,
+    "hooks": 9,
     "adr": 0,
     "enElArranque": 25,
     "propias": 0
@@ -1347,7 +1347,8 @@
         "S-corregir-fallo"
       ],
       "piezasPropuestas": [
-        "P-125"
+        "P-125",
+        "H-09"
       ],
       "marcos": {
         "swebok": [
@@ -1609,7 +1610,9 @@
         "P-033",
         "P-076"
       ],
-      "piezasPropuestas": [],
+      "piezasPropuestas": [
+        "P-141"
+      ],
       "marcos": {
         "swebok": [
           "ARQ",
@@ -2463,7 +2466,9 @@
         "P-030",
         "S-contratos-verificables"
       ],
-      "piezasPropuestas": [],
+      "piezasPropuestas": [
+        "P-141"
+      ],
       "marcos": {
         "swebok": [
           "DIS",
@@ -5119,7 +5124,8 @@
         "P-043"
       ],
       "piezasPropuestas": [
-        "P-137"
+        "P-137",
+        "P-140"
       ],
       "marcos": {
         "swebok": [
@@ -5329,7 +5335,8 @@
         "P-068"
       ],
       "piezasPropuestas": [
-        "P-128"
+        "P-128",
+        "P-139"
       ],
       "marcos": {
         "swebok": [
@@ -6929,7 +6936,8 @@
       "piezas": [],
       "piezasPropuestas": [
         "H-02",
-        "H-08"
+        "H-08",
+        "H-09"
       ],
       "marcos": {
         "swebok": [
@@ -8949,7 +8957,9 @@
       ],
       "arranque": [],
       "piezas": [],
-      "piezasPropuestas": [],
+      "piezasPropuestas": [
+        "P-139"
+      ],
       "marcos": {
         "swebok": [
           "SCM",
@@ -11604,7 +11614,9 @@
       ],
       "arranque": [],
       "piezas": [],
-      "piezasPropuestas": [],
+      "piezasPropuestas": [
+        "P-140"
+      ],
       "marcos": {
         "swebok": [
           "CAL"
@@ -13337,13 +13349,13 @@
       },
       "descripcion": null,
       "grupo": "Peticiones de las piezas que SDD hereda",
-      "version": "2.0",
-      "huella": "sha256:a286ead0fc989f17cdda07cd842f1e66c2af7e7a9fa9380bb44ba470eb2445c4",
-      "contenido": "Crea en la raíz del proyecto las carpetas intentions/, specs/, cases/, contracts/, adr/, tests/, changes/ y desechables/, y en docs/ los ficheros glosario.md y modelo-dominio.md, cada uno con una línea que diga qué guarda. Guarda cada requisito en un fichero propio de specs/ con una cabecera que indique su identificador, su estado, su versión, quién lo decide, quién lo ratificó, la petición de la que sale y los casos, decisiones y pruebas que lo acompañan, y escribe la regla debajo con EARS. Añade al CLAUDE.md esa lista y este orden para cada cambio: guardar la petición en intentions/, aclarar las dudas con ejemplos, escribir la regla en specs/ con identificador, acordar sus casos en cases/, escribir las pruebas y, al final, el código. Si el proyecto ya tiene especificaciones, pruebas o decisiones en otras carpetas, propón cómo moverlas y no muevas nada hasta que yo lo apruebe. No crees contratos, ADR ni propiedades hasta que una regla los necesite.",
+      "version": "2.1",
+      "huella": "sha256:ca86a0748ec909c808bc30aee080db131fcfd1cf2306842e376cdc74f4b96bb1",
+      "contenido": "Crea en la raíz del proyecto las carpetas intentions/, specs/, cases/, contracts/, adr/, tests/, changes/ y desechables/, y en docs/ los ficheros glosario.md, metodo.md y modelo-dominio.md, cada uno con una línea que diga qué guarda. Usa siempre estos nombres, para que todos mis proyectos se parezcan. En intentions/ va el propósito del proyecto (proposito.md) y cada petición tal como llegó (INT-0001.md). Guarda cada requisito en un fichero propio de specs/, dentro de la carpeta de su tema (specs/juego/FR-018.md), con una cabecera que indique su identificador, su estado (proposed o ratified), su versión, quién lo decide, quién lo ratificó y cuándo, la petición de la que sale y los casos, decisiones y pruebas que lo acompañan, y escribe debajo, con EARS, qué tiene que pasar y cuándo. Sus casos van en un fichero con el mismo nombre (cases/FR-018.md). Cada cambio tiene su carpeta en changes/ y, cuando está integrado, pasa a changes/archivo/. Apunta en tests/dientes.yaml las pruebas que protegen un requisito ratificado. Escribe en docs/metodo.md qué es un propósito, una intención, un cambio, un requisito, un caso, una prueba, una decisión, un contrato y una evidencia, y usa esas palabras siempre igual. Añade al CLAUDE.md la lista de carpetas y este orden para cada cambio: guardar la petición en intentions/, aclarar las dudas con ejemplos, escribir el requisito en changes/, acordar sus casos, esperar a que yo lo ratifique, pasarlo a specs/ y cases/, escribir las pruebas, enseñármelas y, cuando las dé por buenas, escribir el código. Si el proyecto ya tiene especificaciones, pruebas o decisiones en otras carpetas, propón cómo moverlas y no muevas nada hasta que yo lo apruebe. No crees contratos, ADR ni propiedades hasta que un requisito los necesite.",
       "fichero": "artifacts/prompts/P-017/peticion.md",
       "versionAnterior": {
-        "version": "1.0",
-        "huella": "sha256:a6048257b1398a8bb3083e8e4d4d34db8d25e375b7e63be4fe41f98dbe3ed5df"
+        "version": "2.0",
+        "huella": "sha256:a286ead0fc989f17cdda07cd842f1e66c2af7e7a9fa9380bb44ba470eb2445c4"
       },
       "hook": null,
       "incompleto": false,
@@ -14413,13 +14425,13 @@
       },
       "descripcion": null,
       "grupo": "Lo que podemos montar con Claude Code",
-      "version": "2.1",
-      "huella": "sha256:91190257d481098df244fa4f6978153455cbf04437d7e91af8e15cae7031eee3",
-      "contenido": "Prepara una verja: una sola orden que dé por bueno un cambio solo si pasan todas las pruebas, si las pruebas y los casos que aprobé siguen igual y si no queda nada sin guardar en Git. Para saber si siguen igual, guarda la huella de cada fichero cuando lo apruebe y no la cambies sin mi permiso. En cada pull request, ejecuta esa misma orden, aplica el umbral de calidad y falla si desaparece una prueba que existía en la rama principal. Al cerrar corre la comprobación entera, no solo las pruebas de lo tocado; lo que falle y no sea tuyo se arregla o se aplaza con motivo, nunca se omite. Si la aplicación debe funcionar en otra plataforma, las pruebas se ejecutan también allí. Enséñame que la verja falla cuando debe y dime qué tengo que activar yo en el repositorio para que nadie pueda integrar sin pasarla.",
+      "version": "2.2",
+      "huella": "sha256:8edc7723a31d4d75874cc137c95392931abad0806774a67614504d70cf068df1",
+      "contenido": "Prepara una verja: una sola orden que dé por bueno un cambio solo si pasan todas las pruebas, si las pruebas y los casos que aprobé siguen igual y si no queda nada sin guardar en Git. Para saber si siguen igual, compáralos con los que hay en la rama principal del repositorio remoto. No sirven ni una lista guardada en la carpeta de trabajo ni la copia local de esa rama, porque quien hace el cambio también puede cambiarlas. Si alguno ha cambiado y nadie con permiso lo ha aprobado, no lo dejes pasar aunque las pruebas salgan bien, y di cuál es, qué requisito protege y quién responde de él. Si un requisito cambia de verdad, su cambio y el de su prueba van juntos en una pull request, que queda esperando hasta que la apruebe en el repositorio quien responde de esa carpeta (yo, si no te digo otra cosa); entonces vuelve a pasar la comprobación sobre ese mismo commit. La aprobación no puede salir de un fichero, una variable ni una orden que puedas usar tú, y caduca si se sube algo después. En cada pull request, ejecuta esa misma orden, aplica el umbral de calidad y falla si desaparece una prueba que existía en la rama principal o si se desactiva sin decir el motivo. La orden y sus scripts se toman también de la rama principal, para que el propio cambio no pueda aflojarlos. La primera vez todavía no hay nada allí con que comparar: esa versión la reviso y la integro yo. Si no tenemos repositorio remoto, compara con el último commit de la rama principal de mi ordenador y recuérdame que esa comprobación se puede saltar. Al cerrar corre la comprobación entera, no solo las pruebas de lo tocado; lo que falle y no sea tuyo se arregla o se aplaza con motivo, nunca se omite. Si la aplicación debe funcionar en otra plataforma, las pruebas se ejecutan también allí. Enséñame que la verja falla cuando debe (cambia el valor de una prueba, rehaz todo lo que haga falta para disimularlo y comprueba que aun así falla) y dime qué tengo que activar yo en el repositorio para que nadie pueda integrar sin pasarla.",
       "fichero": "artifacts/prompts/P-043/peticion.md",
       "versionAnterior": {
-        "version": "2.0",
-        "huella": "sha256:a964c0e55dc8bcee76301d35c24e22cd0e64c33f1d9f43229337088d69a7e936"
+        "version": "2.1",
+        "huella": "sha256:91190257d481098df244fa4f6978153455cbf04437d7e91af8e15cae7031eee3"
       },
       "hook": null,
       "incompleto": false,
@@ -15807,7 +15819,12 @@
         "en": "No known restrictions"
       },
       "relaciones": [],
-      "relacionesInversas": [],
+      "relacionesInversas": [
+        {
+          "tipo": "ampliada-por",
+          "pieza": "P-141"
+        }
+      ],
       "procedencia": {
         "fuente": "libro",
         "pagina": "374"
@@ -18191,11 +18208,14 @@
       },
       "descripcion": null,
       "grupo": "Peticiones para el entorno del agente",
-      "version": "1.0",
-      "huella": "sha256:b3dec218f6b382538c18df41b8355e8bdc8349ee9e9651c17d9ed352d56ea8d1",
-      "contenido": "Coloca en este proyecto los hooks del catálogo que te diga. Si no te digo cuáles, empieza por H-02 y H-08, que protegen lo ratificado, y por H-03, que pasa las pruebas después de editar código. Cada ficha trae la configuración y el programa. No quites nada de la configuración: la línea `siFalla` (en Claude Code, `onFailure`) es la que hace que el hook bloquee si su programa no arranca. Mira antes qué carpetas, qué tipos de fichero y qué orden de pruebas usa el proyecto, y enséñame qué líneas hay que adaptar. Si mi herramienta no es Claude Code, dime qué tiene parecido y escribe el equivalente; si no tiene nada, dímelo. Deja los programas y la configuración en desechables/hooks, conservando lo que ya haya en settings.json, y explícame qué tengo que copiar yo y dónde. Cuando los haya colocado y abra una sesión nueva, demuéstrame con un fichero de ejemplo que cada uno actúa cuando debe y deja pasar lo demás. Dime también qué no vigila cada uno. No des ninguno por activo hasta haberlo visto funcionar.",
+      "version": "1.1",
+      "huella": "sha256:28d72002365341be53d474023d66381da6ddd7e78e304a40d5248100d31c745e",
+      "contenido": "Coloca en este proyecto los hooks del catálogo que te diga. Si no te digo cuáles, empieza por H-02 y H-08, que protegen lo ratificado, y por H-03, que pasa las pruebas después de editar código. Cada ficha trae la configuración y el programa. No quites nada de la configuración: la línea `siFalla` (en Claude Code, `onFailure`) es la que hace que el hook bloquee si su programa no arranca. Mira antes qué carpetas, qué tipos de fichero y qué orden de pruebas usa el proyecto, y enséñame qué líneas hay que adaptar. Si mi herramienta no es Claude Code, dime qué tiene parecido y escribe el equivalente; si no tiene nada, dímelo. Deja los programas y la configuración en desechables/hooks, conservando lo que ya haya en settings.json, y explícame qué tengo que copiar yo y dónde. Cuando los haya colocado y abra una sesión nueva, demuéstrame con un fichero de ejemplo que cada uno actúa cuando debe y deja pasar lo demás. Dime también qué no vigila cada uno. No des ninguno por activo hasta haberlo visto funcionar. Recuérdame que los hooks avisan pronto, pero lo que impide integrar un cambio es la verja del repositorio, que compara con la rama principal: si todavía no la tenemos, propónme montarla con P-043 y nombrar a los responsables con P-139.",
       "fichero": "artifacts/prompts/P-138/peticion.md",
-      "versionAnterior": null,
+      "versionAnterior": {
+        "version": "1.0",
+        "huella": "sha256:b3dec218f6b382538c18df41b8355e8bdc8349ee9e9651c17d9ed352d56ea8d1"
+      },
       "hook": null,
       "incompleto": false,
       "capacidades": [],
@@ -18208,6 +18228,122 @@
         "en": "No known restrictions"
       },
       "relaciones": [],
+      "relacionesInversas": [],
+      "procedencia": {
+        "fuente": "catalogo"
+      },
+      "origen": "libro",
+      "estado": "propuesta",
+      "adapta": null,
+      "desde": null
+    },
+    {
+      "id": "P-139",
+      "alias": [],
+      "tipo": "peticion",
+      "papel": null,
+      "titulo": {
+        "es": "Responsables de lo aprobado",
+        "en": "Owners of what is approved"
+      },
+      "descripcion": null,
+      "grupo": "Lo que podemos montar con Claude Code",
+      "version": "1.0",
+      "huella": "sha256:cedb89b4f892242be43ee075ad6370758aa2137e841c51c8c85cfdd19134a8a0",
+      "contenido": "Prepara el fichero de responsables del repositorio (en GitHub, .github/CODEOWNERS) para que nadie pueda cambiar sin la aprobación de una persona lo que ya está acordado: las especificaciones, los casos, los contratos, las decisiones, las pruebas aprobadas y su lista, las instrucciones del agente y su configuración, los scripts de la verja, la integración continua, las reglas de dependencias y el propio fichero de responsables. Mira qué carpetas usa este proyecto y enséñame la lista antes de escribirla. Pregúntame qué persona o equipo responde de cada una; no pongas a nadie sin preguntarme. El fichero, por sí solo, no obliga a nada: dime paso a paso qué tengo que activar en la protección de la rama principal (que haga falta la aprobación de los responsables, que caduque si se suben cambios nuevos y que tampoco se la salten los administradores). Dime también si trabajas con mi misma cuenta, porque entonces el repositorio no distingue lo que haces tú de lo que hago yo. Cuando esté activado, abre una pull request de prueba que cambie un resultado esperado y enséñame que queda esperando mi aprobación.",
+      "fichero": "artifacts/prompts/P-139/peticion.md",
+      "versionAnterior": null,
+      "hook": null,
+      "incompleto": false,
+      "capacidades": [],
+      "capacidadesPropuestas": [
+        "CAP-0230",
+        "CAP-0122"
+      ],
+      "aplicabilidad": {
+        "es": "Sin restricciones conocidas",
+        "en": "No known restrictions"
+      },
+      "relaciones": [],
+      "relacionesInversas": [],
+      "procedencia": {
+        "fuente": "catalogo"
+      },
+      "origen": "libro",
+      "estado": "propuesta",
+      "adapta": null,
+      "desde": null
+    },
+    {
+      "id": "P-140",
+      "alias": [],
+      "tipo": "peticion",
+      "papel": null,
+      "titulo": {
+        "es": "Que no se aflojen las pruebas",
+        "en": "Keep the tests from being loosened"
+      },
+      "descripcion": null,
+      "grupo": "Lo que podemos montar con Claude Code",
+      "version": "1.0",
+      "huella": "sha256:6702a550c7fa71f37fd273a79f882fe8c2d2c251b84693103ed56887a750ef0a",
+      "contenido": "Escribe una comprobación que compare el commit que quiero integrar con la rama principal del repositorio remoto y falle en cuatro situaciones: si se ha borrado una prueba o un caso aprobado; si una prueba se ha desactivado sin decir el motivo; si ha cambiado el resultado que espera una prueba aprobada sin que haya cambiado el requisito del que sale; y si ese resultado no coincide con el de su caso. Para los dos últimos, guarda en tests/dientes.yaml qué requisito comprueba cada prueba aprobada, qué resultado espera en cada caso y quién responde de ella, y falla también si una prueba aprobada no está en esa lista. El mensaje tiene que decir qué fichero ha cambiado y qué requisito debería haber cambiado con él. Si la que estaba mal era la prueba, el commit lo explica en una línea y el cambio espera a que lo apruebe su responsable; si el repositorio no obliga a esa aprobación, no admitas esta salida. Demuéstramelo con un ejemplo de cada situación y con un cambio correcto, que tiene que pasar.",
+      "fichero": "artifacts/prompts/P-140/peticion.md",
+      "versionAnterior": null,
+      "hook": null,
+      "incompleto": false,
+      "capacidades": [],
+      "capacidadesPropuestas": [
+        "CAP-0116",
+        "CAP-0315"
+      ],
+      "aplicabilidad": {
+        "es": "Sin restricciones conocidas",
+        "en": "No known restrictions"
+      },
+      "relaciones": [],
+      "relacionesInversas": [],
+      "procedencia": {
+        "fuente": "catalogo"
+      },
+      "origen": "libro",
+      "estado": "propuesta",
+      "adapta": null,
+      "desde": null
+    },
+    {
+      "id": "P-141",
+      "alias": [],
+      "tipo": "peticion",
+      "papel": null,
+      "titulo": {
+        "es": "Que ningún fichero quede fuera del plano",
+        "en": "No file outside the plan"
+      },
+      "descripcion": null,
+      "grupo": "Lo que podemos montar con Claude Code",
+      "version": "1.0",
+      "huella": "sha256:08c8457c8488e77e04dfa4879866fb1d1c8f55d55e2f2055492f0a8089d0dcd8",
+      "contenido": "Guarda en contracts/estructura.json dos listas: qué carpetas de código son de cada parte de la aplicación y qué funciones usan unas partes de otras, con sus parámetros. Propónmelas a partir de lo que ya hay y espera a que yo las apruebe. Después escribe una comprobación que falle si aparece un fichero de código fuera de esas carpetas, y que pregunte a qué parte pertenece o si hace falta una parte nueva. Tiene que fallar también si una función de la lista cambia de parámetros o desaparece, y enseñarme cómo era y cómo es. Las listas se actualizan en la misma propuesta que el cambio y las aprueba su responsable. Usa un analizador del lenguaje del proyecto en lugar de buscar texto, añade la comprobación a la orden que ya usamos para dar por bueno un cambio y demuéstrame los dos fallos y un cambio correcto. Dime también qué no detecta, como una función que hace otra cosa con los mismos parámetros: para eso están las pruebas.",
+      "fichero": "artifacts/prompts/P-141/peticion.md",
+      "versionAnterior": null,
+      "hook": null,
+      "incompleto": false,
+      "capacidades": [],
+      "capacidadesPropuestas": [
+        "CAP-0019",
+        "CAP-0043"
+      ],
+      "aplicabilidad": {
+        "es": "Sin restricciones conocidas",
+        "en": "No known restrictions"
+      },
+      "relaciones": [
+        {
+          "tipo": "amplia",
+          "pieza": "P-076"
+        }
+      ],
       "relacionesInversas": [],
       "procedencia": {
         "fuente": "catalogo"
@@ -19800,17 +19936,17 @@
         "en": "Protect what has been ratified"
       },
       "descripcion": {
-        "es": "Antes de editar, te pregunta si el cambio toca especificaciones, casos o pruebas ya ratificados, y bloquea si la lista de pruebas protegidas está rota. Las pruebas nuevas se crean sin preguntar. No ve las órdenes de terminal: para eso está H-08.",
-        "en": "Before an edit, asks you if the change touches specifications, cases or tests that are already ratified, and blocks if the list of protected tests is broken. New tests are created without asking. It does not see terminal commands: H-08 does that."
+        "es": "Antes de editar, te pregunta si el cambio toca especificaciones, casos o pruebas ya ratificados, y bloquea si la lista de pruebas protegidas está rota. Las pruebas nuevas se crean sin preguntar. No ve las órdenes de terminal: para eso está H-08. Avisa pronto; lo que impide integrar es la verja (P-043), porque compara con la rama principal.",
+        "en": "Before an edit, asks you if the change touches specifications, cases or tests that are already ratified, and blocks if the list of protected tests is broken. New tests are created without asking. It does not see terminal commands: H-08 does that. It warns early; what stops a change from being merged is the gate (P-043), because it compares with the main branch."
       },
       "grupo": null,
-      "version": "2.0",
-      "huella": "sha256:c1a8edc2b3cd14ddf45b3bbd921ba5c0a36e1b3fe25e3ba199717cbbd2e2bcef",
-      "contenido": "{\n  \"evento\": \"PreToolUse\",\n  \"matcher\": \"Edit|Write|NotebookEdit\",\n  \"orden\": \"node \\\"${CLAUDE_PROJECT_DIR}/.claude/hooks/proteger-ratificado.mjs\\\"\",\n  \"siFalla\": \"block\",\n  \"programa\": {\n    \"fichero\": \"proteger-ratificado.mjs\",\n    \"huella\": \"sha256:8e0ac4ff941f09e64e51dad96405ba1f81b12077d032dd70d55adb8122ba1a7e\"\n  }\n}\n",
+      "version": "2.1",
+      "huella": "sha256:833cd8d5c5fb1fc525d77e99a2abf8e1ce4a35ca3e482f1c3924a2feb15e20c5",
+      "contenido": "{\n  \"evento\": \"PreToolUse\",\n  \"matcher\": \"Edit|Write|NotebookEdit\",\n  \"orden\": \"node \\\"${CLAUDE_PROJECT_DIR}/.claude/hooks/proteger-ratificado.mjs\\\"\",\n  \"siFalla\": \"block\",\n  \"programa\": {\n    \"fichero\": \"proteger-ratificado.mjs\",\n    \"huella\": \"sha256:c1317919ba3696e91547e42da82697b085620e476cedd25291b20ef427665c75\"\n  }\n}\n",
       "fichero": "artifacts/hooks/H-02/configuracion.json",
       "versionAnterior": {
-        "version": "1.0",
-        "huella": "sha256:140534db6530afa836838dbb19f2316d8bbe23dc2684d63355820c4bd135c0d5"
+        "version": "2.0",
+        "huella": "sha256:c1a8edc2b3cd14ddf45b3bbd921ba5c0a36e1b3fe25e3ba199717cbbd2e2bcef"
       },
       "hook": {
         "evento": "PreToolUse",
@@ -19819,14 +19955,14 @@
         "siFalla": "block",
         "programa": {
           "fichero": "proteger-ratificado.mjs",
-          "huella": "sha256:8e0ac4ff941f09e64e51dad96405ba1f81b12077d032dd70d55adb8122ba1a7e"
+          "huella": "sha256:c1317919ba3696e91547e42da82697b085620e476cedd25291b20ef427665c75"
         }
       },
       "incompleto": false,
       "programa": {
         "fichero": "artifacts/hooks/H-02/proteger-ratificado.mjs",
-        "huella": "sha256:8e0ac4ff941f09e64e51dad96405ba1f81b12077d032dd70d55adb8122ba1a7e",
-        "contenido": "// .claude/hooks/proteger-ratificado.mjs\n// Antes de editar, pide permiso si el fichero está ratificado. Si no puede comprobarlo, bloquea.\n// Solo ve las herramientas de edición. Las órdenes de terminal las mira vigilar-terminal.mjs (H-08).\nimport { existsSync, readFileSync, realpathSync } from 'node:fs';\nimport { basename, dirname, join, relative, resolve, sep } from 'node:path';\n\n// Adapta estas rutas a tu proyecto y pon las mismas en vigilar-terminal.mjs.\nconst CARPETAS = ['cases/', 'tests/dientes/', '.claude/'];\nconst FICHEROS = ['docs/constitucion.md', 'tests/dientes.yaml'];\n// Las pruebas ratificadas, una por línea: «- prueba: tests/comision.test.mjs».\n// Las que no están en la lista se pueden crear y cambiar sin permiso. Si el proyecto no tiene la lista, no se protege ninguna.\nconst INVENTARIO = 'tests/dientes.yaml';\n// Una especificación está ratificada si lo dice en una línea como «Estado: ratificada».\nconst ESPECIFICACIONES = 'specs/';\nconst RATIFICADA = /^\\W*estado\\W+(ratificad|aprobad)[ao]\\b/im;\n\nfunction bloquear(motivo) {\n  console.error('Edición bloqueada: ' + motivo);\n  process.exit(2);\n}\n\n// La ruta de verdad, aunque el fichero no exista todavía o se llegue a él por un enlace.\nfunction rutaReal(ruta) {\n  if (existsSync(ruta)) return realpathSync(ruta);\n  return dirname(ruta) === ruta ? ruta : join(rutaReal(dirname(ruta)), basename(ruta));\n}\n\n// La carpeta del proyecto al que pertenece el fichero. Si está en otra copia del repositorio (un worktree), es esa.\nfunction raizDe(ruta) {\n  const inicio = realpathSync(process.env.CLAUDE_PROJECT_DIR || process.cwd());\n  for (let d = dirname(ruta); ; d = dirname(d)) {\n    if (d === inicio || existsSync(join(d, '.git'))) return d;\n    if (d === dirname(d)) return inicio;\n  }\n}\n\nfunction pruebasRatificadas(raiz) {\n  const ruta = join(raiz, INVENTARIO);\n  if (!existsSync(ruta)) return [];\n  const texto = readFileSync(ruta, 'utf8');\n  const pruebas = [...texto.matchAll(/^\\s*(?:-\\s*)?prueba:\\s*[\"']?([^\"'#\\r\\n]+?)[\"']?\\s*(?:#.*)?$/gm)].map((m) => m[1]);\n  const entradas = texto.split(/\\r?\\n/).filter((l) => /^\\s*-\\s/.test(l)).length;\n  if (entradas !== pruebas.length) bloquear(`${INVENTARIO} tiene alguna entrada sin su línea «prueba:».`);\n  if (new Set(pruebas).size !== pruebas.length) bloquear(`${INVENTARIO} tiene una prueba repetida.`);\n  const perdida = pruebas.find((p) => !existsSync(join(raiz, p)));\n  if (perdida) bloquear(`${INVENTARIO} nombra ${perdida}, que no existe.`);\n  return pruebas;\n}\n\ntry {\n  const entrada = JSON.parse(readFileSync(0, 'utf8'));\n  const datos = entrada.tool_input || {};\n  const pedida = datos.file_path || datos.notebook_path;\n  if (typeof pedida !== 'string' || !pedida.trim()) bloquear('no se sabe qué fichero se quiere editar.');\n  const ruta = rutaReal(resolve(entrada.cwd || process.env.CLAUDE_PROJECT_DIR || process.cwd(), pedida));\n  const raiz = raizDe(ruta);\n  const fichero = relative(raiz, ruta).split(sep).join('/');\n\n  // En Mac y en Windows, «Cases/» y «cases/» son la misma carpeta.\n  const igual = (a, b) => a.toLowerCase() === b.toLowerCase();\n  const dentro = (carpeta) => fichero.toLowerCase().startsWith(carpeta.toLowerCase());\n  const protegido = CARPETAS.some(dentro)\n    || FICHEROS.some((f) => igual(f, fichero))\n    || pruebasRatificadas(raiz).some((p) => igual(p, fichero))\n    || (dentro(ESPECIFICACIONES) && existsSync(ruta) && RATIFICADA.test(readFileSync(ruta, 'utf8')));\n\n  if (protegido) {\n    console.log(JSON.stringify({ hookSpecificOutput: {\n      hookEventName: 'PreToolUse',\n      permissionDecision: 'ask',\n      permissionDecisionReason: `${fichero} está protegido. Revisa el cambio antes de aceptarlo.`\n    } }));\n  }\n} catch (error) {\n  bloquear(error.message);\n}\n"
+        "huella": "sha256:c1317919ba3696e91547e42da82697b085620e476cedd25291b20ef427665c75",
+        "contenido": "// .claude/hooks/proteger-ratificado.mjs\n// Antes de editar, pide permiso si el fichero está ratificado. Si no puede comprobarlo, bloquea.\n// Solo ve las herramientas de edición. Las órdenes de terminal las mira vigilar-terminal.mjs (H-08).\nimport { existsSync, readFileSync, realpathSync } from 'node:fs';\nimport { basename, dirname, join, relative, resolve, sep } from 'node:path';\n\n// Adapta estas rutas a tu proyecto y pon las mismas en vigilar-terminal.mjs.\nconst CARPETAS = ['cases/', 'tests/dientes/', '.claude/'];\nconst FICHEROS = ['docs/constitucion.md', 'tests/dientes.yaml'];\n// Las pruebas ratificadas, una por línea: «- prueba: tests/comision.test.mjs».\n// Las que no están en la lista se pueden crear y cambiar sin permiso. Si el proyecto no tiene la lista, no se protege ninguna.\nconst INVENTARIO = 'tests/dientes.yaml';\n// Una especificación está ratificada si lo dice en una línea como «Estado: ratificada» o «status: ratified», también en la cabecera de la ficha.\nconst ESPECIFICACIONES = 'specs/';\nconst RATIFICADA = /^\\W*(estado|status)\\W+(ratificad[ao]|aprobad[ao]|ratified|approved)(?![\\w-])/im;\n// Si la ficha empieza con una cabecera y el estado está ahí, vale ese.\nconst estaRatificada = (texto) => {\n  const cabecera = /^---\\r?\\n([\\s\\S]*?)\\r?\\n---/.exec(texto);\n  const campo = cabecera && /^\\s*(estado|status)\\s*:.*$/im.exec(cabecera[1]);\n  return RATIFICADA.test(campo ? campo[0] : texto);\n};\n\nfunction bloquear(motivo) {\n  console.error('Edición bloqueada: ' + motivo);\n  process.exit(2);\n}\n\n// La ruta de verdad, aunque el fichero no exista todavía o se llegue a él por un enlace.\nfunction rutaReal(ruta) {\n  if (existsSync(ruta)) return realpathSync(ruta);\n  return dirname(ruta) === ruta ? ruta : join(rutaReal(dirname(ruta)), basename(ruta));\n}\n\n// La carpeta del proyecto al que pertenece el fichero. Si está en otra copia del repositorio (un worktree), es esa.\nfunction raizDe(ruta) {\n  const inicio = realpathSync(process.env.CLAUDE_PROJECT_DIR || process.cwd());\n  for (let d = dirname(ruta); ; d = dirname(d)) {\n    if (d === inicio || existsSync(join(d, '.git'))) return d;\n    if (d === dirname(d)) return inicio;\n  }\n}\n\nfunction pruebasRatificadas(raiz) {\n  const ruta = join(raiz, INVENTARIO);\n  if (!existsSync(ruta)) return [];\n  const texto = readFileSync(ruta, 'utf8');\n  const pruebas = [...texto.matchAll(/^\\s*(?:-\\s*)?prueba:\\s*[\"']?([^\"'#\\r\\n]+?)[\"']?\\s*(?:#.*)?$/gm)].map((m) => m[1]);\n  const entradas = texto.split(/\\r?\\n/).filter((l) => /^\\s*-\\s/.test(l)).length;\n  if (entradas !== pruebas.length) bloquear(`${INVENTARIO} tiene alguna entrada sin su línea «prueba:».`);\n  if (new Set(pruebas).size !== pruebas.length) bloquear(`${INVENTARIO} tiene una prueba repetida.`);\n  const perdida = pruebas.find((p) => !existsSync(join(raiz, p)));\n  if (perdida) bloquear(`${INVENTARIO} nombra ${perdida}, que no existe.`);\n  return pruebas;\n}\n\ntry {\n  const entrada = JSON.parse(readFileSync(0, 'utf8'));\n  const datos = entrada.tool_input || {};\n  const pedida = datos.file_path || datos.notebook_path;\n  if (typeof pedida !== 'string' || !pedida.trim()) bloquear('no se sabe qué fichero se quiere editar.');\n  const ruta = rutaReal(resolve(entrada.cwd || process.env.CLAUDE_PROJECT_DIR || process.cwd(), pedida));\n  const raiz = raizDe(ruta);\n  const fichero = relative(raiz, ruta).split(sep).join('/');\n\n  // En Mac y en Windows, «Cases/» y «cases/» son la misma carpeta.\n  const igual = (a, b) => a.toLowerCase() === b.toLowerCase();\n  const dentro = (carpeta) => fichero.toLowerCase().startsWith(carpeta.toLowerCase());\n  const protegido = CARPETAS.some(dentro)\n    || FICHEROS.some((f) => igual(f, fichero))\n    || pruebasRatificadas(raiz).some((p) => igual(p, fichero))\n    || (dentro(ESPECIFICACIONES) && existsSync(ruta) && estaRatificada(readFileSync(ruta, 'utf8')));\n\n  if (protegido) {\n    console.log(JSON.stringify({ hookSpecificOutput: {\n      hookEventName: 'PreToolUse',\n      permissionDecision: 'ask',\n      permissionDecisionReason: `${fichero} está protegido. Revisa el cambio antes de aceptarlo.`\n    } }));\n  }\n} catch (error) {\n  bloquear(error.message);\n}\n"
       },
       "capacidades": [],
       "capacidadesPropuestas": [
@@ -20147,15 +20283,18 @@
         "en": "Watch the terminal"
       },
       "descripcion": {
-        "es": "Antes de lanzar una orden de terminal, te pregunta si puede cambiar algo ratificado. Completa a H-02, que solo ve las ediciones. Si un script cambia un fichero ratificado sin que la orden lo nombre, no lo ve: compara también lo ratificado antes de cada commit.",
-        "en": "Before a terminal command runs, asks you if it could change something ratified. It completes H-02, which only sees edits. If a script changes a ratified file that the command does not name, it does not see it: also compare what is ratified before each commit."
+        "es": "Antes de lanzar una orden de terminal, te pregunta si puede cambiar algo ratificado. Completa a H-02, que solo ve las ediciones. Si un script cambia un fichero ratificado sin que la orden lo nombre, no lo ve: compara también lo ratificado antes de cada commit. Avisa pronto; lo que impide integrar es la verja (P-043), porque compara con la rama principal.",
+        "en": "Before a terminal command runs, asks you if it could change something ratified. It completes H-02, which only sees edits. If a script changes a ratified file that the command does not name, it does not see it: also compare what is ratified before each commit. It warns early; what stops a change from being merged is the gate (P-043), because it compares with the main branch."
       },
       "grupo": null,
-      "version": "1.0",
-      "huella": "sha256:36eb4ba89d2fcfcd40b0613bc8aa162c7ad6d0b473ef489e5347cb33bc154415",
-      "contenido": "{\n  \"evento\": \"PreToolUse\",\n  \"matcher\": \"Bash\",\n  \"orden\": \"node \\\"${CLAUDE_PROJECT_DIR}/.claude/hooks/vigilar-terminal.mjs\\\"\",\n  \"siFalla\": \"block\",\n  \"programa\": {\n    \"fichero\": \"vigilar-terminal.mjs\",\n    \"huella\": \"sha256:c742591fc8630f8f42e5ed4e97050a5a4ee83e8b2c799ca4e14cdccc3c85f514\"\n  }\n}\n",
+      "version": "1.1",
+      "huella": "sha256:99d5e04c1db0922d095d54ab0eb08dd2067de550a853e3ed8501859f716b0649",
+      "contenido": "{\n  \"evento\": \"PreToolUse\",\n  \"matcher\": \"Bash\",\n  \"orden\": \"node \\\"${CLAUDE_PROJECT_DIR}/.claude/hooks/vigilar-terminal.mjs\\\"\",\n  \"siFalla\": \"block\",\n  \"programa\": {\n    \"fichero\": \"vigilar-terminal.mjs\",\n    \"huella\": \"sha256:ff7c241be77f7d66ccd1f31486045ffd8cb42a353ae962715f6678dbe7480833\"\n  }\n}\n",
       "fichero": "artifacts/hooks/H-08/configuracion.json",
-      "versionAnterior": null,
+      "versionAnterior": {
+        "version": "1.0",
+        "huella": "sha256:36eb4ba89d2fcfcd40b0613bc8aa162c7ad6d0b473ef489e5347cb33bc154415"
+      },
       "hook": {
         "evento": "PreToolUse",
         "matcher": "Bash",
@@ -20163,14 +20302,14 @@
         "siFalla": "block",
         "programa": {
           "fichero": "vigilar-terminal.mjs",
-          "huella": "sha256:c742591fc8630f8f42e5ed4e97050a5a4ee83e8b2c799ca4e14cdccc3c85f514"
+          "huella": "sha256:ff7c241be77f7d66ccd1f31486045ffd8cb42a353ae962715f6678dbe7480833"
         }
       },
       "incompleto": false,
       "programa": {
         "fichero": "artifacts/hooks/H-08/vigilar-terminal.mjs",
-        "huella": "sha256:c742591fc8630f8f42e5ed4e97050a5a4ee83e8b2c799ca4e14cdccc3c85f514",
-        "contenido": "// .claude/hooks/vigilar-terminal.mjs\n// Antes de lanzar una orden de terminal, pide permiso si puede cambiar algo ratificado. Si no puede comprobarlo, bloquea.\n// Solo lee el texto de la orden: si un script cambia un fichero ratificado sin que la orden lo nombre, no lo ve.\n// Por eso hay que comparar además lo ratificado antes de cada commit o en la integración continua.\nimport { existsSync, readFileSync, realpathSync } from 'node:fs';\nimport { dirname, join, relative, sep } from 'node:path';\n\n// Las mismas rutas que en proteger-ratificado.mjs (H-02). Adáptalas a tu proyecto.\nconst PROTEGIDO = ['cases/', 'specs/', 'tests/dientes/', 'tests/dientes.yaml', 'docs/constitucion.md', '.claude/'];\nconst INVENTARIO = 'tests/dientes.yaml';\nconst ESPECIFICACIONES = 'specs';\nconst RATIFICADA = /^\\W*estado\\W+(ratificad|aprobad)[ao]\\b/im;\n\n// Órdenes que solo leen. Cualquier otra que nombre algo protegido pide permiso.\nconst SOLO_LEEN = /^(cat|less|more|head|tail|wc|ls|pwd|cd|pushd|popd|grep|rg|diff|cmp|stat|file|echo|printf|test|\\[|true|false|shasum|sha256sum|jq|od|xxd|sort|uniq|cut|tr|nl|du|basename|dirname)$/;\nconst GIT_SOLO_LEE = /^(status|diff|log|show|blame|ls-files|add|commit)$/;\n// Órdenes que cambian mucho de una vez sin nombrar los ficheros.\nconst GIT_TODO = /^(reset\\s.*--hard|clean|stash(?!\\s+(list|show))|(checkout|restore)\\s(.*\\s)?(\\.|\\*|:\\/)(\\s|$))/;\nconst CAMBIAN = /^(rm|mv|chmod|truncate|find|sed|perl)$/;\nconst TODO = /^(\\.|\\.\\.|\\/|\\*|\\*\\*|\\.\\/\\*?)$/;\n\nfunction bloquear(motivo) {\n  console.error('Orden bloqueada: ' + motivo);\n  process.exit(2);\n}\n\n// La carpeta del proyecto en la que se trabaja. Si el agente ha pasado a otra copia del repositorio (un worktree), es esa.\nfunction raizDe(desde) {\n  const inicio = realpathSync(process.env.CLAUDE_PROJECT_DIR || process.cwd());\n  for (let d = desde && existsSync(desde) ? realpathSync(desde) : inicio; ; d = dirname(d)) {\n    if (d === inicio || existsSync(join(d, '.git'))) return d;\n    if (d === dirname(d)) return inicio;\n  }\n}\n\ntry {\n  const entrada = JSON.parse(readFileSync(0, 'utf8'));\n  const orden = (entrada.tool_input || {}).command;\n  if (typeof orden !== 'string') bloquear('no se sabe qué orden se quiere lanzar.');\n  const raiz = raizDe(entrada.cwd);\n\n  const inventario = join(raiz, INVENTARIO);\n  const pruebas = existsSync(inventario)\n    ? [...readFileSync(inventario, 'utf8').matchAll(/^\\s*(?:-\\s*)?prueba:\\s*[\"']?([^\"'#\\r\\n]+?)[\"']?\\s*(?:#.*)?$/gm)].map((m) => m[1])\n    : [];\n  // «cases/» se busca también sin la barra final, para ver órdenes como «rm -r cases».\n  const rutas = [...PROTEGIDO, ...pruebas].map((r) => r.replace(/\\/$/, ''));\n\n  // Los borradores de especificación se pueden cambiar. Si no se sabe de qué fichero se trata, se pregunta.\n  function soloBorradores(texto) {\n    const nombradas = texto.match(/specs\\/?[^\\s\"';|&<>()]*/gi) || [];\n    return nombradas.length > 0 && nombradas.every((n) => /^specs\\/[\\w./-]+\\.\\w+$/i.test(n) && !n.includes('..')\n      && !(existsSync(join(raiz, n)) && RATIFICADA.test(readFileSync(join(raiz, n), 'utf8'))));\n  }\n  const nombra = (texto) => rutas.filter((r) => new RegExp('(^|[^\\\\w.-])' + r.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '(?![\\\\w-])', 'i').test(texto)\n    && !(r === ESPECIFICACIONES && soloBorradores(texto)));\n\n  // Una línea puede llevar varias órdenes. Las redirecciones a /dev/null y entre salidas (2>&1) no cambian nada.\n  const limpia = orden.replace(/\\d*>&\\d|&>\\s*\\/dev\\/null|\\d*>>?\\s*\\/dev\\/null/g, ' ');\n  const enRiesgo = new Set();\n  // Dentro de una carpeta protegida, cualquier orden que escriba cuenta: «cd cases && rm x» no la nombra al borrar.\n  const aqui = entrada.cwd && existsSync(entrada.cwd) ? relative(raiz, realpathSync(entrada.cwd)).split(sep).join('/') : '';\n  let dentro = nombra(aqui);\n  let bucle = [];\n  for (const trozo of limpia.split(/&&|\\|\\||[;|\\n&]|\\$\\(|`/)) {\n    // «do», «then» y otras palabras de la shell van delante de la orden de verdad.\n    const parte = trozo.trim().replace(/^[({\\s]+/, '').replace(/^((do|then|else|elif|if|while|until)\\s+)+/, '').replace(/^(\\w+=\\S*\\s+)+/, '');\n    if (!parte || parte === 'done' || parte === 'fi') continue;\n    const palabras = parte.split(/\\s+/);\n    const programa = palabras[0].split('/').pop();\n    if (programa === 'cd' || programa === 'pushd') { dentro = nombra(palabras.slice(1).join(' ')); continue; }\n    // Un bucle que recorre ficheros protegidos: lo que escriba dentro cuenta, aunque los nombre con una variable.\n    if (programa === 'for') { bucle = nombra(parte); continue; }\n    const lee = !/>|\\s(-o|--output)\\b/.test(parte)\n      && (programa === 'git' ? GIT_SOLO_LEE.test(palabras[1] || '')\n        : SOLO_LEEN.test(programa) || (programa === 'sed' && /\\s-n\\b/.test(parte) && !/\\s(-\\w*i|--in-place)/.test(parte)));\n    if (lee) continue;\n    [...nombra(parte), ...dentro, ...bucle].forEach((r) => enRiesgo.add(r));\n    const cambia = programa === 'git' ? GIT_TODO.test(palabras.slice(1).join(' '))\n      : CAMBIAN.test(programa) && palabras.slice(1).some((p) => TODO.test(p))\n        && !(programa === 'find' && !/\\s-(delete|exec|execdir|ok)\\b/.test(parte))\n        && !(/^(sed|perl)$/.test(programa) && !/\\s-\\w*i/.test(parte));\n    if (cambia) enRiesgo.add('todo el proyecto');\n  }\n\n  if (enRiesgo.size) {\n    console.log(JSON.stringify({ hookSpecificOutput: {\n      hookEventName: 'PreToolUse',\n      permissionDecision: 'ask',\n      permissionDecisionReason: `La orden puede cambiar ${[...enRiesgo].join(', ')}, donde hay algo protegido. Léela antes de aceptarla.`\n    } }));\n  }\n} catch (error) {\n  bloquear(error.message);\n}\n"
+        "huella": "sha256:ff7c241be77f7d66ccd1f31486045ffd8cb42a353ae962715f6678dbe7480833",
+        "contenido": "// .claude/hooks/vigilar-terminal.mjs\n// Antes de lanzar una orden de terminal, pide permiso si puede cambiar algo ratificado. Si no puede comprobarlo, bloquea.\n// Solo lee el texto de la orden: si un script cambia un fichero ratificado sin que la orden lo nombre, no lo ve.\n// Por eso hay que comparar además lo ratificado antes de cada commit o en la integración continua.\nimport { existsSync, readFileSync, realpathSync } from 'node:fs';\nimport { dirname, join, relative, sep } from 'node:path';\n\n// Las mismas rutas que en proteger-ratificado.mjs (H-02). Adáptalas a tu proyecto.\nconst PROTEGIDO = ['cases/', 'specs/', 'tests/dientes/', 'tests/dientes.yaml', 'docs/constitucion.md', '.claude/'];\nconst INVENTARIO = 'tests/dientes.yaml';\nconst ESPECIFICACIONES = 'specs';\nconst RATIFICADA = /^\\W*(estado|status)\\W+(ratificad[ao]|aprobad[ao]|ratified|approved)(?![\\w-])/im;\n// Si la ficha empieza con una cabecera y el estado está ahí, vale ese.\nconst estaRatificada = (texto) => {\n  const cabecera = /^---\\r?\\n([\\s\\S]*?)\\r?\\n---/.exec(texto);\n  const campo = cabecera && /^\\s*(estado|status)\\s*:.*$/im.exec(cabecera[1]);\n  return RATIFICADA.test(campo ? campo[0] : texto);\n};\n\n// Órdenes que solo leen. Cualquier otra que nombre algo protegido pide permiso.\nconst SOLO_LEEN = /^(cat|less|more|head|tail|wc|ls|pwd|cd|pushd|popd|grep|rg|diff|cmp|stat|file|echo|printf|test|\\[|true|false|shasum|sha256sum|jq|od|xxd|sort|uniq|cut|tr|nl|du|basename|dirname)$/;\nconst GIT_SOLO_LEE = /^(status|diff|log|show|blame|ls-files|add|commit)$/;\n// Órdenes que cambian mucho de una vez sin nombrar los ficheros.\nconst GIT_TODO = /^(reset\\s.*--hard|clean|stash(?!\\s+(list|show))|(checkout|restore)\\s(.*\\s)?(\\.|\\*|:\\/)(\\s|$))/;\nconst CAMBIAN = /^(rm|mv|chmod|truncate|find|sed|perl)$/;\nconst TODO = /^(\\.|\\.\\.|\\/|\\*|\\*\\*|\\.\\/\\*?)$/;\n\nfunction bloquear(motivo) {\n  console.error('Orden bloqueada: ' + motivo);\n  process.exit(2);\n}\n\n// La carpeta del proyecto en la que se trabaja. Si el agente ha pasado a otra copia del repositorio (un worktree), es esa.\nfunction raizDe(desde) {\n  const inicio = realpathSync(process.env.CLAUDE_PROJECT_DIR || process.cwd());\n  for (let d = desde && existsSync(desde) ? realpathSync(desde) : inicio; ; d = dirname(d)) {\n    if (d === inicio || existsSync(join(d, '.git'))) return d;\n    if (d === dirname(d)) return inicio;\n  }\n}\n\ntry {\n  const entrada = JSON.parse(readFileSync(0, 'utf8'));\n  const orden = (entrada.tool_input || {}).command;\n  if (typeof orden !== 'string') bloquear('no se sabe qué orden se quiere lanzar.');\n  const raiz = raizDe(entrada.cwd);\n\n  const inventario = join(raiz, INVENTARIO);\n  const pruebas = existsSync(inventario)\n    ? [...readFileSync(inventario, 'utf8').matchAll(/^\\s*(?:-\\s*)?prueba:\\s*[\"']?([^\"'#\\r\\n]+?)[\"']?\\s*(?:#.*)?$/gm)].map((m) => m[1])\n    : [];\n  // «cases/» se busca también sin la barra final, para ver órdenes como «rm -r cases».\n  const rutas = [...PROTEGIDO, ...pruebas].map((r) => r.replace(/\\/$/, ''));\n\n  // Los borradores de especificación se pueden cambiar. Si no se sabe de qué fichero se trata, se pregunta.\n  function soloBorradores(texto) {\n    const nombradas = texto.match(/specs\\/?[^\\s\"';|&<>()]*/gi) || [];\n    return nombradas.length > 0 && nombradas.every((n) => /^specs\\/[\\w./-]+\\.\\w+$/i.test(n) && !n.includes('..')\n      && !(existsSync(join(raiz, n)) && estaRatificada(readFileSync(join(raiz, n), 'utf8'))));\n  }\n  const nombra = (texto) => rutas.filter((r) => new RegExp('(^|[^\\\\w.-])' + r.replace(/[.*+?^${}()|[\\]\\\\]/g, '\\\\$&') + '(?![\\\\w-])', 'i').test(texto)\n    && !(r === ESPECIFICACIONES && soloBorradores(texto)));\n\n  // Una línea puede llevar varias órdenes. Las redirecciones a /dev/null y entre salidas (2>&1) no cambian nada.\n  const limpia = orden.replace(/\\d*>&\\d|&>\\s*\\/dev\\/null|\\d*>>?\\s*\\/dev\\/null/g, ' ');\n  const enRiesgo = new Set();\n  // Dentro de una carpeta protegida, cualquier orden que escriba cuenta: «cd cases && rm x» no la nombra al borrar.\n  const aqui = entrada.cwd && existsSync(entrada.cwd) ? relative(raiz, realpathSync(entrada.cwd)).split(sep).join('/') : '';\n  let dentro = nombra(aqui);\n  let bucle = [];\n  for (const trozo of limpia.split(/&&|\\|\\||[;|\\n&]|\\$\\(|`/)) {\n    // «do», «then» y otras palabras de la shell van delante de la orden de verdad.\n    const parte = trozo.trim().replace(/^[({\\s]+/, '').replace(/^((do|then|else|elif|if|while|until)\\s+)+/, '').replace(/^(\\w+=\\S*\\s+)+/, '');\n    if (!parte || parte === 'done' || parte === 'fi') continue;\n    const palabras = parte.split(/\\s+/);\n    const programa = palabras[0].split('/').pop();\n    if (programa === 'cd' || programa === 'pushd') { dentro = nombra(palabras.slice(1).join(' ')); continue; }\n    // Un bucle que recorre ficheros protegidos: lo que escriba dentro cuenta, aunque los nombre con una variable.\n    if (programa === 'for') { bucle = nombra(parte); continue; }\n    const lee = !/>|\\s(-o|--output)\\b/.test(parte)\n      && (programa === 'git' ? GIT_SOLO_LEE.test(palabras[1] || '')\n        : SOLO_LEEN.test(programa) || (programa === 'sed' && /\\s-n\\b/.test(parte) && !/\\s(-\\w*i|--in-place)/.test(parte)));\n    if (lee) continue;\n    [...nombra(parte), ...dentro, ...bucle].forEach((r) => enRiesgo.add(r));\n    const cambia = programa === 'git' ? GIT_TODO.test(palabras.slice(1).join(' '))\n      : CAMBIAN.test(programa) && palabras.slice(1).some((p) => TODO.test(p))\n        && !(programa === 'find' && !/\\s-(delete|exec|execdir|ok)\\b/.test(parte))\n        && !(/^(sed|perl)$/.test(programa) && !/\\s-\\w*i/.test(parte));\n    if (cambia) enRiesgo.add('todo el proyecto');\n  }\n\n  if (enRiesgo.size) {\n    console.log(JSON.stringify({ hookSpecificOutput: {\n      hookEventName: 'PreToolUse',\n      permissionDecision: 'ask',\n      permissionDecisionReason: `La orden puede cambiar ${[...enRiesgo].join(', ')}, donde hay algo protegido. Léela antes de aceptarla.`\n    } }));\n  }\n} catch (error) {\n  bloquear(error.message);\n}\n"
       },
       "capacidades": [],
       "capacidadesPropuestas": [
@@ -20187,6 +20326,59 @@
           "pieza": "H-02"
         }
       ],
+      "relacionesInversas": [],
+      "procedencia": {
+        "fuente": "catalogo"
+      },
+      "origen": "libro",
+      "estado": "propuesta",
+      "adapta": null,
+      "desde": null
+    },
+    {
+      "id": "H-09",
+      "alias": [],
+      "tipo": "hook",
+      "papel": null,
+      "titulo": {
+        "es": "Enseñar qué afecta a un fichero",
+        "en": "Show what applies to a file"
+      },
+      "descripcion": {
+        "es": "Cuando el agente abre un fichero de código, o crea uno, le enseña los requisitos, las decisiones y los contratos que lo nombran, para que sepa qué tiene que respetar. Solo informa: no bloquea nada. Busca en specs/, adr/ y contracts/, así que depende de que esas fichas digan qué ficheros las cumplen.",
+        "en": "When the agent opens a code file, or creates one, shows it the requirements, decisions and contracts that name it, so that it knows what it has to respect. It only informs: it does not block anything. It looks in specs/, adr/ and contracts/, so it depends on those entries saying which files fulfil them."
+      },
+      "grupo": null,
+      "version": "1.0",
+      "huella": "sha256:dd920aa39e4dd7257b44c5bcc795314b8524b7e4f7d5e857c7c3f71ce6d42404",
+      "contenido": "{\n  \"evento\": \"PreToolUse\",\n  \"matcher\": \"Read|Write\",\n  \"orden\": \"node \\\"${CLAUDE_PROJECT_DIR}/.claude/hooks/que-afecta.mjs\\\"\",\n  \"programa\": {\n    \"fichero\": \"que-afecta.mjs\",\n    \"huella\": \"sha256:1b9960e8bad09e24b1757a2f183cd37733473989f85b8ef942af044830119893\"\n  }\n}\n",
+      "fichero": "artifacts/hooks/H-09/configuracion.json",
+      "versionAnterior": null,
+      "hook": {
+        "evento": "PreToolUse",
+        "matcher": "Read|Write",
+        "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/que-afecta.mjs\"",
+        "programa": {
+          "fichero": "que-afecta.mjs",
+          "huella": "sha256:1b9960e8bad09e24b1757a2f183cd37733473989f85b8ef942af044830119893"
+        }
+      },
+      "incompleto": false,
+      "programa": {
+        "fichero": "artifacts/hooks/H-09/que-afecta.mjs",
+        "huella": "sha256:1b9960e8bad09e24b1757a2f183cd37733473989f85b8ef942af044830119893",
+        "contenido": "// .claude/hooks/que-afecta.mjs\n// Cuando el agente abre un fichero de código, o crea uno, le enseña los requisitos, las decisiones y los contratos que lo nombran.\n// Salta al leer y no al editar porque el aviso llega con el resultado de la herramienta: al editar ya sería tarde.\n// Solo informa: nunca bloquea una edición. Lo que impide integrar es la comprobación del repositorio.\nimport { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';\nimport { basename, dirname, join, relative, resolve, sep } from 'node:path';\n\n// Dónde está cada cosa. Adáptalo a tu proyecto.\nconst ACUERDOS = ['specs', 'adr', 'contracts'];\n// Sobre esto no se informa de nada: no es código.\nconst NO_ES_CODIGO = /^(specs|cases|adr|contracts|changes|intentions|docs|desechables|\\.claude|\\.git)\\//i;\nconst MAXIMO = 12;\n\n// La ruta de verdad, aunque el fichero no exista todavía o se llegue a él por un enlace.\nfunction rutaReal(ruta) {\n  if (existsSync(ruta)) return realpathSync(ruta);\n  return dirname(ruta) === ruta ? ruta : join(rutaReal(dirname(ruta)), basename(ruta));\n}\n// La carpeta del proyecto al que pertenece el fichero. Si está en otra copia del repositorio (un worktree), es esa.\nfunction raizDe(ruta) {\n  const inicio = realpathSync(process.env.CLAUDE_PROJECT_DIR || process.cwd());\n  for (let d = dirname(ruta); ; d = dirname(d)) {\n    if (d === inicio || existsSync(join(d, '.git'))) return d;\n    if (d === dirname(d)) return inicio;\n  }\n}\n// Las rutas que nombra un texto: «src/juego/bolas.js» o una carpeta entera, «src/juego/**».\nconst rutas = (texto) => texto.match(/[\\w@.-]+(?:\\/[\\w@.*-]+)+/g) || [];\nconst nombra = (texto, fichero) => rutas(texto).some((r) => {\n  const limpia = r.replace(/^\\.\\//, '').replace(/\\.$/, '');\n  if (!limpia.includes('*')) return limpia === fichero;\n  const patron = limpia.split('**').map((x) => x.split('*').map((y) => y.replace(/[.+?^${}()|[\\]\\\\]/g, '\\\\$&')).join('[^/]*')).join('.*');\n  return new RegExp(`^${patron}$`).test(fichero);\n});\n// Lo que dice el documento, sin la cabecera ni los títulos, en unas líneas.\nconst resumen = (texto) => texto.replace(/^---\\r?\\n[\\s\\S]*?\\r?\\n---/, '').replace(/^#.*$/gm, '').replace(/\\s+/g, ' ').trim().slice(0, 300);\n\ntry {\n  const entrada = JSON.parse(readFileSync(0, 'utf8'));\n  const pedida = (entrada.tool_input || {}).file_path || (entrada.tool_input || {}).notebook_path;\n  if (typeof pedida !== 'string' || !pedida.trim()) process.exit(0);\n  const ruta = rutaReal(resolve(entrada.cwd || process.env.CLAUDE_PROJECT_DIR || process.cwd(), pedida));\n  const raiz = raizDe(ruta);\n  const fichero = relative(raiz, ruta).split(sep).join('/');\n  if (fichero.startsWith('../') || NO_ES_CODIGO.test(fichero)) process.exit(0);\n\n  const documentos = ACUERDOS.filter((c) => existsSync(join(raiz, c))).flatMap((c) =>\n    readdirSync(join(raiz, c), { recursive: true }).map((f) => `${c}/${String(f).split(sep).join('/')}`)\n      .filter((f) => /\\.(md|json|ya?ml)$/i.test(f)).map((f) => ({ f, texto: readFileSync(join(raiz, f), 'utf8') })));\n  const hallados = new Set(documentos.filter((d) => nombra(d.texto, fichero)));\n  // Las decisiones que cita cada requisito hallado: decided_by: ADR-003 → adr/003-….md\n  for (const d of [...hallados]) for (const [, n] of d.texto.matchAll(/\\bADR-(\\d+)\\b/g))\n    for (const a of documentos) if (a.f.startsWith('adr/') && new RegExp(`^(adr-)?0*${Number(n)}\\\\b`, 'i').test(basename(a.f))) hallados.add(a);\n\n  if (hallados.size) {\n    const lista = [...hallados].slice(0, MAXIMO).map((d) => `- ${d.f}${d.f.endsWith('.md') ? ': ' + resumen(d.texto) : ''}`);\n    if (hallados.size > MAXIMO) lista.push(`- y ${hallados.size - MAXIMO} más.`);\n    console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse',\n      additionalContext: `Antes de cambiar ${fichero}, ten en cuenta lo que ya está acordado sobre él:\\n${lista.join('\\n')}\\nSi el cambio no encaja con algo de esto, dilo antes de seguir.` } }));\n  }\n} catch (e) {\n  console.error('No se ha podido buscar qué afecta al fichero: ' + e.message);\n}\n"
+      },
+      "capacidades": [],
+      "capacidadesPropuestas": [
+        "CAP-0168",
+        "CAP-0013"
+      ],
+      "aplicabilidad": {
+        "es": "Claude Code, con Node 18.17 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
+        "en": "Claude Code, with Node 18.17 or later. In another tool, use P-138 so that your agent writes the equivalent."
+      },
+      "relaciones": [],
       "relacionesInversas": [],
       "procedencia": {
         "fuente": "catalogo"

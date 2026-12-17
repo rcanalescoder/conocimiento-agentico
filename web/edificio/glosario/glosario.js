@@ -4,14 +4,14 @@
   const $ = s => document.querySelector(s);
   const TEXTOS = {
     es: {
-      salto: 'Saltar al contenido', titulo: 'Glosario', barra: 'Catálogo del libro SDD', explorar: 'Explorar', guia: 'Guía explicada', terminos: 'Términos', buscar: 'Buscar un término', cargando: 'Cargando las fichas…',
+      salto: 'Saltar al contenido', titulo: 'Glosario', barra: 'Catálogo del libro SDD', explorar: 'Explorar', modelo: 'Modelo del proyecto', guia: 'Guía explicada', terminos: 'Términos', buscar: 'Buscar un término', cargando: 'Cargando las fichas…',
       entradilla: 'Cada ficha explica un término con un ejemplo y propone formas de aplicarlo en tu proyecto. Las peticiones en verde se pueden copiar y dar a tu agente.',
       pagina: 'Glosario del catálogo SDD · hardMent', recos: 'Recomendaciones', relacionado: 'Relacionado', mas: 'Para saber más', libro: 'En el libro', enCatalogo: 'Verlo en el catálogo',
       peticion: 'Petición', skill: 'Skill', hook: 'Hook', copiar: 'Copiar', copiada: 'Copiada', completa: 'Ver la petición completa', ejemplo: 'Ejemplo', nada: 'Ningún término coincide con «{q}».', abreCatalogo: 'Este término se explica con sus piezas en el catálogo',
       fallo: 'No se han podido cargar las fichas. Recarga la página; si sigue igual, inténtalo más tarde.', anterior: 'Anterior', siguiente: 'Siguiente', eligeSeccion: 'Elige una sección o busca un término', cuantos: '{n} términos', soloEs: '', otro: '¿Buscas solo la definición?', otroEnlace: 'Están todas en el mapa de términos del libro.'
     },
     en: {
-      salto: 'Skip to content', titulo: 'Glossary', barra: 'SDD book catalogue', explorar: 'Explore', guia: 'Explanatory guide', terminos: 'Terms', buscar: 'Search for a term', cargando: 'Loading the entries…',
+      salto: 'Skip to content', titulo: 'Glossary', barra: 'SDD book catalogue', explorar: 'Explore', modelo: 'Project model', guia: 'Explanatory guide', terminos: 'Terms', buscar: 'Search for a term', cargando: 'Loading the entries…',
       entradilla: 'Each entry explains a term with an example and suggests ways to apply it in your project. You can copy the prompts in green and give them to your agent.',
       pagina: 'SDD catalogue glossary · hardMent', recos: 'Recommendations', relacionado: 'Related', mas: 'Further reading', libro: 'In the book', enCatalogo: 'See it in the catalogue',
       peticion: 'Prompt', skill: 'Skill', hook: 'Hook', copiar: 'Copy', copiada: 'Copied', completa: 'See the full prompt', ejemplo: 'Example', nada: 'No term matches “{q}”.', abreCatalogo: 'This term is explained with its pieces in the catalogue',
@@ -20,7 +20,6 @@
   };
   const L = (function () {
     const q = new URLSearchParams(location.search).get('lang');
-    try { if (q === 'es' || q === 'en') localStorage.setItem('catalogosdd-idioma', q); } catch (e) { /* sin almacenamiento */ }
     if (q === 'es' || q === 'en') return q;
     try { const g = localStorage.getItem('catalogosdd-idioma'); if (g === 'es' || g === 'en') return g; } catch (e) { /* sin almacenamiento */ }
     for (const l of navigator.languages || []) { const c = String(l).slice(0, 2).toLowerCase(); if (c === 'es' || c === 'en') return c; }

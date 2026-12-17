@@ -1,0 +1,35 @@
+{
+  "id": "P-141",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Que ningún fichero quede fuera del plano",
+    "en": "No file outside the plan"
+  },
+  "descripcion": null,
+  "grupo": "Lo que podemos montar con Claude Code",
+  "version": "1.0",
+  "huella": "sha256:08c8457c8488e77e04dfa4879866fb1d1c8f55d55e2f2055492f0a8089d0dcd8",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0019",
+    "CAP-0043"
+  ],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [
+    {
+      "tipo": "amplia",
+      "pieza": "P-076"
+    }
+  ],
+  "procedencia": {
+    "fuente": "catalogo"
+  },
+  "estado": "propuesta"
+}

@@ -247,7 +247,7 @@ window.I18N = {
     navTeamCat: 'Catálogo del equipo',
     navExplore: 'Explorar',
     navGuideLocal: 'Guía explicada',
-    navGlossary: 'Glosario', readGlossary: 'Leer la ficha completa',
+    navModel: 'Modelo del proyecto', navGlossary: 'Glosario', readGlossary: 'Leer la ficha completa',
     resExample: 'Un ejemplo:', resAdvice: 'Recomendación:', resMore: 'En la ficha completa', resRelated: 'Relacionado',
     localNavLabel: 'Catálogo del libro SDD',
     localTitleBook: 'Catálogo del libro SDD',
@@ -528,7 +528,7 @@ window.I18N = {
     navTeamCat: 'Team catalogue',
     navExplore: 'Explore',
     navGuideLocal: 'Explanatory guide',
-    navGlossary: 'Glossary', readGlossary: 'Read the full entry',
+    navModel: 'Project model', navGlossary: 'Glossary', readGlossary: 'Read the full entry',
     resExample: 'An example:', resAdvice: 'Recommendation:', resMore: 'In the full entry', resRelated: 'Related',
     localNavLabel: 'SDD book catalogue',
     localTitleBook: 'SDD book catalogue',
@@ -570,7 +570,6 @@ window.idiomaInicial = function () {
   var q = new URLSearchParams(location.search).get('lang');
   if (q === 'es' || q === 'en') {
     // Al entrar con ?lang= se guarda: el siguiente salto a otra pieza lo recupera.
-    try { localStorage.setItem('catalogosdd-idioma', q); } catch (e) { /* sin almacenamiento */ }
     return q;
   }
   try { var g = localStorage.getItem('catalogosdd-idioma'); if (g === 'es' || g === 'en') return g; } catch (e) { /* sin almacenamiento */ }

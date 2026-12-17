@@ -1,0 +1,42 @@
+{
+  "id": "H-09",
+  "alias": [],
+  "tipo": "hook",
+  "papel": null,
+  "titulo": {
+    "es": "Enseñar qué afecta a un fichero",
+    "en": "Show what applies to a file"
+  },
+  "descripcion": {
+    "es": "Cuando el agente abre un fichero de código, o crea uno, le enseña los requisitos, las decisiones y los contratos que lo nombran, para que sepa qué tiene que respetar. Solo informa: no bloquea nada. Busca en specs/, adr/ y contracts/, así que depende de que esas fichas digan qué ficheros las cumplen.",
+    "en": "When the agent opens a code file, or creates one, shows it the requirements, decisions and contracts that name it, so that it knows what it has to respect. It only informs: it does not block anything. It looks in specs/, adr/ and contracts/, so it depends on those entries saying which files fulfil them."
+  },
+  "version": "1.0",
+  "huella": "sha256:dd920aa39e4dd7257b44c5bcc795314b8524b7e4f7d5e857c7c3f71ce6d42404",
+  "archivo": "configuracion.json",
+  "versionAnterior": null,
+  "hook": {
+    "evento": "PreToolUse",
+    "matcher": "Read|Write",
+    "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/que-afecta.mjs\"",
+    "programa": {
+      "fichero": "que-afecta.mjs",
+      "huella": "sha256:1b9960e8bad09e24b1757a2f183cd37733473989f85b8ef942af044830119893"
+    }
+  },
+  "incompleto": false,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0168",
+    "CAP-0013"
+  ],
+  "aplicabilidad": {
+    "es": "Claude Code, con Node 18.17 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
+    "en": "Claude Code, with Node 18.17 or later. In another tool, use P-138 so that your agent writes the equivalent."
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "catalogo"
+  },
+  "estado": "propuesta"
+}

@@ -15,9 +15,9 @@
   // app.js vuelve a ponerlos al arrancar.
   window.CASA_CATALOGO = {
     general: { explorar: './', libroCat: './', otro: '../conocimiento-agentico/equipo/', equipoCat: '../conocimiento-agentico/equipo/',
-      guia: 'guia/', glosario: 'glosario/', agentes: '../conocimiento-agentico/agentes.html' },
+      guia: 'guia/', modelo: 'modelo/', glosario: 'glosario/', agentes: '../conocimiento-agentico/agentes.html' },
     equipo: { explorar: './', libroCat: '../../catalogosdd/', otro: '../../catalogosdd/', equipoCat: './',
-      guia: '../../catalogosdd/guia/', glosario: '../../catalogosdd/glosario/', agentes: '../agentes.html' }
+      guia: '../../catalogosdd/guia/', modelo: '../../catalogosdd/modelo/', glosario: '../../catalogosdd/glosario/', agentes: '../agentes.html' }
   };
   window.ponEnlaces = function (esEquipo) {
     if (esEquipo === undefined) esEquipo = /\/equipo\//.test(location.pathname);

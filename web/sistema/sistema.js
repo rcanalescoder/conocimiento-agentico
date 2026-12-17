@@ -9,7 +9,6 @@
     const q = new URLSearchParams(location.search).get('lang');
     if (q === 'es' || q === 'en') {
       // Al entrar con ?lang= se guarda: el siguiente salto a otra pieza lo recupera.
-      try { localStorage.setItem(CLAVE, q); } catch (e) { /* sin almacenamiento */ }
       return q;
     }
     try { const g = localStorage.getItem(CLAVE); if (g === 'es' || g === 'en') return g; } catch (e) { /* sin almacenamiento */ }

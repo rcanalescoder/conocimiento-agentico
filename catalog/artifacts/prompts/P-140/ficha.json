@@ -1,0 +1,30 @@
+{
+  "id": "P-140",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Que no se aflojen las pruebas",
+    "en": "Keep the tests from being loosened"
+  },
+  "descripcion": null,
+  "grupo": "Lo que podemos montar con Claude Code",
+  "version": "1.0",
+  "huella": "sha256:6702a550c7fa71f37fd273a79f882fe8c2d2c251b84693103ed56887a750ef0a",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0116",
+    "CAP-0315"
+  ],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "catalogo"
+  },
+  "estado": "propuesta"
+}

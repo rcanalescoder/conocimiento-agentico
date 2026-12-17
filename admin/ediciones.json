@@ -39,6 +39,10 @@
       "huella": "sha256:fe7b770fc0962c616ea80309f35ebbfe6b5b6377a96f1a0500b789a9f6a4323b",
       "sellada": "2026-12-16",
       "nota": "Los hooks traen el programa que ejecutan, en Node y sin bibliotecas, y hay uno nuevo que vigila la terminal, H-08. Nueva P-138, que pide al agente colocarlos y demostrar que actúan. Corregidas P-007, P-010, P-019, P-023, P-037, P-043, P-065 y P-105 (2.1) y la skill regenerar (1.2)."
+    },
+    "1.0.8": {
+      "huella": "sha256:9ccfd52ef747eacfa4bb9462b54d3daf098b6c756c74376b77c17b846df295fa",
+      "sellada": "2026-12-17"
     }
   },
   "equipo": {
@@ -119,6 +123,10 @@
       "huella": "sha256:6ebc318e48fdc2a615c3a405e620e324732c6319e20496b85d3fa9e746c117c0",
       "sellada": "2026-12-16",
       "nota": "Parte del general 1.0.7: hooks con su programa, H-08, P-138 y nueve piezas corregidas. Las piezas propias del equipo no cambian."
+    },
+    "0.15.2": {
+      "huella": "sha256:3b0573006f2bbfdebc2b6bf8f7f43d9246b564e38bfdba07b37a356aa111eb3b",
+      "sellada": "2026-12-17"
     }
   }
 }

@@ -23,7 +23,7 @@ window.PETICION_EXISTENTE = [
     titulo: 'Lo que no está en el código', tituloEn: 'What is not in the code',
     es: ['Con el inventario delante, pregúntame lo que tú no puedas saber: qué quiero cambiar primero, qué usa más la gente, qué no se puede romper, qué fallos conocemos y quién sabe por qué se hizo así cada cosa. Hazme todas las preguntas juntas. ',
       ['Pregúntame por lo que tiene que hacer la aplicación, con ejemplos; las decisiones técnicas propónmelas tú, dime por qué y apúntalas.'],
-      ' Cuando te conteste, deja el proyecto preparado como te cuento aquí y sigue con la primera parte. No cambies lo que hace la aplicación hasta que yo haya aprobado las reglas de esa parte. ',
+      ' Cuando te conteste, deja el proyecto preparado como te cuento aquí y sigue con la primera parte. No cambies lo que hace la aplicación hasta que yo haya aprobado los requisitos de esa parte. ',
       ['Si tienes conectado el catálogo de hardMent, busca en él la pieza de cada paso antes de escribir una tuya y dime cuál has usado.']],
     en: ['With the inventory in front of us, ask me what you cannot know yourself: what I want to change first, what people use most, what must not break, which failures we know about and who knows why each thing was done that way. Ask me all the questions at once. ',
       ['Ask me what the application has to do, using examples; suggest the technical decisions yourself, tell me why and write them down.'],
@@ -43,21 +43,25 @@ window.PETICION_EXISTENTE = [
     comun: 2,
     es: [' Saca el vocabulario de las palabras que ya usan las pantallas, el código y los documentos. Si a la misma cosa se la llama de varias maneras, pregúntame con cuál nos quedamos, pero no renombres nada en el código todavía. Apunta también las decisiones técnicas que ya están tomadas. Si el motivo de alguna no está escrito en ningún sitio, pon que no se conoce; no te lo inventes.'],
     en: [' Take the vocabulary from the words already used on the screens, in the code and in the documents. If the same thing is called by several names, ask me which one we keep, but do not rename anything in the code yet. Also note down the technical decisions that have already been made. If the reason for one of them is not written anywhere, say that it is not known; do not make it up.'],
-    nota: 'En una aplicación con años, «cliente», «usuario» y «titular» pueden ser lo mismo o tres cosas distintas, y hay que saberlo antes de escribir la primera regla. Un motivo inventado también hace daño: quien lo lea después lo dará por cierto.',
-    notaEn: 'In an application that has been around for years, “customer”, “user” and “account holder” may be the same thing or three different ones, and you need to know before writing the first rule. A made-up reason does harm too: whoever reads it later will take it as true.'
+    nota: 'En una aplicación con años, «cliente», «usuario» y «titular» pueden ser lo mismo o tres cosas distintas, y hay que saberlo antes de escribir el primer requisito. Un motivo inventado también hace daño: quien lo lea después lo dará por cierto.',
+    notaEn: 'In an application that has been around for years, “customer”, “user” and “account holder” may be the same thing or three different ones, and you need to know before writing the first requirement. A made-up reason does harm too: whoever reads it later will take it as true.'
   },
-  { comun: 3 },
+  {
+    comun: 3,
+    es: [' Si el proyecto ya tiene una carpeta que hace uno de esos papeles, sigue con ella y apunta en docs/metodo.md a cuál de estos nombres corresponde.'],
+    en: [' If the project already has a folder that plays one of those roles, carry on using it and note in docs/method.md which of these names it corresponds to.']
+  },
   {
     titulo: 'Una parte cada vez', tituloEn: 'One part at a time',
-    es: ['No intentes describir la aplicación entera de una vez. Propónme por qué parte empezar, la que vamos a cambiar antes o la que más daño haría si fallara, y dime de qué otras depende. Si está tan mezclada con el resto que no se puede separar, empieza por sus bordes: lo que recibe y lo que devuelve. Guarda en la raíz un mapa con todas las partes de la aplicación y el estado de cada una: sin mirar, descrita, con su comportamiento guardado o con reglas aprobadas.'],
+    es: ['No intentes describir la aplicación entera de una vez. Propónme por qué parte empezar, la que vamos a cambiar antes o la que más daño haría si fallara, y dime de qué otras depende. Si está tan mezclada con el resto que no se puede separar, empieza por sus bordes: lo que recibe y lo que devuelve. Guarda en la raíz un mapa con todas las partes de la aplicación y el estado de cada una: sin mirar, descrita, con su comportamiento guardado o con requisitos aprobados.'],
     en: ['Do not try to describe the whole application in one go. Suggest which part to start with, either the one we are going to change first or the one that would do most harm if it failed, and tell me which other parts it depends on. If it is so tangled up with the rest that it cannot be separated, start at its edges: what it receives and what it returns. Keep at the root a map of all the parts of the application and the status of each one: not looked at, described, with its behaviour recorded or with approved rules.'],
     nota: 'Describirlo todo antes de cambiar nada puede llevar meses, y mientras tanto la aplicación sigue cambiando. En el mapa ves por dónde vas y qué partes están todavía sin mirar.',
     notaEn: 'Describing everything before changing anything can take months, and meanwhile the application keeps changing. The map shows you how far you have got and which parts have not been looked at yet.'
   },
   {
     titulo: 'Escribir lo que hace hoy', tituloEn: 'Write down what it does today', piezas: ['P-001', 'S-extraer-especificacion'],
-    es: ['De la parte elegida, escribe en changes una propuesta de especificación con lo que hace hoy, vista desde fuera. Separa los hechos, que has comprobado con una prueba o ejecutándola, de las deducciones, que salen de leer el código y están sin comprobar. Marca como anomalía lo que parezca un defecto, esté comprobado o no. Y apunta como pregunta lo que el código no permite saber, empezando por el motivo de cada regla. Indica de dónde sale cada punto: el fichero y las líneas, la prueba o la ejecución. No cambies el código ni me presentes esa propuesta como lo que queremos que haga.'],
-    en: ['For the chosen part, write in changes a proposed specification of what it does today, seen from the outside. Separate facts, which you have checked with a test or by running it, from inferences, which come from reading the code and are unchecked. Mark as an anomaly anything that looks like a defect, whether checked or not. And note down as a question whatever the code does not let you know, starting with the reason for each rule. Say where each point comes from: the file and lines, the test or the run. Do not change the code or present that proposal to me as what we want it to do.'],
+    es: ['De la parte elegida, escribe en changes una propuesta de especificación con lo que hace hoy, vista desde fuera. Separa los hechos, que has comprobado con una prueba o ejecutándola, de las deducciones, que salen de leer el código y están sin comprobar. Marca como anomalía lo que parezca un defecto, esté comprobado o no. Y apunta como pregunta lo que el código no permite saber, empezando por el motivo de cada comportamiento. Indica de dónde sale cada punto: el fichero y las líneas, la prueba o la ejecución. No cambies el código ni me presentes esa propuesta como lo que queremos que haga.'],
+    en: ['For the chosen part, write in changes a proposed specification of what it does today, seen from the outside. Separate facts, which you have checked with a test or by running it, from inferences, which come from reading the code and are unchecked. Mark as an anomaly anything that looks like a defect, whether checked or not. And note down as a question whatever the code does not let you know, starting with the reason for each behaviour. Say where each point comes from: the file and lines, the test or the run. Do not change the code or present that proposal to me as what we want it to do.'],
     nota: 'Supón que el agente ejecuta el programa con una comisión de 1,231 euros y sale 1,24. Ese resultado es un hecho. Que siempre redondee hacia arriba es una deducción, hasta que pruebe más casos. Y si alguien lo decidió así o fue un descuido, el código no lo dice: eso es una pregunta para ti.',
     notaEn: 'Suppose the agent runs the program with a fee of 1.231 euros and gets 1.24. That result is a fact. That it always rounds up is an inference, until it tries more cases. And whether somebody decided it that way or it was an oversight, the code does not say: that is a question for you.'
   },
@@ -70,15 +74,15 @@ window.PETICION_EXISTENTE = [
   },
   {
     titulo: 'Tú decides qué se queda', tituloEn: 'You decide what stays',
-    es: ['Enséñame juntas la propuesta y las salidas guardadas, explicadas con ejemplos y palabras sencillas, y pregúntame qué hacemos con cada punto: conservarlo, y entonces pasa a ser una regla; corregirlo, porque es un defecto; o dejarlo pendiente. Solo lo que yo apruebe pasa a specs, con sus casos y sus pruebas. Lo pendiente sigue funcionando como hoy y queda en una lista, para que nadie crea que ya está decidido.'],
-    en: ['Show me the proposal and the recorded outputs together, explained with examples and simple words, and ask me what to do with each point: keep it, in which case it becomes a rule; correct it, because it is a defect; or leave it pending. Only what I approve goes into specs, with its cases and its tests. Whatever is pending keeps working as it does today and stays on a list, so that nobody thinks it has already been decided.'],
-    nota: 'Si nadie hace este repaso, un fallo antiguo puede acabar protegido como si fuera una regla. No hace falta decidirlo todo el mismo día: lo pendiente queda a la vista.',
-    notaEn: 'If nobody goes through this, an old fault can end up protected as if it were a rule. You do not have to decide everything on the same day: whatever is pending stays in view.'
+    es: ['Enséñame juntas la propuesta y las salidas guardadas, explicadas con ejemplos y palabras sencillas, y pregúntame qué hacemos con cada punto: conservarlo, y entonces pasa a ser un requisito; corregirlo, porque es un defecto; o dejarlo pendiente. Solo lo que yo apruebe pasa a specs, con sus casos y sus pruebas. Lo pendiente sigue funcionando como hoy y queda en una lista, para que nadie crea que ya está decidido.'],
+    en: ['Show me the proposal and the recorded outputs together, explained with examples and simple words, and ask me what to do with each point: keep it, in which case it becomes a requirement; correct it, because it is a defect; or leave it pending. Only what I approve goes into specs, with its cases and its tests. Whatever is pending keeps working as it does today and stays on a list, so that nobody thinks it has already been decided.'],
+    nota: 'Si nadie hace este repaso, un fallo antiguo puede acabar protegido como si fuera un requisito. No hace falta decidirlo todo el mismo día: lo pendiente queda a la vista.',
+    notaEn: 'If nobody goes through this, an old fault can end up protected as if it were a requirement. You do not have to decide everything on the same day: whatever is pending stays in view.'
   },
   {
     comun: 4, piezas: ['P-003'],
-    antes: ['Antes de cada cambio, dime con qué reglas y con qué comportamientos de hoy se cruza, qué haría el código si no decidimos nada y qué alternativas ves; no elijas por mí. '],
-    antesEn: ['Before each change, tell me which of today’s rules and behaviours it interacts with, what the code would do if we decided nothing and which alternatives you see; do not choose for me. '],
+    antes: ['Antes de cada cambio, dime con qué requisitos y con qué comportamientos de hoy se cruza, qué haría el código si no decidimos nada y qué alternativas ves; no elijas por mí. '],
+    antesEn: ['Before each change, tell me which of today’s requirements and behaviours it interacts with, what the code would do if we decided nothing and which alternatives you see; do not choose for me. '],
     es: [' Si al cambiar el código falla una prueba de caracterización, no vuelvas a grabarla por tu cuenta: dime qué ha cambiado y si lo habíamos decidido. Si lo habíamos decidido, actualízala en ese mismo commit cuando yo lo apruebe; si no, corrige el código. Cambia lo mínimo, no arregles otras cosas de paso y separa en commits distintos ordenar el código y cambiar lo que hace.'],
     en: [' If a characterisation test fails when you change the code, do not record it again on your own: tell me what has changed and whether we had decided it. If we had, update it in that same commit once I approve it; if not, fix the code. Change as little as possible, do not fix other things along the way, and use separate commits for tidying the code and for changing what it does.'],
     nota: 'Cuando falla una prueba de caracterización puede haber un error o puede ser el cambio que pediste. El agente te lo pregunta, porque desde el código no se distingue. Y si ordenar y cambiar van por separado, cada commit se revisa mucho mejor.',
@@ -91,20 +95,21 @@ window.PETICION_EXISTENTE = [
   },
   {
     comun: 6,
-    es: [' Al principio casi toda la aplicación estará sin reglas, y la orden no puede fallar por eso: que enseñe la lista de partes sin especificar y que falle si un cambio afecta a algo que no tiene reglas ni pruebas que guarden cómo se comporta hoy. Cuando no pueda saberlo, que lo señale para que lo revise yo y no lo dé por comprobado. Si hay pruebas que ya fallaban antes de empezar, no las borres ni las desactives: enséñame la lista, con el motivo de cada fallo. Cuando yo la apruebe, la orden avisará de esos fallos conocidos y fallará si aparece otro o si cambia el motivo. Si una de esas pruebas vuelve a pasar, sácala de la lista.'],
-    en: [' At first almost the whole application will have no rules, and the command must not fail because of that: have it show the list of parts without a specification and fail if a change affects something that has neither rules nor tests recording how it behaves today. When it cannot tell, have it flag the change for me to review rather than treat it as checked. If there are tests that were already failing before we started, do not delete or disable them: show me the list, with the reason for each failure. Once I approve it, the command will warn about those known failures and will fail if another one appears or if the reason changes. If one of those tests passes again, take it off the list.'],
-    nota: 'En una aplicación con años es normal que falten reglas y que alguna prueba lleve tiempo fallando. La orden parte de esa situación y frena lo que la empeore. Como en una aplicación nueva, la misma comprobación se ejecuta en tu ordenador y en el repositorio, y el bloqueo del repositorio lo activas tú.',
-    notaEn: 'In an application that has been around for years it is normal for rules to be missing and for some test to have been failing for a while. The command starts from that situation and stops anything that makes it worse. As in a new application, the same check runs on your computer and in the repository, and you are the one who turns on the block in the repository.'
+    es: [' Al principio casi toda la aplicación estará sin requisitos escritos, y la orden no puede fallar por eso: que enseñe la lista de partes sin especificar y que falle si un cambio afecta a algo que no tiene requisitos ni pruebas que guarden cómo se comporta hoy. Cuando no pueda saberlo, que lo señale para que lo revise yo y no lo dé por comprobado. Si hay pruebas que ya fallaban antes de empezar, no las borres ni las desactives: enséñame la lista, con el motivo de cada fallo. Cuando yo la apruebe, la orden avisará de esos fallos conocidos y fallará si aparece otro o si cambia el motivo. Si una de esas pruebas vuelve a pasar, sácala de la lista.'],
+    en: [' At first almost the whole application will have no written requirements, and the command must not fail because of that: have it show the list of parts without a specification and fail if a change affects something that has neither requirements nor tests recording how it behaves today. When it cannot tell, have it flag the change for me to review rather than treat it as checked. If there are tests that were already failing before we started, do not delete or disable them: show me the list, with the reason for each failure. Once I approve it, the command will warn about those known failures and will fail if another one appears or if the reason changes. If one of those tests passes again, take it off the list.'],
+    nota: 'En una aplicación con años es normal que falten requisitos y que alguna prueba lleve tiempo fallando. La orden parte de esa situación y frena lo que la empeore. Como en una aplicación nueva, la misma comprobación se ejecuta en tu ordenador y en el repositorio, y el bloqueo del repositorio lo activas tú.',
+    notaEn: 'In an application that has been around for years it is normal for requirements to be missing and for some test to have been failing for a while. The command starts from that situation and stops anything that makes it worse. As in a new application, the same check runs on your computer and in the repository, and you are the one who turns on the block in the repository.'
   },
   { comun: 7 },
   { comun: 8 },
+  { comun: 9 },
   {
-    comun: 9,
+    comun: 10,
     es: [' Si la aplicación ya tiene su forma de arrancar, que los scripts la usen por debajo, y que trabajen siempre con datos de prueba.'],
     en: [' If the application already has its own way of starting, have the scripts use it underneath, and have them always work with test data.']
   },
   {
-    comun: 10, piezas: ['S-extraer-especificacion', 'S-caracterizar'],
+    comun: 11, piezas: ['S-extraer-especificacion', 'S-caracterizar'],
     es: [' Añade otras dos para repetir el trabajo con cada parte de la aplicación: extraer-especificacion, que escribe la propuesta con lo que hace hoy, y caracterizar, que prepara las pruebas que guardan su comportamiento. Si encuentras bibliotecas sin soporte, enséñamelas; actualizarlas es un cambio más y sigue el mismo orden que los demás.'],
     en: [' Add another two to repeat the work with each part of the application: extract-specification, which writes the proposal with what it does today, and characterise, which prepares the tests that record its behaviour. If you find unsupported libraries, show them to me; updating them is one more change and follows the same order as the rest.'],
     titulo: 'Cinco tareas que se repiten', tituloEn: 'Five tasks that come up again',
@@ -112,18 +117,18 @@ window.PETICION_EXISTENTE = [
     notaEn: 'They are written as skills, which are instructions saved to be used when they are needed. Three are useful in any project; the other two are the ones you will repeat each time you open up a new part of the application.'
   },
   {
-    comun: 11,
+    comun: 12,
     es: [' Pon también en el relevo en qué parte de la aplicación estamos y enlaza el mapa.'],
     en: [' Also put in the handover which part of the application we are on, and link the map.']
   },
-  { comun: 12 },
+  { comun: 13 },
   {
-    comun: 13,
+    comun: 14,
     es: [' Pregúntame también antes de ejecutar una migración, de modificar datos que no sean de prueba o de desplegar.'],
     en: [' Ask me as well before running a migration, modifying any data that is not test data, or deploying.']
   },
   {
-    comun: 14,
+    comun: 15,
     es: [' Enséñame también el mapa de partes y compara lo que la aplicación hacía antes de la preparación con lo que hace ahora, en todo lo que hayas podido comprobar. Dime qué has comparado, qué ha salido y qué queda sin comparar.'],
     en: [' Show me the map of parts too, and compare what the application did before the preparation with what it does now, in everything you have been able to check. Tell me what you have compared, what the results were and what remains uncompared.']
   }
