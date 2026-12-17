@@ -16,8 +16,7 @@
     "huella": "sha256:6004aaff059de1bfff51565b353e53d4ffe50f54f32602455c68489e78aebb10"
   },
   "capacidades": [
-    "CAP-0071",
-    "CAP-0139"
+    "CAP-0071"
   ],
   "capacidadesPropuestas": [],
   "aplicabilidad": {

@@ -24,6 +24,11 @@
   ],
   "recomendaciones": [
     {
+      "titulo": "Tell it not to fix the output by hand",
+      "texto": "This prompt tells the agent to propose changes in the model or the generator and generate again. It is an instruction, and the agent may skip it. Preventing it takes a control, such as a hook that blocks its edits in that folder and lets the generator work.",
+      "pieza": "P-133"
+    },
+    {
       "titulo": "Compare what is generated on every change",
       "texto": "Use this prompt when your project has code that comes from a model or a contract. It generates again, compares and, if there are differences, looks for where they come from: sometimes the source has changed, and sometimes the generator's version.",
       "pieza": "P-078"
@@ -46,5 +51,5 @@
   ],
   "fuentes": [],
   "libro": "Chapters 8, 9, 14 and 21 and appendix A, pages 191, 194, 301, 357, 374 and 382 (Spanish edition).",
-  "huella": "f6870ea00dacf0b8"
+  "huella": "2f437d8ad8b47d72"
 }

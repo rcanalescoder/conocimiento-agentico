@@ -16,7 +16,7 @@
       "parrafos": [
         "A block of flats wants to open the garage door from a phone. The request was a single sentence: it should open with the app and be safe. Written with the templates, it becomes four requirements, and each one can be tested separately:"
       ],
-      "codigo": "==WHEN== a resident taps “Open”, THE SYSTEM SHALL\n  open the door in less than 3 seconds.\n==WHILE== there is a car in the way, THE SYSTEM SHALL\n  keep the door open.\n==IF== the phone has no connection, THE SYSTEM SHALL\n  warn that the order has not been sent.\n==WHERE== a camera is installed, THE SYSTEM SHALL\n  save a photo of each entry.",
+      "codigo": "==WHEN== a resident taps “Open”, THE SYSTEM SHALL\n  open the door in less than 3 seconds.\n==WHILE== there is a car in the way, THE SYSTEM SHALL\n  keep the door open.\n==IF== the phone has no connection, THE SYSTEM SHALL\n  warn that the command has not been sent.\n==WHERE== a camera is installed, THE SYSTEM SHALL\n  save a photo of each entry.",
       "despues": [
         "On writing the second, the residents realise that nobody had mentioned a car stopped in the doorway. It was the most dangerous case and it was not in the request."
       ]

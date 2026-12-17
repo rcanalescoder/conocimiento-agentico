@@ -9,7 +9,7 @@
     "es": "incorporar-cambio"
   },
   "descripcion": {
-    "es": "Llevar a specs/ los deltas de un cambio ratificado y archivar su carpeta. Usar al preparar la integración de un cambio ratificado. El cambio se integra cuando la CI ha comprobado ese candidato y la revisión está aprobada."
+    "es": "Llevar a specs/ los deltas de un cambio ratificado y archivar su carpeta. Usar al preparar la integración de un cambio ratificado. Se incorpora una vez comprobada y aprobada la versión final."
   },
   "version": "1.1",
   "huella": "sha256:fcbe0941b52b7037d3b97f148a13c8aad42d5e8073c9ff0664468a7821bef244",

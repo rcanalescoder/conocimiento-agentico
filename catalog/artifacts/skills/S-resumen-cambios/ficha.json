@@ -16,7 +16,8 @@
   "archivo": "SKILL.md",
   "versionAnterior": null,
   "capacidades": [
-    "CAP-0094"
+    "CAP-0094",
+    "CAP-0100"
   ],
   "capacidadesPropuestas": [],
   "aplicabilidad": {

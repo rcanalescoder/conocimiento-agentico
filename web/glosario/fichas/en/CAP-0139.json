@@ -24,9 +24,9 @@
   ],
   "recomendaciones": [
     {
-      "titulo": "Ask it to review the tests",
-      "texto": "Use this prompt in a new session, with the guide, the rule and the lines that change. It looks for empty checks, tests that are switched off and values copied from the code, which is where having written both things shows most.",
-      "pieza": "P-008"
+      "titulo": "Ask for a list and no corrections",
+      "texto": "Use this prompt with the second agent, in a new session. It asks for the file, the line and the reason behind each problem, without fixing anything. It also marks which ones continuous integration would detect and which it would not.",
+      "pieza": "P-064"
     },
     {
       "titulo": "Do not tell it what you think",
@@ -34,7 +34,7 @@
     },
     {
       "titulo": "Check each finding before correcting",
-      "texto": "A reviewer makes mistakes too. Ask for the file, the line and the reason, and see whether it is true."
+      "texto": "A reviewer makes mistakes too. Open the file at the line it points to and see whether it is true before changing anything."
     }
   ],
   "relacionadas": [
@@ -45,5 +45,5 @@
   ],
   "fuentes": [],
   "libro": "Chapters 4, 5, 9, 10, 14 and 19 and appendices B and C, pages 88, 108, 135, 206, 246, 296, 348, 426 and 470 (Spanish edition).",
-  "huella": "55cf9b5d49c0103b"
+  "huella": "60e5347d574585f6"
 }

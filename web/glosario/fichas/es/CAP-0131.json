@@ -58,9 +58,8 @@
   ],
   "recomendaciones": [
     {
-      "titulo": "Mira cómo encaja lo nuevo con lo que ya hay",
-      "texto": "Usa esta petición antes de construir una funcionalidad en un proyecto que tiene sus propias reglas. El agente enumera lo que queda sin decidir al juntarlas y te entrega todas las preguntas a la vez. No redacta la lista de costumbres; eso tienes que pedirlo aparte.",
-      "pieza": "P-003"
+      "titulo": "Pide la lista sin que toque nada",
+      "texto": "El catálogo no tiene todavía una petición para esto. Dile al agente que enumere las costumbres que ve en el código y los sitios donde no se cumplen, sin cambiar ningún fichero."
     },
     {
       "titulo": "Pide dónde ha visto cada costumbre",

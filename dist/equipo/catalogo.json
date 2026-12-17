@@ -5,14 +5,14 @@
     "es": "Catálogo del equipo",
     "en": "Team catalogue"
   },
-  "version": "0.15.2",
+  "version": "0.15.3",
   "fecha": "2026-12-17",
   "generado": "2026-12-17",
-  "huella": "sha256:3b0573006f2bbfdebc2b6bf8f7f43d9246b564e38bfdba07b37a356aa111eb3b",
+  "huella": "sha256:91ebd7b800dd8e268ca07cdbfebc6bf601ec0b879f4537bb85ee20cd41451284",
   "base": {
     "id": "general",
-    "version": "1.0.8",
-    "huella": "sha256:9ccfd52ef747eacfa4bb9462b54d3daf098b6c756c74376b77c17b846df295fa"
+    "version": "1.0.9",
+    "huella": "sha256:f33c460dcc91c8f5898920da96728ee5e0b274c0589f4f1429fd3585fdc60cc1"
   },
   "procedencia": {
     "libro": {
@@ -57,8 +57,8 @@
     "dimensiones": 14,
     "capacidades": 348,
     "conPieza": 109,
-    "conPiezaPropuesta": 20,
-    "sinPieza": 219,
+    "conPiezaPropuesta": 19,
+    "sinPieza": 220,
     "peticiones": 143,
     "skills": 36,
     "hooks": 9,
@@ -1189,7 +1189,9 @@
         437
       ],
       "arranque": [],
-      "piezas": [],
+      "piezas": [
+        "P-003"
+      ],
       "piezasPropuestas": [
         "P-100"
       ],
@@ -1805,6 +1807,7 @@
       "arranque": [],
       "piezas": [
         "P-078",
+        "P-133",
         "P-135"
       ],
       "piezasPropuestas": [
@@ -4507,7 +4510,7 @@
       ],
       "arranque": [],
       "piezas": [
-        "P-133"
+        "S-resumen-cambios"
       ],
       "piezasPropuestas": [],
       "marcos": {
@@ -5712,9 +5715,7 @@
         381
       ],
       "arranque": [],
-      "piezas": [
-        "P-003"
-      ],
+      "piezas": [],
       "piezasPropuestas": [],
       "marcos": {
         "swebok": [
@@ -6016,7 +6017,7 @@
       ],
       "arranque": [],
       "piezas": [
-        "P-008"
+        "P-064"
       ],
       "piezasPropuestas": [],
       "marcos": {
@@ -12913,7 +12914,7 @@
       "hook": null,
       "incompleto": false,
       "capacidades": [
-        "CAP-0131"
+        "CAP-0009"
       ],
       "capacidadesPropuestas": [],
       "aplicabilidad": {
@@ -13111,8 +13112,7 @@
       "hook": null,
       "incompleto": false,
       "capacidades": [
-        "CAP-0071",
-        "CAP-0139"
+        "CAP-0071"
       ],
       "capacidadesPropuestas": [],
       "aplicabilidad": {
@@ -15443,7 +15443,8 @@
       "hook": null,
       "incompleto": false,
       "capacidades": [
-        "CAP-0071"
+        "CAP-0071",
+        "CAP-0139"
       ],
       "capacidadesPropuestas": [],
       "aplicabilidad": {
@@ -18120,7 +18121,7 @@
       "hook": null,
       "incompleto": false,
       "capacidades": [
-        "CAP-0100"
+        "CAP-0024"
       ],
       "capacidadesPropuestas": [],
       "aplicabilidad": {
@@ -18887,7 +18888,7 @@
         "es": "cierre"
       },
       "descripcion": {
-        "es": "Dejar la nota de cierre de un cambio con el registro de las pruebas, la parte para quien revisa y los aprendizajes. Usar cuando contrastar no encuentre huecos y documentar haya terminado, antes de pedir la integración."
+        "es": "Dejar la nota de cierre de un cambio con la salida literal de las pruebas, la parte para quien revisa y los aprendizajes. Usar cuando contrastar no encuentre huecos y documentar haya terminado, antes de pedir la integración."
       },
       "grupo": null,
       "version": "2.0",
@@ -19562,7 +19563,7 @@
         "es": "incorporar-cambio"
       },
       "descripcion": {
-        "es": "Llevar a specs/ los deltas de un cambio ratificado y archivar su carpeta. Usar al preparar la integración de un cambio ratificado. El cambio se integra cuando la CI ha comprobado ese candidato y la revisión está aprobada."
+        "es": "Llevar a specs/ los deltas de un cambio ratificado y archivar su carpeta. Usar al preparar la integración de un cambio ratificado. Se incorpora una vez comprobada y aprobada la versión final."
       },
       "grupo": null,
       "version": "1.1",
@@ -19650,7 +19651,7 @@
         "es": "modelo-dominio"
       },
       "descripcion": {
-        "es": "Proponer el modelo de dominio o las reglas de cálculo de una parte que deba dar siempre el mismo resultado (entidades, tarifas, comisiones, límites) y separar lo que cabe en ellos del comportamiento que se escribe aparte. Usar antes de planificar un cambio en esa parte."
+        "es": "Proponer el modelo de dominio de una funcionalidad y separar lo que cabe en él del comportamiento que se escribe aparte. Usar en proyectos con generador de código, antes de planificar un cambio que añada o cambie entidades."
       },
       "grupo": null,
       "version": "1.1",
@@ -19827,7 +19828,7 @@
         "es": "regenerar"
       },
       "descripcion": {
-        "es": "En una capa generada por reglas, regenerar la salida desde el modelo y el generador versionados y compararla con la del repositorio. Usar cuando cambie el modelo o el generador, y antes de cerrar un cambio que toque una capa generada."
+        "es": "Regenerar la salida desde el modelo y el generador versionados y compararla con la del repositorio. Usar cuando cambie el modelo o el generador, y antes de cerrar un cambio que toque una capa generada."
       },
       "grupo": null,
       "version": "1.2",
@@ -19969,7 +19970,8 @@
       "hook": null,
       "incompleto": false,
       "capacidades": [
-        "CAP-0094"
+        "CAP-0094",
+        "CAP-0100"
       ],
       "capacidadesPropuestas": [],
       "aplicabilidad": {

@@ -24,9 +24,9 @@
   ],
   "recomendaciones": [
     {
-      "titulo": "Set generated code aside from what has to be read",
-      "texto": "If your project generates code, this prompt tells the agent not to edit it by hand. That way, in the review you can concentrate on the model or the generator, which is where things are decided, and let a check take care of the output.",
-      "pieza": "P-133"
+      "titulo": "Ask first for a summary with the risks",
+      "texto": "Use this skill when the agent has finished and the changes are still uncommitted in Git. It sums up the diff and points out missing tests or errors that are not handled properly. New files that Git is not tracking yet do not appear in the diff, so open those yourself. The summary is a guide; it does not replace your own reading.",
+      "pieza": "S-resumen-cambios"
     },
     {
       "titulo": "Compare the list of files with the plan",
@@ -45,5 +45,5 @@
   ],
   "fuentes": [],
   "libro": "Chapters 7, 10 and 14 and appendix A, pages 179, 244, 301, 382 and 388 (Spanish edition).",
-  "huella": "8a365fed0868bef1"
+  "huella": "036e4d0e316166c4"
 }

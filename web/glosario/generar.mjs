@@ -18,6 +18,8 @@ const SEC = lee(join(aqui, 'secciones.json')), FAMILIAS = lee(join(aqui, 'famili
 const CAPS = new Map(C.capacidades.map(c => [c.id, c])), PZ = new Map(C.piezas.map(p => [p.id, p]));
 const fichasDe = l => { const d = join(aqui, 'fichas', l), m = new Map(); if (existsSync(d)) for (const n of readdirSync(d).sort()) if (n.endsWith('.json') && (!enGit || enGit.has(`web/glosario/fichas/${l}/${n}`))) m.set(n.slice(0, -5), lee(join(d, n))); return m; };
 const ES = fichasDe('es'), ING = fichasDe('en');
+// ==resaltado== en un ejemplo de código, en una línea o en varias; !== y === son del propio código. La misma regla que glosario.js.
+const sinMarcas = t => t.replace(/(^|[^!=])==(?!=)([\s\S]*?[^!=])==(?!=)/g, '$1$2');
 // secciones: una por dimensión, salvo las que se reparten en familias
 const secciones = [];
 for (const d of C.dimensiones) {
@@ -64,7 +66,7 @@ for (const l of ['es', 'en']) {
     const ej = f.bloques.find(b => b.tipo === 'ejemplo'), [rec, ...otras] = f.recomendaciones;
     const parrafos = ej.parrafos[0].length < 140 ? ej.parrafos.slice(0, 2) : ej.parrafos.slice(0, 1);
     resumen[id] = {
-      definicion: f.definicion, ejemplo: { titulo: ej.titulo, parrafos, ...(/:$/.test(parrafos.at(-1)) && ej.codigo ? { codigo: ej.codigo.replace(/==(.+?)==/g, '$1') } : {}) }, recomendacion: rec,
+      definicion: f.definicion, ejemplo: { titulo: ej.titulo, parrafos, ...(/:$/.test(parrafos.at(-1)) && ej.codigo ? { codigo: sinMarcas(ej.codigo) } : {}) }, recomendacion: rec,
       mas: [...f.bloques.filter(b => b.tipo !== 'ejemplo' && b.titulo).map(b => b.titulo), ...otras.map(x => x.titulo)], relacionadas: f.relacionadas
     };
   }

@@ -9,7 +9,7 @@
     "es": "cierre"
   },
   "descripcion": {
-    "es": "Dejar la nota de cierre de un cambio con el registro de las pruebas, la parte para quien revisa y los aprendizajes. Usar cuando contrastar no encuentre huecos y documentar haya terminado, antes de pedir la integración."
+    "es": "Dejar la nota de cierre de un cambio con la salida literal de las pruebas, la parte para quien revisa y los aprendizajes. Usar cuando contrastar no encuentre huecos y documentar haya terminado, antes de pedir la integración."
   },
   "version": "2.0",
   "huella": "sha256:ca2d1af69e844d819bfcb087f0c12948d6582f5d4cc60c921d75d44c22779c13",

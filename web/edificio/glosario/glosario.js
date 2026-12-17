@@ -40,7 +40,7 @@
     .replace(/`([^`]+)`/g, '<code>$1</code>')
     .replace(/\[([^\]]+)\]\((https:\/\/[^)\s]+|#arranque)\)/g, (_, a, u) => `<a href="${u === '#arranque' ? catalogo('arranque') : u}">${a}</a>`)
     .replace(/(^|[\s(«“])\*([^*]+)\*/g, '$1<em>$2</em>');
-  const codigo = t => esc(t).replace(/==(.+?)==/g, '<mark>$1</mark>');
+  const codigo = t => esc(t).replace(/(^|[^!=])==(?!=)([\s\S]*?[^!=])==(?!=)/g, '$1<mark>$2</mark>');
   const ps = l => (l || []).map(p => `<p>${txt(p)}</p>`).join('');
   const llano = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 

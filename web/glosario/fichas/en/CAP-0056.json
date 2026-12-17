@@ -30,7 +30,7 @@
     },
     {
       "titulo": "Call each thing by its name",
-      "texto": "Write “validated” for what the program has passed and “ratified” for what a person has approved. If you use the same word for both, somebody will take as approved what is only well written."
+      "texto": "Write “validated” for what has passed the program's checks and “ratified” for what a person has approved. If you use the same word for both, somebody will take as approved what is only well written."
     },
     {
       "titulo": "Spend the review on what changes the result",
@@ -45,5 +45,5 @@
   ],
   "fuentes": [],
   "libro": "Chapters 13 and 16 and appendices A and C, pages 288, 323, 380 and 477 (Spanish edition).",
-  "huella": "49f5057be4a0aefc"
+  "huella": "014bda92e454d037"
 }

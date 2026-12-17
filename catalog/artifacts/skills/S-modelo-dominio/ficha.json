@@ -9,7 +9,7 @@
     "es": "modelo-dominio"
   },
   "descripcion": {
-    "es": "Proponer el modelo de dominio o las reglas de cálculo de una parte que deba dar siempre el mismo resultado (entidades, tarifas, comisiones, límites) y separar lo que cabe en ellos del comportamiento que se escribe aparte. Usar antes de planificar un cambio en esa parte."
+    "es": "Proponer el modelo de dominio de una funcionalidad y separar lo que cabe en él del comportamiento que se escribe aparte. Usar en proyectos con generador de código, antes de planificar un cambio que añada o cambie entidades."
   },
   "version": "1.1",
   "huella": "sha256:ba85c11b19eba4db56d4babd2777a397aea3c171e1ef899a3f2d58a3ac83f95b",

@@ -18,7 +18,7 @@
       ],
       "codigo": "Pregunta: cliente ausente en el reparto de aceite\n\nAntecedente encontrado\n  proyecto: reparto de fruta, APR-014\n  decisión: ==no se deja el pedido en la puerta==\n  motivo: con el calor, la fruta se estropeaba\n  prueba: 3 reclamaciones de julio\n\nDiferencias aquí\n  el aceite aguanta, pero ==la caja pesa 20 kilos\n  y vale 180 euros==",
       "despues": [
-        "La respuesta puede ser la misma, con un motivo distinto. La cooperativa decide dejarlo solo si el cliente lo ha autorizado antes. Lo escribe como un requisito del proyecto del aceite, que cita el antecedente, y lo prueba con sus propios casos."
+        "La respuesta es parecida, con un motivo distinto. La cooperativa decide no dejarlo en la puerta, salvo que el cliente lo haya autorizado antes. Lo escribe como un requisito del proyecto del aceite, que cita el antecedente, y lo prueba con sus propios casos."
       ]
     }
   ],

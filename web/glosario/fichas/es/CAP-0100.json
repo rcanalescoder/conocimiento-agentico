@@ -24,9 +24,9 @@
   ],
   "recomendaciones": [
     {
-      "titulo": "Aparta lo generado de lo que hay que leer",
-      "texto": "Si tu proyecto genera código, esta petición le dice al agente que no lo retoque a mano. Así, en la revisión puedes fijarte en el modelo o en el generador, que es donde se decide, y dejar que una comprobación se ocupe de la salida.",
-      "pieza": "P-133"
+      "titulo": "Pide antes un resumen con los riesgos",
+      "texto": "Usa esta skill cuando el agente haya terminado y los cambios sigan sin confirmar en Git. Resume el diff y señala si faltan pruebas o si algún error queda sin tratar. Los ficheros nuevos que Git todavía no sigue no salen en el diff: ábrelos tú. El resumen orienta, pero no sustituye a tu lectura.",
+      "pieza": "S-resumen-cambios"
     },
     {
       "titulo": "Compara la lista de ficheros con el plan",

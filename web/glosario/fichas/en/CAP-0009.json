@@ -24,6 +24,11 @@
   ],
   "recomendaciones": [
     {
+      "titulo": "Ask for all the questions before programming",
+      "texto": "Use this prompt before adding a feature to a project that already has its own rules. The agent compares the specification of the new feature with those rules and looks for what is left undecided. For each question it tells you what the code would do if nobody settled it and what the alternatives are, and it hands you all the questions at once.",
+      "pieza": "P-003"
+    },
+    {
       "titulo": "Mark the doubt in the requirement itself",
       "texto": "Write [NEEDS CLARIFICATION] and the specific question in the place where the answer is missing. Anyone reading the specification can see what is agreed and what is not. The catalogue proposes a prompt that has the agent do this, “Specifying without deciding the technology”, which is still awaiting review."
     },
@@ -44,5 +49,5 @@
   ],
   "fuentes": [],
   "libro": "Chapters 3, 11 and 18 and appendix B, pages 56, 63, 251, 339, 424 and 437 (Spanish edition).",
-  "huella": "f9fd643592a19c9c"
+  "huella": "ed66aca357eb4dcd"
 }

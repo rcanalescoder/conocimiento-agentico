@@ -18,7 +18,7 @@
       ],
       "codigo": "Question: customer not in for an oil delivery\n\nPrecedent found\n  project: fruit delivery, APR-014\n  decision: ==the order is not left at the door==\n  reason: in the heat, the fruit went off\n  evidence: 3 complaints in July\n\nDifferences here\n  the oil keeps, but ==the box weighs 20 kilos\n  and is worth €180==",
       "despues": [
-        "The answer may be the same, with a different reason. The cooperative decides to leave the order only if the customer has authorised it beforehand. It writes this as a requirement of the oil project, which cites the precedent, and tests it with its own cases."
+        "The answer is similar, with a different reason. The cooperative decides not to leave the order at the door, unless the customer has authorised it beforehand. It writes this as a requirement of the oil project, which cites the precedent, and tests it with its own cases."
       ]
     }
   ],
@@ -44,5 +44,5 @@
   ],
   "fuentes": [],
   "libro": "Appendix B, page 424 (Spanish edition).",
-  "huella": "9acd435e9347551f"
+  "huella": "c2c4abc5dc218f62"
 }

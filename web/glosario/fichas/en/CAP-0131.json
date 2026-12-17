@@ -58,9 +58,8 @@
   ],
   "recomendaciones": [
     {
-      "titulo": "See how the new fits with what is already there",
-      "texto": "Use this prompt before building a feature in a project that has its own rules. The agent lists what is left undecided when the two are put together and hands you all the questions at once. It does not write the list of habits; you have to ask for that separately.",
-      "pieza": "P-003"
+      "titulo": "Ask for the list without touching anything",
+      "texto": "The catalogue does not have a prompt for this yet. Tell the agent to list the habits it sees in the code and the places where they are not followed, without changing any file."
     },
     {
       "titulo": "Ask where it has seen each habit",
@@ -79,5 +78,5 @@
   ],
   "fuentes": [],
   "libro": "Chapters 2 and 14 and appendix A, pages 45, 300, 361 and 381 (Spanish edition).",
-  "huella": "672ec6be315f085f"
+  "huella": "7b60e4af09df4006"
 }

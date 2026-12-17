@@ -24,9 +24,9 @@
   ],
   "recomendaciones": [
     {
-      "titulo": "Pide que revise las pruebas",
-      "texto": "Usa esta petición en una sesión nueva, con la guía, la regla y las líneas que cambian. Busca comprobaciones vacías, pruebas apagadas y valores copiados del código, que es donde más se nota haber escrito las dos cosas.",
-      "pieza": "P-008"
+      "titulo": "Pide una lista y ninguna corrección",
+      "texto": "Usa esta petición con el segundo agente, en una sesión nueva. Le pide que apunte el fichero, la línea y el motivo de cada fallo, sin arreglar nada. También marca cuáles detectaría la integración continua y cuáles no.",
+      "pieza": "P-064"
     },
     {
       "titulo": "No le cuentes lo que piensas",
@@ -34,7 +34,7 @@
     },
     {
       "titulo": "Comprueba cada hallazgo antes de corregir",
-      "texto": "Un revisor también se equivoca. Pide el fichero, la línea y el motivo, y mira si es verdad."
+      "texto": "Un revisor también se equivoca. Abre el fichero por la línea que señala y mira si es verdad antes de cambiar nada."
     }
   ],
   "relacionadas": [
