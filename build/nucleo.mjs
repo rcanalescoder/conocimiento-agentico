@@ -780,8 +780,8 @@ No instales ni actives nada sin permiso del usuario. Cuando te lo dé, copia el 
   claro, pregunta al usuario dónde ponerla antes de copiarla.
 
 Un hook son dos cosas: el programa \`.mjs\`, que va en \`.claude/hooks/\`, y su configuración, que se añade a \`.claude/settings.json\` sin borrar lo que
-ya haya: \`evento\` es la clave dentro de \`hooks\`, \`orden\` es \`command\` y \`siFalla\` es \`onFailure\`. No dejes fuera \`siFalla\`: sin esa línea, si el programa no arranca, el hook no bloquea nada. Enséñale al usuario el programa entero antes de colocarlo, adapta las rutas y la orden de pruebas a su proyecto y comprueba en una sesión
-nueva que actúa. La petición P-138 explica cómo hacerlo y sirve también para otras herramientas.
+ya haya: \`evento\` es la clave dentro de \`hooks\`, \`orden\` es \`command\` y \`siFalla\` es \`onFailure\`. No dejes fuera \`siFalla\`: sin esa línea, si el programa no arranca, el hook no bloquea nada. Enséñale al usuario el programa entero antes de colocarlo y comprueba en una sesión
+nueva que actúa. No cambies el programa: lo que el proyecto tenga distinto va en \`.claude/hooks/proyecto.json\`, y cada programa dice al principio qué claves lee. La petición P-138 explica cómo hacerlo y sirve también para otras herramientas.
 
 Apunta en \`ruta\` la ruta donde la hayas dejado:
 

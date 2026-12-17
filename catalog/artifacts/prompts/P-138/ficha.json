@@ -9,8 +9,8 @@
   },
   "descripcion": null,
   "grupo": "Peticiones para el entorno del agente",
-  "version": "1.2",
-  "huella": "sha256:7c3f0d9739727459ccb3bce81b9295cc0cfc3d7a10ac6708e9ea51a7b755efb8",
+  "version": "1.3",
+  "huella": "sha256:6121bb79aacabb7dc8a12df029e071fb7d7e858df0627ad3f24f9d772e253d2c",
   "archivo": "peticion.md",
   "versionAnterior": {
     "version": "1.0",

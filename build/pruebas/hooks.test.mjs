@@ -178,3 +178,135 @@ for (const [idioma, n] of Object.entries(N)) {
     assert.ok(!fs.existsSync(path.join(d, n.punto)));
   });
 }
+
+// Lo que el proyecto tiene distinto va en .claude/hooks/proyecto.json (project.json en inglés), sin tocar los programas.
+Object.assign(N.es, { config: 'proyecto.json', k: { protegido: 'protegido', carpetas: 'carpetas', ficheros: 'ficheros', alEmpezar: 'alEmpezar', codigo: 'codigo', pruebas: 'pruebas', cambios: 'cambios', tareas: 'tareas', nota: 'nota', acuerdos: 'acuerdos', aprobadas: 'aprobadas', noEsCodigo: 'noEsCodigo' } });
+Object.assign(N.en, { config: 'project.json', k: { protegido: 'protected', carpetas: 'folders', ficheros: 'files', alEmpezar: 'onStart', codigo: 'code', pruebas: 'tests', cambios: 'changes', tareas: 'tasks', nota: 'note', acuerdos: 'agreements', aprobadas: 'approved', noEsCodigo: 'notCode' } });
+
+for (const [idioma, n] of Object.entries(N)) {
+  const k = n.k;
+  const fichaConfig = (d, contenido) => {
+    fs.mkdirSync(path.join(d, '.claude/hooks'), { recursive: true });
+    fs.writeFileSync(path.join(d, '.claude/hooks', n.config), typeof contenido === 'string' ? contenido : JSON.stringify(contenido));
+  };
+  const edita = (d, f) => lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, f) } });
+  const ordena = (d, command) => lanza(n, 'H-08', n.terminal, d, { tool_input: { command } });
+
+  test(`${idioma}: H-02 y H-08 protegen las carpetas de la configuración y dejan de proteger las que se quitan`, () => {
+    const d = proyecto(n);
+    fichaConfig(d, { [k.protegido]: { [k.carpetas]: ['src/'] } });
+    assert.equal(edita(d, 'src/a.js').decision, 'pregunta');
+    assert.equal(edita(d, 'cases/COM-001.json').decision, 'deja');
+    assert.equal(edita(d, `${n.dientes}/x.mjs`).decision, 'deja');
+    assert.equal(ordena(d, 'rm src/a.js').decision, 'pregunta');
+    assert.equal(ordena(d, 'rm cases/COM-001.json').decision, 'deja');
+    // Los ficheros que la configuración no menciona siguen con su valor por defecto.
+    assert.equal(edita(d, n.constitucion).decision, 'pregunta');
+    assert.equal(ordena(d, `rm ${n.constitucion}`).decision, 'pregunta');
+    // Una ruta con «./» o barras repetidas protege lo mismo que escrita limpia.
+    for (const carpeta of ['cases/./', 'cases//', './cases', 'cases\\']) {
+      fichaConfig(d, { [k.protegido]: { [k.carpetas]: [carpeta] } });
+      assert.equal(edita(d, 'cases/COM-001.json').decision, 'pregunta', carpeta);
+      assert.equal(ordena(d, 'rm cases/COM-001.json').decision, 'pregunta', carpeta);
+      assert.equal(edita(d, 'src/a.js').decision, 'deja', carpeta);
+    }
+    fichaConfig(d, { [k.protegido]: { [k.ficheros]: ['docs/otro.md'] } });
+    assert.equal(edita(d, 'docs/otro.md').decision, 'pregunta');
+    assert.equal(edita(d, n.constitucion).decision, 'deja');
+    assert.equal(edita(d, 'cases/COM-001.json').decision, 'pregunta');
+  });
+
+  test(`${idioma}: .claude/ sigue protegida aunque la configuración no la nombre`, () => {
+    const d = proyecto(n);
+    const rutaConfig = `.claude/hooks/${n.config}`;
+    for (const c of [{ [k.protegido]: { [k.carpetas]: [] } }, { [k.protegido]: { [k.carpetas]: ['src/'], [k.ficheros]: [] } }, {}]) {
+      fichaConfig(d, c);
+      assert.equal(edita(d, rutaConfig).decision, 'pregunta');
+      assert.equal(edita(d, '.claude/hooks/' + n.proteger + '.mjs').decision, 'pregunta');
+      assert.equal(ordena(d, `rm ${rutaConfig}`).decision, 'pregunta');
+      assert.equal(ordena(d, `sed -i s/a/b/ ${rutaConfig}`).decision, 'pregunta');
+    }
+  });
+
+  test(`${idioma}: con una configuración rota, H-02 y H-08 bloquean y H-01 y H-09 avisan sin fallar`, () => {
+    const malas = ['esto no es json', '[]', { [k.protegido]: 'cases/' }, { [k.protegido]: { [k.carpetas]: 'cases/' } }, { [k.protegido]: { [k.carpetas]: [3] } }, { [k.protegido]: { [k.ficheros]: ['../fuera'] } },
+      { [k.protegido]: { [k.carpetas]: ['/etc'] } }, { [k.protegido]: { [k.carpetas]: [''] } }, { [k.protegido]: { [k.carpetas]: ['.'] } }];
+    for (const [i, mala] of malas.entries()) {
+      const d = proyecto(n);
+      fichaConfig(d, mala);
+      const e = edita(d, 'src/a.js');
+      assert.equal(e.decision, 'bloquea', JSON.stringify(mala));
+      assert.match(e.stderr, new RegExp(n.config.replace('.', '\\.')));
+      if (typeof mala === 'object' && !Array.isArray(mala)) assert.match(e.stderr, /protegido|protected/);
+      const o = ordena(d, 'ls');
+      assert.equal(o.decision, 'bloquea', JSON.stringify(mala));
+      assert.match(o.stderr, new RegExp(n.config.replace('.', '\\.')));
+      // La configuración rota se puede arreglar: editar .claude/ no se bloquea, se pregunta.
+      assert.equal(edita(d, `.claude/hooks/${n.config}`).decision, 'pregunta');
+      if (i > 1) continue; // H-01 y H-09 solo avisan de las claves que leen: aquí, de un JSON que no es un objeto.
+      const h9 = lanza(n, 'H-09', n.afecta, d, { tool_input: { file_path: path.join(d, 'src/a.js') } });
+      assert.equal(h9.status, 0); assert.match(h9.stderr, new RegExp(n.config.replace('.', '\\.')));
+      const h1 = lanza(n, 'H-01', n.inicio, d, {});
+      assert.equal(h1.status, 0); assert.match(h1.stderr, new RegExp(n.config.replace('.', '\\.'))); assert.match(h1.stdout, /Regla uno/);
+    }
+    // Una clave con el tipo mal no estropea las demás: H-01 sigue con su valor por defecto para esa y usa las buenas de otro hook.
+    const d = proyecto(n);
+    fichaConfig(d, { [k.alEmpezar]: 'docs/x.md', [k.acuerdos]: ['specs'] });
+    const h1 = lanza(n, 'H-01', n.inicio, d, {});
+    assert.equal(h1.status, 0); assert.match(h1.stderr, new RegExp(k.alEmpezar)); assert.match(h1.stdout, /Regla uno/);
+    // Una expresión regular que no compila es un error.
+    fichaConfig(d, { [k.codigo]: '(' });
+    const h3 = lanza(n, 'H-03', n.editar, d, { tool_input: { file_path: path.join(d, 'src/a.js') } });
+    assert.match(h3.stderr, new RegExp(k.codigo));
+  });
+
+  test(`${idioma}: H-03 usa la orden de pruebas y el patrón de código de la configuración`, () => {
+    const d = proyecto(n, { 'src/x.py': '' });
+    const edit = (f) => lanza(n, 'H-03', n.editar, d, { tool_input: { file_path: path.join(d, f) } });
+    fichaConfig(d, { [k.pruebas]: 'node -e "process.exit(3)"' });
+    assert.equal(edit('src/a.js').decision, 'bloquea');
+    assert.equal(edit('src/x.py').decision, 'deja');
+    fichaConfig(d, { [k.pruebas]: 'node -e "process.exit(3)"', [k.codigo]: '\\.py$' });
+    assert.equal(edit('src/a.js').decision, 'deja');
+    assert.equal(edit('src/x.py').decision, 'bloquea');
+    fichaConfig(d, { [k.pruebas]: 'node -e "process.exit(0)"', [k.codigo]: '\\.py$' });
+    assert.equal(edit('src/x.py').decision, 'deja');
+    // Unos minutos que no caben en un plazo de Node se rechazan con un aviso y se usan los de por defecto.
+    fichaConfig(d, { [k.pruebas]: 'node -e "process.exit(0)"', minutes: 1e100, minutos: 1e100 });
+    const largo = edit('src/x.py');
+    assert.equal(largo.decision, 'deja'); assert.match(largo.stderr, /minut/);
+  });
+
+  test(`${idioma}: H-01 lee la lista de ficheros de la configuración`, () => {
+    const d = proyecto(n, { 'notas/extra.md': 'Nota extra' });
+    fichaConfig(d, { [k.alEmpezar]: ['notas/extra.md'] });
+    const r = lanza(n, 'H-01', n.inicio, d, {});
+    assert.equal(r.status, 0); assert.match(r.stdout, /Nota extra/); assert.doesNotMatch(r.stdout, /Regla uno/); assert.equal(r.stderr, '');
+  });
+
+  test(`${idioma}: H-04, H-05 y H-06 usan cambios, tareas y nota de la configuración`, () => {
+    const d = proyecto(n, { 'trabajo/uno/pendiente.md': '- [ ] algo\n- [x] hecho\n', ['changes/tope/' + n.tareas]: '- [ ] no cuenta\n' });
+    fichaConfig(d, { [k.cambios]: 'trabajo', [k.tareas]: 'pendiente.md', [k.nota]: 'otra/nota.md' });
+    const a = lanza(n, 'H-04', n.pend, d, {});
+    assert.equal(a.status, 0); assert.match(JSON.parse(a.stdout).systemMessage, /trabajo\/: 1/);
+    const e = lanza(n, 'H-05', n.estricto, d, { session_id: 'config-' + path.basename(d) }, { [n.env]: 'uno' });
+    assert.ok(devuelve(e)); assert.match(JSON.parse(e.stdout).reason, /trabajo\/uno\/pendiente\.md/);
+    lanza(n, 'H-06', n.relevo, d, {});
+    assert.ok(fs.existsSync(path.join(d, 'otra/nota.md'))); assert.ok(!fs.existsSync(path.join(d, n.punto)));
+    assert.match(fs.readFileSync(path.join(d, 'otra/nota.md'), 'utf8'), /uno: algo/);
+    assert.doesNotMatch(fs.readFileSync(path.join(d, 'otra/nota.md'), 'utf8'), /no cuenta/);
+  });
+
+  test(`${idioma}: H-09 usa acuerdos, aprobadas y noEsCodigo de la configuración`, () => {
+    const d = proyecto(n, { 'src/juego/bolas.js': '', 'specs/juego/FR-018.md': '---\nid: FR-018\n---\nCódigo en src/juego/bolas.js.\n', 'contracts/estructura.json': '{"partes":{"juego":["src/juego/**"]}}', 'otras/aprobadas.yaml': '- FR-018\n' });
+    const pide = (f = 'src/juego/bolas.js') => lanza(n, 'H-09', n.afecta, d, { tool_name: 'Read', tool_input: { file_path: path.join(d, f) } });
+    const contexto = (r) => (r.stdout ? JSON.parse(r.stdout).hookSpecificOutput.additionalContext : '');
+    assert.match(contexto(pide()), /FR-018/); assert.match(contexto(pide()), /contracts\/estructura\.json/);
+    fichaConfig(d, { [k.aprobadas]: 'otras/aprobadas.yaml' });
+    assert.match(contexto(pide()), /otras\/aprobadas\.yaml/);
+    fichaConfig(d, { [k.acuerdos]: ['contracts'] });
+    assert.doesNotMatch(contexto(pide()), /FR-018/); assert.match(contexto(pide()), /contracts\/estructura\.json/);
+    fichaConfig(d, { [k.noEsCodigo]: '^src/' });
+    assert.equal(pide().stdout, '');
+  });
+}

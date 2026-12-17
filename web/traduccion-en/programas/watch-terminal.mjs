@@ -2,13 +2,16 @@
 // Before a terminal command runs, asks for permission if it could change something ratified. If it cannot check, it blocks.
 // It only reads the text of the command: if a script changes a ratified file that the command does not name, it does not see it.
 // That is why what is ratified also has to be compared before each commit or in continuous integration.
+// Reads from .claude/hooks/project.json: protected.folders, protected.files, approved, specifications.
+// .claude/ is always protected, whether the list names it or not.
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
-import { dirname, join, relative, sep } from 'node:path';
+import { dirname, join, posix, relative, sep } from 'node:path';
 
-// The same paths as in protect-ratified.mjs (H-02). Adapt them to your project.
-const PROTECTED = ['cases/', 'specs/', 'tests/teeth/', 'tests/teeth.yaml', 'docs/constitution.md', '.claude/'];
+// Default values. Do not change them here: whatever differs in your project goes in .claude/hooks/project.json. H-02 reads the same keys.
+const FOLDERS = ['cases/', 'tests/teeth/', '.claude/'];
+const FILES = ['docs/constitution.md', 'tests/teeth.yaml'];
 const INVENTORY = 'tests/teeth.yaml';
-const SPECIFICATIONS = 'specs';
+const SPECIFICATIONS = 'specs/';
 const RATIFIED = /^\W*(estado|status)\W+(ratificad[ao]|aprobad[ao]|ratified|approved)(?![\w-])/im;
 // If the entry starts with a header and the status is there, that is the one that counts.
 const isRatified = (text) => {
@@ -24,6 +27,41 @@ const GIT_READS_ONLY = /^(status|diff|log|show|blame|ls-files|add|commit)$/;
 const GIT_ALL = /^(reset\s.*--hard|clean|stash(?!\s+(list|show))|(checkout|restore)\s(.*\s)?(\.|\*|:\/)(\s|$))/;
 const CHANGERS = /^(rm|mv|chmod|truncate|find|sed|perl)$/;
 const ALL = /^(\.|\.\.|\/|\*|\*\*|\.\/\*?)$/;
+
+// Reads .claude/hooks/project.json. Returns the values (the defaults where a key is missing) and any faults it found.
+const isPath = (v) => typeof v === 'string' && v.trim() !== '' && !/^([\\/]|[a-z]:)/i.test(v) && !/^[.\\/]*$/.test(v) && !v.split(/[\\/]/).includes('..');
+const TYPES = {
+  paths: [(v) => Array.isArray(v) && v.every(isPath), 'a list of relative paths, without ".."'],
+  path: [isPath, 'a relative path, without ".."']
+};
+function readConfiguration(root, expected) {
+  const values = {};
+  const faults = [];
+  let data = {};
+  const path = join(root, '.claude', 'hooks', 'project.json');
+  if (existsSync(path)) {
+    try {
+      data = JSON.parse(readFileSync(path, 'utf8'));
+      if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('must be an object');
+    } catch (error) {
+      data = {};
+      faults.push(`.claude/hooks/project.json is not valid JSON (${error.message}).`);
+    }
+  }
+  for (const [key, [type, fallback]] of Object.entries(expected)) {
+    const [parent, child] = key.split('.');
+    let value = data[parent];
+    values[key] = fallback;
+    if (child && value !== undefined) {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) { faults.push(`.claude/hooks/project.json: the key "${parent}" must be an object.`); continue; }
+      value = value[child];
+    }
+    if (value === undefined) continue;
+    if (TYPES[type][0](value)) values[key] = value;
+    else faults.push(`.claude/hooks/project.json: the key "${key}" must be ${TYPES[type][1]}.`);
+  }
+  return { values, faults: [...new Set(faults)] };
+}
 
 function block(reason) {
   console.error('Command blocked: ' + reason);
@@ -45,21 +83,27 @@ try {
   if (typeof command !== 'string') block('there is no telling which command is to be run.');
   const root = rootOf(event.cwd);
 
-  const inventory = join(root, INVENTORY);
+  const { values, faults } = readConfiguration(root, { 'protected.folders': ['paths', FOLDERS], 'protected.files': ['paths', FILES], approved: ['path', INVENTORY], specifications: ['path', SPECIFICATIONS] });
+  if (faults.length) block(faults.join(' ') + ' Fix it by hand and try again.');
+  const withoutSlash = (r) => posix.normalize(r.replace(/\\/g, '/')).replace(/\/+$/, '');
+  const specifications = withoutSlash(values.specifications);
+  const escape = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+  const inventory = join(root, values.approved);
   const tests = existsSync(inventory)
     ? [...readFileSync(inventory, 'utf8').matchAll(/^\s*(?:-\s*)?test:\s*["']?([^"'#\r\n]+?)["']?\s*(?:#.*)?$/gm)].map((m) => m[1])
     : [];
   // "cases/" is also looked for without its final slash, to catch commands such as "rm -r cases".
-  const paths = [...PROTECTED, ...tests].map((r) => r.replace(/\/$/, ''));
+  const paths = [...new Set([...values['protected.folders'], ...values['protected.files'], specifications, '.claude/', ...tests].map(withoutSlash))];
 
   // Draft specifications can be changed. If it is not clear which file it is, it asks.
   function onlyDrafts(text) {
-    const mentioned = text.match(/specs\/?[^\s"';|&<>()]*/gi) || [];
-    return mentioned.length > 0 && mentioned.every((n) => /^specs\/[\w./-]+\.\w+$/i.test(n) && !n.includes('..')
+    const mentioned = text.match(new RegExp(escape(specifications) + '\\/?[^\\s"\';|&<>()]*', 'gi')) || [];
+    return mentioned.length > 0 && mentioned.every((n) => new RegExp('^' + escape(specifications) + '\\/[\\w./-]+\\.\\w+$', 'i').test(n) && !n.includes('..')
       && !(existsSync(join(root, n)) && isRatified(readFileSync(join(root, n), 'utf8'))));
   }
   const named = (text) => paths.filter((r) => new RegExp('(^|[^\\w.-])' + r.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w-])', 'i').test(text)
-    && !(r === SPECIFICATIONS && onlyDrafts(text)));
+    && !(r === specifications && onlyDrafts(text)));
 
   // One line can hold several commands. Redirections to /dev/null and between outputs (2>&1) change nothing.
   const clean = command.replace(/\d*>&\d|&>\s*\/dev\/null|\d*>>?\s*\/dev\/null/g, ' ');

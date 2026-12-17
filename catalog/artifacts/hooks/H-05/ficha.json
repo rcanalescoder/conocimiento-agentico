@@ -8,11 +8,11 @@
     "en": "Do not finish with pending work"
   },
   "descripcion": {
-    "es": "Variante estricta de H-04: no deja que el agente termine mientras el cambio en curso tenga tareas sin marcar. Hay que decirle qué cambio es al abrir la sesión. Si se le devuelve el trabajo y no cierra ninguna tarea más, lo deja parar y te avisa.",
-    "en": "Strict variant of H-04: does not let the agent finish while the current change has unticked tasks. You have to say which change it is when you open the session. If the work is sent back and it does not close any more tasks, it is allowed to stop and you are told."
+    "es": "Variante estricta de H-04: no deja que el agente termine mientras el cambio en curso tenga tareas sin marcar. Hay que decirle qué cambio es al abrir la sesión. Si se le devuelve el trabajo y no cierra ninguna tarea más, lo deja parar y te avisa. Lo que el proyecto tenga distinto se escribe en .claude/hooks/proyecto.json, sin tocar el programa.",
+    "en": "Strict variant of H-04: does not let the agent finish while the current change has unticked tasks. You have to say which change it is when you open the session. If the work is sent back and it does not close any more tasks, it is allowed to stop and you are told. Whatever differs in the project is written in .claude/hooks/project.json, without touching the program."
   },
-  "version": "2.0",
-  "huella": "sha256:6e4a4e4bb14d2a76442ef552bfd1eb14a80ffb199c4b86978974d422d384b103",
+  "version": "2.1",
+  "huella": "sha256:72233bd4aeabe049b0f8fb0de3a31d9d6505ebc8d15018e9304b442f80d0e9e7",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "1.0",
@@ -24,7 +24,7 @@
     "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/pendientes-estricto.mjs\"",
     "programa": {
       "fichero": "pendientes-estricto.mjs",
-      "huella": "sha256:892a0d0a0359725297bbe34492d3822829cd3bb3828234880825e3eb2fb04408"
+      "huella": "sha256:0c24058bb4d3e0710c595f84a5b8032da3a41ab74b422b797589fc20e0cd1387"
     }
   },
   "incompleto": false,

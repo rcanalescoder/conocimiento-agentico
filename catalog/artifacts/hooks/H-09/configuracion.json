@@ -4,6 +4,6 @@
   "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/que-afecta.mjs\"",
   "programa": {
     "fichero": "que-afecta.mjs",
-    "huella": "sha256:f992a2a604388ff463405081420fb3fca41d1c6585ca234366b2509bc0586071"
+    "huella": "sha256:f5b27079a17d8ba104c2ebee115b66c43fc6a32daa007984d65366f40d6892a6"
   }
 }

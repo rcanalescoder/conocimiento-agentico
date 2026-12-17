@@ -8,11 +8,11 @@
     "en": "Protect what has been ratified"
   },
   "descripcion": {
-    "es": "Antes de editar, te pregunta si el cambio toca especificaciones, casos o pruebas ya ratificados, y bloquea si la lista de pruebas protegidas está rota. Las pruebas nuevas se crean sin preguntar. No ve las órdenes de terminal: para eso está H-08. Avisa pronto; lo que impide integrar es la verja (P-043), porque compara con la rama principal.",
-    "en": "Before an edit, asks you if the change touches specifications, cases or tests that are already ratified, and blocks if the list of protected tests is broken. New tests are created without asking. It does not see terminal commands: H-08 does that. It warns early; what stops a change from being merged is the gate (P-043), because it compares with the main branch."
+    "es": "Antes de editar, te pregunta si el cambio toca especificaciones, casos o pruebas ya ratificados, y bloquea si la lista de pruebas protegidas está rota. Las pruebas nuevas se crean sin preguntar. No ve las órdenes de terminal: para eso está H-08. Avisa pronto; lo que impide integrar es la verja (P-043), porque compara con la rama principal. Lo que el proyecto tenga distinto se escribe en .claude/hooks/proyecto.json, sin tocar el programa.",
+    "en": "Before an edit, asks you if the change touches specifications, cases or tests that are already ratified, and blocks if the list of protected tests is broken. New tests are created without asking. It does not see terminal commands: H-08 does that. It warns early; what stops a change from being merged is the gate (P-043), because it compares with the main branch. Whatever differs in the project is written in .claude/hooks/project.json, without touching the program."
   },
-  "version": "2.1",
-  "huella": "sha256:833cd8d5c5fb1fc525d77e99a2abf8e1ce4a35ca3e482f1c3924a2feb15e20c5",
+  "version": "2.2",
+  "huella": "sha256:5cb440b2783ef1bbe848b478a7256e326e81b1adfe241df4771258afa6f3f058",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "2.0",
@@ -25,7 +25,7 @@
     "siFalla": "block",
     "programa": {
       "fichero": "proteger-ratificado.mjs",
-      "huella": "sha256:c1317919ba3696e91547e42da82697b085620e476cedd25291b20ef427665c75"
+      "huella": "sha256:ddddfe80ff3b4bff2fef01f6a3cf044dd73970adf360cb2a6c95d16f6d8a816d"
     }
   },
   "incompleto": false,

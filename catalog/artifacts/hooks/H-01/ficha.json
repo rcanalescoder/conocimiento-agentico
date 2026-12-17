@@ -8,11 +8,11 @@
     "en": "Load the constitution and the handover at start"
   },
   "descripcion": {
-    "es": "Al abrir cada sesión, el agente lee las reglas del proyecto, el relevo de la sesión anterior y el punto de trabajo que anotan H-06 y H-07, sin que nadie tenga que repetírselo.",
-    "en": "When each session opens, the agent reads the project rules, the handover from the previous session and the note left by H-06 and H-07, without anyone repeating them."
+    "es": "Al abrir cada sesión, el agente lee las reglas del proyecto, el relevo de la sesión anterior y el punto de trabajo que anotan H-06 y H-07, sin que nadie tenga que repetírselo. Lo que el proyecto tenga distinto se escribe en .claude/hooks/proyecto.json, sin tocar el programa.",
+    "en": "When each session opens, the agent reads the project rules, the handover from the previous session and the note left by H-06 and H-07, without anyone repeating them. Whatever differs in the project is written in .claude/hooks/project.json, without touching the program."
   },
-  "version": "2.0",
-  "huella": "sha256:80101d3dd77ec86cb5c75d3487ab2821ace0dc46b41054dd34b10b03388e6319",
+  "version": "2.1",
+  "huella": "sha256:73b14189b7a9319ca3018f3b7fb258b9cda4b18d78d5cebd6f940bf7f38ee681",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "1.0",
@@ -24,7 +24,7 @@
     "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/inicio.mjs\"",
     "programa": {
       "fichero": "inicio.mjs",
-      "huella": "sha256:41d554586dc6cfc34eadf24748c9a756328aa90536ce8650720fd0cf72926f71"
+      "huella": "sha256:750f3ab668d8697aedaf2e34f61ac19612e35064a22458d143dd11eeed8ef7a8"
     }
   },
   "incompleto": false,

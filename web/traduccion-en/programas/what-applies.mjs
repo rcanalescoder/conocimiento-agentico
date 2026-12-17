@@ -2,16 +2,54 @@
 // When the agent opens a code file, or creates one, shows it the requirements, decisions and contracts that name it.
 // It acts on reading, not on editing, because the notice arrives with the result of the tool: on editing it would be too late.
 // It only informs: it never blocks an edit. What stops a merge is the repository check.
+// Reads from .claude/hooks/project.json: agreements, approved, notCode.
 import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 
-// Where each thing is. Adapt it to your project.
+// Default values. Do not change them here: whatever differs in your project goes in .claude/hooks/project.json.
+// Where each thing is.
 const AGREEMENTS = ['specs', 'adr', 'contracts'];
 // The list of approved tests, with the requirement each one watches over.
 const APPROVED = 'tests/teeth.yaml';
 // Nothing is reported about these: they are not code.
 const NOT_CODE = /^(specs|cases|adr|contracts|changes|intentions|docs|throwaway|\.claude|\.git)\//i;
 const MAXIMUM = 12;
+
+// Reads .claude/hooks/project.json. Returns the values (the defaults where a key is missing) and any faults it found.
+const isPath = (v) => typeof v === 'string' && v.trim() !== '' && !/^([\\/]|[a-z]:)/i.test(v) && !/^[.\\/]*$/.test(v) && !v.split(/[\\/]/).includes('..');
+const TYPES = {
+  paths: [(v) => Array.isArray(v) && v.every(isPath), 'a list of relative paths, without ".."'],
+  path: [isPath, 'a relative path, without ".."'],
+  regex: [(v) => { try { return typeof v === 'string' && v !== '' && Boolean(new RegExp(v)); } catch { return false; } }, 'a valid regular expression']
+};
+function readConfiguration(root, expected) {
+  const values = {};
+  const faults = [];
+  let data = {};
+  const path = join(root, '.claude', 'hooks', 'project.json');
+  if (existsSync(path)) {
+    try {
+      data = JSON.parse(readFileSync(path, 'utf8'));
+      if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('must be an object');
+    } catch (error) {
+      data = {};
+      faults.push(`.claude/hooks/project.json is not valid JSON (${error.message}).`);
+    }
+  }
+  for (const [key, [type, fallback]] of Object.entries(expected)) {
+    const [parent, child] = key.split('.');
+    let value = data[parent];
+    values[key] = fallback;
+    if (child && value !== undefined) {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) { faults.push(`.claude/hooks/project.json: the key "${parent}" must be an object.`); continue; }
+      value = value[child];
+    }
+    if (value === undefined) continue;
+    if (TYPES[type][0](value)) values[key] = value;
+    else faults.push(`.claude/hooks/project.json: the key "${key}" must be ${TYPES[type][1]}.`);
+  }
+  return { values, faults: [...new Set(faults)] };
+}
 
 // A document that cannot be read (a folder named like a file, for example) does not stop the others being looked at.
 const read = (path) => { try { return readFileSync(path, 'utf8'); } catch { return ''; } };
@@ -66,9 +104,11 @@ try {
   const path = realPath(resolve(input.cwd || process.env.CLAUDE_PROJECT_DIR || process.cwd(), requested));
   const root = rootOf(path);
   const file = relative(root, path).split(sep).join('/');
-  if (file.startsWith('../') || NOT_CODE.test(file)) process.exit(0);
+  const { values, faults } = readConfiguration(root, { agreements: ['paths', AGREEMENTS], approved: ['path', APPROVED], notCode: ['regex', NOT_CODE.source] });
+  if (faults.length) console.error(`${faults.join(' ')} For whatever fails, the default values are used.`);
+  if (file.startsWith('../') || new RegExp(values.notCode, 'i').test(file)) process.exit(0);
 
-  const documents = AGREEMENTS.filter((c) => existsSync(join(root, c))).flatMap((c) =>
+  const documents = values.agreements.filter((c) => existsSync(join(root, c))).flatMap((c) =>
     readdirSync(join(root, c), { recursive: true }).map((f) => `${c}/${String(f).split(sep).join('/')}`)
       .filter((f) => /\.(md|json|ya?ml)$/i.test(f)).map((f) => ({ f, text: read(join(root, f)) })));
   const found = new Set(documents.filter((d) => names(d.text, file)));
@@ -81,12 +121,12 @@ try {
 
   // A requirement is said to have an approved test or not, before the summary, so that it does not depend on where it is cut.
   // All that is known is whether the requirement appears in that list, comments aside. If the list does not exist, nothing is said.
-  const approved = existsSync(join(root, APPROVED)) ? read(join(root, APPROVED)).replace(/(^|\s)#.*$/gm, '') : null;
+  const approved = existsSync(join(root, values.approved)) ? read(join(root, values.approved)).replace(/(^|\s)#.*$/gm, '') : null;
   const test = (d) => {
     if (approved === null || !/^specs\/.*\.md$/i.test(d.f)) return '';
     const id = (d.text.match(/^id:\s*["']?([\w.-]+)/m) || [])[1] || basename(d.f, '.md');
     const listed = new RegExp(`(^|[^\\w-])${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\w-]|$)`, 'm').test(approved);
-    return listed ? ` (listed in ${APPROVED}: it has an approved test)` : ` (not listed in ${APPROVED}: no approved test)`;
+    return listed ? ` (listed in ${values.approved}: it has an approved test)` : ` (not listed in ${values.approved}: no approved test)`;
   };
   const line = (d) => `- ${d.f}${test(d)}${byName.has(d) ? ' (names it only by its name, without a folder: check that it is this file)' : ''}` +
     (d.f.endsWith('.md') ? ': ' + (d.f.startsWith('adr/') ? ofDecision(d.text) : summary(d.text)) : '');

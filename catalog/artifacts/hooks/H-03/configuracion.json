@@ -4,6 +4,6 @@
   "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/tras-editar.mjs\"",
   "programa": {
     "fichero": "tras-editar.mjs",
-    "huella": "sha256:9d90083050912044d3512760dceb3fd90874424479c0a7607cbb71c67a8ef8eb"
+    "huella": "sha256:5be6d2c7b7d22661728805ac68ac62468f29c0f48b396aed4f6107e4d832db24"
   }
 }

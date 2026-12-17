@@ -2,13 +2,16 @@
 // Antes de lanzar una orden de terminal, pide permiso si puede cambiar algo ratificado. Si no puede comprobarlo, bloquea.
 // Solo lee el texto de la orden: si un script cambia un fichero ratificado sin que la orden lo nombre, no lo ve.
 // Por eso hay que comparar además lo ratificado antes de cada commit o en la integración continua.
+// Lee de .claude/hooks/proyecto.json: protegido.carpetas, protegido.ficheros, aprobadas, especificaciones.
+// .claude/ está siempre protegida, la lista la nombre o no.
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
-import { dirname, join, relative, sep } from 'node:path';
+import { dirname, join, posix, relative, sep } from 'node:path';
 
-// Las mismas rutas que en proteger-ratificado.mjs (H-02). Adáptalas a tu proyecto.
-const PROTEGIDO = ['cases/', 'specs/', 'tests/dientes/', 'tests/dientes.yaml', 'docs/constitucion.md', '.claude/'];
+// Valores por defecto. No los cambies aquí: lo que tu proyecto tenga distinto va en .claude/hooks/proyecto.json. H-02 lee las mismas claves.
+const CARPETAS = ['cases/', 'tests/dientes/', '.claude/'];
+const FICHEROS = ['docs/constitucion.md', 'tests/dientes.yaml'];
 const INVENTARIO = 'tests/dientes.yaml';
-const ESPECIFICACIONES = 'specs';
+const ESPECIFICACIONES = 'specs/';
 const RATIFICADA = /^\W*(estado|status)\W+(ratificad[ao]|aprobad[ao]|ratified|approved)(?![\w-])/im;
 // Si la ficha empieza con una cabecera y el estado está ahí, vale ese.
 const estaRatificada = (texto) => {
@@ -24,6 +27,41 @@ const GIT_SOLO_LEE = /^(status|diff|log|show|blame|ls-files|add|commit)$/;
 const GIT_TODO = /^(reset\s.*--hard|clean|stash(?!\s+(list|show))|(checkout|restore)\s(.*\s)?(\.|\*|:\/)(\s|$))/;
 const CAMBIAN = /^(rm|mv|chmod|truncate|find|sed|perl)$/;
 const TODO = /^(\.|\.\.|\/|\*|\*\*|\.\/\*?)$/;
+
+// Lee .claude/hooks/proyecto.json. Devuelve los valores (los de por defecto donde falte la clave) y los fallos que haya encontrado.
+const esRuta = (v) => typeof v === 'string' && v.trim() !== '' && !/^([\\/]|[a-z]:)/i.test(v) && !/^[.\\/]*$/.test(v) && !v.split(/[\\/]/).includes('..');
+const TIPOS = {
+  rutas: [(v) => Array.isArray(v) && v.every(esRuta), 'una lista de rutas relativas, sin «..»'],
+  ruta: [esRuta, 'una ruta relativa, sin «..»']
+};
+function leerConfiguracion(raiz, esperado) {
+  const valores = {};
+  const fallos = [];
+  let datos = {};
+  const ruta = join(raiz, '.claude', 'hooks', 'proyecto.json');
+  if (existsSync(ruta)) {
+    try {
+      datos = JSON.parse(readFileSync(ruta, 'utf8'));
+      if (!datos || typeof datos !== 'object' || Array.isArray(datos)) throw new Error('tiene que ser un objeto');
+    } catch (error) {
+      datos = {};
+      fallos.push(`.claude/hooks/proyecto.json no es un JSON válido (${error.message}).`);
+    }
+  }
+  for (const [clave, [tipo, defecto]] of Object.entries(esperado)) {
+    const [padre, hijo] = clave.split('.');
+    let valor = datos[padre];
+    valores[clave] = defecto;
+    if (hijo && valor !== undefined) {
+      if (!valor || typeof valor !== 'object' || Array.isArray(valor)) { fallos.push(`.claude/hooks/proyecto.json: la clave «${padre}» debe ser un objeto.`); continue; }
+      valor = valor[hijo];
+    }
+    if (valor === undefined) continue;
+    if (TIPOS[tipo][0](valor)) valores[clave] = valor;
+    else fallos.push(`.claude/hooks/proyecto.json: la clave «${clave}» debe ser ${TIPOS[tipo][1]}.`);
+  }
+  return { valores, fallos: [...new Set(fallos)] };
+}
 
 function bloquear(motivo) {
   console.error('Orden bloqueada: ' + motivo);
@@ -45,21 +83,27 @@ try {
   if (typeof orden !== 'string') bloquear('no se sabe qué orden se quiere lanzar.');
   const raiz = raizDe(entrada.cwd);
 
-  const inventario = join(raiz, INVENTARIO);
+  const { valores, fallos } = leerConfiguracion(raiz, { 'protegido.carpetas': ['rutas', CARPETAS], 'protegido.ficheros': ['rutas', FICHEROS], aprobadas: ['ruta', INVENTARIO], especificaciones: ['ruta', ESPECIFICACIONES] });
+  if (fallos.length) bloquear(fallos.join(' ') + ' Arréglalo a mano y vuelve a intentarlo.');
+  const sinBarra = (r) => posix.normalize(r.replace(/\\/g, '/')).replace(/\/+$/, '');
+  const especificaciones = sinBarra(valores.especificaciones);
+  const escapar = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+  const inventario = join(raiz, valores.aprobadas);
   const pruebas = existsSync(inventario)
     ? [...readFileSync(inventario, 'utf8').matchAll(/^\s*(?:-\s*)?prueba:\s*["']?([^"'#\r\n]+?)["']?\s*(?:#.*)?$/gm)].map((m) => m[1])
     : [];
-  // «cases/» se busca también sin la barra final, para ver órdenes como «rm -r cases».
-  const rutas = [...PROTEGIDO, ...pruebas].map((r) => r.replace(/\/$/, ''));
+  // «cases/» se busca también sin la barra final, para ver órdenes como «rm -r cases». .claude/ cuenta siempre.
+  const rutas = [...new Set([...valores['protegido.carpetas'], ...valores['protegido.ficheros'], especificaciones, '.claude/', ...pruebas].map(sinBarra))];
 
   // Los borradores de especificación se pueden cambiar. Si no se sabe de qué fichero se trata, se pregunta.
   function soloBorradores(texto) {
-    const nombradas = texto.match(/specs\/?[^\s"';|&<>()]*/gi) || [];
-    return nombradas.length > 0 && nombradas.every((n) => /^specs\/[\w./-]+\.\w+$/i.test(n) && !n.includes('..')
+    const nombradas = texto.match(new RegExp(escapar(especificaciones) + '\\/?[^\\s"\';|&<>()]*', 'gi')) || [];
+    return nombradas.length > 0 && nombradas.every((n) => new RegExp('^' + escapar(especificaciones) + '\\/[\\w./-]+\\.\\w+$', 'i').test(n) && !n.includes('..')
       && !(existsSync(join(raiz, n)) && estaRatificada(readFileSync(join(raiz, n), 'utf8'))));
   }
   const nombra = (texto) => rutas.filter((r) => new RegExp('(^|[^\\w.-])' + r.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '(?![\\w-])', 'i').test(texto)
-    && !(r === ESPECIFICACIONES && soloBorradores(texto)));
+    && !(r === especificaciones && soloBorradores(texto)));
 
   // Una línea puede llevar varias órdenes. Las redirecciones a /dev/null y entre salidas (2>&1) no cambian nada.
   const limpia = orden.replace(/\d*>&\d|&>\s*\/dev\/null|\d*>>?\s*\/dev\/null/g, ' ');

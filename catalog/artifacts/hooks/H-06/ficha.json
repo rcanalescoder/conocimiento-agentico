@@ -8,11 +8,11 @@
     "en": "Write the handover before compaction"
   },
   "descripcion": {
-    "es": "Antes de que se resuma la conversación, anota la rama, el último commit, los ficheros sin guardar y las tareas abiertas. H-01 lo lee al abrir la sesión siguiente.",
-    "en": "Before the conversation is summarised, notes down the branch, the last commit, the uncommitted files and the open tasks. H-01 reads it when the next session opens."
+    "es": "Antes de que se resuma la conversación, anota la rama, el último commit, los ficheros sin guardar y las tareas abiertas. H-01 lo lee al abrir la sesión siguiente. Lo que el proyecto tenga distinto se escribe en .claude/hooks/proyecto.json, sin tocar el programa.",
+    "en": "Before the conversation is summarised, notes down the branch, the last commit, the uncommitted files and the open tasks. H-01 reads it when the next session opens. Whatever differs in the project is written in .claude/hooks/project.json, without touching the program."
   },
-  "version": "2.0",
-  "huella": "sha256:fb7f5a2ff31857f9f104fd3a7e8ea353914310b3b8ba01a84fadbd145841e1b9",
+  "version": "2.1",
+  "huella": "sha256:b4693563f7a61d4a3f8fac5f35d6bd23315fa33be0f79d784070d419ffc9fe5c",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "1.0",
@@ -24,7 +24,7 @@
     "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/anotar-relevo.mjs\"",
     "programa": {
       "fichero": "anotar-relevo.mjs",
-      "huella": "sha256:83ea56fb1fbb5c278198a2736069392583efbb0e478a3745e6a2ec8d2b48c7cc"
+      "huella": "sha256:d1d47f757a6867688712a6d086441f94879b4e48d0e6e9cbca9d979de31c5a58"
     }
   },
   "incompleto": false,

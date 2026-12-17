@@ -8,11 +8,11 @@
     "en": "Warn about pending work"
   },
   "descripcion": {
-    "es": "Cuando el agente da por terminada su respuesta, te avisa si quedan tareas sin marcar. No le impide parar.",
-    "en": "When the agent considers its answer finished, tells you if any tasks are still unticked. It does not stop it from finishing."
+    "es": "Cuando el agente da por terminada su respuesta, te avisa si quedan tareas sin marcar. No le impide parar. Lo que el proyecto tenga distinto se escribe en .claude/hooks/proyecto.json, sin tocar el programa.",
+    "en": "When the agent considers its answer finished, tells you if any tasks are still unticked. It does not stop it from finishing. Whatever differs in the project is written in .claude/hooks/project.json, without touching the program."
   },
-  "version": "2.0",
-  "huella": "sha256:b7884d57004165b21450d2eaa7d6acbab90966522a3037d1c09dba25bf932625",
+  "version": "2.1",
+  "huella": "sha256:88a5d4abe354b7a4dcf31288649434f1d38d1770574b211e6b11c348e84515be",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "1.0",
@@ -24,7 +24,7 @@
     "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/pendientes.mjs\"",
     "programa": {
       "fichero": "pendientes.mjs",
-      "huella": "sha256:39ccd82e03de7ab8b2914a309ce75a7ae59e797b0fdcbef67155d61459477f01"
+      "huella": "sha256:1d0bd0f59d6ef53a9f27a9cbd7af01d5d3294c1e29f1668e4661dee3e0e110ab"
     }
   },
   "incompleto": false,

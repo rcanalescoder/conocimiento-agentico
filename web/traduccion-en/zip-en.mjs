@@ -114,8 +114,8 @@ Do not install or activate anything without the user's permission. When you have
   ask the user where to put it before copying it.
 
 A hook is two things: the \`.mjs\` program, which goes in \`.claude/hooks/\`, and its configuration, which is added to \`.claude/settings.json\` without
-deleting what is already there: \`event\` is the key inside \`hooks\`. Copy \`onFailure\` too: without it, if the program does not start, the hook blocks nothing. Show the user the whole program before putting it in place, adapt the paths and the test command to their project, and
-check in a new session that it acts. Prompt P-138 explains how to do it and also works for other tools.
+deleting what is already there: \`event\` is the key inside \`hooks\`. Copy \`onFailure\` too: without it, if the program does not start, the hook blocks nothing. Show the user the whole program before putting it in place, and
+check in a new session that it acts. Do not change the program: whatever differs in the project goes in \`.claude/hooks/project.json\`, and each program says at the top which keys it reads. Prompt P-138 explains how to do it and also works for other tools.
 
 Note in \`ruta\` the path where you left it:
 

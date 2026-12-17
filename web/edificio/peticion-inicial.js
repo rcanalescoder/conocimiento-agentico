@@ -67,7 +67,7 @@ window.PETICION_INICIAL = {
     ],
     [
      1,
-     "Pregúntame por lo que tiene que hacer la aplicación, con ejemplos; las decisiones técnicas propónmelas tú, dime por qué y apúntalas. Antes de escribir código de la aplicación, deja el proyecto preparado como te cuento aquí. Si tienes el catálogo de hardMent, conectado o descargado, pídele la petición inicial: te dice qué pieza corresponde a cada paso. Usa esas piezas antes de escribir las tuyas y cambia en sus programas solo las líneas que ellos mismos dicen que se adaptan. Si alguna no encaja en este proyecto o el catálogo la da como propuesta sin revisar, dímelo antes de usarla. Al terminar, dime cuáles has usado y cuáles has adaptado."
+     "Pregúntame por lo que tiene que hacer la aplicación, con ejemplos; las decisiones técnicas propónmelas tú, dime por qué y apúntalas. Antes de escribir código de la aplicación, deja el proyecto preparado como te cuento aquí. Si tienes el catálogo de hardMent, conectado o descargado, pídele la petición inicial: te dice qué pieza corresponde a cada paso. Usa esas piezas antes de escribir las tuyas y copia sus programas sin cambiarles nada: lo que haya que adaptar a este proyecto (carpetas, tipos de fichero, la orden de las pruebas) va en .claude/hooks/proyecto.json. Si alguna no encaja en este proyecto o el catálogo la da como propuesta sin revisar, dímelo antes de usarla. Al terminar, dime cuáles has usado y cuáles has adaptado."
     ]
    ],
    "piezas": [
@@ -302,7 +302,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "Apunta en conocimiento-agentico.json, en la raíz del proyecto, una lista, piezas, con las piezas del catálogo de hardMent que uses. De cada una, su identificador (id), su versión, su huella si el catálogo te la da, la ruta donde la has dejado y si la has adaptado. La primera es esta petición, que no tiene ruta: P-142, versión 1.1."
+     "Apunta en conocimiento-agentico.json, en la raíz del proyecto, una lista, piezas, con las piezas del catálogo de hardMent que uses. De cada una, su identificador (id), su versión, su huella si el catálogo te la da, la ruta donde la has dejado y si la has adaptado. La primera es esta petición, que no tiene ruta: P-142, versión 1.2."
     ]
    ],
    "piezas": []
@@ -337,7 +337,7 @@ window.PETICION_INICIAL = {
     ],
     [
      1,
-     "Ask me what the application has to do, using examples; suggest the technical decisions yourself, tell me why and write them down. Before writing any application code, leave the project prepared as I describe here. If you have the hardMent catalogue, connected or downloaded, ask it for the starter prompt: it tells you which piece goes with each step. Use those pieces before writing your own, and change in their programs only the lines they themselves say are to be adapted. If one does not fit this project, or the catalogue lists it as a proposal that has not been reviewed, tell me before using it. When you finish, tell me which ones you have used and which you have adapted."
+     "Ask me what the application has to do, using examples; suggest the technical decisions yourself, tell me why and write them down. Before writing any application code, leave the project prepared as I describe here. If you have the hardMent catalogue, connected or downloaded, ask it for the starter prompt: it tells you which piece goes with each step. Use those pieces before writing your own, and copy their programs without changing anything in them: whatever has to be adapted to this project (folders, file types, the test command) goes in .claude/hooks/project.json. If one does not fit this project, or the catalogue lists it as a proposal that has not been reviewed, tell me before using it. When you finish, tell me which ones you have used and which you have adapted."
     ]
    ],
    "piezas": [
@@ -572,7 +572,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "Note in conocimiento-agentico.json, in the project root, a list, piezas, with the hardMent catalogue pieces you use. For each one, its identifier (id), its version, its fingerprint if the catalogue gives it to you, the path where you have left it and whether you have adapted it. The first is this prompt, which has no path: P-142, version 1.1."
+     "Note in conocimiento-agentico.json, in the project root, a list, piezas, with the hardMent catalogue pieces you use. For each one, its identifier (id), its version, its fingerprint if the catalogue gives it to you, the path where you have left it and whether you have adapted it. The first is this prompt, which has no path: P-142, version 1.2."
     ]
    ],
    "piezas": []

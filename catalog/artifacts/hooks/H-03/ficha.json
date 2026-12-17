@@ -8,11 +8,11 @@
     "en": "Check after editing"
   },
   "descripcion": {
-    "es": "Después de editar código, le da formato, lo revisa y pasa las pruebas del proyecto, para que el fallo aparezca en el momento y no al final. Viene preparado para JavaScript y TypeScript, y no ve lo que se cambia desde la terminal. El formato y la revisión solo se hacen si el proyecto ya tiene Prettier y ESLint. Si las fronteras entre las partes del proyecto están escritas como reglas de ESLint, avisa también de ellas al editar.",
-    "en": "After code is edited, formats it, checks it and runs the project tests, so that failures appear at once and not at the end. It comes set up for JavaScript and TypeScript, and does not see what is changed from the terminal. Formatting and checking only happen if the project already has Prettier and ESLint. If the boundaries between the parts of the project are written as ESLint rules, it warns about them on editing as well."
+    "es": "Después de editar código, le da formato, lo revisa y pasa las pruebas del proyecto, para que el fallo aparezca en el momento y no al final. Viene preparado para JavaScript y TypeScript, y no ve lo que se cambia desde la terminal. El formato y la revisión solo se hacen si el proyecto ya tiene Prettier y ESLint. Si las fronteras entre las partes del proyecto están escritas como reglas de ESLint, avisa también de ellas al editar. Lo que el proyecto tenga distinto se escribe en .claude/hooks/proyecto.json, sin tocar el programa.",
+    "en": "After code is edited, formats it, checks it and runs the project tests, so that failures appear at once and not at the end. It comes set up for JavaScript and TypeScript, and does not see what is changed from the terminal. Formatting and checking only happen if the project already has Prettier and ESLint. If the boundaries between the parts of the project are written as ESLint rules, it warns about them on editing as well. Whatever differs in the project is written in .claude/hooks/project.json, without touching the program."
   },
-  "version": "2.0",
-  "huella": "sha256:d3299d0d27175125eb5cb1a53da17f86e216628a612500d20072a207440c53ec",
+  "version": "2.1",
+  "huella": "sha256:402a994ca486c0fb65889b7a5e05cf0d52c26910bbc3f211442569439feac98f",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "1.0",
@@ -24,7 +24,7 @@
     "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/tras-editar.mjs\"",
     "programa": {
       "fichero": "tras-editar.mjs",
-      "huella": "sha256:9d90083050912044d3512760dceb3fd90874424479c0a7607cbb71c67a8ef8eb"
+      "huella": "sha256:5be6d2c7b7d22661728805ac68ac62468f29c0f48b396aed4f6107e4d832db24"
     }
   },
   "incompleto": false,

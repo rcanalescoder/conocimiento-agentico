@@ -8,11 +8,11 @@
     "en": "Show what applies to a file"
   },
   "descripcion": {
-    "es": "Cuando el agente abre un fichero de código, o crea uno, le enseña los requisitos, las decisiones y los contratos que lo nombran, para que sepa qué tiene que respetar. De cada requisito dice si tiene prueba aprobada, y de cada decisión, qué se decidió y con qué se comprueba. Solo informa: no bloquea nada. Busca en specs/, adr/ y contracts/, así que depende de que esas fichas digan qué ficheros las cumplen.",
-    "en": "When the agent opens a code file, or creates one, shows it the requirements, decisions and contracts that name it, so that it knows what it has to respect. For each requirement it says whether it has an approved test, and for each decision, what was decided and what checks it. It only informs: it does not block anything. It looks in specs/, adr/ and contracts/, so it depends on those entries saying which files fulfil them."
+    "es": "Cuando el agente abre un fichero de código, o crea uno, le enseña los requisitos, las decisiones y los contratos que lo nombran, para que sepa qué tiene que respetar. De cada requisito dice si tiene prueba aprobada, y de cada decisión, qué se decidió y con qué se comprueba. Solo informa: no bloquea nada. Busca en specs/, adr/ y contracts/, así que depende de que esas fichas digan qué ficheros las cumplen. Lo que el proyecto tenga distinto se escribe en .claude/hooks/proyecto.json, sin tocar el programa.",
+    "en": "When the agent opens a code file, or creates one, shows it the requirements, decisions and contracts that name it, so that it knows what it has to respect. For each requirement it says whether it has an approved test, and for each decision, what was decided and what checks it. It only informs: it does not block anything. It looks in specs/, adr/ and contracts/, so it depends on those entries saying which files fulfil them. Whatever differs in the project is written in .claude/hooks/project.json, without touching the program."
   },
-  "version": "1.1",
-  "huella": "sha256:8775b4ff09e740f39d1b3c74c255bd86ee23df818710c8a0be5824118c0d4076",
+  "version": "1.2",
+  "huella": "sha256:482e21e52f5f2e5f95e8e8dd1d9bc5a2561719b46056ad9daa9f653086bfb90f",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "1.0",
@@ -24,7 +24,7 @@
     "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/que-afecta.mjs\"",
     "programa": {
       "fichero": "que-afecta.mjs",
-      "huella": "sha256:f992a2a604388ff463405081420fb3fca41d1c6585ca234366b2509bc0586071"
+      "huella": "sha256:f5b27079a17d8ba104c2ebee115b66c43fc6a32daa007984d65366f40d6892a6"
     }
   },
   "incompleto": false,

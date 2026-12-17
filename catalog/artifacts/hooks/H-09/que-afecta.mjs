@@ -2,16 +2,54 @@
 // Cuando el agente abre un fichero de código, o crea uno, le enseña los requisitos, las decisiones y los contratos que lo nombran.
 // Salta al leer y no al editar porque el aviso llega con el resultado de la herramienta: al editar ya sería tarde.
 // Solo informa: nunca bloquea una edición. Lo que impide integrar es la comprobación del repositorio.
+// Lee de .claude/hooks/proyecto.json: acuerdos, aprobadas, noEsCodigo.
 import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 
-// Dónde está cada cosa. Adáptalo a tu proyecto.
+// Valores por defecto. No los cambies aquí: lo que tu proyecto tenga distinto va en .claude/hooks/proyecto.json.
+// Dónde está cada cosa.
 const ACUERDOS = ['specs', 'adr', 'contracts'];
 // La lista de pruebas aprobadas, con el requisito que vigila cada una.
 const APROBADAS = 'tests/dientes.yaml';
 // Sobre esto no se informa de nada: no es código.
 const NO_ES_CODIGO = /^(specs|cases|adr|contracts|changes|intentions|docs|desechables|\.claude|\.git)\//i;
 const MAXIMO = 12;
+
+// Lee .claude/hooks/proyecto.json. Devuelve los valores (los de por defecto donde falte la clave) y los fallos que haya encontrado.
+const esRuta = (v) => typeof v === 'string' && v.trim() !== '' && !/^([\\/]|[a-z]:)/i.test(v) && !/^[.\\/]*$/.test(v) && !v.split(/[\\/]/).includes('..');
+const TIPOS = {
+  rutas: [(v) => Array.isArray(v) && v.every(esRuta), 'una lista de rutas relativas, sin «..»'],
+  ruta: [esRuta, 'una ruta relativa, sin «..»'],
+  expresion: [(v) => { try { return typeof v === 'string' && v !== '' && Boolean(new RegExp(v)); } catch { return false; } }, 'una expresión regular válida']
+};
+function leerConfiguracion(raiz, esperado) {
+  const valores = {};
+  const fallos = [];
+  let datos = {};
+  const ruta = join(raiz, '.claude', 'hooks', 'proyecto.json');
+  if (existsSync(ruta)) {
+    try {
+      datos = JSON.parse(readFileSync(ruta, 'utf8'));
+      if (!datos || typeof datos !== 'object' || Array.isArray(datos)) throw new Error('tiene que ser un objeto');
+    } catch (error) {
+      datos = {};
+      fallos.push(`.claude/hooks/proyecto.json no es un JSON válido (${error.message}).`);
+    }
+  }
+  for (const [clave, [tipo, defecto]] of Object.entries(esperado)) {
+    const [padre, hijo] = clave.split('.');
+    let valor = datos[padre];
+    valores[clave] = defecto;
+    if (hijo && valor !== undefined) {
+      if (!valor || typeof valor !== 'object' || Array.isArray(valor)) { fallos.push(`.claude/hooks/proyecto.json: la clave «${padre}» debe ser un objeto.`); continue; }
+      valor = valor[hijo];
+    }
+    if (valor === undefined) continue;
+    if (TIPOS[tipo][0](valor)) valores[clave] = valor;
+    else fallos.push(`.claude/hooks/proyecto.json: la clave «${clave}» debe ser ${TIPOS[tipo][1]}.`);
+  }
+  return { valores, fallos: [...new Set(fallos)] };
+}
 
 // Un documento que no se puede leer (una carpeta con nombre de fichero, por ejemplo) no impide mirar los demás.
 const leer = (ruta) => { try { return readFileSync(ruta, 'utf8'); } catch { return ''; } };
@@ -66,9 +104,11 @@ try {
   const ruta = rutaReal(resolve(entrada.cwd || process.env.CLAUDE_PROJECT_DIR || process.cwd(), pedida));
   const raiz = raizDe(ruta);
   const fichero = relative(raiz, ruta).split(sep).join('/');
-  if (fichero.startsWith('../') || NO_ES_CODIGO.test(fichero)) process.exit(0);
+  const { valores, fallos } = leerConfiguracion(raiz, { acuerdos: ['rutas', ACUERDOS], aprobadas: ['ruta', APROBADAS], noEsCodigo: ['expresion', NO_ES_CODIGO.source] });
+  if (fallos.length) console.error(`${fallos.join(' ')} Para lo que falla se usan los valores por defecto.`);
+  if (fichero.startsWith('../') || new RegExp(valores.noEsCodigo, 'i').test(fichero)) process.exit(0);
 
-  const documentos = ACUERDOS.filter((c) => existsSync(join(raiz, c))).flatMap((c) =>
+  const documentos = valores.acuerdos.filter((c) => existsSync(join(raiz, c))).flatMap((c) =>
     readdirSync(join(raiz, c), { recursive: true }).map((f) => `${c}/${String(f).split(sep).join('/')}`)
       .filter((f) => /\.(md|json|ya?ml)$/i.test(f)).map((f) => ({ f, texto: leer(join(raiz, f)) })));
   const hallados = new Set(documentos.filter((d) => nombra(d.texto, fichero)));
@@ -81,12 +121,12 @@ try {
 
   // De un requisito se dice si tiene prueba aprobada, antes del resumen, para que no dependa de dónde se corte.
   // Solo se sabe si el requisito sale en esa lista, sin contar los comentarios. Si la lista no existe, no se dice nada.
-  const aprobadas = existsSync(join(raiz, APROBADAS)) ? leer(join(raiz, APROBADAS)).replace(/(^|\s)#.*$/gm, '') : null;
+  const aprobadas = existsSync(join(raiz, valores.aprobadas)) ? leer(join(raiz, valores.aprobadas)).replace(/(^|\s)#.*$/gm, '') : null;
   const prueba = (d) => {
     if (aprobadas === null || !/^specs\/.*\.md$/i.test(d.f)) return '';
     const id = (d.texto.match(/^id:\s*["']?([\w.-]+)/m) || [])[1] || basename(d.f, '.md');
     const esta = new RegExp(`(^|[^\\w-])${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\w-]|$)`, 'm').test(aprobadas);
-    return esta ? ` (sale en ${APROBADAS}: tiene prueba aprobada)` : ` (no sale en ${APROBADAS}: sin prueba aprobada)`;
+    return esta ? ` (sale en ${valores.aprobadas}: tiene prueba aprobada)` : ` (no sale en ${valores.aprobadas}: sin prueba aprobada)`;
   };
   const linea = (d) => `- ${d.f}${prueba(d)}${porNombre.has(d) ? ' (lo cita solo por el nombre, sin carpeta: comprueba que es este fichero)' : ''}` +
     (d.f.endsWith('.md') ? ': ' + (d.f.startsWith('adr/') ? deDecision(d.texto) : resumen(d.texto)) : '');
