@@ -134,8 +134,8 @@ window.PETICION_EXISTENTE = [
   },
   {
     titulo: 'Qué piezas usa el proyecto', tituloEn: 'Which pieces the project uses',
-    es: ['Apunta en conocimiento-agentico.json, en la raíz del proyecto, una lista, piezas, con las piezas del catálogo de hardMent que uses. De cada una, su identificador (id), su versión, su huella si el catálogo te la da, la ruta donde la has dejado y si la has adaptado. La primera es esta petición, que no tiene ruta: P-143, versión 1.0.'],
-    en: ['Note in conocimiento-agentico.json, in the project root, a list, piezas, with the hardMent catalogue pieces you use. For each one, its identifier (id), its version, its fingerprint if the catalogue gives it to you, the path where you have left it and whether you have adapted it. The first is this prompt, which has no path: P-143, version 1.0.'],
+    es: ['Apunta en conocimiento-agentico.json, en la raíz del proyecto, una lista, piezas, con las piezas del catálogo de hardMent que uses. De cada una, su identificador (id), su versión, su huella si el catálogo te la da, la ruta donde la has dejado y si la has adaptado. La primera es esta petición, que no tiene ruta: P-143, versión 1.1.'],
+    en: ['Note in conocimiento-agentico.json, in the project root, a list, piezas, with the hardMent catalogue pieces you use. For each one, its identifier (id), its version, its fingerprint if the catalogue gives it to you, the path where you have left it and whether you have adapted it. The first is this prompt, which has no path: P-143, version 1.1.'],
     nota: 'El proyecto deja escrito con qué petición arrancó y qué piezas del catálogo usa, con su versión. Así, cuando el catálogo cambie, se sabe qué te afecta, y cualquiera puede comprobar si un programa es el del catálogo o uno escrito aquí.',
     notaEn: 'The project keeps a written note of which prompt it started with and which catalogue pieces it uses, with their versions. That way, when the catalogue changes, you know what affects you, and anyone can check whether a program is the one from the catalogue or one written here.'
   }
