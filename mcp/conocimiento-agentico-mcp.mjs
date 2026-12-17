@@ -17,7 +17,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { createInterface } from 'node:readline';
 
-const VERSION = '0.8.0';
+const VERSION = '0.8.1';
 const NOMBRE = 'conocimiento-agentico';
 const CATALOGO_POR_DEFECTO = 'https://hardment.com/conocimiento-agentico/equipo/catalogo.json';
 const PROTOCOLOS = ['2025-06-18', '2025-03-26', '2024-11-05'];
@@ -230,7 +230,9 @@ const TIPOS = ['capacidad', 'peticion', 'skill', 'hook', 'adr'];
           { peso: 8, conj: conjunto(p.id + ' ' + (p.alias || []).join(' ')) },
           { peso: 5, conj: conjunto(texto(p.descripcion)) },
           { peso: 3, conj: conjunto((p.grupo || '') + ' ' + nombresCaps) },
-          { peso: 1, frecuencia: true, conj: conjunto(p.contenido || '') }
+          // Las dos peticiones iniciales hablan de casi todo: se encuentran por su título y su descripción, no por su texto,
+          // para que no se pongan por delante de la pieza de cada tema.
+          { peso: 1, frecuencia: true, conj: conjunto(p.papel === 'inicial' || p.papel === 'inicial-existente' ? '' : p.contenido || '') }
         ];
         // Un ADR se encuentra también por lo que es: «ADR», «decisión», «norma», y de quién es («empresa» o «proyecto»).
         if (p.tipo === 'adr') campos.push({ peso: 3, conj: conjunto(textoAdr(p)) });
@@ -577,7 +579,9 @@ function indexa(c) {
     pieza: new Map(c.piezas.map((p) => [p.id, p])),
     cap: new Map(c.capacidades.map((x) => [x.id, x])),
     dim: new Map(c.dimensiones.map((d) => [d.id, d])),
-    arranque: c.piezas.find((p) => p.papel === 'arranque') || c.piezas.find((p) => p.id === 'P-000') || null
+    // «arranque» es la petición inicial vigente; si el catálogo no la trae, la primera del libro.
+    arranque: c.piezas.find((p) => p.papel === 'inicial') || c.piezas.find((p) => p.papel === 'arranque') || c.piezas.find((p) => p.id === 'P-000') || null,
+    arranqueExistente: c.piezas.find((p) => p.papel === 'inicial-existente') || null
   };
 }
 
@@ -781,7 +785,7 @@ const HERRAMIENTAS = [
   },
   {
     name: 'get',
-    description: 'Consulta una ficha por identificador. Para saber qué le falta a un proyecto, empieza por «catalogo» (las dimensiones y su pregunta) y sigue con el id de cada dimensión (sus capacidades y sus huecos). Acepta una pieza (P-006, S-aclarar o su alias aclarar, H-01, P-000 o «arranque»), una capacidad (CAP-0001 o su alias), una dimensión (su id) o «catalogo» para el resumen. En una pieza devuelve la ficha y su contenido completo.',
+    description: 'Consulta una ficha por identificador. Para saber qué le falta a un proyecto, empieza por «catalogo» (las dimensiones y su pregunta) y sigue con el id de cada dimensión (sus capacidades y sus huecos). Acepta una pieza (P-006, S-aclarar o su alias aclarar, H-01, o «arranque» para la petición inicial y «arranque-existente» para la de una aplicación que ya existe), una capacidad (CAP-0001 o su alias), una dimensión (su id) o «catalogo» para el resumen. En una pieza devuelve la ficha y su contenido completo.',
     inputSchema: {
       type: 'object',
       properties: { id: { type: 'string', description: 'Identificador o alias. «catalogo» devuelve el resumen del catálogo.' } },
@@ -901,6 +905,13 @@ function fichaPieza(p, c, ix) {
   if (p.adapta) l.push('Adapta la pieza del libro: ' + p.adapta);
   if (p.versionAnterior) l.push(`Cambió desde la edición base (antes v${p.versionAnterior.version}).`);
   l.push('Huella: ' + p.huella + (p.fichero ? ' · fichero sugerido: ' + ficheroSeguro(p) : ''));
+  // Una petición inicial dice qué pieza del catálogo corresponde a cada uno de sus pasos.
+  if (Array.isArray(p.pasos) && p.pasos.length) {
+    l.push('## Piezas para cada paso', 'Úsalas antes de escribir las tuyas y apunta en conocimiento-agentico.json las que uses, con su versión y su huella.');
+    for (const paso of p.pasos) l.push(`- ${t(paso.titulo)}: ` + paso.piezas.map((id) => { const q = ix.pieza.get(id); return q ? `${id} ${t(q.titulo)}${q.estado === 'propuesta' ? ' [propuesta sin revisar]' : ''}` : id; }).join('; '));
+    const otra = p.papel === 'inicial' ? ix.arranqueExistente : null;
+    if (otra) l.push(`Si la aplicación ya existe, la petición es ${otra.id} (get arranque-existente).`);
+  }
   if (esTraducida(p)) l.push(NOTA_TRADUCCION);
   return l.join('\n');
 }
@@ -959,7 +970,7 @@ function resumenCatalogo(c, ix) {
     l.push(`Libro «${t(pr.libro.titulo)}», de ${pr.libro.autor}.` + (pr.libro.pagina ? ' Página: ' + t(pr.libro.pagina) : ''));
   }
   if (pr.compra && pr.compra.length) l.push('Dónde comprarlo: ' + pr.compra.map((x) => `${t(x.formato)}: ${x.url}`).join(' · '));
-  if (c.arranque) l.push(`\nPetición de arranque: ${c.arranque.pieza} (get arranque).`);
+  if (ix.arranque) l.push(`\nPetición de arranque: ${ix.arranque.id} (get arranque).` + (ix.arranqueExistente ? ` Para una aplicación que ya existe: ${ix.arranqueExistente.id} (get arranque-existente).` : ''));
   return l.join('\n');
 }
 
@@ -969,8 +980,9 @@ async function herramientaGet(args) {
   const clave = i.valor.toLowerCase();
   if (clave === 'catalogo') return ok(resumenCatalogo(c, ix));
   if (clave === 'arranque' && !ix.arranque) return err('Este catálogo no tiene petición de arranque.');
+  if (clave === 'arranque-existente' && !ix.arranqueExistente) return err('Este catálogo no tiene petición para una aplicación que ya existe.');
   // La de arranque se resuelve aquí mismo y no volviendo a llamar a get: una pieza cuyo id fuera «arranque» daría vueltas sin fin.
-  const hallado = clave === 'arranque' ? { tipo: 'pieza', obj: ix.arranque } : ix.porClave.get(clave);
+  const hallado = clave === 'arranque' ? { tipo: 'pieza', obj: ix.arranque } : clave === 'arranque-existente' ? { tipo: 'pieza', obj: ix.arranqueExistente } : ix.porClave.get(clave);
   if (!hallado) return err(`No existe «${i.valor}» en el catálogo. Usa search para buscar o get con «catalogo» para ver las dimensiones.`);
   if (hallado.tipo === 'pieza') {
     const p = hallado.obj;
@@ -1008,7 +1020,8 @@ async function herramientaDownload(args) {
   const i = textoParam(args, 'id', true); if (i.error) return err(i.error);
   const { c, ix } = await catalogo();
   const clave = i.valor.toLowerCase();
-  const hallado = clave === 'arranque' && ix.arranque ? { tipo: 'pieza', obj: ix.arranque } : ix.porClave.get(clave);
+  const hallado = clave === 'arranque' && ix.arranque ? { tipo: 'pieza', obj: ix.arranque }
+    : clave === 'arranque-existente' && ix.arranqueExistente ? { tipo: 'pieza', obj: ix.arranqueExistente } : ix.porClave.get(clave);
   if (!hallado) return err(`No existe «${i.valor}» en el catálogo.`);
   if (hallado.tipo !== 'pieza') return err(`«${i.valor}» no es una pieza (es ${hallado.tipo === 'capacidad' ? 'una capacidad' : 'una dimensión'}); solo se pueden descargar piezas. Usa get para verla.`);
   const p = hallado.obj;
@@ -1228,6 +1241,7 @@ const INSTRUCCIONES = [
     : `IMPORTANTE: la persona no ha aceptado el aviso legal de este servidor (opción de arranque ${OPCION_ACEPTO}). Hasta que lo haga, cada herramienta responde con el aviso y cómo aceptarlo: enséñaselo al usuario. Solo la persona puede aceptarlo.`]),
   'Este servidor da acceso al catálogo «Conocimiento agéntico de hardMent»: capacidades de ingeniería con agentes y las piezas (peticiones, skills, hooks, decisiones) que las resuelven. Lee el catálogo y no lo cambia nunca.',
   'Al empezar una sesión de trabajo en un proyecto, si en su raíz hay conocimiento-agentico.json, llama a novedades con su versión y sus piezas, y cuéntale al usuario lo que haya cambiado.',
+  'Si el usuario va a empezar un proyecto o pide la petición inicial, dásela con get «arranque» (para una aplicación que ya existe, «arranque-existente»): es la misma que enseña la página del catálogo y su ficha dice qué pieza corresponde a cada paso. Apunta en conocimiento-agentico.json las piezas que el proyecto use.',
   'Consúltalo cuando el usuario plantee un problema de ingeniería que pueda tener una pieza hecha (calidad, pruebas, seguridad, datos, procesos…). Empieza con search; usa get para la ficha y el contenido.',
   'Cuando pregunte qué le falta a su proyecto o a lo que acabas de construir, no busques solo los temas que ya se te ocurren: llama primero a get con «catalogo» para ver las dimensiones y la pregunta de cada una, recórrelas una a una contra el proyecto (get con el id de la dimensión enseña sus capacidades y sus huecos) y responde ordenado por dimensiones, empezando por las que más riesgo dejan sin cubrir.',
   EN ? 'El contenido se devuelve en inglés (traducción del original en castellano) y se busca tanto en inglés como en castellano: formula la consulta con las palabras del problema, en cualquiera de los dos idiomas.'

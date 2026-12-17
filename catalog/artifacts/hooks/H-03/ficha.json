@@ -8,8 +8,8 @@
     "en": "Check after editing"
   },
   "descripcion": {
-    "es": "Después de editar código, le da formato, lo revisa y pasa las pruebas del proyecto, para que el fallo aparezca en el momento y no al final. Viene preparado para JavaScript y TypeScript, y no ve lo que se cambia desde la terminal. El formato y la revisión solo se hacen si el proyecto ya tiene Prettier y ESLint.",
-    "en": "After code is edited, formats it, checks it and runs the project tests, so that failures appear at once and not at the end. It comes set up for JavaScript and TypeScript, and does not see what is changed from the terminal. Formatting and checking only happen if the project already has Prettier and ESLint."
+    "es": "Después de editar código, le da formato, lo revisa y pasa las pruebas del proyecto, para que el fallo aparezca en el momento y no al final. Viene preparado para JavaScript y TypeScript, y no ve lo que se cambia desde la terminal. El formato y la revisión solo se hacen si el proyecto ya tiene Prettier y ESLint. Si las fronteras entre las partes del proyecto están escritas como reglas de ESLint, avisa también de ellas al editar.",
+    "en": "After code is edited, formats it, checks it and runs the project tests, so that failures appear at once and not at the end. It comes set up for JavaScript and TypeScript, and does not see what is changed from the terminal. Formatting and checking only happen if the project already has Prettier and ESLint. If the boundaries between the parts of the project are written as ESLint rules, it warns about them on editing as well."
   },
   "version": "2.0",
   "huella": "sha256:d3299d0d27175125eb5cb1a53da17f86e216628a612500d20072a207440c53ec",

@@ -59,7 +59,7 @@ Cifras: 348 capacidades / 140 peticiones y la de arranque / 36 skills / 8 hooks 
 ```
 
 - **«140 peticiones»** son las peticiones normales del catálogo, sin contar la de arranque. En el catálogo del equipo del ejemplo son las 138 del libro más las 2 propias del equipo (141 piezas de tipo petición en total, con `P-000`). La cifra sube con cada petición que se apruebe.
-- **«y la de arranque»** es **una sola petición más**: `P-000`, «Petición de arranque», la primera del libro (página 24). Es un texto largo, de 29 frases, que se le da al agente al empezar un proyecto nuevo. No es un contador.
+- **«y la de arranque»** es **una sola petición más**: `P-000`, «Petición de arranque», la primera del libro (página 24). Es un texto largo, de 29 frases, que se le da al agente al empezar un proyecto nuevo. No es un contador. Desde la edición 1.0.10 el catálogo trae además las dos peticiones iniciales que la amplían y que enseña la página: `P-142`, para una aplicación nueva, y `P-143`, para una que ya existe. Tampoco cuentan entre las peticiones normales, y son las que devuelve `get` con `arranque` y `arranque-existente`, cada una con la lista de piezas de cada paso.
 - **El 25 de «arranque 25»** (lo ves al generar con `node build/construir.mjs`; en `catalogo.json` es `cifras.enElArranque`) es otra cosa: el número de **capacidades** que cubre esa petición de arranque. No son peticiones ni frases. Cada una de esas capacidades dice en su campo `arranque` qué frases de `P-000` la cubren (formato en `docs/formato-catalogo.md`).
 - Los «221 huecos» son capacidades sin ninguna pieza enlazada.
 - Hay una tercera categoría que `--prueba` no imprime pero está en el catálogo (`cifras.conPiezaPropuesta`, 18 en el ejemplo): capacidades **con propuesta**, cuyas únicas piezas están enlazadas por una propuesta nuestra y sin revisar. No cuentan como hueco ni como cubiertas: con pieza + con propuesta + huecos = el total de capacidades. Una capacidad con pieza puede tener además propuestas pendientes: «con propuesta» son solo las que no tienen ninguna pieza aprobada. El servidor las enseña con la marca «[propuesta sin revisar]».
@@ -122,7 +122,7 @@ Devuelve capacidades y piezas por relevancia. Una capacidad sin pieza lleva la m
 
 ### `get`
 
-Parámetro: `id`. Acepta una pieza (`P-006`, `S-aclarar` o `aclarar`, `H-01`, `P-000` o `arranque`), una capacidad (`CAP-0001` o su alias), una dimensión (su id) o `catalogo`.
+Parámetro: `id`. Acepta una pieza (`P-006`, `S-aclarar` o `aclarar`, `H-01`, o `arranque` para la petición inicial y `arranque-existente` para la de una aplicación que ya existe), una capacidad (`CAP-0001` o su alias), una dimensión (su id) o `catalogo`.
 
 De una pieza dice también su procedencia (del libro con su página, del equipo, o escrita para el catálogo si el libro todavía no la trae) y, cuando la idea es de otra persona, una línea «Reconocimiento» con su nombre.
 

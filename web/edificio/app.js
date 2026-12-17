@@ -67,7 +67,7 @@
     const oficio = C.dimensiones.filter(d => d.grupo === 'oficio');
     const LETRA = { peticion: 'P', skill: 'S', hook: 'H', adr: 'ADR' };
     const RUTA_TIPO = { P: 'p', S: 's', H: 'h', ADR: 'p' };
-    const esArranque = p => p.papel === 'arranque' || p.id === C.arranque.pieza;
+    const esArranque = p => ['arranque', 'inicial', 'inicial-existente'].includes(p.papel) || p.id === C.arranque.pieza;
     const piezasDe = ids => (ids || []).map(id => PZ.get(id)).filter(Boolean);
     const capsDe = ids => (ids || []).map(id => CAPS.get(id)).filter(Boolean);
     const conf = c => piezasDe(c.piezas);
@@ -879,7 +879,7 @@
       return {
         titulo: (en ? p.tituloEn : p.titulo) || base.titulo, nota: (en ? p.notaEn : p.nota) || base.nota,
         segs: [...propios(en ? p.antesEn : p.antes), ...(base ? [[0, base.segs.map(s => s[1]).join('')]] : []), ...propios(en ? p.en : p.es)],
-        piezas: (p.piezas || []).map(id => PZ.get(id)).filter(Boolean)
+        piezas: [...new Set([...(p.piezas || []), ...((base && base.piezas) || [])])].map(id => PZ.get(id)).filter(Boolean)
       };
     });
     function peticionExiste() {
@@ -922,10 +922,12 @@
           L === 'en' ? h('p', { class: 'nota-traduccion' }, T('initialTranslated')) : null,
           partes.map((p, n) => {
             const cs = cubre(VERJAS.partes[n]);      // se busca siempre por la frase castellana
+            const pzs = piezasDe(p.piezas);
             return h('section', { class: 'inicial__fila' },
               h('p', { class: 'inicial__texto' }, p.segs.map(s => h('span', { class: s[0] ? 'es-verja' : 'es-base' }, s[1]))),
               h('div', { class: 'inicial__nota' }, h('h3', {}, p.titulo), h('p', {}, p.nota),
-                cs.length ? h('p', { class: 'cubre' }, h('span', {}, T('startCovers'), ': '), cs.map((c, j) => [j ? ', ' : '', enlace('c/' + c.id, tx(c.nombre))])) : null));
+                cs.length ? h('p', { class: 'cubre' }, h('span', {}, T('startCovers'), ': '), cs.map((c, j) => [j ? ', ' : '', enlace('c/' + c.id, tx(c.nombre))])) : null,
+                pzs.length ? h('p', { class: 'cubre' }, h('span', {}, T('existingPieces'), ': '), pzs.map((x, j) => [j ? ', ' : '', enlace(LETRA[x.tipo].toLowerCase() + '/' + x.id, textoPieza(x))])) : null));
           }),
           h('p', { class: 'inicial__pie' }, copiarTodo())),
         h('div', { class: 'inicial__vallas' },
@@ -1045,6 +1047,7 @@
       if (t === 'p' || t === 's' || t === 'h') {
         const real = resuelve(PZ, ALIAS_PZ, id);
         const pz = real && PZ.get(real);
+        if (pz && pz.papel === 'inicial-existente' && deExiste.length) { normaliza('ya-existe'); return { tipo: 'existe' }; }
         if (pz && esArranque(pz)) { normaliza('arranque'); return { tipo: 'arranque' }; }
         const l = pz && LETRA[pz.tipo];
         if (l) {

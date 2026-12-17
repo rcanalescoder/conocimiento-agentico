@@ -8,8 +8,8 @@
   },
   "descripcion": null,
   "grupo": "Peticiones de las piezas que SDD hereda",
-  "version": "2.0",
-  "huella": "sha256:93ceee35b0b5dfa727bc04b1d6d64ff9f26b6cdbedb05d9056a15b05623c7b96",
+  "version": "2.1",
+  "huella": "sha256:89761f19a24656d50258fc044d63be1f04b813e0b6e55f3ffbb3f14214ce7d39",
   "archivo": "peticion.md",
   "versionAnterior": {
     "version": "1.0",

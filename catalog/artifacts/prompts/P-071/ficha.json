@@ -8,8 +8,8 @@
   },
   "descripcion": null,
   "grupo": "Peticiones del espectro y para proteger lo ratificado",
-  "version": "2.0",
-  "huella": "sha256:a3577950cdbee73e5130533b0465d23fdbdeebac55ec333745644f4c066fc29d",
+  "version": "2.1",
+  "huella": "sha256:620ffddff1a720fcc1341916578135bc60c03d54953720b2cd9833295a87d4b2",
   "archivo": "peticion.md",
   "versionAnterior": {
     "version": "1.0",

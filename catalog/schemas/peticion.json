@@ -179,6 +179,17 @@
         "null"
       ]
     },
+    "pasos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["titulo", "piezas"],
+        "properties": {
+          "titulo": { "type": "object" },
+          "piezas": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
     "arranque": {
       "type": "object",
       "required": [

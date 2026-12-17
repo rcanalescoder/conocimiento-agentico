@@ -234,7 +234,7 @@ function resumenDeRevision(p) {
       if (e.ficha.tipo === 'adr') di(`- ${lineaDeAdr(e.ficha)}`);
       di(`- Fichero: \`admin/propuestas/${p.id}/equipo/${e.ruta}/${e.archivo}\` (${e.datos.length} bytes)`);
       const cubre = [...e.ficha.capacidades, ...e.ficha.capacidadesPropuestas];
-      const vecinas = antes.piezas.filter((q) => q.papel !== 'arranque' && [...q.capacidades, ...q.capacidadesPropuestas].some((c) => cubre.includes(c)));
+      const vecinas = antes.piezas.filter((q) => !['arranque', 'inicial', 'inicial-existente'].includes(q.papel) && [...q.capacidades, ...q.capacidadesPropuestas].some((c) => cubre.includes(c)));
       di(vecinas.length ? `- Piezas que ya cubren alguna de esas capacidades (hay que compararlas antes de aprobar): ${vecinas.map((q) => `${q.id} «${q.titulo.es}» v${q.version} (${q.estado})`).join('; ')}.`
         : '- Ninguna pieza del catálogo está enlazada hoy a esas capacidades.' + (p.propuesta.comparacion ? ' Las más cercanas, si las hay, están en la comparación de más abajo.' : ' La propuesta no trae comparación con piezas parecidas: búscalas tú antes de aprobar.'));
     } else {

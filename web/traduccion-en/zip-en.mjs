@@ -42,7 +42,7 @@ the original is in Spanish and is the one that is sealed and versioned (\`catalo
 - \`AGENTS.md\`: instructions for an agent that is given this package ("use this catalogue").
 ${aviso ? '- \`LEGAL-NOTICE.md\` and \`AVISO-LEGAL.md\`: the legal notice, in English and in the Spanish original, which prevails.\n' : ''}- \`SHA256SUMS\`: the sha256 checksum of every other file in this package. Check it with \`shasum -a 256 -c SHA256SUMS\`.
 - \`artifacts/prompts/<ID>/prompt.md\`, \`artifacts/skills/<ID>/SKILL.md\`, \`artifacts/hooks/<ID>/configuration.json\`
-  (with the keys \`event\`, \`matcher\` and \`command\`), \`artifacts/adrs/<ID>/adr.md\` and \`starter/P-000/prompt.md\`: the
+  (with the keys \`event\`, \`matcher\` and \`command\`), \`artifacts/adrs/<ID>/adr.md\` and \`starter/<ID>/prompt.md\`: the
   pieces, with the same identifiers as in the Spanish package.
 
 ${traducidas} of the ${total} pieces have an English text; the rest are given in Spanish. The checksums in \`catalogo.json\`
@@ -86,7 +86,8 @@ version ${aviso.versionEn}. Before installing, activating or applying any piece:
 - \`catalogo-en.json\`: the English side of the index (titles, descriptions, capability names, text of the pieces), keyed by the same identifiers.
 - \`artifacts/prompts/<ID>/prompt.md\`: prompts, texts for asking an agent to do something. \`artifacts/skills/<ID>/SKILL.md\`: skills.
   \`artifacts/hooks/<ID>/configuration.json\`: the configuration of the hooks (\`event\`, \`matcher\`, \`command\`), with the program each one runs (\`.mjs\`) next to it. \`artifacts/adrs/<ID>/adr.md\`: decisions (ADRs).
-  \`starter/P-000/prompt.md\`: the starter prompt.
+  \`starter/P-142/prompt.md\`: the starter prompt, the same one the catalogue page shows; for an application that already exists, \`starter/P-143/prompt.md\`.
+  In \`catalogo.json\`, each has in \`pasos\` the pieces that go with each paragraph: use them before writing your own. \`starter/P-000/prompt.md\` is the first prompt in the book, as published.
 - Each piece has in \`catalogo.json\` its \`id\`, its \`version\`, its \`huella\` (checksum) and its provenance. A piece with \`origen: "equipo"\`
   belongs to the team; if it has \`adapta\`, it is the team's version of a book piece and, in this team, it is the one that applies.
 - Some pieces have no English text yet; they are given in Spanish.

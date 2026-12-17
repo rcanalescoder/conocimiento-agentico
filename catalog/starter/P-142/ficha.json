@@ -1,0 +1,172 @@
+{
+  "id": "P-142",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": "inicial",
+  "titulo": {
+    "es": "Petición inicial",
+    "en": "Starter prompt"
+  },
+  "descripcion": {
+    "es": "La petición con la que se arranca una aplicación nueva: lo que pedía la primera del libro y, además, las comprobaciones que hacen que lo aprobado no dependa de la palabra del agente.",
+    "en": "The prompt a new application starts with: what the first one in the book asked for and, in addition, the checks that stop what has been approved from depending on the agent’s word."
+  },
+  "grupo": null,
+  "version": "1.0",
+  "huella": "sha256:3b1ee7804bb657c34d53f811e7bc2b9c8d130f8885a510f480dd60fd7f9a984d",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [
+    {
+      "tipo": "amplia",
+      "pieza": "P-000"
+    }
+  ],
+  "pasos": [
+    {
+      "titulo": {
+        "es": "Primero se habla, después se construye",
+        "en": "Talk first, build afterwards"
+      },
+      "piezas": [
+        "S-registrar-intencion",
+        "S-aclarar"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "Las palabras y las decisiones",
+        "en": "Words and decisions"
+      },
+      "piezas": [
+        "P-017",
+        "P-021",
+        "P-010"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "Una carpeta para cada cosa",
+        "en": "A folder for each thing"
+      },
+      "piezas": [
+        "P-017"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "El orden de cada cambio",
+        "en": "The order of each change"
+      },
+      "piezas": [
+        "S-proponer-cambio",
+        "S-escribir-pruebas",
+        "S-cambiar-regla",
+        "S-corregir-fallo",
+        "S-incorporar-cambio"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "Lo aprobado no se toca",
+        "en": "What is approved is not touched"
+      },
+      "piezas": [
+        "P-037",
+        "P-138",
+        "H-02",
+        "H-08",
+        "H-03",
+        "H-09"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "Una orden que dice sí o no",
+        "en": "A command that says yes or no"
+      },
+      "piezas": [
+        "P-043",
+        "P-141",
+        "P-140"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "Quién aprueba cada cosa",
+        "en": "Who approves each thing"
+      },
+      "piezas": [
+        "P-139"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "Pruebas que vigilan de verdad",
+        "en": "Tests that really keep watch"
+      },
+      "piezas": [
+        "P-071",
+        "S-diente"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "Tres tareas que se repiten",
+        "en": "Three tasks that come up again"
+      },
+      "piezas": [
+        "S-comprobar-dependencias",
+        "S-detectar-vulnerabilidades",
+        "S-documentar"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "La memoria del proyecto",
+        "en": "The project's memory"
+      },
+      "piezas": [
+        "P-019",
+        "H-01"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "Cuánto cuesta",
+        "en": "How much it costs"
+      },
+      "piezas": [
+        "P-084"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "Lo que decides tú",
+        "en": "What you decide"
+      },
+      "piezas": [
+        "P-038"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "La demostración",
+        "en": "The demonstration"
+      },
+      "piezas": [
+        "P-081"
+      ]
+    }
+  ],
+  "procedencia": {
+    "fuente": "catalogo"
+  },
+  "estado": "propuesta"
+}

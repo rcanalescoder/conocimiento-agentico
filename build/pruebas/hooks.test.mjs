@@ -98,11 +98,29 @@ for (const [idioma, n] of Object.entries(N)) {
     const pide = (f) => lanza(n, 'H-09', n.afecta, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, f) } });
     const r = pide('src/juego/bolas.js'), t = JSON.parse(r.stdout).hookSpecificOutput;
     assert.equal(r.status, 0); assert.equal(t.hookEventName, 'PreToolUse'); assert.equal(t.permissionDecision, undefined);
-    for (const x of ['specs/juego/FR-018.md: Como mucho, 200 bolas.', 'adr/003-tope.md: El tope se aplica', 'contracts/estructura.json']) assert.ok(t.additionalContext.includes(x), x);
+    for (const x of ['specs/juego/FR-018.md', ': Como mucho, 200 bolas.', 'adr/003-tope.md: El tope se aplica', 'contracts/estructura.json']) assert.ok(t.additionalContext.includes(x), x);
     assert.ok(!t.additionalContext.includes('030-otra'));
     assert.match(JSON.parse(pide('src/juego/nuevo.js').stdout).hookSpecificOutput.additionalContext, /estructura\.json/);
     for (const f of ['src/pantalla/b.js', 'specs/juego/FR-018.md', 'cases/COM-001.json']) assert.equal(pide(f).stdout, '', f);
     for (const malo of ['', 'no es json', { tool_input: {} }]) assert.equal(lanza(n, 'H-09', n.afecta, d, malo).status, 0);
+  });
+
+  test(`${idioma}: H-09 dice si el requisito tiene prueba aprobada, enseña de una decisión qué se decidió y cómo se comprueba, y relaciona un fichero citado sin carpeta`, () => {
+    const largo = 'Estado: aceptada. ' + 'Se habló mucho antes de decidir. '.repeat(12);
+    const d = proyecto(n, { 'src/juego/bolas.js': '', 'src/juego/partida.js': '',
+      'specs/juego/FR-018.md': '---\nid: FR-018\nimplemented_by: src/juego/bolas.js\n---\nComo mucho, 200 bolas.\n',
+      'specs/juego/FR-019.md': '---\nid: FR-019\ndecided_by: ADR-003\n---\nCódigo en `partida.js`. La partida termina sin vidas.\n',
+      'specs/juego/FR-180.md': '---\nid: FR-180\n---\nOtra cosa, en otro.partida.js y en src/otra/partida.js.\n',
+      'adr/003-sin-reloj.md': `# ADR-003\n\n${largo}\n\n## Decisión\n\nEl juego no usa reloj.\n\n## Cómo se comprueba\n\n### En local\n\nCon una regla de ESLint.\n\n## Descartado\n\nNada.\n`,
+      'adr/004-sin-vigilante.md': '# ADR-004\n\n## Decision\n\nTodo pasa por src/juego/bolas.js.\n',
+      [n.dientes + '.yaml']: '- requisito: FR-018\n  espera: 200\n- requisito: FR-0190 # FR-019 todavía no\n', 'specs/carpeta.md/x.txt': '' });
+    const pide = (f) => JSON.parse(lanza(n, 'H-09', n.afecta, d, { tool_input: { file_path: path.join(d, f) } }).stdout).hookSpecificOutput.additionalContext;
+    const bolas = pide('src/juego/bolas.js'), partida = pide('src/juego/partida.js');
+    assert.match(bolas, /FR-018\.md \((sale en tests\/dientes\.yaml: tiene prueba aprobada|listed in tests\/teeth\.yaml: it has an approved test)\): Como mucho/);
+    assert.match(bolas, /004-sin-vigilante\.md: Todo pasa por src\/juego\/bolas\.js\. (No tiene un apartado «Cómo se comprueba»|It has no \"How it is checked\" section)\./);
+    assert.match(partida, /FR-019\.md \((no sale en tests\/dientes\.yaml: sin prueba aprobada|not listed in tests\/teeth\.yaml: no approved test)\) \((lo cita solo por el nombre|names it only by its name)/);
+    assert.match(partida, /003-sin-reloj\.md: El juego no usa reloj\. (Cómo se comprueba|How it is checked): En local: Con una regla de ESLint\./);
+    assert.ok(!partida.includes('Se habló mucho') && !partida.includes('FR-180') && !partida.includes('Descartado'));
   });
 
   test(`${idioma}: H-03 pasa las pruebas al editar código y cuenta el fallo`, () => {

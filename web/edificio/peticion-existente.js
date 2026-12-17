@@ -24,11 +24,11 @@ window.PETICION_EXISTENTE = [
     es: ['Con el inventario delante, pregúntame lo que tú no puedas saber: qué quiero cambiar primero, qué usa más la gente, qué no se puede romper, qué fallos conocemos y quién sabe por qué se hizo así cada cosa. Hazme todas las preguntas juntas. ',
       ['Pregúntame por lo que tiene que hacer la aplicación, con ejemplos; las decisiones técnicas propónmelas tú, dime por qué y apúntalas.'],
       ' Cuando te conteste, deja el proyecto preparado como te cuento aquí y sigue con la primera parte. No cambies lo que hace la aplicación hasta que yo haya aprobado los requisitos de esa parte. ',
-      ['Si tienes conectado el catálogo de hardMent, busca en él la pieza de cada paso antes de escribir una tuya y dime cuál has usado.']],
+      'Si tienes el catálogo de hardMent, conectado o descargado, pídele la petición para una aplicación que ya existe: te dice qué pieza corresponde a cada paso. Usa esas piezas antes de escribir las tuyas y cambia en sus programas solo las líneas que ellos mismos dicen que se adaptan. Si alguna no encaja en este proyecto o el catálogo la da como propuesta sin revisar, dímelo antes de usarla. Al terminar, dime cuáles has usado y cuáles has adaptado.'],
     en: ['With the inventory in front of us, ask me what you cannot know yourself: what I want to change first, what people use most, what must not break, which failures we know about and who knows why each thing was done that way. Ask me all the questions at once. ',
       ['Ask me what the application has to do, using examples; suggest the technical decisions yourself, tell me why and write them down.'],
       ' Once I have answered, leave the project prepared as I describe here and go on to the first part. Do not change what the application does until I have approved the rules for that part. ',
-      ['If you have the hardMent catalogue connected, look in it for the piece for each step before writing one of your own, and tell me which one you have used.']],
+      'If you have the hardMent catalogue, connected or downloaded, ask it for the prompt for an application that already exists: it tells you which piece goes with each step. Use those pieces before writing your own, and change in their programs only the lines they themselves say are to be adapted. If one does not fit this project, or the catalogue lists it as a proposal that has not been reviewed, tell me before using it. When you finish, tell me which ones you have used and which you have adapted.'],
     nota: 'Hay cosas que solo sabe quien usa la aplicación, quien atiende las incidencias o quien la programó. Si no sabes contestar a alguna pregunta, dile al agente a quién hay que preguntar y que la deje apuntada.',
     notaEn: 'Some things are only known by the people who use the application, those who deal with its incidents or those who programmed it. If you cannot answer a question, tell the agent who should be asked and have it keep the question on record.'
   },
@@ -131,5 +131,12 @@ window.PETICION_EXISTENTE = [
     comun: 15,
     es: [' Enséñame también el mapa de partes y compara lo que la aplicación hacía antes de la preparación con lo que hace ahora, en todo lo que hayas podido comprobar. Dime qué has comparado, qué ha salido y qué queda sin comparar.'],
     en: [' Show me the map of parts too, and compare what the application did before the preparation with what it does now, in everything you have been able to check. Tell me what you have compared, what the results were and what remains uncompared.']
+  },
+  {
+    titulo: 'Qué piezas usa el proyecto', tituloEn: 'Which pieces the project uses',
+    es: ['Apunta en conocimiento-agentico.json, en la raíz del proyecto, una lista, piezas, con las piezas del catálogo de hardMent que uses. De cada una, su identificador (id), su versión, su huella si el catálogo te la da, la ruta donde la has dejado y si la has adaptado. La primera es esta petición, que no tiene ruta: P-143, versión 1.0.'],
+    en: ['Note in conocimiento-agentico.json, in the project root, a list, piezas, with the hardMent catalogue pieces you use. For each one, its identifier (id), its version, its fingerprint if the catalogue gives it to you, the path where you have left it and whether you have adapted it. The first is this prompt, which has no path: P-143, version 1.0.'],
+    nota: 'El proyecto deja escrito con qué petición arrancó y qué piezas del catálogo usa, con su versión. Así, cuando el catálogo cambie, se sabe qué te afecta, y cualquiera puede comprobar si un programa es el del catálogo o uno escrito aquí.',
+    notaEn: 'The project keeps a written note of which prompt it started with and which catalogue pieces it uses, with their versions. That way, when the catalogue changes, you know what affects you, and anyone can check whether a program is the one from the catalogue or one written here.'
   }
 ];

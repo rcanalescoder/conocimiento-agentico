@@ -38,6 +38,10 @@ const existe = (ruta) => fs.existsSync(ruta);
 const subcarpetas = (dir) => (existe(dir) ? fs.readdirSync(dir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort() : []);
 const ficherosJson = (dir) => (existe(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.json')).sort() : []);
 const comparar = (a, b) => (a < b ? -1 : a > b ? 1 : 0);
+// Las peticiones con las que se arranca un proyecto: la primera del libro («arranque») y las dos que la amplían.
+// Cubren muchas capacidades a la vez y por eso no cuentan como pieza de ninguna ni en las cifras.
+const PAPELES_DE_ARRANQUE = new Set(['arranque', 'inicial', 'inicial-existente']);
+export const deArranque = (p) => PAPELES_DE_ARRANQUE.has(p.papel);
 
 // ---------- Validación mínima contra JSON Schema ----------
 // Soporta: type (uno o varios), required, properties, items, enum, pattern, minLength, minItems, oneOf y $ref local a #/$defs/….
@@ -232,7 +236,7 @@ export function validar(general, equipo, esquemas) {
     const f = p.ficha;
     const confirmadas = Array.isArray(f.capacidades) ? f.capacidades : [];
     const propuestas = Array.isArray(f.capacidadesPropuestas) ? f.capacidadesPropuestas : [];
-    if (confirmadas.length + propuestas.length === 0) errores.push(`[sin-capacidad] pieza ${f.id}: no está enlazada con ninguna capacidad`);
+    if (confirmadas.length + propuestas.length === 0 && !deArranque(f)) errores.push(`[sin-capacidad] pieza ${f.id}: no está enlazada con ninguna capacidad`);
     for (const id of [...confirmadas, ...propuestas]) {
       if (!capacidades.has(id)) errores.push(`[sin-capacidad] pieza ${f.id}: apunta a la capacidad inexistente ${id}`);
     }
@@ -254,6 +258,8 @@ export function validar(general, equipo, esquemas) {
       if (!dentro || canonico(dentro) !== canonico(f.hook)) errores.push(`[hook] pieza ${f.id}: la configuración no coincide con la de su ficha`);
       if (p.programa && f.hook.programa.huella !== huellaDe(p.programa)) errores.push(`[hook] pieza ${f.id}: la huella del programa no es la de ${f.hook.programa.fichero}`);
     }
+    // Los pasos de una petición inicial nombran piezas que existen
+    for (const paso of f.pasos || []) for (const id of paso.piezas || []) if (!piezas.has(id)) errores.push(`[pasos] pieza ${f.id}: el paso «${paso.titulo && paso.titulo.es}» nombra ${id}, que no existe`);
     // La petición de arranque es el texto de sus frases unidas por un espacio
     if (f.papel === 'arranque' && f.arranque && p.datos && p.datos.toString('utf8') !== f.arranque.frases.join(' ')) {
       errores.push(`[huella] pieza ${f.id}: el contenido no es la unión de sus frases`);
@@ -323,7 +329,7 @@ export function validar(general, equipo, esquemas) {
   const todasCapacidades = capas.flatMap((c) => c.capacidades.map((x) => x.ficha));
   const todasPiezas = capas.flatMap((c) => c.piezas.map((x) => x.ficha));
   const conEnlace = new Set();
-  for (const p of todasPiezas) if (p.papel !== 'arranque') for (const id of [...(p.capacidades || []), ...(p.capacidadesPropuestas || [])]) conEnlace.add(id);
+  for (const p of todasPiezas) if (!deArranque(p)) for (const id of [...(p.capacidades || []), ...(p.capacidadesPropuestas || [])]) conEnlace.add(id);
   const huecos = todasCapacidades.filter((c) => !conEnlace.has(c.id));
   if (huecos.length) avisos.push(`[hueco] ${huecos.length} capacidades sin ninguna pieza (huecos del catálogo)`);
   const pend = (n, texto) => { if (n) avisos.push(`[pendiente] ${n} ${texto}`); };
@@ -498,6 +504,8 @@ export function componer(general, equipo, { id, generado }) {
       desde: f.desde ?? null,
       // El reconocimiento solo va en las piezas que lo llevan: en las demás el índice no cambia ni un byte.
       ...(Array.isArray(f.reconocimiento) && f.reconocimiento.length ? { reconocimiento: f.reconocimiento } : {}),
+      // Qué pieza corresponde a cada paso: solo en las peticiones iniciales.
+      ...(Array.isArray(f.pasos) && f.pasos.length ? { pasos: f.pasos } : {}),
       // Solo los ADR llevan ámbito y decisión: en las demás piezas el índice no cambia ni un byte.
       ...(f.tipo === 'adr' ? { ambito: f.ambito, decision: f.decision } : {})
     };
@@ -506,7 +514,7 @@ export function componer(general, equipo, { id, generado }) {
   // Capacidades: las piezas que las enlazan se calculan desde las piezas (la petición de arranque no cuenta como pieza de la capacidad)
   const enlaces = new Map(capsF.map((c) => [c.ficha.id, { piezas: [], propuestas: [] }]));
   for (const p of piezas) {
-    if (p.papel === 'arranque') continue;
+    if (deArranque(p)) continue;
     for (const c of p.capacidades) enlaces.get(c).piezas.push(p.id);
     for (const c of p.capacidadesPropuestas) if (!p.capacidades.includes(c)) enlaces.get(c).propuestas.push(p.id);
   }
@@ -540,7 +548,7 @@ export function componer(general, equipo, { id, generado }) {
 
   const conPieza = capacidades.filter((c) => c.piezas.length).length;
   const conPiezaPropuesta = capacidades.filter((c) => !c.piezas.length && c.piezasPropuestas.length).length;
-  const reales = piezas.filter((p) => p.papel !== 'arranque');
+  const reales = piezas.filter((p) => !deArranque(p));
   const cifras = {
     dimensiones: dimensiones.length,
     capacidades: capacidades.length,
@@ -740,6 +748,13 @@ instalar, activar o aplicar cualquier pieza:
 - Cada pieza tiene en \`catalogo.json\` su \`fichero\` (la ruta dentro de este paquete), su \`version\`, su \`huella\` y su procedencia.
   Una pieza con \`origen: "equipo"\` es del equipo; si lleva \`adapta\`, es la versión del equipo de una pieza del libro y, en este
   equipo, vale ella.
+
+## Para empezar un proyecto
+
+Si te piden arrancar un proyecto, la petición inicial es \`starter/P-142/peticion.md\` y, para una aplicación que ya existe,
+\`starter/P-143/peticion.md\`. Son las mismas que enseña la página del catálogo. En \`catalogo.json\`, cada una lleva en \`pasos\`
+qué piezas corresponden a cada párrafo: úsalas antes de escribir las tuyas. \`starter/P-000/peticion.md\` es la primera petición
+del libro, tal como se publicó; las otras dos la amplían.
 
 ## Antes de usar nada
 

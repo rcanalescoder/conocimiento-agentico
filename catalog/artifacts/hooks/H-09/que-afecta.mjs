@@ -7,10 +7,14 @@ import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 
 // Dónde está cada cosa. Adáptalo a tu proyecto.
 const ACUERDOS = ['specs', 'adr', 'contracts'];
+// La lista de pruebas aprobadas, con el requisito que vigila cada una.
+const APROBADAS = 'tests/dientes.yaml';
 // Sobre esto no se informa de nada: no es código.
 const NO_ES_CODIGO = /^(specs|cases|adr|contracts|changes|intentions|docs|desechables|\.claude|\.git)\//i;
 const MAXIMO = 12;
 
+// Un documento que no se puede leer (una carpeta con nombre de fichero, por ejemplo) no impide mirar los demás.
+const leer = (ruta) => { try { return readFileSync(ruta, 'utf8'); } catch { return ''; } };
 // La ruta de verdad, aunque el fichero no exista todavía o se llegue a él por un enlace.
 function rutaReal(ruta) {
   if (existsSync(ruta)) return realpathSync(ruta);
@@ -32,6 +36,26 @@ const nombra = (texto, fichero) => rutas(texto).some((r) => {
   const patron = limpia.split('**').map((x) => x.split('*').map((y) => y.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('[^/]*')).join('.*');
   return new RegExp(`^${patron}$`).test(fichero);
 });
+// Un fichero citado solo por su nombre, sin carpeta: «Código en partida.js».
+const sueltos = (texto) => texto.match(/(?<![\w@./-])[\w@-]+(?:\.[\w-]+)*\.[a-z]{1,5}(?![\w/-])/gi) || [];
+const loCitaSinCarpeta = (texto, fichero) => sueltos(texto).includes(basename(fichero));
+// Lo que hay bajo un título del documento, hasta el título siguiente.
+function apartado(texto, titulo) {
+  const lineas = texto.split(/\r?\n/);
+  const i = lineas.findIndex((l) => /^#{2,4}\s/.test(l) && titulo.test(l.replace(/^#+\s*/, '')));
+  if (i < 0) return '';
+  // Termina en el siguiente título del mismo nivel o de uno superior: sus subapartados cuentan.
+  const nivel = lineas[i].match(/^#+/)[0].length;
+  const fin = lineas.findIndex((l, j) => j > i && new RegExp(`^#{1,${nivel}}\\s`).test(l));
+  return lineas.slice(i + 1, fin < 0 ? undefined : fin).map((l) => l.replace(/^#+\s*(.*\S)\s*$/, '$1:')).join(' ').replace(/\s+/g, ' ').trim().slice(0, 300);
+}
+// De una decisión interesan qué se decidió y con qué se vigila, que no suelen estar al principio del fichero.
+function deDecision(texto) {
+  const decision = apartado(texto, /^(la )?decisi[oó]n\b|^(the )?decision\b/i);
+  const vigila = apartado(texto, /^c[oó]mo se (comprueba|vigila)|^comprobaci[oó]n|^how it is checked/i);
+  if (!decision && !vigila) return resumen(texto);
+  return [decision, vigila ? `Cómo se comprueba: ${vigila}` : 'No tiene un apartado «Cómo se comprueba».'].filter(Boolean).join(' ');
+}
 // Lo que dice el documento, sin la cabecera ni los títulos, en unas líneas.
 const resumen = (texto) => texto.replace(/^---\r?\n[\s\S]*?\r?\n---/, '').replace(/^#.*$/gm, '').replace(/\s+/g, ' ').trim().slice(0, 300);
 
@@ -46,14 +70,29 @@ try {
 
   const documentos = ACUERDOS.filter((c) => existsSync(join(raiz, c))).flatMap((c) =>
     readdirSync(join(raiz, c), { recursive: true }).map((f) => `${c}/${String(f).split(sep).join('/')}`)
-      .filter((f) => /\.(md|json|ya?ml)$/i.test(f)).map((f) => ({ f, texto: readFileSync(join(raiz, f), 'utf8') })));
+      .filter((f) => /\.(md|json|ya?ml)$/i.test(f)).map((f) => ({ f, texto: leer(join(raiz, f)) })));
   const hallados = new Set(documentos.filter((d) => nombra(d.texto, fichero)));
+  // Los que lo citan solo por el nombre se enseñan con esa advertencia: puede haber otro fichero que se llame igual.
+  const porNombre = new Set(documentos.filter((d) => !hallados.has(d) && loCitaSinCarpeta(d.texto, fichero)));
+  for (const d of porNombre) hallados.add(d);
   // Las decisiones que cita cada requisito hallado: decided_by: ADR-003 → adr/003-….md
   for (const d of [...hallados]) for (const [, n] of d.texto.matchAll(/\bADR-(\d+)\b/g))
     for (const a of documentos) if (a.f.startsWith('adr/') && new RegExp(`^(adr-)?0*${Number(n)}\\b`, 'i').test(basename(a.f))) hallados.add(a);
 
+  // De un requisito se dice si tiene prueba aprobada, antes del resumen, para que no dependa de dónde se corte.
+  // Solo se sabe si el requisito sale en esa lista, sin contar los comentarios. Si la lista no existe, no se dice nada.
+  const aprobadas = existsSync(join(raiz, APROBADAS)) ? leer(join(raiz, APROBADAS)).replace(/(^|\s)#.*$/gm, '') : null;
+  const prueba = (d) => {
+    if (aprobadas === null || !/^specs\/.*\.md$/i.test(d.f)) return '';
+    const id = (d.texto.match(/^id:\s*["']?([\w.-]+)/m) || [])[1] || basename(d.f, '.md');
+    const esta = new RegExp(`(^|[^\\w-])${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\w-]|$)`, 'm').test(aprobadas);
+    return esta ? ` (sale en ${APROBADAS}: tiene prueba aprobada)` : ` (no sale en ${APROBADAS}: sin prueba aprobada)`;
+  };
+  const linea = (d) => `- ${d.f}${prueba(d)}${porNombre.has(d) ? ' (lo cita solo por el nombre, sin carpeta: comprueba que es este fichero)' : ''}` +
+    (d.f.endsWith('.md') ? ': ' + (d.f.startsWith('adr/') ? deDecision(d.texto) : resumen(d.texto)) : '');
+
   if (hallados.size) {
-    const lista = [...hallados].slice(0, MAXIMO).map((d) => `- ${d.f}${d.f.endsWith('.md') ? ': ' + resumen(d.texto) : ''}`);
+    const lista = [...hallados].slice(0, MAXIMO).map(linea);
     if (hallados.size > MAXIMO) lista.push(`- y ${hallados.size - MAXIMO} más.`);
     console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse',
       additionalContext: `Antes de cambiar ${fichero}, ten en cuenta lo que ya está acordado sobre él:\n${lista.join('\n')}\nSi el cambio no encaja con algo de esto, dilo antes de seguir.` } }));

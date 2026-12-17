@@ -7,10 +7,14 @@ import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 
 // Where each thing is. Adapt it to your project.
 const AGREEMENTS = ['specs', 'adr', 'contracts'];
+// The list of approved tests, with the requirement each one watches over.
+const APPROVED = 'tests/teeth.yaml';
 // Nothing is reported about these: they are not code.
 const NOT_CODE = /^(specs|cases|adr|contracts|changes|intentions|docs|throwaway|\.claude|\.git)\//i;
 const MAXIMUM = 12;
 
+// A document that cannot be read (a folder named like a file, for example) does not stop the others being looked at.
+const read = (path) => { try { return readFileSync(path, 'utf8'); } catch { return ''; } };
 // The real path, even if the file does not exist yet or is reached through a link.
 function realPath(path) {
   if (existsSync(path)) return realpathSync(path);
@@ -32,6 +36,26 @@ const names = (text, file) => paths(text).some((r) => {
   const pattern = clean.split('**').map((x) => x.split('*').map((y) => y.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('[^/]*')).join('.*');
   return new RegExp(`^${pattern}$`).test(file);
 });
+// A file named only by its name, without a folder: "Code in game.js".
+const bare = (text) => text.match(/(?<![\w@./-])[\w@-]+(?:\.[\w-]+)*\.[a-z]{1,5}(?![\w/-])/gi) || [];
+const namesWithoutFolder = (text, file) => bare(text).includes(basename(file));
+// What comes under a heading of the document, up to the next heading.
+function section(text, heading) {
+  const lines = text.split(/\r?\n/);
+  const i = lines.findIndex((l) => /^#{2,4}\s/.test(l) && heading.test(l.replace(/^#+\s*/, '')));
+  if (i < 0) return '';
+  // It ends at the next heading of the same level or a higher one: its subsections count.
+  const level = lines[i].match(/^#+/)[0].length;
+  const end = lines.findIndex((l, j) => j > i && new RegExp(`^#{1,${level}}\\s`).test(l));
+  return lines.slice(i + 1, end < 0 ? undefined : end).map((l) => l.replace(/^#+\s*(.*\S)\s*$/, '$1:')).join(' ').replace(/\s+/g, ' ').trim().slice(0, 300);
+}
+// What matters in a decision is what was decided and what watches over it, which are rarely at the top of the file.
+function ofDecision(text) {
+  const decision = section(text, /^(la )?decisi[oó]n\b|^(the )?decision\b/i);
+  const watched = section(text, /^c[oó]mo se (comprueba|vigila)|^comprobaci[oó]n|^how it is checked/i);
+  if (!decision && !watched) return summary(text);
+  return [decision, watched ? `How it is checked: ${watched}` : 'It has no "How it is checked" section.'].filter(Boolean).join(' ');
+}
 // What the document says, without the header or the headings, in a few lines.
 const summary = (text) => text.replace(/^---\r?\n[\s\S]*?\r?\n---/, '').replace(/^#.*$/gm, '').replace(/\s+/g, ' ').trim().slice(0, 300);
 
@@ -46,14 +70,29 @@ try {
 
   const documents = AGREEMENTS.filter((c) => existsSync(join(root, c))).flatMap((c) =>
     readdirSync(join(root, c), { recursive: true }).map((f) => `${c}/${String(f).split(sep).join('/')}`)
-      .filter((f) => /\.(md|json|ya?ml)$/i.test(f)).map((f) => ({ f, text: readFileSync(join(root, f), 'utf8') })));
+      .filter((f) => /\.(md|json|ya?ml)$/i.test(f)).map((f) => ({ f, text: read(join(root, f)) })));
   const found = new Set(documents.filter((d) => names(d.text, file)));
+  // Those that name it only by its name are shown with that warning: there may be another file with the same name.
+  const byName = new Set(documents.filter((d) => !found.has(d) && namesWithoutFolder(d.text, file)));
+  for (const d of byName) found.add(d);
   // The decisions each requirement found refers to: decided_by: ADR-003 → adr/003-….md
   for (const d of [...found]) for (const [, n] of d.text.matchAll(/\bADR-(\d+)\b/g))
     for (const a of documents) if (a.f.startsWith('adr/') && new RegExp(`^(adr-)?0*${Number(n)}\\b`, 'i').test(basename(a.f))) found.add(a);
 
+  // A requirement is said to have an approved test or not, before the summary, so that it does not depend on where it is cut.
+  // All that is known is whether the requirement appears in that list, comments aside. If the list does not exist, nothing is said.
+  const approved = existsSync(join(root, APPROVED)) ? read(join(root, APPROVED)).replace(/(^|\s)#.*$/gm, '') : null;
+  const test = (d) => {
+    if (approved === null || !/^specs\/.*\.md$/i.test(d.f)) return '';
+    const id = (d.text.match(/^id:\s*["']?([\w.-]+)/m) || [])[1] || basename(d.f, '.md');
+    const listed = new RegExp(`(^|[^\\w-])${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\w-]|$)`, 'm').test(approved);
+    return listed ? ` (listed in ${APPROVED}: it has an approved test)` : ` (not listed in ${APPROVED}: no approved test)`;
+  };
+  const line = (d) => `- ${d.f}${test(d)}${byName.has(d) ? ' (names it only by its name, without a folder: check that it is this file)' : ''}` +
+    (d.f.endsWith('.md') ? ': ' + (d.f.startsWith('adr/') ? ofDecision(d.text) : summary(d.text)) : '');
+
   if (found.size) {
-    const list = [...found].slice(0, MAXIMUM).map((d) => `- ${d.f}${d.f.endsWith('.md') ? ': ' + summary(d.text) : ''}`);
+    const list = [...found].slice(0, MAXIMUM).map(line);
     if (found.size > MAXIMUM) list.push(`- and ${found.size - MAXIMUM} more.`);
     console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse',
       additionalContext: `Before changing ${file}, take into account what has already been agreed about it:\n${list.join('\n')}\nIf the change does not fit with any of this, say so before going on.` } }));

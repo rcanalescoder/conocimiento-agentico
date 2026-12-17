@@ -204,7 +204,9 @@
           { peso: 8, conj: conjunto(p.id + ' ' + (p.alias || []).join(' ')) },
           { peso: 5, conj: conjunto(texto(p.descripcion)) },
           { peso: 3, conj: conjunto((p.grupo || '') + ' ' + nombresCaps) },
-          { peso: 1, frecuencia: true, conj: conjunto(p.contenido || '') }
+          // Las dos peticiones iniciales hablan de casi todo: se encuentran por su título y su descripción, no por su texto,
+          // para que no se pongan por delante de la pieza de cada tema.
+          { peso: 1, frecuencia: true, conj: conjunto(p.papel === 'inicial' || p.papel === 'inicial-existente' ? '' : p.contenido || '') }
         ];
         // Un ADR se encuentra también por lo que es: «ADR», «decisión», «norma», y de quién es («empresa» o «proyecto»).
         if (p.tipo === 'adr') campos.push({ peso: 3, conj: conjunto(textoAdr(p)) });

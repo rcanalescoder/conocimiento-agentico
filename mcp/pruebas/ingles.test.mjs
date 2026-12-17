@@ -115,7 +115,7 @@ test('--idioma en con un catalogo-en.json de otro formato: se ignora y se sigue 
 test('--idioma en: las instrucciones y la descripción de search lo dicen; --help y --version', async () => {
   const hijo = (args) => spawnSync(process.execPath, [SERVIDOR, '--acepto-aviso=1', ...args], { encoding: 'utf8' });
   assert.match(hijo(['--help']).stdout, /--idioma en\|es/);
-  assert.match(hijo(["--version"]).stdout, /0\.8\.0/);
+  assert.match(hijo(["--version"]).stdout, /0\.8\.1/);
   const r = spawnSync(process.execPath, [SERVIDOR, '--acepto-aviso=1', '--catalogo', carpeta(true), '--idioma', 'en'], {
     input: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'initialize', params: {} }) + '\n' + JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/list' }) + '\n', encoding: 'utf8' });
   const [i, l] = r.stdout.trim().split('\n').map((x) => JSON.parse(x));

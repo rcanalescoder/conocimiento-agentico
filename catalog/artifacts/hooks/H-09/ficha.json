@@ -8,20 +8,23 @@
     "en": "Show what applies to a file"
   },
   "descripcion": {
-    "es": "Cuando el agente abre un fichero de código, o crea uno, le enseña los requisitos, las decisiones y los contratos que lo nombran, para que sepa qué tiene que respetar. Solo informa: no bloquea nada. Busca en specs/, adr/ y contracts/, así que depende de que esas fichas digan qué ficheros las cumplen.",
-    "en": "When the agent opens a code file, or creates one, shows it the requirements, decisions and contracts that name it, so that it knows what it has to respect. It only informs: it does not block anything. It looks in specs/, adr/ and contracts/, so it depends on those entries saying which files fulfil them."
+    "es": "Cuando el agente abre un fichero de código, o crea uno, le enseña los requisitos, las decisiones y los contratos que lo nombran, para que sepa qué tiene que respetar. De cada requisito dice si tiene prueba aprobada, y de cada decisión, qué se decidió y con qué se comprueba. Solo informa: no bloquea nada. Busca en specs/, adr/ y contracts/, así que depende de que esas fichas digan qué ficheros las cumplen.",
+    "en": "When the agent opens a code file, or creates one, shows it the requirements, decisions and contracts that name it, so that it knows what it has to respect. For each requirement it says whether it has an approved test, and for each decision, what was decided and what checks it. It only informs: it does not block anything. It looks in specs/, adr/ and contracts/, so it depends on those entries saying which files fulfil them."
   },
-  "version": "1.0",
-  "huella": "sha256:dd920aa39e4dd7257b44c5bcc795314b8524b7e4f7d5e857c7c3f71ce6d42404",
+  "version": "1.1",
+  "huella": "sha256:8775b4ff09e740f39d1b3c74c255bd86ee23df818710c8a0be5824118c0d4076",
   "archivo": "configuracion.json",
-  "versionAnterior": null,
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:dd920aa39e4dd7257b44c5bcc795314b8524b7e4f7d5e857c7c3f71ce6d42404"
+  },
   "hook": {
     "evento": "PreToolUse",
     "matcher": "Read|Write",
     "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/que-afecta.mjs\"",
     "programa": {
       "fichero": "que-afecta.mjs",
-      "huella": "sha256:1b9960e8bad09e24b1757a2f183cd37733473989f85b8ef942af044830119893"
+      "huella": "sha256:f992a2a604388ff463405081420fb3fca41d1c6585ca234366b2509bc0586071"
     }
   },
   "incompleto": false,

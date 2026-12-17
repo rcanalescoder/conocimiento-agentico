@@ -1,0 +1,185 @@
+{
+  "id": "P-143",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": "inicial-existente",
+  "titulo": {
+    "es": "Petición inicial para una aplicación que ya existe",
+    "en": "Starter prompt for an application that already exists"
+  },
+  "descripcion": {
+    "es": "La petición con la que se empieza a trabajar con especificaciones en una aplicación que ya está construida: primero se escribe lo que hace hoy y después se prepara el proyecto como en una nueva.",
+    "en": "The prompt for starting to work from specifications on an application that is already built: first what it does today is written down, and then the project is prepared as for a new one."
+  },
+  "grupo": null,
+  "version": "1.0",
+  "huella": "sha256:630d159ed2988d7e680947fe45b3f967e963b1d9c488f62f2a8323e138bcf4db",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [
+    {
+      "tipo": "amplia",
+      "pieza": "P-000"
+    }
+  ],
+  "pasos": [
+    {
+      "titulo": {
+        "es": "Las palabras y las decisiones",
+        "en": "Words and decisions"
+      },
+      "piezas": [
+        "P-017",
+        "P-021",
+        "P-010"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "Una carpeta para cada cosa",
+        "en": "A folder for each thing"
+      },
+      "piezas": [
+        "P-017"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "Escribir lo que hace hoy",
+        "en": "Write down what it does today"
+      },
+      "piezas": [
+        "P-001",
+        "S-extraer-especificacion"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "Guardar cómo se comporta",
+        "en": "Record how it behaves"
+      },
+      "piezas": [
+        "P-002",
+        "S-caracterizar"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "El orden de cada cambio",
+        "en": "The order of each change"
+      },
+      "piezas": [
+        "P-003",
+        "S-proponer-cambio",
+        "S-escribir-pruebas",
+        "S-cambiar-regla",
+        "S-corregir-fallo",
+        "S-incorporar-cambio"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "Lo aprobado no se toca",
+        "en": "What is approved is not touched"
+      },
+      "piezas": [
+        "P-037",
+        "P-138",
+        "H-02",
+        "H-08",
+        "H-03",
+        "H-09"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "Una orden que dice sí o no",
+        "en": "A command that says yes or no"
+      },
+      "piezas": [
+        "P-043",
+        "P-141",
+        "P-140"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "Quién aprueba cada cosa",
+        "en": "Who approves each thing"
+      },
+      "piezas": [
+        "P-139"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "Pruebas que vigilan de verdad",
+        "en": "Tests that really keep watch"
+      },
+      "piezas": [
+        "P-071",
+        "S-diente"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "Cinco tareas que se repiten",
+        "en": "Five tasks that come up again"
+      },
+      "piezas": [
+        "S-extraer-especificacion",
+        "S-caracterizar",
+        "S-comprobar-dependencias",
+        "S-detectar-vulnerabilidades",
+        "S-documentar"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "La memoria del proyecto",
+        "en": "The project's memory"
+      },
+      "piezas": [
+        "P-019",
+        "H-01"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "Cuánto cuesta",
+        "en": "How much it costs"
+      },
+      "piezas": [
+        "P-084"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "Lo que decides tú",
+        "en": "What you decide"
+      },
+      "piezas": [
+        "P-038"
+      ]
+    },
+    {
+      "titulo": {
+        "es": "La demostración",
+        "en": "The demonstration"
+      },
+      "piezas": [
+        "P-081"
+      ]
+    }
+  ],
+  "procedencia": {
+    "fuente": "catalogo"
+  },
+  "estado": "propuesta"
+}

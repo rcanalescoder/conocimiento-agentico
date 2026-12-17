@@ -1,16 +1,16 @@
 {
   "base": {
     "id": "general",
-    "version": "1.0.9",
-    "huella": "sha256:f33c460dcc91c8f5898920da96728ee5e0b274c0589f4f1429fd3585fdc60cc1"
+    "version": "1.0.10",
+    "huella": "sha256:979f9fffc1e120833a885df801afe96ba555d8c422a43ec9167ab81921f5a370"
   },
   "equipo": {
     "nombre": {
       "es": "Catálogo del equipo",
       "en": "Team catalogue"
     },
-    "version": "0.15.3",
-    "fecha": "2026-12-17",
+    "version": "0.15.4",
+    "fecha": "2026-12-18",
     "aprobadores": [
       "Roberto Canales Mora"
     ]
