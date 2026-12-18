@@ -8,11 +8,11 @@
     "en": "Load the constitution and the handover at start"
   },
   "descripcion": {
-    "es": "Al abrir cada sesión, el agente lee las reglas del proyecto, el relevo de la sesión anterior y el punto de trabajo que anotan H-06 y H-07, sin que nadie tenga que repetírselo. Lo que el proyecto tenga distinto se escribe en .claude/hooks/proyecto.json, sin tocar el programa.",
-    "en": "When each session opens, the agent reads the project rules, the handover from the previous session and the note left by H-06 and H-07, without anyone repeating them. Whatever differs in the project is written in .claude/hooks/project.json, without touching the program."
+    "es": "Al abrir cada sesión, el agente lee las reglas del proyecto, el relevo de la sesión anterior y el punto de trabajo que anotan H-06 y H-07, sin que nadie tenga que repetírselo. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex.",
+    "en": "When each session opens, the agent reads the project rules, the handover from the previous session and the note left by H-06 and H-07, without anyone repeating them. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex."
   },
-  "version": "2.1",
-  "huella": "sha256:73b14189b7a9319ca3018f3b7fb258b9cda4b18d78d5cebd6f940bf7f38ee681",
+  "version": "2.2",
+  "huella": "sha256:bc924dcafa34e40590103d88f5cedbf4b84ddb729d367198e8c7edd3330736fb",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "1.0",
@@ -22,9 +22,15 @@
     "evento": "SessionStart",
     "matcher": "",
     "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/inicio.mjs\"",
+    "codex": {
+      "evento": "SessionStart",
+      "matcher": "",
+      "orden": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/inicio.mjs\"",
+      "timeout": 30
+    },
     "programa": {
       "fichero": "inicio.mjs",
-      "huella": "sha256:750f3ab668d8697aedaf2e34f61ac19612e35064a22458d143dd11eeed8ef7a8"
+      "huella": "sha256:711d3fd180b023b7035a00bdf05139979a3d51be73fc6a5c18fa40ec238a1b3e"
     }
   },
   "incompleto": false,
@@ -35,8 +41,8 @@
     "CAP-0185"
   ],
   "aplicabilidad": {
-    "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
-    "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
+    "es": "Claude Code y Codex, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
+    "en": "Claude Code and Codex, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
   },
   "relaciones": [],
   "procedencia": {

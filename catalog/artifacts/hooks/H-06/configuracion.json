@@ -2,8 +2,14 @@
   "evento": "PreCompact",
   "matcher": "",
   "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/anotar-relevo.mjs\"",
+  "codex": {
+    "evento": "PreCompact",
+    "matcher": "",
+    "orden": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/anotar-relevo.mjs\"",
+    "timeout": 30
+  },
   "programa": {
     "fichero": "anotar-relevo.mjs",
-    "huella": "sha256:d1d47f757a6867688712a6d086441f94879b4e48d0e6e9cbca9d979de31c5a58"
+    "huella": "sha256:04e3a15ba5565d86a8393b2579394c99cf3e7e6cee9f42638210b962798ed9ed"
   }
 }

@@ -8,11 +8,11 @@
     "en": "Warn about pending work"
   },
   "descripcion": {
-    "es": "Cuando el agente da por terminada su respuesta, te avisa si quedan tareas sin marcar. No le impide parar. Lo que el proyecto tenga distinto se escribe en .claude/hooks/proyecto.json, sin tocar el programa.",
-    "en": "When the agent considers its answer finished, tells you if any tasks are still unticked. It does not stop it from finishing. Whatever differs in the project is written in .claude/hooks/project.json, without touching the program."
+    "es": "Cuando el agente da por terminada su respuesta, te avisa si quedan tareas sin marcar. No le impide parar. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex.",
+    "en": "When the agent considers its answer finished, tells you if any tasks are still unticked. It does not stop it from finishing. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex."
   },
-  "version": "2.1",
-  "huella": "sha256:88a5d4abe354b7a4dcf31288649434f1d38d1770574b211e6b11c348e84515be",
+  "version": "2.2",
+  "huella": "sha256:3717795fbe27f902c4e68058e7a989f2371e9b3528d26fd5674a1b2b9eb4cc01",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "1.0",
@@ -22,9 +22,15 @@
     "evento": "Stop",
     "matcher": "",
     "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/pendientes.mjs\"",
+    "codex": {
+      "evento": "Stop",
+      "matcher": "",
+      "orden": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/pendientes.mjs\"",
+      "timeout": 30
+    },
     "programa": {
       "fichero": "pendientes.mjs",
-      "huella": "sha256:1d0bd0f59d6ef53a9f27a9cbd7af01d5d3294c1e29f1668e4661dee3e0e110ab"
+      "huella": "sha256:f192c95affabf33d286b21671d6bdbe4c9e0292b92f0c0ade55f6a41409b5678"
     }
   },
   "incompleto": false,
@@ -33,8 +39,8 @@
     "CAP-0167"
   ],
   "aplicabilidad": {
-    "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
-    "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
+    "es": "Claude Code y Codex, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
+    "en": "Claude Code and Codex, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
   },
   "relaciones": [],
   "procedencia": {

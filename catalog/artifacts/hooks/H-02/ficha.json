@@ -8,11 +8,11 @@
     "en": "Protect what has been ratified"
   },
   "descripcion": {
-    "es": "Antes de editar, te pregunta si el cambio toca especificaciones, casos o pruebas ya ratificados, y bloquea si la lista de pruebas protegidas está rota. Las pruebas nuevas se crean sin preguntar. No ve las órdenes de terminal: para eso está H-08. Avisa pronto; lo que impide integrar es la verja (P-043), porque compara con la rama principal. Lo que el proyecto tenga distinto se escribe en .claude/hooks/proyecto.json, sin tocar el programa.",
-    "en": "Before an edit, asks you if the change touches specifications, cases or tests that are already ratified, and blocks if the list of protected tests is broken. New tests are created without asking. It does not see terminal commands: H-08 does that. It warns early; what stops a change from being merged is the gate (P-043), because it compares with the main branch. Whatever differs in the project is written in .claude/hooks/project.json, without touching the program."
+    "es": "Antes de editar, te pregunta si el cambio toca especificaciones, casos o pruebas ya ratificados, y bloquea si la lista de pruebas protegidas está rota. Las pruebas nuevas se crean sin preguntar. No ve las órdenes de terminal: para eso está H-08. Avisa pronto; lo que impide integrar es la verja (P-043), porque compara con la rama principal. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. En Codex no puede preguntar: bloquea y el cambio lo hace la persona a mano. Solo ve las ediciones con apply_patch; lo que se cambie desde la terminal lo mira H-08.",
+    "en": "Before an edit, asks you if the change touches specifications, cases or tests that are already ratified, and blocks if the list of protected tests is broken. New tests are created without asking. It does not see terminal commands: H-08 does that. It warns early; what stops a change from being merged is the gate (P-043), because it compares with the main branch. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. In Codex it cannot ask: it blocks and the person makes the change by hand. It only sees edits made with apply_patch; whatever is changed from the terminal is checked by H-08."
   },
-  "version": "2.2",
-  "huella": "sha256:5cb440b2783ef1bbe848b478a7256e326e81b1adfe241df4771258afa6f3f058",
+  "version": "2.3",
+  "huella": "sha256:0248d75fe1fac09197236f7855819fa8738477a9aba5082df71191456d88a885",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "2.0",
@@ -23,9 +23,15 @@
     "matcher": "Edit|Write|NotebookEdit",
     "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/proteger-ratificado.mjs\"",
     "siFalla": "block",
+    "codex": {
+      "evento": "PreToolUse",
+      "matcher": "Edit|Write|NotebookEdit",
+      "orden": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/proteger-ratificado.mjs\"",
+      "timeout": 30
+    },
     "programa": {
       "fichero": "proteger-ratificado.mjs",
-      "huella": "sha256:ddddfe80ff3b4bff2fef01f6a3cf044dd73970adf360cb2a6c95d16f6d8a816d"
+      "huella": "sha256:11e8f7571e2916124f3f27801d4accb79fe4568a3f563c03adef0f854269dd32"
     }
   },
   "incompleto": false,
@@ -35,8 +41,8 @@
     "CAP-0087"
   ],
   "aplicabilidad": {
-    "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente. Para que bloquee también cuando el programa no arranca, hace falta Claude Code 2.1.295 o posterior.",
-    "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent. For it to block as well when the program does not start, you need Claude Code 2.1.295 or later."
+    "es": "Claude Code y Codex, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente. En Claude Code, para que bloquee también cuando el programa no arranca, hace falta la versión 2.1.295 o posterior.",
+    "en": "Claude Code and Codex, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent. In Claude Code, for it to block as well when the program does not start, you need version 2.1.295 or later."
   },
   "relaciones": [],
   "procedencia": {

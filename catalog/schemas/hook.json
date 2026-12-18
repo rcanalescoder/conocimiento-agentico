@@ -215,6 +215,32 @@
               "pattern": "^sha256:[0-9a-f]{64}$"
             }
           }
+        },
+        "codex": {
+          "type": "object",
+          "required": [
+            "evento",
+            "matcher",
+            "orden",
+            "timeout"
+          ],
+          "properties": {
+            "evento": {
+              "type": "string",
+              "minLength": 1
+            },
+            "matcher": {
+              "type": "string"
+            },
+            "orden": {
+              "type": "string",
+              "minLength": 1
+            },
+            "timeout": {
+              "type": "integer",
+              "minimum": 1
+            }
+          }
         }
       }
     },

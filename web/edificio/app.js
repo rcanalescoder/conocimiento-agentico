@@ -553,6 +553,12 @@
       const k = p.hook || {};
       return JSON.stringify({ hooks: { [k.evento]: [Object.assign(k.matcher ? { matcher: k.matcher } : {}, { hooks: [Object.assign({ type: 'command', command: k.orden }, k.siFalla ? { onFailure: k.siFalla } : {})] })] } }, null, 2);
     }
+    // La declaración de Codex (.codex/hooks.json): su evento, su matcher, su orden y su plazo.
+    function configuracionHookCodex(p) {
+      const c = (p.hook || {}).codex;
+      if (!c) return null;
+      return JSON.stringify({ hooks: { [c.evento]: [Object.assign(c.matcher ? { matcher: c.matcher } : {}, { hooks: [{ type: 'command', command: c.orden, timeout: c.timeout }] })] } }, null, 2);
+    }
     // El programa que ejecuta el hook: plegado en las listas y abierto en su ficha, con su propio botón de copiar.
     function programaHook(p, abierta) {
       const g = p.programa;
@@ -568,6 +574,7 @@
       const k = p.hook || {};
       const pg = p.procedencia && p.procedencia.pagina;
       const config = configuracionHook(p);
+      const configCodex = configuracionHookCodex(p);
       return h('article', { class: 'pieza pieza--h' + (propuesta(p) ? ' pieza--propuesta' : '') },
         h('header', { class: 'pieza__cab' },
           h('span', { class: 'pieza__tipo' }, T('hook')),
@@ -580,6 +587,7 @@
         p.incompleto ? avisoIncompleto() : null,
         p.programa ? h('p', { class: 'pieza__desc' }, T('hookConfig')) : null,
         h('pre', { class: 'caja-hook' }, config),
+        configCodex ? [h('p', { class: 'pieza__desc' }, T('hookConfigCodex')), h('div', { class: 'pieza__programa' }, botonCopiar(configCodex)), h('pre', { class: 'caja-hook' }, configCodex)] : null,
         programaHook(p, abierta),
         abierta ? [procedencia(p), relaciones(p), cubre(p), glosario('hook')] : null);
     }

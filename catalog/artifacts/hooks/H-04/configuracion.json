@@ -2,8 +2,14 @@
   "evento": "Stop",
   "matcher": "",
   "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/pendientes.mjs\"",
+  "codex": {
+    "evento": "Stop",
+    "matcher": "",
+    "orden": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/pendientes.mjs\"",
+    "timeout": 30
+  },
   "programa": {
     "fichero": "pendientes.mjs",
-    "huella": "sha256:1d0bd0f59d6ef53a9f27a9cbd7af01d5d3294c1e29f1668e4661dee3e0e110ab"
+    "huella": "sha256:f192c95affabf33d286b21671d6bdbe4c9e0292b92f0c0ade55f6a41409b5678"
   }
 }

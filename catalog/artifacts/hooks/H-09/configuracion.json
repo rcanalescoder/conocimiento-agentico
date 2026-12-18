@@ -1,9 +1,15 @@
 {
   "evento": "PreToolUse",
-  "matcher": "Read|Write",
+  "matcher": "Read|Write|Bash",
   "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/que-afecta.mjs\"",
+  "codex": {
+    "evento": "PreToolUse",
+    "matcher": "Read|Write|Bash",
+    "orden": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/que-afecta.mjs\"",
+    "timeout": 30
+  },
   "programa": {
     "fichero": "que-afecta.mjs",
-    "huella": "sha256:f5b27079a17d8ba104c2ebee115b66c43fc6a32daa007984d65366f40d6892a6"
+    "huella": "sha256:e12c268c7a0a202dc88e97b55e63ca62e98903891fe80c305fb83b3c16d379c3"
   }
 }

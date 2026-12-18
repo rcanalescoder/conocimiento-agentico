@@ -1,5 +1,6 @@
 {
   "id": "H-05",
   "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/pending-strict.mjs\"",
-  "programa": "pending-strict.mjs"
+  "programa": "pending-strict.mjs",
+  "ordenCodex": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/pending-strict.mjs\""
 }

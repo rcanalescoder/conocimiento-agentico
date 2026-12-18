@@ -1,9 +1,10 @@
 // .claude/hooks/what-applies.mjs
 // When the agent opens a code file, or creates one, shows it the requirements, decisions and contracts that name it.
 // It acts on reading, not on editing, because the notice arrives with the result of the tool: on editing it would be too late.
+// It works in Claude Code and in Codex: on opening a file, on editing it with a patch (apply_patch) and on naming it in a terminal command (cat, sed…); up to three files per call.
 // It only informs: it never blocks an edit. What stops a merge is the repository check.
 // Reads from .claude/hooks/project.json: agreements, approved, notCode.
-import { existsSync, readdirSync, readFileSync, realpathSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 
 // Default values. Do not change them here: whatever differs in your project goes in .claude/hooks/project.json.
@@ -12,10 +13,10 @@ const AGREEMENTS = ['specs', 'adr', 'contracts'];
 // The list of approved tests, with the requirement each one watches over.
 const APPROVED = 'tests/teeth.yaml';
 // Nothing is reported about these: they are not code.
-const NOT_CODE = /^(specs|cases|adr|contracts|changes|intentions|docs|throwaway|\.claude|\.git)\//i;
+const NOT_CODE = /^(specs|cases|adr|contracts|changes|intentions|docs|throwaway|\.claude|\.codex|\.git)\//i;
 const MAXIMUM = 12;
 
-// Reads .claude/hooks/project.json. Returns the values (the defaults where a key is missing) and any faults it found.
+// Reads project.json from .claude/hooks/ (or .codex/hooks/). Returns the values (the defaults where a key is missing) and any faults it found.
 const isPath = (v) => typeof v === 'string' && v.trim() !== '' && !/^([\\/]|[a-z]:)/i.test(v) && !/^[.\\/]*$/.test(v) && !v.split(/[\\/]/).includes('..');
 const TYPES = {
   paths: [(v) => Array.isArray(v) && v.every(isPath), 'a list of relative paths, without ".."'],
@@ -26,14 +27,20 @@ function readConfiguration(root, expected) {
   const values = {};
   const faults = [];
   let data = {};
-  const path = join(root, '.claude', 'hooks', 'project.json');
-  if (existsSync(path)) {
+  // The file goes in .claude/hooks/ or, if only Codex is used, in .codex/hooks/. If both exist, there is no telling which one rules.
+  const claudePath = join(root, '.claude', 'hooks', 'project.json');
+  const codexPath = join(root, '.codex', 'hooks', 'project.json');
+  const both = existsSync(claudePath) && existsSync(codexPath);
+  const path = existsSync(claudePath) ? claudePath : codexPath;
+  const name = path === codexPath ? '.codex/hooks/project.json' : '.claude/hooks/project.json';
+  if (both) faults.push('Both .claude/hooks/project.json and .codex/hooks/project.json exist: keep only one.');
+  else if (existsSync(path)) {
     try {
       data = JSON.parse(readFileSync(path, 'utf8'));
       if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('must be an object');
     } catch (error) {
       data = {};
-      faults.push(`.claude/hooks/project.json is not valid JSON (${error.message}).`);
+      faults.push(`${name} is not valid JSON (${error.message}).`);
     }
   }
   for (const [key, [type, fallback]] of Object.entries(expected)) {
@@ -41,16 +48,20 @@ function readConfiguration(root, expected) {
     let value = data[parent];
     values[key] = fallback;
     if (child && value !== undefined) {
-      if (!value || typeof value !== 'object' || Array.isArray(value)) { faults.push(`.claude/hooks/project.json: the key "${parent}" must be an object.`); continue; }
+      if (!value || typeof value !== 'object' || Array.isArray(value)) { faults.push(`${name}: the key "${parent}" must be an object.`); continue; }
       value = value[child];
     }
     if (value === undefined) continue;
     if (TYPES[type][0](value)) values[key] = value;
-    else faults.push(`.claude/hooks/project.json: the key "${key}" must be ${TYPES[type][1]}.`);
+    else faults.push(`${name}: the key "${key}" must be ${TYPES[type][1]}.`);
   }
   return { values, faults: [...new Set(faults)] };
 }
 
+// The folder the tool sends in the input, if there is no Claude Code variable.
+let inputCwd = '';
+// How many files are handled at most in one call (a patch or a terminal command can name many).
+const MAXIMUM_FILES = 3;
 // A document that cannot be read (a folder named like a file, for example) does not stop the others being looked at.
 const read = (path) => { try { return readFileSync(path, 'utf8'); } catch { return ''; } };
 // The real path, even if the file does not exist yet or is reached through a link.
@@ -60,9 +71,9 @@ function realPath(path) {
 }
 // The folder of the project the file belongs to. If it is in another copy of the repository (a worktree), it is that one.
 function rootOf(path) {
-  const start = realpathSync(process.env.CLAUDE_PROJECT_DIR || process.cwd());
+  const start = realpathSync(process.env.CLAUDE_PROJECT_DIR || inputCwd || process.cwd());
   for (let d = dirname(path); ; d = dirname(d)) {
-    if (d === start || existsSync(join(d, '.git'))) return d;
+    if ((process.env.CLAUDE_PROJECT_DIR && d === start) || existsSync(join(d, '.git'))) return d;
     if (d === dirname(d)) return start;
   }
 }
@@ -97,16 +108,11 @@ function ofDecision(text) {
 // What the document says, without the header or the headings, in a few lines.
 const summary = (text) => text.replace(/^---\r?\n[\s\S]*?\r?\n---/, '').replace(/^#.*$/gm, '').replace(/\s+/g, ' ').trim().slice(0, 300);
 
-try {
-  const input = JSON.parse(readFileSync(0, 'utf8'));
-  const requested = (input.tool_input || {}).file_path || (input.tool_input || {}).notebook_path;
-  if (typeof requested !== 'string' || !requested.trim()) process.exit(0);
-  const path = realPath(resolve(input.cwd || process.env.CLAUDE_PROJECT_DIR || process.cwd(), requested));
-  const root = rootOf(path);
-  const file = relative(root, path).split(sep).join('/');
+// What the project knows about a file, or '' if there is nothing to say.
+function contextOf(file, root) {
   const { values, faults } = readConfiguration(root, { agreements: ['paths', AGREEMENTS], approved: ['path', APPROVED], notCode: ['regex', NOT_CODE.source] });
   if (faults.length) console.error(`${faults.join(' ')} For whatever fails, the default values are used.`);
-  if (file.startsWith('../') || new RegExp(values.notCode, 'i').test(file)) process.exit(0);
+  if (file.startsWith('../') || new RegExp(values.notCode, 'i').test(file)) return '';
 
   const documents = values.agreements.filter((c) => existsSync(join(root, c))).flatMap((c) =>
     readdirSync(join(root, c), { recursive: true }).map((f) => `${c}/${String(f).split(sep).join('/')}`)
@@ -134,9 +140,39 @@ try {
   if (found.size) {
     const list = [...found].slice(0, MAXIMUM).map(line);
     if (found.size > MAXIMUM) list.push(`- and ${found.size - MAXIMUM} more.`);
-    console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse',
-      additionalContext: `Before changing ${file}, take into account what has already been agreed about it:\n${list.join('\n')}\nIf the change does not fit with any of this, say so before going on.` } }));
+    return `Before changing ${file}, take into account what has already been agreed about it:\n${list.join('\n')}\nIf the change does not fit with any of this, say so before going on.`;
   }
+  return '';
+}
+
+// The files the call touches: file_path (Claude Code), the lines of a patch (apply_patch, in Codex) or, in a terminal command, the words that are files of the project.
+function filesOf(input) {
+  const data = input.tool_input || {};
+  const base = inputCwd || process.env.CLAUDE_PROJECT_DIR || process.cwd();
+  const requested = data.file_path || data.notebook_path;
+  if (typeof requested === 'string' && requested.trim()) return [requested];
+  if (typeof data.command !== 'string') return [];
+  if (input.tool_name !== 'Bash') return [...new Set([...data.command.matchAll(/^[ \t]*\*\*\* (?:Add File|Update File|Move to): (.+?)\s*$/gm)].map((m) => m[1]))];
+  const root = rootOf(join(base, 'x'));
+  return [...new Set(data.command.split(/[\s"'`<>|;&()=,]+/))].filter((p) => {
+    if (!p || p.startsWith('-') || p.includes('*')) return false;
+    try { return statSync(resolve(base, p)).isFile() && relative(root, realPath(resolve(base, p))).split(sep)[0] !== '..'; } catch { return false; }
+  });
+}
+
+try {
+  const input = JSON.parse(readFileSync(0, 'utf8'));
+  if (typeof input.cwd === 'string') inputCwd = input.cwd;
+  const texts = [];
+  for (const requested of filesOf(input)) {
+    if (texts.length >= MAXIMUM_FILES) break;
+    const path = realPath(resolve(inputCwd || process.env.CLAUDE_PROJECT_DIR || process.cwd(), requested));
+    const root = rootOf(path);
+    const file = relative(root, path).split(sep).join('/');
+    const text = contextOf(file, root);
+    if (text) texts.push(text);
+  }
+  if (texts.length) console.log(JSON.stringify({ hookSpecificOutput: { hookEventName: 'PreToolUse', additionalContext: texts.join('\n\n') } }));
 } catch (e) {
   console.error('Could not look for what applies to the file: ' + e.message);
 }

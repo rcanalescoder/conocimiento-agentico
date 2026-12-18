@@ -3,8 +3,14 @@
   "matcher": "Bash",
   "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/vigilar-terminal.mjs\"",
   "siFalla": "block",
+  "codex": {
+    "evento": "PreToolUse",
+    "matcher": "Bash",
+    "orden": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/vigilar-terminal.mjs\"",
+    "timeout": 30
+  },
   "programa": {
     "fichero": "vigilar-terminal.mjs",
-    "huella": "sha256:647928dcd714d2a1efc88aa358e24c615deb2766199baad6317ff2360c6415d3"
+    "huella": "sha256:6e8d79ffae1222bc8ad98bd92deef7fb05639918033262c744da0d754bddc9b4"
   }
 }

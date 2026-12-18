@@ -71,6 +71,7 @@ export function construye(catalogo, { avisa = () => {} } = {}) {
       if (huellas[p.id] && huellas[p.id] !== p.huella) avisa(`el hook ${p.id} ha cambiado desde que se tradujo: su orden se queda en castellano`);
       else {
         x.orden = campos.orden;
+        if (campos.ordenCodex) x.ordenCodex = campos.ordenCodex;
         const programa = campos.programa && lee(path.join(AQUI, 'programas', campos.programa));
         if (programa) x.programa = { fichero: campos.programa, contenido: programa };
         else if (p.programa) avisa(`el hook ${p.id} no tiene su programa en inglés`);

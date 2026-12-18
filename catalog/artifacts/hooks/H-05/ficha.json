@@ -8,11 +8,11 @@
     "en": "Do not finish with pending work"
   },
   "descripcion": {
-    "es": "Variante estricta de H-04: no deja que el agente termine mientras el cambio en curso tenga tareas sin marcar. Hay que decirle qué cambio es al abrir la sesión. Si se le devuelve el trabajo y no cierra ninguna tarea más, lo deja parar y te avisa. Lo que el proyecto tenga distinto se escribe en .claude/hooks/proyecto.json, sin tocar el programa.",
-    "en": "Strict variant of H-04: does not let the agent finish while the current change has unticked tasks. You have to say which change it is when you open the session. If the work is sent back and it does not close any more tasks, it is allowed to stop and you are told. Whatever differs in the project is written in .claude/hooks/project.json, without touching the program."
+    "es": "Variante estricta de H-04: no deja que el agente termine mientras el cambio en curso tenga tareas sin marcar. Hay que decirle qué cambio es al abrir la sesión. Si se le devuelve el trabajo y no cierra ninguna tarea más, lo deja parar y te avisa. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex.",
+    "en": "Strict variant of H-04: does not let the agent finish while the current change has unticked tasks. You have to say which change it is when you open the session. If the work is sent back and it does not close any more tasks, it is allowed to stop and you are told. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex."
   },
-  "version": "2.1",
-  "huella": "sha256:72233bd4aeabe049b0f8fb0de3a31d9d6505ebc8d15018e9304b442f80d0e9e7",
+  "version": "2.2",
+  "huella": "sha256:00e737a25368cca70f3d868c2d3083691b87e42e14e2e46a60a7a3d28bf0e97d",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "1.0",
@@ -22,9 +22,15 @@
     "evento": "Stop",
     "matcher": "",
     "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/pendientes-estricto.mjs\"",
+    "codex": {
+      "evento": "Stop",
+      "matcher": "",
+      "orden": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/pendientes-estricto.mjs\"",
+      "timeout": 30
+    },
     "programa": {
       "fichero": "pendientes-estricto.mjs",
-      "huella": "sha256:0c24058bb4d3e0710c595f84a5b8032da3a41ab74b422b797589fc20e0cd1387"
+      "huella": "sha256:d00488b9d4852bbc8fcf13da500ba53fb550d3f1d6b6671719e92a9cfb949663"
     }
   },
   "incompleto": false,
@@ -34,8 +40,8 @@
     "CAP-0170"
   ],
   "aplicabilidad": {
-    "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
-    "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
+    "es": "Claude Code y Codex, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
+    "en": "Claude Code and Codex, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
   },
   "relaciones": [],
   "procedencia": {

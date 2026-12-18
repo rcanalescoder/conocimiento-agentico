@@ -8,7 +8,7 @@ import { join } from 'node:path';
 // Default values. Do not change them here: whatever differs in your project goes in .claude/hooks/project.json.
 const FILES = ['docs/constitution.md', 'docs/handover.md', 'throwaway/where-we-left-off.md'];
 
-// Reads .claude/hooks/project.json. Returns the values (the defaults where a key is missing) and any faults it found.
+// Reads project.json from .claude/hooks/ (or .codex/hooks/). Returns the values (the defaults where a key is missing) and any faults it found.
 const isPath = (v) => typeof v === 'string' && v.trim() !== '' && !/^([\\/]|[a-z]:)/i.test(v) && !/^[.\\/]*$/.test(v) && !v.split(/[\\/]/).includes('..');
 const TYPES = {
   paths: [(v) => Array.isArray(v) && v.every(isPath), 'a list of relative paths, without ".."']
@@ -17,14 +17,20 @@ function readConfiguration(root, expected) {
   const values = {};
   const faults = [];
   let data = {};
-  const path = join(root, '.claude', 'hooks', 'project.json');
-  if (existsSync(path)) {
+  // The file goes in .claude/hooks/ or, if only Codex is used, in .codex/hooks/. If both exist, there is no telling which one rules.
+  const claudePath = join(root, '.claude', 'hooks', 'project.json');
+  const codexPath = join(root, '.codex', 'hooks', 'project.json');
+  const both = existsSync(claudePath) && existsSync(codexPath);
+  const path = existsSync(claudePath) ? claudePath : codexPath;
+  const name = path === codexPath ? '.codex/hooks/project.json' : '.claude/hooks/project.json';
+  if (both) faults.push('Both .claude/hooks/project.json and .codex/hooks/project.json exist: keep only one.');
+  else if (existsSync(path)) {
     try {
       data = JSON.parse(readFileSync(path, 'utf8'));
       if (!data || typeof data !== 'object' || Array.isArray(data)) throw new Error('must be an object');
     } catch (error) {
       data = {};
-      faults.push(`.claude/hooks/project.json is not valid JSON (${error.message}).`);
+      faults.push(`${name} is not valid JSON (${error.message}).`);
     }
   }
   for (const [key, [type, fallback]] of Object.entries(expected)) {
@@ -32,18 +38,20 @@ function readConfiguration(root, expected) {
     let value = data[parent];
     values[key] = fallback;
     if (child && value !== undefined) {
-      if (!value || typeof value !== 'object' || Array.isArray(value)) { faults.push(`.claude/hooks/project.json: the key "${parent}" must be an object.`); continue; }
+      if (!value || typeof value !== 'object' || Array.isArray(value)) { faults.push(`${name}: the key "${parent}" must be an object.`); continue; }
       value = value[child];
     }
     if (value === undefined) continue;
     if (TYPES[type][0](value)) values[key] = value;
-    else faults.push(`.claude/hooks/project.json: the key "${key}" must be ${TYPES[type][1]}.`);
+    else faults.push(`${name}: the key "${key}" must be ${TYPES[type][1]}.`);
   }
   return { values, faults: [...new Set(faults)] };
 }
 
-// At the start, the project is the folder the session is opened in.
-const root = process.env.CLAUDE_PROJECT_DIR || process.cwd();
+// At the start, the project is the folder the session is opened in: the Claude Code variable or, if it is missing, the folder the tool sends.
+let event = {};
+try { if (!process.stdin.isTTY) event = JSON.parse(readFileSync(0, 'utf8')); } catch { /* no data: the session folder is used */ }
+const root = process.env.CLAUDE_PROJECT_DIR || (typeof event.cwd === 'string' && event.cwd) || process.cwd();
 const { values, faults } = readConfiguration(root, { onStart: ['paths', FILES] });
 if (faults.length) console.error(`${faults.join(' ')} For whatever fails, the default values are used.`);
 for (const file of values.onStart) {

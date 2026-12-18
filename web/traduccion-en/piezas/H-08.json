@@ -1,5 +1,6 @@
 {
   "id": "H-08",
   "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/watch-terminal.mjs\"",
-  "programa": "watch-terminal.mjs"
+  "programa": "watch-terminal.mjs",
+  "ordenCodex": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/watch-terminal.mjs\""
 }

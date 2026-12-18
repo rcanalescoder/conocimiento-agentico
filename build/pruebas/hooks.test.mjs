@@ -310,3 +310,159 @@ for (const [idioma, n] of Object.entries(N)) {
     assert.equal(pide().stdout, '');
   });
 }
+
+// Codex: las mismas piezas con las entradas reales de Codex (herramienta apply_patch con el parche en tool_input.command, herramienta Bash, sin CLAUDE_PROJECT_DIR).
+for (const [idioma, n] of Object.entries(N)) {
+  const k = n.k;
+  const SIN = { CLAUDE_PROJECT_DIR: undefined };
+  const parche = (...lineas) => `*** Begin Patch\n${lineas.join('\n')}\n*** End Patch`;
+  const codex = (d, tool_name, tool_input, hook_event_name = 'PreToolUse') => ({ session_id: '01a28899', turn_id: '01a28899', cwd: d, hook_event_name, model: 'gpt-6.3-astra', permission_mode: 'default', tool_name, tool_input, tool_use_id: 'exec-8614a69c' });
+  const edita = (d, patch, env = SIN) => lanza(n, 'H-02', n.proteger, d, codex(d, 'apply_patch', { command: patch }), env);
+  const ordena = (d, command, env = SIN) => lanza(n, 'H-08', n.terminal, d, codex(d, 'Bash', { command }), env);
+  const config = (d, carpeta, contenido) => {
+    fs.mkdirSync(path.join(d, carpeta, 'hooks'), { recursive: true });
+    fs.writeFileSync(path.join(d, carpeta, 'hooks', n.config), JSON.stringify(contenido));
+  };
+
+  test(`${idioma}: Codex, H-02 lee las rutas del parche: bloquea lo protegido, nombra cuáles y deja pasar lo libre`, () => {
+    const d = proyecto(n);
+    const protegido = edita(d, parche('*** Update File: cases/COM-001.json', '@@', '-{}', '+{"valor":2}'));
+    assert.equal(protegido.decision, 'bloquea'); assert.match(protegido.stderr, /cases\/COM-001\.json/); assert.equal(protegido.stdout, '');
+    assert.equal(edita(d, parche('*** Update File: src/a.js', '@@', '-', '+// x')).decision, 'deja');
+    assert.equal(edita(d, parche('*** Add File: src/nuevo.js', '+x')).decision, 'deja');
+    // Si alguna ruta está protegida, se protege la llamada entera, y el mensaje nombra solo las protegidas.
+    const mezcla = edita(d, parche('*** Update File: src/a.js', '@@', '-', '+x', '*** Delete File: cases/COM-001.json', '*** Update File: specs/COM-001.md', '@@', '-a', '+b'));
+    assert.equal(mezcla.decision, 'bloquea'); assert.match(mezcla.stderr, /cases\/COM-001\.json, specs\/COM-001\.md/); assert.ok(!mezcla.stderr.includes('src/a.js'));
+    // Mover un fichero libre a una carpeta protegida también se protege.
+    assert.equal(edita(d, parche('*** Update File: src/a.js', '*** Move to: cases/a.js', '@@', '-', '+x')).decision, 'bloquea');
+    // Con rutas absolutas y desde otra carpeta de trabajo.
+    assert.equal(edita(d, parche(`*** Update File: ${path.join(d, 'cases/COM-001.json')}`, '@@', '-a', '+b')).decision, 'bloquea');
+  });
+
+  test(`${idioma}: Codex, un parche sin rutas reconocibles: H-02 bloquea, H-03 y H-09 no hacen nada`, () => {
+    const d = proyecto(n);
+    const vacio = parche('@@', '-a', '+b');
+    assert.equal(edita(d, vacio).decision, 'bloquea');
+    assert.equal(lanza(n, 'H-03', n.editar, d, codex(d, 'apply_patch', { command: vacio }, 'PostToolUse'), SIN).status, 0);
+    const r = lanza(n, 'H-09', n.afecta, d, codex(d, 'apply_patch', { command: vacio }), SIN);
+    assert.equal(r.status, 0); assert.equal(r.stdout, '');
+  });
+
+  test(`${idioma}: sin CLAUDE_PROJECT_DIR H-02 y H-08 bloquean con código 2 y el motivo`, () => {
+    const d = proyecto(n);
+    const sin = ordena(d, 'rm cases/COM-001.json');
+    assert.equal(sin.decision, 'bloquea'); assert.equal(sin.stdout, ''); assert.match(sin.stderr, /cases/); assert.match(sin.stderr, idioma === 'es' ? /no puede preguntarte desde un hook/ : /cannot ask you from a hook/);
+    assert.equal(ordena(d, 'ls src').decision, 'deja');
+    assert.equal(ordena(d, 'echo x >> .codex/hooks/' + n.config).decision, 'bloquea');
+    assert.equal(ordena(d, 'sed -i "" s/a/b/ specs/COM-001.md').decision, 'bloquea');
+  });
+
+  test(`${idioma}: la configuración puede estar en .codex/hooks/; si están las dos, H-02 y H-08 bloquean`, () => {
+    const d = proyecto(n);
+    config(d, '.codex', { [k.protegido]: { [k.carpetas]: ['src/'] } });
+    assert.equal(edita(d, parche('*** Update File: src/a.js', '@@', '-', '+x')).decision, 'bloquea');
+    assert.equal(edita(d, parche('*** Update File: cases/COM-001.json', '@@', '-', '+x')).decision, 'deja');
+    assert.equal(ordena(d, 'rm src/a.js').decision, 'bloquea');
+    assert.equal(edita(d, parche('*** Update File: .codex/hooks/' + n.config, '@@', '-', '+x')).decision, 'bloquea');
+    config(d, '.claude', { [k.protegido]: { [k.carpetas]: ['specs/'] } });
+    const dos = edita(d, parche('*** Update File: src/a.js', '@@', '-', '+x'));
+    assert.equal(dos.decision, 'bloquea'); assert.match(dos.stderr, /\.codex\/hooks/);
+    assert.equal(ordena(d, 'ls src').decision, 'bloquea');
+    // Los que no protegen avisan y siguen con los valores por defecto.
+    assert.equal(lanza(n, 'H-09', n.afecta, d, codex(d, 'Bash', { command: 'cat src/a.js' }), SIN).status, 0);
+    assert.match(lanza(n, 'H-01', n.inicio, d, { cwd: d }, SIN).stderr, /\.codex\/hooks/);
+  });
+
+  test(`${idioma}: Codex, H-01 y H-04 a H-07 toman la carpeta del cwd de la entrada`, () => {
+    const d = proyecto(n, { [`changes/tope/${n.tareas}`]: '- [ ] algo\n' });
+    const r = lanza(n, 'H-01', n.inicio, d, { cwd: d, hook_event_name: 'SessionStart', source: 'startup' }, SIN);
+    assert.equal(r.status, 0); assert.match(r.stdout, /Regla uno/);
+    assert.match(lanza(n, 'H-04', n.pend, d, codex(d, undefined, undefined, 'Stop'), SIN).stdout, /1/);
+  });
+
+  test(`${idioma}: Codex, H-03 tras una orden de terminal pasa las pruebas si ha cambiado código`, () => {
+    const git = (d, ...a) => spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { cwd: d, encoding: 'utf8' });
+    const d = proyecto(n, { 'package.json': JSON.stringify({ scripts: { test: 'node -e "console.log(\'fallo visible 77\');process.exit(1)"' } }), '.claude/hooks/x': '' });
+    git(d, 'init', '-q'); git(d, 'add', '-A'); git(d, 'commit', '-q', '-m', 'base');
+    const despues = () => lanza(n, 'H-03', n.editar, d, codex(d, 'Bash', { command: 'sed -i "" s/a/b/ src/a.js' }, 'PostToolUse'), SIN);
+    assert.equal(despues().status, 0); // nada ha cambiado: no hace nada
+    fs.writeFileSync(path.join(d, 'src/a.js'), 'export const a = 2;\n');
+    const mal = despues(); assert.equal(mal.status, 2); assert.match(mal.stderr, /fallo visible 77/); assert.match(mal.stderr, /src\/a\.js/);
+    fs.writeFileSync(path.join(d, 'package.json'), JSON.stringify({ scripts: { test: 'node -e ""' } }));
+    assert.equal(despues().status, 0); // las pruebas pasan y se anota
+    fs.writeFileSync(path.join(d, 'package.json'), JSON.stringify({ scripts: { test: 'node -e "process.exit(1)"' } }));
+    assert.equal(despues().status, 0); // no hay código nuevo desde que pasaron
+    fs.writeFileSync(path.join(d, 'src/b.js'), 'export const b = 1;\n');
+    assert.equal(despues().status, 2); // código nuevo: se vuelve a comprobar
+    // Con Claude Code y la variable, igual; sin Git no hace nada.
+    const sinGit = proyecto(n, { 'package.json': JSON.stringify({ scripts: { test: 'node -e "process.exit(1)"' } }) });
+    assert.equal(lanza(n, 'H-03', n.editar, sinGit, codex(sinGit, 'Bash', { command: 'ls' }, 'PostToolUse'), SIN).status, 0);
+    // Con un parche que toca código, las pruebas se pasan aunque no haya Git.
+    assert.equal(lanza(n, 'H-03', n.editar, sinGit, codex(sinGit, 'apply_patch', { command: parche('*** Update File: src/a.js', '@@', '-', '+x') }, 'PostToolUse'), SIN).status, 2);
+  });
+
+  test(`${idioma}: Codex, H-09 da el contexto al nombrar ficheros en una orden de terminal o en un parche (como mucho tres)`, () => {
+    const d = proyecto(n, { 'src/juego/bolas.js': '', 'src/uno.js': '', 'src/dos.js': '', 'src/tres.js': '', 'specs/juego/FR-018.md': '---\nid: FR-018\n---\nComo mucho, 200 bolas. Código en src/juego/bolas.js, src/uno.js, src/dos.js y src/tres.js.\n' });
+    const pide = (tool_name, tool_input) => lanza(n, 'H-09', n.afecta, d, codex(d, tool_name, tool_input), SIN);
+    const r = pide('Bash', { command: `cat src/juego/bolas.js | head -20` });
+    assert.equal(r.status, 0); assert.match(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, /FR-018\.md/);
+    assert.equal(pide('Bash', { command: 'ls src' }).stdout, '');
+    assert.equal(pide('Bash', { command: 'cat specs/juego/FR-018.md' }).stdout, '');
+    assert.equal(pide('Bash', { command: 'cat src/no-existe.js' }).stdout, '');
+    const tres = JSON.parse(pide('Bash', { command: 'cat src/juego/bolas.js src/uno.js src/dos.js src/tres.js' }).stdout).hookSpecificOutput.additionalContext;
+    assert.equal((tres.match(/Antes de cambiar|Before changing/g) || []).length, 3);
+    const p = JSON.parse(pide('apply_patch', { command: parche('*** Update File: src/uno.js', '@@', '-', '+x') }).stdout).hookSpecificOutput.additionalContext;
+    assert.match(p, /src\/uno\.js/);
+  });
+
+  test(`${idioma}: ask solo si es Claude con certeza: con la variable heredada pero con turn_id (Codex) H-02 y H-08 bloquean con 2`, () => {
+    const d = proyecto(n);
+    const heredada = { CLAUDE_PROJECT_DIR: d };
+    const parcheCasos = parche('*** Update File: cases/COM-001.json', '@@', '-a', '+b');
+    const e = edita(d, parcheCasos, heredada);
+    assert.equal(e.decision, 'bloquea'); assert.equal(e.stdout, ''); assert.match(e.stderr, /cases\/COM-001\.json/);
+    const o = ordena(d, 'rm cases/COM-001.json', heredada);
+    assert.equal(o.decision, 'bloquea'); assert.equal(o.stdout, '');
+    // Sin turn_id (Claude Code), con la variable, sigue preguntando.
+    const claude = (nombre, id, tool_name, tool_input) => lanza(n, id, nombre, d, { session_id: 's', cwd: d, hook_event_name: 'PreToolUse', tool_name, tool_input }, heredada);
+    assert.equal(claude(n.proteger, 'H-02', 'Edit', { file_path: path.join(d, 'cases/COM-001.json') }).decision, 'pregunta');
+    assert.equal(claude(n.terminal, 'H-08', 'Bash', { command: 'rm cases/COM-001.json' }).decision, 'pregunta');
+  });
+
+  test(`${idioma}: H-08 respeta las comillas al partir la orden y no confunde ejecutar una prueba con cambiarla`, () => {
+    const d = proyecto(n);
+    const t = (c) => ordena(d, c).decision;
+    for (const c of ["rg -n 'a|b' .claude", 'grep "x;y" cases/COM-001.json', "echo '$(rm cases/COM-001.json)'", "grep -c 'a && b' cases/COM-001.json",
+      `node --test tests/a.test.mjs`, `node --test tests/a.test.mjs tests/b.test.mjs`]) assert.equal(t(c), 'deja', c);
+    for (const c of ['echo "a" | tee cases/COM-001.json', 'echo "$(rm cases/COM-001.json)"', 'echo "$(ls | rm cases/COM-001.json)"', 'echo `rm cases/COM-001.json`', 'rm "cases/COM-001.json"', "rm 'cases/COM-001.json'",
+      'echo "a;b"; rm cases/COM-001.json', "echo 'x' && rm cases/COM-001.json", 'node --test tests/a.test.mjs > tests/a.test.mjs', 'node -e "1" tests/a.test.mjs', 'node --eval 1 --test tests/a.test.mjs',
+      'node --test --test-update-snapshots tests/a.test.mjs', 'node --test --watch tests/a.test.mjs', 'node -r ./x.js --test tests/a.test.mjs', 'node --import ./x.mjs --test tests/a.test.mjs', 'node -p 1 tests/a.test.mjs']) assert.equal(t(c), 'bloquea', c);
+  });
+
+  test(`${idioma}: H-08 ejecutar un fichero protegido no es cambiarlo`, () => {
+    const d = proyecto(n, { comprobar: '#!/bin/sh\n', 'scripts/comprobar.mjs': '' });
+    fs.mkdirSync(path.join(d, '.claude/hooks'), { recursive: true });
+    fs.writeFileSync(path.join(d, '.claude/hooks', n.config), JSON.stringify({ [k.protegido]: { [k.carpetas]: ['cases/'], [k.ficheros]: ['comprobar', 'scripts/comprobar.mjs'] } }));
+    const t = (c) => ordena(d, c).decision;
+    for (const c of ['./comprobar', 'node scripts/comprobar.mjs', 'bash comprobar --rapido', 'sh ./comprobar', 'npm test', 'npm run comprobar', 'npm run comprobar -- --rapido', '"./comprobar"'.replace(/"/g, '')]) assert.equal(t(c), 'deja', c);
+    for (const c of ['./comprobar > cases/x.json', './comprobar cases/', 'bash -c "rm cases/x.json"', 'cp x comprobar', 'node -e "1" scripts/comprobar.mjs', 'node --eval 1 scripts/comprobar.mjs', 'bash comprobar cases/', 'npm run comprobar cases/', 'cd cases && ./comprobar', 'node -r ./x.js scripts/comprobar.mjs', 'echo hola > comprobar']) assert.equal(t(c), 'bloquea', c);
+  });
+
+  test(`${idioma}: Codex, tras la revisión: cabecera de parche con sangría, cwd en una subcarpeta, cambios ya preparados con git add y ficheros borrados`, () => {
+    const git = (d, ...a) => spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { cwd: d, encoding: 'utf8' });
+    const d = proyecto(n, { 'package.json': JSON.stringify({ scripts: { test: 'node -e "console.log(\'fallo visible 88\');process.exit(1)"' } }), '.claude/hooks/x': '' });
+    git(d, 'init', '-q'); git(d, 'add', '-A'); git(d, 'commit', '-q', '-m', 'base');
+    // Una cabecera sangrada también cuenta.
+    assert.equal(edita(d, parche('*** Update File: src/a.js', '@@', '-', '+x', '  *** Update File: cases/COM-001.json', '@@', '-a', '+b')).decision, 'bloquea');
+    // Con el cwd en una subcarpeta y sin la variable de Claude Code, la raíz es la del repositorio: lo protegido sigue protegido.
+    const desdeCases = lanza(n, 'H-02', n.proteger, d, codex(path.join(d, 'cases'), 'apply_patch', { command: parche('*** Update File: COM-001.json', '@@', '-a', '+b') }), SIN);
+    assert.equal(desdeCases.decision, 'bloquea'); assert.match(desdeCases.stderr, /cases\/COM-001\.json/);
+    const ordenDesdeCases = lanza(n, 'H-08', n.terminal, d, codex(path.join(d, 'cases'), 'Bash', { command: 'rm COM-001.json' }), SIN);
+    assert.equal(ordenDesdeCases.decision, 'bloquea');
+    // Un cambio que ya está preparado con git add sigue contando.
+    fs.writeFileSync(path.join(d, 'src/a.js'), 'export const a = 3;\n'); git(d, 'add', 'src/a.js');
+    assert.equal(lanza(n, 'H-03', n.editar, d, codex(d, 'Bash', { command: 'sed -i "" s/a/b/ src/a.js && git add src/a.js' }, 'PostToolUse'), SIN).status, 2);
+    // Un parche que borra código no intenta dar formato a lo borrado y pasa las pruebas.
+    assert.equal(lanza(n, 'H-03', n.editar, d, codex(d, 'apply_patch', { command: parche('*** Delete File: src/borrado.js') }, 'PostToolUse'), SIN).status, 2);
+  });
+}

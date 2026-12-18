@@ -1,5 +1,6 @@
 {
   "id": "H-03",
   "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/after-edit.mjs\"",
-  "programa": "after-edit.mjs"
+  "programa": "after-edit.mjs",
+  "ordenCodex": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/after-edit.mjs\""
 }

@@ -17,7 +17,7 @@ import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { createInterface } from 'node:readline';
 
-const VERSION = '0.8.1';
+const VERSION = '0.8.2';
 const NOMBRE = 'conocimiento-agentico';
 const CATALOGO_POR_DEFECTO = 'https://hardment.com/conocimiento-agentico/equipo/catalogo.json';
 const PROTOCOLOS = ['2025-06-18', '2025-03-26', '2024-11-05'];
@@ -516,6 +516,7 @@ function juntaIngles(c, tr) {
         x.decision = { ...x.decision, excepcion: { ...x.decision.excepcion, motivo: bi(x.decision.excepcion.motivo, e.motivoExcepcion) } };
       }
       if (e.orden && x.hook) x.hook = { ...x.hook, ordenEs: x.hook.orden, orden: e.orden };
+      if (e.ordenCodex && x.hook && x.hook.codex) x.hook = { ...x.hook, codex: { ...x.hook.codex, ordenEs: x.hook.codex.orden, orden: e.ordenCodex } };
       if (e.programa && typeof e.programa.contenido === 'string' && x.programa) x.programa = { ...x.programa, contenidoEs: x.programa.contenido, contenido: e.programa.contenido, fichero: e.programa.fichero };
     }
     if (x.grupo && tr.grupos && tr.grupos[x.grupo]) x.grupoEn = tr.grupos[x.grupo];
@@ -898,6 +899,7 @@ function fichaPieza(p, c, ix) {
   if (rec) l.push('Reconocimiento: ' + rec);
   if (p.hook) l.push(`Hook: evento ${p.hook.evento}${p.hook.matcher ? ', matcher ' + p.hook.matcher : ''}, orden ${ordenVisible(p.hook.orden)}` +
     (p.hook.ordenEs && p.hook.ordenEs !== p.hook.orden ? ` (traducida; la orden del original en castellano, la que hay que revisar antes de instalarlo, es ${ordenVisible(p.hook.ordenEs)})` : ''));
+  if (p.hook && p.hook.codex) l.push(`En Codex (.codex/hooks.json): evento ${p.hook.codex.evento}${p.hook.codex.matcher ? ', matcher ' + p.hook.codex.matcher : ''}, orden ${ordenVisible(p.hook.codex.orden)}, plazo ${p.hook.codex.timeout} s. Hay que aprobarlo con /hooks y el proyecto tiene que ser de confianza.`);
   if (p.hook && p.hook.siFalla === 'block') l.push('Si el programa falla o no se encuentra, la acción se bloquea («onFailure»: «block» en settings.json).');
   if (p.incompleto) l.push('Aviso: de este hook solo se tiene la configuración, sin su código.');
   const rel = (p.relaciones || []).map((r) => `${r.tipo} ${r.pieza}`).concat((p.relacionesInversas || []).map((r) => `${r.tipo} ${r.pieza}`));

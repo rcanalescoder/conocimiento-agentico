@@ -1,9 +1,15 @@
 {
   "evento": "PostToolUse",
-  "matcher": "Edit|Write",
+  "matcher": "Edit|Write|Bash",
   "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/tras-editar.mjs\"",
+  "codex": {
+    "evento": "PostToolUse",
+    "matcher": "Edit|Write|Bash",
+    "orden": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/tras-editar.mjs\"",
+    "timeout": 300
+  },
   "programa": {
     "fichero": "tras-editar.mjs",
-    "huella": "sha256:5be6d2c7b7d22661728805ac68ac62468f29c0f48b396aed4f6107e4d832db24"
+    "huella": "sha256:160215f9db6e3fc489b29f2b7076562a1a4f21a14a878e45713b7ea9c97097f6"
   }
 }

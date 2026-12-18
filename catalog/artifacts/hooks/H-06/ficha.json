@@ -8,11 +8,11 @@
     "en": "Write the handover before compaction"
   },
   "descripcion": {
-    "es": "Antes de que se resuma la conversación, anota la rama, el último commit, los ficheros sin guardar y las tareas abiertas. H-01 lo lee al abrir la sesión siguiente. Lo que el proyecto tenga distinto se escribe en .claude/hooks/proyecto.json, sin tocar el programa.",
-    "en": "Before the conversation is summarised, notes down the branch, the last commit, the uncommitted files and the open tasks. H-01 reads it when the next session opens. Whatever differs in the project is written in .claude/hooks/project.json, without touching the program."
+    "es": "Antes de que se resuma la conversación, anota la rama, el último commit, los ficheros sin guardar y las tareas abiertas. H-01 lo lee al abrir la sesión siguiente. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. No se ha podido provocar en Codex una compactación para verlo actuar.",
+    "en": "Before the conversation is summarised, notes down the branch, the last commit, the uncommitted files and the open tasks. H-01 reads it when the next session opens. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. It has not been possible to trigger a compaction in Codex to see it act."
   },
-  "version": "2.1",
-  "huella": "sha256:b4693563f7a61d4a3f8fac5f35d6bd23315fa33be0f79d784070d419ffc9fe5c",
+  "version": "2.2",
+  "huella": "sha256:1bef620d90816f0280bf9469678d9f6e20ee21d680f7fff3787e8fa915e6051f",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "1.0",
@@ -22,9 +22,15 @@
     "evento": "PreCompact",
     "matcher": "",
     "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/anotar-relevo.mjs\"",
+    "codex": {
+      "evento": "PreCompact",
+      "matcher": "",
+      "orden": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/anotar-relevo.mjs\"",
+      "timeout": 30
+    },
     "programa": {
       "fichero": "anotar-relevo.mjs",
-      "huella": "sha256:d1d47f757a6867688712a6d086441f94879b4e48d0e6e9cbca9d979de31c5a58"
+      "huella": "sha256:04e3a15ba5565d86a8393b2579394c99cf3e7e6cee9f42638210b962798ed9ed"
     }
   },
   "incompleto": false,
@@ -34,8 +40,8 @@
     "CAP-0185"
   ],
   "aplicabilidad": {
-    "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
-    "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
+    "es": "Claude Code y Codex, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
+    "en": "Claude Code and Codex, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
   },
   "relaciones": [],
   "procedencia": {

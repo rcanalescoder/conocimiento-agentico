@@ -8,11 +8,11 @@
     "en": "Show what applies to a file"
   },
   "descripcion": {
-    "es": "Cuando el agente abre un fichero de código, o crea uno, le enseña los requisitos, las decisiones y los contratos que lo nombran, para que sepa qué tiene que respetar. De cada requisito dice si tiene prueba aprobada, y de cada decisión, qué se decidió y con qué se comprueba. Solo informa: no bloquea nada. Busca en specs/, adr/ y contracts/, así que depende de que esas fichas digan qué ficheros las cumplen. Lo que el proyecto tenga distinto se escribe en .claude/hooks/proyecto.json, sin tocar el programa.",
-    "en": "When the agent opens a code file, or creates one, shows it the requirements, decisions and contracts that name it, so that it knows what it has to respect. For each requirement it says whether it has an approved test, and for each decision, what was decided and what checks it. It only informs: it does not block anything. It looks in specs/, adr/ and contracts/, so it depends on those entries saying which files fulfil them. Whatever differs in the project is written in .claude/hooks/project.json, without touching the program."
+    "es": "Cuando el agente abre un fichero de código, o crea uno, le enseña los requisitos, las decisiones y los contratos que lo nombran, para que sepa qué tiene que respetar. De cada requisito dice si tiene prueba aprobada, y de cada decisión, qué se decidió y con qué se comprueba. Solo informa: no bloquea nada. Busca en specs/, adr/ y contracts/, así que depende de que esas fichas digan qué ficheros las cumplen. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. En Codex da el contexto al leer con cat y al editar con un parche; si la orden no nombra el fichero (un bucle, por ejemplo), no lo ve.",
+    "en": "When the agent opens a code file, or creates one, shows it the requirements, decisions and contracts that name it, so that it knows what it has to respect. For each requirement it says whether it has an approved test, and for each decision, what was decided and what checks it. It only informs: it does not block anything. It looks in specs/, adr/ and contracts/, so it depends on those entries saying which files fulfil them. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. In Codex it gives the context on reading with cat and on editing with a patch; if the command does not name the file (a loop, for example), it does not see it."
   },
-  "version": "1.2",
-  "huella": "sha256:482e21e52f5f2e5f95e8e8dd1d9bc5a2561719b46056ad9daa9f653086bfb90f",
+  "version": "1.3",
+  "huella": "sha256:53c8a58474e318fd8f2e7c29a24147f4e729a26a119dd64d21972ef776be4550",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "1.0",
@@ -20,11 +20,17 @@
   },
   "hook": {
     "evento": "PreToolUse",
-    "matcher": "Read|Write",
+    "matcher": "Read|Write|Bash",
     "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/que-afecta.mjs\"",
+    "codex": {
+      "evento": "PreToolUse",
+      "matcher": "Read|Write|Bash",
+      "orden": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/que-afecta.mjs\"",
+      "timeout": 30
+    },
     "programa": {
       "fichero": "que-afecta.mjs",
-      "huella": "sha256:f5b27079a17d8ba104c2ebee115b66c43fc6a32daa007984d65366f40d6892a6"
+      "huella": "sha256:e12c268c7a0a202dc88e97b55e63ca62e98903891fe80c305fb83b3c16d379c3"
     }
   },
   "incompleto": false,
@@ -34,8 +40,8 @@
     "CAP-0013"
   ],
   "aplicabilidad": {
-    "es": "Claude Code, con Node 18.17 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
-    "en": "Claude Code, with Node 18.17 or later. In another tool, use P-138 so that your agent writes the equivalent."
+    "es": "Claude Code y Codex, con Node 18.17 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
+    "en": "Claude Code and Codex, with Node 18.17 or later. In another tool, use P-138 so that your agent writes the equivalent."
   },
   "relaciones": [],
   "procedencia": {

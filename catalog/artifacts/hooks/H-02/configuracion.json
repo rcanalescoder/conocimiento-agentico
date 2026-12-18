@@ -3,8 +3,14 @@
   "matcher": "Edit|Write|NotebookEdit",
   "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/proteger-ratificado.mjs\"",
   "siFalla": "block",
+  "codex": {
+    "evento": "PreToolUse",
+    "matcher": "Edit|Write|NotebookEdit",
+    "orden": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/proteger-ratificado.mjs\"",
+    "timeout": 30
+  },
   "programa": {
     "fichero": "proteger-ratificado.mjs",
-    "huella": "sha256:ddddfe80ff3b4bff2fef01f6a3cf044dd73970adf360cb2a6c95d16f6d8a816d"
+    "huella": "sha256:11e8f7571e2916124f3f27801d4accb79fe4568a3f563c03adef0f854269dd32"
   }
 }

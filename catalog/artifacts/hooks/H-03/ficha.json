@@ -8,11 +8,11 @@
     "en": "Check after editing"
   },
   "descripcion": {
-    "es": "Después de editar código, le da formato, lo revisa y pasa las pruebas del proyecto, para que el fallo aparezca en el momento y no al final. Viene preparado para JavaScript y TypeScript, y no ve lo que se cambia desde la terminal. El formato y la revisión solo se hacen si el proyecto ya tiene Prettier y ESLint. Si las fronteras entre las partes del proyecto están escritas como reglas de ESLint, avisa también de ellas al editar. Lo que el proyecto tenga distinto se escribe en .claude/hooks/proyecto.json, sin tocar el programa.",
-    "en": "After code is edited, formats it, checks it and runs the project tests, so that failures appear at once and not at the end. It comes set up for JavaScript and TypeScript, and does not see what is changed from the terminal. Formatting and checking only happen if the project already has Prettier and ESLint. If the boundaries between the parts of the project are written as ESLint rules, it warns about them on editing as well. Whatever differs in the project is written in .claude/hooks/project.json, without touching the program."
+    "es": "Después de editar código, le da formato, lo revisa y pasa las pruebas del proyecto, para que el fallo aparezca en el momento y no al final. Viene preparado para JavaScript y TypeScript, y no ve lo que se cambia desde la terminal. El formato y la revisión solo se hacen si el proyecto ya tiene Prettier y ESLint. Si las fronteras entre las partes del proyecto están escritas como reglas de ESLint, avisa también de ellas al editar. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. Tras una orden de terminal no sabe qué fichero cambió: mira con Git qué código ha cambiado desde la última vez que pasaron las pruebas y, sin Git, no comprueba nada.",
+    "en": "After code is edited, formats it, checks it and runs the project tests, so that failures appear at once and not at the end. It comes set up for JavaScript and TypeScript, and does not see what is changed from the terminal. Formatting and checking only happen if the project already has Prettier and ESLint. If the boundaries between the parts of the project are written as ESLint rules, it warns about them on editing as well. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. After a terminal command it does not know which file changed: it asks Git which code has changed since the tests last passed and, without Git, it checks nothing."
   },
-  "version": "2.1",
-  "huella": "sha256:402a994ca486c0fb65889b7a5e05cf0d52c26910bbc3f211442569439feac98f",
+  "version": "2.2",
+  "huella": "sha256:3c2f74633ae500dc2779dd691d49a3064bff0b9443e94949bc35e14c8d29c282",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "1.0",
@@ -20,11 +20,17 @@
   },
   "hook": {
     "evento": "PostToolUse",
-    "matcher": "Edit|Write",
+    "matcher": "Edit|Write|Bash",
     "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/tras-editar.mjs\"",
+    "codex": {
+      "evento": "PostToolUse",
+      "matcher": "Edit|Write|Bash",
+      "orden": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/tras-editar.mjs\"",
+      "timeout": 300
+    },
     "programa": {
       "fichero": "tras-editar.mjs",
-      "huella": "sha256:5be6d2c7b7d22661728805ac68ac62468f29c0f48b396aed4f6107e4d832db24"
+      "huella": "sha256:160215f9db6e3fc489b29f2b7076562a1a4f21a14a878e45713b7ea9c97097f6"
     }
   },
   "incompleto": false,
@@ -34,8 +40,8 @@
     "CAP-0169"
   ],
   "aplicabilidad": {
-    "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
-    "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
+    "es": "Claude Code y Codex, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
+    "en": "Claude Code and Codex, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
   },
   "relaciones": [],
   "procedencia": {

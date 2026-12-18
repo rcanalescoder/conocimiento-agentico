@@ -71,6 +71,7 @@
         if (e.descripcion && x.descripcion) x.descripcion = bi(x.descripcion, e.descripcion);
         if (e.contenido) x.contenidoEn = e.contenido;
         if (e.orden && x.hook) x.hook = Object.assign({}, x.hook, { orden: e.orden });
+        if (e.ordenCodex && x.hook && x.hook.codex) x.hook = Object.assign({}, x.hook, { codex: Object.assign({}, x.hook.codex, { orden: e.ordenCodex }) });
         if (e.programa && x.programa) x.programa = Object.assign({}, x.programa, e.programa);
         if (e.aplicabilidad && x.aplicabilidad) x.aplicabilidad = bi(x.aplicabilidad, e.aplicabilidad);
         if (e.motivoExcepcion && x.decision && x.decision.excepcion && x.decision.excepcion.motivo)

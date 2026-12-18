@@ -2,8 +2,14 @@
   "evento": "SessionStart",
   "matcher": "",
   "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/inicio.mjs\"",
+  "codex": {
+    "evento": "SessionStart",
+    "matcher": "",
+    "orden": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/inicio.mjs\"",
+    "timeout": 30
+  },
   "programa": {
     "fichero": "inicio.mjs",
-    "huella": "sha256:750f3ab668d8697aedaf2e34f61ac19612e35064a22458d143dd11eeed8ef7a8"
+    "huella": "sha256:711d3fd180b023b7035a00bdf05139979a3d51be73fc6a5c18fa40ec238a1b3e"
   }
 }

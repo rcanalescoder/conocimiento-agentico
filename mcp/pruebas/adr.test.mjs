@@ -97,8 +97,8 @@ test('--prueba y get catalogo cuentan los ADR; los demás datos siguen igual', a
   assert.match(await una('search', { consulta: 'secreto' }), /\nADR: 1 de empresa vigentes/, 'el resumen acompaña a las búsquedas');
 });
 
-test('la versión es la 0.8.1 y la ayuda habla de los ADR y del aviso legal', () => {
-  assert.match(server(CATALOGO_ADR, '--version').stdout, /0\.8\.1/);
+test('la versión es la 0.8.2 y la ayuda habla de los ADR y del aviso legal', () => {
+  assert.match(server(CATALOGO_ADR, '--version').stdout, /0\.8\.2/);
   assert.match(server(CATALOGO_ADR, '--help').stdout, /Aviso legal, versión 1/);
   assert.match(server(CATALOGO_ADR, '--help').stdout, /adr/);
 });

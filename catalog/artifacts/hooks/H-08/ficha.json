@@ -8,11 +8,11 @@
     "en": "Watch the terminal"
   },
   "descripcion": {
-    "es": "Antes de lanzar una orden de terminal, te pregunta si puede cambiar algo ratificado. Completa a H-02, que solo ve las ediciones. Si un script cambia un fichero ratificado sin que la orden lo nombre, no lo ve: compara también lo ratificado antes de cada commit. Avisa pronto; lo que impide integrar es la verja (P-043), porque compara con la rama principal. Lo que el proyecto tenga distinto se escribe en .claude/hooks/proyecto.json, sin tocar el programa.",
-    "en": "Before a terminal command runs, asks you if it could change something ratified. It completes H-02, which only sees edits. If a script changes a ratified file that the command does not name, it does not see it: also compare what is ratified before each commit. It warns early; what stops a change from being merged is the gate (P-043), because it compares with the main branch. Whatever differs in the project is written in .claude/hooks/project.json, without touching the program."
+    "es": "Antes de lanzar una orden de terminal, te pregunta si puede cambiar algo ratificado. Completa a H-02, que solo ve las ediciones. Si un script cambia un fichero ratificado sin que la orden lo nombre, no lo ve: compara también lo ratificado antes de cada commit. Avisa pronto; lo que impide integrar es la verja (P-043), porque compara con la rama principal. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. En Codex no puede preguntar: bloquea y la orden la lanza la persona a mano.",
+    "en": "Before a terminal command runs, asks you if it could change something ratified. It completes H-02, which only sees edits. If a script changes a ratified file that the command does not name, it does not see it: also compare what is ratified before each commit. It warns early; what stops a change from being merged is the gate (P-043), because it compares with the main branch. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. In Codex it cannot ask: it blocks and the person runs the command by hand."
   },
-  "version": "1.2",
-  "huella": "sha256:1181f2ac2f6f6b78ceded162522be75821a73d76b7c38681b1aa03a9ecfcf56d",
+  "version": "1.3",
+  "huella": "sha256:8cd63aa2580de1778f31aaa40abcb9c4cd8dfa9a4f1aa5d6cf4de4963398f0b9",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "1.0",
@@ -23,9 +23,15 @@
     "matcher": "Bash",
     "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/vigilar-terminal.mjs\"",
     "siFalla": "block",
+    "codex": {
+      "evento": "PreToolUse",
+      "matcher": "Bash",
+      "orden": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/vigilar-terminal.mjs\"",
+      "timeout": 30
+    },
     "programa": {
       "fichero": "vigilar-terminal.mjs",
-      "huella": "sha256:647928dcd714d2a1efc88aa358e24c615deb2766199baad6317ff2360c6415d3"
+      "huella": "sha256:6e8d79ffae1222bc8ad98bd92deef7fb05639918033262c744da0d754bddc9b4"
     }
   },
   "incompleto": false,
@@ -35,8 +41,8 @@
     "CAP-0087"
   ],
   "aplicabilidad": {
-    "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente. Para que bloquee también cuando el programa no arranca, hace falta Claude Code 2.1.295 o posterior.",
-    "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent. For it to block as well when the program does not start, you need Claude Code 2.1.295 or later."
+    "es": "Claude Code y Codex, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente. En Claude Code, para que bloquee también cuando el programa no arranca, hace falta la versión 2.1.295 o posterior.",
+    "en": "Claude Code and Codex, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent. In Claude Code, for it to block as well when the program does not start, you need version 2.1.295 or later."
   },
   "relaciones": [
     {

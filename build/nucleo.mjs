@@ -257,6 +257,8 @@ export function validar(general, equipo, esquemas) {
       try { dentro = JSON.parse(p.datos.toString('utf8')); } catch { /* se avisa abajo */ }
       if (!dentro || canonico(dentro) !== canonico(f.hook)) errores.push(`[hook] pieza ${f.id}: la configuración no coincide con la de su ficha`);
       if (p.programa && f.hook.programa.huella !== huellaDe(p.programa)) errores.push(`[hook] pieza ${f.id}: la huella del programa no es la de ${f.hook.programa.fichero}`);
+      // Codex recorta el plazo de SessionEnd a 3 segundos: la declaración no puede pedir más.
+      if (f.hook.codex && f.hook.codex.evento === 'SessionEnd' && f.hook.codex.timeout > 3) errores.push(`[hook] pieza ${f.id}: el plazo de SessionEnd en Codex no puede pasar de 3 segundos`);
     }
     // Los pasos de una petición inicial nombran piezas que existen
     for (const paso of f.pasos || []) for (const id of paso.piezas || []) if (!piezas.has(id)) errores.push(`[pasos] pieza ${f.id}: el paso «${paso.titulo && paso.titulo.es}» nombra ${id}, que no existe`);
@@ -779,9 +781,9 @@ No instales ni actives nada sin permiso del usuario. Cuando te lo dé, copia el 
 - Codex y otros agentes: \`.agents/skills/<nombre>/SKILL.md\`, o la carpeta de skills que ya use el proyecto. Si no lo tienes
   claro, pregunta al usuario dónde ponerla antes de copiarla.
 
-Un hook son dos cosas: el programa \`.mjs\`, que va en \`.claude/hooks/\`, y su configuración, que se añade a \`.claude/settings.json\` sin borrar lo que
-ya haya: \`evento\` es la clave dentro de \`hooks\`, \`orden\` es \`command\` y \`siFalla\` es \`onFailure\`. No dejes fuera \`siFalla\`: sin esa línea, si el programa no arranca, el hook no bloquea nada. Enséñale al usuario el programa entero antes de colocarlo y comprueba en una sesión
-nueva que actúa. No cambies el programa: lo que el proyecto tenga distinto va en \`.claude/hooks/proyecto.json\`, y cada programa dice al principio qué claves lee. La petición P-138 explica cómo hacerlo y sirve también para otras herramientas.
+Un hook son dos cosas: el programa \`.mjs\`, que va en \`.claude/hooks/\` (o en \`.codex/hooks/\` si solo se usa Codex), y su configuración. En Claude Code se añade a \`.claude/settings.json\` sin borrar lo que
+ya haya: \`evento\` es la clave dentro de \`hooks\`, \`orden\` es \`command\` y \`siFalla\` es \`onFailure\`. No dejes fuera \`siFalla\`: sin esa línea, si el programa no arranca, el hook no bloquea nada. En Codex se añade a \`.codex/hooks.json\` con el bloque \`codex\` de la configuración (evento, matcher, orden y timeout), apuntando a la misma copia del programa; el proyecto tiene que ser de confianza, los hooks se aprueban con \`/hooks\`, hay que aprobarlos de nuevo si cambia su declaración y Codex no puede preguntar desde un hook, así que lo protegido queda bloqueado y el cambio lo hace la persona a mano. Enséñale al usuario el programa entero antes de colocarlo y comprueba en una sesión
+nueva que actúa. No cambies el programa: lo que el proyecto tenga distinto va en \`proyecto.json\`, junto a los programas, y cada programa dice al principio qué claves lee. La petición P-138 explica cómo hacerlo y sirve también para otras herramientas.
 
 Apunta en \`ruta\` la ruta donde la hayas dejado:
 

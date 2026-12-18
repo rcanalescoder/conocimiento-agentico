@@ -8,11 +8,11 @@
     "en": "Write the handover at session end"
   },
   "descripcion": {
-    "es": "Al cerrar la sesión, anota la rama, el último commit, los ficheros sin guardar y las tareas abiertas. H-01 lo lee al abrir la siguiente. Usa el mismo programa que H-06. Lo que el proyecto tenga distinto se escribe en .claude/hooks/proyecto.json, sin tocar el programa.",
-    "en": "When the session closes, notes down the branch, the last commit, the uncommitted files and the open tasks. H-01 reads it when the next one opens. It uses the same program as H-06. Whatever differs in the project is written in .claude/hooks/project.json, without touching the program."
+    "es": "Al cerrar la sesión, anota la rama, el último commit, los ficheros sin guardar y las tareas abiertas. H-01 lo lee al abrir la siguiente. Usa el mismo programa que H-06. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. En Codex el cierre dura como mucho 3 segundos.",
+    "en": "When the session closes, notes down the branch, the last commit, the uncommitted files and the open tasks. H-01 reads it when the next one opens. It uses the same program as H-06. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. In Codex the closing step lasts 3 seconds at most."
   },
-  "version": "2.1",
-  "huella": "sha256:dc8d3bf7eedfecce7a9d06a2b91289ccba111c17ede7ce88235ab29294409208",
+  "version": "2.2",
+  "huella": "sha256:2c094c6c60742ba33ecd5f545b7e9dab7abd9e715c4f8dd35db5d851aab2d97b",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "1.0",
@@ -22,9 +22,15 @@
     "evento": "SessionEnd",
     "matcher": "",
     "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/anotar-relevo.mjs\"",
+    "codex": {
+      "evento": "SessionEnd",
+      "matcher": "",
+      "orden": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/anotar-relevo.mjs\"",
+      "timeout": 3
+    },
     "programa": {
       "fichero": "anotar-relevo.mjs",
-      "huella": "sha256:d1d47f757a6867688712a6d086441f94879b4e48d0e6e9cbca9d979de31c5a58"
+      "huella": "sha256:04e3a15ba5565d86a8393b2579394c99cf3e7e6cee9f42638210b962798ed9ed"
     }
   },
   "incompleto": false,
@@ -34,8 +40,8 @@
     "CAP-0179"
   ],
   "aplicabilidad": {
-    "es": "Claude Code, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
-    "en": "Claude Code, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
+    "es": "Claude Code y Codex, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
+    "en": "Claude Code and Codex, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
   },
   "relaciones": [],
   "procedencia": {
