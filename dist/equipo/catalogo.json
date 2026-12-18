@@ -5,14 +5,14 @@
     "es": "Catálogo del equipo",
     "en": "Team catalogue"
   },
-  "version": "0.15.10",
+  "version": "0.15.11",
   "fecha": "2026-12-18",
   "generado": "2026-12-18",
-  "huella": "sha256:309b077c8b22a536ee05171da644b0fa5337b3ff6b16398afb2b1cd5b013fc06",
+  "huella": "sha256:6b20179bd39a281b7fff757b36eebf48dc7cbe391103495f40e101abe1831228",
   "base": {
     "id": "general",
-    "version": "1.0.16",
-    "huella": "sha256:6d4a6f8534cbb4bf958d3af6617fe8ff777ece010dcbc7b6b1e957a62d280da0"
+    "version": "1.0.17",
+    "huella": "sha256:60f0dbfe0bc27f12f888fb61c6509e0d13f6347d926b4689fd84e67f9b9fffb8"
   },
   "procedencia": {
     "libro": {
@@ -59,7 +59,7 @@
     "conPieza": 108,
     "conPiezaPropuesta": 20,
     "sinPieza": 220,
-    "peticiones": 144,
+    "peticiones": 145,
     "skills": 36,
     "hooks": 9,
     "adr": 9,
@@ -3887,7 +3887,8 @@
         "P-032"
       ],
       "piezasPropuestas": [
-        "P-104"
+        "P-104",
+        "P-145"
       ],
       "marcos": {
         "swebok": [
@@ -18862,6 +18863,42 @@
       "capacidadesPropuestas": [
         "CAP-0045",
         "CAP-0083"
+      ],
+      "aplicabilidad": {
+        "es": "Sin restricciones conocidas",
+        "en": "No known restrictions"
+      },
+      "relaciones": [],
+      "relacionesInversas": [],
+      "procedencia": {
+        "fuente": "catalogo"
+      },
+      "origen": "libro",
+      "estado": "propuesta",
+      "adapta": null,
+      "desde": null
+    },
+    {
+      "id": "P-145",
+      "alias": [],
+      "tipo": "peticion",
+      "papel": null,
+      "titulo": {
+        "es": "Lo que sale de tu copia, por escrito",
+        "en": "Anything outside your copy, as a written request"
+      },
+      "descripcion": null,
+      "grupo": "Lo que podemos montar con Claude Code",
+      "version": "1.0",
+      "huella": "sha256:948414926ab91836e6c9e0c09362bbce0fee749d7e427c6ab204955d27384c94",
+      "contenido": "Cuando una tarea te lleve a hacer algo fuera de tu copia de trabajo, como publicar, fusionar en el repositorio remoto, abrir o comentar una incidencia, enviar un mensaje o cambiar algo en un servicio externo o en otro repositorio, no lo hagas tú ni se lo encargues a otro agente. Déjalo escrito como una petición, una por acción, en la carpeta donde el proyecto guarda las propuestas de cambio; si el proyecto no tiene esa carpeta, pregúntame dónde. Cada petición dice qué hay que hacer, en qué sitio (el repositorio, el servicio o el canal), el contenido exacto y por qué. Después dime en qué ficheros las has dejado; si no puedes guardarlas, escríbemelas en la conversación. Las reviso yo y las ejecuto yo, o las ejecuta un programa que solo tiene el permiso de esa acción. Si para la tarea te falta un permiso o una credencial, no intentes conseguirlo por otro camino: dilo en la petición.",
+      "fichero": "artifacts/prompts/P-145/peticion.md",
+      "versionAnterior": null,
+      "hook": null,
+      "incompleto": false,
+      "capacidades": [],
+      "capacidadesPropuestas": [
+        "CAP-0084"
       ],
       "aplicabilidad": {
         "es": "Sin restricciones conocidas",
