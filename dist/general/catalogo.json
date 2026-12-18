@@ -5,10 +5,10 @@
     "es": "Catálogo del libro",
     "en": "Book catalogue"
   },
-  "version": "1.0.18",
+  "version": "1.0.19",
   "fecha": "2026-12-18",
   "generado": "2026-12-18",
-  "huella": "sha256:caa19cf07f211d755cc6f7aa7ad5b042bf13c0d9b579dfa71fc415dd56d69874",
+  "huella": "sha256:eaa5c0f0d3149f964218b3942e044db87cf6414253c124e00b6e700ebf31c396",
   "base": null,
   "procedencia": {
     "libro": {
@@ -18749,9 +18749,9 @@
       },
       "descripcion": null,
       "grupo": "Lo que podemos montar con Claude Code",
-      "version": "1.0",
-      "huella": "sha256:4c4486efd4e38ee9123d140c20e63bed4246650f5d05883f24d9be4a1a2a1d0f",
-      "contenido": "Antes de dar por terminado este cambio, repásalo contra cinco situaciones y dime cuáles aplican. Una situación aplica si el cambio la hace posible: la segunda, por ejemplo, solo si dos operaciones pueden tocar los mismos datos, y la cuarta solo si la aplicación distingue personas o permisos. La primera es el uso previsto: alguien hace lo que el requisito describe, con datos normales y con valores en el borde de lo que el requisito permite. La segunda, dos operaciones a la vez sobre los mismos datos, como dos personas que guardan el mismo registro en el mismo momento. La tercera, una operación que se corta a medias o se repite: un reintento después de un fallo de red, o un servicio externo que no contesta y deja sin saber si la operación se hizo; en ese caso, la aplicación tiene que comprobar qué pasó antes de repetirla. La cuarta, otra persona con otros permisos que intenta ver o cambiar lo mismo. La quinta, el paso del tiempo: un plazo que vence, un cambio de día o de mes, el cambio de hora de verano o de invierno, o datos que se guardaron con una versión anterior de la aplicación. Antes de escribir código, propónme los casos de cada situación que aplique, con el resultado que esperas. Cuando los apruebe, escribe las pruebas que los comprueban y ejecútalas. Si una prueba falla, arregla el código; si pasa a la primera, dímelo: el código ya lo resolvía y la prueba queda para que no se pierda. Si una situación no aplica, dime en una línea por qué. Si encuentras un comportamiento que ya existía y no sabes si es intencionado, no lo cambies: pregúntame.",
+      "version": "1.1",
+      "huella": "sha256:1519f607d8ac9c2c74705dc9d0802081a568f8a48d3950f1727cb7afcbb524ed",
+      "contenido": "Antes de dar por terminado este cambio, repásalo contra cinco situaciones y dime cuáles aplican. Una situación aplica si el cambio la hace posible: la segunda, por ejemplo, solo si dos operaciones pueden tocar los mismos datos, y la cuarta solo si la aplicación distingue personas o permisos. La primera es el uso previsto: alguien hace lo que el requisito describe, con datos normales y con valores en el borde de lo que el requisito permite. La segunda, dos operaciones a la vez sobre los mismos datos, como dos personas que guardan el mismo registro en el mismo momento. La tercera, una operación que se corta a medias o se repite: un reintento después de un fallo de red, o un servicio externo que no contesta y deja sin saber si la operación se hizo; en ese caso, la aplicación tiene que comprobar qué pasó antes de repetirla. La cuarta, otra persona con otros permisos que intenta ver o cambiar lo mismo. La quinta, el paso del tiempo: un plazo que vence, un cambio de día o de mes, el cambio de hora de verano o de invierno, o datos que se guardaron con una versión anterior de la aplicación. Antes de escribir código, propónme los casos de cada situación que aplique, con el resultado que esperas. Cuando los apruebe, escribe las pruebas que los comprueban y ejecútalas. Si una prueba falla porque falta el comportamiento nuevo, escribe el código; si falla por un error de código que ya existía, arréglalo. Dime qué pruebas pasaron antes de que escribieras código para ellas: el código ya lo resolvía y la prueba queda para que no se pierda. Si una situación no aplica, dime en una línea por qué. Si encuentras un comportamiento que ya existía y no sabes si es intencionado, no lo cambies: pregúntame.",
       "fichero": "artifacts/prompts/P-144/peticion.md",
       "versionAnterior": null,
       "hook": null,
