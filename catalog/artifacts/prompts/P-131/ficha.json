@@ -8,12 +8,12 @@
   },
   "descripcion": null,
   "grupo": "Peticiones al agente a partir de otras propuestas",
-  "version": "1.0",
+  "version": "1.1",
   "huella": "sha256:1fe61ef7e7cc85632af09374041205f6bb8e0034ef19e4708431ac4b2e9c48f8",
   "archivo": "peticion.md",
   "versionAnterior": null,
   "capacidades": [
-    "CAP-0090"
+    "CAP-0020"
   ],
   "capacidadesPropuestas": [],
   "aplicabilidad": {

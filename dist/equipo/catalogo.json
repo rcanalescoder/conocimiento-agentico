@@ -5,14 +5,14 @@
     "es": "Catálogo del equipo",
     "en": "Team catalogue"
   },
-  "version": "0.15.7",
+  "version": "0.15.8",
   "fecha": "2026-12-18",
   "generado": "2026-12-18",
-  "huella": "sha256:f376fd6aa65cbb6575ae19f5abd50304a77249caf2b62247e83e5451e546da5b",
+  "huella": "sha256:a868d00dbd809de3cc8bc63e565ad166ee9a227555167a80d2a24107b2556b18",
   "base": {
     "id": "general",
-    "version": "1.0.13",
-    "huella": "sha256:effabe56dfb6a55432759f7e3634f070af45f713703b0d58b9da823e6fdd1ebd"
+    "version": "1.0.14",
+    "huella": "sha256:28c5dce53e94c1298426e63db3a6eb7526620f7579fc5059d442751d5b9b5c88"
   },
   "procedencia": {
     "libro": {
@@ -57,8 +57,8 @@
     "dimensiones": 14,
     "capacidades": 348,
     "conPieza": 109,
-    "conPiezaPropuesta": 19,
-    "sinPieza": 220,
+    "conPiezaPropuesta": 18,
+    "sinPieza": 221,
     "peticiones": 143,
     "skills": 36,
     "hooks": 9,
@@ -1664,6 +1664,7 @@
       "arranque": [],
       "piezas": [
         "P-010",
+        "P-131",
         "S-modelo-dominio"
       ],
       "piezasPropuestas": [
@@ -3698,6 +3699,7 @@
       ],
       "piezas": [
         "P-071",
+        "P-074",
         "P-105"
       ],
       "piezasPropuestas": [],
@@ -4118,8 +4120,7 @@
       "arranque": [],
       "piezas": [
         "P-027",
-        "P-117",
-        "P-131"
+        "P-117"
       ],
       "piezasPropuestas": [
         "P-116"
@@ -4155,6 +4156,7 @@
       ],
       "arranque": [],
       "piezas": [
+        "P-041",
         "P-120"
       ],
       "piezasPropuestas": [
@@ -4677,8 +4679,7 @@
       ],
       "arranque": [],
       "piezas": [
-        "P-044",
-        "P-074"
+        "P-044"
       ],
       "piezasPropuestas": [],
       "marcos": {
@@ -5482,7 +5483,6 @@
         20
       ],
       "piezas": [
-        "P-041",
         "P-061",
         "P-123",
         "S-documentar"
@@ -7033,9 +7033,7 @@
       ],
       "arranque": [],
       "piezas": [],
-      "piezasPropuestas": [
-        "H-05"
-      ],
+      "piezasPropuestas": [],
       "marcos": {
         "swebok": [
           "CON"
@@ -14449,7 +14447,7 @@
       },
       "descripcion": null,
       "grupo": "Lo que podemos montar con Claude Code",
-      "version": "2.0",
+      "version": "2.1",
       "huella": "sha256:adcfaeed00976a3a77a21fc38655ca0c782c1c3a04f979a01500fd9b7daea346",
       "contenido": "Antes de dar la tarea por terminada, revisa la lista de tareas y dime cuáles siguen abiertas. Repasa también punto por punto lo que te pedí y dime qué está hecho, qué falta y qué no has podido comprobar. Nada queda sin dueño: cada pendiente va a una tarea, se aplaza con motivo o me espera a mí.",
       "fichero": "artifacts/prompts/P-041/peticion.md",
@@ -14460,7 +14458,7 @@
       "hook": null,
       "incompleto": false,
       "capacidades": [
-        "CAP-0125"
+        "CAP-0091"
       ],
       "capacidadesPropuestas": [],
       "aplicabilidad": {
@@ -15834,7 +15832,7 @@
       },
       "descripcion": null,
       "grupo": "Peticiones del espectro y para proteger lo ratificado",
-      "version": "2.0",
+      "version": "2.1",
       "huella": "sha256:e74efbc0e474408cee621abfeb3401137c1f5a4adb025f80397ead77004096be",
       "contenido": "Falla si cambia una prueba del inventario o su valor esperado sin una justificación y la aprobación exigida para esa revisión exacta. Si cambia el significado, exige el cambio ratificado del requisito; si solo se corrige la prueba para observar el mismo acuerdo, conserva la versión del requisito y registra qué defecto de la prueba se corrige.",
       "fichero": "artifacts/prompts/P-074/peticion.md",
@@ -15845,7 +15843,7 @@
       "hook": null,
       "incompleto": false,
       "capacidades": [
-        "CAP-0104"
+        "CAP-0079"
       ],
       "capacidadesPropuestas": [],
       "aplicabilidad": {
@@ -18049,7 +18047,7 @@
       },
       "descripcion": null,
       "grupo": "Peticiones al agente a partir de otras propuestas",
-      "version": "1.0",
+      "version": "1.1",
       "huella": "sha256:1fe61ef7e7cc85632af09374041205f6bb8e0034ef19e4708431ac4b2e9c48f8",
       "contenido": "Dime qué parte de esta funcionalidad cabe en el modelo, como los datos y sus restricciones, y qué parte es comportamiento que habrá que escribir y probar aparte, como un cálculo con sus límites o el orden en que se aplican las reglas.",
       "fichero": "artifacts/prompts/P-131/peticion.md",
@@ -18057,7 +18055,7 @@
       "hook": null,
       "incompleto": false,
       "capacidades": [
-        "CAP-0090"
+        "CAP-0020"
       ],
       "capacidadesPropuestas": [],
       "aplicabilidad": {
@@ -20735,7 +20733,7 @@
         "en": "Strict variant of H-04: does not let the agent finish while the current change has unticked tasks. You have to say which change it is when you open the session. If the work is sent back and it does not close any more tasks, it is allowed to stop and you are told. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex."
       },
       "grupo": null,
-      "version": "2.2",
+      "version": "2.3",
       "huella": "sha256:00e737a25368cca70f3d868c2d3083691b87e42e14e2e46a60a7a3d28bf0e97d",
       "contenido": "{\n  \"evento\": \"Stop\",\n  \"matcher\": \"\",\n  \"orden\": \"node \\\"${CLAUDE_PROJECT_DIR}/.claude/hooks/pendientes-estricto.mjs\\\"\",\n  \"codex\": {\n    \"evento\": \"Stop\",\n    \"matcher\": \"\",\n    \"orden\": \"node \\\"$(git rev-parse --show-toplevel)/.claude/hooks/pendientes-estricto.mjs\\\"\",\n    \"timeout\": 30\n  },\n  \"programa\": {\n    \"fichero\": \"pendientes-estricto.mjs\",\n    \"huella\": \"sha256:d00488b9d4852bbc8fcf13da500ba53fb550d3f1d6b6671719e92a9cfb949663\"\n  }\n}\n",
       "fichero": "artifacts/hooks/H-05/configuracion.json",
@@ -20766,8 +20764,7 @@
       },
       "capacidades": [],
       "capacidadesPropuestas": [
-        "CAP-0167",
-        "CAP-0170"
+        "CAP-0167"
       ],
       "aplicabilidad": {
         "es": "Claude Code y Codex, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
