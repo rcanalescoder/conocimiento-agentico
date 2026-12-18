@@ -1,12 +1,12 @@
 {
   "catalogo.json": {
-    "sha256": "78f2b7489b2b5b10bac22066b895c430b9d7ae16d5c904159ae57872701064dd",
-    "bytes": 842460
+    "sha256": "61f50ac0ccac5caf7125cba6bb59d022e72613b973187d2d3b1f6575cf3ad859",
+    "bytes": 845161
   },
   "catalogo.zip": {
-    "sha256": "5f797bb5cfcf946c25abf7ddeb26bdebe796540bec0448bf5fc66cba7a6d1546",
-    "bytes": 327154
+    "sha256": "cf54aaf39dad5da136b5adb4d8a2e1664e059b2363b826802c8e25ed98a737a2",
+    "bytes": 328782
   },
-  "version": "0.15.8",
+  "version": "0.15.9",
   "fecha": "2026-12-18"
 }

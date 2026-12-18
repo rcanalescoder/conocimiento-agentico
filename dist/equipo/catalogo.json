@@ -5,14 +5,14 @@
     "es": "Catálogo del equipo",
     "en": "Team catalogue"
   },
-  "version": "0.15.8",
+  "version": "0.15.9",
   "fecha": "2026-12-18",
   "generado": "2026-12-18",
-  "huella": "sha256:a868d00dbd809de3cc8bc63e565ad166ee9a227555167a80d2a24107b2556b18",
+  "huella": "sha256:df087468516b43f6e4b02cd8f65a0fd6c31861f463ee2b57ab5c497f3407a2e0",
   "base": {
     "id": "general",
-    "version": "1.0.14",
-    "huella": "sha256:28c5dce53e94c1298426e63db3a6eb7526620f7579fc5059d442751d5b9b5c88"
+    "version": "1.0.15",
+    "huella": "sha256:d88dd8744c8fffc819fe4964fa0187fe5105787aee0b9bfd0716e5394078c1ca"
   },
   "procedencia": {
     "libro": {
@@ -57,9 +57,9 @@
     "dimensiones": 14,
     "capacidades": 348,
     "conPieza": 109,
-    "conPiezaPropuesta": 18,
-    "sinPieza": 221,
-    "peticiones": 143,
+    "conPiezaPropuesta": 20,
+    "sinPieza": 219,
+    "peticiones": 144,
     "skills": 36,
     "hooks": 9,
     "adr": 9,
@@ -2551,7 +2551,9 @@
       ],
       "arranque": [],
       "piezas": [],
-      "piezasPropuestas": [],
+      "piezasPropuestas": [
+        "P-144"
+      ],
       "marcos": {
         "swebok": [
           "CAL"
@@ -3836,7 +3838,9 @@
       ],
       "arranque": [],
       "piezas": [],
-      "piezasPropuestas": [],
+      "piezasPropuestas": [
+        "P-144"
+      ],
       "marcos": {
         "swebok": [
           "SEG"
@@ -18839,6 +18843,43 @@
           ]
         }
       ]
+    },
+    {
+      "id": "P-144",
+      "alias": [],
+      "tipo": "peticion",
+      "papel": null,
+      "titulo": {
+        "es": "Cinco situaciones antes de dar un cambio por terminado",
+        "en": "Five situations to check before a change is done"
+      },
+      "descripcion": null,
+      "grupo": "Lo que podemos montar con Claude Code",
+      "version": "1.0",
+      "huella": "sha256:4c4486efd4e38ee9123d140c20e63bed4246650f5d05883f24d9be4a1a2a1d0f",
+      "contenido": "Antes de dar por terminado este cambio, repásalo contra cinco situaciones y dime cuáles aplican. Una situación aplica si el cambio la hace posible: la segunda, por ejemplo, solo si dos operaciones pueden tocar los mismos datos, y la cuarta solo si la aplicación distingue personas o permisos. La primera es el uso previsto: alguien hace lo que el requisito describe, con datos normales y con valores en el borde de lo que el requisito permite. La segunda, dos operaciones a la vez sobre los mismos datos, como dos personas que guardan el mismo registro en el mismo momento. La tercera, una operación que se corta a medias o se repite: un reintento después de un fallo de red, o un servicio externo que no contesta y deja sin saber si la operación se hizo; en ese caso, la aplicación tiene que comprobar qué pasó antes de repetirla. La cuarta, otra persona con otros permisos que intenta ver o cambiar lo mismo. La quinta, el paso del tiempo: un plazo que vence, un cambio de día o de mes, el cambio de hora de verano o de invierno, o datos que se guardaron con una versión anterior de la aplicación. Antes de escribir código, propónme los casos de cada situación que aplique, con el resultado que esperas. Cuando los apruebe, escribe las pruebas que los comprueban y ejecútalas. Si una prueba falla, arregla el código; si pasa a la primera, dímelo: el código ya lo resolvía y la prueba queda para que no se pierda. Si una situación no aplica, dime en una línea por qué. Si encuentras un comportamiento que ya existía y no sabes si es intencionado, no lo cambies: pregúntame.",
+      "fichero": "artifacts/prompts/P-144/peticion.md",
+      "versionAnterior": null,
+      "hook": null,
+      "incompleto": false,
+      "capacidades": [],
+      "capacidadesPropuestas": [
+        "CAP-0045",
+        "CAP-0083"
+      ],
+      "aplicabilidad": {
+        "es": "Sin restricciones conocidas",
+        "en": "No known restrictions"
+      },
+      "relaciones": [],
+      "relacionesInversas": [],
+      "procedencia": {
+        "fuente": "catalogo"
+      },
+      "origen": "libro",
+      "estado": "propuesta",
+      "adapta": null,
+      "desde": null
     },
     {
       "id": "EQ-S-incorporar-cambio",
