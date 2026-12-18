@@ -8,11 +8,11 @@
     "en": "Write the handover at session end"
   },
   "descripcion": {
-    "es": "Al cerrar la sesión, anota la rama, el último commit, los ficheros sin guardar y las tareas abiertas. H-01 lo lee al abrir la siguiente. Usa el mismo programa que H-06. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. En Codex el cierre dura como mucho 3 segundos.",
-    "en": "When the session closes, notes down the branch, the last commit, the uncommitted files and the open tasks. H-01 reads it when the next one opens. It uses the same program as H-06. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. In Codex the closing step lasts 3 seconds at most."
+    "es": "Al cerrar la sesión, anota la rama, el último commit, los ficheros sin guardar y las tareas abiertas. H-01 lo lee al abrir la siguiente. Usa el mismo programa que H-06. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. En Codex el cierre dura como mucho 3 segundos. En Codex 0.179.0 no se lanzó al salir con /quit (probado dos veces), así que allí el relevo fiable es el de la compactación (H-06); si quieres el relevo al terminar, pídeselo al agente antes de salir.",
+    "en": "When the session closes, notes down the branch, the last commit, the uncommitted files and the open tasks. H-01 reads it when the next one opens. It uses the same program as H-06. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. In Codex the closing step lasts 3 seconds at most. In Codex 0.179.0 it did not run on leaving with /quit (tried twice), so there the reliable handover is the one on compaction (H-06); if you want the handover at the end, ask the agent for it before leaving."
   },
-  "version": "2.2",
-  "huella": "sha256:2c094c6c60742ba33ecd5f545b7e9dab7abd9e715c4f8dd35db5d851aab2d97b",
+  "version": "2.3",
+  "huella": "sha256:5e574ab01238a913aa85661a7bded292fddce4a1d9c552777add3d7de65f126d",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "1.0",
@@ -22,6 +22,7 @@
     "evento": "SessionEnd",
     "matcher": "",
     "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/anotar-relevo.mjs\"",
+    "siFalla": "allow",
     "codex": {
       "evento": "SessionEnd",
       "matcher": "",

@@ -2,6 +2,7 @@
   "evento": "Stop",
   "matcher": "",
   "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/pendientes-estricto.mjs\"",
+  "siFalla": "allow",
   "codex": {
     "evento": "Stop",
     "matcher": "",
@@ -10,6 +11,6 @@
   },
   "programa": {
     "fichero": "pendientes-estricto.mjs",
-    "huella": "sha256:d00488b9d4852bbc8fcf13da500ba53fb550d3f1d6b6671719e92a9cfb949663"
+    "huella": "sha256:b4a6c4daefcbe83e705cf057355460f666f8f36a3a73cde8f3ed256bcbed48df"
   }
 }

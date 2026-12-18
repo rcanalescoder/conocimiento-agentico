@@ -11,8 +11,8 @@
     "es": "Antes de que se resuma la conversación, anota la rama, el último commit, los ficheros sin guardar y las tareas abiertas. H-01 lo lee al abrir la sesión siguiente. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. No se ha podido provocar en Codex una compactación para verlo actuar.",
     "en": "Before the conversation is summarised, notes down the branch, the last commit, the uncommitted files and the open tasks. H-01 reads it when the next session opens. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. It has not been possible to trigger a compaction in Codex to see it act."
   },
-  "version": "2.2",
-  "huella": "sha256:1bef620d90816f0280bf9469678d9f6e20ee21d680f7fff3787e8fa915e6051f",
+  "version": "2.3",
+  "huella": "sha256:a66ae4f6b557e8fa7b0ef7dbd02b42586d9ecbe27feccc35401c840f26ddeb58",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "1.0",
@@ -22,6 +22,7 @@
     "evento": "PreCompact",
     "matcher": "",
     "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/anotar-relevo.mjs\"",
+    "siFalla": "allow",
     "codex": {
       "evento": "PreCompact",
       "matcher": "",

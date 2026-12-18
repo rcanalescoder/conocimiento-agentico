@@ -11,8 +11,8 @@
     "es": "Al abrir cada sesión, el agente lee las reglas del proyecto, el relevo de la sesión anterior y el punto de trabajo que anotan H-06 y H-07, sin que nadie tenga que repetírselo. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex.",
     "en": "When each session opens, the agent reads the project rules, the handover from the previous session and the note left by H-06 and H-07, without anyone repeating them. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex."
   },
-  "version": "2.2",
-  "huella": "sha256:bc924dcafa34e40590103d88f5cedbf4b84ddb729d367198e8c7edd3330736fb",
+  "version": "2.3",
+  "huella": "sha256:7c081de029f02130cd6a0a446ea7909576b97d7daada8a0c7de0d011507e03e7",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "1.0",
@@ -22,6 +22,7 @@
     "evento": "SessionStart",
     "matcher": "",
     "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/inicio.mjs\"",
+    "siFalla": "allow",
     "codex": {
       "evento": "SessionStart",
       "matcher": "",

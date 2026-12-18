@@ -112,7 +112,7 @@ Una capacidad es un **hueco** cuando `piezas` y `piezasPropuestas` están vacía
   "contenido": "…",                     // el texto nativo: la petición, el SKILL.md entero, la configuración del hook (con la huella de su programa)
   "fichero": "artifacts/prompts/P-006/peticion.md",   // ruta dentro de catalogo.zip
   "versionAnterior": null,              // { "version": "1.0", "huella": "sha256:…" } si cambió desde la edición base
-  "hook": null,                         // en hooks: { "evento", "matcher", "orden", "siFalla": "block" (opcional: si el programa falla, se bloquea),
+  "hook": null,                         // en hooks: { "evento", "matcher", "orden", "siFalla": "block" o "allow" (obligatorio: si el programa falla, se bloquea o la acción sigue),
                                         //   "programa": { "fichero": "inicio.mjs", "huella": "sha256:…" } }. Es lo mismo que dice configuracion.json
   "programa": {                         // solo en los hooks que traen el programa que ejecutan; va en la misma carpeta del zip
     "fichero": "artifacts/hooks/H-01/inicio.mjs", "huella": "sha256:…", "contenido": "…"

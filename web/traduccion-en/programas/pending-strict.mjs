@@ -84,18 +84,26 @@ function keepGoing(count, reason) {
   process.exit(0);
 }
 
-// What you leave for later, one line per task: "surcharge-cap: start of the task text".
-// It is in .claude/, which H-02 and H-08 protect: the agent cannot postpone tasks without asking you.
-const postponed = join(root, '.claude/postponed.txt');
-const allowed = (existsSync(postponed) ? readFileSync(postponed, 'utf8').split(/\r?\n/) : [])
-  .filter((l) => l.startsWith(change + ':'))
-  .map((l) => l.slice(change.length + 1).trim())
-  .filter(Boolean);
+// If the tasks or the postponements cannot be read, there is no telling what is left: this hook does not block for that (siFalla: allow). It lets the agent stop and says so, on stderr and as a warning to you.
+try {
+  // What you leave for later, one line per task: "surcharge-cap: start of the task text".
+  // It is in .claude/, which H-02 and H-08 protect: the agent cannot postpone tasks without asking you.
+  const postponed = join(root, '.claude/postponed.txt');
+  const allowed = (existsSync(postponed) ? readFileSync(postponed, 'utf8').split(/\r?\n/) : [])
+    .filter((l) => l.startsWith(change + ':'))
+    .map((l) => l.slice(change.length + 1).trim())
+    .filter(Boolean);
 
-const tasks = join(root, values.changes, change, values.tasks);
-if (!existsSync(tasks)) keepGoing(1, `${values.changes}/${change}/${values.tasks} does not exist, so there is no telling which tasks are left.`);
-const open = [...readFileSync(tasks, 'utf8').matchAll(/^\s*- \[ \]\s*(.+?)\s*$/gm)]
-  .map((m) => m[1])
-  .filter((t) => !allowed.some((p) => t.startsWith(p)));
+  const tasks = join(root, values.changes, change, values.tasks);
+  if (!existsSync(tasks)) keepGoing(1, `${values.changes}/${change}/${values.tasks} does not exist, so there is no telling which tasks are left.`);
+  const open = [...readFileSync(tasks, 'utf8').matchAll(/^\s*- \[ \]\s*(.+?)\s*$/gm)]
+    .map((m) => m[1])
+    .filter((t) => !allowed.some((p) => t.startsWith(p)));
 
-if (open.length) keepGoing(open.length, `Unticked tasks in ${values.changes}/${change}/${values.tasks}: ${open.length} (${open.slice(0, 5).join('; ')}).`);
+  if (open.length) keepGoing(open.length, `Unticked tasks in ${values.changes}/${change}/${values.tasks}: ${open.length} (${open.slice(0, 5).join('; ')}).`);
+} catch (error) {
+  const notice = `H-05 could not read the tasks of the change "${change}" (${error.message}). The agent is allowed to finish without checking them: fix it and check by hand what is left.`;
+  console.error(notice);
+  console.log(JSON.stringify({ systemMessage: notice }));
+  process.exit(0);
+}

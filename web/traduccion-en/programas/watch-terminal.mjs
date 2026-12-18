@@ -6,7 +6,7 @@
 // .claude/ and .codex/ are always protected, whether the list names them or not.
 // It works in Claude Code and in Codex. Where the tool cannot ask from a hook (Codex), it blocks and the person runs the command by hand.
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
-import { dirname, join, posix, relative, sep } from 'node:path';
+import { basename, dirname, isAbsolute, join, posix, relative, resolve, sep } from 'node:path';
 
 // Default values. Do not change them here: whatever differs in your project goes in .claude/hooks/project.json. H-02 reads the same keys.
 const FOLDERS = ['cases/', 'tests/teeth/', '.claude/', '.codex/'];
@@ -154,13 +154,51 @@ try {
   const here = event.cwd && existsSync(event.cwd) ? relative(root, realpathSync(event.cwd)).split(sep).join('/') : '';
   let inside = named(here);
   let loop = [];
+  // Folder the command runs in (follows each "cd"; null if it cannot be known, for example with a variable).
+  let folder = event.cwd && existsSync(event.cwd) ? realpathSync(event.cwd) : root;
+  const within = (p, r) => p === r || p.startsWith(r + '/');
+  const relativeTo = (abs) => relative(root, abs).split(sep).join('/');
+  // Writes each path the way the protected list does: no "./", no double slashes, no "..", from the project root, taking into account the folder it runs in. The word changes only if it falls on something protected. A trailing wildcard (tests/*, tests/f*) is replaced by the protected paths it covers. With variables, "~", braces or a wildcard in an intermediate folder it cannot be known and the word stays as it is.
+  function normalise(word) {
+    const m = /^(\d*>{1,2}|[\w-]+=)?(["']?)([^"'`$~{}\s]+)\2$/.exec(word);
+    if (!m || folder === null) return word;
+    const before = m[1] || '';
+    const route = m[3];
+    const wildcard = m[2] ? -1 : route.search(/[*?]/); // inside quotes the shell does not expand it
+    if (wildcard >= 0) {
+      if (route.slice(wildcard).includes('/')) return word;
+      const stem = route.slice(0, wildcard);
+      const dir = stem.slice(0, stem.lastIndexOf('/') + 1);
+      const start = stem.slice(dir.length);
+      const rel = relativeTo(resolve(folder, dir || '.'));
+      if (rel.startsWith('..') || isAbsolute(rel)) return word;
+      const covered = paths.filter((r) => within(rel, r) || (posix.dirname(r).replace(/^\.$/, '') === rel && posix.basename(r).startsWith(start)));
+      return covered.length ? before + covered.join(' ') : word;
+    }
+    let abs = resolve(folder, route);
+    try { abs = join(realpathSync(dirname(abs)), basename(abs)); } catch { /* the folder does not exist: the written path stands */ }
+    const rel = relativeTo(abs);
+    if (!rel || rel.startsWith('..') || isAbsolute(rel)) return word;
+    return paths.some((r) => within(rel, r)) ? before + rel : word;
+  }
   for (const piece of splitCommands(clean)) {
     // "do", "then" and other shell words come before the real command.
-    const part = piece.trim().replace(/^[({\s]+/, '').replace(/^((do|then|else|elif|if|while|until)\s+)+/, '').replace(/^(\w+=\S*\s+)+/, '');
-    if (!part || part === 'done' || part === 'fi') continue;
+    const raw = piece.trim().replace(/^[({\s]+/, '').replace(/^((do|then|else|elif|if|while|until)\s+)+/, '').replace(/^(\w+=\S*\s+)+/, '');
+    if (!raw || raw === 'done' || raw === 'fi') continue;
+    const part = raw.split(/\s+/).map(normalise).join(' ');
     const words = part.split(/\s+/);
     const program = words[0].split('/').pop();
-    if (program === 'cd' || program === 'pushd') { inside = named(words.slice(1).join(' ')); continue; }
+    if (program === 'cd' || program === 'pushd') {
+      const target = (raw.split(/\s+/).slice(1).find((p) => !p.startsWith('-')) || '').replace(/^(["'])(.*)\1$/, '$2');
+      if (!target || folder === null || /[$`~*?[{]/.test(target) || target === '-') folder = null;
+      else {
+        folder = resolve(folder, target);
+        try { folder = realpathSync(folder); } catch { /* does not exist: the written path stands */ }
+      }
+      inside = [...new Set([...named(words.slice(1).join(' ')), ...(folder === null ? [] : named(relativeTo(folder)))])];
+      continue;
+    }
+    if (program === 'popd') folder = null;
     // A loop over protected files: whatever writes inside it counts, even if it names them through a variable.
     if (program === 'for') { loop = named(part); continue; }
     const withoutQuotes = part.replace(/'[^']*'|"[^"]*"/g, '""');
@@ -189,6 +227,15 @@ try {
         && !(program === 'find' && !/\s-(delete|exec|execdir|ok)\b/.test(part))
         && !(/^(sed|perl)$/.test(program) && !/\s-\w*i/.test(part));
     if (changes) atRisk.add('the whole project');
+    // Deleting or moving a folder that holds something protected (rm -rf tests) also touches it. Only for commands that delete or move: reading or searching that folder still goes through.
+    const destroys = /^(rm|rmdir|mv)$/.test(program) || (program === 'find' && /\s-delete\b/.test(part)) || (program === 'git' && /^(rm|clean)(\s|$)/.test(words.slice(1).join(' ')));
+    if (destroys && folder !== null) {
+      for (const p of raw.split(/\s+/).slice(1).filter((x) => !x.startsWith('-')).map((x) => x.replace(/^(["'])(.*)\1$/, '$2')).filter((x) => x && !/[$`~{}*?]/.test(x))) {
+        const rel = relativeTo(resolve(folder, p));
+        if (rel.startsWith('..') || isAbsolute(rel)) continue;
+        if (!rel || paths.some((r) => r.startsWith(rel + '/'))) atRisk.add(rel || 'the whole project');
+      }
+    }
   }
 
   if (atRisk.size) {

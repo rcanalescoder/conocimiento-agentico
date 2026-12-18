@@ -11,8 +11,8 @@
     "es": "Cuando el agente da por terminada su respuesta, te avisa si quedan tareas sin marcar. No le impide parar. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex.",
     "en": "When the agent considers its answer finished, tells you if any tasks are still unticked. It does not stop it from finishing. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex."
   },
-  "version": "2.2",
-  "huella": "sha256:3717795fbe27f902c4e68058e7a989f2371e9b3528d26fd5674a1b2b9eb4cc01",
+  "version": "2.3",
+  "huella": "sha256:f034884e53c5a01313b41116ff703ff1f8bbfdcdbe62cfa65f4fc2a42dee408d",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "1.0",
@@ -22,6 +22,7 @@
     "evento": "Stop",
     "matcher": "",
     "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/pendientes.mjs\"",
+    "siFalla": "allow",
     "codex": {
       "evento": "Stop",
       "matcher": "",

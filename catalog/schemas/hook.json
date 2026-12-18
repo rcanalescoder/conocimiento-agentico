@@ -196,7 +196,8 @@
         },
         "siFalla": {
           "enum": [
-            "block"
+            "block",
+            "allow"
           ]
         },
         "programa": {

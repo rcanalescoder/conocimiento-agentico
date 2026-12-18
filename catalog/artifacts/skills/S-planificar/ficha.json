@@ -11,7 +11,7 @@
   "descripcion": {
     "es": "Escribir el plan de un cambio, contrastarlo con la constitución y dividirlo en tareas pequeñas que anotan los requisitos que cubren. Usar cuando los deltas del cambio estén ratificados y antes de la primera edición de código."
   },
-  "version": "1.1",
+  "version": "1.2",
   "huella": "sha256:7ccf0cefeedb051636f91fb6681c592e440c9d89a3687e408b84f276f1b8ef07",
   "archivo": "SKILL.md",
   "versionAnterior": {
@@ -19,7 +19,7 @@
     "huella": "sha256:1cad33aa4a5f216832c32281be567c8f87095845ff6a2a573bcab1fb1decafdd"
   },
   "capacidades": [
-    "CAP-0138"
+    "CAP-0093"
   ],
   "capacidadesPropuestas": [],
   "aplicabilidad": {

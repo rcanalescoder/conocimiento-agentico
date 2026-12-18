@@ -2,6 +2,7 @@
   "evento": "Stop",
   "matcher": "",
   "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/pendientes.mjs\"",
+  "siFalla": "allow",
   "codex": {
     "evento": "Stop",
     "matcher": "",

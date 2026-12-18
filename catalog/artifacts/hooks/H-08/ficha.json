@@ -8,11 +8,11 @@
     "en": "Watch the terminal"
   },
   "descripcion": {
-    "es": "Antes de lanzar una orden de terminal, te pregunta si puede cambiar algo ratificado. Completa a H-02, que solo ve las ediciones. Si un script cambia un fichero ratificado sin que la orden lo nombre, no lo ve: compara también lo ratificado antes de cada commit. Avisa pronto; lo que impide integrar es la verja (P-043), porque compara con la rama principal. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. En Codex no puede preguntar: bloquea y la orden la lanza la persona a mano.",
-    "en": "Before a terminal command runs, asks you if it could change something ratified. It completes H-02, which only sees edits. If a script changes a ratified file that the command does not name, it does not see it: also compare what is ratified before each commit. It warns early; what stops a change from being merged is the gate (P-043), because it compares with the main branch. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. In Codex it cannot ask: it blocks and the person runs the command by hand."
+    "es": "Antes de lanzar una orden de terminal, te pregunta si puede cambiar algo ratificado. Completa a H-02, que solo ve las ediciones. Protege de los descuidos del agente leyendo el texto de la orden (entiende rutas como ./tests/./f, un cd a una carpeta protegida y comodines como tests/*), pero no detiene a quien quiera saltárselo: una variable, un script o una ruta construida pasan sin que la orden nombre lo protegido. La barrera de verdad es la verja del repositorio (P-043), que compara con la rama principal y rechaza el cambio al integrarlo; compara también lo ratificado antes de cada commit. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. En Codex no puede preguntar: bloquea y la orden la lanza la persona a mano.",
+    "en": "Before a terminal command runs, asks you if it could change something ratified. It completes H-02, which only sees edits. It protects against the agent's slips by reading the text of the command (it understands paths such as ./tests/./f, a cd into a protected folder and wildcards such as tests/*), but it does not stop anyone who wants to get round it: a variable, a script or a built path goes through without the command naming what is protected. The real barrier is the repository gate (P-043), which compares with the main branch and rejects the change when it is merged; also compare what is ratified before each commit. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. In Codex it cannot ask: it blocks and the person runs the command by hand."
   },
-  "version": "1.3",
-  "huella": "sha256:8cd63aa2580de1778f31aaa40abcb9c4cd8dfa9a4f1aa5d6cf4de4963398f0b9",
+  "version": "1.4",
+  "huella": "sha256:7be0fb6b910819696fcb3b7e93ff6ba45473e34e81b2ea956f6abfb825bb5159",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "1.0",
@@ -31,7 +31,7 @@
     },
     "programa": {
       "fichero": "vigilar-terminal.mjs",
-      "huella": "sha256:6e8d79ffae1222bc8ad98bd92deef7fb05639918033262c744da0d754bddc9b4"
+      "huella": "sha256:2ab9f84db4fc14c00d7876962b429b399df5291e062f89b044b4d76c58f8e52a"
     }
   },
   "incompleto": false,

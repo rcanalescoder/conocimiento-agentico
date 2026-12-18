@@ -6,7 +6,7 @@
 // .claude/ y .codex/ están siempre protegidas, la lista las nombre o no.
 // Funciona en Claude Code y en Codex. Donde la herramienta no puede preguntar desde un hook (Codex), bloquea y la orden la lanza la persona a mano.
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
-import { dirname, join, posix, relative, sep } from 'node:path';
+import { basename, dirname, isAbsolute, join, posix, relative, resolve, sep } from 'node:path';
 
 // Valores por defecto. No los cambies aquí: lo que tu proyecto tenga distinto va en .claude/hooks/proyecto.json. H-02 lee las mismas claves.
 const CARPETAS = ['cases/', 'tests/dientes/', '.claude/', '.codex/'];
@@ -154,13 +154,52 @@ try {
   const aqui = entrada.cwd && existsSync(entrada.cwd) ? relative(raiz, realpathSync(entrada.cwd)).split(sep).join('/') : '';
   let dentro = nombra(aqui);
   let bucle = [];
+  // Carpeta en la que está la orden (sigue los «cd»; null si no se puede saber, por ejemplo con una variable).
+  let carpeta = entrada.cwd && existsSync(entrada.cwd) ? realpathSync(entrada.cwd) : raiz;
+  const dentroDe = (p, r) => p === r || p.startsWith(r + '/');
+  const relativa = (abs) => relative(raiz, abs).split(sep).join('/');
+  // Escribe cada ruta con la forma que usa la lista de protegidas: sin «./», sin barras dobles, sin «..», desde la raíz del proyecto, con la carpeta en la que se está. Solo cambia la palabra si cae en algo protegido. Un comodín al final (tests/*, tests/f*) se sustituye por las protegidas que cubre. Con variables, «~», llaves o un comodín en una carpeta intermedia no se puede saber y la palabra queda como está.
+  function normalizar(palabra) {
+    const m = /^(\d*>{1,2}|[\w-]+=)?(["']?)([^"'`$~{}\s]+)\2$/.exec(palabra);
+    if (!m || carpeta === null) return palabra;
+    const delante = m[1] || '';
+    const ruta = m[3];
+    const comodin = m[2] ? -1 : ruta.search(/[*?]/); // entre comillas la shell no lo expande
+    if (comodin >= 0) {
+      if (ruta.slice(comodin).includes('/')) return palabra;
+      const trozo = ruta.slice(0, comodin);
+      const dir = trozo.slice(0, trozo.lastIndexOf('/') + 1);
+      const inicio = trozo.slice(dir.length);
+      const abs = resolve(carpeta, dir || '.');
+      const rel = relativa(abs);
+      if (rel.startsWith('..') || isAbsolute(rel)) return palabra;
+      const cubiertas = rutas.filter((r) => dentroDe(rel, r) || (posix.dirname(r).replace(/^\.$/, '') === rel && posix.basename(r).startsWith(inicio)));
+      return cubiertas.length ? delante + cubiertas.join(' ') : palabra;
+    }
+    let abs = resolve(carpeta, ruta);
+    try { abs = join(realpathSync(dirname(abs)), basename(abs)); } catch { /* la carpeta no existe: vale la ruta escrita */ }
+    const rel = relativa(abs);
+    if (!rel || rel.startsWith('..') || isAbsolute(rel)) return palabra;
+    return rutas.some((r) => dentroDe(rel, r)) ? delante + rel : palabra;
+  }
   for (const trozo of partir(limpia)) {
     // «do», «then» y otras palabras de la shell van delante de la orden de verdad.
-    const parte = trozo.trim().replace(/^[({\s]+/, '').replace(/^((do|then|else|elif|if|while|until)\s+)+/, '').replace(/^(\w+=\S*\s+)+/, '');
-    if (!parte || parte === 'done' || parte === 'fi') continue;
+    const bruta = trozo.trim().replace(/^[({\s]+/, '').replace(/^((do|then|else|elif|if|while|until)\s+)+/, '').replace(/^(\w+=\S*\s+)+/, '');
+    if (!bruta || bruta === 'done' || bruta === 'fi') continue;
+    const parte = bruta.split(/\s+/).map(normalizar).join(' ');
     const palabras = parte.split(/\s+/);
     const programa = palabras[0].split('/').pop();
-    if (programa === 'cd' || programa === 'pushd') { dentro = nombra(palabras.slice(1).join(' ')); continue; }
+    if (programa === 'cd' || programa === 'pushd') {
+      const destino = (bruta.split(/\s+/).slice(1).find((p) => !p.startsWith('-')) || '').replace(/^(["'])(.*)\1$/, '$2');
+      if (!destino || carpeta === null || /[$`~*?[{]/.test(destino) || destino === '-') carpeta = null;
+      else {
+        carpeta = resolve(carpeta, destino);
+        try { carpeta = realpathSync(carpeta); } catch { /* no existe: vale la ruta escrita */ }
+      }
+      dentro = [...new Set([...nombra(palabras.slice(1).join(' ')), ...(carpeta === null ? [] : nombra(relativa(carpeta)))])];
+      continue;
+    }
+    if (programa === 'popd') carpeta = null;
     // Un bucle que recorre ficheros protegidos: lo que escriba dentro cuenta, aunque los nombre con una variable.
     if (programa === 'for') { bucle = nombra(parte); continue; }
     const sinComillas = parte.replace(/'[^']*'|"[^"]*"/g, '""');
@@ -189,6 +228,15 @@ try {
         && !(programa === 'find' && !/\s-(delete|exec|execdir|ok)\b/.test(parte))
         && !(/^(sed|perl)$/.test(programa) && !/\s-\w*i/.test(parte));
     if (cambia) enRiesgo.add('todo el proyecto');
+    // Borrar o mover una carpeta que contiene algo protegido (rm -rf tests) también lo toca. Solo en órdenes que borran o mueven: leer o buscar en esa carpeta sigue pasando.
+    const destruye = /^(rm|rmdir|mv)$/.test(programa) || (programa === 'find' && /\s-delete\b/.test(parte)) || (programa === 'git' && /^(rm|clean)(\s|$)/.test(palabras.slice(1).join(' ')));
+    if (destruye && carpeta !== null) {
+      for (const p of bruta.split(/\s+/).slice(1).filter((x) => !x.startsWith('-')).map((x) => x.replace(/^(["'])(.*)\1$/, '$2')).filter((x) => x && !/[$`~{}*?]/.test(x))) {
+        const rel = relativa(resolve(carpeta, p));
+        if (rel.startsWith('..') || isAbsolute(rel)) continue;
+        if (!rel || rutas.some((r) => r.startsWith(rel + '/'))) enRiesgo.add(rel || 'todo el proyecto');
+      }
+    }
   }
 
   if (enRiesgo.size) {

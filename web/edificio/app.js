@@ -551,7 +551,7 @@
     }
     function configuracionHook(p) {
       const k = p.hook || {};
-      return JSON.stringify({ hooks: { [k.evento]: [Object.assign(k.matcher ? { matcher: k.matcher } : {}, { hooks: [Object.assign({ type: 'command', command: k.orden }, k.siFalla ? { onFailure: k.siFalla } : {})] })] } }, null, 2);
+      return JSON.stringify({ hooks: { [k.evento]: [Object.assign(k.matcher ? { matcher: k.matcher } : {}, { hooks: [Object.assign({ type: 'command', command: k.orden }, k.siFalla === 'block' ? { onFailure: 'block' } : {})] })] } }, null, 2);
     }
     // La declaración de Codex (.codex/hooks.json): su evento, su matcher, su orden y su plazo.
     function configuracionHookCodex(p) {

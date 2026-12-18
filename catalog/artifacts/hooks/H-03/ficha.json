@@ -11,8 +11,8 @@
     "es": "Después de editar código, le da formato, lo revisa y pasa las pruebas del proyecto, para que el fallo aparezca en el momento y no al final. Viene preparado para JavaScript y TypeScript, y no ve lo que se cambia desde la terminal. El formato y la revisión solo se hacen si el proyecto ya tiene Prettier y ESLint. Si las fronteras entre las partes del proyecto están escritas como reglas de ESLint, avisa también de ellas al editar. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. Tras una orden de terminal no sabe qué fichero cambió: mira con Git qué código ha cambiado desde la última vez que pasaron las pruebas y, sin Git, no comprueba nada.",
     "en": "After code is edited, formats it, checks it and runs the project tests, so that failures appear at once and not at the end. It comes set up for JavaScript and TypeScript, and does not see what is changed from the terminal. Formatting and checking only happen if the project already has Prettier and ESLint. If the boundaries between the parts of the project are written as ESLint rules, it warns about them on editing as well. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. After a terminal command it does not know which file changed: it asks Git which code has changed since the tests last passed and, without Git, it checks nothing."
   },
-  "version": "2.2",
-  "huella": "sha256:3c2f74633ae500dc2779dd691d49a3064bff0b9443e94949bc35e14c8d29c282",
+  "version": "2.3",
+  "huella": "sha256:5aca6a62c4b429f275f642bf11f222b57d31825a7d8601f8f421d7d66ed6a365",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "1.0",
@@ -22,6 +22,7 @@
     "evento": "PostToolUse",
     "matcher": "Edit|Write|Bash",
     "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/tras-editar.mjs\"",
+    "siFalla": "allow",
     "codex": {
       "evento": "PostToolUse",
       "matcher": "Edit|Write|Bash",

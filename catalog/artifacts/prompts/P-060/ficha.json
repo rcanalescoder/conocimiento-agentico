@@ -8,7 +8,7 @@
   },
   "descripcion": null,
   "grupo": "Peticiones que añaden los estudios recientes",
-  "version": "2.0",
+  "version": "2.1",
   "huella": "sha256:fe33ace4ca1c0cbaf016f40ddebc91befbaa1af35e69ad6c9ad0f1dda12369fe",
   "archivo": "peticion.md",
   "versionAnterior": {
@@ -16,7 +16,6 @@
     "huella": "sha256:086cc3bd14612f54f0d6cef8e4e4b0d64edbddc7d0a23285d6ea0055e6f10098"
   },
   "capacidades": [
-    "CAP-0098",
     "CAP-0112"
   ],
   "capacidadesPropuestas": [],

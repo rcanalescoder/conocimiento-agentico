@@ -84,18 +84,26 @@ function seguir(cuantas, motivo) {
   process.exit(0);
 }
 
-// Lo que tú dejas para más tarde, una línea por tarea: «tope-de-recargo: principio del texto de la tarea».
-// Está en .claude/, que H-02 y H-08 protegen: el agente no puede aplazarse tareas sin preguntarte.
-const aplazadas = join(raiz, '.claude/aplazamientos.txt');
-const permitidas = (existsSync(aplazadas) ? readFileSync(aplazadas, 'utf8').split(/\r?\n/) : [])
-  .filter((l) => l.startsWith(cambio + ':'))
-  .map((l) => l.slice(cambio.length + 1).trim())
-  .filter(Boolean);
+// Si no se pueden leer las tareas o los aplazamientos, no se sabe qué queda: este hook no bloquea por eso (siFalla: allow). Deja parar y lo dice, en stderr y como aviso para ti.
+try {
+  // Lo que tú dejas para más tarde, una línea por tarea: «tope-de-recargo: principio del texto de la tarea».
+  // Está en .claude/, que H-02 y H-08 protegen: el agente no puede aplazarse tareas sin preguntarte.
+  const aplazadas = join(raiz, '.claude/aplazamientos.txt');
+  const permitidas = (existsSync(aplazadas) ? readFileSync(aplazadas, 'utf8').split(/\r?\n/) : [])
+    .filter((l) => l.startsWith(cambio + ':'))
+    .map((l) => l.slice(cambio.length + 1).trim())
+    .filter(Boolean);
 
-const tareas = join(raiz, valores.cambios, cambio, valores.tareas);
-if (!existsSync(tareas)) seguir(1, `No existe ${valores.cambios}/${cambio}/${valores.tareas}, así que no se sabe qué tareas quedan.`);
-const abiertas = [...readFileSync(tareas, 'utf8').matchAll(/^\s*- \[ \]\s*(.+?)\s*$/gm)]
-  .map((m) => m[1])
-  .filter((t) => !permitidas.some((p) => t.startsWith(p)));
+  const tareas = join(raiz, valores.cambios, cambio, valores.tareas);
+  if (!existsSync(tareas)) seguir(1, `No existe ${valores.cambios}/${cambio}/${valores.tareas}, así que no se sabe qué tareas quedan.`);
+  const abiertas = [...readFileSync(tareas, 'utf8').matchAll(/^\s*- \[ \]\s*(.+?)\s*$/gm)]
+    .map((m) => m[1])
+    .filter((t) => !permitidas.some((p) => t.startsWith(p)));
 
-if (abiertas.length) seguir(abiertas.length, `Tareas sin marcar en ${valores.cambios}/${cambio}/${valores.tareas}: ${abiertas.length} (${abiertas.slice(0, 5).join('; ')}).`);
+  if (abiertas.length) seguir(abiertas.length, `Tareas sin marcar en ${valores.cambios}/${cambio}/${valores.tareas}: ${abiertas.length} (${abiertas.slice(0, 5).join('; ')}).`);
+} catch (error) {
+  const aviso = `H-05 no ha podido leer las tareas del cambio «${cambio}» (${error.message}). Se deja terminar sin comprobarlas: arréglalo y revisa a mano qué queda.`;
+  console.error(aviso);
+  console.log(JSON.stringify({ systemMessage: aviso }));
+  process.exit(0);
+}

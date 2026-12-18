@@ -2,6 +2,7 @@
   "evento": "PreToolUse",
   "matcher": "Read|Write|Bash",
   "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/que-afecta.mjs\"",
+  "siFalla": "allow",
   "codex": {
     "evento": "PreToolUse",
     "matcher": "Read|Write|Bash",

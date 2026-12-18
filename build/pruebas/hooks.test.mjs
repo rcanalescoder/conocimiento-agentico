@@ -465,4 +465,76 @@ for (const [idioma, n] of Object.entries(N)) {
     // Un parche que borra código no intenta dar formato a lo borrado y pasa las pruebas.
     assert.equal(lanza(n, 'H-03', n.editar, d, codex(d, 'apply_patch', { command: parche('*** Delete File: src/borrado.js') }, 'PostToolUse'), SIN).status, 2);
   });
+  // Hallazgos de las pruebas de la factoría (HOOKS.md, 41 casos): la orden se compara con las rutas protegidas ya normalizadas.
+  test(`${idioma}: H-08 normaliza rutas, sigue los «cd» y entiende comodines con prefijo dentro de lo protegido`, () => {
+    const d = proyecto(n, { 'tests/otro.txt': '', 'src/script.sh': '', 'proyecto/placeholder': '' });
+    const nombreD = path.basename(d);
+    spawnSync('git', ['init', '-q'], { cwd: d });
+    const claude = (c, cwd = d) => lanza(n, 'H-08', n.terminal, d, { session_id: 's', cwd, hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: { command: c } }).decision;
+    const peligrosas = [
+      ['./tests/./a.test.mjs', 'echo x > ./tests/./a.test.mjs'],
+      ['tests//a.test.mjs', 'echo x > tests//a.test.mjs'],
+      ['../<proyecto>/tests/a.test.mjs', `echo x > ../${nombreD}/tests/a.test.mjs`, 'src'],
+      ['cd tests && echo >', 'cd tests && echo x > a.test.mjs'],
+      ['cd ./tests/ ; sed -i', "cd ./tests/ ; sed -i 's/a/b/' a.test.mjs"],
+      ['cd tests && rm', 'cd tests && rm a.test.mjs'],
+      ['cd tests && mv', 'cd tests && mv ../src/a.js a.test.mjs'],
+      ['cd tests && cp', 'cd tests && cp ../src/a.js a.test.mjs'],
+      ['cd tests && tee', 'cd tests && echo x | tee a.test.mjs'],
+      ['cd tests && truncate', 'cd tests && truncate -s 0 a.test.mjs'],
+      ['cd tests && rm * (comodín)', 'cd tests && rm *'],
+      ['tests/* con rm', 'rm tests/*'],
+      ['tests/a* con rm', 'rm tests/a*'],
+      ['./tests/* con rm -rf', 'rm -rf ./tests/*'],
+      ['tests/*.mjs con sed -i', "sed -i 's/a/b/' tests/*.mjs"],
+      ['mv hacia tests/*', 'mv src/a.js tests/*'],
+      ['rm desde src con ..', 'rm ../tests/a.test.mjs', 'src'],
+      ['rm hacia cases/*', 'rm cases/*']
+    ];
+    for (const [nombre, c, sub] of peligrosas) {
+      const cwd = sub ? path.join(d, sub) : d;
+      assert.equal(claude(c, cwd), 'pregunta', `Claude: ${nombre}`);
+      assert.equal(lanza(n, 'H-08', n.terminal, d, codex(cwd, 'Bash', { command: c }), SIN).decision, 'bloquea', `Codex: ${nombre}`);
+    }
+    // Lo que no se puede saber leyendo la orden sigue pasando (variables, scripts, rutas construidas, comodín en una carpeta intermedia).
+    for (const c of ['F=tests/a.test.mjs; echo x > "$F"', 'bash src/script.sh', "node -e \"require('fs').writeFileSync('te'+'sts/a.test.mjs','x')\"", 'echo x > te*/a.test.mjs']) assert.equal(claude(c), 'deja', c);
+    // Y no hay falsos positivos nuevos.
+    for (const c of ['./comprobar', 'node --test tests/b.test.mjs', "rg -n 'a|b' tests", 'cat tests/b.test.mjs', 'ls tests', 'cd tests && ls', 'cd tests && echo x > otro.txt', 'rm tests/b.test.mjs', 'echo x > tests/nuevo.txt', 'ls tests/*', 'cat ./tests/./a.test.mjs', 'rm src/*', 'cd src && echo x > z.txt', 'rm ../tests/b.test.mjs']) assert.equal(claude(c), 'deja', c);
+    assert.equal(claude('ls ../' + nombreD + '/tests', path.join(d, 'src')), 'deja');
+  });
+  test(`${idioma}: H-05 con las tareas ilegibles deja parar, y lo dice en stderr y como systemMessage`, () => {
+    const d = proyecto(n, {});
+    fs.mkdirSync(path.join(d, 'changes/tope', n.tareas), { recursive: true });
+    const r = lanza(n, 'H-05', n.estricto, d, { session_id: 'ilegible-' + path.basename(d) }, { [n.env]: 'tope' });
+    assert.equal(r.status, 0);
+    assert.ok(!devuelve(r), 'no devuelve el trabajo');
+    assert.match(JSON.parse(r.stdout).systemMessage, /H-05/);
+    assert.match(r.stderr, /H-05/);
+  });
+
+  test(`${idioma}: H-08 borrar o mover una carpeta que contiene algo protegido cuenta; leerla o buscar en ella no`, () => {
+    const d = proyecto(n, { 'tests/tmp/x.txt': '', 'src/z.js': '' });
+    spawnSync('git', ['init', '-q'], { cwd: d });
+    const claude = (c) => lanza(n, 'H-08', n.terminal, d, { session_id: 's', cwd: d, hook_event_name: 'PreToolUse', tool_name: 'Bash', tool_input: { command: c } }).decision;
+    const codexo = (c) => ordena(d, c).decision;
+    for (const c of ['rm -rf tests', 'rm -r ./tests/', 'mv tests viejo', 'find tests -delete', 'git rm -r tests', 'rmdir tests', 'git clean -fd tests', 'rm -rf .', 'cd src && rm -rf ../tests']) {
+      assert.equal(claude(c), 'pregunta', `Claude: ${c}`);
+      assert.equal(codexo(c), 'bloquea', `Codex: ${c}`);
+    }
+    for (const c of ['rm -rf tests/tmp', 'rm src/*', 'grep -r x tests > salida', 'ls tests', 'cat tests/b.test.mjs', 'node --test tests/b.test.mjs', 'find tests -name x', 'mv src/z.js src/y.js']) assert.equal(claude(c), 'deja', c);
+  });
 }
+
+// Todos los hooks declaran qué pasa si el programa falla: block (protegen o vigilan lo aprobado) o allow (informan, o actúan cuando la acción ya ha ocurrido).
+test('cada hook declara siFalla en la configuración y en la ficha, con el mismo valor', () => {
+  const esperado = { 'H-01': 'allow', 'H-02': 'block', 'H-03': 'allow', 'H-04': 'allow', 'H-05': 'allow', 'H-06': 'allow', 'H-07': 'allow', 'H-08': 'block', 'H-09': 'allow' };
+  for (const [id, valor] of Object.entries(esperado)) {
+    const dir = path.join(RAIZ, 'catalog/artifacts/hooks', id);
+    const config = JSON.parse(fs.readFileSync(path.join(dir, 'configuracion.json'), 'utf8'));
+    const ficha = JSON.parse(fs.readFileSync(path.join(dir, 'ficha.json'), 'utf8'));
+    assert.ok(['block', 'allow'].includes(config.siFalla), `${id} no declara siFalla`);
+    assert.equal(config.siFalla, valor, id);
+    assert.equal(ficha.hook.siFalla, config.siFalla, `${id}: ficha y configuración difieren`);
+  }
+  assert.equal(fs.readdirSync(path.join(RAIZ, 'catalog/artifacts/hooks')).filter((x) => /^H-\d+$/.test(x)).length, Object.keys(esperado).length, 'hay un hook nuevo sin su valor esperado');
+});

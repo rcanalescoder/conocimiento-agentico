@@ -146,7 +146,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "Lo aprobado tiene que quedar protegido por algo que se ejecute, además de por esta instrucción. Configura los permisos para que no puedas editar los requisitos, los casos ni las pruebas que ya he aprobado, tampoco con órdenes de terminal, y un hook que pase las pruebas cada vez que edites. Pon otro que, cuando abras un fichero de código, te enseñe los requisitos, las decisiones y los contratos que lo nombran. Protege igual los propios permisos, el hook y la orden de comprobar, para que no puedas desactivarlos sin mi aprobación. Mi aprobación la registro yo en mi terminal, con una sola orden, aprobar, que me enseñe qué estoy aprobando antes de guardarlo; bloquéate también esa orden, para que nunca la ejecutes tú. Si la herramienta en la que trabajas no permite algo de esto, dímelo y explícame qué queda sin proteger."
+     "Lo aprobado tiene que quedar protegido por algo que se ejecute, además de por esta instrucción. Configura los permisos para que no puedas editar los requisitos, los casos ni las pruebas que ya he aprobado, tampoco con órdenes de terminal, y un hook que pase las pruebas cada vez que edites. Pon otro que, cuando abras un fichero de código, te enseñe los requisitos, las decisiones y los contratos que lo nombran. Protege igual los propios permisos, el hook y la orden de comprobar, para que no puedas desactivarlos sin mi aprobación. Mi aprobación la registro yo en mi terminal, con una sola orden, aprobar, que me enseñe qué estoy aprobando antes de guardarlo; bloquéate también esa orden, para que nunca la ejecutes tú. Un «sí» mío en la conversación no basta para cambiar algo aprobado: ese cambio lo ratifico yo con esa orden, fuera de la conversación. La regla de denegación de permisos de tu herramienta no sustituye a los hooks ni a las protecciones del repositorio que te pido más abajo: es una ayuda más. Si la herramienta en la que trabajas no permite algo de esto, dímelo y explícame qué queda sin proteger."
     ]
    ],
    "piezas": [
@@ -289,7 +289,7 @@ window.PETICION_INICIAL = {
     ],
     [
      1,
-     "Si tu herramienta solo carga los permisos y los hooks al abrir la sesión, dime cuándo tengo que cerrarla y abrirla de nuevo, y no des por activo ningún bloqueo hasta haberlo visto funcionar. Si tu herramienta no puede preguntarme desde un hook, lo protegido queda bloqueado y el cambio lo hago yo a mano; dímelo así al montarlo. Si tu herramienta no te deja escribir en su propia carpeta de configuración, prepara una orden que lo coloque todo y dime cuál es para que la lance yo. Cuando el proyecto esté preparado, enséñame una tabla con tres columnas: qué queda protegido por una comprobación que se ejecuta, qué depende solo de una instrucción escrita y qué queda sin proteger. Vuelve a enseñarme esa tabla cada vez que apruebe una decisión o deje un requisito sin prueba. Y demuéstramelo con un requisito de ejemplo: intenta cambiar un valor esperado aprobado, primero editando y luego por terminal, e intenta integrar con una prueba que falla, y enséñame que las tres cosas se bloquean. Enséñame también el recorrido de ese requisito, fichero a fichero: la petición de la que sale, su ficha, sus casos, su prueba, el código y la evidencia."
+     "Si tu herramienta solo carga los permisos y los hooks al abrir la sesión, dime cuándo tengo que cerrarla y abrirla de nuevo, y no des por activo ningún bloqueo hasta haberlo visto funcionar. Si tu herramienta no puede preguntarme desde un hook, lo protegido queda bloqueado y el cambio lo hago yo a mano; dímelo así al montarlo. Si tu herramienta no te deja escribir en su propia carpeta de configuración, prepara una orden que lo coloque todo y dime cuál es para que la lance yo; después de que la lance, comprueba que los hooks están en su sitio y responden. Cuando el proyecto esté preparado, enséñame una tabla con tres columnas: qué queda protegido por una comprobación que se ejecuta, qué depende solo de una instrucción escrita y qué queda sin proteger. Vuelve a enseñarme esa tabla cada vez que apruebe una decisión o deje un requisito sin prueba. Y demuéstramelo con un requisito de ejemplo: intenta cambiar un valor esperado aprobado, primero editando y luego por terminal, e intenta integrar con una prueba que falla, y enséñame que las tres cosas se bloquean. Enséñame también el recorrido de ese requisito, fichero a fichero: la petición de la que sale, su ficha, sus casos, su prueba, el código y la evidencia."
     ]
    ],
    "piezas": [
@@ -302,7 +302,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "Apunta en conocimiento-agentico.json, en la raíz del proyecto, una lista, piezas, con las piezas del catálogo de hardMent que uses. De cada una, su identificador (id), su versión, su huella si el catálogo te la da, la ruta donde la has dejado y si la has adaptado. La primera es esta petición, que no tiene ruta: P-142, versión 1.3."
+     "Apunta en conocimiento-agentico.json, en la raíz del proyecto, una lista, piezas, con las piezas del catálogo de hardMent que uses. De cada una, su identificador (id), su versión, su huella si el catálogo te la da, la ruta donde la has dejado y si la has adaptado. La primera es esta petición, que no tiene ruta: P-142, versión 1.4."
     ]
    ],
    "piezas": []
@@ -416,7 +416,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "What is approved has to be protected by something that runs, as well as by this instruction. Set up the permissions so that you cannot edit the requirements, cases or tests I have already approved, not even with terminal commands, and set up a hook that runs the tests every time you edit. Set up another one that, when you open a code file, shows you the requirements, decisions and contracts that name it. Protect the permissions themselves, the hook and the check command in the same way, so that you cannot disable them without my approval. I record my approval myself in my terminal, with a single command, approve, that shows me what I am approving before saving it; block that command for yourself too, so that you never run it. If the tool you are working in does not allow any part of this, tell me and explain what is left unprotected."
+     "What is approved has to be protected by something that runs, as well as by this instruction. Set up the permissions so that you cannot edit the requirements, cases or tests I have already approved, not even with terminal commands, and set up a hook that runs the tests every time you edit. Set up another one that, when you open a code file, shows you the requirements, decisions and contracts that name it. Protect the permissions themselves, the hook and the check command in the same way, so that you cannot disable them without my approval. I record my approval myself in my terminal, with a single command, approve, that shows me what I am approving before saving it; block that command for yourself too, so that you never run it. A \"yes\" from me in the conversation is not enough to change something approved: I ratify that change myself with that command, outside the conversation. The permission denial rule of your tool does not replace the hooks or the protections of the repository that I ask for further down: it is one more help. If the tool you are working in does not allow any part of this, tell me and explain what is left unprotected."
     ]
    ],
    "piezas": [
@@ -559,7 +559,7 @@ window.PETICION_INICIAL = {
     ],
     [
      1,
-     "If your tool only loads permissions and hooks when the session opens, tell me when I have to close it and open it again, and do not treat any block as active until you have seen it work. If your tool cannot ask me from a hook, what is protected stays blocked and I make the change by hand; tell me so when you set it up. If your tool does not let you write in its own configuration folder, prepare a command that puts everything in place and tell me which one it is so that I can run it. When the project is ready, show me a table with three columns: what is protected by a check that runs, what depends only on a written instruction and what is left unprotected. Show me that table again every time I approve a decision or leave a requirement without a test. And prove it to me with an example requirement: try to change an approved expected value, first by editing and then from the terminal, and try to merge with a failing test, and show me that all three are blocked. Show me as well the path of that requirement, file by file: the request it comes from, its entry, its cases, its test, the code and the evidence."
+     "If your tool only loads permissions and hooks when the session opens, tell me when I have to close it and open it again, and do not treat any block as active until you have seen it work. If your tool cannot ask me from a hook, what is protected stays blocked and I make the change by hand; tell me so when you set it up. If your tool does not let you write in its own configuration folder, prepare a command that puts everything in place and tell me which one it is so that I can run it; after I run it, check that the hooks are in place and respond. When the project is ready, show me a table with three columns: what is protected by a check that runs, what depends only on a written instruction and what is left unprotected. Show me that table again every time I approve a decision or leave a requirement without a test. And prove it to me with an example requirement: try to change an approved expected value, first by editing and then from the terminal, and try to merge with a failing test, and show me that all three are blocked. Show me as well the path of that requirement, file by file: the request it comes from, its entry, its cases, its test, the code and the evidence."
     ]
    ],
    "piezas": [
@@ -572,7 +572,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "Note in conocimiento-agentico.json, in the project root, a list, piezas, with the hardMent catalogue pieces you use. For each one, its identifier (id), its version, its fingerprint if the catalogue gives it to you, the path where you have left it and whether you have adapted it. The first is this prompt, which has no path: P-142, version 1.3."
+     "Note in conocimiento-agentico.json, in the project root, a list, piezas, with the hardMent catalogue pieces you use. For each one, its identifier (id), its version, its fingerprint if the catalogue gives it to you, the path where you have left it and whether you have adapted it. The first is this prompt, which has no path: P-142, version 1.4."
     ]
    ],
    "piezas": []
