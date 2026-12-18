@@ -11,8 +11,8 @@
     "es": "Antes de lanzar una orden de terminal, te pregunta si puede cambiar algo ratificado. Completa a H-02, que solo ve las ediciones. Protege de los descuidos del agente leyendo el texto de la orden (entiende rutas como ./tests/./f, un cd a una carpeta protegida y comodines como tests/*), pero no detiene a quien quiera saltárselo: una variable, un script o una ruta construida pasan sin que la orden nombre lo protegido. La barrera de verdad es la verja del repositorio (P-043), que compara con la rama principal y rechaza el cambio al integrarlo; compara también lo ratificado antes de cada commit. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. En Codex no puede preguntar: bloquea y la orden la lanza la persona a mano.",
     "en": "Before a terminal command runs, asks you if it could change something ratified. It completes H-02, which only sees edits. It protects against the agent's slips by reading the text of the command (it understands paths such as ./tests/./f, a cd into a protected folder and wildcards such as tests/*), but it does not stop anyone who wants to get round it: a variable, a script or a built path goes through without the command naming what is protected. The real barrier is the repository gate (P-043), which compares with the main branch and rejects the change when it is merged; also compare what is ratified before each commit. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. In Codex it cannot ask: it blocks and the person runs the command by hand."
   },
-  "version": "1.4",
-  "huella": "sha256:7be0fb6b910819696fcb3b7e93ff6ba45473e34e81b2ea956f6abfb825bb5159",
+  "version": "1.5",
+  "huella": "sha256:cedb497080f24c4dc419f7aa58c483f117b035dafa7dfa8a43dbc9cb75406dbf",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "1.0",
@@ -31,7 +31,7 @@
     },
     "programa": {
       "fichero": "vigilar-terminal.mjs",
-      "huella": "sha256:2ab9f84db4fc14c00d7876962b429b399df5291e062f89b044b4d76c58f8e52a"
+      "huella": "sha256:6b69d63bf16c79125cbae333f317c0731cebae6dc47b27cb130e68dff04caf82"
     }
   },
   "incompleto": false,

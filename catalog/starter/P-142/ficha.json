@@ -12,8 +12,8 @@
     "en": "The prompt a new application starts with: what the first one in the book asked for and, in addition, the checks that stop what has been approved from depending on the agent’s word."
   },
   "grupo": null,
-  "version": "1.4",
-  "huella": "sha256:8c131ec383e8e49a5c61dd6d683f38e82817f91df5a9c2e6982d479eec238b1f",
+  "version": "1.5",
+  "huella": "sha256:93a02c80ad13a039d3e7358dfe50328db4130e29bdf6792a49c10971989f504f",
   "archivo": "peticion.md",
   "versionAnterior": {
     "version": "1.0",

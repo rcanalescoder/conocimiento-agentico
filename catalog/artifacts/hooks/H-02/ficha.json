@@ -11,8 +11,8 @@
     "es": "Antes de editar, te pregunta si el cambio toca especificaciones, casos o pruebas ya ratificados, y bloquea si la lista de pruebas protegidas está rota. Las pruebas nuevas se crean sin preguntar. No ve las órdenes de terminal: para eso está H-08. Avisa pronto; lo que impide integrar es la verja (P-043), porque compara con la rama principal. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. En Codex no puede preguntar: bloquea y el cambio lo hace la persona a mano. Solo ve las ediciones con apply_patch; lo que se cambie desde la terminal lo mira H-08.",
     "en": "Before an edit, asks you if the change touches specifications, cases or tests that are already ratified, and blocks if the list of protected tests is broken. New tests are created without asking. It does not see terminal commands: H-08 does that. It warns early; what stops a change from being merged is the gate (P-043), because it compares with the main branch. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. In Codex it cannot ask: it blocks and the person makes the change by hand. It only sees edits made with apply_patch; whatever is changed from the terminal is checked by H-08."
   },
-  "version": "2.3",
-  "huella": "sha256:0248d75fe1fac09197236f7855819fa8738477a9aba5082df71191456d88a885",
+  "version": "2.4",
+  "huella": "sha256:c6d5113f1f7f0ac0beff33fa850c761877acbde5e3236d2f497958bd6b21e2b6",
   "archivo": "configuracion.json",
   "versionAnterior": {
     "version": "2.0",
@@ -31,7 +31,7 @@
     },
     "programa": {
       "fichero": "proteger-ratificado.mjs",
-      "huella": "sha256:11e8f7571e2916124f3f27801d4accb79fe4568a3f563c03adef0f854269dd32"
+      "huella": "sha256:20547d9f956b95c0d5be661b1e8a5047bf3016ad03441f311c92701db8c98dce"
     }
   },
   "incompleto": false,

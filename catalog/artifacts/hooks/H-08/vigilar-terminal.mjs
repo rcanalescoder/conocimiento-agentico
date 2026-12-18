@@ -133,7 +133,7 @@ try {
 
   const inventario = join(raiz, valores.aprobadas);
   const pruebas = existsSync(inventario)
-    ? [...readFileSync(inventario, 'utf8').matchAll(/^\s*(?:-\s*)?prueba:\s*["']?([^"'#\r\n]+?)["']?\s*(?:#.*)?$/gm)].map((m) => m[1])
+    ? [...readFileSync(inventario, 'utf8').matchAll(/^\s*(?:-\s*)?(?:prueba|test):\s*["']?([^"'#\r\n]+?)["']?\s*(?:#.*)?$/gm)].map((m) => m[1])
     : [];
   // «cases/» se busca también sin la barra final, para ver órdenes como «rm -r cases». .claude/ y .codex/ cuentan siempre.
   const rutas = [...new Set([...valores['protegido.carpetas'], ...valores['protegido.ficheros'], especificaciones, '.claude/', '.codex/', ...pruebas].map(sinBarra))];

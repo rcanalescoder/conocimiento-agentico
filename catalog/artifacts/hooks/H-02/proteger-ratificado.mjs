@@ -10,7 +10,7 @@ import { basename, dirname, join, posix, relative, resolve, sep } from 'node:pat
 // Valores por defecto. No los cambies aquí: lo que tu proyecto tenga distinto va en .claude/hooks/proyecto.json. H-08 lee las mismas claves.
 const CARPETAS = ['cases/', 'tests/dientes/', '.claude/', '.codex/'];
 const FICHEROS = ['docs/constitucion.md', 'tests/dientes.yaml'];
-// Las pruebas ratificadas, una por línea: «- prueba: tests/comision.test.mjs» (clave «aprobadas»).
+// Las pruebas ratificadas, una por línea: «- prueba: tests/comision.test.mjs» (clave «aprobadas»); también se lee la forma inglesa «- test:».
 // Las que no están en la lista se pueden crear y cambiar sin permiso. Si el proyecto no tiene la lista, no se protege ninguna.
 const INVENTARIO = 'tests/dientes.yaml';
 // Una especificación está ratificada si lo dice en una línea como «Estado: ratificada» o «status: ratified», también en la cabecera de la ficha.
@@ -102,9 +102,9 @@ function pruebasRatificadas(raiz, inventario) {
   const ruta = join(raiz, inventario);
   if (!existsSync(ruta)) return [];
   const texto = readFileSync(ruta, 'utf8');
-  const pruebas = [...texto.matchAll(/^\s*(?:-\s*)?prueba:\s*["']?([^"'#\r\n]+?)["']?\s*(?:#.*)?$/gm)].map((m) => m[1]);
+  const pruebas = [...texto.matchAll(/^\s*(?:-\s*)?(?:prueba|test):\s*["']?([^"'#\r\n]+?)["']?\s*(?:#.*)?$/gm)].map((m) => m[1]);
   const entradas = texto.split(/\r?\n/).filter((l) => /^\s*-\s/.test(l)).length;
-  if (entradas !== pruebas.length) bloquear(`${inventario} tiene alguna entrada sin su línea «prueba:».`);
+  if (entradas !== pruebas.length) bloquear(`${inventario} tiene alguna entrada sin su línea «prueba:» (ni «test:»).`);
   if (new Set(pruebas).size !== pruebas.length) bloquear(`${inventario} tiene una prueba repetida.`);
   const perdida = pruebas.find((p) => !existsSync(join(raiz, p)));
   if (perdida) bloquear(`${inventario} nombra ${perdida}, que no existe.`);

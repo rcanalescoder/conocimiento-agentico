@@ -85,7 +85,7 @@ window.PETICION_INICIAL = {
     ],
     [
      1,
-     " Las palabras de la aplicación van en docs/glosario.md. Las de nuestra forma de trabajar son las que vienen ahora y no cambian de un proyecto a otro: cópialas en docs/metodo.md y úsalas siempre así. El propósito es para qué existe la aplicación. Una intención es una petición mía, con mis palabras. Un cambio es lo que me propones para resolverla. Un requisito es algo concreto que la aplicación tiene que cumplir, escrito en su propia ficha. Un caso es un ejemplo de ese requisito con su resultado esperado. Una prueba es el programa que lo comprueba. Una decisión es una elección técnica con su motivo. Un contrato es lo que acuerdan dos partes del programa para entenderse. La evidencia es lo que salió al ejecutar las pruebas. Cuando apruebo una versión exacta de algo, con mi nombre y la fecha, decimos que está ratificada. La especificación es el conjunto de los requisitos ratificados, con sus casos y sus contratos."
+     " Las palabras de la aplicación van en docs/glosario.md; cada término lleva también, en una columna «No usar», las palabras que no hay que emplear para él (sinónimos que confunden o nombres antiguos). Las de nuestra forma de trabajar son las que vienen ahora y no cambian de un proyecto a otro: cópialas en docs/metodo.md y úsalas siempre así. El propósito es para qué existe la aplicación. Una intención es una petición mía, con mis palabras. Un cambio es lo que me propones para resolverla. Un requisito es algo concreto que la aplicación tiene que cumplir, escrito en su propia ficha. Un caso es un ejemplo de ese requisito con su resultado esperado. Una prueba es el programa que lo comprueba. Una decisión es una elección técnica con su motivo. Un contrato es lo que acuerdan dos partes del programa para entenderse. La evidencia es lo que salió al ejecutar las pruebas. Cuando apruebo una versión exacta de algo, con mi nombre y la fecha, decimos que está ratificada. La especificación es el conjunto de los requisitos ratificados, con sus casos y sus contratos."
     ]
    ],
    "piezas": [
@@ -302,7 +302,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "Apunta en conocimiento-agentico.json, en la raíz del proyecto, una lista, piezas, con las piezas del catálogo de hardMent que uses. De cada una, su identificador (id), su versión, su huella si el catálogo te la da, la ruta donde la has dejado y si la has adaptado. La primera es esta petición, que no tiene ruta: P-142, versión 1.4."
+     "Apunta en conocimiento-agentico.json, en la raíz del proyecto, una lista, piezas, con las piezas del catálogo de hardMent que uses. De cada una, su identificador (id), su versión, su huella si el catálogo te la da, la ruta donde la has dejado y si la has adaptado. La primera es esta petición, que no tiene ruta: P-142, versión 1.5."
     ]
    ],
    "piezas": []
@@ -355,7 +355,7 @@ window.PETICION_INICIAL = {
     ],
     [
      1,
-     " The words of the application go in docs/glossary.md. The words for our way of working are the ones that follow, and they do not change from one project to another: copy them into docs/method.md and always use them like this. The purpose is why the application exists. An intention is a request of mine, in my own words. A change is what you propose in order to deal with it. A requirement is something specific the application has to do, written in its own entry. A case is an example of that requirement with its expected result. A test is the program that checks it. A decision is a technical choice with its reason. A contract is what two parts of the program agree so that they can understand each other. The evidence is what came out when the tests were run. When I approve an exact version of something, with my name and the date, we say it is ratified. The specification is the set of ratified requirements, with their cases and contracts."
+     " The words of the application go in docs/glossary.md; each term also carries, in an «Avoid» column, the words that must not be used for it (synonyms that confuse or old names). The words for our way of working are the ones that follow, and they do not change from one project to another: copy them into docs/method.md and always use them like this. The purpose is why the application exists. An intention is a request of mine, in my own words. A change is what you propose in order to deal with it. A requirement is something specific the application has to do, written in its own entry. A case is an example of that requirement with its expected result. A test is the program that checks it. A decision is a technical choice with its reason. A contract is what two parts of the program agree so that they can understand each other. The evidence is what came out when the tests were run. When I approve an exact version of something, with my name and the date, we say it is ratified. The specification is the set of ratified requirements, with their cases and contracts."
     ]
    ],
    "piezas": [
@@ -572,7 +572,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "Note in conocimiento-agentico.json, in the project root, a list, piezas, with the hardMent catalogue pieces you use. For each one, its identifier (id), its version, its fingerprint if the catalogue gives it to you, the path where you have left it and whether you have adapted it. The first is this prompt, which has no path: P-142, version 1.4."
+     "Note in conocimiento-agentico.json, in the project root, a list, piezas, with the hardMent catalogue pieces you use. For each one, its identifier (id), its version, its fingerprint if the catalogue gives it to you, the path where you have left it and whether you have adapted it. The first is this prompt, which has no path: P-142, version 1.5."
     ]
    ],
    "piezas": []

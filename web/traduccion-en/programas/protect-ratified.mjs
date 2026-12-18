@@ -10,7 +10,7 @@ import { basename, dirname, join, posix, relative, resolve, sep } from 'node:pat
 // Default values. Do not change them here: whatever differs in your project goes in .claude/hooks/project.json. H-08 reads the same keys.
 const FOLDERS = ['cases/', 'tests/teeth/', '.claude/', '.codex/'];
 const FILES = ['docs/constitution.md', 'tests/teeth.yaml'];
-// The ratified tests, one per line: "- test: tests/fee.test.mjs" (key "approved").
+// The ratified tests, one per line: "- test: tests/fee.test.mjs" (key "approved"); the Spanish form "- prueba:" is read too.
 // Tests that are not on the list can be created and changed without permission. If the project has no list, none is protected.
 const INVENTORY = 'tests/teeth.yaml';
 // A specification is ratified if it says so in a line such as "Status: ratified".
@@ -102,9 +102,9 @@ function ratifiedTests(root, inventory) {
   const path = join(root, inventory);
   if (!existsSync(path)) return [];
   const text = readFileSync(path, 'utf8');
-  const tests = [...text.matchAll(/^\s*(?:-\s*)?test:\s*["']?([^"'#\r\n]+?)["']?\s*(?:#.*)?$/gm)].map((m) => m[1]);
+  const tests = [...text.matchAll(/^\s*(?:-\s*)?(?:test|prueba):\s*["']?([^"'#\r\n]+?)["']?\s*(?:#.*)?$/gm)].map((m) => m[1]);
   const entries = text.split(/\r?\n/).filter((l) => /^\s*-\s/.test(l)).length;
-  if (entries !== tests.length) block(`${inventory} has an entry without its "test:" line.`);
+  if (entries !== tests.length) block(`${inventory} has an entry without its "test:" line (or "prueba:").`);
   if (new Set(tests).size !== tests.length) block(`${inventory} has a repeated test.`);
   const missing = tests.find((p) => !existsSync(join(root, p)));
   if (missing) block(`${inventory} names ${missing}, which does not exist.`);

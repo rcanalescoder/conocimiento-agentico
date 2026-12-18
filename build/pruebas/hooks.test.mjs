@@ -68,6 +68,27 @@ for (const [idioma, n] of Object.entries(N)) {
     for (const x of ['021', '022', '023', '024']) { const f = `specs/juego/FR-${x}.md`; assert.equal(edita(f), 'deja', f); assert.equal(ordena(f), 'deja', f); }
   });
 
+  test(`${idioma}: H-02 y H-08 leen el inventario de pruebas aprobadas con «prueba:», con «test:» o mezclado, y una entrada sin ninguna sigue bloqueando`, () => {
+    const inv = (t) => proyecto(n, { [`${n.dientes}.yaml`]: t });
+    const edita = (d, f) => lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, f) } }).decision;
+    const ordena = (d, f) => lanza(n, 'H-08', n.terminal, d, { tool_input: { command: `echo x > ${f}` } }).decision;
+    const formas = {
+      castellano: '- requisito: FR-018\n  revision: r1\n  prueba: tests/a.test.mjs\n  valor: 200\n- requisito: FR-019\n  prueba: tests/b.test.mjs\n',
+      ingles: '- requirement: FR-018\n  revision: r1\n  test: tests/a.test.mjs\n  value: 200\n  owner: reglas\n- requirement: FR-019\n  test: tests/b.test.mjs\n',
+      mezclado: '- requisito: FR-018\n  prueba: tests/a.test.mjs\n- requirement: FR-019\n  test: tests/b.test.mjs\n'
+    };
+    for (const [nombre, texto] of Object.entries(formas)) {
+      const d = inv(texto);
+      assert.equal(edita(d, 'src/a.js'), 'deja', nombre);
+      assert.equal(edita(d, 'tests/a.test.mjs'), 'pregunta', nombre);
+      assert.equal(edita(d, 'tests/b.test.mjs'), 'pregunta', nombre);
+      assert.equal(ordena(d, 'src/a.js'), 'deja', nombre);
+      assert.equal(ordena(d, 'tests/b.test.mjs'), 'pregunta', nombre);
+    }
+    const roto = inv('- requirement: FR-018\n  test: tests/a.test.mjs\n- requirement: FR-019\n  value: 3\n');
+    assert.equal(edita(roto, 'src/a.js'), 'bloquea');
+  });
+
   test(`${idioma}: H-02 bloquea si no puede comprobarlo`, () => {
     for (const malo of [`- ${n.prueba}: tests/a.test.mjs\n- ${n.prueba}: tests/a.test.mjs\n`, `- ${n.prueba}: tests/no-existe.mjs\n`, '- regla: COM-001\n']) {
       const d = proyecto(n, { [`${n.dientes}.yaml`]: malo });

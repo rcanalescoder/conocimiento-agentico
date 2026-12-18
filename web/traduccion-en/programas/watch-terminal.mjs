@@ -133,7 +133,7 @@ try {
 
   const inventory = join(root, values.approved);
   const tests = existsSync(inventory)
-    ? [...readFileSync(inventory, 'utf8').matchAll(/^\s*(?:-\s*)?test:\s*["']?([^"'#\r\n]+?)["']?\s*(?:#.*)?$/gm)].map((m) => m[1])
+    ? [...readFileSync(inventory, 'utf8').matchAll(/^\s*(?:-\s*)?(?:test|prueba):\s*["']?([^"'#\r\n]+?)["']?\s*(?:#.*)?$/gm)].map((m) => m[1])
     : [];
   // "cases/" is also looked for without its final slash, to catch commands such as "rm -r cases".
   const paths = [...new Set([...values['protected.folders'], ...values['protected.files'], specifications, '.claude/', '.codex/', ...tests].map(withoutSlash))];
