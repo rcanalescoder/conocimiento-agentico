@@ -8,12 +8,14 @@
   <title>Glosario del catálogo SDD · hardMent</title>
   <link rel="icon" href="../recursos/favicon-hardment.svg">
   <link rel="stylesheet" href="../recursos/fonts/fonts.css">
+  <link rel="stylesheet" href="../catalogo-base.css">
   <link rel="stylesheet" href="glosario.css">
 </head>
 <body>
   <a class="salto" href="#contenido" data-t="salto">Saltar al contenido</a>
 
   <!-- hardment:cabecera -->
+  <div class="catalogo-sdd">
 
   <section class="local">
     <h1 data-t="titulo">Glosario</h1>
@@ -30,11 +32,14 @@
   <main class="glosario" id="contenido">
     <nav class="indice" aria-label="Términos" data-t-label="terminos">
       <label class="filtro"><span class="oculto" data-t="buscar">Buscar un término</span><input type="search" data-filtro autocomplete="off" spellcheck="false"></label>
-      <div class="lista" data-lista></div>
+      <button class="indice__abrir" type="button" aria-controls="familias" aria-expanded="false" data-t="terminos">Términos</button>
+      <div class="lista" id="familias" data-lista></div>
       <p class="sin-resultados" data-nada hidden></p>
     </nav>
     <div class="panel" data-panel aria-live="polite"><p class="cargando" data-t="cargando">Cargando las fichas…</p></div>
   </main>
+
+  </div>
 
   <script src="glosario.js"></script>
 

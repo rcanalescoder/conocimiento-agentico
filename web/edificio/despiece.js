@@ -449,13 +449,6 @@
     function dibujaBandeja(bj) {
       const c = bj.b.color, e = colorBandeja(bj), oficio = bj.b.grupo !== 'proyecto';
       const y = bj.y + bj.dy, x0 = bj.x0 + bj.dx, x1 = bj.x1 + bj.dx, z0 = bj.z0 + bj.dz, z1 = bj.z1 + bj.dz;
-      const enSuelo = suave((bj.a - 0.7) / 0.3);
-      if (enSuelo > 0) {
-        ctx.save();
-        ctx.shadowColor = `rgba(16,35,63,${0.22 * enSuelo})`; ctx.shadowBlur = 20; ctx.shadowOffsetY = 9;
-        poligono([proyecta(x0, y - bj.grosor, z0), proyecta(x1, y - bj.grosor, z0), proyecta(x1, y - bj.grosor, z1), proyecta(x0, y - bj.grosor, z1)], '#ffffff');
-        ctx.restore();
-      }
       const suelo = oficio ? GRIS.sueloOficio : GRIS.suelo;
       const r = caja(x0, z0, x1, z1, y - bj.grosor, y, c, {
         tapa: mezcla(mezcla(suelo, claro(c, 0.9), 0.75), claro(c, 0.8), e),
@@ -624,7 +617,6 @@
         ocupados.push([x, y, w]);
         ctx.globalAlpha = v;
         ctx.save();
-        ctx.shadowColor = 'rgba(16,35,63,.22)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 3;
         ctx.beginPath(); ctx.roundRect(x, y, w, altoEt, 5); ctx.fillStyle = '#ffffff'; ctx.fill();
         ctx.restore();
         ctx.beginPath(); ctx.roundRect(x, y, w, altoEt, 5); ctx.strokeStyle = mezcla(bj.b.color, '#ffffff', 0.45); ctx.lineWidth = 1; ctx.stroke();
@@ -869,13 +861,13 @@
     if (clave === 'cap') {
       // una losa maciza y, al lado, un hueco
       P.rombo(0.62, -0.1, 0.01, 0.37, '#ffffff', '#8f9bb0', 1.4);
-      ctx.save(); ctx.shadowColor = 'rgba(16,35,63,.2)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3;
+      ctx.save();
       P.caja(-0.82, -0.47, -0.08, 0.27, 0, 0.18, marino, { tapa: '#b4c0d4', lateral: s => oscuro('#b4c0d4', 0.22 + s * 0.5), trazo: '#ffffff' });
       ctx.restore();
     } else if (clave === 'dim') {
       // una planta: su bandeja con unas cuantas losas
       cam.k = alto * 0.36; cam.py = alto * 0.04;
-      ctx.save(); ctx.shadowColor = 'rgba(16,35,63,.2)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3;
+      ctx.save();
       P.caja(-1.45, -0.95, 1.45, 0.95, -0.2, 0, marino, { tapa: claro(marino, 0.82), lateral: s => claro(marino, 0.3 - s * 0.6), trazo: oscuro(marino, 0.05), grosor: 1.2 });
       ctx.restore();
       [[-0.92, -0.42, 1], [-0.0, -0.42, 1], [0.92, -0.42, 1], [-0.92, 0.42, 1], [0, 0.42, 0], [0.92, 0.42, 0]].forEach(([x, z, llena]) => {
@@ -885,14 +877,14 @@
     } else if (clave === 'V') {
       // una capacidad con su valla
       cam.k = alto * 0.5; cam.py = alto * 0.2;
-      ctx.save(); ctx.shadowColor = 'rgba(16,35,63,.2)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3;
+      ctx.save();
       P.caja(-0.4, -0.4, 0.4, 0.4, 0, 0.16, marino, { tapa: '#b4c0d4', lateral: s => oscuro('#b4c0d4', 0.22 + s * 0.5), trazo: '#ffffff' });
       ctx.restore();
       P.valla(0, 0, 0.16, 0.52, 0.5, col.V, 1);
     } else if (clave === 'R') {
       // la petición de arranque y una capacidad ya marcada
       cam.k = alto * 0.3; cam.py = alto * 0.06;
-      ctx.save(); ctx.shadowColor = 'rgba(16,35,63,.2)'; ctx.shadowBlur = 6; ctx.shadowOffsetY = 3;
+      ctx.save();
       P.pliego(-0.25, -0.2, 0.55, 1.35, 0.95, col.R, { filas: 5 });
       ctx.restore();
       const a = P.proyecta(0.6, 0.55, 0.75), b = P.proyecta(1.25, 0, 1.45);
@@ -900,7 +892,7 @@
       P.marca(b, alto * 0.13, col.R, 1);
     } else {
       cam.k = alto * (clave === 'H' ? 0.66 : 0.74); cam.py = alto * (clave === 'H' ? 0.36 : clave === 'S' ? 0.12 : 0.04);
-      ctx.save(); ctx.shadowColor = 'rgba(16,35,63,.22)'; ctx.shadowBlur = 8; ctx.shadowOffsetY = 4;
+      ctx.save();
       P.pieza(clave, 0, 0, 0, clave === 'H' ? 0.36 : 0.44, { color: col[clave] });
       ctx.restore();
     }

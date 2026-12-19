@@ -5,7 +5,7 @@
   'use strict';
 
   window.arrancaCatalogo = function (C) {
-    const COL = { P: '#15813b', S: '#7a4fc0', H: '#d9692b', ADR: '#2f6fb5', R: '#15813b', V: '#18202c' };
+    const COL = { P: '#126b33', S: '#7a4fc0', H: '#a64b17', ADR: '#1f4f8a', R: '#126b33', V: '#18202c' };
     const VERJAS = window.PETICION_INICIAL || null;   // la petición inicial, con las verjas dentro
     if (VERJAS && VERJAS.colores) C.dimensiones.forEach(d => { if (VERJAS.colores[d.id]) d.color = VERJAS.colores[d.id]; });
     // Las verjas van dentro de la petición inicial: sus frases se suman a las de siempre y sus capacidades quedan pedidas.
@@ -122,7 +122,7 @@
       { k: 'H', t: 'statH', n: CIFRAS.hooks, color: COL.H, lee: 'readH', eco: 'ecoH' },
       { k: 'R', t: 'statR', n: CIFRAS.enElArranque, color: COL.R, lee: 'readR', eco: 'ecoR' }
     ];
-    if (VERJAS) CLAVES.push({ k: 'V', t: 'statV', n: valladas().length, color: COL.V, lee: 'readV', eco: 'ecoV' });
+    if (VERJAS) CLAVES.push({ k: 'V', t: 'statV', n: valladas().length, color: 'var(--cat-prueba)', lee: 'readV', eco: 'ecoV' });
     const CLAVE = new Map(CLAVES.map(c => [c.k, c]));
     const TIPO_TXT = { P: 'prompt', S: 'skill', H: 'hook', ADR: 'adrKind' };
     // El desglose de cada cifra, contado en los datos: [muestra, texto, cuántas]. Las filas a cero no salen.
@@ -437,16 +437,24 @@
     }
     function pintaCarril() {
       const c = $('[data-carril]');
+      const plantaActual = ruta.dim === BASE.id ? BASE : DIM.get(ruta.dim);
       c.replaceChildren(
         h('h2', { id: 'carril-titulo', class: 'carril__titulo' }, T('railTitle')),
         h('a', { href: '#/arranque', class: 'carril__arranque' + (ruta.tipo === 'arranque' ? ' es-activa' : '') }, h('span', { class: 'mu mu--arranque' }), T('railStart')),
         deExiste.length ? h('a', { href: '#/ya-existe', class: 'carril__existe' + (ruta.tipo === 'existe' ? ' es-activa' : '') }, T('railExisting')) : null,
-        h('p', { class: 'carril__grupo' }, T('railProject')),
-        h('ol', { class: 'carril__lista' }, proyecto.slice().reverse().map(d => filaCarril(d, 'proyecto'))),
-        h('p', { class: 'carril__grupo' }, T('baseWord')),
-        h('ol', { class: 'carril__lista' }, filaCarril(Object.assign({ capacidades: null }, BASE), 'base')),
-        h('p', { class: 'carril__grupo' }, T('railCraft')),
-        h('ol', { class: 'carril__lista' }, oficio.slice().reverse().map(d => filaCarril(d, 'oficio'))),
+        h('button', { type: 'button', class: 'carril__selector', 'aria-controls': 'plantas', 'aria-expanded': 'false',
+          onclick: e => {
+            const boton = e.currentTarget;
+            boton.setAttribute('aria-expanded', String(boton.getAttribute('aria-expanded') !== 'true'));
+          }
+        }, T('viewFloor'), plantaActual ? ' · ' + tx(plantaActual.nombre) : null),
+        h('div', { id: 'plantas', class: 'carril__plantas' },
+          h('p', { class: 'carril__grupo' }, T('railProject')),
+          h('ol', { class: 'carril__lista' }, proyecto.slice().reverse().map(d => filaCarril(d, 'proyecto'))),
+          h('p', { class: 'carril__grupo' }, T('baseWord')),
+          h('ol', { class: 'carril__lista' }, filaCarril(Object.assign({ capacidades: null }, BASE), 'base')),
+          h('p', { class: 'carril__grupo' }, T('railCraft')),
+          h('ol', { class: 'carril__lista' }, oficio.slice().reverse().map(d => filaCarril(d, 'oficio')))),
         h('a', { href: '#/piezas', class: 'carril__todo' + (ruta.tipo === 'piezas' ? ' es-activa' : '') }, TC('railAll')),
         ...(ES_EQUIPO ? [h('a', { href: '#/cambios', class: 'carril__todo' + (ruta.tipo === 'cambios' ? ' es-activa' : '') }, T('changesLink'))] : []));
       c.querySelectorAll('[data-ancho]').forEach(b => { b.style.width = (Number(b.getAttribute('data-ancho')) * 100).toFixed(1) + '%'; });

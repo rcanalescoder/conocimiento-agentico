@@ -16,7 +16,6 @@
   const catalogo = frag => `../?lang=${L}#/${frag}`;
   const BLOQUES = A.bloques, PORN = new Map(BLOQUES.map(b => [b.n, b]));
   const CAPITULO = new Map(D.capitulos.map((c, i) => [c.id, { ...c, ...A.capitulos[i] }]));
-  const colorBloque = b => CAPITULO.get(b.capitulo).color;
   const dos = n => String(n).padStart(2, '0');
 
   // ---------- utilidades ----------
@@ -29,7 +28,6 @@
     for (const x of hijos.flat(4)) if (x !== null && x !== undefined && x !== false) e.append(x);
     return e;
   }
-  const color = (nodo, c) => { if (c) nodo.style.setProperty('--f', c); return nodo; };
   const SUST = { version: D.version, modelo: D.modelo, bloques: BLOQUES.length, capitulos: D.capitulos.length };
   const sustituir = t => String(t).replace(/\{([a-z]+)\}/g, (todo, k) => (SUST[k] !== undefined ? String(SUST[k]) : todo));
   // `código`, **negrita** y las piezas del catálogo citadas en la prosa (H-02 en naranja, P-071 en verde), que llevan a su ficha
@@ -71,14 +69,16 @@
   document.querySelectorAll('[data-t]').forEach(e => { if (T[e.getAttribute('data-t')]) e.textContent = T[e.getAttribute('data-t')]; });
   document.querySelectorAll('[data-t-label]').forEach(e => e.setAttribute('aria-label', T[e.getAttribute('data-t-label')]));
   document.querySelectorAll('[data-idioma]').forEach(a => a.setAttribute('href', a.getAttribute('href') + '?lang=' + L));
+  document.querySelector('.local__cab').append(
+    h('span', { class: 'idiomas', role: 'group', 'aria-label': T.idioma },
+      ['es', 'en'].map(x => h('a', { href: '?lang=' + x + location.hash, lang: x, 'aria-current': x === L ? 'true' : null }, x.toUpperCase()))));
   const meta = document.querySelector('[data-meta]');
   if (meta) meta.append(
     h('span', { class: 'sello sello--version' }, D.pieza + ' · ' + T.version + ' ', h('strong', null, D.version)),
     h('span', { class: 'sello sello--estado' }, T.estado),
-    h('span', { class: 'sello' }, T.modeloSello + ' ' + D.modelo),
-    h('span', { class: 'sello' }, T.catalogo + ' ' + D.catalogo),
-    h('span', { class: 'idiomas', role: 'group', 'aria-label': T.idioma },
-      ['es', 'en'].map(x => h('a', { href: '?lang=' + x + location.hash, lang: x, 'aria-current': x === L ? 'true' : null }, x.toUpperCase()))));
+    h('span', { class: 'sello' }, T.modeloSello + ' ', h('strong', null, D.modelo)),
+    h('span', { class: 'sello' }, T.catalogo + ' ', h('strong', null, D.catalogo))
+  );
 
   // ---------- la herramienta elegida: filtra los ficheros que solo existen con una de ellas ----------
   let herramienta = 'claude';
@@ -87,7 +87,7 @@
     raiz.setAttribute('data-herramienta', x);
     document.querySelectorAll('[data-elige]').forEach(b => b.setAttribute('aria-pressed', String(b.getAttribute('data-elige') === x)));
   }
-  const selectorHerramienta = () => h('div', { class: 'herramientas', role: 'group', 'aria-label': T.herramienta },
+  const selectorHerramienta = () => h('div', { class: 'herramientas herramientas--selector', role: 'group', 'aria-label': T.herramienta },
     h('span', { class: 'herramientas__t' }, T.herramienta), ['claude', 'codex', 'ambas'].map(x =>
       h('button', { type: 'button', class: 'conmutador', 'data-elige': x, 'aria-pressed': String(x === herramienta), onclick: () => eligeHerramienta(x) }, T.herramientas[x])));
 
@@ -100,13 +100,13 @@
       h('span', { class: 'chip__id' }, id), x.tipo !== 'skill' ? ' ' + x.titulo : null, x.propuesta ? h('span', { class: 'chip__estado' }, T.propuestaPieza) : null);
   };
   const herrDe = c => c.herramienta || null;
-  const clasesRuta = c => 'chip chip--ruta' + (c.entidad === 'decision' ? ' chip--adr' : /\/SKILL\.md$/.test(c.ruta || '') ? ' chip--ruta-skill' : /hooks/.test(c.ruta || '') ? ' chip--ruta-hook' : '');
   const rutaChip = c => {
+    const clase = 'chip chip--ruta' + (c.ruta.endsWith('/') ? ' chip--carpeta' : ' chip--fichero');
     // lo que el modelo todavía no recoge no está en el árbol: se nombra, sin enlace
-    if (c.pendiente) return h('span', { class: 'chip chip--ruta chip--pendiente', title: T.origen.pendiente }, h('code', null, c.ruta));
+    if (c.pendiente) return h('span', { class: clase + ' chip--pendiente', title: T.origen.pendiente }, h('code', null, c.ruta));
     // un patrón lleva a su ejemplo: un fichero del proyecto de ejemplo y, si no lo hay, la primera nota o carpeta de esa entidad
     const destino = c.patron ? (A.arbol.find(n => n.entidad === c.entidad && n.clase === 'trabajo' && !n.carpeta) || A.arbol.find(n => n.entidad === c.entidad) || {}).ruta : c.ruta;
-    return h('a', { class: clasesRuta(c) + (c.origen === 'modelo' ? ' chip--modelo' : ''), title: T.origen[c.origen], href: destino ? '#nodo-' + destino : '#proyecto', 'data-herr': herrDe(c), 'data-solo': c.soloCodex ? 'codex' : null, onclick: ev => { if (destino) { ev.preventDefault(); irANodo(destino); } } },
+    return h('a', { class: clase + (c.origen === 'modelo' ? ' chip--modelo' : ''), title: T.origen[c.origen], href: destino ? '#nodo-' + destino : '#proyecto', 'data-herr': herrDe(c), 'data-solo': c.soloCodex ? 'codex' : null, onclick: ev => { if (destino) { ev.preventDefault(); irANodo(destino); } } },
       c.patron ? [h('span', { class: 'chip__entidad' }, c.nombre), ' ', h('code', null, c.ruta)] : h('code', null, c.ruta));
   };
   const COM = A.comprobaciones;
@@ -183,55 +183,36 @@
     const coms = [...new Set(b.hilos.map(x => x.com))];
     const det = h('details', { class: 'bp__recorrido' }, h('summary', null, T.verRecorrido));
     det.addEventListener('toggle', () => { if (det.open && det.children.length === 1) det.append(recorrido(b)); });
-    const elegir = h('button', { type: 'button', class: 'boton-sec bp__elegir', onclick: () => { ponPanel(b, true); } }, T.verRecorrido);
     const rel = (t, ...dentro) => [h('dt', null, t), h('dd', null, dentro)];
-    const art = color(h('article', { class: 'bp', id: 'bloque-' + b.id, 'aria-labelledby': 'bloque-' + b.id + '-t', 'data-n': String(b.n) },
+    const fila = (tipo, titulo, contenido) => h('div', { class: 'bp__fila bp__fila--' + tipo }, rel(titulo, contenido));
+    const art = h('article', { class: 'bp', id: 'bloque-' + b.id, 'aria-labelledby': 'bloque-' + b.id + '-t', 'data-n': String(b.n) },
       h('header', { class: 'bp__cab' },
         h('span', { class: 'bp__num' }, dos(b.n)),
         h('h4', { id: 'bloque-' + b.id + '-t' }, b.titulo),
         h('div', { class: 'bp__acciones' },
-          h('button', { type: 'button', class: 'boton-copiar boton-copiar--bloque', onclick: () => copia(textoBloque(b), T.bloqueCopiado.replace('{n}', dos(b.n))) }, T.copiarBloque),
-          elegir)),
+          h('button', { type: 'button', class: 'boton-copiar boton-copiar--bloque', onclick: () => copia(textoBloque(b), T.bloqueCopiado.replace('{n}', dos(b.n))) }, T.copiarBloque))),
       h('div', { class: 'bp__cuerpo' },
-        h('div', { class: 'bp__texto' }, b.partes.map(x => [x.titulo ? h('p', { class: 'bp__rotulo', 'aria-hidden': 'true' }, x.titulo) : null, h('p', { class: 'texto-peticion' }, x.texto)])),
+        h('div', null, h('h5', { class: 'bp__peticion' }, T.vistaLimpia),
+          h('div', { class: 'bp__texto' }, b.partes.map(x => [x.titulo ? h('p', { class: 'bp__rotulo', 'aria-hidden': 'true' }, x.titulo) : null, h('p', { class: 'texto-peticion' }, x.texto)]))),
         h('div', { class: 'bp__explica' },
           h('h5', null, T.quePide), b.idea.map(t => p(t)),
           h('div', { class: 'ejemplo' }, h('h5', null, T.ejemplo), p(b.ejemplo)))),
       h('dl', { class: 'bp__rel' },
-        rel(T.enElProyecto, b.crea.length ? ['peticion', 'modelo', 'pendiente'].filter(o => deja(o).length).map(o =>
+        fila('rutas', T.enElProyecto, b.crea.length ? ['peticion', 'modelo', 'pendiente'].filter(o => deja(o).length).map(o =>
           h('div', { class: 'bp__deja bp__deja--' + o }, h('span', { class: 'bp__origen' }, T.origen[o]), h('span', { class: 'mchips' }, deja(o).map(rutaChip)))) : h('span', { class: 'pie' }, T.ningunFichero)),
-        rel(T.comprobacion, h('div', { class: 'comfichas' }, coms.map(comFicha))),
-        rel(T.siLoQuitas, p(b.siLoQuitas, 'bp__quitar'))),
-      capsIds.length || piezasIds.length || alternativasIds.length || b.hilos.some(x => x.ayudan) ? h('dl', { class: 'bp__rel bp__catalogo' },
-        h('p', { class: 'bp__catalogo-t' }, T.tres.catalogo),
-        capsIds.length ? rel(T.capacidades, h('span', { class: 'mchips' }, capsIds.map(capChip))) : null,
-        relaciones.length ? rel(T.amplian, h('ul', { class: 'bp__repartos', role: 'list' }, relaciones.map(reparto))) : null,
-        ayudanIds.length ? rel(T.ayudan.ficha, h('span', { class: 'mchips' }, ayudanIds.map(piezaChip))) : null) : null,
+        fila('pruebas', T.comprobacion, h('div', { class: 'comfichas' }, coms.map(comFicha))),
+        fila('riesgo', T.siLoQuitas, p(b.siLoQuitas, 'bp__quitar'))),
       b.alinear.length ? h('aside', { class: 'bp__nota bp__nota--alinear' }, h('h5', null, sustituir(T.alinear)), b.alinear.map(t => p(t))) : null,
       b.sinProteger.length ? h('aside', { class: 'bp__nota bp__nota--sin' }, h('h5', null, T.sinProteger), b.sinProteger.map(t => p(t))) : null,
-      det), colorBloque(b));
+      det,
+      capsIds.length || piezasIds.length || alternativasIds.length || b.hilos.some(x => x.ayudan) ? h('details', { class: 'bp__catalogo' },
+        h('summary', null, T.tres.catalogo),
+        h('dl', { class: 'bp__rel' },
+          capsIds.length ? rel(T.capacidades, h('span', { class: 'mchips' }, capsIds.map(capChip))) : null,
+          relaciones.length ? rel(T.amplian, h('ul', { class: 'bp__repartos', role: 'list' }, relaciones.map(reparto))) : null,
+          ayudanIds.length ? rel(T.ayudan.ficha, h('span', { class: 'mchips' }, ayudanIds.map(piezaChip))) : null)) : null);
     tarjetas.set(b.n, art);
     return art;
-  }
-
-  // el panel fijo de las pantallas anchas enseña el recorrido del bloque que se está leyendo
-  const panel = h('aside', { class: 'panel-recorrido', 'aria-live': 'polite' });
-  let enPanel = null;
-  function ponPanel(b, desplazar) {
-    const ancho = matchMedia('(min-width: 1700px)').matches;
-    if (!ancho) {
-      const det = tarjetas.get(b.n).querySelector('.bp__recorrido');
-      det.open = true;
-      if (desplazar) det.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-      return;
-    }
-    if (enPanel !== b.n) {
-      enPanel = b.n;
-      color(panel, colorBloque(b));
-      panel.replaceChildren(h('p', { class: 'panel-recorrido__t' }, h('span', { class: 'bp__num' }, dos(b.n)), ' ', b.titulo), recorrido(b));
-      for (const [n, t] of tarjetas) t.classList.toggle('bp--en-panel', n === b.n);
-    }
-    if (desplazar) tarjetas.get(b.n).scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
 
   // ---------- el árbol ----------
@@ -245,19 +226,20 @@
     if (n && n.herramienta && herramienta !== 'ambas' && herramienta !== n.herramienta) eligeHerramienta(n.herramienta);
     // el cambio de momento o de herramienta reordena el árbol: se desplaza cuando ya está colocado
     li.getBoundingClientRect();
-    setTimeout(() => { li.scrollIntoView({ behavior: 'smooth', block: 'center' }); destella(li); }, 40);
+    setTimeout(() => { li.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' }); destella(li); }, 40);
   }
   function destella(nodo) { nodo.classList.remove('destello'); void nodo.offsetWidth; nodo.classList.add('destello'); }
   function irABloque(n) {
-    const b = PORN.get(n), t = tarjetas.get(n);
+    const t = tarjetas.get(n);
     if (!t) return;
-    t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
     destella(t);
-    ponPanel(b, false);
   }
-  const enlaceBloque = (n, modelo) => color(h('a', { class: 'num-bloque' + (modelo ? ' num-bloque--modelo' : ''), href: '#bloque-' + PORN.get(n).id, title: PORN.get(n).titulo + (modelo ? ' · ' + T.concretaModelo : ''), onclick: ev => { ev.preventDefault(); irABloque(n); } }, dos(n)), colorBloque(PORN.get(n)));
+  const enlaceBloque = (n, modelo) => h('a', { class: 'num-bloque' + (modelo ? ' num-bloque--modelo' : ''), href: '#bloque-' + PORN.get(n).id, title: PORN.get(n).titulo + (modelo ? ' · ' + T.concretaModelo : ''), onclick: ev => { ev.preventDefault(); irABloque(n); } }, dos(n));
   function arbol() {
-    const lis = A.arbol.map(n => {
+    const raiz = h('ul', { class: 'arbol', role: 'list' });
+    const niveles = [raiz];
+    for (const n of A.arbol) {
       const etq = [];
       if (n.cerrada) etq.push(h('span', { class: 'etq etq--cerrada' }, T.cerrada));
       if (n.pieza === 'skill') etq.push(h('span', { class: 'etq etq--skill' }, T.skill));
@@ -271,10 +253,15 @@
         etq, n.bloques.length ? h('span', { class: 'arbol__bloques', title: (n.bloques.length > 1 ? T.lopiden : T.lopide) }, n.bloques.map(k => enlaceBloque(k, n.origen === 'modelo'))) : null,
         n.guarda ? h('span', { class: 'arbol__guarda' }, n.guarda) : null,
         n.condicion ? h('span', { class: 'arbol__guarda arbol__guarda--condicion' }, T.soloSi + ' ' + n.condicion) : null);
-      const li = h('li', { class: `arbol__nodo arbol__nodo--${n.clase}${n.carpeta ? ' arbol__nodo--carpeta' : ''}`, id: 'nodo-' + n.ruta, 'data-nivel': String(Math.min(n.nivel, 6)), 'data-herr': n.herramienta || null, 'data-solo': n.soloCodex ? 'codex' : null }, fila);
+      const li = h('li', { class: `arbol__nodo arbol__nodo--${n.clase}${n.clase === 'trabajo' ? ' arbol__nodo--despues' : ''}${n.carpeta ? ' arbol__nodo--carpeta' : ''}`, id: 'nodo-' + n.ruta, 'data-nivel': String(Math.min(n.nivel, 6)), 'data-herr': n.herramienta || null, 'data-solo': n.soloCodex ? 'codex' : null }, fila);
       nodosArbol.set(n.ruta, li);
-      return li;
-    });
+      niveles[n.nivel].append(li);
+      if (n.carpeta) {
+        const sub = h('ul', { class: 'arbol__sub', role: 'list' });
+        niveles[n.nivel + 1] = sub;
+        li.append(sub);
+      }
+    }
     cajaArbol = h('div', { class: 'arbol-caja arbol-caja--arranque' });
     const nota = h('p', { class: 'pie arbol__momento' });
     const b1 = h('button', { type: 'button', class: 'conmutador', 'aria-pressed': 'true', onclick: () => momento(true) }, T.momentoInicio);
@@ -286,7 +273,7 @@
     }
     momentoInicio = momento;
     const leyenda = h('ul', { class: 'leyenda', role: 'list' }, ['siempre', 'herramienta', 'condicion', 'trabajo'].map(c => h('li', { class: 'leyenda__' + c }, T.leyenda[c])), h('li', { class: 'leyenda__concreta' }, T.concretaModelo), h('li', { class: 'leyenda__modelo' }, T.delModelo));
-    cajaArbol.append(h('div', { class: 'demo__barra arbol__mandos' }, selectorHerramienta(), h('div', { class: 'herramientas', role: 'group' }, b1, b2)), nota, leyenda, h('ul', { class: 'arbol', role: 'list' }, lis));
+    cajaArbol.append(h('div', { class: 'demo__barra arbol__mandos' }, selectorHerramienta(), h('div', { class: 'herramientas momentos', role: 'group' }, b1, b2)), nota, leyenda, raiz);
     momento(true);
     return cajaArbol;
   }
@@ -301,8 +288,8 @@
     peticion() {
       const limpia = h('article', { class: 'peticion-limpia' }, D.capitulos.map(c => {
         const cap = CAPITULO.get(c.id);
-        return [color(h('p', { class: 'peticion-limpia__cap', 'aria-hidden': 'true' }, cap.titulo), cap.color),
-          c.bloques.map(n => { const b = PORN.get(n); return h('div', { class: 'peticion-limpia__par' }, color(h('a', { class: 'peticion-limpia__n', href: '#bloque-' + b.id, 'aria-label': T.bloque + ' ' + b.n, onclick: ev => { ev.preventDefault(); irABloque(n); } }, dos(n)), cap.color),
+        return [h('p', { class: 'peticion-limpia__cap', 'aria-hidden': 'true' }, cap.titulo),
+          c.bloques.map(n => { const b = PORN.get(n); return h('div', { class: 'peticion-limpia__par' }, h('a', { class: 'peticion-limpia__n', href: '#bloque-' + b.id, 'aria-label': T.bloque + ' ' + b.n, onclick: ev => { ev.preventDefault(); irABloque(n); } }, dos(n)),
             h('div', { class: 'peticion-limpia__texto' }, b.partes.map(x => [x.titulo && b.partes.length > 1 ? h('p', { class: 'peticion-limpia__sub', 'aria-hidden': 'true' }, x.titulo) : null, h('p', { class: 'texto-peticion' }, x.texto)]))); })];
       }));
       const libro = h('div', { class: 'del-libro', hidden: true }, BLOQUES.map(b => {
@@ -315,8 +302,8 @@
               trozos.length === 1 && b.partes.length > 1 ? h('div', null, b.partes.map(y => [h('p', { class: 'peticion-limpia__sub', 'aria-hidden': 'true' }, y.titulo), h('p', { class: de ? 'texto-anadido' : 'texto-peticion' }, y.texto)]))
                 : h('p', { class: de ? 'texto-anadido' : 'texto-peticion' }, x.texto))) : p(nada, 'pie'));
         };
-        return color(h('section', { class: 'del-libro__bloque' + (trozos.length === 1 ? ' del-libro__bloque--uno' : '') }, h('h4', null, h('span', { class: 'bp__num' }, dos(b.n)), ' ', b.titulo),
-          h('div', { class: 'del-libro__cols' }, columna(0, T.delLibro, T.nadaLibro), columna(1, T.anadido, T.nadaAnadido))), colorBloque(b));
+        return h('section', { class: 'del-libro__bloque' + (trozos.length === 1 ? ' del-libro__bloque--uno' : '') }, h('h4', null, h('span', { class: 'bp__num' }, dos(b.n)), ' ', b.titulo),
+          h('div', { class: 'del-libro__cols' }, columna(0, T.delLibro, T.nadaLibro), columna(1, T.anadido, T.nadaAnadido)));
       }));
       const v1 = h('button', { type: 'button', class: 'conmutador', 'aria-pressed': 'true', onclick: () => vista(true) }, T.vistaLimpia);
       const v2 = h('button', { type: 'button', class: 'conmutador', 'aria-pressed': 'false', onclick: () => vista(false) }, T.vistaLibro);
@@ -328,12 +315,12 @@
     bloques() {
       const lista = h('div', { class: 'capitulos' }, D.capitulos.map((c, i) => {
         const cap = CAPITULO.get(c.id);
-        return color(h('section', { class: 'capitulo', id: 'capitulo-' + c.id, 'aria-labelledby': 'capitulo-' + c.id + '-t' },
-          h('header', { class: 'capitulo__cab' }, h('p', { class: 'capitulo__num' }, T.capitulo + ' ' + (i + 1)), h('h3', { id: 'capitulo-' + c.id + '-t' }, cap.titulo),
+        return h('section', { class: 'capitulo', id: 'capitulo-' + c.id, 'aria-labelledby': 'capitulo-' + c.id + '-t' },
+          h('header', { class: 'capitulo__cab' }, h('p', { class: 'capitulo__num' }, T.capitulo + ' ' + dos(i + 1)), h('h3', { id: 'capitulo-' + c.id + '-t' }, cap.titulo),
             h('p', { class: 'capitulo__entender' }, h('strong', null, T.queEntender + ': '), cap.entender)),
-          c.bloques.map(n => tarjeta(PORN.get(n)))), cap.color);
+          c.bloques.map(n => tarjeta(PORN.get(n))));
       }));
-      return h('div', { class: 'bloques-zona' }, lista, panel);
+      return h('div', { class: 'bloques-zona' }, lista);
     },
     arbol,
     alTerminar() {
@@ -361,7 +348,7 @@
       };
       return h('div', { class: 'tabla-envoltura' }, h('table', { class: 'mtabla tabla-final' },
         h('thead', null, h('tr', null, ['bloque', 'ejecuta', 'instruccion', 'sin'].map(k => h('th', { scope: 'col' }, T.tabla[k])))),
-        h('tbody', null, BLOQUES.map(b => h('tr', null, h('th', { scope: 'row' }, enlaceBloque(b.n), ' ', b.titulo), h('td', null, celda(b, 'ejecuta')), h('td', null, celda(b, 'instruccion')), h('td', null, celda(b, 'sin')))))));
+        h('tbody', null, BLOQUES.map(b => h('tr', null, h('th', { scope: 'row' }, enlaceBloque(b.n), ' ', b.titulo), h('td', { 'data-etiqueta': T.tabla.ejecuta }, celda(b, 'ejecuta')), h('td', { 'data-etiqueta': T.tabla.instruccion }, celda(b, 'instruccion')), h('td', { 'data-etiqueta': T.tabla.sin }, celda(b, 'sin')))))));
     },
     activar() {
       const usadas = [...new Set(BLOQUES.flatMap(b => b.hilos.map(x => x.com)))].filter(k => COM[k].tipo !== 'instruccion' && COM[k].activar);
@@ -370,7 +357,6 @@
   };
 
   // ---------- las secciones y el menú ----------
-  const COLORES = ['#0b8790', '#17365d', '#b02a63', '#34407f', '#753863'];
   function item(x) {
     if (typeof x === 'string') return p(x);
     if (x.h) return h('h3', null, linea(x.h));
@@ -379,21 +365,21 @@
     if (x.bloque && PINTA[x.bloque]) return h('div', { class: 'bloque bloque--' + x.bloque }, PINTA[x.bloque]());
     return null;
   }
-  const secciones = A.secciones.map((sec, i) => color(h('section', { class: 'msec', id: sec.id, 'aria-labelledby': sec.id + '-t' },
-    h('header', { class: 'msec__cab' }, h('span', { class: 'msec__num' }, String(i + 1)), h('h2', { id: sec.id + '-t', tabindex: '-1' }, sec.titulo)),
-    h('div', { class: 'msec__cuerpo msec__cuerpo--ancho' }, h('div', { class: 'prosa' }, sec.texto.map(item)))), COLORES[i % COLORES.length]));
+  const secciones = A.secciones.map((sec, i) => h('section', { class: 'msec', id: sec.id, 'aria-labelledby': sec.id + '-t' },
+    h('header', { class: 'msec__cab' }, h('span', { class: 'msec__num' }, dos(i + 1)), h('h2', { id: sec.id + '-t', tabindex: '-1' }, sec.titulo)),
+    h('div', { class: 'msec__cuerpo msec__cuerpo--ancho' }, h('div', { class: 'prosa' }, sec.texto.map(item)))));
 
   const enlaces = new Map();
   const abrir = h('button', { type: 'button', class: 'menu__abrir', 'aria-expanded': 'false', 'aria-controls': 'menu-cuerpo' }, T.menu);
   const progreso = h('span', { class: 'menu__progreso', 'aria-hidden': 'true' });
   const menuCuerpo = h('div', { class: 'menu__cuerpo', id: 'menu-cuerpo' },
     h('p', { class: 'menu__titulo' }, T.indice),
-    h('ol', { class: 'menu__secciones' }, A.secciones.map((sec, i) => { const a = color(h('a', { href: '#' + sec.id, onclick: () => cerrarMenu() }, h('span', null, String(i + 1)), sec.titulo), COLORES[i % COLORES.length]); enlaces.set(sec.id, a); return h('li', null, a); })),
+    h('ol', { class: 'menu__secciones' }, A.secciones.map((sec, i) => { const a = h('a', { href: '#' + sec.id, onclick: () => cerrarMenu() }, h('span', null, dos(i + 1)), sec.titulo); enlaces.set(sec.id, a); return h('li', null, a); })),
     h('p', { class: 'menu__titulo' }, T.capitulosMenu),
     D.capitulos.map(c => {
       const cap = CAPITULO.get(c.id);
-      return color(h('div', { class: 'menu__familia' }, h('p', { class: 'menu__familia-t' }, cap.titulo),
-        h('ul', { role: 'list' }, c.bloques.map(n => { const b = PORN.get(n); return h('li', null, h('a', { class: 'menu__bloque', href: '#bloque-' + b.id, onclick: ev => { ev.preventDefault(); cerrarMenu(); irABloque(n); } }, h('span', null, dos(n)), b.titulo)); }))), cap.color);
+      return h('div', { class: 'menu__familia' }, h('p', { class: 'menu__familia-t' }, cap.titulo),
+        h('ul', { role: 'list' }, c.bloques.map(n => { const b = PORN.get(n); return h('li', null, h('a', { class: 'menu__bloque', href: '#bloque-' + b.id, onclick: ev => { ev.preventDefault(); cerrarMenu(); irABloque(n); } }, h('span', null, dos(n)), b.titulo)); })));
     }));
   const menu = h('nav', { class: 'menu', 'aria-label': T.indice }, progreso, abrir, menuCuerpo);
   function cerrarMenu() { menu.classList.remove('menu--abierto'); abrir.setAttribute('aria-expanded', 'false'); }
@@ -404,23 +390,13 @@
   if (huecoAcciones) huecoAcciones.replaceChildren(PINTA.acciones());
   eligeHerramienta(herramienta);
 
-  // la sección que se está leyendo queda marcada en el menú; en pantallas anchas, el panel sigue al bloque que se lee
-  const zonaBloques = document.getElementById('bloques');
-  function alDesplazar() {
-    const corte = innerHeight * 0.3;
-    let actual = secciones[0];
-    for (const sec of secciones) if (sec.getBoundingClientRect().top <= corte) actual = sec;
-    for (const [id, a] of enlaces) a.toggleAttribute('aria-current', !!actual && id === actual.id);
-    const tot = document.documentElement.scrollHeight - innerHeight;
-    progreso.style.setProperty('--leido', tot > 0 ? String(Math.min(1, scrollY / tot)) : '0');
-    if (matchMedia('(min-width: 1700px)').matches && zonaBloques) {
-      let leido = BLOQUES[0];
-      for (const b of BLOQUES) if (tarjetas.get(b.n).getBoundingClientRect().top <= innerHeight * 0.4) leido = b;
-      ponPanel(leido, false);
+  // El índice sigue la lectura sin abrir el recorrido ni alterar la altura del bloque.
+  const enlacesBloques = menu.querySelectorAll('.menu__bloque');
+  iniciarIndice({ raiz, menu, abrir, progreso, secciones, enlaces }, (actual, corte) => {
+    let leido = null;
+    if (actual.id === 'bloques') {
+      for (const [n, tarjeta] of tarjetas) if (tarjeta.getBoundingClientRect().top <= corte) leido = n;
     }
-  }
-  addEventListener('scroll', alDesplazar, { passive: true });
-  addEventListener('resize', alDesplazar, { passive: true });
-  alDesplazar();
-  if (location.hash) { const x = document.getElementById(decodeURIComponent(location.hash.slice(1))); if (x) requestAnimationFrame(() => x.scrollIntoView()); }
+    enlacesBloques.forEach((a, i) => a.toggleAttribute('aria-current', BLOQUES[i].n === leido));
+  });
 })();

@@ -56,43 +56,47 @@
     const h = b.titulo ? `<h3>${txt(b.titulo)}</h3>` : '';
     if (b.tipo === 'nota') return h + (b.parrafos || []).map(p => `<p class="nota">${txt(p)}</p>`).join('');
     if (b.tipo === 'tabla') return `${h}<div class="tabla"><table><thead><tr>${b.columnas.map(c => `<th scope="col">${txt(c)}</th>`).join('')}</tr></thead><tbody>${b.filas.map(r => `<tr>${r.map(c => `<td>${txt(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`;
-    if (b.tipo === 'ejemplo') return `<div class="ejemplo"><h3><span class="ejemplo__clase">${T('ejemplo')}</span>${b.titulo ? txt(b.titulo) : ''}</h3>${ps(b.parrafos)}${b.codigo ? `<pre>${codigo(b.codigo)}</pre>` : ''}${ps(b.despues)}</div>`;
+    if (b.tipo === 'ejemplo') return `<div class="ejemplo"><h3><span class="ejemplo__clase">${T('ejemplo')}</span>${b.titulo ? txt(b.titulo) : ''}</h3>${ps(b.parrafos)}${b.codigo ? `<pre><code>${codigo(b.codigo)}</code></pre>` : ''}${ps(b.despues)}</div>`;
     return h + ps(b.parrafos);
   }
   function chip(id) {
     const t = donde.get(id); if (!t) return '';
-    return `<a href="${t.ficha ? '#' + id : catalogo('c/' + id)}" data-color="${t.sec.color}">${esc(t.nombre)}</a>`;
+    return `<a href="${t.ficha ? '#' + id : catalogo('c/' + id)}">${esc(t.nombre)}</a>`;
   }
   function ficha(id) {
     const f = D.fichas[id], t = donde.get(id), s = t.sec, i = orden.indexOf(id);
     const vecino = (j, k) => orden[j] ? `<a class="vecinos__${k}" href="#${orden[j]}"><small>${T(k)}</small>${esc(donde.get(orden[j]).nombre)}</a>` : '<span></span>';
     const fuentes = (f.fuentes || []).map(x => `<li>${txt(x.texto)}${x.url && /^https?:/.test(x.url) ? ` <a href="${esc(x.url)}">${esc(x.etiqueta || x.url)}</a>` : ''}</li>`).join('');
     const rel = (f.relacionadas || []).map(chip).join('');
+    // Las piezas conservan el número de la recomendación, incluso si hay recomendaciones sin pieza.
+    const piezas = f.recomendaciones.map((r, j) => {
+      const contenido = r.pieza && pieza(r.pieza);
+      return contenido ? `<li value="${j + 1}" aria-labelledby="reco-${j}">${contenido}</li>` : '';
+    }).join('');
     const es = f.soloEs ? ' lang="es"' : '';
-    return `<article class="ficha" data-color="${s.color}"${es}>
+    return `<article class="ficha"${es}>
   <header class="ficha__cab"><div class="cab__texto"><p class="migas"><a href="#${s.id}">${esc(s.de ? s.de + ' › ' + s.nombre : s.nombre)}</a></p><h2 tabindex="-1">${esc(t.nombre)}${f.subtitulo ? ` <small>${esc(f.subtitulo)}</small>` : ''}</h2><p class="frase">${txt(f.definicion)}</p></div>${f.dibujo || s.dibujo || ''}</header>
   ${f.soloEs && T('soloEs') ? `<p class="solo-es" lang="en">${T('soloEs')}</p>` : ''}
   <div class="cuerpo"><div class="principal"><div class="explica">${f.bloques.map(bloque).join('')}</div>
-  <div class="aplica"><h3>${T('recos')}</h3><ol class="recos">${f.recomendaciones.map(r => `<li><h4>${txt(r.titulo)}</h4><p>${txt(r.texto)}</p>${r.pieza ? pieza(r.pieza) : ''}${r.aparte ? `<p class="aparte">${txt(r.aparte)}</p>` : ''}</li>`).join('')}</ol></div></div>
-  <aside class="lateral">${rel ? `<div><h3>${T('relacionado')}</h3><div class="chips">${rel}</div></div>` : ''}${fuentes ? `<div><h3>${T('mas')}</h3><ul class="fuentes">${fuentes}</ul></div>` : ''}${f.libro ? `<div><h3>${T('libro')}</h3><p>${esc(f.libro)}</p></div>` : ''}<div><a class="al-catalogo" href="${catalogo('c/' + id)}">${T('enCatalogo')}</a></div></aside></div>
+  <div class="aplica"><h3>${T('recos')}</h3><ol class="recos">${f.recomendaciones.map((r, j) => `<li><h4 id="reco-${j}">${txt(r.titulo)}</h4><p>${txt(r.texto)}</p>${r.aparte ? `<p class="aparte">${txt(r.aparte)}</p>` : ''}</li>`).join('')}</ol></div>
+  ${piezas ? `<ol class="piezas">${piezas}</ol>` : ''}</div>
+  <aside class="lateral">${fuentes ? `<div><h3>${T('mas')}</h3><ul class="fuentes">${fuentes}</ul></div>` : ''}${f.libro ? `<div><h3>${T('libro')}</h3><p>${esc(f.libro)}</p></div>` : ''}${rel ? `<div><h3>${T('relacionado')}</h3><div class="chips">${rel}</div></div>` : ''}<div><a class="al-catalogo" href="${catalogo('c/' + id)}">${T('enCatalogo')}</a></div></aside></div>
   <nav class="vecinos">${vecino(i - 1, 'anterior')}${vecino(i + 1, 'siguiente')}</nav>
 </article>`;
   }
   const enlaceTermino = t => `<a href="${t[2] ? '#' + t[0] : catalogo('c/' + t[0])}"${t[2] ? ` data-ficha="${t[0]}"` : ` class="fuera" title="${T('abreCatalogo')}"`} data-busca="${esc(llano(t[1] + ' ' + t[3].replace(/-/g, ' ')))}">${esc(t[1])}</a>`;
   function portada() {
-    return `<section class="portada"><h2>${T('eligeSeccion')}</h2><div class="tarjetas">${D.secciones.map(s => `<a class="tarjeta" href="#${s.id}" data-color="${s.color}"><span class="tarjeta__dibujo">${s.dibujo || ''}</span><span class="tarjeta__texto"><b>${esc(s.nombre)}</b><span>${esc(s.que)}</span><small>${T('cuantos', { n: s.terminos.length })}</small></span></a>`).join('')}</div><p class="otro">${T('otro')} <a href="/lecturas/sdd-a82e2bcce8e5/${L === 'en' ? 'en/' : ''}glosario.html">${T('otroEnlace')}</a></p></section>`;
+    return `<section class="portada"><h2>${T('eligeSeccion')}</h2><div class="tarjetas">${D.secciones.map(s => `<a class="tarjeta" href="#${s.id}"><span class="tarjeta__dibujo">${s.dibujo || ''}</span><span class="tarjeta__texto"><b>${esc(s.nombre)}</b><span>${esc(s.que)}</span><small>${T('cuantos', { n: s.terminos.length })}</small></span></a>`).join('')}</div><p class="otro">${T('otro')} <a href="/lecturas/sdd-a82e2bcce8e5/${L === 'en' ? 'en/' : ''}glosario.html">${T('otroEnlace')}</a></p></section>`;
   }
   function seccion(s) {
-    return `<section class="seccion" data-color="${s.color}"><header class="ficha__cab"><div class="cab__texto">${s.de ? `<p class="migas">${esc(s.de)}</p>` : ''}<h2 tabindex="-1">${esc(s.nombre)}</h2><p class="frase">${esc(s.que)}</p></div>${s.dibujo || ''}</header><ul class="definiciones">${s.terminos.map(t => `<li>${enlaceTermino(t)}${t[2] ? `<p>${txt(D.fichas[t[0]].definicion)}</p>` : `<p class="tenue">${(t[4] || []).map(([k, n]) => `<span class="marca marca--${k === 'peticion' || k === 'skill' ? k : 'hook'}">${T(k === 'peticion' || k === 'skill' ? k : 'hook')}</span> ${esc(n)}`).join('<br>')}</p>`}</li>`).join('')}</ul></section>`;
+    return `<section class="seccion"><header class="ficha__cab"><div class="cab__texto">${s.de ? `<p class="migas">${esc(s.de)}</p>` : ''}<h2 tabindex="-1">${esc(s.nombre)}</h2><p class="frase">${esc(s.que)}</p></div>${s.dibujo || ''}</header><ul class="definiciones">${s.terminos.map(t => `<li>${enlaceTermino(t)}${t[2] ? `<p>${txt(D.fichas[t[0]].definicion)}</p>` : `<p class="tenue">${(t[4] || []).map(([k, n]) => `<span class="marca marca--${k === 'peticion' || k === 'skill' ? k : 'hook'}">${T(k === 'peticion' || k === 'skill' ? k : 'hook')}</span> ${esc(n)}`).join('<br>')}</p>`}</li>`).join('')}</ul></section>`;
   }
-  // los colores llegan como dato y se ponen aquí: la página no admite estilos escritos en el HTML
-  const pinta = raiz => raiz.querySelectorAll('[data-color]').forEach(e => e.style.setProperty('--f', e.getAttribute('data-color')));
   function muestra(enfoca) {
     const id = decodeURIComponent(location.hash.slice(1)), p = $('[data-panel]'), sec = D.secciones.find(s => s.id === id);
     const t = donde.get(id);
     if (t && !t.ficha) { location.replace(catalogo('c/' + id)); return; }
+    $('[aria-controls="familias"]').setAttribute('aria-expanded', 'false');
     p.innerHTML = t ? ficha(id) : sec ? seccion(sec) : portada();
-    pinta(p);
     const abierta = t ? t.sec.id : sec ? sec.id : null;
     document.querySelectorAll('.familia').forEach(f => { if (f.getAttribute('data-seccion') === abierta) f.open = true; else if (!$('[data-filtro]').value) f.open = false; });
     document.querySelectorAll('[data-lista] a').forEach(a => { if (a.getAttribute('data-ficha') === id) { a.setAttribute('aria-current', 'true'); const l = $('[data-lista]'); if (a.offsetTop < l.scrollTop || a.offsetTop > l.scrollTop + l.clientHeight - 40) l.scrollTop = a.offsetTop - l.clientHeight / 3; } else a.removeAttribute('aria-current'); });
@@ -116,9 +120,13 @@
   fetch(`datos-${L}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
     D = d;
     for (const s of D.secciones) for (const t of s.terminos) { donde.set(t[0], { nombre: t[1], ficha: !!t[2], sec: s }); if (t[2]) orden.push(t[0]); }
-    $('[data-lista]').innerHTML = D.secciones.map(s => `<details class="familia" data-seccion="${s.id}" data-color="${s.color}"><summary>${esc(s.nombre)}<span>${s.terminos.length}</span></summary><ul>${s.terminos.map(t => `<li>${enlaceTermino(t)}</li>`).join('')}</ul></details>`).join('');
-    pinta($('[data-lista]'));
-    $('[data-filtro]').addEventListener('input', filtra);
+    $('[data-lista]').innerHTML = D.secciones.map(s => `<details class="familia" data-seccion="${s.id}"><summary>${esc(s.nombre)}<span>${s.terminos.length}</span></summary><ul>${s.terminos.map(t => `<li>${enlaceTermino(t)}</li>`).join('')}</ul></details>`).join('');
+    const abrir = $('[aria-controls="familias"]');
+    abrir.addEventListener('click', () => abrir.setAttribute('aria-expanded', String(abrir.getAttribute('aria-expanded') !== 'true')));
+    $('[data-filtro]').addEventListener('input', () => {
+      abrir.setAttribute('aria-expanded', 'true');
+      filtra();
+    });
     document.addEventListener('click', e => {
       const b = e.target.closest('[data-copiar]');
       if (b) { navigator.clipboard.writeText(D.piezas[b.getAttribute('data-copiar')].texto.trim()).then(() => { b.textContent = T('copiada'); setTimeout(() => { b.textContent = T('copiar'); }, 1400); }); return; }

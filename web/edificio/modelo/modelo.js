@@ -28,10 +28,11 @@
   function s(tag, at, ...hijos) { const e = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(at || {})) e.setAttribute(k, v); for (const x of hijos) e.append(x); return e; }
   const texto = x => (x && typeof x === 'object' && !Array.isArray(x) ? x.es : x);   // un texto del modelo aún sin traducir llega como { es }
   const sinTraducir = x => !!(x && typeof x === 'object' && !Array.isArray(x) && x.es);
-  // data-color hace que las variables derivadas (--f-texto, --f-borde…) se recalculen con el color de la familia
+  // Solo las decisiones tienen un color de pieza propio en el modelo.
   const color = (nodo, c) => { if (c) { nodo.style.setProperty('--f', c); nodo.setAttribute('data-color', ''); } return nodo; };
   const familia = Object.fromEntries(D.familias.flatMap(f => f.entidades.map(k => [k, f])));
-  const colorDe = k => (familia[k] || { color: '#5d6a81' }).color;
+  const colorFamilia = f => f?.id === 'decision' ? 'var(--cat-adr)' : 'var(--cat-titulo)';
+  const colorDe = k => colorFamilia(familia[k]);
   const nombre = k => M.nombresEntidad[k] || k;
   const ENTIDADES = new Map(M.entidades.map(e => [e.id, e]));
 
@@ -75,13 +76,15 @@
   document.querySelectorAll('[data-t]').forEach(e => { if (T[e.getAttribute('data-t')]) e.textContent = T[e.getAttribute('data-t')]; });
   document.querySelectorAll('[data-t-label]').forEach(e => e.setAttribute('aria-label', T[e.getAttribute('data-t-label')]));
   document.querySelectorAll('[data-idioma]').forEach(a => a.setAttribute('href', a.getAttribute('href') + '?lang=' + L));
+  document.querySelector('.local__cab').append(
+    h('span', { class: 'idiomas', role: 'group', 'aria-label': T.idioma },
+      ['es', 'en'].map(x => h('a', { href: '?lang=' + x + location.hash, lang: x, 'aria-current': x === L ? 'true' : null }, x.toUpperCase()))));
   const meta = document.querySelector('[data-meta]');
   if (meta) meta.append(
     h('span', { class: 'sello sello--version' }, T.modelo + ' ', h('strong', null, D.version)),
     h('span', { class: 'sello sello--estado' }, T.propuesta),
     h('span', { class: 'sello' }, T.fecha + ' ', h('time', { datetime: D.fecha }, D.fecha)),
-    h('span', { class: 'idiomas', role: 'group', 'aria-label': T.idioma },
-      ['es', 'en'].map(x => h('a', { href: '?lang=' + x + location.hash, lang: x, 'aria-current': x === L ? 'true' : null }, x.toUpperCase()))),
+
     h('p', { class: 'aviso' }, T.aviso)
   );
 
@@ -133,7 +136,7 @@
   const OTROS = new Map((M.otrosFicheros || []).map(f => [f.ruta, f]));
   // campo: la clave que se marca al abrir la ficha; sitio: las líneas de una fila o de un bloque dentro del fichero de ejemplo
   function irAlExplorador(k, campo, sitio) {
-    elegir(k, campo || sitio ? { campo, sitio } : undefined);
+    elegir(k, { campo, sitio, abrirFicha: true });
     // en el móvil el selector de piezas ocupa casi toda la pantalla: se llega al momento y a la ficha elegida, con el selector plegado encima
     const estrecha = window.matchMedia('(max-width: 899px)').matches;
     const x = document.querySelector(estrecha ? '#explorador .explorador__momento' : '#explorador');
@@ -179,16 +182,16 @@
     const b = m => h('button', { type: 'button', class: 'conmutador', 'aria-pressed': String(m === momento), onclick: () => ponerMomento(m) }, m === 'inicio' ? T.recienArrancado : T.conPrimerCambio);
     const bi = b('inicio'), bc = b('cambio');
     alCambiarMomento.push(m => { bi.setAttribute('aria-pressed', String(m === 'inicio')); bc.setAttribute('aria-pressed', String(m === 'cambio')); });
-    return h('div', { class: 'demo__barra', role: 'group', 'aria-label': T.momentoAria }, bi, bc);
+    return h('div', { class: 'demo__barra momentos', role: 'group', 'aria-label': T.momentoAria }, bi, bc);
   }
 
   // lo que escribieron dos agentes sin modelo y la clave que fija el modelo; sin límite, la tabla completa
   function tablaClaves(limite) {
     const grupos = new Map();
     for (const { de, a } of M.aliasClaves.claves) { if (!grupos.has(a)) grupos.set(a, []); grupos.get(a).push(de); }
-    const filas = [...grupos].map(([a, des]) => [h('span', { class: 'mchips' }, des.map(d => h('code', { class: 'tachado' }, d))), a === null ? '—' : codigo(a)]);
-    if (!limite) filas.push([h('span', { class: 'mchips' }, M.aliasClaves.ignoradas.map(d => h('code', { class: 'tachado' }, d))), h('em', null, T.yaNo)]);
-    return tabla([T.escribio, T.fija], limite ? filas.slice(0, limite) : filas, 'mtabla--alias');
+    const filas = [...grupos].map(([a, des]) => [h('span', { class: 'mchips' }, des.map(codigo)), a === null ? '—' : codigo(a)]);
+    if (!limite) filas.push([h('span', { class: 'mchips' }, M.aliasClaves.ignoradas.map(codigo)), h('em', null, T.yaNo)]);
+    return tabla([T.escribio, T.fija], limite ? filas.slice(0, limite) : filas, 'mtabla--alias mtabla--claves');
   }
 
   // ---------- bloques generados ----------
@@ -355,7 +358,7 @@
         if (id === 'web') return h('p', { class: 'pie' }, T.webDato.replace('{v}', D.version).replace('{f}', D.fecha));
         return null;
       };
-      return h('div', { class: 'usuarios' }, T.usuarios.map((u, i) => color(h('article', { class: 'usuario' }, h('h4', null, u.titulo), p(u.texto), dato(u.id)), COLORES[i % COLORES.length])));
+      return h('div', { class: 'usuarios' }, T.usuarios.map(u => h('article', { class: 'usuario' }, h('h4', null, u.titulo), p(u.texto), dato(u.id))));
     },
     proxima() {
       const X = M.proxima;
@@ -415,7 +418,7 @@
 
   // ---------- el grafo del proyecto de ejemplo, tal como lo devuelve el lector ----------
   const FAMILIA_GRAFO = { caso: 'casos', termino: 'glosario' };
-  const colorGrafo = t => (t === 'codigo' ? '#5d6a81' : colorDe(FAMILIA_GRAFO[t] || t));
+  const colorGrafo = t => (t === 'codigo' ? 'var(--cat-secundario)' : colorDe(FAMILIA_GRAFO[t] || t));
   function grafoDibujo() {
     const Gr = M.grafo, Gd = Gr.dibujo, R = Gr.relaciones;
     // cada relación se enseña una vez, en el sentido en que se escribe; su inversa va debajo, como dato técnico
@@ -559,25 +562,28 @@
   }
 
   // ---------- el diagrama de estados ----------
+  let numeroDiagrama = 0;
   function diagramaEstados(trans, valores) {
+    const punta = 'punta-' + (++numeroDiagrama);
     const X = { proposed: 110, ratified: 330, deprecated: 550, integrated: 550, abandoned: 550 };
     const ancho = 660, alto = 230, y = 115;
     const svg = s('svg', { viewBox: `0 72 ${ancho} ${alto - 72}`, class: 'diagrama', role: 'img', 'aria-label': valores.join(', ') });
-    svg.append(s('defs', null, s('marker', { id: 'punta', viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' }, s('path', { d: 'M0 0L10 5L0 10z', class: 'punta' }))));
+    svg.append(s('defs', null, s('marker', { id: punta, viewBox: '0 0 10 10', refX: '9', refY: '5', markerWidth: '7', markerHeight: '7', orient: 'auto-start-reverse' }, s('path', { d: 'M0 0L10 5L0 10z', class: 'punta' }))));
     const etiqueta = (x, yy, t, cls) => { const e = s('text', { x: String(x), y: String(yy), class: cls || 'diagrama__texto', 'text-anchor': 'middle' }); e.textContent = t; return e; };
     for (const t of trans) {
-      if (t.de === null) { svg.append(s('path', { d: `M14 ${y} H${X[t.a] - 62}`, class: 'diagrama__flecha', 'marker-end': 'url(#punta)' }), etiqueta(40, y - 12, '∅')); continue; }
+      if (t.de === null) { svg.append(s('path', { d: `M14 ${y} H${X[t.a] - 62}`, class: 'diagrama__flecha', 'marker-end': `url(#${punta})` }), etiqueta(40, y - 12, '∅')); continue; }
       const a = X[t.de], b = X[t.a];
       if (b - a > 300) {
-        svg.append(s('path', { d: `M${a} ${y + 26} C ${a + 40} ${y + 100}, ${b - 40} ${y + 100}, ${b} ${y + 26}`, class: 'diagrama__flecha', 'marker-end': 'url(#punta)', fill: 'none' }), etiqueta((a + b) / 2, y + 96, t.quien + (t.rellena.length ? ' · ' + t.rellena.length + ' ' + T.rellena.toLowerCase() : '')));
+        svg.append(s('path', { d: `M${a} ${y + 26} C ${a + 40} ${y + 100}, ${b - 40} ${y + 100}, ${b} ${y + 26}`, class: 'diagrama__flecha', 'marker-end': `url(#${punta})`, fill: 'none' }), etiqueta((a + b) / 2, y + 96, t.quien + (t.rellena.length ? ' · ' + t.rellena.length + ' ' + T.rellena.toLowerCase() : '')));
       } else {
-        svg.append(s('path', { d: `M${a + 62} ${y} H${b - 64}`, class: 'diagrama__flecha', 'marker-end': 'url(#punta)' }), etiqueta((a + b) / 2, y - 12, t.quien));
+        svg.append(s('path', { d: `M${a + 62} ${y} H${b - 64}`, class: 'diagrama__flecha', 'marker-end': `url(#${punta})` }), etiqueta((a + b) / 2, y - 12, t.quien));
       }
     }
     for (const v of valores) {
       svg.append(s('rect', { x: String(X[v] - 60), y: String(y - 24), width: '120', height: '48', rx: '10', class: 'diagrama__estado diagrama__estado--' + v }), etiqueta(X[v], y + 6, v, 'diagrama__nombre'));
     }
-    const filas = trans.filter(t => t.rellena.length || t.como).map(t => h('li', null, codigo((t.de || '∅') + ' → ' + t.a), ' · ', t.quien, t.rellena.length ? [' · ' + T.rellena + ': ', t.rellena.map((r, i) => [i ? ', ' : '', codigo(r)])] : null, t.como ? [' · ', linea(t.como)] : null));
+    // Si no cabe el diagrama, la lista también recoge las transiciones sin notas.
+    const filas = trans.map(t => h('li', { class: t.rellena.length || t.como ? null : 'solo-estrecha' }, codigo((t.de || '∅') + ' → ' + t.a), ' · ', t.quien, t.rellena.length ? [' · ' + T.rellena + ': ', t.rellena.map((r, i) => [i ? ', ' : '', codigo(r)])] : null, t.como ? [' · ', linea(t.como)] : null));
     return h('div', { class: 'estados' }, h('div', { class: 'diagrama-caja' }, svg), filas.length ? h('ul', { class: 'mlista mlista--transiciones' }, filas) : null);
   }
 
@@ -605,7 +611,7 @@
     const botones = new Map();
     const indice = h('div', { class: 'explorador__indice', role: 'group', 'aria-label': T.piezas }, D.familias.map(f => color(h('div', { class: 'familia-x' },
       h('span', { class: 'familia-x__titulo' }, T.familias[f.id] || f.id),
-      f.entidades.map(k => { const b = color(h('button', conMomentos(k, null, { type: 'button', class: 'pieza-boton', 'aria-pressed': 'false', onclick: () => elegir(k) }), nombre(k)), f.color); botones.set(k, b); return b; })), f.color)));
+      f.entidades.map(k => { const b = color(h('button', conMomentos(k, null, { type: 'button', class: 'pieza-boton', 'aria-pressed': 'false', onclick: () => elegir(k) }), nombre(k)), colorFamilia(f)); botones.set(k, b); return b; })), colorFamilia(f))));
     const cab = h('div', { class: 'explorador__cab', 'aria-live': 'polite' });
     // en pantallas estrechas el selector se pliega tras un botón; al elegir una pieza se vuelve a plegar
     const plegar = abierto => { raizX.classList.toggle('explorador--eligiendo', abierto); otra.setAttribute('aria-expanded', String(abierto)); };
@@ -614,9 +620,21 @@
     const paneles = Object.fromEntries(vistas.map(v => [v, h('section', { class: 'vista vista--' + v, id: 'vista-' + v, role: 'tabpanel', 'aria-labelledby': 'pestana-' + v })]));
     let activa = 'ficha';
     const pestanas = h('div', { class: 'pestanas', role: 'tablist' }, vistas.map(v => h('button', { type: 'button', role: 'tab', id: 'pestana-' + v, 'aria-controls': 'vista-' + v, 'aria-selected': v === activa ? 'true' : 'false', onclick: () => activar(v) }, T.vistas[v])));
+    pestanas.addEventListener('keydown', ev => {
+      const i = vistas.indexOf(activa);
+      const siguiente = { ArrowRight: (i + 1) % vistas.length, ArrowLeft: (i + vistas.length - 1) % vistas.length, Home: 0, End: vistas.length - 1 }[ev.key];
+      if (siguiente === undefined) return;
+      ev.preventDefault();
+      activar(vistas[siguiente]);
+      pestanas.children[siguiente].focus();
+    });
     function activar(v) {
       activa = v;
-      for (const b of pestanas.children) b.setAttribute('aria-selected', String(b.id === 'pestana-' + v));
+      for (const b of pestanas.children) {
+        const elegida = b.id === 'pestana-' + v;
+        b.setAttribute('aria-selected', String(elegida));
+        b.tabIndex = elegida ? 0 : -1;
+      }
       for (const [k, pnl] of Object.entries(paneles)) pnl.classList.toggle('vista--activa', k === v);
     }
     activar('ficha');
@@ -640,7 +658,7 @@
         h('p', { class: 'explorador__resumen' }, linea(e.resumen)),
         h('p', { class: 'explorador__rutas' }, h('span', null, T.vive + ': '), e.rutas.map((r, i) => [i ? ' · ' : '', codigo(r)]), e.ficha.codificacion ? [' · ' + T.forma + ': ', h('strong', null, (M.codificaciones.find(x => x.id === e.ficha.codificacion) || {}).nombre || e.ficha.codificacion)] : null));
       paneles.ficha.replaceChildren(h('h4', { class: 'vista__titulo' }, T.vistas.ficha), ficha(e, o));
-      if (o.campo || o.sitio) activar('ficha');
+      if (o.campo || o.sitio || o.abrirFicha) activar('ficha');
       paneles.carpeta.replaceChildren(h('h4', { class: 'vista__titulo' }, T.vistas.carpeta), cajaArbol);
       const marcado = arbolX.marcar(k, o.sitio && o.sitio.ruta);
       if (marcado) requestAnimationFrame(() => desplazarDentro(cajaArbol, marcado));
@@ -872,8 +890,6 @@
   }
 
   // ---------- las secciones y el menú ----------
-  // turquesa y frambuesa alternos: los demás colores quedan reservados (verde peticiones, violeta skills, naranja hooks, azul ADR)
-  const COLORES = ['#0b8790', '#b02a63'];
   function item(x) {
     if (typeof x === 'string' || sinTraducir(x)) return p(x);
     if (x.h) return h('h3', null, linea(x.h));
@@ -888,21 +904,22 @@
     return f ? h('div', { class: 'bloque bloque--' + nombre }, f()) : null;
   }
   const secciones = M.secciones.map((sec, i) => {
-    const cab = h('header', { class: 'msec__cab' }, h('span', { class: 'msec__num' }, String(i + 1)), h('h2', { tabindex: '-1' }, sec.titulo));
+    const cab = h('header', { class: 'msec__cab' }, h('span', { class: 'msec__num' }, String(i + 1).padStart(2, '0')), h('h2', { tabindex: '-1' }, sec.titulo));
     let cuerpo;
     if (sec.ancho) cuerpo = h('div', { class: 'msec__cuerpo msec__cuerpo--ancho' }, h('div', { class: 'prosa' }, sec.texto.map(item)), (sec.bloques || []).map(bloque), sec.despues ? h('div', { class: 'prosa prosa--despues' }, sec.despues.map(item)) : null);
     else {
-      // la muestra va junto a la entrada: a la derecha en pantallas anchas y, en las estrechas, justo después de ella
+      // Solo las muestras breves comparten fila con la explicación.
+      const breve = sec.muestra?.some(k => k === 'glosarioFichero' || k === 'estados');
       // la sección puede pedir que la muestra aparezca antes (corte), por ejemplo justo después del primer párrafo
-      const corte = sec.corte || Math.min(sec.texto.findIndex(x => x && x.h) < 0 ? 3 : sec.texto.findIndex(x => x && x.h), 3);
+      const limite = sec.texto.findIndex(x => x && (x.h || (breve && x.bloque)));
+      const corte = sec.corte || (limite < 0 ? 3 : Math.min(limite, 3));
       const hay = (sec.muestra || []).length;
-      // restoAncho: en pantallas muy anchas, lo que sigue a la muestra ocupa las dos columnas, para no dejar vacío bajo ella
-      cuerpo = h('div', { class: 'msec__cuerpo' + (hay ? '' : ' msec__cuerpo--solo') + (sec.restoAncho ? ' msec__cuerpo--resto-ancho' : '') },
+      cuerpo = h('div', { class: 'msec__cuerpo' + (breve ? ' msec__cuerpo--pareja' : '') },
         h('div', { class: 'prosa prosa--intro' }, sec.texto.slice(0, corte).map(item)),
         hay ? h('div', { class: 'muestra' }, sec.muestra.map(bloque), sec.muestraExtra ? h('div', { class: 'muestra__texto' }, sec.muestraExtra.map(item)) : null) : null,
         h('div', { class: 'prosa prosa--resto' }, sec.texto.slice(corte).map(item)));
     }
-    return color(h('section', { class: 'msec', id: sec.id, 'aria-labelledby': sec.id + '-t' }, cab, cuerpo), COLORES[i % COLORES.length]);
+    return h('section', { class: 'msec', id: sec.id, 'aria-labelledby': sec.id + '-t' }, cab, cuerpo);
   });
   secciones.forEach(sec => { const h2 = sec.querySelector('h2'); h2.id = sec.id + '-t'; });
 
@@ -912,7 +929,7 @@
   const piezasMenu = D.familias.map(f => {
     const items = f.entidades.map(k => h('li', { 'data-busca': (nombre(k) + ' ' + k).toLowerCase() },
       h('button', conMomentos(k, null, { type: 'button', onclick: () => { irAlExplorador(k); cerrarMenu(); } }), nombre(k))));
-    return color(h('div', { class: 'menu__familia' }, h('p', { class: 'menu__familia-t' }, T.familias[f.id] || f.id), h('ul', { role: 'list' }, items)), f.color);
+    return h('div', { class: 'menu__familia' }, h('p', { class: 'menu__familia-t' }, T.familias[f.id] || f.id), h('ul', { role: 'list' }, items));
   });
   buscador.addEventListener('input', () => {
     const q = buscador.value.trim().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
@@ -925,7 +942,7 @@
   const progreso = h('span', { class: 'menu__progreso', 'aria-hidden': 'true' });
   const menuCuerpo = h('div', { class: 'menu__cuerpo', id: 'menu-cuerpo' },
     h('p', { class: 'menu__titulo' }, T.indice),
-    h('ol', { class: 'menu__secciones' }, M.secciones.map((sec, i) => { const a = color(h('a', { href: '#' + sec.id, onclick: () => cerrarMenu() }, h('span', null, String(i + 1)), sec.titulo), COLORES[i % COLORES.length]); enlaces.set(sec.id, a); return h('li', null, a); })),
+    h('ol', { class: 'menu__secciones' }, M.secciones.map((sec, i) => { const a = h('a', { href: '#' + sec.id, onclick: () => cerrarMenu() }, h('span', null, String(i + 1).padStart(2, '0')), sec.titulo); enlaces.set(sec.id, a); return h('li', null, a); })),
     h('p', { class: 'menu__titulo' }, T.piezas), buscador, piezasMenu, sinRes);
   const menu = h('nav', { class: 'menu', 'aria-label': T.indice }, progreso, abrir, menuCuerpo);
   function cerrarMenu() { menu.classList.remove('menu--abierto'); abrir.setAttribute('aria-expanded', 'false'); }
@@ -934,18 +951,5 @@
   raiz.replaceChildren(menu, h('main', { class: 'secciones' }, secciones));
   elegir(elegida, { momento });
 
-  // la sección que se está leyendo queda marcada en el menú, y la barra fina indica cuánto se ha leído
-  // se mira en cada desplazamiento: la última sección cuyo principio ya ha pasado el primer tercio (son ocho medidas)
-  const marcarSeccion = () => {
-    const corte = innerHeight * 0.3;
-    let actual = secciones[0];
-    for (const sec of secciones) if (sec.getBoundingClientRect().top <= corte) actual = sec;
-    for (const [id, a] of enlaces) a.toggleAttribute('aria-current', !!actual && id === actual.id);
-  };
-  addEventListener('scroll', marcarSeccion, { passive: true });
-  addEventListener('resize', marcarSeccion, { passive: true });
-  marcarSeccion();
-  const leer = () => { const tot = document.documentElement.scrollHeight - innerHeight; progreso.style.setProperty('--leido', tot > 0 ? String(Math.min(1, scrollY / tot)) : '0'); };
-  addEventListener('scroll', leer, { passive: true }); leer();
-  if (location.hash) { const x = document.getElementById(location.hash.slice(1)); if (x) requestAnimationFrame(() => x.scrollIntoView()); }
+  iniciarIndice({ raiz, menu, abrir, progreso, secciones, enlaces });
 })();

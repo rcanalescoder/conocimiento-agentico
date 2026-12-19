@@ -378,7 +378,7 @@ export const TEXTOS = {
     ui: {
       pagina: 'The project model · SDD catalogue · hardMent',
       titulo: 'The project model', salto: 'Skip to content', barra: 'SDD book catalogue',
-      explorar: 'Explore', arranque: 'Starter prompt', pestana: 'Project model', glosario: 'Glossary', guia: 'Explained guide',
+      explorar: 'Explore', arranque: 'Starter prompt', pestana: 'Project model', glosario: 'Glossary', guia: 'Explanatory guide',
       entradilla: 'Which pieces a project has, where each one lives, what data it carries, how they link up and who can change them. With a small, real project: a Celsius to Fahrenheit converter.',
       modelo: 'Model', propuesta: 'Proposal under review', fecha: 'Date',
       aviso: 'This is a proposal under review. It will be published with the next catalogue edition and may change until then: this page is generated from the model itself and changes with it.',

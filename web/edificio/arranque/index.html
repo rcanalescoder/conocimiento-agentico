@@ -8,7 +8,7 @@
   <title>La petición de inicio · hardMent</title>
   <link rel="icon" href="../recursos/favicon-hardment.svg">
   <link rel="stylesheet" href="../recursos/fonts/fonts.css">
-  <link rel="stylesheet" href="../glosario/glosario.css">
+  <link rel="stylesheet" href="../catalogo-base.css">
   <link rel="stylesheet" href="../modelo/modelo.css">
   <link rel="stylesheet" href="arranque.css">
 </head>
@@ -16,9 +16,10 @@
   <a class="salto" href="#contenido" data-t="salto">Saltar al contenido</a>
 
   <!-- hardment:cabecera -->
+  <div class="catalogo-sdd">
 
   <section class="local">
-    <h1 data-t="titulo">La petición de inicio</h1>
+    <div class="local__cab"><h1 data-t="titulo">La petición de inicio</h1></div>
     <nav class="barra-local" aria-label="Catálogo del libro SDD" data-t-label="barra">
       <a href="../" data-t="explorar" data-idioma>Explorar</a>
       <a href="./" aria-current="page" data-t="pestana" data-idioma>Petición de inicio</a>
@@ -36,7 +37,10 @@
   </div>
   <p class="aviso-copia" role="status" aria-live="polite" data-aviso></p>
 
+  </div>
+
   <script src="arranque-datos.js"></script>
+  <script src="../modelo/indice.js"></script>
   <script src="arranque.js"></script>
 
   <!-- hardment:pie -->

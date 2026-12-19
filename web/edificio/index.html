@@ -8,21 +8,20 @@
   <title>Catálogo del libro SDD · hardMent</title>
   <link rel="icon" href="recursos/favicon-hardment.svg">
   <link rel="stylesheet" href="recursos/fonts/fonts.css">
+  <link rel="stylesheet" href="catalogo-base.css">
   <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
   <a class="salto" href="#contenido" data-t="skip">Saltar al contenido</a>
 
   <!-- hardment:cabecera -->
+  <div class="catalogo-sdd">
 
   <!-- Zona local. Dos variantes en el mismo fichero (data-solo): la del catálogo del libro y la del equipo.
        Los destinos están escritos aquí para que se pueda salir aunque falle el JavaScript; web/publicar.mjs
        adapta los del catálogo del equipo, y cargar.js les añade ?lang= con el idioma actual. -->
   <section class="local" aria-labelledby="local-titulo">
     <h1 id="local-titulo" class="local__titulo"><span data-solo="libro" data-t="localTitleBook">Catálogo del libro SDD</span><span data-solo="equipo" data-t="localTitleTeam" hidden>Catálogo del equipo</span></h1>
-    <label class="buscar"><span class="buscar__etiqueta"><span data-solo="libro" data-t="searchLabelBook">Buscar en el catálogo del libro SDD</span><span data-solo="equipo" data-t="searchLabelTeam" hidden>Buscar en el catálogo del equipo</span></span>
-      <input type="search" data-buscar autocomplete="off" spellcheck="false"></label>
-
     <nav class="barra-local" data-solo="libro" aria-label="Catálogo del libro SDD" data-t-label="localNavLabel">
       <a href="./" data-inicio data-enlace="explorar" aria-current="page" data-t="navExplore">Explorar</a>
       <a href="arranque/" data-enlace="arranque" data-t="navStart">Petición de inicio</a>
@@ -40,11 +39,15 @@
       </div>
     </section>
 
-    <p class="local__relacionados" data-solo="libro"><span data-t="relatedLabel">Relacionados:</span>
-      <a href="../conocimiento-agentico/equipo/" data-enlace="equipoCat" data-t="navTeamCat">Catálogo del equipo</a> ·
-      <a href="../conocimiento-agentico/agentes.html" data-enlace="agentes" data-t="navAgents">Para tu agente</a></p>
-    <p class="local__relacionados" data-solo="equipo" hidden><span data-t="relatedLabel">Relacionados:</span>
-      <a href="./" data-enlace="libroCat" data-t="navBookCat">Catálogo del libro SDD</a></p>
+    <div class="local__consulta">
+      <label class="buscar"><span class="buscar__etiqueta"><span data-solo="libro" data-t="searchLabelBook">Buscar en el catálogo del libro SDD</span><span data-solo="equipo" data-t="searchLabelTeam" hidden>Buscar en el catálogo del equipo</span></span>
+        <input type="search" data-buscar autocomplete="off" spellcheck="false"></label>
+      <p class="local__relacionados" data-solo="libro"><span data-t="relatedLabel">Relacionados:</span>
+        <a href="../conocimiento-agentico/equipo/" data-enlace="equipoCat" data-t="navTeamCat">Catálogo del equipo</a> ·
+        <a href="../conocimiento-agentico/agentes.html" data-enlace="agentes" data-t="navAgents">Para tu agente</a></p>
+      <p class="local__relacionados" data-solo="equipo" hidden><span data-t="relatedLabel">Relacionados:</span>
+        <a href="./" data-enlace="libroCat" data-t="navBookCat">Catálogo del libro SDD</a></p>
+    </div>
   </section>
 
   <section class="hero" aria-labelledby="hero-titulo">
@@ -110,6 +113,8 @@
 
   <footer class="pie"><p data-pie></p></footer>
   <div class="aviso" data-aviso role="status" aria-live="polite" hidden></div>
+
+  </div>
 
   <script src="buscar.js"></script>
   <script src="i18n.js"></script>
