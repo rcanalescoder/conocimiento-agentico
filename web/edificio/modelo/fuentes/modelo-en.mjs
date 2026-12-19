@@ -543,4 +543,62 @@ export const EN = {
     "the «Assignment and usage» section of the handover does not have its five lines with their labels, in order and with values in their form, or the unit of `Used` is not that of `Limit`",
   "`Consumido` es mayor que `Límite`, con las dos cantidades válidas y la misma unidad":
     "`Used` is greater than `Limit`, with both quantities valid and the same unit",
+  "Al integrar (comprobar-modelo --integrar) se exigen además cierre y ejecucion.json (execution.json en inglés), descritos en entidades.ejecucion; fuera de la integración no son obligatorios en un cambio abierto.":
+    "When integrating (comprobar-modelo --integrar), the closing and execution.json (ejecucion.json in Spanish) are also required, as described in entidades.ejecucion; outside integration they are not mandatory in an open change.",
+  "El commit del cierre del cambio.":
+    "The commit at which the change was closed.",
+  "SHA-256 (64 hex) del árbol que se integró; misma definición que arbol.":
+    "SHA-256 (64 hex) of the tree that was integrated; same definition as arbol.",
+  "Las parejas previstas (parejas del inventario de destino de los requisitos de Añadidos, Modificados y Renombrados), ordenadas por caso y luego prueba en bytes UTF-8, sin repetidas. Puede ser [].":
+    "The expected pairs (pairs in the destination inventory for the requirements under Added, Modified and Renamed), sorted by case and then by test in UTF-8 bytes, with no repeats. It may be [].",
+  "Una por requisito del cambio, ordenada por identificador. La huella es de 64 hex.":
+    "One per requirement of the change, sorted by identifier. The fingerprint is 64 hex.",
+  "Una por vuelta; puede ser [].":
+    "One per run; it may be [].",
+  "Evidencia de ejecución de un cambio. La escribe el programa de pruebas del proyecto, no el agente. No existe en cambios 2.7.x ni hace falta en modo normal; al integrar (comprobar-modelo --integrar) es obligatoria. No es un sexto fichero de la carpeta del cambio: la carpeta sigue siendo abierta.":
+    "Execution evidence for a change. It is written by the project's test program, not by the agent. It does not exist in 2.7.x changes and is not needed in normal mode; when integrating (comprobar-modelo --integrar) it is mandatory. It is not a sixth file of the change folder: the folder remains open.",
+  "Una clave repetida o ausente, una lista fuera de orden o repetida, un texto vacío o una prueba incoherente es json/forma (línea 0, con el nombre del fichero como identificador); con forma inválida no se evalúa nada derivado del fichero.":
+    "A repeated or missing key, a list out of order or with repeats, an empty text or an inconsistent test is json/forma (line 0, with the file name as identifier); with an invalid shape nothing derived from the file is evaluated.",
+  "Solo un intento cuyo arbol es el de arbol_integrado acredita; los demás son obsoletos.":
+    "Only a run whose arbol is the one in arbol_integrado vouches for the change; the others are obsolete.",
+  "`cierre.md` | `outcome` | el cambio":
+    "`closing.md` | `outcome` | the change",
+  "`cierre.md` | `closed_at` | el cambio":
+    "`closing.md` | `closed_at` | the change",
+  "`propuesta.md` | `ratified_commit` | el cambio":
+    "`proposal.md` | `ratified_commit` | the change",
+  "`propuesta.md` | primera distinta | el cambio":
+    "`proposal.md` | first differing line | the change",
+  "`deltas.md` | primera distinta | el cambio":
+    "`deltas.md` | first differing line | the change",
+  "la ficha o `deltas.md` | `version` o encabezado | el requisito":
+    "the requirement file or `deltas.md` | `version` or heading | the requirement",
+  "la ficha o el fichero de casos | primera distinta | el requisito o el caso":
+    "the requirement file or the cases file | first differing line | the requirement or the case",
+  "`tests/dientes.yaml` | 0 | el caso":
+    "`tests/teeth.yaml` | 0 | the case",
+  "la ficha o el fichero de casos | `test_exemption` o primera distinta | el requisito":
+    "the requirement file or the cases file | `test_exemption` or first differing line | the requirement",
+  "`tests/dientes.yaml` (pareja) o `deltas.md` (caso) | 0 o encabezado | el caso":
+    "`tests/teeth.yaml` (pair) or `deltas.md` (case) | 0 or heading | the case",
+  "ficha, casos o inventario | primera distinta | el requisito":
+    "requirement file, cases or inventory | first differing line | the requirement",
+  "la ficha | primera distinta (1 en las altas) | el requisito":
+    "the requirement file | first differing line (1 for additions) | the requirement",
+  "la ficha | primera distinta | el requisito":
+    "the requirement file | first differing line | the requirement",
+  "`ejecucion.json` | 0, `commit`, `plan` o `integrado` | el cambio, el commit, la pareja o el requisito":
+    "`execution.json` | 0, `commit`, `plan` or `integrado` | the change, the commit, the pair or the requirement",
+  "`ejecucion.json` | `arbol_integrado` | el cambio":
+    "`execution.json` | `arbol_integrado` | the change",
+  "`ejecucion.json` | `n` | el `n`":
+    "`execution.json` | `n` | the `n`",
+  "`ejecucion.json` | `plan` | el caso":
+    "`execution.json` | `plan` | the case",
+  "`cierre.md` | la fila o la cabecera de la tabla | el caso":
+    "`closing.md` | the row or the table header | the case",
+  "En un cambio abierto, un requisito de Añadidos no existe todavía en specs/ y uno de Modificados, Eliminados o Renombrados sí existe (delta/forma). Excepción: en el cambio que se integra (comprobar-modelo --integrar CAMBIO) el Añadido ya existe en specs/, ratificado en la versión 1, y no es delta/forma; otro cambio abierto que añada un requisito que ya existe sigue dando delta/forma. En un cambio archivado no se compara con specs/: es historia.":
+    "In an open change, a requirement under Added does not yet exist in specs/ and one under Modified, Removed or Renamed does (delta/forma). An archived change is not compared with specs/: it is history. Exception: in the change being integrated (comprobar-modelo --integrar CHANGE) the added requirement already exists in specs/, ratified at version 1, and is not delta/forma; another open change that adds a requirement that already exists still gives delta/forma.",
+  "json/forma con esquema completo solo se aplica a conocimiento-agentico.json y a los ficheros de casos en JSON, cuyo esquema está en este modelo. De contracts/estructura.json y de la configuración de los hooks solo se comprueba que existen y que son JSON válido; su esquema es el de su pieza (P-141, los hooks). En la 2.8.0 se aplica también a changes/<cambio>/ejecucion.json (execution.json en inglés), con la forma de entidades.ejecucion.":
+    "json/forma with the full schema only applies to conocimiento-agentico.json and to case files in JSON, whose schema is in this model. For contracts/structure.json and the hook configuration, the checker only makes sure they exist and are valid JSON; their schema is that of their piece (P-141, the hooks). From 2.8.0 it also applies to changes/<change>/execution.json (ejecucion.json in Spanish), with the shape given in entidades.ejecucion.",
 };
