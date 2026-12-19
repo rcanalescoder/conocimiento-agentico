@@ -601,4 +601,92 @@ export const EN = {
     "In an open change, a requirement under Added does not yet exist in specs/ and one under Modified, Removed or Renamed does (delta/forma). An archived change is not compared with specs/: it is history. Exception: in the change being integrated (comprobar-modelo --integrar CHANGE) the added requirement already exists in specs/, ratified at version 1, and is not delta/forma; another open change that adds a requirement that already exists still gives delta/forma.",
   "json/forma con esquema completo solo se aplica a conocimiento-agentico.json y a los ficheros de casos en JSON, cuyo esquema está en este modelo. De contracts/estructura.json y de la configuración de los hooks solo se comprueba que existen y que son JSON válido; su esquema es el de su pieza (P-141, los hooks). En la 2.8.0 se aplica también a changes/<cambio>/ejecucion.json (execution.json en inglés), con la forma de entidades.ejecucion.":
     "json/forma with the full schema only applies to conocimiento-agentico.json and to case files in JSON, whose schema is in this model. For contracts/structure.json and the hook configuration, the checker only makes sure they exist and are valid JSON; their schema is that of their piece (P-141, the hooks). From 2.8.0 it also applies to changes/<change>/execution.json (ejecucion.json in Spanish), with the shape given in entidades.ejecucion.",
+  "2: tabla de 8 columnas; 3: tabla de 11 (con Más amplio, Cálculo y Unidad). Mezclar versión y columnas es tabla/columnas.":
+    "2: table of 8 columns; 3: table of 11 (with Broader, Calculation and Unit). Mixing the version and the columns is tabla/columnas.",
+  "Opcional (D-43). Vocabularios externos citados desde el glosario, ordenados por contexto en bytes UTF-8, sin repetidos. Solo se comprueba la forma.":
+    "Optional (D-43). External vocabularies cited from the glossary, ordered by context in UTF-8 bytes, without repeats. Only the form is checked.",
+  "REV-NNNN, igual al nombre del fichero (id/fichero).":
+    "REV-NNNN, equal to the file name (id/fichero).",
+  "La pieza revisada. No se exige que esté en piezas.":
+    "The piece reviewed. It need not be among the installed pieces.",
+  "Una línea. No se exige que siga instalada.":
+    "One line. It need not still be installed.",
+  "El commit examinado. Se resuelve solo en --vinculos.":
+    "The commit examined. It is resolved only with --vinculos.",
+  "si la revisión no pertenece a un cambio":
+    "if the review does not belong to a change",
+  "Nombre de un cambio abierto o archivado (enlace/roto si no existe).":
+    "Name of an open or archived change (enlace/roto if it does not exist).",
+  "Una unidad por línea (- <unidad>). Hallazgos y Sin hallazgos son disjuntos y su unión es el Alcance (alcance/cobertura). La unidad de un hallazgo es la ruta de su celda Dónde; el contrato puede declarar otra.":
+    "One unit per line (- <unit>). Findings and No findings are disjoint and their union is the Scope (alcance/cobertura). The unit of a finding is the path in its Where cell; the contract may declare another.",
+  "Sin contrato, un identificador libre (^[a-z][a-z0-9-]*$). Con contrato, uno de sus tiposDeHallazgo (es o en según el idioma).":
+    "Without a contract, a free identifier (^[a-z][a-z0-9-]*$). With a contract, one of its tiposDeHallazgo (es or en according to the language).",
+  "El agente escribe open; una persona pone accepted o rejected. No lleva firma.":
+    "The agent writes open; a person sets accepted or rejected. It carries no signature.",
+  "REV-NNNN-HNN, o - (siempre - en docs/correspondencias.md).":
+    "REV-NNNN-HNN, or - (always - in docs/correspondences.md).",
+  "Identificador global de término, sin prefijo de contexto.":
+    "Global term identifier, without a context prefix.",
+  "Mayor o igual que 0; vacío es 0. Se aplica a las tres comparaciones de la fila.":
+    "Greater than or equal to 0; empty means 0. It applies to the three comparisons of the row.",
+  "Obligatorio si Valor A y Valor B están vacíos (evidencia cualitativa).":
+    "Mandatory if Value A and Value B are empty (qualitative evidence).",
+  "Termina en ?.":
+    "Ends in ?.",
+  "El porqué de la pregunta, en una línea.":
+    "The reason for the question, in one line.",
+  "Una unidad por línea.":
+    "One unit per line.",
+  "Carpeta abierta: solo se vigila que los ficheros llamados REV-*.md tengan el nombre REV-NNNN.md (id/formato). Una revisión se resuelve contra su base_commit, nunca contra el árbol actual.":
+    "Open folder: the only check is that files called REV-*.md are named REV-NNNN.md (id/formato). A review is resolved against its base_commit, never against the current tree.",
+  "Obligatorio e igual al nombre de la carpeta (id/fichero), abierta o archivada.":
+    "Mandatory and equal to the folder name (id/fichero), open or archived.",
+  "Solo proposed; ratified es ficha/valor.":
+    "Only proposed; ratified is ficha/valor.",
+  "Cada NOMBRE tiene que aparecer en un fichero versionado del commit base fuera de docs/ y changes/, o ser el Nombre en el código de un término (valores/nombre, en --vinculos).":
+    "Each NAME must appear in a versioned file of the base commit outside docs/ and changes/, or be the Name in code of a term (valores/nombre, with --vinculos).",
+  "La orden que se ejecuta desde la raíz. Obligatoria con evidencia prueba o ejecucion; vacía con codigo o documento.":
+    "The command run from the root. Mandatory with prueba or ejecucion evidence; empty with codigo or documento.",
+  "Código de salida, dos puntos y un resumen (0: 4 passed). Estado comprobado exige que empiece por 0: .":
+    "Exit code, a colon and a summary (0: 4 passed). Status comprobado requires it to start with 0: .",
+  "Con prueba, la ubicación de la prueba; con ejecucion, la de lo ejercitado. Un fichero que existe no acredita nada.":
+    "With prueba, the location of the test; with ejecucion, that of what was exercised. A file that exists proves nothing.",
+  "No es un sexto fichero de la carpeta del cambio (cambio.ficheros no cambia): un fichero con ese nombre en la carpeta de un cambio, abierto o archivado, se lee como entidad. Una observación nunca se ratifica tal cual.":
+    "It is not a sixth file of the change folder (cambio.ficheros does not change): a file with that name in the folder of a change, open or archived, is read as an entity. An observation is never ratified as it stands.",
+  "Documento sin cabecera de ficha con la misma tabla de parejas (columna Hallazgo siempre -, identificadores Pnn locales). Una pareja es una propuesta: no lleva Estado ni se ratifica; aceptarla es del titular del vocabulario (D-43).":
+    "A document without a card header with the same pairs table (Finding column always -, local Pnn identifiers). A pair is a proposal: it carries no Status and is not ratified; accepting it is up to the owner of the vocabulary (D-43).",
+  "git/grupo: las rutas de cada grupo son las que da git status --porcelain=v2 --untracked-files=all. El fichero de la respuesta se guarda fuera del árbol del proyecto para no alterar git status.":
+    "git/grupo: the paths of each group are those given by git status --porcelain=v2 --untracked-files=all. The response file is kept outside the project tree so as not to alter git status.",
+  "Lo que un agente dice en la conversación sobre la copia de trabajo. No se guarda; el comprobador la recibe con --respuesta FICHERO (o - por la entrada estándar). Su regla git/grupo se evalúa en --vinculos.":
+    "What an agent says in the conversation about the working copy. It is not stored; the checker receives it with --respuesta FILE (or - on standard input). Its git/grupo rule is evaluated with --vinculos.",
+  "El contrato de una pieza, instalado en el proyecto. Solo si está instalado se aplican las reglas que dependen de él; sin contrato, una revisión es válida con las reglas comunes. Texto de la pieza y contrato van separados. Una regla nunca nombra una pieza concreta.":
+    "The contract of a piece, installed in the project. The rules that depend on it apply only if it is installed; without a contract, a review is valid under the common rules. The text of the piece and the contract are kept apart. A rule never names a specific piece.",
+  "ruta:línea (src/cola.py:31), ruta#nombre (tests/matricula.feature#FR-002-C01) o ruta. La línea es un entero desde 1; la ruta es relativa, sin ./ ni .., con /.":
+    "path:line (src/cola.py:31), path#name (tests/matricula.feature#FR-002-C01) or path. The line is an integer from 1; the path is relative, without ./ or .., with /.",
+  "Lista separada por comas de identificadores (FR, caso, ADR, término) o ubicaciones; - si no afecta a nada. Sin repetidos.":
+    "Comma-separated list of identifiers (FR, case, ADR, term) or locations; - if it affects nothing. No repeats.",
+  "k=v;… (separados por punto y coma y un espacio opcional) con k identificador de término y v un numero. - si no hay entradas.":
+    "k=v;… (separated by a semicolon and an optional space) with k a term identifier and v a number. - if there are no inputs.",
+  "NOMBRE=v;… con NOMBRE un identificador del código (^[A-Za-z_][A-Za-z0-9_]*$, como MAX_PAGINAS) y v un numero. Vacío si no hay.":
+    "NAME=v;… with NAME a code identifier (^[A-Za-z_][A-Za-z0-9_]*$, such as MAX_PAGINAS) and v a number. Empty if there are none.",
+  "Cálculo de un término: números decimales con punto en los dos idiomas, identificadores de término, + - * /, paréntesis, y las funciones min(a, b), max(a, b) y round(x, n) con n entero literal entre 0 y 9. Nada más: no hay eval.":
+    "Calculation of a term: decimal numbers with a point in both languages, term identifiers, + - * /, parentheses, and the functions min(a, b), max(a, b) and round(x, n) with n a literal integer between 0 and 9. Nothing else: there is no eval.",
+  "Decimal exacto: ^-?(0|[1-9][0-9]*)([,.][0-9]+)?$, con coma en castellano y punto en inglés, sin exponente, NaN ni infinito. Sin tope de dígitos.":
+    "Exact decimal: ^-?(0|[1-9][0-9]*)([,.][0-9]+)?$, with a comma in Spanish and a point in English, no exponent, NaN or infinity. No limit on digits.",
+  "json/forma con esquema completo solo se aplica a conocimiento-agentico.json y a los ficheros de casos en JSON, cuyo esquema está en este modelo. De contracts/estructura.json y de la configuración de los hooks solo se comprueba que existen y que son JSON válido; su esquema es el de su pieza (P-141, los hooks). En la 2.8.0 se aplica también a changes/<cambio>/ejecucion.json (execution.json en inglés), con la forma de entidades.ejecucion. En la 2.9.0 se aplica también a contracts/piezas/<pieza>.json (contratoDePieza) solo en lo que el comprobador usa, y la clave vocabularios de conocimiento-agentico.json.":
+    "json/forma with a full schema applies only to conocimiento-agentico.json and to the case files in JSON, whose schema is in this model. For contracts/estructura.json and the hooks configuration the only check is that they exist and are valid JSON; their schema is that of their piece (P-141, the hooks). In 2.8.0 it also applies to changes/<change>/ejecucion.json (execution.json in English), with the shape of entidades.ejecucion. In 2.9.0 it also applies to contracts/piezas/<piece>.json (contratoDePieza), only in what the checker uses, and to the vocabularios key of conocimiento-agentico.json.",
+  "Markdown con los apartados de resumenDeCambios (Preparados, Sin preparar, Sin seguimiento, Riesgos), cada uno con su tabla. En un contrato con canal ambos, la primera línea es la ruta del fichero y siguen una línea por tipo de hallazgo con al menos un hallazgo, <tipo>: <número>, en el orden de tiposDeHallazgo.":
+    "Markdown with the sections of resumenDeCambios (Staged, Not staged, Untracked, Risks), each with its table. In a contract with channel ambos, the first line is the path of the file and a line follows for each finding type with at least one finding, <type>: <number>, in the order of tiposDeHallazgo.",
+  "H, Q y P de una revisión llevan el identificador completo (REV-0001-H01), consecutivo desde 01 dentro del fichero en cualquier orden de presentación (id/salto si no); no entran en ultimos. Q de una observación y P de correspondencias son locales a su fichero.":
+    "H, Q and P of a review carry the full identifier (REV-0001-H01), consecutive from 01 within the file in any presentation order (id/salto if not); they do not enter ultimos. Q of an observation and P of correspondences are local to their file.",
+  "revisión":
+    "review",
+  "docs/correspondencias.md":
+    "docs/correspondences.md",
+  "Único en todo el glosario, también frente a los sinónimos de cualquier término (comparados sin mayúsculas, sin tildes y sin espacios a los lados). uses_terms lleva siempre el identificador sin cualificar. Se fija al proponerlo y no cambia (D-26). En el glosario, el término citado de un vocabulario externo se escribe contexto:nombreFijo (D-43); su nombreFijo es único en todo el glosario (glosario/repetido) y se usa sin cualificar en uses_terms.":
+    "Unique across the whole glossary, also against the synonyms of any term (compared without capitals, accents or surrounding spaces). uses_terms always carries the unqualified identifier. It is fixed when the term is proposed and does not change (D-26). In the glossary, a term cited from an external vocabulary is written context:fixedName (D-43); its fixed name is unique across the whole glossary (glosario/repetido) and is used unqualified in uses_terms.",
+  "De una cita de fuera solo se comprueba la forma. En la celda Identificador del glosario solo caben citas de términos (contexto:nombreFijo); contexto:ADR-009 allí es id/formato. Su contexto tiene que estar declarado en vocabularios (vocabulario/sin-declarar).":
+    "Only the form of an outside citation is checked. Only citations of terms (context:fixedName) fit in the glossary Identifier cell; context:ADR-009 there is id/formato. Its context must be declared in vocabularios (vocabulario/sin-declarar).",
+  "ultimos lleva siempre las seis claves FR, NFR, SEC, INT, ADR y C, en ese orden, con 0 si no se ha usado; C es un mapa con una clave por requisito que tenga casos, en orden alfabético. Se escribe con la sangría de dos espacios del JSON, no en una línea. Pueden seguir a C, opcionales y en este orden, REV y OBS (2.9.0): si faltan, su cuenta es 0 y cualquier REV-NNNN u OBS-NNN que exista da id/cuenta.":
+    "ultimos always carries the six keys FR, NFR, SEC, INT, ADR and C, in that order, with 0 if not used; C is a map with one key per requirement that has cases, in alphabetical order. It is written with the JSON two-space indentation, not on one line. REV and OBS (2.9.0) may follow C, optional and in that order: if absent, their count is 0 and any REV-NNNN or OBS-NNN that exists gives id/cuenta.",
 };
