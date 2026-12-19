@@ -95,6 +95,12 @@
       "fecha": "2026-12-08",
       "iteracion": "Stage 5: the developers improve the catalogue",
       "que": "EQ-S-incorporar-cambio 1.1: brings the requirement template inside it (docs/templates/requirement.md), copied as it is from the book (appendix C.4, p. 454), and adds a step 11: when closing, if an adapted piece has been used that has already worked in real work, it checks whether the MCP has a mailbox folder (--buzon) and, if it does, asks the user whether to send it to the team with propose."
+    },
+    {
+      "version": "0.15.15",
+      "fecha": "2026-12-19",
+      "iteracion": "Stage 5: the developers improve the catalogue",
+      "que": "Replaces EQ-S-proponer-cambio 1.0 with 1.1 and EQ-S-incorporar-cambio 1.1 with 1.2: two shortened versions, each being the base skill of the general catalogue, untouched, plus a short team section with the delta template (propose) or the requirement template (incorporate), and the team-layer notice. The texts are in docs/propuestas/evaluacion-estudio-skills/ensayo-equipo/skills/reducida/ (proponer.md and incorporar.md) and are copied as they are as SKILL.md."
     }
   ]
 }

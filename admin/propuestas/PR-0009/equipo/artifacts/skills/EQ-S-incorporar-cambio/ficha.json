@@ -1,0 +1,36 @@
+{
+  "id": "EQ-S-incorporar-cambio",
+  "alias": [
+    "eq-incorporar-cambio"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "Incorporar un cambio con preparación y evidencia verificables"
+  },
+  "descripcion": {
+    "es": "Llevar a specs/ los deltas de un cambio ratificado y archivar su carpeta. Usar al preparar la integración de un cambio ratificado. Se incorpora una vez comprobada y aprobada la versión final. Trae la plantilla del requisito por si el proyecto no la tiene."
+  },
+  "version": "1.2",
+  "huella": "sha256:02d0e75c096d8ab3684ff175148933299e91594cb4dda83d07b573e41cb1aae0",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.1",
+    "huella": "sha256:f529614141d2695e3dda198a3a8daa1e0eb02fb40a311c1b1e9062489197cd50"
+  },
+  "capacidades": [
+    "CAP-0093"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "equipo",
+    "iteracion": "Etapa 5: los programadores mejoran el catálogo"
+  },
+  "estado": "propuesta",
+  "adapta": "S-incorporar-cambio"
+}

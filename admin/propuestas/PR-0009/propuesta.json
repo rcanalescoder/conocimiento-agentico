@@ -1,0 +1,40 @@
+{
+  "id": "PR-0009",
+  "fecha": "2026-12-19",
+  "estado": "aprobada",
+  "proponente": "Agente del administrador (Claude), por encargo del hilo coordinador",
+  "iteracion": "Etapa 5: los programadores mejoran el catálogo",
+  "sesion": "docs/propuestas/evaluacion-estudio-skills/ensayo-equipo/ (conclusiones.md, dictamen-codex.md, resumen.md, diseno.md)",
+  "que": {
+    "es": "Sustituye EQ-S-proponer-cambio 1.0 por la 1.1 y EQ-S-incorporar-cambio 1.1 por la 1.2: dos versiones reducidas, que son la skill base del catálogo general sin tocar más una «Sección de equipo» corta con la plantilla del delta (proponer) o la del requisito (incorporar), y el aviso de la capa del equipo. Los textos están en docs/propuestas/evaluacion-estudio-skills/ensayo-equipo/skills/reducida/ (proponer.md e incorporar.md) y se copian tal cual como SKILL.md."
+  },
+  "motivo": {
+    "es": "El estudio de skills sugería que los textos largos cuestan más sin acertar más. El ensayo del 19 de diciembre de 2026 comparó, en siete casos reservados, la base del catálogo general, la vigente del equipo y la reducida: la reducida acierta lo mismo o más que la vigente y es más corta (incorporar pasa de 11,5 KB a 6,2 KB) y más barata."
+  },
+  "evidencia": [
+    "docs/propuestas/evaluacion-estudio-skills/ensayo-equipo/conclusiones.md: 84 ejecuciones (7 casos, Claude Code con Sonnet y Codex, 2 repeticiones, 3 variantes), ninguna con fallo de herramienta; los 21 fallos se leyeron a mano.",
+    "Aciertos de proponer (12 por variante): base 4/12, vigente 10/12, reducida 11/12. Los dos casos sin plantilla del delta en el proyecto fallan 8 de 8 con la base, lo que justifica conservar la pieza del equipo.",
+    "Aciertos de incorporar en los casos medibles (12 por variante, sin I1 ni I3 de Codex, cuyo entorno aislado no dejó escribir en .git): 12/12 en las tres.",
+    "Coste medio en Claude frente a la vigente: proponer 0,159 frente a 0,171 dólares (−7,1 %); incorporar 0,163 frente a 0,172 dólares (−5,2 %). Detalle en resumen.md y resultados.tsv; diseño del ensayo en diseno.md.",
+    "docs/propuestas/evaluacion-estudio-skills/ensayo-equipo/dictamen-codex.md: revisión independiente de Codex, conforme con adoptar las dos reducidas tras las correcciones.",
+    "Autorización de Roberto Canales Mora, transmitida por el hilo coordinador: «No me preguntes más, haz lo más sensato» (18 dic 2026, sobre cerrar con correcciones y subir) y «Sí, ensáyalas» (19 dic 2026, sobre ensayar las versiones reducidas antes de fusionarlas)."
+  ],
+  "comparacion": {
+    "es": "Sustituye a EQ-S-proponer-cambio 1.0 y a EQ-S-incorporar-cambio 1.1 (mismos identificadores). Frente a la vigente, la reducida de proponer acierta 11/12 frente a 10/12 y la de incorporar 12/12 en ambas; frente a la base, las dos conservan su contenido y añaden solo la sección de equipo."
+  },
+  "limites": {
+    "es": "Muestra pequeña (n = 2 por celda) y juez con expresiones regulares, revisado a mano en todos los fallos pero solo en una muestra de los aciertos. El buzón de adaptaciones (propose) y la búsqueda de plantillas en el catálogo no se pudieron ensayar sin simular el servidor MCP. Éxito según el juez no es cumplimiento íntegro: en la muestra revisada por Codex hubo defectos de ejecución (carpeta movida a changes/archivo/ antes de la revisión humana; plantilla usada sin ofrecer guardarla) con las dos variantes del equipo. En P3 con Claude, la vigente y la reducida juntaron dos capacidades en un solo delta."
+  },
+  "sustituye": true,
+  "decision": {
+    "tipo": "aprobada",
+    "por": "Roberto Canales Mora",
+    "fecha": "2026-12-19",
+    "revision": "sha256:47a71fdb46ede71c13ed44033d8647237ad553d0e6def85a9ca37c3ffa6b2435",
+    "version": "0.15.15",
+    "huellas": {
+      "EQ-S-incorporar-cambio": "sha256:ae8e4fa8f15175ae25f3c102c30e1eef012dd4262e056b3a750a1cdadb90deb1",
+      "EQ-S-proponer-cambio": "sha256:b53f44a41ec45991845479ba0e371b3b1261dd35e5ada08d0a14a5c52327e375"
+    }
+  }
+}

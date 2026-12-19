@@ -2,7 +2,7 @@
 
 Qué entró en `equipo/`, en qué iteración, de dónde salió y quién lo aprobó. La fuente estructurada es `cambios.json` (de ahí sale el campo `cambios` del catálogo del equipo); este fichero es su lectura para personas y lo escribe la orden `aprueba`.
 
-Parte del catálogo del libro 1.0.2. Versión 0.11.0, con 8 entradas.
+Parte del catálogo del libro 1.0.20. Versión 0.15.15, con 9 entradas.
 
 ## Las tres reglas
 
@@ -94,3 +94,12 @@ No se edita esta carpeta a mano. Lo propuesto vive en `admin/propuestas/`, que e
 - **De dónde sale:** docs/videos/video-5/ejercicio/RESUMEN.md («Lo que enseña», puntos 2 y 5); docs/videos/video-5/ejercicio/registro/elena/002-respuesta.md, 003-respuesta.md y 009-respuesta.md
 - **Lo aprobó:** Roberto Canales Mora
 - **Huella de lo aprobado:** `EQ-S-incorporar-cambio` sha256:531b689a1f1f…
+
+### 2026-12-19 · Etapa 5: los programadores mejoran el catálogo · PR-0009
+
+- **Qué:** Sustituye EQ-S-proponer-cambio 1.0 por la 1.1 y EQ-S-incorporar-cambio 1.1 por la 1.2: dos versiones reducidas, que son la skill base del catálogo general sin tocar más una «Sección de equipo» corta con la plantilla del delta (proponer) o la del requisito (incorporar), y el aviso de la capa del equipo. Los textos están en docs/propuestas/evaluacion-estudio-skills/ensayo-equipo/skills/reducida/ (proponer.md e incorporar.md) y se copian tal cual como SKILL.md.
+- **Tipo:** cambio
+- **Elementos:** `EQ-S-incorporar-cambio`, `EQ-S-proponer-cambio`
+- **De dónde sale:** docs/propuestas/evaluacion-estudio-skills/ensayo-equipo/ (conclusiones.md, dictamen-codex.md, resumen.md, diseno.md)
+- **Lo aprobó:** Roberto Canales Mora
+- **Huella de lo aprobado:** `EQ-S-incorporar-cambio` sha256:ae8e4fa8f151…, `EQ-S-proponer-cambio` sha256:b53f44a41ec4…

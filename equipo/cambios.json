@@ -163,5 +163,25 @@
     "huellas": {
       "EQ-S-incorporar-cambio": "sha256:531b689a1f1f4072ddd25f78789f9849c09254b776371cf1a5d0ba843f1a0dd0"
     }
+  },
+  {
+    "fecha": "2026-12-19",
+    "version": "0.15.15",
+    "iteracion": "Etapa 5: los programadores mejoran el catálogo",
+    "que": {
+      "es": "Sustituye EQ-S-proponer-cambio 1.0 por la 1.1 y EQ-S-incorporar-cambio 1.1 por la 1.2: dos versiones reducidas, que son la skill base del catálogo general sin tocar más una «Sección de equipo» corta con la plantilla del delta (proponer) o la del requisito (incorporar), y el aviso de la capa del equipo. Los textos están en docs/propuestas/evaluacion-estudio-skills/ensayo-equipo/skills/reducida/ (proponer.md e incorporar.md) y se copian tal cual como SKILL.md."
+    },
+    "elementos": [
+      "EQ-S-incorporar-cambio",
+      "EQ-S-proponer-cambio"
+    ],
+    "aprobadoPor": "Roberto Canales Mora",
+    "tipo": "cambio",
+    "propuesta": "PR-0009",
+    "sesion": "docs/propuestas/evaluacion-estudio-skills/ensayo-equipo/ (conclusiones.md, dictamen-codex.md, resumen.md, diseno.md)",
+    "huellas": {
+      "EQ-S-incorporar-cambio": "sha256:ae8e4fa8f15175ae25f3c102c30e1eef012dd4262e056b3a750a1cdadb90deb1",
+      "EQ-S-proponer-cambio": "sha256:b53f44a41ec45991845479ba0e371b3b1261dd35e5ada08d0a14a5c52327e375"
+    }
   }
 ]

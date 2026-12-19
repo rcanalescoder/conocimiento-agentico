@@ -223,6 +223,10 @@
     "0.15.14": {
       "huella": "sha256:30fd8a5d5ff5cae479ede8094525ea1b22d895043aa29b97bebb4badeced6500",
       "sellada": "2026-12-19"
+    },
+    "0.15.15": {
+      "huella": "sha256:5b7067b8512b8e82fb252069185c672df575caf6a0a28b27cd4cedfcaad9dbc5",
+      "sellada": "2026-12-19"
     }
   }
 }
