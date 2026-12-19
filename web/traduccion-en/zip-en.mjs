@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { escribirZip, leerAviso } from '../../build/nucleo.mjs';
+import { escribirZip, leerAviso, ficherosDelMetodo } from '../../build/nucleo.mjs';
 import { construye } from './unir.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -87,6 +87,7 @@ version ${aviso.versionEn}. Before installing, activating or applying any piece:
 - \`artifacts/prompts/<ID>/prompt.md\`: prompts, texts for asking an agent to do something. \`artifacts/skills/<ID>/SKILL.md\`: skills.
   \`artifacts/hooks/<ID>/configuration.json\`: the configuration of the hooks (\`event\`, \`matcher\`, \`command\`), with the program each one runs (\`.mjs\`) next to it. \`artifacts/adrs/<ID>/adr.md\`: decisions (ADRs).
   \`starter/P-142/prompt.md\`: the starter prompt, the same one the catalogue page shows; for an application that already exists, \`starter/P-143/prompt.md\`.
+- \`metodo/esquema.json\`: the schema of the method (folder and file names, keys, statuses, identifiers, with their read-only aliases). \`metodo/plantillas/en/\`: the seven verbatim templates; copy them to \`docs/templates/\` (\`teeth.yaml\` to \`tests/teeth.yaml\`, \`glossary.md\` to \`docs/glossary.md\`) without changing their form, and fill in only the content.
   In \`catalogo.json\`, each has in \`pasos\` the pieces that go with each paragraph: use them before writing your own. \`starter/P-000/prompt.md\` is the first prompt in the book, as published.
 - Each piece has in \`catalogo.json\` its \`id\`, its \`version\`, its \`huella\` (checksum) and its provenance. A piece with \`origen: "equipo"\`
   belongs to the team; if it has \`adapta\`, it is the team's version of a book piece and, in this team, it is the one that applies.
@@ -150,6 +151,7 @@ export function zipIngles(id) {
     { ruta: 'catalogo.json', datos: jsonSellado },
     { ruta: 'catalogo-en.json', datos: Buffer.from(JSON.stringify(en), 'utf8') }
   ];
+  entradas.push(...ficherosDelMetodo(indice.metodo));
   let traducidas = 0;
   for (const p of indice.piezas) {
     const t = en.piezas[p.id] || {};

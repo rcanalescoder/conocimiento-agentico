@@ -8,7 +8,7 @@
   },
   "descripcion": null,
   "grupo": "Peticiones al agente a partir de lo visto en OpenSpec",
-  "version": "1.0",
+  "version": "1.1",
   "huella": "sha256:a42cb9d7fd27085e21c156b057a53f732a952d772279802b976e05ae98f316c6",
   "archivo": "peticion.md",
   "versionAnterior": null,
@@ -17,8 +17,8 @@
   ],
   "capacidadesPropuestas": [],
   "aplicabilidad": {
-    "es": "Sin restricciones conocidas",
-    "en": "No known restrictions"
+    "es": "En un proyecto con el modelo común, usa `propuesta.md` en lugar de `proposal.md`; los hooks del catálogo buscan esos nombres.",
+    "en": "In a project using the common model, keep the proposal in `proposal.md`; the catalogue hooks look for that name."
   },
   "relaciones": [],
   "procedencia": {

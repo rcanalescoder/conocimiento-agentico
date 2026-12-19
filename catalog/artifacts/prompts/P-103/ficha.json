@@ -8,7 +8,7 @@
   },
   "descripcion": null,
   "grupo": "Peticiones al agente a partir de lo visto en Spec Kit",
-  "version": "2.0",
+  "version": "2.1",
   "huella": "sha256:67842e9bb01936f978c60fea542fc0f2f0e3a74c5e937e49f00729da348dcbc0",
   "archivo": "peticion.md",
   "versionAnterior": {
@@ -20,8 +20,8 @@
   ],
   "capacidadesPropuestas": [],
   "aplicabilidad": {
-    "es": "Sin restricciones conocidas",
-    "en": "No known restrictions"
+    "es": "En un proyecto con el modelo común, usa `deltas.md` del cambio en lugar de `spec.md` y `tareas.md` en lugar de `tasks.md`; los hooks del catálogo buscan esos nombres.",
+    "en": "In a project using the common model, use `deltas.md` of the change instead of `spec.md`, and `tasks.md` for the tasks; the catalogue hooks look for those names."
   },
   "relaciones": [],
   "procedencia": {

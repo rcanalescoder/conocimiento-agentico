@@ -8,7 +8,7 @@
   },
   "descripcion": null,
   "grupo": "Peticiones al agente a partir de lo visto en Kiro",
-  "version": "2.0",
+  "version": "2.1",
   "huella": "sha256:2866b6e78330a99c33f98804da77b17942d2d1798f8849f94a44d8fb06880b20",
   "archivo": "peticion.md",
   "versionAnterior": {
@@ -23,8 +23,8 @@
     "es": "Divide el diseño en un tasks.md con tareas pequeñas, comprobables y trazadas a requisitos."
   },
   "aplicabilidad": {
-    "es": "Sin restricciones conocidas",
-    "en": "No known restrictions"
+    "es": "En un proyecto con el modelo común, usa `tareas.md` en lugar de `tasks.md`; los hooks del catálogo buscan esos nombres.",
+    "en": "In a project using the common model, keep the tasks in `tasks.md`; the catalogue hooks look for that name."
   },
   "relaciones": [],
   "procedencia": {

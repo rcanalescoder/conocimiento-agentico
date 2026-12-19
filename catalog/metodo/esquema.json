@@ -1,0 +1,778 @@
+{
+  "formato": "metodo-sdd/1",
+  "version": "1.0.0",
+  "estado": "publicado",
+  "fecha": "2026-12-18",
+  "nota": {
+    "es": "Esquema único del método. Fija dónde está cada cosa, cómo se identifica, qué estados tiene y qué valores de serie usan los hooks. Cada nombre es el publicado (D-03); los alias solo se aceptan al leer, nunca al escribir.",
+    "en": "Single schema of the method. It fixes where each thing is, how it is identified, which states it has and which default values the hooks use. Each name is the published one (D-03); aliases are accepted only when reading, never when writing. Each folder and file gives its Spanish name (ruta) and the name used in the English edition (en)."
+  },
+  "decisiones": [
+    "D-02",
+    "D-03",
+    "D-25",
+    "D-26",
+    "D-27",
+    "D-28"
+  ],
+  "carpetas": {
+    "intenciones": {
+      "ruta": "intentions/",
+      "alias": [
+        "intenciones/"
+      ],
+      "en": "intentions/",
+      "descripcion": {
+        "es": "El propósito del proyecto y cada petición de la persona, tal como llegó.",
+        "en": "The project purpose and each request from the person, exactly as it arrived."
+      }
+    },
+    "requisitos": {
+      "ruta": "specs/",
+      "alias": [
+        "requisitos/"
+      ],
+      "en": "specs/",
+      "descripcion": {
+        "es": "Un requisito por ficha, en la carpeta de su capacidad.",
+        "en": "One requirement per entry, in the folder for its capability."
+      }
+    },
+    "casos": {
+      "ruta": "cases/",
+      "alias": [
+        "casos/",
+        "pruebas/casos/"
+      ],
+      "en": "cases/",
+      "descripcion": {
+        "es": "Los casos de cada requisito, con su resultado esperado.",
+        "en": "The cases for each requirement, with their expected result."
+      }
+    },
+    "cambios": {
+      "ruta": "changes/",
+      "alias": [
+        "cambios/"
+      ],
+      "en": "changes/",
+      "descripcion": {
+        "es": "Un cambio abierto por carpeta: es una propuesta, no lo vigente.",
+        "en": "One open change per folder: a proposal, not what is current."
+      }
+    },
+    "cambiosArchivados": {
+      "ruta": "changes/archivo/",
+      "alias": [
+        "changes/archive/"
+      ],
+      "en": "changes/archive/",
+      "descripcion": {
+        "es": "Los cambios ya integrados en la rama principal.",
+        "en": "Changes already integrated into the main branch."
+      }
+    },
+    "contratos": {
+      "ruta": "contracts/",
+      "en": "contracts/",
+      "descripcion": {
+        "es": "Lo que acuerdan dos partes del programa para entenderse, y el plano de carpetas.",
+        "en": "What two parts of the program agree on, and the folder map."
+      }
+    },
+    "decisiones": {
+      "ruta": "adr/",
+      "alias": [
+        "decisiones/",
+        "docs/adr/",
+        "specs/decisiones/"
+      ],
+      "en": "adr/",
+      "descripcion": {
+        "es": "Las decisiones técnicas con su motivo y las opciones descartadas.",
+        "en": "Technical decisions with their reasons and the rejected options."
+      }
+    },
+    "pruebas": {
+      "ruta": "tests/",
+      "alias": [
+        "pruebas/",
+        "test/"
+      ],
+      "en": "tests/",
+      "descripcion": {
+        "es": "Las pruebas del proyecto.",
+        "en": "The project tests."
+      }
+    },
+    "pruebasProtegidas": {
+      "ruta": "tests/dientes/",
+      "en": "tests/teeth/",
+      "descripcion": {
+        "es": "Una prueba por cada requisito ratificado que la persona protege.",
+        "en": "One test for each ratified requirement that the person protects."
+      }
+    },
+    "documentos": {
+      "ruta": "docs/",
+      "en": "docs/",
+      "descripcion": {
+        "es": "Documentos del proyecto.",
+        "en": "Project documents."
+      }
+    },
+    "plantillas": {
+      "ruta": "docs/plantillas/",
+      "en": "docs/templates/",
+      "descripcion": {
+        "es": "Las plantillas literales del catálogo, copiadas sin cambiarlas.",
+        "en": "The catalogue verbatim templates, copied unchanged."
+      }
+    },
+    "desechables": {
+      "ruta": "desechables/",
+      "en": "throwaway/",
+      "descripcion": {
+        "es": "Lo que se puede borrar entero sin perder nada.",
+        "en": "What can be deleted whole without losing anything."
+      }
+    }
+  },
+  "ficheros": {
+    "proposito": {
+      "ruta": "intentions/proposito.md",
+      "alias": [
+        "specs/proposito.md"
+      ],
+      "en": "intentions/purpose.md",
+      "descripcion": {
+        "es": "Para qué existe el proyecto.",
+        "en": "Why the project exists."
+      }
+    },
+    "glosario": {
+      "ruta": "docs/glosario.md",
+      "alias": [
+        "VOCABULARIO.md",
+        "docs/glossary.md"
+      ],
+      "plantilla": "glosario.md",
+      "en": "docs/glossary.md",
+      "descripcion": {
+        "es": "Los términos del negocio, con ficha.",
+        "en": "The business terms, one entry each."
+      }
+    },
+    "metodo": {
+      "ruta": "docs/metodo.md",
+      "en": "docs/method.md",
+      "descripcion": {
+        "es": "Las palabras del método, iguales en todos los proyectos.",
+        "en": "The method words, the same in every project."
+      }
+    },
+    "modeloDominio": {
+      "ruta": "docs/modelo-dominio.md",
+      "en": "docs/domain-model.md",
+      "descripcion": {
+        "es": "Las cosas de las que trata la aplicación y cómo se relacionan.",
+        "en": "The things the application deals with and how they relate."
+      }
+    },
+    "constitucion": {
+      "ruta": "docs/constitucion.md",
+      "en": "docs/constitution.md",
+      "descripcion": {
+        "es": "Las normas generales del proyecto.",
+        "en": "The general rules of the project."
+      }
+    },
+    "relevo": {
+      "ruta": "docs/relevo.md",
+      "papel": "Estado del trabajo entre sesiones. Se conserva.",
+      "en": "docs/handover.md",
+      "descripcion": {
+        "es": "Estado del trabajo entre sesiones.",
+        "en": "Work status between sessions."
+      }
+    },
+    "notaDeRelevo": {
+      "ruta": "desechables/punto-de-trabajo.md",
+      "papel": "Nota de paso que escriben los hooks. Se puede perder.",
+      "en": "throwaway/where-we-left-off.md",
+      "descripcion": {
+        "es": "Nota de paso que escriben los hooks.",
+        "en": "Hand-over note written by the hooks."
+      }
+    },
+    "aprendizajes": {
+      "ruta": "docs/aprendizajes.md",
+      "en": "docs/lessons.md",
+      "descripcion": {
+        "es": "Lo aprendido que cambia la especificación, el código o una regla.",
+        "en": "What was learned that changes the specification, the code or a rule."
+      }
+    },
+    "inventarioProtegidas": {
+      "ruta": "tests/dientes.yaml",
+      "plantilla": "dientes.yaml",
+      "en": "tests/teeth.yaml",
+      "descripcion": {
+        "es": "La lista de pruebas protegidas.",
+        "en": "The list of protected tests."
+      }
+    },
+    "estructura": {
+      "ruta": "contracts/estructura.json",
+      "en": "contracts/structure.json",
+      "descripcion": {
+        "es": "El plano: carpetas de cada parte y funciones que comparten.",
+        "en": "The map: folders of each part and the functions they share."
+      }
+    },
+    "configuracionHooks": {
+      "ruta": ".claude/hooks/proyecto.json",
+      "alias": [
+        ".codex/hooks/proyecto.json"
+      ],
+      "en": ".claude/hooks/project.json",
+      "descripcion": {
+        "es": "Lo que el proyecto cambia de los valores de serie de los hooks.",
+        "en": "What the project changes from the hooks' default values."
+      }
+    }
+  },
+  "cambio": {
+    "carpeta": "changes/{nombre}/",
+    "nombre": "^[a-z0-9]+(-[a-z0-9]+)*$",
+    "ficheros": {
+      "propuesta": {
+        "nombre": "propuesta.md",
+        "alias": [
+          "proposal.md"
+        ],
+        "en": "proposal.md",
+        "descripcion": {
+          "es": "El motivo y el alcance del cambio.",
+          "en": "The reason and scope of the change."
+        }
+      },
+      "deltas": {
+        "nombre": "deltas.md",
+        "alias": [
+          "requirements.md",
+          "spec.md"
+        ],
+        "plantilla": "delta.md",
+        "en": "deltas.md",
+        "descripcion": {
+          "es": "Lo que el cambio añade, modifica, elimina o renombra.",
+          "en": "What the change adds, modifies, removes or renames."
+        }
+      },
+      "plan": {
+        "nombre": "plan.md",
+        "alias": [
+          "design.md"
+        ],
+        "en": "plan.md",
+        "descripcion": {
+          "es": "Cómo se hará el cambio.",
+          "en": "How the change will be done."
+        }
+      },
+      "tareas": {
+        "nombre": "tareas.md",
+        "alias": [
+          "tasks.md"
+        ],
+        "en": "tasks.md",
+        "descripcion": {
+          "es": "Las tareas del cambio.",
+          "en": "The tasks of the change."
+        }
+      },
+      "cierre": {
+        "nombre": "cierre.md",
+        "plantilla": "cierre.md",
+        "en": "closing.md",
+        "descripcion": {
+          "es": "La nota de cierre con la salida de las pruebas.",
+          "en": "The closing note with the test output."
+        }
+      }
+    },
+    "siHayDos": "Si en la misma carpeta de cambio están el nombre publicado y uno de sus alias (tareas.md y tasks.md), es un error: no se sabe cuál manda."
+  },
+  "entidades": {
+    "proposito": {
+      "fichero": "intentions/proposito.md",
+      "estados": "acuerdo"
+    },
+    "intencion": {
+      "fichero": "intentions/{id}.md",
+      "id": "^INT-\\d{4}$",
+      "cabecera": {
+        "id": "obligatoria",
+        "status": "obligatoria",
+        "ticket": "opcional: la clave del ticket de la empresa, tal como la escribe su herramienta (D-28)"
+      },
+      "estados": "acuerdo"
+    },
+    "requisito": {
+      "fichero": "specs/{capacidad}/{id}.md",
+      "id": "^(FR|NFR|SEC)-\\d{3}$",
+      "citaDesdeFuera": "^[a-z][a-z0-9-]*:(FR|NFR|SEC)-\\d{3}$",
+      "plantilla": "requisito.md",
+      "estados": "acuerdo",
+      "cabecera": {
+        "schema_version": "obligatoria",
+        "artifact_type": "obligatoria: requirement",
+        "id": "obligatoria",
+        "status": "obligatoria",
+        "version": "obligatoria: entero que sube con cada modificación ratificada",
+        "owner": "obligatoria",
+        "capability": "obligatoria",
+        "uses_terms": "lista de identificadores del glosario",
+        "relations": "obligatoria: derives_from, decided_by, cases, verified_by, implemented_by",
+        "ratified_by": "obligatoria si status es ratified",
+        "ratified_at": "obligatoria si status es ratified",
+        "ratified_commit": "obligatoria si status es ratified",
+        "replaced_by": "obligatoria si status es deprecated: un requisito o «none»",
+        "deprecation_reason": "obligatoria si status es deprecated"
+      },
+      "aliasDeCabecera": {
+        "estado": "status",
+        "responsable": "owner",
+        "capacidad": "capability",
+        "relaciones": "relations",
+        "version_esquema": "schema_version",
+        "tipo": "artifact_type",
+        "ratified_on": "ratified_at"
+      }
+    },
+    "caso": {
+      "fichero": "cases/{requisito}.md",
+      "alternativas": [
+        "cases/{requisito}.json"
+      ],
+      "id": "^(FR|NFR|SEC)-\\d{3}-C\\d{2}$",
+      "plantilla": "casos.md",
+      "estados": "caso"
+    },
+    "decision": {
+      "fichero": "adr/{numero}-{nombre}.md",
+      "id": "^(EQ-)?ADR-\\d{3}$",
+      "plantilla": "adr.md",
+      "estados": "decision",
+      "apartadoQueLeeH09": "Cómo se comprueba"
+    },
+    "termino": {
+      "fichero": "docs/glosario.md",
+      "id": "^[a-z][A-Za-z0-9]*$",
+      "citaDesdeFuera": "^[a-z][a-z0-9-]*:[a-z][A-Za-z0-9]*$",
+      "plantilla": "glosario.md",
+      "estados": "acuerdo",
+      "reglas": [
+        "El identificador se fija al proponer el término y no cambia al ratificarlo, aunque el código se renombre (D-26).",
+        "No puede repetirse dentro de un contexto, ni como identificador ni como sinónimo.",
+        "Si el código usa otro nombre, va en «Nombre en el código»."
+      ]
+    },
+    "pruebaProtegida": {
+      "fichero": "tests/dientes/{requisito}.test.{ext}",
+      "inventario": "tests/dientes.yaml",
+      "plantilla": "dientes.yaml",
+      "claves": [
+        "requisito",
+        "version",
+        "prueba",
+        "valor",
+        "responsable"
+      ],
+      "aliasDeClaves": {
+        "requirement": "requisito",
+        "revision": "version",
+        "test": "prueba",
+        "value": "valor",
+        "espera": "valor",
+        "expects": "valor",
+        "owner": "responsable"
+      },
+      "clavesEn": [
+        "requirement",
+        "revision",
+        "test",
+        "value",
+        "owner"
+      ],
+      "nota": {
+        "es": "En la edición inglesa las claves son las de clavesEn. En castellano, las de claves; las inglesas se leen como alias.",
+        "en": "In the English edition the keys are those in clavesEn. In Spanish, those in claves; the English ones are read as aliases."
+      }
+    },
+    "piezaDelCatalogo": {
+      "id": "^P-\\d{3}$|^H-\\d{2}$|^S-[a-z0-9]+(-[a-z0-9]+)*$",
+      "regla": "El número lo asigna el hilo del catálogo al aceptar la pieza. Una propuesta usa un nombre provisional (P-NUEVA, H-NUEVO)."
+    }
+  },
+  "estados": {
+    "acuerdo": {
+      "dondeSeEscribe": "status: en la cabecera; columna «Estado» en el glosario",
+      "valores": {
+        "proposed": {
+          "alias": [
+            "propuesto",
+            "propuesta",
+            "borrador",
+            "draft"
+          ]
+        },
+        "ratified": {
+          "alias": [
+            "ratificado",
+            "ratificada",
+            "aprobado",
+            "aprobada",
+            "approved"
+          ]
+        },
+        "deprecated": {
+          "alias": [
+            "retirado",
+            "retirada",
+            "obsoleto",
+            "obsoleta"
+          ],
+          "nuevo": true
+        }
+      },
+      "transiciones": [
+        {
+          "de": null,
+          "a": "proposed",
+          "quien": "el agente o una persona"
+        },
+        {
+          "de": "proposed",
+          "a": "ratified",
+          "quien": "el responsable (owner)",
+          "anota": [
+            "ratified_by",
+            "ratified_on",
+            "ratified_commit"
+          ]
+        },
+        {
+          "de": "proposed",
+          "a": "deprecated",
+          "quien": "el responsable (owner)",
+          "anota": [
+            "deprecation_reason"
+          ]
+        },
+        {
+          "de": "ratified",
+          "a": "deprecated",
+          "quien": "el responsable (owner)",
+          "anota": [
+            "replaced_by",
+            "deprecation_reason"
+          ],
+          "como": "un cambio con el requisito en «Eliminados» de deltas.md"
+        }
+      ],
+      "prohibidas": [
+        "ratified → proposed: lo ratificado se modifica con un cambio que sube version y vuelve a ratificarse; nunca baja de estado.",
+        "deprecated → cualquier otro: un término o requisito retirado no vuelve; se crea uno nuevo.",
+        "El agente nunca escribe ratified ni deprecated por su cuenta."
+      ]
+    },
+    "caso": {
+      "dondeSeEscribe": "columna «Estado» de la tabla de casos",
+      "valores": {
+        "ratificado": {
+          "alias": [
+            "ratified"
+          ]
+        },
+        "dudoso": {
+          "alias": [
+            "doubtful"
+          ]
+        }
+      }
+    },
+    "decision": {
+      "dondeSeEscribe": "línea «Estado:» del ADR",
+      "valores": {
+        "pendiente de ratificar": {
+          "alias": [
+            "pendiente",
+            "proposed"
+          ]
+        },
+        "aceptada": {
+          "alias": [
+            "accepted",
+            "ratified"
+          ],
+          "anota": "la fecha entre paréntesis"
+        },
+        "sustituida": {
+          "alias": [
+            "superseded"
+          ],
+          "anota": "«por ADR-NNN»"
+        }
+      }
+    },
+    "cambio": {
+      "dondeSeEscribe": "su carpeta",
+      "valores": {
+        "abierto": {
+          "ruta": "changes/{nombre}/"
+        },
+        "archivado": {
+          "ruta": "changes/archivo/{nombre}/"
+        }
+      }
+    }
+  },
+  "valoresDeSerie": {
+    "nota": {
+      "tipo": "ruta",
+      "valor": "desechables/punto-de-trabajo.md",
+      "hooks": [
+        "H-06",
+        "H-07"
+      ],
+      "claveEn": "note"
+    },
+    "alEmpezar": {
+      "tipo": "rutas",
+      "valor": [
+        "docs/constitucion.md",
+        "docs/relevo.md",
+        "desechables/punto-de-trabajo.md"
+      ],
+      "hooks": [
+        "H-01"
+      ],
+      "claveEn": "onStart"
+    },
+    "protegido.carpetas": {
+      "tipo": "rutas",
+      "valor": [
+        "cases/",
+        "tests/dientes/",
+        ".claude/",
+        ".codex/"
+      ],
+      "hooks": [
+        "H-02",
+        "H-08"
+      ],
+      "claveEn": "protected.folders"
+    },
+    "protegido.ficheros": {
+      "tipo": "rutas",
+      "valor": [
+        "docs/constitucion.md",
+        "tests/dientes.yaml"
+      ],
+      "hooks": [
+        "H-02",
+        "H-08"
+      ],
+      "claveEn": "protected.files"
+    },
+    "aprobadas": {
+      "tipo": "ruta",
+      "valor": "tests/dientes.yaml",
+      "hooks": [
+        "H-02",
+        "H-08",
+        "H-09"
+      ],
+      "claveEn": "approved"
+    },
+    "especificaciones": {
+      "tipo": "ruta",
+      "valor": "specs/",
+      "hooks": [
+        "H-02",
+        "H-08"
+      ],
+      "claveEn": "specifications"
+    },
+    "codigo": {
+      "tipo": "expresion",
+      "valor": "\\.(js|mjs|cjs|ts|tsx|jsx)$",
+      "hooks": [
+        "H-03"
+      ],
+      "claveEn": "code"
+    },
+    "pruebas": {
+      "tipo": "texto",
+      "valor": "npm test --silent",
+      "hooks": [
+        "H-03"
+      ],
+      "claveEn": "tests"
+    },
+    "minutos": {
+      "tipo": "numero",
+      "valor": 5,
+      "hooks": [
+        "H-03"
+      ],
+      "claveEn": "minutes"
+    },
+    "cambios": {
+      "tipo": "ruta",
+      "valor": "changes",
+      "hooks": [
+        "H-04",
+        "H-05",
+        "H-06",
+        "H-07"
+      ],
+      "claveEn": "changes"
+    },
+    "tareas": {
+      "tipo": "ruta",
+      "valor": "tareas.md",
+      "hooks": [
+        "H-04",
+        "H-05",
+        "H-06",
+        "H-07"
+      ],
+      "claveEn": "tasks"
+    },
+    "acuerdos": {
+      "tipo": "rutas",
+      "valor": [
+        "specs",
+        "adr",
+        "contracts"
+      ],
+      "hooks": [
+        "H-09"
+      ],
+      "claveEn": "agreements"
+    },
+    "noEsCodigo": {
+      "tipo": "expresion",
+      "valor": "^(specs|cases|adr|contracts|changes|intentions|docs|desechables|\\.claude|\\.codex|\\.git)\\/",
+      "hooks": [
+        "H-09"
+      ],
+      "claveEn": "notCode",
+      "valorEn": "^(specs|cases|adr|contracts|changes|intentions|docs|throwaway|\\.claude|\\.codex|\\.git)\\/"
+    }
+  },
+  "plantillas": {
+    "carpetaEnElCatalogo": "metodo/plantillas/{idioma}/",
+    "carpetaEnElProyecto": "docs/plantillas/",
+    "lista": {
+      "requisito.md": {
+        "usan": [
+          "S-extraer-especificacion",
+          "S-incorporar-cambio"
+        ],
+        "en": "requirement.md"
+      },
+      "delta.md": {
+        "usan": [
+          "S-proponer-cambio",
+          "S-requisitos"
+        ],
+        "en": "delta.md"
+      },
+      "casos.md": {
+        "usan": [
+          "S-casos-limite"
+        ],
+        "en": "cases.md"
+      },
+      "adr.md": {
+        "usan": [
+          "S-decisiones"
+        ],
+        "en": "adr.md"
+      },
+      "cierre.md": {
+        "usan": [
+          "S-cierre"
+        ],
+        "en": "closing.md"
+      },
+      "dientes.yaml": {
+        "usan": [
+          "S-diente",
+          "S-cambiar-regla",
+          "P-140"
+        ],
+        "seCopiaA": "tests/dientes.yaml",
+        "en": "teeth.yaml"
+      },
+      "glosario.md": {
+        "usan": [
+          "S-requisitos",
+          "P-010"
+        ],
+        "seCopiaA": "docs/glosario.md",
+        "en": "glossary.md"
+      }
+    },
+    "carpetaEnElProyectoEn": "docs/templates/",
+    "regla": {
+      "es": "El agente copia cada plantilla del catálogo sin cambiarle la forma y rellena solo el contenido. No inventa otras.",
+      "en": "The agent copies each template from the catalogue without changing its form and fills in only the content. It does not invent others."
+    }
+  },
+  "valoresDeSerieEn": "Los valores de serie en la edición inglesa son los mismos con los nombres «en» de carpetas y ficheros (los de los hooks traducidos).",
+  "ficherosSinForma": [
+    {
+      "ruta": "docs/arquitectura.md",
+      "en": "docs/architecture.md"
+    },
+    {
+      "ruta": "docs/guia-de-pruebas.md",
+      "en": "docs/testing-guide.md"
+    },
+    {
+      "ruta": "docs/seguridad.md",
+      "en": "docs/security.md"
+    },
+    {
+      "ruta": "docs/ensayos.md",
+      "en": "docs/trials.md"
+    },
+    {
+      "ruta": "docs/catalogo-proyectos.md",
+      "en": "docs/project-catalogue.md"
+    },
+    {
+      "ruta": "docs/manual/resumen.md",
+      "en": "docs/manual/summary.md"
+    },
+    {
+      "ruta": "docs/manual/guia-de-uso.md",
+      "en": "docs/manual/user-guide.md"
+    },
+    {
+      "ruta": "docs/manual/mantenimiento.md",
+      "en": "docs/manual/maintenance.md"
+    }
+  ],
+  "carpetasSinForma": [
+    {
+      "ruta": "docs/manual/",
+      "en": "docs/manual/"
+    }
+  ]
+}

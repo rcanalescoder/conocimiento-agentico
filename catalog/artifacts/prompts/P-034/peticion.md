@@ -1,1 +1,1 @@
-Si el sistema llama a otro servicio, define en el contrato qué se responde cuando falla, añade un cortacircuitos con tiempo de espera y reintento, y registra cada vez que se active.
+Si el sistema llama a otro servicio, define en el contrato qué se responde cuando falla, fija el tiempo de espera y añade un cortacircuitos que registre cada activación. Si se reintenta, hazlo en una sola capa, con una espera que crece, y limita los intentos totales por operación y por intervalo. Si se pierde la respuesta, comprueba qué ocurrió antes de repetir y evita duplicar el efecto.

@@ -52,6 +52,7 @@ Reglas generales:
   "dimensiones": [ … ],
   "capacidades": [ … ],
   "piezas": [ … ],
+  "metodo": { "version": "1.0.0", "esquema": { "fichero": "metodo/esquema.json", "huella": "sha256:…", "contenido": "…" }, "plantillas": [{ "id": "adr", "seCopiaA": "docs/plantillas/adr.md", "es": { "fichero": "metodo/plantillas/es/adr.md", "huella": "sha256:…", "contenido": "…" }, "en": { … } }] },  // el esquema del método y sus siete plantillas literales (catalog/metodo/); también van en el zip
   "arranque": { "pieza": "P-000", "pagina": 24, "frases": ["…"] },
   "cambios": [ … ]                      // solo en "equipo"; lista vacía si no hay nada propio
 }

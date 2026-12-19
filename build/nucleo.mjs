@@ -129,6 +129,7 @@ export function leerCapa(dir, origen) {
     for (const c of subcarpetas(path.join(dir, 'artifacts', tipo))) carpetasDePiezas.push(`artifacts/${tipo}/${c}`);
   }
   for (const c of subcarpetas(path.join(dir, 'starter'))) carpetasDePiezas.push(`starter/${c}`);
+  if (origen === 'libro') capa.metodo = leerMetodo(dir, capa.errores);
   for (const rel of carpetasDePiezas) {
     const rutaFicha = path.join(dir, rel, 'ficha.json');
     if (!existe(rutaFicha)) { capa.errores.push(`[lectura] ${rel}: falta ficha.json`); continue; }
@@ -152,6 +153,26 @@ export function leerCapa(dir, origen) {
     capa.piezas.push({ ficha, carpeta: rel, datos, programa, ruta: `${rel}/ficha.json` });
   }
   return capa;
+}
+
+/**
+ * El método: metodo/esquema.json (nombres, claves, estados e identificadores) y metodo/plantillas/{es,en}/ (las plantillas literales).
+ * Devuelve null si la carpeta no existe (un catálogo sin método sigue siendo válido).
+ */
+function leerMetodo(dir, errores) {
+  const base = path.join(dir, 'metodo');
+  if (!existe(base)) return null;
+  const m = { esquema: null, esquemaDatos: null, plantillas: { es: {}, en: {} } };
+  const ruta = path.join(base, 'esquema.json');
+  if (!existe(ruta)) { errores.push('[metodo] falta metodo/esquema.json'); return m; }
+  m.esquemaDatos = fs.readFileSync(ruta);
+  try { m.esquema = JSON.parse(m.esquemaDatos.toString('utf8')); } catch (e) { errores.push(`[metodo] metodo/esquema.json no es JSON: ${e.message}`); }
+  for (const idioma of ['es', 'en']) {
+    const carpeta = path.join(base, 'plantillas', idioma);
+    if (!existe(carpeta)) continue;
+    for (const n of fs.readdirSync(carpeta).sort()) m.plantillas[idioma][n] = fs.readFileSync(path.join(carpeta, n));
+  }
+  return m;
 }
 
 // Solo un nombre de fichero sencillo: nunca una ruta.
@@ -189,6 +210,9 @@ export function validar(general, equipo, esquemas) {
       else esquema(nombre, p.ficha, `${etiqueta}/${p.ruta}`);
     }
   }
+
+  // 1b. El método: el esquema nombra las plantillas y existen las dos versiones, sin sobrantes
+  if (general.metodo) validarMetodo(general.metodo, errores);
 
   // 2. Identificadores únicos (en cada espacio: dimensiones, capacidades, piezas) y coherencia con el nombre de carpeta o fichero
   const dimensiones = new Map();
@@ -355,6 +379,17 @@ export function validar(general, equipo, esquemas) {
 }
 
 // ---------- El candado de los ADR ----------
+function validarMetodo(m, errores) {
+  const lista = m.esquema && m.esquema.plantillas && m.esquema.plantillas.lista;
+  if (!m.esquema) return;
+  if (!lista || typeof lista !== 'object') { errores.push('[metodo] metodo/esquema.json: falta plantillas.lista'); return; }
+  const por = { es: new Set(Object.keys(lista)), en: new Set(Object.values(lista).map((v) => v.en)) };
+  for (const idioma of ['es', 'en']) {
+    for (const n of por[idioma]) if (!(n in m.plantillas[idioma])) errores.push(`[metodo] falta la plantilla ${idioma}/${n}`);
+    for (const n of Object.keys(m.plantillas[idioma])) if (!por[idioma].has(n)) errores.push(`[metodo] la plantilla ${idioma}/${n} no está en el esquema`);
+  }
+}
+
 const FECHA_VALIDA = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v + 'T00:00:00Z')) && new Date(v + 'T00:00:00Z').toISOString().slice(0, 10) === v;
 
 /**
@@ -587,6 +622,7 @@ export function componer(general, equipo, { id, generado }) {
     piezas,
     arranque: arranquePieza ? { pieza: arranquePieza.ficha.id, pagina: arranquePieza.ficha.arranque.pagina, frases: arranquePieza.ficha.arranque.frases } : null
   };
+  if (general.metodo && general.metodo.esquema) indice.metodo = indiceMetodo(general.metodo);
   if (efectivo) {
     indice.cambios = equipo.cambios;
     indice.base = { id: 'general', version: meta.version, huella: huellaIndice(componer(general, null, { id: 'general', generado })) };
@@ -598,13 +634,36 @@ export function componer(general, equipo, { id, generado }) {
   return ordenarRaiz(indice);
 }
 
+/** El método dentro del índice: el esquema y, de cada plantilla, su ruta y su huella en los dos idiomas. */
+function indiceMetodo(m) {
+  const lista = m.esquema.plantillas.lista;
+  const texto = (b) => b.toString('utf8');
+  return {
+    version: m.esquema.version,
+    esquema: { fichero: 'metodo/esquema.json', huella: huellaDe(m.esquemaDatos), contenido: texto(m.esquemaDatos) },
+    plantillas: Object.entries(lista).map(([es, v]) => ({
+      id: es.replace(/\.[a-z]+$/, ''),
+      seCopiaA: v.seCopiaA || `docs/plantillas/${es}`,
+      es: { fichero: `metodo/plantillas/es/${es}`, huella: huellaDe(m.plantillas.es[es]), contenido: texto(m.plantillas.es[es]) },
+      en: { fichero: `metodo/plantillas/en/${v.en}`, huella: huellaDe(m.plantillas.en[v.en]), contenido: texto(m.plantillas.en[v.en]) }
+    }))
+  };
+}
+
+/** Los ficheros del método, listos para el zip. */
+export function ficherosDelMetodo(metodo) {
+  if (!metodo) return [];
+  return [{ ruta: metodo.esquema.fichero, datos: Buffer.from(metodo.esquema.contenido, 'utf8') },
+    ...metodo.plantillas.flatMap((p) => [p.es, p.en].map((x) => ({ ruta: x.fichero, datos: Buffer.from(x.contenido, 'utf8') })))];
+}
+
 /** Huella de la raíz: sha256 del JSON canónico sin los campos «huella» y «generado». */
 export function huellaIndice(indice) {
   const { huella, generado, ...resto } = indice;
   return huellaDe(canonico(resto));
 }
 
-const CLAVES_RAIZ = ['formato', 'id', 'nombre', 'version', 'fecha', 'generado', 'huella', 'base', 'procedencia', 'cifras', 'plantaBaja', 'marcos', 'dimensiones', 'capacidades', 'piezas', 'arranque', 'cambios'];
+const CLAVES_RAIZ = ['formato', 'id', 'nombre', 'version', 'fecha', 'generado', 'huella', 'base', 'procedencia', 'cifras', 'plantaBaja', 'marcos', 'metodo', 'dimensiones', 'capacidades', 'piezas', 'arranque', 'cambios'];
 const ordenarRaiz = (o) => Object.fromEntries(CLAVES_RAIZ.filter((k) => k in o).map((k) => [k, o[k]]));
 
 // ---------- Zip determinista (deflate crudo + CRC32), sin dependencias ----------
@@ -626,6 +685,7 @@ export function crc32(buf) {
 /**
  * Escribe un zip. `entradas`: [{ ruta, datos: Buffer }]. Las ordena por ruta; usa una fecha fija
  * (la de la edición del catálogo, 'AAAA-MM-DD'), sin atributos de la máquina: mismas entradas, mismo zip.
+ * Una entrada con `ejecutable: true` se guarda con permisos 0755; las demás, con 0644.
  */
 export function escribirZip(entradas, fecha) {
   const [a, m, d] = fecha.split('-').map(Number);
@@ -663,7 +723,7 @@ export function escribirZip(entradas, fecha) {
     cen.writeUInt32LE(comprimido.length, 20);
     cen.writeUInt32LE(e.datos.length, 24);
     cen.writeUInt16LE(nombre.length, 28);
-    cen.writeUInt32LE((0o100644 << 16) >>> 0, 38); // permisos 0644
+    cen.writeUInt32LE(((e.ejecutable ? 0o100755 : 0o100644) << 16) >>> 0, 38); // permisos 0755 o 0644
     cen.writeUInt32LE(desplazamiento, 42);
     centrales.push(cen, nombre);
     desplazamiento += cab.length + nombre.length + comprimido.length;
@@ -753,6 +813,10 @@ instalar, activar o aplicar cualquier pieza:
   Una pieza con \`origen: "equipo"\` es del equipo; si lleva \`adapta\`, es la versión del equipo de una pieza del libro y, en este
   equipo, vale ella.
 
+## El método
+
+\`metodo/esquema.json\` fija los nombres de carpetas y ficheros, las claves, los estados y los identificadores del método, con sus alias de lectura. \`metodo/plantillas/es/\` y \`metodo/plantillas/en/\` traen las siete plantillas literales (también, con su huella y su texto, en el campo \`metodo\` de \`catalogo.json\`). Cópialas a \`docs/plantillas/\` sin cambiarles la forma; \`dientes.yaml\` va a \`tests/dientes.yaml\` y \`glosario.md\` a \`docs/glosario.md\`. Rellena solo el contenido y no inventes otras.
+
 ## Para empezar un proyecto
 
 Si te piden arrancar un proyecto, la petición inicial es \`starter/P-142/peticion.md\` y, para una aplicación que ya existe,
@@ -818,6 +882,7 @@ export function salidas(indice, { aviso = null } = {}) {
     { ruta: 'LEEME.md', datos: Buffer.from(textoLeeme(indice, aviso), 'utf8') },
     { ruta: 'AGENTS.md', datos: Buffer.from(textoAgentes(indice, aviso), 'utf8') },
     ...(aviso ? [{ ruta: 'AVISO-LEGAL.md', datos: aviso.es }, { ruta: 'LEGAL-NOTICE.md', datos: aviso.en }] : []),
+    ...ficherosDelMetodo(indice.metodo),
     ...indice.piezas.map((p) => ({ ruta: p.fichero, datos: Buffer.from(p.contenido, 'utf8') })),
     ...indice.piezas.filter((p) => p.programa).map((p) => ({ ruta: p.programa.fichero, datos: Buffer.from(p.programa.contenido, 'utf8') }))
   ];

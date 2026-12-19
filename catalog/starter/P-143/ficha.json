@@ -12,8 +12,8 @@
     "en": "The prompt for starting to work from specifications on an application that is already built: first what it does today is written down, and then the project is prepared as for a new one."
   },
   "grupo": null,
-  "version": "1.5",
-  "huella": "sha256:1eb2c9f94927de01564b193d0d356567f728071f8aec7c61624f86b57295777b",
+  "version": "1.6",
+  "huella": "sha256:eeb7f6575d041dc4ac6288fe72a35f480e253246d83ad65161308c0238d6a387",
   "archivo": "peticion.md",
   "versionAnterior": {
     "version": "1.0",

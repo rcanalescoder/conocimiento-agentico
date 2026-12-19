@@ -8,7 +8,7 @@
   },
   "descripcion": null,
   "grupo": "Peticiones al agente a partir de lo visto en OpenSpec",
-  "version": "2.0",
+  "version": "2.1",
   "huella": "sha256:feb2d2b711bec8e6b80c74d551d97834ef4b25189d24f43cf6dbb0270cef6953",
   "archivo": "peticion.md",
   "versionAnterior": {
@@ -23,8 +23,8 @@
     "es": "Crea una carpeta de cambio con propuesta, diseño, tareas y deltas, sin tocar specs/."
   },
   "aplicabilidad": {
-    "es": "Sin restricciones conocidas",
-    "en": "No known restrictions"
+    "es": "En un proyecto con el modelo común, usa `propuesta.md` en lugar de `proposal.md`; los hooks del catálogo buscan esos nombres.",
+    "en": "In a project using the common model, keep the proposal in `proposal.md`; the catalogue hooks look for that name."
   },
   "relaciones": [],
   "procedencia": {

@@ -915,13 +915,16 @@
       const partes = L === 'en' ? VERJAS.partesEn : VERJAS.partes;
       const todo = partes.map(texto).join('\n\n');
       const copiarTodo = () => h('button', { type: 'button', class: 'copiar-todo', onclick: () => copia(todo, T('copiedAll')) }, T('copyAll'));
+      // la página dedicada explica la petición bloque a bloque; el panel conserva el botón de copiar
+      const aLaPagina = () => h('a', { class: 'ir-arranque', href: window.conIdioma(casa.arranque, L) }, T('startPage'));
       const lista = (ids, m) => h('ul', { class: 'lista-verjas' }, ids.map(id => h('li', {}, h('span', { class: 'mu mu--' + m }), enlace('c/' + id, tx(CAPS.get(id).nombre)))));
       const de = t => valladas().filter(id => VERJAS.valla[id] === t);
       const cubre = p => { const t = texto(p), es = C.arranque.frases; return C.capacidades.filter(c => (c.arranque || []).some(i => t.includes(es[i - 1]))); };
       return [
         migas({ t: T('startTitle') }),
         h('h2', {}, T('startTitle')),
-        h('p', { class: 'inicial__pie' }, copiarTodo()),
+        h('p', { class: 'inicial__pie' }, copiarTodo(), aLaPagina()),
+        h('p', { class: 'ir-arranque__pista' }, T('startPageHint')),
         textoArranque(),
         h('p', {}, T('startExtended', { v: valladas().length })),
         h('p', { class: 'clave-colores' }, h('span', { class: 'es-base' }, T('inkBase')), h('span', { class: 'es-verja' }, T('inkFence'))),
@@ -937,7 +940,7 @@
                 cs.length ? h('p', { class: 'cubre' }, h('span', {}, T('startCovers'), ': '), cs.map((c, j) => [j ? ', ' : '', enlace('c/' + c.id, tx(c.nombre))])) : null,
                 pzs.length ? h('p', { class: 'cubre' }, h('span', {}, T('existingPieces'), ': '), pzs.map((x, j) => [j ? ', ' : '', enlace(LETRA[x.tipo].toLowerCase() + '/' + x.id, textoPieza(x))])) : null));
           }),
-          h('p', { class: 'inicial__pie' }, copiarTodo())),
+          h('p', { class: 'inicial__pie' }, copiarTodo(), aLaPagina())),
         h('div', { class: 'inicial__vallas' },
           h('div', {}, h('h3', { class: 'titulo-verjas' }, T('fenceLocal', { n: de('local').length })), lista(de('local'), 'valla')),
           h('div', {}, h('h3', { class: 'titulo-verjas' }, T('fenceRemote', { n: de('remota').length })), lista(de('remota'), 'valla-abierta')))

@@ -8,7 +8,7 @@
   },
   "descripcion": null,
   "grupo": "Peticiones al agente a partir de lo visto en Kiro",
-  "version": "2.0",
+  "version": "2.1",
   "huella": "sha256:8d18b5de484d75ebf35eb4d03ff0d0b400db17c9a6982b21f1e5d93f625cd221",
   "archivo": "peticion.md",
   "versionAnterior": {
@@ -20,8 +20,8 @@
   ],
   "capacidadesPropuestas": [],
   "aplicabilidad": {
-    "es": "Sin restricciones conocidas",
-    "en": "No known restrictions"
+    "es": "En un proyecto con el modelo común, usa `deltas.md` del cambio en lugar de `requirements.md`, `plan.md` en lugar de `design.md` y `tareas.md` en lugar de `tasks.md`; los hooks del catálogo buscan esos nombres.",
+    "en": "In a project using the common model, use `deltas.md` of the change instead of `requirements.md`, `plan.md` instead of `design.md` and `tasks.md` for the tasks; the catalogue hooks look for those names."
   },
   "relaciones": [],
   "procedencia": {

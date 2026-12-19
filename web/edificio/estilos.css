@@ -519,6 +519,10 @@ blockquote.es-verja { color: #18202c !important; }
 .copiar-todo { border: 1px solid var(--p); background: var(--p); color: #fff; border-radius: 6px; padding: 10px 18px; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; }
 .copiar-todo:hover { background: #0f6330; border-color: #0f6330; }
 .copiar-todo:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.ficha .inicial__pie { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.ir-arranque { display: inline-block; border: 1.5px solid #17365d; color: #17365d; background: #fff; border-radius: 6px; padding: 9px 16px; font-weight: 800; font-size: 15px; text-decoration: none; }
+.ir-arranque:hover { background: #eef2f8; }
+.ir-arranque__pista { margin: -8px 0 14px; font-size: 14px; color: var(--tinta-2, #4a5563); }
 .inicial__fila { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0 0 18px; }
 .ficha .inicial__texto { margin: 0; background: var(--p-fondo); border: 1px solid var(--p-borde); border-radius: 6px; padding: 11px 13px; font-family: var(--mono); font-size: 12.5px; line-height: 1.6; }
 .ficha .inicial__nota h3 { margin: 0 0 4px; font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--tinta); }
