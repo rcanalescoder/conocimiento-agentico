@@ -9,7 +9,7 @@
   },
   "descripcion": null,
   "grupo": "Lo que podemos montar con Claude Code",
-  "version": "1.0",
+  "version": "1.1",
   "huella": "sha256:08c8457c8488e77e04dfa4879866fb1d1c8f55d55e2f2055492f0a8089d0dcd8",
   "archivo": "peticion.md",
   "versionAnterior": null,
@@ -31,5 +31,17 @@
   "procedencia": {
     "fuente": "catalogo"
   },
+  "reconocimiento": [
+    {
+      "tipo": "inspirada-en",
+      "quien": "Raúl Kripalani",
+      "enlace": "https://github.com/0xff-ai/ael",
+      "fecha": "2026-12-19",
+      "que": {
+        "es": "AEL, que dice de qué parte es cada fichero y qué tiene prohibido importar",
+        "en": "AEL, which says which part each file belongs to and what it must not import"
+      }
+    }
+  ],
   "estado": "propuesta"
 }

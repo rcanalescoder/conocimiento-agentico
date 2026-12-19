@@ -14,11 +14,13 @@ const FICHEROS = ['docs/constitucion.md', 'tests/dientes.yaml'];
 const INVENTARIO = 'tests/dientes.yaml';
 const ESPECIFICACIONES = 'specs/';
 const RATIFICADA = /^\W*(estado|status)\W+(ratificad[ao]|aprobad[ao]|ratified|approved)(?![\w-])/im;
-// Si la ficha empieza con una cabecera y el estado está ahí, vale ese.
+// Si la ficha empieza con una cabecera (entre dos «---», con o sin BOM), el estado se lee solo en ella y solo en la columna 0: una clave sangrada (la de un bloque anidado) o una línea del cuerpo no cuentan. Sin cabecera, vale una línea del texto.
 const estaRatificada = (texto) => {
-  const cabecera = /^---\r?\n([\s\S]*?)\r?\n---/.exec(texto);
-  const campo = cabecera && /^\s*(estado|status)\s*:.*$/im.exec(cabecera[1]);
-  return RATIFICADA.test(campo ? campo[0] : texto);
+  texto = texto.replace(/^\uFEFF/, '');
+  const cabecera = /^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(texto);
+  if (!cabecera) return RATIFICADA.test(texto);
+  const campo = /^(estado|status)[ \t]*:.*$/im.exec(cabecera[1]);
+  return Boolean(campo) && RATIFICADA.test(campo[0]);
 };
 
 // Órdenes que solo leen. Cualquier otra que nombre algo protegido pide permiso.

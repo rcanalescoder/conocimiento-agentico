@@ -59,7 +59,7 @@
   "recomendaciones": [
     {
       "titulo": "Ask for the list without touching anything",
-      "texto": "The catalogue does not have a prompt for this yet. Tell the agent to list the habits it sees in the code and the places where they are not followed, without changing any file."
+      "texto": "Prompt P-146 is a proposal, still waiting for review, and you can use it in the meantime. It asks the agent for the list of conventions, with the files where it saw them and the places where they are not followed, without changing anything, and it waits for you to decide."
     },
     {
       "titulo": "Ask where it has seen each habit",
@@ -78,5 +78,5 @@
   ],
   "fuentes": [],
   "libro": "Chapters 2 and 14 and appendix A, pages 45, 300, 361 and 381 (Spanish edition).",
-  "huella": "7b60e4af09df4006"
+  "huella": "25cf563dcb017ec6"
 }

@@ -240,6 +240,11 @@
             "timeout": {
               "type": "integer",
               "minimum": 1
+            },
+            "onFailure": {
+              "enum": [
+                "block"
+              ]
             }
           }
         }

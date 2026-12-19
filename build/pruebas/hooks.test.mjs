@@ -53,7 +53,7 @@ for (const [idioma, n] of Object.entries(N)) {
     for (const f of ['cases/COM-001.json', 'cases/NUEVO.json', 'Cases/COM-001.json', 'src/../cases/COM-001.json', 'specs/COM-001.md', 'tests/a.test.mjs', `${n.dientes}.yaml`, `${n.dientes}/x.mjs`, n.constitucion, '.claude/settings.json']) assert.equal(e(path.join(d, f)), 'pregunta', f);
     for (const f of ['src/a.js', 'src/nuevo/b.js', 'specs/COM-002.md', 'specs/COM-003.md', 'tests/b.test.mjs', 'tests/nueva.test.mjs', n.docRelevo, 'src/cases/x.js']) assert.equal(e(path.join(d, f)), 'deja', f);
     fs.symlinkSync(path.join(d, 'cases'), path.join(d, 'atajo'));
-    assert.equal(e(path.join(d, 'atajo/COM-001.json')), 'pregunta');
+    assert.equal(e(path.join(d, 'atajo/COM-001.json')), 'bloquea');
     assert.equal(lanza(n, 'H-02', n.proteger, d, { tool_input: { notebook_path: path.join(d, 'cases/n.ipynb') } }).decision, 'pregunta');
   });
 
@@ -89,8 +89,292 @@ for (const [idioma, n] of Object.entries(N)) {
     assert.equal(edita(roto, 'src/a.js'), 'bloquea');
   });
 
+  test(`${idioma}: H-02 admite una prueba que cubre varios casos y protege esa prueba`, () => {
+    const par = n.prueba === 'test' ? ['requirement', 'case'] : ['requisito', 'caso'];
+    const inventario = `- ${par[0]}: FR-001\n  ${par[1]}: FR-001-C01\n  ${n.prueba}: tests/a.test.mjs\n  value: 32\n- ${par[0]}: FR-001\n  ${par[1]}: FR-001-C02\n  ${n.prueba}: tests/a.test.mjs\n  value: 212\n`;
+    const d = proyecto(n, { [`${n.dientes}.yaml`]: inventario });
+    const e = (f) => lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, f) } }).decision;
+    assert.equal(e('tests/a.test.mjs'), 'pregunta');
+    assert.equal(e('tests/b.test.mjs'), 'deja');
+    assert.equal(e('src/a.js'), 'deja');
+    assert.equal(e(`${n.dientes}.yaml`), 'pregunta');
+    // La misma prueba escrita dos veces sin pareja de requisito y caso tampoco es un error.
+    const sin = proyecto(n, { [`${n.dientes}.yaml`]: `- ${n.prueba}: tests/a.test.mjs\n- ${n.prueba}: tests/a.test.mjs\n` });
+    assert.equal(lanza(n, 'H-02', n.proteger, sin, { tool_input: { file_path: path.join(sin, 'src/a.js') } }).decision, 'deja');
+  });
+
+  test(`${idioma}: H-02 no se deja engañar por un inventario con claves o rutas escritas de otra forma`, () => {
+    const [R, C, T] = n.prueba === 'test' ? ['requirement', 'case', 'test'] : ['requisito', 'caso', 'prueba'];
+    const [R2, C2, T2] = n.prueba === 'test' ? ['requisito', 'caso', 'prueba'] : ['requirement', 'case', 'test'];
+    const a = `- ${R}: FR-001\n  ${C}: C01\n  ${T}: tests/a.test.mjs\n`;
+    const malos = {
+      'clave entre comillas': a + `- ${R}: FR-001\n  "${C2}": C01\n  ${T}: tests/b.test.mjs\n`,
+      'espacio antes de los dos puntos': a + `- ${R}: FR-001\n  ${C} : C01\n  ${T}: tests/b.test.mjs\n`,
+      'claves del otro idioma': a + `- ${R2}: FR-001\n  ${C2}: C01\n  ${T2}: tests/b.test.mjs\n`,
+      'dos pruebas en una entrada y ninguna en la siguiente': `- ${R}: FR-001\n  ${T}: tests/a.test.mjs\n  ${T2}: tests/b.test.mjs\n- ${R}: FR-002\n`,
+      'dos casos en la misma entrada': `- ${R}: FR-001\n  ${C}: C01\n  ${C2}: C02\n  ${T}: tests/a.test.mjs\n`,
+      'comillas mal cerradas': `- ${R}: FR-001\n  ${T}: "tests/a.test.mjs\n`,
+      'caso sin requisito': `- ${C}: C01\n  ${T}: tests/a.test.mjs\n`
+    };
+    for (const [nombre, inventario] of Object.entries(malos)) {
+      const d = proyecto(n, { [`${n.dientes}.yaml`]: inventario });
+      assert.equal(lanza(n, 'H-02', n.proteger, d, { tool_input: { file_path: path.join(d, 'src/a.js') } }).decision, 'bloquea', nombre);
+    }
+    // Una ruta escrita como «./tests/a.test.mjs», con barras repetidas o con «..» protege la misma prueba.
+    for (const ruta of ['./tests/a.test.mjs', 'tests//a.test.mjs']) {
+      const d = proyecto(n, { [`${n.dientes}.yaml`]: `- ${R}: FR-001\n  ${C}: C01\n  ${T}: ${ruta}\n- ${R}: FR-001\n  ${C}: C02\n  ${T}: '${ruta}'\n` });
+      const e = (f) => lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, f) } }).decision;
+      assert.equal(e('tests/a.test.mjs'), 'pregunta', ruta);
+      assert.equal(e('tests/b.test.mjs'), 'deja', ruta);
+    }
+    // Una entrada con «..» invalida el inventario: normalizarla protegería otro fichero.
+    const con = proyecto(n, { [`${n.dientes}.yaml`]: `- ${R}: FR-001\n  ${T}: src/../tests/a.test.mjs\n` });
+    assert.equal(lanza(n, 'H-02', n.proteger, con, { tool_input: { file_path: path.join(con, 'src/a.js') } }).decision, 'bloquea');
+    // Un inventario antiguo, sin caso, sigue valiendo.
+    const d = proyecto(n, { [`${n.dientes}.yaml`]: `- ${T}: tests/a.test.mjs\n  regla: COM-001\n- ${R}: FR-002\n  ${T}: "tests/b.test.mjs" # comisión\n` });
+    assert.equal(lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, 'tests/b.test.mjs') } }).decision, 'pregunta');
+  });
+
+  test(`${idioma}: H-02 admite el inventario vacío «[]» y protege el enlace y el destino de una prueba que es un enlace`, () => {
+    const [R, C, T] = n.prueba === 'test' ? ['requirement', 'case', 'test'] : ['requisito', 'caso', 'prueba'];
+    for (const vacio of ['[]\n', '# sin pruebas todavía\n\n[]\n']) {
+      const d = proyecto(n, { [`${n.dientes}.yaml`]: vacio });
+      const e = (f) => lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, f) } }).decision;
+      assert.equal(e('src/a.js'), 'deja', vacio);
+      assert.equal(e('tests/a.test.mjs'), 'deja', vacio);
+      assert.equal(e(`${n.dientes}.yaml`), 'pregunta', vacio);
+    }
+    const mezcla = proyecto(n, { [`${n.dientes}.yaml`]: `[]\n- ${T}: tests/a.test.mjs\n` });
+    assert.equal(lanza(n, 'H-02', n.proteger, mezcla, { tool_input: { file_path: path.join(mezcla, 'src/a.js') } }).decision, 'bloquea');
+    // El inventario nombra un enlace a una prueba: pasar por el enlace bloquea y el destino queda protegido.
+    const d = proyecto(n, { [`${n.dientes}.yaml`]: `- ${R}: FR-001\n  ${C}: C01\n  ${T}: tests/enlace.test.mjs\n` });
+    fs.symlinkSync(path.join(d, 'tests/a.test.mjs'), path.join(d, 'tests/enlace.test.mjs'));
+    const e = (f) => lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, f) } }).decision;
+    // Una entrada del inventario que pasa por un enlace invalida el inventario y lo dice; el inventario sigue pudiéndose arreglar.
+    const r = lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, 'src/a.js') } });
+    assert.equal(r.decision, 'bloquea'); assert.match(r.stderr, /tests\/enlace\.test\.mjs/);
+    assert.equal(e(`${n.dientes}.yaml`), 'pregunta');
+    // Un enlace que sale del proyecto, o que lleva a una carpeta, bloquea.
+    const fuera = fs.mkdtempSync(path.join(os.tmpdir(), 'fuera '));
+    fs.writeFileSync(path.join(fuera, 'x.test.mjs'), '');
+    for (const destino of [path.join(fuera, 'x.test.mjs'), path.join(d, 'src')]) {
+      const m = proyecto(n, { [`${n.dientes}.yaml`]: `- ${R}: FR-001\n  ${T}: tests/mal.test.mjs\n` });
+      fs.symlinkSync(destino, path.join(m, 'tests/mal.test.mjs'));
+      assert.equal(lanza(n, 'H-02', n.proteger, m, { tool_input: { file_path: path.join(m, 'src/a.js') } }).decision, 'bloquea', destino);
+    }
+  });
+
+  test(`${idioma}: H-02 decide el proyecto con la ruta pedida (un enlace a otro repositorio) y no admite «[]» mezclado con entradas`, () => {
+    const [R, T] = n.prueba === 'test' ? ['requirement', 'test'] : ['requisito', 'prueba'];
+    const d = proyecto(n, { [`${n.dientes}.yaml`]: `- ${R}: FR-001\n  ${T}: tests/enlace.test.mjs\n` });
+    // El destino está en otro repositorio, con su propio .git y sin inventario.
+    const otro = fs.mkdtempSync(path.join(os.tmpdir(), 'otro repositorio '));
+    fs.mkdirSync(path.join(otro, '.git'));
+    fs.writeFileSync(path.join(otro, 'x.test.mjs'), '');
+    fs.symlinkSync(path.join(otro, 'x.test.mjs'), path.join(d, 'tests/enlace.test.mjs'));
+    // El inventario manda aunque el destino salga del proyecto: ese enlace se rechaza, no se deja editar.
+    const e = (f) => lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, f) } }).decision;
+    assert.notEqual(e('tests/enlace.test.mjs'), 'deja');
+    // Un enlace dentro del proyecto a un fichero protegido también bloquea.
+    const d2 = proyecto(n);
+    fs.symlinkSync(path.join(d2, 'cases/COM-001.json'), path.join(d2, 'src/atajo.json'));
+    const e2 = (f) => lanza(n, 'H-02', n.proteger, d2, { tool_name: 'Edit', tool_input: { file_path: path.join(d2, f) } }).decision;
+    assert.equal(e2('src/atajo.json'), 'bloquea');
+    for (const mezcla of [`- ${T}: tests/a.test.mjs\n[]\n`, `[]\n- ${T}: tests/a.test.mjs\n`, `- ${T}: tests/a.test.mjs\n  []\n`, '[]\n[]\n']) {
+      const m = proyecto(n, { [`${n.dientes}.yaml`]: mezcla });
+      assert.equal(lanza(n, 'H-02', n.proteger, m, { tool_input: { file_path: path.join(m, 'src/a.js') } }).decision, 'bloquea', mezcla);
+    }
+  });
+
+  test(`${idioma}: H-02 bloquea siempre una ruta que sale del proyecto por un enlace, de fichero o de carpeta`, () => {
+    const [T] = n.prueba === 'test' ? ['test'] : ['prueba'];
+    const b = fs.mkdtempSync(path.join(os.tmpdir(), 'repositorio B '));
+    fs.mkdirSync(path.join(b, '.git')); fs.mkdirSync(path.join(b, 'cases')); fs.mkdirSync(path.join(b, 'otra'));
+    fs.writeFileSync(path.join(b, 'cases/x.json'), '{}'); fs.writeFileSync(path.join(b, 'otra/libre.js'), '');
+    const a = proyecto(n);
+    fs.symlinkSync(path.join(b, 'cases/x.json'), path.join(a, 'src/atajo.json'));
+    fs.symlinkSync(b, path.join(a, 'tests/otro'));
+    const e = (f, env) => lanza(n, 'H-02', n.proteger, a, { tool_name: 'Edit', tool_input: { file_path: path.join(a, f) } }, env);
+    for (const f of ['src/atajo.json', 'tests/otro/cases/x.json', 'tests/otro/otra/libre.js', 'tests/otro/nuevo.js']) {
+      const r = e(f);
+      assert.equal(r.decision, 'bloquea', f);
+      assert.match(r.stderr, /enlace|link/, f);
+    }
+    // Un enlace que se queda dentro del proyecto sigue protegiendo lo que protege el destino.
+    assert.equal(e('src/a.js').decision, 'deja');
+    // «[]» seguido de una nota tampoco se acepta después de una entrada, y solo con la nota vale como inventario vacío.
+    const m = proyecto(n, { [`${n.dientes}.yaml`]: `- ${T}: tests/a.test.mjs\n[] # nada\n` });
+    assert.equal(lanza(n, 'H-02', n.proteger, m, { tool_input: { file_path: path.join(m, 'src/a.js') } }).decision, 'bloquea');
+    const v = proyecto(n, { [`${n.dientes}.yaml`]: '[] # sin pruebas todavía\n' });
+    assert.equal(lanza(n, 'H-02', n.proteger, v, { tool_input: { file_path: path.join(v, 'src/a.js') } }).decision, 'deja');
+  });
+
+  test(`${idioma}: H-02 con la raíz del entorno: desde una subcarpeta y con un enlace roto que apunta fuera`, () => {
+    const b = fs.mkdtempSync(path.join(os.tmpdir(), 'repositorio B '));
+    fs.mkdirSync(path.join(b, '.git')); fs.mkdirSync(path.join(b, 'src')); fs.writeFileSync(path.join(b, 'src/libre.js'), '');
+    const a = proyecto(n);
+    fs.mkdirSync(path.join(a, '.git'));
+    fs.symlinkSync(b, path.join(a, 'tests/otro'));
+    // El destino de este enlace no existe todavía, pero su carpeta sí.
+    fs.symlinkSync(path.join(b, 'src/nuevo.js'), path.join(a, 'src/nuevo.js'));
+    const SIN = { CLAUDE_PROJECT_DIR: undefined };
+    const desde = (cwd, f) => lanza(n, 'H-02', n.proteger, a, { cwd: path.join(a, cwd), tool_input: { file_path: f } }, SIN);
+    // Sin variable, el proyecto es el de la carpeta de trabajo (A/src), no el repositorio al que lleva el enlace.
+    for (const f of ['../tests/otro/src/libre.js', '../tests/otro/nueva/x.js']) {
+      const r = desde('src', f);
+      assert.equal(r.decision, 'bloquea', f);
+      assert.match(r.stderr, /enlace|link/, f);
+    }
+    assert.equal(desde('src', 'nuevo.js').decision, 'bloquea');
+    assert.equal(desde('src', 'otro-nuevo.js').decision, 'deja');
+    // Lo mismo con la variable del entorno.
+    const e = (f) => lanza(n, 'H-02', n.proteger, a, { tool_name: 'Edit', tool_input: { file_path: path.join(a, f) } }).decision;
+    assert.equal(e('src/nuevo.js'), 'bloquea');
+    assert.equal(e('tests/otro/nueva/x.js'), 'bloquea');
+  });
+
+  test(`${idioma}: H-02 no sigue enlaces simbólicos: «..» detrás de un enlace, enlace a un destino protegido y enlace dentro de un worktree`, () => {
+    const a = proyecto(n);
+    const b = fs.mkdtempSync(path.join(os.tmpdir(), 'repositorio B '));
+    fs.mkdirSync(path.join(b, 'src')); fs.writeFileSync(path.join(b, 'src/a.js'), '');
+    const e = (f) => lanza(n, 'H-02', n.proteger, a, { tool_name: 'Edit', tool_input: { file_path: f } });
+    // 1. «..» detrás de un enlace: léxicamente es src/a.js, físicamente es el de otro sitio.
+    fs.mkdirSync(path.join(a, 'tests/x'), { recursive: true });
+    fs.symlinkSync(path.join(b, 'src'), path.join(a, 'tests/x/enlace'));
+    for (const f of [`${a}/tests/x/enlace/../a.js`, `${a}/tests/x/enlace/../../../src/a.js`, 'tests/x/enlace/../a.js']) {
+      const r = e(f); assert.equal(r.decision, 'bloquea', f); assert.match(r.stderr, /enlace|link/, f);
+    }
+    // 2. Un enlace relativo a un destino protegido del propio proyecto.
+    fs.symlinkSync('../cases/COM-001.json', path.join(a, 'src/atajo.json'));
+    const r2 = e(path.join(a, 'src/atajo.json')); assert.equal(r2.decision, 'bloquea'); assert.match(r2.stderr, /enlace|link/);
+    assert.equal(e(path.join(a, 'cases/COM-001.json')).decision, 'pregunta');
+    // 3. Un enlace dentro de un worktree del proyecto.
+    const w = path.join(a, 'copias/x');
+    fs.mkdirSync(path.join(w, 'src'), { recursive: true }); fs.mkdirSync(path.join(w, '.git'));
+    fs.symlinkSync(b, path.join(w, 'src/fuera'));
+    fs.writeFileSync(path.join(w, 'src/libre.js'), '');
+    for (const f of [`${w}/src/fuera/a.js`, `${w}/src/fuera`]) assert.equal(e(f).decision, 'bloquea', f);
+    assert.equal(e(`${w}/src/libre.js`).decision, 'deja');
+    // Una ruta con «.» y barras repetidas dentro del proyecto sigue valiendo.
+    assert.equal(e(`${a}//src/./nuevo.js`).decision, 'deja');
+    assert.equal(e(`${a}/src/../cases/COM-001.json`).decision, 'pregunta');
+  });
+
+  test(`${idioma}: H-02 con un submódulo no pierde lo del padre, y desde otra copia de trabajo una ruta relativa se recorre desde su carpeta`, () => {
+    const [R, T] = n.prueba === 'test' ? ['requirement', 'test'] : ['requisito', 'prueba'];
+    // 1. tests/mod/ y specs/mod/ tienen su propio .git, pero el proyecto principal protege esos ficheros.
+    const a = proyecto(n, { 'tests/mod/a.mjs': '', 'tests/mod/libre.mjs': '', 'specs/mod/M-001.md': `# M-001\n\n${n.estado}\n`, 'specs/mod/M-002.md': `# M-002\n\n${n.borrador}\n`,
+      [`${n.dientes}.yaml`]: `- ${R}: FR-001\n  ${T}: tests/mod/a.mjs\n` });
+    fs.mkdirSync(path.join(a, 'tests/mod/.git')); fs.mkdirSync(path.join(a, 'specs/mod/.git'));
+    const e = (f) => lanza(n, 'H-02', n.proteger, a, { tool_name: 'Edit', tool_input: { file_path: path.join(a, f) } }).decision;
+    assert.equal(e('tests/mod/a.mjs'), 'pregunta');
+    assert.equal(e('specs/mod/M-001.md'), 'pregunta');
+    assert.equal(e('tests/mod/libre.mjs'), 'deja');
+    assert.equal(e('specs/mod/M-002.md'), 'deja');
+    // 2. Con CLAUDE_PROJECT_DIR=A y trabajando en B (otra copia de trabajo), «../src/a.js» es el de B y es libre.
+    const A = proyecto(n); const B = proyecto(n);
+    fs.mkdirSync(path.join(B, '.git')); fs.mkdirSync(path.join(B, 'lib'));
+    const desde = (f) => lanza(n, 'H-02', n.proteger, A, { cwd: path.join(B, 'lib'), tool_input: { file_path: f } });
+    assert.equal(desde('../src/a.js').decision, 'deja');
+    assert.equal(desde('../cases/COM-001.json').decision, 'pregunta');
+    assert.equal(desde(path.join(B, 'src/a.js')).decision, 'deja');
+  });
+
+  test(`${idioma}: H-02 une lo que protegen todos los repositorios que contienen la ruta, también los de otra copia, y admite «..» en una ruta absoluta legítima`, () => {
+    const [R, T] = n.prueba === 'test' ? ['requirement', 'test'] : ['requisito', 'prueba'];
+    const A = proyecto(n);
+    const B = proyecto(n, { 'tests/mod/a.mjs': '', 'tests/mod/libre.mjs': '', 'lib/x.js': '', [`${n.dientes}.yaml`]: `- ${R}: FR-001\n  ${T}: tests/mod/a.mjs\n` });
+    fs.mkdirSync(path.join(B, '.git')); fs.mkdirSync(path.join(B, 'tests/mod/.git'));
+    const desde = (f) => lanza(n, 'H-02', n.proteger, A, { cwd: path.join(B, 'lib'), tool_input: { file_path: f } });
+    // Con el proyecto A y trabajando en B, el submódulo de B no hace perder el inventario de B.
+    assert.equal(desde('../tests/mod/a.mjs').decision, 'pregunta');
+    assert.equal(desde('../tests/mod/libre.mjs').decision, 'deja');
+    assert.equal(desde(path.join(B, 'tests/mod/a.mjs')).decision, 'pregunta');
+    // Una ruta absoluta con «..» que no pasa por enlaces es legítima.
+    assert.equal(desde(`${B}/lib/../src/a.js`).decision, 'deja');
+    assert.equal(desde(`${B}/lib/../cases/COM-001.json`).decision, 'pregunta');
+    assert.equal(lanza(n, 'H-02', n.proteger, B, { tool_input: { file_path: `${B}/lib/../tests/mod/a.mjs` } }).decision, 'pregunta');
+    // Pero un enlace por debajo de la raíz de su repositorio sigue bloqueando.
+    fs.symlinkSync(path.join(B, 'src'), path.join(B, 'lib/enlace'));
+    assert.equal(desde(`${B}/lib/enlace/../src/a.js`).decision, 'bloquea');
+  });
+
+  test(`${idioma}: H-02 en Codex solo cuenta las cabeceras en la columna 0; el inventario configurado admite barras invertidas; la ancla vale en Windows`, () => {
+    const parche = (...lineas) => `*** Begin Patch\n${lineas.join('\n')}\n*** End Patch`;
+    const SIN = { CLAUDE_PROJECT_DIR: undefined };
+    const d = proyecto(n);
+    const ed = (patch) => lanza(n, 'H-02', n.proteger, d, { session_id: 's', turn_id: 't', cwd: d, hook_event_name: 'PreToolUse', tool_name: 'apply_patch', tool_input: { command: patch } }, SIN).decision;
+    for (const contenido of [' *** Update File: cases/COM-001.json', '+*** Update File: cases/COM-001.json', '-*** Add File: cases/COM-001.json', ' *** Move to: cases/x.json']) {
+      assert.equal(ed(parche('*** Update File: src/a.js', '@@', contenido, '+x')), 'deja', contenido);
+    }
+    assert.equal(ed(parche('*** Update File: src/a.js', '@@', ' hola', '*** Move to: cases/x.json')), 'bloquea');
+    // La lista de pruebas configurada con barras invertidas, y con barras invertidas dentro de ella.
+    const [R, T, K] = n.prueba === 'test' ? ['requirement', 'test', 'approved'] : ['requisito', 'prueba', 'aprobadas'];
+    const c = proyecto(n, { 'tests/lista.yaml': `- ${R}: FR-009\n  ${T}: tests\\b.test.mjs\n` });
+    fs.mkdirSync(path.join(c, '.claude/hooks'), { recursive: true });
+    fs.writeFileSync(path.join(c, '.claude/hooks', n.config || (n.prueba === 'test' ? 'project.json' : 'proyecto.json')), JSON.stringify({ [K]: 'tests\\lista.yaml' }));
+    const e = (f) => lanza(n, 'H-02', n.proteger, c, { tool_name: 'Edit', tool_input: { file_path: path.join(c, f) } }).decision;
+    assert.equal(e('tests/b.test.mjs'), 'pregunta');
+    assert.equal(e('tests/nueva.test.mjs'), 'deja');
+    // El ancla de una ruta absoluta de Windows parte de su raíz («C:\\») y no la repite.
+    const fuente = fs.readFileSync(path.join(n.dir('H-02'), n.proteger + '.mjs'), 'utf8');
+    const nombre = n.prueba === 'test' ? 'anchorOf' : 'anclaDe';
+    const cuerpo = new RegExp(`function ${nombre}\\([\\s\\S]*?\\n}\\n`).exec(fuente)[0];
+    const ancla = new Function(`${cuerpo}; return ${nombre};`)();
+    const existe = (p) => ['C:\\repo', 'C:\\repo\\tests', 'C:\\repo\\lib'].includes(p);
+    const r1 = ancla('C:\\repo\\tests\\a.mjs', existe, path.win32);
+    assert.deepEqual(Object.values(r1), ['C:\\repo\\tests', 'a.mjs']);
+    const r2 = ancla('C:\\repo\\lib\\..\\src\\a.js', existe, path.win32);
+    assert.deepEqual(Object.values(r2), ['C:\\repo\\lib', '..\\src\\a.js']);
+    const r3 = ancla('/repo/tests/a.mjs', (p) => p === '/repo' || p === '/repo/tests', path.posix);
+    assert.deepEqual(Object.values(r3), ['/repo/tests', 'a.mjs']);
+  });
+
+  test(`${idioma}: H-02 lee el estado solo en la cabecera y en la columna 0, con o sin BOM; el inventario admite «---» y rechaza entradas con «..» tras un enlace`, () => {
+    const [R, T] = n.prueba === 'test' ? ['requirement', 'test'] : ['requisito', 'prueba'];
+    const ficha = (cabecera, cuerpo = 'texto') => `---\n${cabecera}\n---\n${cuerpo}\n`;
+    const d = proyecto(n, {
+      'specs/anidada.md': ficha('status: ratified\nrevision_anterior:\n  status: proposed'),
+      'specs/anidada-inversa.md': ficha('revision_anterior:\n  status: ratified\nstatus: proposed'),
+      'specs/bom.md': '\uFEFF' + ficha('status: proposed', 'status: ratified'),
+      'specs/bom-ratificada.md': '\uFEFF' + ficha('status: ratified'),
+      'specs/cuerpo.md': ficha('title: x', 'status: ratified'),
+      'specs/sin-cabecera.md': 'Status: ratified\n'
+    });
+    const e = (f) => lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, f) } }).decision;
+    assert.equal(e('specs/anidada.md'), 'pregunta');
+    assert.equal(e('specs/anidada-inversa.md'), 'deja');
+    assert.equal(e('specs/bom.md'), 'deja');
+    assert.equal(e('specs/bom-ratificada.md'), 'pregunta');
+    assert.equal(e('specs/cuerpo.md'), 'deja');
+    assert.equal(e('specs/sin-cabecera.md'), 'pregunta');
+    // El marcador de documento YAML, con o sin comentario, en la primera línea útil.
+    for (const inv of [`--- # Pruebas aprobadas\n- ${R}: FR-001\n  ${T}: tests/a.test.mjs\n`, `---\n[]\n`, `# nota\n---\n- ${T}: tests/a.test.mjs\n`]) {
+      const m = proyecto(n, { [`${n.dientes}.yaml`]: inv });
+      assert.equal(lanza(n, 'H-02', n.proteger, m, { tool_input: { file_path: path.join(m, 'src/a.js') } }).decision, 'deja', inv);
+    }
+    for (const inv of [`---\n---\n- ${T}: tests/a.test.mjs\n`, `- ${T}: tests/a.test.mjs\n---\n`]) {
+      const m = proyecto(n, { [`${n.dientes}.yaml`]: inv });
+      assert.equal(lanza(n, 'H-02', n.proteger, m, { tool_input: { file_path: path.join(m, 'src/a.js') } }).decision, 'bloquea', inv);
+    }
+    // «tests/actual» es un enlace: «tests/actual/../a.test.mjs» no vale y el mensaje nombra la entrada.
+    const m = proyecto(n, { [`${n.dientes}.yaml`]: `- ${R}: FR-001\n  ${T}: tests/actual/../a.test.mjs\n` });
+    fs.symlinkSync(path.join(m, 'src'), path.join(m, 'tests/actual'));
+    const r = lanza(n, 'H-02', n.proteger, m, { tool_input: { file_path: path.join(m, 'src/a.js') } });
+    assert.equal(r.decision, 'bloquea'); assert.match(r.stderr, /tests\/actual\/\.\.\/a\.test\.mjs/);
+  });
+
+  test(`${idioma}: H-02 sobre la base de conformidad del modelo (dos casos en el mismo fichero de prueba)`, () => {
+    const d = path.join(RAIZ, 'docs/propuestas/modelo-de-datos/conformidad', idioma === 'es' ? 'base-es' : 'base-en');
+    const e = (f) => lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, f) } }).decision;
+    assert.equal(e(`${n.dientes}/FR-001.test.mjs`), 'pregunta');
+    assert.equal(e(`${n.dientes}.yaml`), 'pregunta');
+    assert.equal(e('README.md'), 'deja');
+  });
+
   test(`${idioma}: H-02 bloquea si no puede comprobarlo`, () => {
-    for (const malo of [`- ${n.prueba}: tests/a.test.mjs\n- ${n.prueba}: tests/a.test.mjs\n`, `- ${n.prueba}: tests/no-existe.mjs\n`, '- regla: COM-001\n']) {
+    const par = n.prueba === 'test' ? ['requirement', 'case'] : ['requisito', 'caso'];
+    for (const malo of [`- ${par[0]}: FR-001\n  ${par[1]}: FR-001-C01\n  ${n.prueba}: tests/a.test.mjs\n- ${par[0]}: FR-001\n  ${par[1]}: FR-001-C01\n  ${n.prueba}: tests/b.test.mjs\n`, `- ${n.prueba}: tests/no-existe.mjs\n`, '- regla: COM-001\n']) {
       const d = proyecto(n, { [`${n.dientes}.yaml`]: malo });
       assert.equal(lanza(n, 'H-02', n.proteger, d, { tool_input: { file_path: path.join(d, 'src/a.js') } }).decision, 'bloquea', malo);
       // El inventario roto se tiene que poder arreglar.
@@ -188,7 +472,9 @@ for (const [idioma, n] of Object.entries(N)) {
     const dentro = path.join(d, '.claude/worktrees/x'); fs.mkdirSync(path.dirname(dentro), { recursive: true }); fs.cpSync(copia, dentro, { recursive: true });
     for (const c of [copia, dentro]) {
       const e = (f) => lanza(n, 'H-02', n.proteger, d, { cwd: c, tool_input: { file_path: path.join(c, f) } }).decision;
-      assert.equal(e('cases/COM-001.json'), 'pregunta'); assert.equal(e('tests/a.test.mjs'), 'pregunta'); assert.equal(e('src/a.js'), 'deja');
+      assert.equal(e('cases/COM-001.json'), 'pregunta'); assert.equal(e('tests/a.test.mjs'), 'pregunta');
+      // Dentro de .claude/ del proyecto, lo del padre no se pierde: se pregunta por todo.
+      assert.equal(e('src/a.js'), c === dentro ? 'pregunta' : 'deja');
       const o = (command) => lanza(n, 'H-08', n.terminal, d, { cwd: c, tool_input: { command } }).decision;
       assert.equal(o('rm tests/a.test.mjs'), 'pregunta'); assert.equal(o('rm src/a.js'), 'deja');
       assert.equal(lanza(n, 'H-03', n.editar, d, { cwd: c, tool_input: { file_path: path.join(c, 'src/a.js') } }).status, 2);
@@ -473,8 +759,8 @@ for (const [idioma, n] of Object.entries(N)) {
     const git = (d, ...a) => spawnSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...a], { cwd: d, encoding: 'utf8' });
     const d = proyecto(n, { 'package.json': JSON.stringify({ scripts: { test: 'node -e "console.log(\'fallo visible 88\');process.exit(1)"' } }), '.claude/hooks/x': '' });
     git(d, 'init', '-q'); git(d, 'add', '-A'); git(d, 'commit', '-q', '-m', 'base');
-    // Una cabecera sangrada también cuenta.
-    assert.equal(edita(d, parche('*** Update File: src/a.js', '@@', '-', '+x', '  *** Update File: cases/COM-001.json', '@@', '-a', '+b')).decision, 'bloquea');
+    // Una línea sangrada es contenido del bloque, no una cabecera.
+    assert.equal(edita(d, parche('*** Update File: src/a.js', '@@', '-', '+x', '  *** Update File: cases/COM-001.json', '@@', '-a', '+b')).decision, 'deja');
     // Con el cwd en una subcarpeta y sin la variable de Claude Code, la raíz es la del repositorio: lo protegido sigue protegido.
     const desdeCases = lanza(n, 'H-02', n.proteger, d, codex(path.join(d, 'cases'), 'apply_patch', { command: parche('*** Update File: COM-001.json', '@@', '-a', '+b') }), SIN);
     assert.equal(desdeCases.decision, 'bloquea'); assert.match(desdeCases.stderr, /cases\/COM-001\.json/);
@@ -556,6 +842,8 @@ test('cada hook declara siFalla en la configuración y en la ficha, con el mismo
     assert.ok(['block', 'allow'].includes(config.siFalla), `${id} no declara siFalla`);
     assert.equal(config.siFalla, valor, id);
     assert.equal(ficha.hook.siFalla, config.siFalla, `${id}: ficha y configuración difieren`);
+    // El bloque de Codex repite la regla: onFailure «block» donde el hook bloquea, y nada donde deja seguir.
+    assert.equal(config.codex.onFailure, valor === 'block' ? 'block' : undefined, `${id}: onFailure en el bloque de Codex`);
   }
   assert.equal(fs.readdirSync(path.join(RAIZ, 'catalog/artifacts/hooks')).filter((x) => /^H-\d+$/.test(x)).length, Object.keys(esperado).length, 'hay un hook nuevo sin su valor esperado');
 });

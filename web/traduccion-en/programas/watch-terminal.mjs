@@ -14,11 +14,13 @@ const FILES = ['docs/constitution.md', 'tests/teeth.yaml'];
 const INVENTORY = 'tests/teeth.yaml';
 const SPECIFICATIONS = 'specs/';
 const RATIFIED = /^\W*(estado|status)\W+(ratificad[ao]|aprobad[ao]|ratified|approved)(?![\w-])/im;
-// If the entry starts with a header and the status is there, that is the one that counts.
+// If the entry starts with a header (between two "---", with or without a BOM), the status is read only there and only in column 0: an indented key (that of a nested block) or a line of the body does not count. Without a header, a line of the text is enough.
 const isRatified = (text) => {
-  const header = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text);
-  const field = header && /^\s*(estado|status)\s*:.*$/im.exec(header[1]);
-  return RATIFIED.test(field ? field[0] : text);
+  text = text.replace(/^\uFEFF/, '');
+  const header = /^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(text);
+  if (!header) return RATIFIED.test(text);
+  const field = /^(estado|status)[ \t]*:.*$/im.exec(header[1]);
+  return Boolean(field) && RATIFIED.test(field[0]);
 };
 
 // Commands that only read. Any other that names something protected asks for permission.

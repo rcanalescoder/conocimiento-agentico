@@ -11,7 +11,7 @@
     "es": "Cuando el agente abre un fichero de código, o crea uno, le enseña los requisitos, las decisiones y los contratos que lo nombran, para que sepa qué tiene que respetar. De cada requisito dice si tiene prueba aprobada, y de cada decisión, qué se decidió y con qué se comprueba. Solo informa: no bloquea nada. Busca en specs/, adr/ y contracts/, así que depende de que esas fichas digan qué ficheros las cumplen. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. En Codex da el contexto al leer con cat y al editar con un parche; si la orden no nombra el fichero (un bucle, por ejemplo), no lo ve.",
     "en": "When the agent opens a code file, or creates one, shows it the requirements, decisions and contracts that name it, so that it knows what it has to respect. For each requirement it says whether it has an approved test, and for each decision, what was decided and what checks it. It only informs: it does not block anything. It looks in specs/, adr/ and contracts/, so it depends on those entries saying which files fulfil them. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. In Codex it gives the context on reading with cat and on editing with a patch; if the command does not name the file (a loop, for example), it does not see it."
   },
-  "version": "1.4",
+  "version": "1.5",
   "huella": "sha256:de2560c3305eb58a685d665099f33c07a89e6764639f0785f567228495c29b2f",
   "archivo": "configuracion.json",
   "versionAnterior": {
@@ -48,5 +48,17 @@
   "procedencia": {
     "fuente": "catalogo"
   },
+  "reconocimiento": [
+    {
+      "tipo": "inspirada-en",
+      "quien": "Raúl Kripalani",
+      "enlace": "https://github.com/0xff-ai/ael",
+      "fecha": "2026-12-19",
+      "que": {
+        "es": "AEL, que da al agente, antes de editar un fichero, una hoja con las decisiones y las pruebas que lo afectan",
+        "en": "AEL, which gives the agent, before it edits a file, a sheet with the decisions and tests that apply to it"
+      }
+    }
+  ],
   "estado": "propuesta"
 }

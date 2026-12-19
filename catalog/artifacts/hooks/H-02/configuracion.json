@@ -7,10 +7,11 @@
     "evento": "PreToolUse",
     "matcher": "Edit|Write|NotebookEdit",
     "orden": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/proteger-ratificado.mjs\"",
-    "timeout": 30
+    "timeout": 30,
+    "onFailure": "block"
   },
   "programa": {
     "fichero": "proteger-ratificado.mjs",
-    "huella": "sha256:20547d9f956b95c0d5be661b1e8a5047bf3016ad03441f311c92701db8c98dce"
+    "huella": "sha256:24e02dee07d9ad71c651d92f6910aa5791f1064978de6dd6adbc49934283c0aa"
   }
 }

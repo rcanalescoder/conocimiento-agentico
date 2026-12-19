@@ -115,7 +115,7 @@ Do not install or activate anything without the user's permission. When you have
   ask the user where to put it before copying it.
 
 A hook is two things: the \`.mjs\` program, which goes in \`.claude/hooks/\` (or \`.codex/hooks/\` if only Codex is used), and its configuration. In Claude Code it is added to \`.claude/settings.json\` without
-deleting what is already there: \`event\` is the key inside \`hooks\`. Copy \`onFailure\` too where the configuration has it (\`siFalla: block\`): without it, if the program does not start, the hook blocks nothing. With \`siFalla: allow\` do not add it: if the program fails, the action goes ahead. In Codex it is added to \`.codex/hooks.json\` with the \`codex\` block of the configuration (event, matcher, command and timeout), pointing at the same copy of the program; the project has to be trusted, the hooks are approved with \`/hooks\`, they have to be approved again if their declaration changes, and Codex cannot ask from a hook, so what is protected stays blocked and the person makes the change by hand. Show the user the whole program before putting it in place, and
+deleting what is already there: \`event\` is the key inside \`hooks\`. Copy \`onFailure\` too where the configuration has it (\`siFalla: block\`): without it, if the program does not start, the hook blocks nothing. With \`siFalla: allow\` do not add it: if the program fails, the action goes ahead. In Codex it is added to \`.codex/hooks.json\` with the \`codex\` block of the configuration (event, matcher, command and timeout, and \`onFailure: block\` where it has it; whether Codex honours it when the program does not start has yet to be checked), pointing at the same copy of the program; the project has to be trusted, the hooks are approved with \`/hooks\`, they have to be approved again if their declaration changes, and Codex cannot ask from a hook, so what is protected stays blocked and the person makes the change by hand. Show the user the whole program before putting it in place, and
 check in a new session that it acts. Do not change the program: whatever differs in the project goes in \`project.json\`, next to the programs, and each program says at the top which keys it reads. Prompt P-138 explains how to do it and also works for other tools.
 
 Note in \`ruta\` the path where you left it:
@@ -159,7 +159,7 @@ export function zipIngles(id) {
     if (p.tipo === 'hook') {
       const h = JSON.parse(p.contenido);
       const ingles = { event: h.evento, matcher: h.matcher, command: t.orden !== undefined ? t.orden : h.orden, ...(h.siFalla === 'block' ? { onFailure: 'block' } : {}),
-        ...(h.codex ? { codex: { event: h.codex.evento, matcher: h.codex.matcher, command: t.ordenCodex !== undefined ? t.ordenCodex : h.codex.orden, timeout: h.codex.timeout } } : {}) };
+        ...(h.codex ? { codex: { event: h.codex.evento, matcher: h.codex.matcher, command: t.ordenCodex !== undefined ? t.ordenCodex : h.codex.orden, timeout: h.codex.timeout, ...(h.codex.onFailure ? { onFailure: h.codex.onFailure } : {}) } } : {}) };
       if (p.programa) {
         const carpeta = p.fichero.slice(0, p.fichero.lastIndexOf('/') + 1);
         entradas.push(t.programa ? { ruta: carpeta + t.programa.fichero, datos: Buffer.from(t.programa.contenido, 'utf8') } : { ruta: p.programa.fichero, datos: Buffer.from(p.programa.contenido, 'utf8') });

@@ -7,10 +7,11 @@
     "evento": "PreToolUse",
     "matcher": "Bash",
     "orden": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/vigilar-terminal.mjs\"",
-    "timeout": 30
+    "timeout": 30,
+    "onFailure": "block"
   },
   "programa": {
     "fichero": "vigilar-terminal.mjs",
-    "huella": "sha256:6b69d63bf16c79125cbae333f317c0731cebae6dc47b27cb130e68dff04caf82"
+    "huella": "sha256:f54921f6d12b46ab843ae798b57d17fb81bde7fd7274b832c492985c647fb677"
   }
 }

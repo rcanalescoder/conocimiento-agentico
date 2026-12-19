@@ -1,0 +1,29 @@
+{
+  "id": "P-146",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Las costumbres que el proyecto ya sigue",
+    "en": "Existing conventions in the project"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones para trabajar con proyectos que ya existen",
+  "version": "1.0",
+  "huella": "sha256:7bacb4f32f7e6b1ed67833b8700764fc9f13ba5bb9e5b58fae9db9745d4dc9fd",
+  "archivo": "peticion.md",
+  "versionAnterior": null,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0131"
+  ],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "catalogo"
+  },
+  "estado": "propuesta"
+}
