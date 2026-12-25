@@ -14,9 +14,9 @@
       "tipo": "ejemplo",
       "titulo": "Las reglas del Arkanoid con dos equipos",
       "parrafos": [
-        "En el proyecto del juego, `/specs/`, `/cases/` y las pruebas de dientes tienen como responsables al equipo de reglas. La constitución, `.claude/`, `.github/`, `scripts/` y los ficheros de dependencias y de configuración de linters pertenecen al equipo de plataforma."
+        "En el proyecto del juego, `/specs/`, `/cases/` y las pruebas protegidas tienen como responsables al equipo de reglas. La constitución, `.claude/`, `.github/`, `scripts/` y los ficheros de dependencias y de configuración de linters pertenecen al equipo de plataforma."
       ],
-      "codigo": "# .github/CODEOWNERS\n/specs/             @arkanoid/reglas\n/tests/dientes/     @arkanoid/reglas\n/.github/           @arkanoid/plataforma\n/.claude/           @arkanoid/plataforma",
+      "codigo": "# .github/CODEOWNERS\n/specs/             @arkanoid/reglas\n/tests/protected/   @arkanoid/reglas\n/.github/           @arkanoid/plataforma\n/.claude/           @arkanoid/plataforma",
       "despues": [
         "Si el agente propone una pull request que cambia una especificación, GitHub pide la revisión del equipo de reglas y la rama no deja integrar sin ella. Para probar la configuración hacen falta dos cuentas con los permisos reales del proyecto."
       ]

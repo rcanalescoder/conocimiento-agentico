@@ -3,7 +3,7 @@ name: security
 description: Go through a change with the security risk catalogue the project has chosen and turn each risk that applies into a requirement with its test. Use when the change's requirements have been drafted and whenever the change touches personal data, input that comes from outside, permissions or dependencies.
 ---
 
-Version: 1.1
+Version: 1.2
 
 Do not use when: the project has not yet chosen a catalogue (it is decided first and recorded in docs/security.md) or the change touches neither behaviour nor dependencies.
 

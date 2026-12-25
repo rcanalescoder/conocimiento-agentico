@@ -1,0 +1,5 @@
+{
+  "id": "S-mapa-valor",
+  "descripcion": "Compare an application that already works with the catalogue value map, tell the person what is unattended and, if they say yes, complete it floor by floor until it is closed. Use when the first version works, when someone asks what the application lacks or when the value-gate hook asks for it.",
+  "titulo": "value-map"
+}

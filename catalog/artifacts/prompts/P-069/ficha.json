@@ -4,16 +4,17 @@
   "tipo": "peticion",
   "papel": null,
   "titulo": {
-    "es": "Inventario de dientes"
+    "es": "Inventario de pruebas protegidas",
+    "en": "Protected test inventory"
   },
   "descripcion": null,
   "grupo": "Peticiones del espectro y para proteger lo ratificado",
-  "version": "2.0",
-  "huella": "sha256:82d3b7331063213e56f2519a0ffe8bfc218e658138a16cbe33cfb7c7e79aefca",
+  "version": "2.1",
+  "huella": "sha256:67875994612a32dfc07ee74344f0d8e6e553abe6e0b67083b47b0fb3ecbc3232",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:1661d864a2fc6e19480f770a428b19a1c488c654863ad131182bc620e01079cc"
+    "version": "2.0",
+    "huella": "sha256:82d3b7331063213e56f2519a0ffe8bfc218e658138a16cbe33cfb7c7e79aefca"
   },
   "capacidades": [
     "CAP-0028",

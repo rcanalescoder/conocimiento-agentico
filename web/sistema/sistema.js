@@ -17,6 +17,13 @@
     return 'es';
   }
   const L = idiomaInicial();
+  // Las visitas directas antiguas llegan a la colección. Se respetan los marcadores de un vídeo concreto.
+  const videoteca = (L === 'en' ? '/en' : '') + '/redes.html#activos-agenticos';
+  if (location.pathname === '/conocimiento-agentico/videos.html' && !location.hash) {
+    location.replace(videoteca);
+    return;
+  }
+
   const T = k => { const s = TX[L] && TX[L][k]; return s !== undefined ? s : (TX.es[k] !== undefined ? TX.es[k] : ''); };
   const loc = () => (L === 'en' ? 'en-GB' : 'es-ES');
 
@@ -72,6 +79,7 @@
     // porque algunos llevan enlaces dentro.
     $$('a[href]').forEach(a => {
       const h = a.getAttribute('href');
+      if (h === 'videos.html') { a.href = videoteca; return; }
       if (/^([a-z][a-z0-9+.-]*:|\/\/|#)/i.test(h)) return;
       const i = h.indexOf('#'), base = i < 0 ? h : h.slice(0, i), frag = i < 0 ? '' : h.slice(i);
       const j = base.indexOf('?'), ruta = j < 0 ? base : base.slice(0, j);
@@ -111,6 +119,16 @@
   }
   pinta();
 
+  // Un enlace a una ficha de ADR (#adr-005) abre su desplegable: sin esto el destino quedaría dentro de un <details> cerrado.
+  function abreFicha() {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const ficha = id && document.getElementById(id);
+    const d = /^adr-\d{3}$/.test(id) && ficha && (ficha.closest('details') || ficha.querySelector('details')); // solo las anclas de ficha
+    if (d) { d.open = true; ficha.scrollIntoView(); }
+  }
+  window.addEventListener('hashchange', abreFicha);
+  abreFicha();
+
   // Descargas atadas al aviso legal: mientras la casilla «He leído y acepto el aviso legal» no esté marcada, los enlaces de
   // descarga no llevan destino (aria-disabled). Sin JavaScript funcionan, con el aviso justo encima. La casilla nunca viene
   // marcada: hay que marcarla en cada visita.
@@ -145,41 +163,50 @@
     });
   }
 
-  // Vídeo de la portada: la miniatura es local y YouTube (youtube-nocookie) solo se carga cuando la persona lo autoriza
-  // en el diálogo. No se guarda ninguna preferencia: la autorización vale para este vídeo y esta visita.
-  const bloque = document.querySelector('[data-video]');
+  // Vídeos: cada miniatura es local y YouTube (youtube-nocookie) solo se carga cuando la persona lo autoriza en el diálogo,
+  // que es uno solo para toda la página. Hay un único reproductor activo: al activar otro vídeo se retira el anterior.
+  // No se guarda ninguna preferencia: la autorización vale para ese vídeo y esta visita.
+  const bloques = $$('[data-video]');
   const dialogo = document.querySelector('[data-video-dialogo]');
-  if (bloque && dialogo && typeof dialogo.showModal === 'function') {
-    const id = bloque.getAttribute(L === 'en' ? 'data-video-en' : 'data-video-es') || '';
-    const play = bloque.querySelector('[data-video-play]');
-    const pantalla = bloque.querySelector('.video__pantalla');
-    const quitar = bloque.querySelector('[data-video-quitar]');
-    const estado = bloque.querySelector('[data-video-estado]');
-    const enlace = bloque.querySelector('[data-video-enlace]');
-    const descargar = () => { const f = pantalla.querySelector('iframe'); if (f) f.remove(); quitar.hidden = true; pantalla.classList.remove('video__pantalla--activa'); };
-    if (/^[\w-]{11}$/.test(id)) {
+  if (bloques.length && dialogo && typeof dialogo.showModal === 'function') {
+    let pendiente = null;
+    const parte = (b, sel) => b.querySelector(sel);
+    const descargar = (b) => {
+      const f = parte(b, '.video__pantalla iframe'); if (f) f.remove();
+      parte(b, '[data-video-quitar]').hidden = true;
+      parte(b, '.video__pantalla').classList.remove('video__pantalla--activa');
+    };
+    const todos = () => bloques.forEach(descargar);
+    const idDe = b => b.getAttribute(L === 'en' ? 'data-video-en' : 'data-video-es') || '';
+    const tituloDe = b => b.getAttribute(L === 'en' ? 'data-video-titulo-en' : 'data-video-titulo') || ((b.querySelector('#video-t') || {}).textContent || '');
+    bloques.forEach(b => {
+      const id = idDe(b);
+      if (!/^[\w-]{11}$/.test(id)) return;
+      const play = parte(b, '[data-video-play]'), quitar = parte(b, '[data-video-quitar]'), estado = parte(b, '[data-video-estado]'), enlace = parte(b, '[data-video-enlace]');
       if (enlace) enlace.href = 'https://www.youtube.com/watch?v=' + id;
       play.hidden = false;
-      play.addEventListener('click', () => dialogo.showModal());
-      dialogo.querySelector('[data-video-rechazar]').addEventListener('click', () => dialogo.close());
-      dialogo.querySelector('[data-video-aceptar]').addEventListener('click', () => {
-        dialogo.close();
-        descargar();
-        const f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + id + '?autoplay=1&playsinline=1&rel=0';
-        f.title = bloque.querySelector('#video-t').textContent;
-        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-        f.allowFullscreen = true;
-        f.referrerPolicy = 'strict-origin-when-cross-origin';
-        pantalla.append(f);
-        pantalla.classList.add('video__pantalla--activa');
-        quitar.hidden = false;
-        estado.textContent = T('video.activado');
-        f.focus({ preventScroll: true });
-      });
-      quitar.addEventListener('click', () => { descargar(); estado.textContent = T('video.desactivado'); play.focus({ preventScroll: true }); });
-      // No restaurar un reproductor activo desde la caché de atrás/adelante.
-      window.addEventListener('pagehide', () => { descargar(); if (dialogo.open) dialogo.close(); estado.textContent = ''; });
-    }
+      play.addEventListener('click', () => { pendiente = b; dialogo.showModal(); });
+      quitar.addEventListener('click', () => { descargar(b); estado.textContent = T('video.desactivado'); play.focus({ preventScroll: true }); });
+    });
+    dialogo.querySelector('[data-video-rechazar]').addEventListener('click', () => { pendiente = null; dialogo.close(); });
+    dialogo.querySelector('[data-video-aceptar]').addEventListener('click', () => {
+      dialogo.close();
+      const b = pendiente; pendiente = null;
+      if (!b) return;
+      todos();
+      const f = document.createElement('iframe');
+      f.src = 'https://www.youtube-nocookie.com/embed/' + idDe(b) + '?autoplay=1&playsinline=1&rel=0';
+      f.title = tituloDe(b);
+      f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+      f.allowFullscreen = true;
+      f.referrerPolicy = 'strict-origin-when-cross-origin';
+      parte(b, '.video__pantalla').append(f);
+      parte(b, '.video__pantalla').classList.add('video__pantalla--activa');
+      parte(b, '[data-video-quitar]').hidden = false;
+      parte(b, '[data-video-estado]').textContent = T('video.activado');
+      f.focus({ preventScroll: true });
+    });
+    // No restaurar un reproductor activo desde la caché de atrás/adelante.
+    window.addEventListener('pagehide', () => { todos(); if (dialogo.open) dialogo.close(); bloques.forEach(b => { parte(b, '[data-video-estado]').textContent = ''; }); });
   }
 })();

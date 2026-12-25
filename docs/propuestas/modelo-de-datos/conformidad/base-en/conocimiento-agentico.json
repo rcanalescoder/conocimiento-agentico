@@ -1,0 +1,49 @@
+{
+  "idioma": "en",
+  "modelo": "2.10.1",
+  "ultimos": {
+    "FR": 1,
+    "NFR": 0,
+    "SEC": 0,
+    "INT": 1,
+    "ADR": 1,
+    "C": {
+      "FR-001": 2
+    },
+    "REV": 1,
+    "OBS": 2
+  },
+  "catalogo": "https://hardment.com/conocimiento-agentico/catalogo.json",
+  "version": "1.0.20",
+  "huellaCatalogo": "sha256:ea7b9f8894cb4b5842a2403d1818211fe8dce872b55a8bea0c68650a0734b24b",
+  "piezas": [
+    {
+      "id": "P-142",
+      "version": "1.6",
+      "huella": "sha256:d42327a37e6f2208f72f64c8988f72a2c992471257b904c72e6217215da7a178",
+      "ruta": null,
+      "adaptada": false
+    },
+    {
+      "id": "S-comprobar-dependencias",
+      "version": "1.0",
+      "huella": "sha256:8796880a34dda6ba116280eb0deddd6bc92feb2da4904b66ba97414d5db4b333",
+      "ruta": ".claude/skills/check-dependencies/SKILL.md",
+      "adaptada": false
+    },
+    {
+      "id": "S-detectar-vulnerabilidades",
+      "version": "1.0",
+      "huella": "sha256:fa59190536c25a53471b22770e547f7af92f0c4814f9fee650b687a7a0ca46de",
+      "ruta": ".claude/skills/detect-vulnerabilities/SKILL.md",
+      "adaptada": false
+    },
+    {
+      "id": "S-documentar",
+      "version": "1.0",
+      "huella": "sha256:a5460ee47d2dd570470dac7a2432400eff954379b80085c13a75fcc7df8b1a83",
+      "ruta": ".claude/skills/document/SKILL.md",
+      "adaptada": false
+    }
+  ]
+}

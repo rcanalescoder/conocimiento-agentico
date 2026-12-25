@@ -3,7 +3,7 @@ name: sensitive-data
 description: Mark in the model and in the glossary which data is sensitive and check that whatever is generated or written (code, logs, traces, test data and what is left written for the agent) respects that mark. Use when a change adds or touches personal data, secrets or data the organisation regards as restricted, and after each regeneration.
 ---
 
-Version: 1.0
+Version: 1.1
 
 Do not use when: the change does not add, read, store or display any personal data, any secret or any data already marked as sensitive; say so in one line and stop.
 

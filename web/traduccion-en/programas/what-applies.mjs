@@ -11,7 +11,7 @@ import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 // Where each thing is.
 const AGREEMENTS = ['specs', 'adr', 'contracts'];
 // The list of approved tests, with the requirement each one watches over.
-const APPROVED = 'tests/teeth.yaml';
+const APPROVED = 'tests/protected-tests.yaml';
 // Nothing is reported about these: they are not code.
 const NOT_CODE = /^(specs|cases|adr|contracts|changes|intentions|docs|throwaway|\.claude|\.codex|\.git)\//i;
 const MAXIMUM = 12;
@@ -101,7 +101,7 @@ function section(text, heading) {
 // What matters in a decision is what was decided and what watches over it, which are rarely at the top of the file.
 function ofDecision(text) {
   const decision = section(text, /^(la )?decisi[oó]n\b|^(the )?decision\b/i);
-  const watched = section(text, /^c[oó]mo se (comprueba|vigila)|^comprobaci[oó]n|^how it is checked/i);
+  const watched = section(text, /^c[oó]mo se (comprueba|vigila)|^comprobaci[oó]n|^how it is checked|^verification\b/i);
   if (!decision && !watched) return summary(text);
   return [decision, watched ? `How it is checked: ${watched}` : 'It has no "How it is checked" section.'].filter(Boolean).join(' ');
 }
@@ -121,7 +121,7 @@ function contextOf(file, root) {
   // Those that name it only by its name are shown with that warning: there may be another file with the same name.
   const byName = new Set(documents.filter((d) => !found.has(d) && namesWithoutFolder(d.text, file)));
   for (const d of byName) found.add(d);
-  // The decisions each requirement found refers to: decided_by: ADR-003 → adr/003-….md
+  // The decisions each requirement found refers to: is-governed-by: ADR-003 → adr/003-….md
   for (const d of [...found]) for (const [, n] of d.text.matchAll(/\bADR-(\d+)\b/g))
     for (const a of documents) if (a.f.startsWith('adr/') && new RegExp(`^(adr-)?0*${Number(n)}\\b`, 'i').test(basename(a.f))) found.add(a);
 

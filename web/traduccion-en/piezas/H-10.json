@@ -1,0 +1,6 @@
+{
+  "id": "H-10",
+  "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/value-gate.mjs\"",
+  "programa": "value-gate.mjs",
+  "ordenCodex": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/value-gate.mjs\""
+}

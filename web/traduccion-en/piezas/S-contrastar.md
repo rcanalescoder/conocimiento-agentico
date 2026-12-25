@@ -3,7 +3,7 @@ name: cross-check
 description: Compare a change's artefacts with what has been implemented and say what is missing or what is extra, without modifying anything. Use when the tasks are marked as done and before asking for the review.
 ---
 
-Version: 1.1
+Version: 1.2
 
 Do not use when: there are still open tasks in tasks.md, or what is wanted is to fix a gap that is already known.
 

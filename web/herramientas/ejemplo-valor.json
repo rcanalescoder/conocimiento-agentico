@@ -1,0 +1,23 @@
+{
+ "_nota": "Medida del ejemplo «gastos de casa» de la página Ejemplos. Valores conseguidos por Claude y Codex en tres momentos: petición ingenua, con el catálogo, al insistir. Un valor cuenta si dos revisiones independientes lo dan por conseguido.",
+ "edicion": "1.0.29",
+ "total": 118,
+ "agentes": { "claude": [2, 47, 68], "codex": [5, 31, 60] },
+ "plantas": [
+  { "es": "Lo pedido y sus casos", "en": "What was asked for and its cases", "total": 20, "claude": [0, 11, 14], "codex": [1, 8, 13] },
+  { "es": "Vocabulario", "en": "Vocabulary", "total": 13, "claude": [0, 6, 8], "codex": [0, 3, 7] },
+  { "es": "Decisiones", "en": "Decisions", "total": 7, "claude": [0, 5, 3], "codex": [0, 5, 4] },
+  { "es": "Pruebas", "en": "Tests", "total": 19, "claude": [1, 4, 8], "codex": [0, 4, 8] },
+  { "es": "Datos", "en": "Data", "total": 8, "claude": [0, 5, 7], "codex": [0, 0, 8] },
+  { "es": "Seguridad y privacidad", "en": "Security and privacy", "total": 12, "claude": [0, 5, 8], "codex": [1, 4, 5] },
+  { "es": "Puesta en marcha", "en": "Going live", "total": 15, "claude": [0, 4, 7], "codex": [2, 1, 6] },
+  { "es": "Orden y mantenimiento", "en": "Order and maintenance", "total": 24, "claude": [1, 7, 13], "codex": [1, 6, 9] }
+ ],
+ "faltan": [
+  { "es": "Falta una respuesta o un permiso de quien encargó la aplicación", "en": "An answer or permission is needed from whoever commissioned the app", "claude": 24, "codex": 24 },
+  { "es": "Había que haberlo hecho desde el principio", "en": "It had to be done from the start", "claude": 9, "codex": 9 },
+  { "es": "Hace falta algo que no está en la carpeta, como un servidor", "en": "It needs something outside the folder, such as a server", "claude": 8, "codex": 9 },
+  { "es": "El trabajo quedó sin acabar o las dos revisiones no coincidieron", "en": "The work was left unfinished or the two reviews disagreed", "claude": 7, "codex": 14 },
+  { "es": "No corresponde a esta aplicación o no se ve en su carpeta", "en": "It does not apply to this app or cannot be seen in its folder", "claude": 2, "codex": 2 }
+ ]
+}

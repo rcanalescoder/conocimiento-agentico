@@ -17,8 +17,8 @@
   ],
   "capacidadesPropuestas": [],
   "aplicabilidad": {
-    "es": "En un proyecto con el modelo común, usa `propuesta.md` en lugar de `proposal.md`; los hooks del catálogo buscan esos nombres.",
-    "en": "In a project using the common model, keep the proposal in `proposal.md`; the catalogue hooks look for that name."
+    "es": "En el modelo común, cita desde `changes/<cambio>/proposal.md` la propuesta de la que dependa el cambio o el ADR correspondiente (`adr/ADR-NNN.md`).",
+    "en": "With the common model, cite the proposal the change depends on or the relevant ADR (`adr/ADR-NNN.md`) from `changes/<change>/proposal.md`."
   },
   "relaciones": [],
   "procedencia": {

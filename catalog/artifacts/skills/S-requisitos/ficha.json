@@ -11,12 +11,12 @@
   "descripcion": {
     "es": "Redactar los requisitos de una funcionalidad con identificador, plantilla EARS y los términos del glosario, sin elegir tecnología. Usar después de aclarar y antes de cualquier diseño."
   },
-  "version": "1.1",
-  "huella": "sha256:40fd560235d36287d024d6fac82b260e698d724a80c659e17aca6bfd7f431e51",
+  "version": "1.2",
+  "huella": "sha256:5c913d7be00e339390c2303f6f95defde6639011e9cecd150e02e79ba0eec5db",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:9b573e3709a1bd13ef286ea51c651349aec27c90e48b9a86b2305dd335b9d397"
+    "version": "1.1",
+    "huella": "sha256:40fd560235d36287d024d6fac82b260e698d724a80c659e17aca6bfd7f431e51"
   },
   "capacidades": [
     "CAP-0302"

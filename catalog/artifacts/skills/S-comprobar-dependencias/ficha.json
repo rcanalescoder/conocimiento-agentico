@@ -11,10 +11,13 @@
   "descripcion": {
     "es": "Revisar qué versión tiene el proyecto de cada biblioteca, si sigue teniendo soporte y qué actualizaciones compatibles hay, separando las de seguridad de las que rompen algo, y enseñar qué cambiaría antes de actualizar nada. Usar antes de una entrega, cuando se quiera añadir o actualizar una dependencia y de vez en cuando aunque no haya cambios."
   },
-  "version": "1.0",
-  "huella": "sha256:8796880a34dda6ba116280eb0deddd6bc92feb2da4904b66ba97414d5db4b333",
+  "version": "1.1",
+  "huella": "sha256:a00acb1918824e814f8db8130aaf800fabf38b6d47430c53cc7a88750b8715c0",
   "archivo": "SKILL.md",
-  "versionAnterior": null,
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:8796880a34dda6ba116280eb0deddd6bc92feb2da4904b66ba97414d5db4b333"
+  },
   "capacidades": [],
   "capacidadesPropuestas": [
     "CAP-0102"
@@ -23,8 +26,8 @@
     "es": "Revisa la versión y el soporte de cada biblioteca y enseña qué actualizaciones hay antes de cambiar nada."
   },
   "aplicabilidad": {
-    "es": "La petición de arranque (P-000) pide al agente que cree esta skill; aquí va ya escrita, a partir de esa definición y de la petición P-044. El paso 1 hay que ajustarlo al gestor de paquetes del proyecto.",
-    "en": "The starter prompt (P-000) asks the agent to create this skill; here it is already written, based on that definition and on prompt P-044. Step 1 has to be adjusted to the project's package manager."
+    "es": "El texto original del libro (P-000) pide al agente que cree esta skill. La versión del catálogo se basa en esa definición y en P-044. El paso 1 hay que ajustarlo al gestor de paquetes del proyecto.",
+    "en": "The original book prompt (P-000) asks the agent to create this skill. The catalogue version is based on that definition and P-044. Step 1 has to be adjusted to the project's package manager."
   },
   "relaciones": [
     {

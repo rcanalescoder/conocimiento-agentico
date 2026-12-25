@@ -1,1 +1,1 @@
-Guarda el plan como un fichero en la carpeta del cambio antes de la primera edición y no lo borres al terminar. Al cerrar, compara el diff con el plan y declara cualquier fichero tocado que el plan no mencionaba. Un cambio no declarado no se integra.
+Antes de la primera edición, guarda el plan en `changes/<cambio>/plan.md` o en la ruta habitual del proyecto y no lo borres al terminar. Al cerrar, compara el diff con el plan y declara en `closing.md` de ese cambio cada fichero que tocaste sin haberlo previsto. Un cambio no declarado no se integra.

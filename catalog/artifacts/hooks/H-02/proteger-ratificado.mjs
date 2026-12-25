@@ -1,31 +1,31 @@
 // .claude/hooks/proteger-ratificado.mjs
 // Antes de editar, pide permiso si el fichero está ratificado. Si no puede comprobarlo, bloquea.
 // Solo ve las herramientas de edición. Las órdenes de terminal las mira vigilar-terminal.mjs (H-08).
-// Lee de .claude/hooks/proyecto.json: protegido.carpetas, protegido.ficheros, aprobadas, especificaciones.
+// Lee de .claude/hooks/project.json: protected.folders, protected.files, approved, specifications.
 // .claude/ y .codex/ están siempre protegidas, la lista las nombre o no.
 // Funciona en Claude Code y en Codex. Donde la herramienta no puede preguntar desde un hook (Codex), bloquea y el cambio lo hace la persona a mano.
 import { existsSync, lstatSync, readFileSync, realpathSync, statSync } from 'node:fs';
 import { dirname, isAbsolute, join, parse, posix, relative, resolve, sep } from 'node:path';
 
-// Valores por defecto. No los cambies aquí: lo que tu proyecto tenga distinto va en .claude/hooks/proyecto.json. H-08 lee las mismas claves.
-const CARPETAS = ['cases/', 'tests/dientes/', '.claude/', '.codex/'];
-const FICHEROS = ['docs/constitucion.md', 'tests/dientes.yaml'];
-// Las pruebas ratificadas, una por línea: «- prueba: tests/comision.test.mjs» (clave «aprobadas»); también se lee la forma inglesa «- test:».
+// Valores por defecto. No los cambies aquí: lo que tu proyecto tenga distinto va en .claude/hooks/project.json. H-08 lee las mismas claves.
+const CARPETAS = ['cases/', 'tests/protected/', '.claude/', '.codex/'];
+const FICHEROS = ['docs/constitution.md', 'tests/protected-tests.yaml'];
+// Las pruebas ratificadas, una por línea: «- test: tests/comision.test.mjs» (clave «approved»).
 // Las que no están en la lista se pueden crear y cambiar sin permiso. Si el proyecto no tiene la lista, no se protege ninguna.
-const INVENTARIO = 'tests/dientes.yaml';
-// Una especificación está ratificada si lo dice en una línea como «Estado: ratificada» o «status: ratified», también en la cabecera de la ficha.
+const INVENTARIO = 'tests/protected-tests.yaml';
+// Una especificación está ratificada si lo dice en una línea como «status: ratified», también en la cabecera de la ficha.
 const ESPECIFICACIONES = 'specs/';
-const RATIFICADA = /^\W*(estado|status)\W+(ratificad[ao]|aprobad[ao]|ratified|approved)(?![\w-])/im;
+const RATIFICADA = /^\W*status\W+ratified(?![\w-])/im;
 // Si la ficha empieza con una cabecera (entre dos «---», con o sin BOM), el estado se lee solo en ella y solo en la columna 0: una clave sangrada (la de un bloque anidado) o una línea del cuerpo no cuentan. Sin cabecera, vale una línea del texto.
 const estaRatificada = (texto) => {
   texto = texto.replace(/^\uFEFF/, '');
   const cabecera = /^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(texto);
   if (!cabecera) return RATIFICADA.test(texto);
-  const campo = /^(estado|status)[ \t]*:.*$/im.exec(cabecera[1]);
+  const campo = /^status[ \t]*:.*$/im.exec(cabecera[1]);
   return Boolean(campo) && RATIFICADA.test(campo[0]);
 };
 
-// Lee proyecto.json de .claude/hooks/ (o de .codex/hooks/). Devuelve los valores (los de por defecto donde falte la clave) y los fallos que haya encontrado.
+// Lee project.json de .claude/hooks/ (o de .codex/hooks/). Devuelve los valores (los de por defecto donde falte la clave) y los fallos que haya encontrado.
 const esRuta = (v) => typeof v === 'string' && v.trim() !== '' && !/^([\\/]|[a-z]:)/i.test(v) && !/^[.\\/]*$/.test(v) && !v.split(/[\\/]/).includes('..');
 const TIPOS = {
   rutas: [(v) => Array.isArray(v) && v.every(esRuta), 'una lista de rutas relativas, sin «..»'],
@@ -36,12 +36,12 @@ function leerConfiguracion(raiz, esperado) {
   const fallos = [];
   let datos = {};
   // El fichero va en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/. Si están los dos, no se sabe cuál manda.
-  const rutaClaude = join(raiz, '.claude', 'hooks', 'proyecto.json');
-  const rutaCodex = join(raiz, '.codex', 'hooks', 'proyecto.json');
+  const rutaClaude = join(raiz, '.claude', 'hooks', 'project.json');
+  const rutaCodex = join(raiz, '.codex', 'hooks', 'project.json');
   const ambos = existsSync(rutaClaude) && existsSync(rutaCodex);
   const ruta = existsSync(rutaClaude) ? rutaClaude : rutaCodex;
-  const nombre = ruta === rutaCodex ? '.codex/hooks/proyecto.json' : '.claude/hooks/proyecto.json';
-  if (ambos) fallos.push('Existen .claude/hooks/proyecto.json y .codex/hooks/proyecto.json a la vez: deja solo uno.');
+  const nombre = ruta === rutaCodex ? '.codex/hooks/project.json' : '.claude/hooks/project.json';
+  if (ambos) fallos.push('Existen .claude/hooks/project.json y .codex/hooks/project.json a la vez: deja solo uno.');
   else if (existsSync(ruta)) {
     try {
       datos = JSON.parse(readFileSync(ruta, 'utf8'));
@@ -148,7 +148,7 @@ function pruebasRatificadas(raiz, inventarioConfigurado) {
   if (!existsSync(ruta)) return [];
   const texto = readFileSync(ruta, 'utf8');
   // Cada entrada empieza en una línea «- » y se valida por separado. Una entrada ambigua bloquea: mejor no editar que dar por buena una lista que no se entiende.
-  const claves = { requisito: 'requisito', requirement: 'requisito', caso: 'caso', case: 'caso', prueba: 'prueba', test: 'prueba' };
+  const claves = { requirement: 'requisito', case: 'caso', test: 'prueba' };
   const lee = (crudo) => {
     let v = crudo.trim();
     const comilla = /^["']/.exec(v);
@@ -195,7 +195,7 @@ function pruebasRatificadas(raiz, inventarioConfigurado) {
       if (nombre in campos) bloquear(`${inventario} repite una clave dentro de una entrada.`);
       campos[nombre] = valor;
     }
-    if (!campos.prueba) bloquear(`${inventario} tiene alguna entrada sin su línea «prueba:» (ni «test:»), o con más de una.`);
+    if (!campos.prueba) bloquear(`${inventario} tiene alguna entrada sin su línea «test:», o con más de una.`);
     if (campos.caso && !campos.requisito) bloquear(`${inventario} tiene un caso sin su requisito.`);
     // Una misma prueba puede cubrir varios casos: lo que no puede repetirse es la pareja requisito y caso.
     if (campos.requisito && campos.caso) {
@@ -240,11 +240,11 @@ try {
     let nombrado = false;
     for (const raiz of raices) {
       const fichero = relative(raiz, fisica).split(sep).join('/');
-      const { valores, fallos } = leerConfiguracion(raiz, { 'protegido.carpetas': ['rutas', CARPETAS], 'protegido.ficheros': ['rutas', FICHEROS], aprobadas: ['ruta', INVENTARIO], especificaciones: ['ruta', ESPECIFICACIONES] });
+      const { valores, fallos } = leerConfiguracion(raiz, { 'protected.folders': ['rutas', CARPETAS], 'protected.files': ['rutas', FICHEROS], approved: ['ruta', INVENTARIO], specifications: ['ruta', ESPECIFICACIONES] });
       // .claude/ y .codex/ se protegen siempre: así el agente no puede cambiar esta configuración ni estos programas sin que lo apruebes.
       const limpia = (r) => posix.normalize(r.replace(/\\/g, '/'));
-      const carpetas = [...new Set([...valores['protegido.carpetas'], '.claude/', '.codex/'].map((c) => limpia(c).replace(/\/*$/, '/')))];
-      const especificaciones = limpia(valores.especificaciones).replace(/\/*$/, '/');
+      const carpetas = [...new Set([...valores['protected.folders'], '.claude/', '.codex/'].map((c) => limpia(c).replace(/\/*$/, '/')))];
+      const especificaciones = limpia(valores.specifications).replace(/\/*$/, '/');
       // En Mac y en Windows, «Cases/» y «cases/» son la misma carpeta.
       const igual = (a, b) => a.toLowerCase() === b.toLowerCase();
       const dentro = (carpeta) => dentroDe(fichero, carpeta);
@@ -252,8 +252,8 @@ try {
       if (fallos.length && !dentro('.claude/') && !dentro('.codex/')) bloquear(fallos.join(' ') + ' Arréglalo a mano y vuelve a intentarlo.');
       // La lista solo se lee si hace falta: un inventario roto se tiene que poder arreglar.
       const protegido = carpetas.some(dentro)
-        || valores['protegido.ficheros'].some((f) => igual(limpia(f), fichero))
-        || pruebasRatificadas(raiz, valores.aprobadas).some((p) => igual(p, fichero))
+        || valores['protected.files'].some((f) => igual(limpia(f), fichero))
+        || pruebasRatificadas(raiz, valores.approved).some((p) => igual(p, fichero))
         || (dentro(especificaciones) && existsSync(join(raiz, fichero)) && estaRatificada(readFileSync(join(raiz, fichero), 'utf8')));
       if (protegido && !nombrado) { protegidos.push(relative(raices[0], fisica).split(sep).join('/')); nombrado = true; }
     }

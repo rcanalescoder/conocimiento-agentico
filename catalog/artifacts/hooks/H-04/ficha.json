@@ -8,15 +8,15 @@
     "en": "Warn about pending work"
   },
   "descripcion": {
-    "es": "Cuando el agente da por terminada su respuesta, te avisa si quedan tareas sin marcar. No le impide parar. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex.",
+    "es": "Cuando el agente da por terminada su respuesta, te avisa si quedan tareas sin marcar. No le impide parar. Lo que el proyecto tenga distinto se escribe en project.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex.",
     "en": "When the agent considers its answer finished, tells you if any tasks are still unticked. It does not stop it from finishing. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex."
   },
-  "version": "2.3",
-  "huella": "sha256:f034884e53c5a01313b41116ff703ff1f8bbfdcdbe62cfa65f4fc2a42dee408d",
+  "version": "2.4",
+  "huella": "sha256:9e9887869a28c0afd881cb6dd8f7f06ea3f54c0db75b9819caf29d7d05a96513",
   "archivo": "configuracion.json",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:c718fe2819446c544b8729c77f7a1ae0871f3c167f519b25963b09ba8bc06211"
+    "version": "2.3",
+    "huella": "sha256:f034884e53c5a01313b41116ff703ff1f8bbfdcdbe62cfa65f4fc2a42dee408d"
   },
   "hook": {
     "evento": "Stop",
@@ -31,7 +31,7 @@
     },
     "programa": {
       "fichero": "pendientes.mjs",
-      "huella": "sha256:f192c95affabf33d286b21671d6bdbe4c9e0292b92f0c0ade55f6a41409b5678"
+      "huella": "sha256:3bce1a72e1f94cf8e88bbaf2a770999ed4927c73328968104ef49d1d340458c0"
     }
   },
   "incompleto": false,

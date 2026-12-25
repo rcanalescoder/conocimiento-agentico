@@ -1,0 +1,2 @@
+#!/bin/sh
+# Will check that the project follows docs/model/model.json, with the behaviour of docs/model/checker.md.

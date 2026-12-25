@@ -9,17 +9,17 @@ import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { basename, dirname, isAbsolute, join, posix, relative, resolve, sep } from 'node:path';
 
 // Default values. Do not change them here: whatever differs in your project goes in .claude/hooks/project.json. H-02 reads the same keys.
-const FOLDERS = ['cases/', 'tests/teeth/', '.claude/', '.codex/'];
-const FILES = ['docs/constitution.md', 'tests/teeth.yaml'];
-const INVENTORY = 'tests/teeth.yaml';
+const FOLDERS = ['cases/', 'tests/protected/', '.claude/', '.codex/'];
+const FILES = ['docs/constitution.md', 'tests/protected-tests.yaml'];
+const INVENTORY = 'tests/protected-tests.yaml';
 const SPECIFICATIONS = 'specs/';
-const RATIFIED = /^\W*(estado|status)\W+(ratificad[ao]|aprobad[ao]|ratified|approved)(?![\w-])/im;
+const RATIFIED = /^\W*status\W+ratified(?![\w-])/im;
 // If the entry starts with a header (between two "---", with or without a BOM), the status is read only there and only in column 0: an indented key (that of a nested block) or a line of the body does not count. Without a header, a line of the text is enough.
 const isRatified = (text) => {
   text = text.replace(/^\uFEFF/, '');
   const header = /^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(text);
   if (!header) return RATIFIED.test(text);
-  const field = /^(estado|status)[ \t]*:.*$/im.exec(header[1]);
+  const field = /^status[ \t]*:.*$/im.exec(header[1]);
   return Boolean(field) && RATIFIED.test(field[0]);
 };
 

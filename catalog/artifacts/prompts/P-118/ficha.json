@@ -20,8 +20,8 @@
   ],
   "capacidadesPropuestas": [],
   "aplicabilidad": {
-    "es": "Sin restricciones conocidas",
-    "en": "No known restrictions"
+    "es": "`openspec validate --strict` comprueba la estructura de OpenSpec. Si el proyecto usa también el modelo común, la orden de la raíz que comprueba sus documentos es `check-model`.",
+    "en": "`openspec validate --strict` checks the OpenSpec structure. If the project also uses the common model, `check-model` at the project root checks its documents."
   },
   "relaciones": [],
   "procedencia": {

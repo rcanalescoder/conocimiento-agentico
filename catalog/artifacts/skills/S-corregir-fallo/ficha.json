@@ -11,12 +11,12 @@
   "descripcion": {
     "es": "Corregir un fallo dejando escrito qué hace hoy el programa, qué debería hacer y qué no debe cambiar, con una prueba que lo reproduzca. Usar cuando se informe de un comportamiento que contradice un requisito."
   },
-  "version": "1.1",
-  "huella": "sha256:15314f3cc519d41cf8b008cb906633085ce4a6a8324ba20c299e2fd002558d33",
+  "version": "1.2",
+  "huella": "sha256:d96b99953441092253ebb026eeb7667fd8a8b1fdf8f51499940caa38f7485336",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:b88715f70c6bd00ac70e20411b3fe3efa8b48844bff242976e3ba25ecf72852a"
+    "version": "1.1",
+    "huella": "sha256:15314f3cc519d41cf8b008cb906633085ce4a6a8324ba20c299e2fd002558d33"
   },
   "capacidades": [
     "CAP-0013"

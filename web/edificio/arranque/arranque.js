@@ -43,8 +43,23 @@
     });
   }
   const p = (t, cls) => h('p', { class: cls }, linea(t));
+  // El texto de una parte, seguido, con lo que ya pedía el libro (verde) y lo añadido (negro). Un salto de línea tras cada
+  // frase para leerlo mejor; los saltos son solo de presentación y no entran en lo que se copia.
+  function textoMarcado(x) {
+    const tiradas = []; let pos = 0;
+    for (const [de, n] of x.marcas) { tiradas.push([de, x.texto.slice(pos, pos + n)]); pos += n; }
+    const cortes = new Set([...x.texto.matchAll(/[.?!]\s+(?=[A-ZÁÉÍÓÚÑ¿«(])/g)].map(m => m.index + m[0].length));
+    const lineas = [[]]; pos = 0;
+    for (const [de, t] of tiradas) {
+      let ini = 0;
+      for (let i = 0; i < t.length; i++) if (cortes.has(pos + i + 1)) { lineas.at(-1).push([de, t.slice(ini, i + 1)]); lineas.push([]); ini = i + 1; }
+      if (ini < t.length) lineas.at(-1).push([de, t.slice(ini)]);
+      pos += t.length;
+    }
+    return h('p', { class: 'texto-peticion' }, lineas.filter(l => l.length).map(l => h('span', { class: 'linea' }, l.map(([de, t]) => h('span', { class: de ? 'es-anadido' : 'es-libro' }, t)))));
+  }
+  const leyendaColores = () => h('p', { class: 'clave-colores' }, h('span', { class: 'es-libro' }, T.leyendaLibro), h('span', { class: 'es-anadido' }, T.leyendaAnadido));
   const textoBloque = b => b.partes.map(x => x.texto).join(' ');
-  const PETICION = BLOQUES.map(textoBloque).join('\n\n');
 
   // ---------- copiar ----------
   const avisoNodo = document.querySelector('[data-aviso]');
@@ -62,7 +77,7 @@
       ta.remove();
     }
   }
-  const botonCopiarTodo = (cls) => h('button', { type: 'button', class: 'boton-copiar ' + (cls || ''), onclick: () => copia(PETICION, T.copiado) }, T.copiarTodo);
+  const botonCopiarBreve = (cls) => h('button', { type: 'button', class: 'boton-copiar ' + (cls || ''), onclick: () => copia(A.breve.texto, T.copiado) }, T.copiarBreve);
 
   // ---------- textos fijos de la cabecera ----------
   document.documentElement.lang = L; document.title = T.pagina;
@@ -74,9 +89,9 @@
       ['es', 'en'].map(x => h('a', { href: '?lang=' + x + location.hash, lang: x, 'aria-current': x === L ? 'true' : null }, x.toUpperCase()))));
   const meta = document.querySelector('[data-meta]');
   if (meta) meta.append(
-    h('span', { class: 'sello sello--version' }, D.pieza + ' · ' + T.version + ' ', h('strong', null, D.version)),
+    h('span', { class: 'sello sello--version' }, A.breve.pieza + ' · ' + T.version + ' ', h('strong', null, A.breve.version)),
     h('span', { class: 'sello sello--estado' }, T.estado),
-    h('span', { class: 'sello' }, T.modeloSello + ' ', h('strong', null, D.modelo)),
+    h('a', { class: 'sello', href: '/conocimiento-agentico/modelo-3-en-obras.html' }, T.modeloSello + ' ', h('strong', null, D.modelo + ' · ' + T.enObras)),
     h('span', { class: 'sello' }, T.catalogo + ' ', h('strong', null, D.catalogo))
   );
 
@@ -103,7 +118,6 @@
   const rutaChip = c => {
     const clase = 'chip chip--ruta' + (c.ruta.endsWith('/') ? ' chip--carpeta' : ' chip--fichero');
     // lo que el modelo todavía no recoge no está en el árbol: se nombra, sin enlace
-    if (c.pendiente) return h('span', { class: clase + ' chip--pendiente', title: T.origen.pendiente }, h('code', null, c.ruta));
     // un patrón lleva a su ejemplo: un fichero del proyecto de ejemplo y, si no lo hay, la primera nota o carpeta de esa entidad
     const destino = c.patron ? (A.arbol.find(n => n.entidad === c.entidad && n.clase === 'trabajo' && !n.carpeta) || A.arbol.find(n => n.entidad === c.entidad) || {}).ruta : c.ruta;
     return h('a', { class: clase + (c.origen === 'modelo' ? ' chip--modelo' : ''), title: T.origen[c.origen], href: destino ? '#nodo-' + destino : '#proyecto', 'data-herr': herrDe(c), 'data-solo': c.soloCodex ? 'codex' : null, onclick: ev => { if (destino) { ev.preventDefault(); irANodo(destino); } } },
@@ -153,7 +167,7 @@
         ...x.piezas.flatMap(id => [piezaNodo(id, 'amplia'), repartoDe(x, id, 'amplia')]), ...x.alternativas.flatMap(id => [piezaNodo(id, 'alternativa'), repartoDe(x, id, 'alternativa')])].filter(Boolean);
       const fila = h('div', { class: 'rc__fila' },
         col('frase', T.columnas.frase, nodo(fk, 'rc__nodo--frase', [h('span', { class: 'rc__n' }, String(x.frase)), x.trozo ? '… ' + x.texto + ' …' : x.texto], null, x.trozo ? T.trozo : null)), flecha(),
-        col('fichero', T.columnas.fichero, x.crea.length ? x.crea.map(c => nodo('r:' + c.ruta, 'rc__nodo--ruta' + (c.entidad === 'decision' ? ' rc__nodo--adr' : '') + (c.origen === 'modelo' ? ' rc__nodo--modelo' : c.pendiente ? ' rc__nodo--pendiente' : ''),
+        col('fichero', T.columnas.fichero, x.crea.length ? x.crea.map(c => nodo('r:' + c.ruta, 'rc__nodo--ruta' + (c.entidad === 'decision' ? ' rc__nodo--adr' : '') + (c.origen === 'modelo' ? ' rc__nodo--modelo' : ''),
           [c.patron ? [h('span', { class: 'chip__entidad' }, c.nombre), ' ', h('code', null, c.ruta)] : h('code', null, c.ruta), c.origen !== 'peticion' ? h('span', { class: 'rc__origen' }, T.origen[c.origen]) : null], herrDe(c), null, c.soloCodex ? 'codex' : null)) : vacio(x.com === 'instruccion' ? T.porInstruccion : T.sinFichero)), flecha(),
         col('comprobacion', T.columnas.comprobacion, nodo('k:' + x.com, 'rc__nodo--com rc__nodo--' + COM[x.com].tipo, COM[x.com].nombre)),
         col('catalogo', T.columnas.catalogo, catalogo.length ? catalogo : vacio(x.ayudan ? T.sinCubre : T.sinCatalogo)));
@@ -193,16 +207,15 @@
           h('button', { type: 'button', class: 'boton-copiar boton-copiar--bloque', onclick: () => copia(textoBloque(b), T.bloqueCopiado.replace('{n}', dos(b.n))) }, T.copiarBloque))),
       h('div', { class: 'bp__cuerpo' },
         h('div', null, h('h5', { class: 'bp__peticion' }, T.vistaLimpia),
-          h('div', { class: 'bp__texto' }, b.partes.map(x => [x.titulo ? h('p', { class: 'bp__rotulo', 'aria-hidden': 'true' }, x.titulo) : null, h('p', { class: 'texto-peticion' }, x.texto)]))),
+          h('div', { class: 'bp__texto' }, b.partes.map(x => [x.titulo ? h('p', { class: 'bp__rotulo', 'aria-hidden': 'true' }, x.titulo) : null, textoMarcado(x)]))),
         h('div', { class: 'bp__explica' },
           h('h5', null, T.quePide), b.idea.map(t => p(t)),
           h('div', { class: 'ejemplo' }, h('h5', null, T.ejemplo), p(b.ejemplo)))),
       h('dl', { class: 'bp__rel' },
-        fila('rutas', T.enElProyecto, b.crea.length ? ['peticion', 'modelo', 'pendiente'].filter(o => deja(o).length).map(o =>
+        fila('rutas', T.enElProyecto, b.crea.length ? ['peticion', 'modelo'].filter(o => deja(o).length).map(o =>
           h('div', { class: 'bp__deja bp__deja--' + o }, h('span', { class: 'bp__origen' }, T.origen[o]), h('span', { class: 'mchips' }, deja(o).map(rutaChip)))) : h('span', { class: 'pie' }, T.ningunFichero)),
         fila('pruebas', T.comprobacion, h('div', { class: 'comfichas' }, coms.map(comFicha))),
         fila('riesgo', T.siLoQuitas, p(b.siLoQuitas, 'bp__quitar'))),
-      b.alinear.length ? h('aside', { class: 'bp__nota bp__nota--alinear' }, h('h5', null, sustituir(T.alinear)), b.alinear.map(t => p(t))) : null,
       b.sinProteger.length ? h('aside', { class: 'bp__nota bp__nota--sin' }, h('h5', null, T.sinProteger), b.sinProteger.map(t => p(t))) : null,
       det,
       capsIds.length || piezasIds.length || alternativasIds.length || b.hilos.some(x => x.ayudan) ? h('details', { class: 'bp__catalogo' },
@@ -229,9 +242,17 @@
     setTimeout(() => { li.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'center' }); destella(li); }, 40);
   }
   function destella(nodo) { nodo.classList.remove('destello'); void nodo.offsetWidth; nodo.classList.add('destello'); }
+  function abreCapituloDe(el) { const d = el.closest && el.closest('details.capitulo'); if (d) d.open = true; }
+  function abreDesdeHash() {
+    const m = /^#(bloque|capitulo)-(.+)$/.exec(location.hash); if (!m) return;
+    const el = document.getElementById(m[1] + '-' + decodeURIComponent(m[2])); if (!el) return;
+    abreCapituloDe(el); if (el.matches('details.capitulo')) el.open = true; el.scrollIntoView();
+  }
+  addEventListener('hashchange', abreDesdeHash);
   function irABloque(n) {
     const t = tarjetas.get(n);
     if (!t) return;
+    abreCapituloDe(t);
     t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth', block: 'start' });
     destella(t);
   }
@@ -282,7 +303,7 @@
   const PINTA = {
     acciones() {
       return h('div', { class: 'acciones' },
-        h('div', { class: 'acciones__botones' }, botonCopiarTodo('boton-copiar--grande'), h('a', { class: 'boton-sec boton-sec--grande', href: '#bloques' }, T.entender)),
+        h('div', { class: 'acciones__botones' }, botonCopiarBreve('boton-copiar--grande'), h('a', { class: 'boton-sec boton-sec--grande', href: '#antes' }, T.entender)),
         selectorHerramienta());
     },
     peticion() {
@@ -290,37 +311,23 @@
         const cap = CAPITULO.get(c.id);
         return [h('p', { class: 'peticion-limpia__cap', 'aria-hidden': 'true' }, cap.titulo),
           c.bloques.map(n => { const b = PORN.get(n); return h('div', { class: 'peticion-limpia__par' }, h('a', { class: 'peticion-limpia__n', href: '#bloque-' + b.id, 'aria-label': T.bloque + ' ' + b.n, onclick: ev => { ev.preventDefault(); irABloque(n); } }, dos(n)),
-            h('div', { class: 'peticion-limpia__texto' }, b.partes.map(x => [x.titulo && b.partes.length > 1 ? h('p', { class: 'peticion-limpia__sub', 'aria-hidden': 'true' }, x.titulo) : null, h('p', { class: 'texto-peticion' }, x.texto)]))); })];
+            h('div', { class: 'peticion-limpia__texto' }, b.partes.map(x => [x.titulo && b.partes.length > 1 ? h('p', { class: 'peticion-limpia__sub', 'aria-hidden': 'true' }, x.titulo) : null, textoMarcado(x)]))); })];
       }));
-      const libro = h('div', { class: 'del-libro', hidden: true }, BLOQUES.map(b => {
-        const trozos = b.segs.map((s, i) => ({ de: s[0], texto: s[1], orden: i + 1 }));
-        const columna = (de, titulo, nada) => {
-          const xs = trozos.filter(x => x.de === de);
-          return h('div', { class: 'del-libro__col del-libro__col--' + (de ? 'anadido' : 'libro') }, h('h5', null, titulo),
-            xs.length ? xs.map(x => h('div', { class: 'trozo' }, trozos.length > 1 ? h('span', { class: 'trozo__n', title: T.ordenTrozo }, String(x.orden)) : null,
-              // un párrafo que entero es del libro o entero añadido se lee por apartados, como en la petición completa
-              trozos.length === 1 && b.partes.length > 1 ? h('div', null, b.partes.map(y => [h('p', { class: 'peticion-limpia__sub', 'aria-hidden': 'true' }, y.titulo), h('p', { class: de ? 'texto-anadido' : 'texto-peticion' }, y.texto)]))
-                : h('p', { class: de ? 'texto-anadido' : 'texto-peticion' }, x.texto))) : p(nada, 'pie'));
-        };
-        return h('section', { class: 'del-libro__bloque' + (trozos.length === 1 ? ' del-libro__bloque--uno' : '') }, h('h4', null, h('span', { class: 'bp__num' }, dos(b.n)), ' ', b.titulo),
-          h('div', { class: 'del-libro__cols' }, columna(0, T.delLibro, T.nadaLibro), columna(1, T.anadido, T.nadaAnadido)));
-      }));
-      const v1 = h('button', { type: 'button', class: 'conmutador', 'aria-pressed': 'true', onclick: () => vista(true) }, T.vistaLimpia);
-      const v2 = h('button', { type: 'button', class: 'conmutador', 'aria-pressed': 'false', onclick: () => vista(false) }, T.vistaLibro);
-      function vista(lim) { limpia.hidden = !lim; libro.hidden = lim; v1.setAttribute('aria-pressed', String(lim)); v2.setAttribute('aria-pressed', String(!lim)); }
       return h('div', { class: 'peticion-caja' },
-        h('div', { class: 'demo__barra peticion-caja__barra' }, h('div', { class: 'herramientas', role: 'group' }, v1, v2), botonCopiarTodo()),
-        limpia, libro, h('p', { class: 'peticion-caja__pie' }, botonCopiarTodo()));
+        leyendaColores(), h('details', { class: 'peticion-plegable' }, h('summary', null, T.leerMetodo), limpia));
     },
     bloques() {
       const lista = h('div', { class: 'capitulos' }, D.capitulos.map((c, i) => {
         const cap = CAPITULO.get(c.id);
-        return h('section', { class: 'capitulo', id: 'capitulo-' + c.id, 'aria-labelledby': 'capitulo-' + c.id + '-t' },
-          h('header', { class: 'capitulo__cab' }, h('p', { class: 'capitulo__num' }, T.capitulo + ' ' + dos(i + 1)), h('h3', { id: 'capitulo-' + c.id + '-t' }, cap.titulo),
-            h('p', { class: 'capitulo__entender' }, h('strong', null, T.queEntender + ': '), cap.entender)),
+        const det = h('details', { class: 'capitulo', id: 'capitulo-' + c.id, 'aria-labelledby': 'capitulo-' + c.id + '-t', open: i === 0 },
+          h('summary', { class: 'capitulo__cab' }, h('span', { class: 'capitulo__num' }, T.capitulo + ' ' + dos(i + 1) + ' · ' + c.bloques.length + ' ' + (L === 'es' ? 'bloques' : 'blocks')), h('h3', { id: 'capitulo-' + c.id + '-t' }, cap.titulo),
+            h('span', { class: 'capitulo__entender' }, h('strong', null, T.queEntender + ': '), cap.entender)),
           c.bloques.map(n => tarjeta(PORN.get(n))));
+        return det;
       }));
-      return h('div', { class: 'bloques-zona' }, lista);
+      const bt = (txt, abierto) => h('button', { type: 'button', class: 'boton-sec capitulos-barra__boton', onclick: () => lista.querySelectorAll('details.capitulo').forEach(d => { d.open = abierto; }) }, txt);
+      const barra = h('div', { class: 'capitulos-barra' }, bt(L === 'es' ? 'Desplegar los seis capítulos' : 'Expand all chapters', true), bt(L === 'es' ? 'Plegar todos' : 'Collapse all', false));
+      return h('div', { class: 'bloques-zona' }, leyendaColores(), barra, lista);
     },
     arbol,
     alTerminar() {
@@ -385,7 +392,18 @@
   function cerrarMenu() { menu.classList.remove('menu--abierto'); abrir.setAttribute('aria-expanded', 'false'); }
   abrir.addEventListener('click', () => { const si = !menu.classList.contains('menu--abierto'); menu.classList.toggle('menu--abierto', si); abrir.setAttribute('aria-expanded', String(si)); });
 
-  raiz.replaceChildren(menu, h('main', { class: 'secciones' }, secciones));
+  // Un único texto de inicio. El resto de la página explica el método.
+  const breve = h('section', { class: 'breve', id: 'breve', 'aria-labelledby': 'breve-titulo' },
+    h('h2', { id: 'breve-titulo' }, T.breveTitulo + ' · ' + A.breve.pieza),
+    h('p', null, T.breveTexto),
+    h('figure', { class: 'breve__recorrido' }, h('img', { src: '../recursos/recorrido-' + L + '.webp', alt: T.recorridoAlt, width: 2000, height: 1125, loading: 'lazy', decoding: 'async' }), h('figcaption', null, T.recorridoPie)),
+    p(T.revision),
+    h('p', null, h('a', { href: '/conocimiento-agentico/mapa-de-activos.html?lang=' + L + (L === 'es' ? '#en-un-proyecto' : '#in-a-project') }, T.mapa), ' · ',
+      h('a', { href: '/conocimiento-agentico/descargas.html?lang=' + L + '#mapa' }, T.paquete)),
+    h('div', { class: 'breve__caja' }, A.breve.texto),
+    h('div', { class: 'acciones__botones' }, botonCopiarBreve()));
+  raiz.replaceChildren(menu, h('main', { class: 'secciones' }, breve, secciones));
+  abreDesdeHash();
   const huecoAcciones = document.querySelector('[data-acciones]');
   if (huecoAcciones) huecoAcciones.replaceChildren(PINTA.acciones());
   eligeHerramienta(herramienta);

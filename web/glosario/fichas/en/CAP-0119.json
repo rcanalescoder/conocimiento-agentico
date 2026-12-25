@@ -29,8 +29,7 @@
   "recomendaciones": [
     {
       "titulo": "Prepare the delivery as soon as the change is merged",
-      "texto": "Use this skill to find out what is going to be released, with which package and how you would go back. It leaves the facts ready and waits for your decision. Telling the users and following up is for you to organise.",
-      "pieza": "S-entregar"
+      "texto": "Skill release 1.1 is a proposal, still waiting for review, and you can use it in the meantime. Use it to find out what is going to be released, with which package and how you would go back. It leaves the facts ready and waits for your decision. Telling the users and following up is for you to organise."
     },
     {
       "titulo": "Tell whoever asked for it",
@@ -49,5 +48,5 @@
   ],
   "fuentes": [],
   "libro": "Appendices A and C, pages 413 and 456 (Spanish edition).",
-  "huella": "7233bf8f96107b47"
+  "huella": "9ad8c1c0d56e91c6"
 }

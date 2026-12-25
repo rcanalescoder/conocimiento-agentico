@@ -13,11 +13,12 @@
 //
 // --raiz <carpeta> trabaja sobre otra copia del proyecto (para ensayar sin tocar este).
 // Sin dependencias. No publica nada: generar y publicar siguen siendo pasos aparte.
+import { VIGENTE } from '../build/modelo-vigente.mjs';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { generar, leerCapa, leerEdiciones, huellaDe, huellaDeElemento, canonico } from '../build/nucleo.mjs';
+import { generar, KIT_FUENTES, leerCapa, leerEdiciones, huellaDe, huellaDeElemento, canonico } from '../build/nucleo.mjs';
 
 const args = process.argv.slice(2);
 const orden = args[0];
@@ -86,6 +87,8 @@ function cargar(id) {
     if (e.ficha.estado !== 'propuesta') errores.push(`${e.id}: en una propuesta el estado tiene que ser «propuesta», y es «${e.ficha.estado}»`);
     if (e.que === 'pieza' && e.ficha.procedencia && 'aprobadoPor' in e.ficha.procedencia) errores.push(`${e.id}: una propuesta no lleva «aprobadoPor»; lo pone la aprobación`);
     if (e.que === 'pieza' && (!e.ficha.procedencia || e.ficha.procedencia.fuente !== 'equipo')) errores.push(`${e.id}: la procedencia tiene que ser «equipo»`);
+    // Lo que ya está en equipo/ sin «adaptaBase» solo da aviso; lo que se propone nuevo tiene que decirlo.
+    if (e.que === 'pieza' && e.ficha.adapta && !e.ficha.adaptaBase) errores.push(`${e.id}: adapta ${e.ficha.adapta} y no dice sobre qué versión; pon en «adaptaBase» la versión y la huella de la base`);
   }
   if (typeof propuesta.sesion !== 'string' || !propuesta.sesion.trim()) errores.push('«sesion» es obligatoria: la ruta o referencia del registro de la sesión de trabajo de la que sale la pieza (no vale null ni vacía)');
   if (!elementos.length) errores.push('la propuesta no trae ninguna pieza ni capacidad en su carpeta equipo/');
@@ -110,6 +113,13 @@ function ensayar(p, { por, version, fecha, simulado = false }) {
     if (fs.existsSync(path.join(RAIZ, 'admin', 'ediciones.json'))) {
       fs.mkdirSync(path.join(tmp, 'admin'));
       fs.copyFileSync(path.join(RAIZ, 'admin', 'ediciones.json'), path.join(tmp, 'admin', 'ediciones.json'));
+    }
+    // El índice lleva el kit (los zip de la web y las fuentes de sus versiones): sin ellos saldría otra huella del catálogo general.
+    for (const f of ['web/edificio/modelo/descargas/modelo-materiales.zip', 'web/edificio/visor/descargas/visor-extractor.zip', 'web/edificio/valor/descargas/mapa-valor.zip',
+      VIGENTE.modelo, 'visor/extractor/extraer.mjs', 'docs/propuestas/modelo-de-datos/modelo.json']) {
+      if (!fs.existsSync(path.join(RAIZ, f))) continue;
+      fs.mkdirSync(path.dirname(path.join(tmp, f)), { recursive: true });
+      fs.copyFileSync(path.join(RAIZ, f), path.join(tmp, f));
     }
     incorporar(p, tmp, { por, version, fecha, ensayo: true, simulado });
     return generar(tmp);
@@ -204,10 +214,25 @@ No se edita esta carpeta a mano. Lo propuesto vive en \`admin/propuestas/\`, que
   fs.writeFileSync(ruta, cabeza + (entradas || '(ninguna todavía)\n'));
 }
 
-function resumenDeRevision(p) {
+/**
+ * El catálogo del equipo con el que se compara la propuesta. Cuando la única causa de que no genere es que la pieza que la propuesta
+ * sustituye se hizo sobre una versión anterior de su base, se compara con la última edición sellada: esa propuesta es el arreglo.
+ */
+function equipoActual(p) {
   const actual = generar(RAIZ);
-  if (actual.errores.length) fallo('El proyecto no genera tal como está; arréglalo antes de revisar propuestas:\n  ' + actual.errores.join('\n  '));
-  const antes = actual.salidas.equipo.indice;
+  if (!actual.errores.length) return { indice: actual.salidas.equipo.indice, general: actual.salidas.general.indice.huella };
+  const suyas = p.propuesta.sustituye ? p.elementos.map((e) => `[adaptacion] pieza ${e.id}: se hizo sobre `) : [];
+  const selladas = Object.keys(leer(path.join(RAIZ, 'admin', 'ediciones.json')).equipo || {}).sort((a, b) => (mayorQue(a, b) ? 1 : -1));
+  const ultima = selladas.length ? path.join(RAIZ, 'ediciones', 'equipo', selladas.at(-1), 'catalogo.json') : null;
+  if (!ultima || !fs.existsSync(ultima) || !actual.errores.every((e) => suyas.some((s) => e.startsWith(s)))) {
+    fallo('El proyecto no genera tal como está; arréglalo antes de revisar propuestas:\n  ' + actual.errores.join('\n  '));
+  }
+  return { indice: leer(ultima), general: null, sellada: selladas.at(-1) };
+}
+
+function resumenDeRevision(p) {
+  const actual = equipoActual(p);
+  const antes = actual.indice;
   const base = leer(path.join(RAIZ, 'equipo', 'base.json'));
   const lineas = [];
   const di = (s = '') => lineas.push(s);
@@ -234,7 +259,7 @@ function resumenDeRevision(p) {
       if (e.ficha.tipo === 'adr') di(`- ${lineaDeAdr(e.ficha)}`);
       di(`- Fichero: \`admin/propuestas/${p.id}/equipo/${e.ruta}/${e.archivo}\` (${e.datos.length} bytes)`);
       const cubre = [...e.ficha.capacidades, ...e.ficha.capacidadesPropuestas];
-      const vecinas = antes.piezas.filter((q) => !['arranque', 'inicial', 'inicial-existente'].includes(q.papel) && [...q.capacidades, ...q.capacidadesPropuestas].some((c) => cubre.includes(c)));
+      const vecinas = antes.piezas.filter((q) => !/^(arranque|inicial)/.test(q.papel || '') && [...q.capacidades, ...q.capacidadesPropuestas].some((c) => cubre.includes(c)));
       di(vecinas.length ? `- Piezas que ya cubren alguna de esas capacidades (hay que compararlas antes de aprobar): ${vecinas.map((q) => `${q.id} «${q.titulo.es}» v${q.version} (${q.estado})`).join('; ')}.`
         : '- Ninguna pieza del catálogo está enlazada hoy a esas capacidades.' + (p.propuesta.comparacion ? ' Las más cercanas, si las hay, están en la comparación de más abajo.' : ' La propuesta no trae comparación con piezas parecidas: búscalas tú antes de aprobar.'));
     } else {
@@ -269,7 +294,8 @@ function resumenDeRevision(p) {
   const capAntes = new Map(antes.capacidades.map((c) => [c.id, c]));
   const cierra = despues.capacidades.filter((c) => c.piezas.length && capAntes.has(c.id) && !capAntes.get(c.id).piezas.length);
   if (cierra.length) di(`Huecos que deja de haber: ${cierra.map((c) => `${c.id} «${c.nombre.es}»`).join('; ')}.`);
-  di(`El catálogo del libro no cambia: ${r.salidas.general.indice.huella === actual.salidas.general.indice.huella ? 'misma huella' : '**¡HUELLA DISTINTA!**'} (${r.salidas.general.indice.huella.slice(0, 19)}…).`);
+  if (actual.sellada) di(`La pieza que se sustituye se hizo sobre una versión anterior de su base y por eso el proyecto no genera todavía. La comparación es con la última edición sellada del equipo, la ${actual.sellada}.`);
+  else di(`El catálogo del libro no cambia: ${r.salidas.general.indice.huella === actual.general ? 'misma huella' : '**¡HUELLA DISTINTA!**'} (${r.salidas.general.indice.huella.slice(0, 19)}…).`);
   di();
   di('## Antes de decidir: cómo mirar de dónde sale');
   di();
@@ -449,14 +475,30 @@ if (orden === 'lista') {
           `  - Si estás empezando un catálogo nuevo a partir del ejemplo, borra a mano las carpetas de ejemplo ediciones/${capa}/* y vuelve a sellar.`);
       }
     }
-    plan.push({ capa, indice, enDist, archivo });
+    // Si la edición lleva el kit (el modelo y el extractor del visor), sus dos zip se archivan con ella, tal como los fija el índice:
+    // el MCP los sirve de ahí cuando alguien fija esta edición y los zip vivos de la web ya son de una versión posterior.
+    const kit = [];
+    for (const [id, f] of Object.entries(KIT_FUENTES)) {
+      const fijado = indice.kit && indice.kit[id];
+      if (!fijado) continue;
+      const origenZip = path.join(RAIZ, f.zip);
+      if (!fs.existsSync(origenZip) || huellaDe(fs.readFileSync(origenZip)) !== fijado.huella) fallo(`No se puede sellar ${capa} ${indice.version}: ${f.zip} no es el que fija el índice (${fijado.huella.slice(0, 19)}…). Ejecuta antes: node build/construir.mjs`);
+      kit.push({ nombre: path.basename(f.zip), origenZip });
+    }
+    if (fs.existsSync(archivo)) {
+      const distintosKit = kit.filter((k) => !fs.existsSync(path.join(archivo, 'kit', k.nombre)) || !fs.readFileSync(path.join(archivo, 'kit', k.nombre)).equals(fs.readFileSync(k.origenZip)));
+      if (distintosKit.length) fallo(`No se puede sellar ${capa} ${indice.version}: la edición archivada en ediciones/${capa}/${indice.version}/ no lleva el kit que se va a sellar (${distintosKit.map((k) => k.nombre).join(', ')}). Lo archivado no se pisa.`);
+    }
+    plan.push({ capa, indice, enDist, archivo, kit });
   }
   // Segunda pasada: ya está todo comprobado, ahora se escribe.
-  for (const { capa, indice, enDist, archivo } of plan) {
+  for (const { capa, indice, enDist, archivo, kit } of plan) {
     fs.mkdirSync(archivo, { recursive: true });
     for (const n of FICHEROS) fs.copyFileSync(path.join(enDist, n), path.join(archivo, n));
+    if (kit.length) fs.mkdirSync(path.join(archivo, 'kit'), { recursive: true });
+    for (const k of kit) fs.copyFileSync(k.origenZip, path.join(archivo, 'kit', k.nombre));
     ediciones[capa][indice.version] = { huella: indice.huella, sellada: opcion('fecha') || hoy(), ...(opcion('nota') ? { nota: opcion('nota') } : {}) };
-    console.log(`${capa} ${indice.version}: sellada con ${indice.huella.slice(0, 19)}… y archivada en ediciones/${capa}/${indice.version}/`);
+    console.log(`${capa} ${indice.version}: sellada con ${indice.huella.slice(0, 19)}… y archivada en ediciones/${capa}/${indice.version}/${kit.length ? ' con su kit (' + kit.map((k) => k.nombre).join(', ') + ')' : ''}`);
   }
   if (plan.length) { fs.mkdirSync(path.join(RAIZ, 'admin'), { recursive: true }); escribir(path.join(RAIZ, 'admin', 'ediciones.json'), ediciones); }
 } else {

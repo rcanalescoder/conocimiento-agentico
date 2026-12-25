@@ -29,8 +29,7 @@
     },
     {
       "titulo": "Compare with and without help",
-      "texto": "If you want to measure rigorously, solve the same task with the context loaded and without it, with the same tests, and record the results of each case.",
-      "pieza": "P-127",
+      "texto": "If you want to measure rigorously, solve the same task with the context loaded and without it, with the same tests, and record the results of each case. The prompt “Test that the context helps” (P-127 1.1) is a proposal awaiting review and can be used in the meantime: as well as the balance, it lists what the skill fixes and what it breaks, and it gives no headline figure if more than 5 % of the cases ended with no result.",
       "aparte": "The prompt compares tokens and passing tests; add the time and the clarifications yourself if you are interested in them."
     }
   ],
@@ -42,5 +41,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 16, page 320 (Spanish edition).",
-  "huella": "ea7a7033c4bc5929"
+  "huella": "18a73677b77a455c"
 }

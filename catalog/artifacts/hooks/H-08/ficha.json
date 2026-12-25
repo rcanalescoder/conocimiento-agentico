@@ -8,15 +8,15 @@
     "en": "Watch the terminal"
   },
   "descripcion": {
-    "es": "Antes de lanzar una orden de terminal, te pregunta si puede cambiar algo ratificado. Completa a H-02, que solo ve las ediciones. Protege de los descuidos del agente leyendo el texto de la orden (entiende rutas como ./tests/./f, un cd a una carpeta protegida y comodines como tests/*), pero no detiene a quien quiera saltárselo: una variable, un script o una ruta construida pasan sin que la orden nombre lo protegido. La barrera de verdad es la verja del repositorio (P-043), que compara con la rama principal y rechaza el cambio al integrarlo; compara también lo ratificado antes de cada commit. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. En Codex no puede preguntar: bloquea y la orden la lanza la persona a mano.",
+    "es": "Antes de lanzar una orden de terminal, te pregunta si puede cambiar algo ratificado. Completa a H-02, que solo ve las ediciones. Protege de los descuidos del agente leyendo el texto de la orden (entiende rutas como ./tests/./f, un cd a una carpeta protegida y comodines como tests/*), pero no detiene a quien quiera saltárselo: una variable, un script o una ruta construida pasan sin que la orden nombre lo protegido. La barrera de verdad es la verja del repositorio (P-043), que compara con la rama principal y rechaza el cambio al integrarlo; compara también lo ratificado antes de cada commit. Lo que el proyecto tenga distinto se escribe en project.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. En Codex no puede preguntar: bloquea y la orden la lanza la persona a mano.",
     "en": "Before a terminal command runs, asks you if it could change something ratified. It completes H-02, which only sees edits. It protects against the agent's slips by reading the text of the command (it understands paths such as ./tests/./f, a cd into a protected folder and wildcards such as tests/*), but it does not stop anyone who wants to get round it: a variable, a script or a built path goes through without the command naming what is protected. The real barrier is the repository gate (P-043), which compares with the main branch and rejects the change when it is merged; also compare what is ratified before each commit. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. In Codex it cannot ask: it blocks and the person runs the command by hand."
   },
-  "version": "1.6",
-  "huella": "sha256:772d731c7c96a24c9c2bacbc9dc70a53b4707ab50743b8468d20d0c5d25defcf",
+  "version": "1.7",
+  "huella": "sha256:b31fcda6ba707f6b16b33ad7303012640046a40cb1e88f22ca2c85ca1cd476dd",
   "archivo": "configuracion.json",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:36eb4ba89d2fcfcd40b0613bc8aa162c7ad6d0b473ef489e5347cb33bc154415"
+    "version": "1.6",
+    "huella": "sha256:772d731c7c96a24c9c2bacbc9dc70a53b4707ab50743b8468d20d0c5d25defcf"
   },
   "hook": {
     "evento": "PreToolUse",
@@ -32,7 +32,7 @@
     },
     "programa": {
       "fichero": "vigilar-terminal.mjs",
-      "huella": "sha256:f54921f6d12b46ab843ae798b57d17fb81bde7fd7274b832c492985c647fb677"
+      "huella": "sha256:3727197536a8c17de522373b9a34babe5ec1bff3d7b16a71495bb99f9fdecc6f"
     }
   },
   "incompleto": false,

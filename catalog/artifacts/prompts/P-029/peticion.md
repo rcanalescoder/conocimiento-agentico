@@ -1,1 +1,1 @@
-Antes de escribir pruebas, haz una tabla con los casos límite de la regla, su entrada y el resultado esperado. Marca los dudosos y espera confirmación.
+Antes de escribir pruebas, propón una tabla de casos límite en `cases/<requisito>.md` o donde el proyecto guarde sus casos. Para cada uno, indica el identificador completo (por ejemplo, `FR-001-C01`), la entrada y el resultado esperado. Marca los dudosos y espera confirmación. Cuando escribas las pruebas, empieza el nombre de cada una con el identificador completo de su caso.

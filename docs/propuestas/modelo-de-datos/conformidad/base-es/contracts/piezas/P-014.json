@@ -1,0 +1,32 @@
+{
+  "formato": "contrato-pieza/1",
+  "pieza": "P-014",
+  "versionPieza": "1.0.20",
+  "version": "1",
+  "amplia": [],
+  "papel": "revisor de pruebas",
+  "lee": [],
+  "salida": {
+    "entidad": "revision",
+    "canal": "fichero",
+    "ruta": "docs/revisiones/{REV}.md",
+    "tiposDeHallazgo": [
+      { "codigo": "caso-ausente", "es": "caso-ausente", "en": "missing-case", "cuando": "Una regla no tiene un caso que la pruebe" },
+      { "codigo": "otro", "es": "otro", "en": "other", "cuando": "Nada de lo anterior" }
+    ],
+    "columnasExtra": [
+      { "ancla": "motivo", "es": "Motivo", "en": "Reason", "tipo": "texto", "obligatoria": false }
+    ],
+    "ordenPor": [
+      { "columna": "Tipo", "como": "enum" },
+      { "columna": "Dónde", "como": "ubicacion" }
+    ],
+    "fuente": { "ruta": "cases/FR-001.md", "formato": "lineas", "patron": "^\\| (FR-001-C[0-9]+) \\|" },
+    "coherencias": [
+      { "si": "Tipo = otro", "entonces": "Motivo no-vacia" }
+    ]
+  },
+  "noCambia": [],
+  "reglas": [],
+  "ejemplo": {}
+}

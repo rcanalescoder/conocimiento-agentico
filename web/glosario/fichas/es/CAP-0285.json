@@ -56,7 +56,7 @@
   "recomendaciones": [
     {
       "titulo": "Pide un modelo de dominio que diga qué cosas son entidades",
-      "texto": "Antes de escribir código, pide al agente un documento donde cada concepto aparezca como entidad o como objeto valor, con la razón y con la forma de identificar cada entidad. Así la diferencia queda escrita y no se decide de nuevo en cada cambio. La petición menciona los ficheros docs/glosario.md y docs/modelo-dominio.md: si no existen en tu proyecto, créalos antes o quita esas referencias.",
+      "texto": "Antes de escribir código, pide al agente un documento donde cada concepto aparezca como entidad o como objeto valor, con la razón y con la forma de identificar cada entidad. Así la diferencia queda escrita y no se decide de nuevo en cada cambio. La petición menciona los ficheros docs/glossary.md y docs/domain-model.md: si no existen en tu proyecto, créalos antes o quita esas referencias.",
       "pieza": "P-010"
     },
     {

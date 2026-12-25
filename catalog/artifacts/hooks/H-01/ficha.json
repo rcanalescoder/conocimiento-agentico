@@ -8,15 +8,15 @@
     "en": "Load the constitution and the handover at start"
   },
   "descripcion": {
-    "es": "Al abrir cada sesión, el agente lee las reglas del proyecto, el relevo de la sesión anterior y el punto de trabajo que anotan H-06 y H-07, sin que nadie tenga que repetírselo. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex.",
+    "es": "Al abrir cada sesión, el agente lee las reglas del proyecto, el relevo de la sesión anterior y el punto de trabajo que anotan H-06 y H-07, sin que nadie tenga que repetírselo. Lo que el proyecto tenga distinto se escribe en project.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex.",
     "en": "When each session opens, the agent reads the project rules, the handover from the previous session and the note left by H-06 and H-07, without anyone repeating them. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex."
   },
-  "version": "2.3",
-  "huella": "sha256:7c081de029f02130cd6a0a446ea7909576b97d7daada8a0c7de0d011507e03e7",
+  "version": "2.4",
+  "huella": "sha256:c6189577a1f3abaa21fda8a5231868de61b7252c9bf0653e21335a621330fac5",
   "archivo": "configuracion.json",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:a586a4934cac51a80657e7ff362d22933dd7d28f03f348e3c203eb2e4900e4a1"
+    "version": "2.3",
+    "huella": "sha256:7c081de029f02130cd6a0a446ea7909576b97d7daada8a0c7de0d011507e03e7"
   },
   "hook": {
     "evento": "SessionStart",
@@ -31,7 +31,7 @@
     },
     "programa": {
       "fichero": "inicio.mjs",
-      "huella": "sha256:711d3fd180b023b7035a00bdf05139979a3d51be73fc6a5c18fa40ec238a1b3e"
+      "huella": "sha256:cefa7b0f6f6141068af460c2707f1c4aed3acb469aec6e4fbe708626bab207a8"
     }
   },
   "incompleto": false,

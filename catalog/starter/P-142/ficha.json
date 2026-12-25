@@ -4,26 +4,26 @@
   "tipo": "peticion",
   "papel": "inicial",
   "titulo": {
-    "es": "Petición inicial",
-    "en": "Starter prompt"
+    "es": "El método para una aplicación nueva",
+    "en": "The method for a new application"
   },
   "descripcion": {
-    "es": "La petición con la que se arranca una aplicación nueva: lo que pedía la primera del libro y, además, las comprobaciones que hacen que lo aprobado no dependa de la palabra del agente.",
-    "en": "The prompt a new application starts with: what the first one in the book asked for and, in addition, the checks that stop what has been approved from depending on the agent’s word."
+    "es": "Explica paso a paso cómo se organiza y se comprueba una aplicación nueva, desde la primera conversación hasta las pruebas aprobadas.",
+    "en": "Explains step by step how a new application is organised and checked, from the first conversation to the approved tests."
   },
   "grupo": null,
-  "version": "1.6",
-  "huella": "sha256:d42327a37e6f2208f72f64c8988f72a2c992471257b904c72e6217215da7a178",
+  "version": "1.10",
+  "huella": "sha256:be64ae417013beaf4bdf6ddea5f12d54ab39bb67ec0ad951585d63a4b8ed1420",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:3b1ee7804bb657c34d53f811e7bc2b9c8d130f8885a510f480dd60fd7f9a984d"
+    "version": "1.9",
+    "huella": "sha256:ae285ebc200413c4eb245e6483ec31bb12a64e61df962f444b63af6d5b6428af"
   },
   "capacidades": [],
   "capacidadesPropuestas": [],
   "aplicabilidad": {
-    "es": "Sin restricciones conocidas",
-    "en": "No known restrictions"
+    "es": "Sirve para consultar el método. Para empezar o mejorar una aplicación, usa P-150.",
+    "en": "Use it to look up the method. To start or improve an application, use P-150."
   },
   "relaciones": [
     {

@@ -1,0 +1,2869 @@
+{
+ "format": "value-map/1",
+ "version": "1.0",
+ "language": "es",
+ "floors": [
+  {
+   "id": "agreement",
+   "name": "Qué se pidió y qué hace la aplicación"
+  },
+  {
+   "id": "ontologies",
+   "name": "Las palabras, las cosas y las partes"
+  },
+  {
+   "id": "decisions",
+   "name": "Las decisiones y sus motivos"
+  },
+  {
+   "id": "tests",
+   "name": "Las pruebas"
+  },
+  {
+   "id": "data",
+   "name": "Los datos: que no se pierdan ni se pisen"
+  },
+  {
+   "id": "security",
+   "name": "Seguridad y datos de las personas"
+  },
+  {
+   "id": "delivery",
+   "name": "Ponerla en marcha, entregarla y explicarla"
+  },
+  {
+   "id": "care",
+   "name": "Que siga bien cuando se cambie"
+  }
+ ],
+ "moments": [
+  {
+   "id": "conversation",
+   "name": "Mientras se habla con el agente"
+  },
+  {
+   "id": "on-request",
+   "name": "Cuando alguien lo pide"
+  },
+  {
+   "id": "catalogue",
+   "name": "Al usar y mantener el catálogo"
+  },
+  {
+   "id": "agent-setup",
+   "name": "Al preparar la herramienta del agente"
+  },
+  {
+   "id": "adoption",
+   "name": "Al adoptar una aplicación que ya existe"
+  },
+  {
+   "id": "shared-repository",
+   "name": "Con un repositorio compartido o una persona que aprueba"
+  },
+  {
+   "id": "working",
+   "name": "Durante el trabajo y al cerrarlo"
+  },
+  {
+   "id": "external-services",
+   "name": "Con servicios de otros o bibliotecas instaladas"
+  },
+  {
+   "id": "from-the-start",
+   "name": "Solo al empezar desde el catálogo"
+  }
+ ],
+ "values": [
+  {
+   "id": "V-002",
+   "floor": "agreement",
+   "value": "Tu petición queda conservada con tus palabras, autor, fecha y procedencia.",
+   "done": "Al cotejar cada petición con su original, el texto coincide palabra por palabra, salvo secretos sustituidos por una marca. Constan autor, procedencia y fecha de recepción y, si se recuperó después, la de recuperación.",
+   "needs": [
+    "request"
+   ],
+   "pieces": [
+    "P-017",
+    "S-registrar-intencion",
+    "P-027"
+   ]
+  },
+  {
+   "id": "V-003",
+   "floor": "agreement",
+   "value": "Queda explícito qué problema quieres resolver y cómo reconocerías que está resuelto, incluso si nace de soporte o datos de uso.",
+   "done": "Al abrir el documento de propósito, se entiende qué problema debe resolver la aplicación y qué resultados permitirán reconocer que está resuelto. Si la necesidad procede de una incidencia o de datos de uso, se localiza el registro fechado que la motivó.",
+   "question": "¿Qué problema quieres resolver con la aplicación y qué tendría que ocurrir para que lo dieras por resuelto?",
+   "pieces": [
+    "S-registrar-intencion",
+    "P-017"
+   ]
+  },
+  {
+   "id": "V-004",
+   "floor": "agreement",
+   "value": "Cada requisito tiene identidad y una condición comprobable, incluidos errores y límites relevantes.",
+   "done": "Al revisar los requisitos, cada uno tiene un identificador único y especifica las circunstancias y el resultado observable. También concreta los límites pertinentes con sus unidades y, ante errores, qué se rechaza, qué se comunica y qué se conserva.",
+   "pieces": [
+    "P-025",
+    "P-107",
+    "S-requisitos",
+    "P-017"
+   ]
+  },
+  {
+   "id": "V-005",
+   "floor": "agreement",
+   "value": "Se comprueba que las necesidades de los distintos usuarios, administradores y sistemas relacionados tengan representación.",
+   "done": "Al cruzar las necesidades con los requisitos, aparecen representados quienes usan, mantienen o administran la aplicación y los sistemas relacionados. Las necesidades sin cubrir quedan señaladas; cualquier papel coincidente o ausente se justifica mediante las funciones reales y los intercambios previstos.",
+   "pieces": [
+    "P-022",
+    "S-requisitos"
+   ]
+  },
+  {
+   "id": "V-011",
+   "floor": "agreement",
+   "value": "Los requisitos de calidad se revisan expresamente y los descartes quedan justificados.",
+   "done": "Al revisar cada función, consta una evaluación de las nueve características de la norma de calidad del producto ISO/IEC 25010. Cada característica remite a un requisito medible y su prueba, o aporta una justificación verificable para descartarla en el uso previsto.",
+   "question": "¿Qué condiciones de rapidez, facilidad de uso, seguridad y recuperación necesitas, y cuáles de las condiciones descartadas quieres mantener?",
+   "needs": [
+    "decision"
+   ],
+   "pieces": [
+    "P-026",
+    "S-calidad"
+   ]
+  },
+  {
+   "id": "V-013",
+   "floor": "agreement",
+   "value": "Hay tareas pequeñas con resultado visible, requisito cubierto y forma de comprobarlo.",
+   "done": "Al abrir el plan, cada tarea indica un resultado visible, el requisito que cubre, los archivos afectados y una comprobación independiente. Al repetir esa comprobación para cada tarea terminada, se obtiene el resultado descrito.",
+   "pieces": [
+    "P-024",
+    "P-109",
+    "S-planificar"
+   ]
+  },
+  {
+   "id": "V-028",
+   "floor": "agreement",
+   "value": "Hay casos normales y de frontera con entradas y resultados esperados que puedes revisar antes de implementar.",
+   "done": "Al abrir los casos de cada regla y versión, aparecen entradas y resultados normales, erróneos y en los límites, incluidos los valores inmediatamente anteriores y posteriores. Para un cambio real, el historial acredita su revisión y la resolución de dudas antes de escribir las pruebas y la implementación.",
+   "question": "¿Apruebas los resultados previstos para los casos normales, los errores y los valores justo antes, en y después de cada límite?",
+   "needs": [
+    "approval"
+   ],
+   "pieces": [
+    "P-029",
+    "S-casos-limite",
+    "P-017",
+    "P-035",
+    "P-037",
+    "P-140"
+   ]
+  },
+  {
+   "id": "V-029",
+   "floor": "agreement",
+   "value": "Los escenarios explican estados iniciales y resultados observables sin depender de detalles internos ni de botones concretos.",
+   "done": "Al ejecutar cada escenario, se pueden preparar los datos y límites iniciales, realizar una acción y observar el resultado concreto de una sola regla. La comprobación se repite sin conocer nombres internos ni depender de controles o menús específicos.",
+   "pieces": [
+    "P-009",
+    "P-028",
+    "S-escenarios",
+    "P-017",
+    "S-requisitos"
+   ]
+  },
+  {
+   "id": "V-080",
+   "floor": "agreement",
+   "value": "Las respuestas que aclaran una obligación pasan a la especificación y al expediente, sin quedarse únicamente en el chat.",
+   "done": "Al seguir cada aclaración desde el registro de cambios, se encuentran la pregunta y la respuesta fechadas, junto al requisito nuevo o criterio modificado que las recoge. El resultado esperado refleja la respuesta y no queda únicamente en la conversación.",
+   "needs": [
+    "decision"
+   ],
+   "pieces": [
+    "P-027",
+    "P-050"
+   ]
+  },
+  {
+   "id": "V-086",
+   "floor": "agreement",
+   "value": "Los pendientes quedan registrados, con responsable, aplazamiento justificado o decisión que falta.",
+   "done": "Al comparar peticiones, tareas y resultados con la lista de pendientes, todos los asuntos abiertos están incluidos. Cada uno identifica quién lo atiende y el siguiente paso, el motivo de aplazamiento o la decisión concreta que falta.",
+   "pieces": [
+    "P-041",
+    "P-119",
+    "H-01",
+    "P-019"
+   ]
+  },
+  {
+   "id": "V-110",
+   "floor": "agreement",
+   "value": "Hay una bitácora con tus peticiones, decisiones y supuestos del agente.",
+   "done": "Al recorrer la bitácora desde el encargo inicial, se encuentran todas las peticiones y decisiones con sus fechas y fuentes. Las respuestas de quien encargó la aplicación se distinguen de los supuestos del agente, y se identifica cuáles siguen pendientes.",
+   "needs": [
+    "request"
+   ],
+   "pieces": [
+    "P-027",
+    "P-032",
+    "P-042"
+   ]
+  },
+  {
+   "id": "V-162",
+   "floor": "agreement",
+   "value": "Hay en la raíz un documento que explica qué hace el proyecto.",
+   "done": "Al abrir el documento situado en la carpeta principal del proyecto, se entiende para quién es la aplicación y qué hace. Siguiendo sus instrucciones, con los requisitos previos indicados satisfechos, se ejecuta la aplicación y se reconoce el comportamiento descrito.",
+   "pieces": [
+    "P-017",
+    "P-018"
+   ]
+  },
+  {
+   "id": "V-165",
+   "floor": "agreement",
+   "value": "Hay un cuaderno de bitácora con cada cambio que pediste: la fecha, tus palabras y lo que decidisteis.",
+   "done": "Al cotejar el historial de peticiones con la bitácora, cada cambio solicitado desde el encargo inicial conserva fecha y texto literal o una referencia a su original. También consta qué se decidió, quién lo decidió y qué quedó abierto.",
+   "needs": [
+    "request"
+   ],
+   "pieces": [
+    "P-027"
+   ]
+  },
+  {
+   "id": "V-167",
+   "floor": "agreement",
+   "value": "Sabes de cada requisito si está aprobado, quién lo aprobó y cuándo, de qué petición salió y qué código lo cumple.",
+   "done": "Al abrir cada ficha, se localizan la petición original, el código que la cumple y el estado de esa versión. Toda aprobación conserva el texto exacto aceptado, la identidad de quien lo aprobó y su respuesta fechada; propuestas y partes sin implementar quedan distinguidas.",
+   "question": "¿Qué requisitos apruebas tal como están y cuáles quieres cambiar o dejar pendientes?",
+   "needs": [
+    "request",
+    "approval"
+   ],
+   "pieces": [
+    "P-017"
+   ]
+  },
+  {
+   "id": "V-168",
+   "floor": "agreement",
+   "value": "Sabes qué vale hoy y qué es todavía una propuesta, sin confundir una cosa con la otra.",
+   "done": "Al consultar los requisitos, se distingue la versión vigente de las propuestas y de las versiones sustituidas, si existen. El contraste con la aplicación y las aprobaciones permite separar lo implementado de lo aceptado; el historial acredita cualquier ausencia de versiones anteriores.",
+   "pieces": [
+    "P-104",
+    "S-incorporar-cambio"
+   ]
+  },
+  {
+   "id": "V-171",
+   "floor": "agreement",
+   "value": "El propósito de la aplicación y cada petición tuya, tal como llegó, quedan guardados en ficheros propios.",
+   "done": "Al abrir los archivos del encargo, se encuentra uno propio para el propósito y otro para cada petición recibida, incluida la inicial. Cada petición conserva íntegro el texto original y permite distinguirlo de las aclaraciones posteriores.",
+   "needs": [
+    "request"
+   ],
+   "pieces": [
+    "P-017",
+    "S-registrar-intencion"
+   ]
+  },
+  {
+   "id": "V-172",
+   "floor": "agreement",
+   "value": "Cada requisito tiene su propia ficha, en la carpeta de su tema.",
+   "done": "Al contrastar el índice de requisitos con las carpetas organizadas por tema, cada requisito tiene una única ficha en archivo propio. Su identificador permite localizarla sin ambigüedad y su ubicación corresponde al tema indicado.",
+   "pieces": [
+    "P-017"
+   ]
+  },
+  {
+   "id": "V-173",
+   "floor": "agreement",
+   "value": "Cada ficha dice en una frase en qué situación pasa qué.",
+   "done": "Al leer cada ficha de requisito, se encuentra una frase que une una situación concreta con la respuesta observable de la aplicación. Esa frase permite reconocer cuándo se aplica la regla y qué resultado debe comprobarse.",
+   "pieces": [
+    "P-017",
+    "S-requisitos"
+   ]
+  },
+  {
+   "id": "V-174",
+   "floor": "agreement",
+   "value": "Los casos de cada requisito, con su resultado esperado, están en un fichero que lleva su nombre.",
+   "done": "Al revisar cada requisito, existe un archivo de casos cuyo nombre contiene el nombre o identificador del requisito e indica la versión correspondiente. Cada caso tiene un identificador propio y especifica las entradas y el resultado esperado.",
+   "pieces": [
+    "P-017",
+    "S-casos-limite"
+   ]
+  },
+  {
+   "id": "V-008",
+   "floor": "agreement",
+   "value": "Conoces las decisiones pendientes al combinar una función nueva con reglas existentes, y qué ocurriría si nadie las resolviera.",
+   "done": "Al abrir una propuesta de función nueva, se identifican las dudas al combinarla con las reglas vigentes, sus alternativas y las consecuencias de no decidir. El contraste con el código confirma ese análisis y se conservan las respuestas a las dudas resueltas.",
+   "question": "¿Cómo quieres resolver las decisiones pendientes de la nueva función, teniendo en cuenta sus consecuencias sobre lo que ya hace la aplicación?",
+   "pieces": [
+    "P-003",
+    "S-aclarar",
+    "P-017",
+    "P-057",
+    "S-proponer-cambio"
+   ]
+  },
+  {
+   "id": "V-006",
+   "floor": "ontologies",
+   "value": "Hay un vocabulario compartido y se señalan los sinónimos que pueden provocar interpretaciones distintas.",
+   "done": "Al abrir el glosario, se encuentran definidos los términos propios de la aplicación, sus nombres en el código y los sinónimos que pueden inducir a confusión. Al compararlo con requisitos, escenarios y código, toda diferencia de significado queda explicada o señalada como pendiente.",
+   "pieces": [
+    "P-021",
+    "P-010",
+    "P-017"
+   ]
+  },
+  {
+   "id": "V-016",
+   "floor": "ontologies",
+   "value": "Hay un mapa de módulos, dependencias, despliegue y datos que salen del sistema, distinguiendo lo observado de lo deducido.",
+   "done": "Al comparar el mapa con el código y la ejecución, se reconocen las partes, sus dependencias, dónde funcionan y los datos que salen, con su destino. Se distinguen hechos observados, deducciones y dudas; afirmar que no hay salidas exige comprobar las comunicaciones y operaciones pertinentes.",
+   "pieces": [
+    "P-016",
+    "P-141"
+   ]
+  },
+  {
+   "id": "V-022",
+   "floor": "ontologies",
+   "value": "Queda acordado qué partes pueden usar red, disco, reloj, estado compartido u otros efectos externos, con los límites de su comprobación.",
+   "done": "Al abrir el acuerdo, consta la aprobación de qué puede consultar o modificar cada parte en comunicaciones, archivos, reloj, configuración y datos compartidos. Al contrastarlo con el código y repetir los controles, se confirma lo permitido y se identifican expresamente los aspectos sin comprobar.",
+   "question": "¿Apruebas qué puede consultar, guardar, cambiar o enviar cada parte de la aplicación y qué aspectos quedarán sin comprobar?",
+   "needs": [
+    "approval"
+   ],
+   "pieces": [
+    "P-076",
+    "P-141"
+   ]
+  },
+  {
+   "id": "V-023",
+   "floor": "ontologies",
+   "value": "Puedes revisar las entidades, sus identidades, unidades y relaciones antes de que queden incorporadas al código.",
+   "done": "Al recorrer el historial, aparece primero una propuesta de los elementos que maneja la aplicación, sus campos, identificadores, unidades y relaciones; después, la revisión de quien la encargó y, finalmente, su incorporación al código. Una modificación real acredita este mismo orden para los elementos que introduce o sustituye.",
+   "question": "Antes de programarlo, ¿apruebas qué información manejará la aplicación, cómo distinguirá cada elemento, sus unidades y cómo se relacionan?",
+   "needs": [
+    "approval"
+   ],
+   "pieces": [
+    "P-010",
+    "P-130",
+    "P-017"
+   ]
+  },
+  {
+   "id": "V-024",
+   "floor": "ontologies",
+   "value": "Sabes qué restricciones puede expresar el modelo y qué comportamiento necesita código y pruebas aparte.",
+   "done": "Al comparar la definición de los datos con el código y las pruebas, se distingue qué restricciones impone el propio formato y cuáles requieren comprobaciones del programa. Se localizan y ejecutan las pruebas de estas últimas, verificando los resultados esperados.",
+   "pieces": [
+    "P-131",
+    "P-132",
+    "S-modelo-dominio"
+   ]
+  },
+  {
+   "id": "V-139",
+   "floor": "ontologies",
+   "value": "Puedes recorrer una vista del proyecto y sus relaciones a partir de lo confirmado en Git, distinguiendo propuestas y acuerdos registrados.",
+   "done": "Al abrir o generar la vista de una revisión guardada en Git, el sistema de historial del proyecto, se recorren partes, requisitos, decisiones y relaciones, distinguiendo propuestas de acuerdos acreditados. Tras modificar una ficha sin registrarla en ese historial, la vista de la revisión permanece intacta.",
+   "pieces": [
+    "P-142",
+    "P-143"
+   ]
+  },
+  {
+   "id": "V-164",
+   "floor": "ontologies",
+   "value": "Las palabras del método (intención, requisito, caso, ratificar…) significan lo mismo en todos tus proyectos y están escritas en el propio proyecto.",
+   "done": "Al abrir las definiciones del proyecto, aparecen propósito, intención, cambio, requisito, caso, prueba, decisión, contrato, evidencia y ratificación con el significado compartido. El cotejo con la referencia común y extractos identificados de todos los proyectos declarados confirma su coherencia; si no existen otros, queda constancia expresa.",
+   "question": "¿En qué otros proyectos usas este método y qué definiciones y ejemplos podemos comparar para comprobar que las palabras significan lo mismo?",
+   "needs": [
+    "decision"
+   ],
+   "pieces": [
+    "P-017",
+    "P-114"
+   ]
+  },
+  {
+   "id": "V-166",
+   "floor": "ontologies",
+   "value": "Sabes en qué carpeta está cada cosa y qué guarda, sin tener que preguntarlo en cada conversación.",
+   "done": "Al seguir el índice de carpetas, se localizan código, pruebas, requisitos, decisiones, cambios, entregas, datos y archivos temporales. Las ubicaciones y contenidos descritos coinciden con la estructura real, y cualquier categoría ausente tiene una explicación comprobable.",
+   "pieces": [
+    "P-017",
+    "P-141"
+   ]
+  },
+  {
+   "id": "V-169",
+   "floor": "ontologies",
+   "value": "Cada dato está escrito en un solo sitio y desde los demás se enlaza.",
+   "done": "Al rastrear peticiones, acuerdos, límites y resultados esperados, cada dato tiene una única fuente editable y los demás usos remiten a ella o se generan desde ella. Al modificar una copia de comprobación, las referencias reflejan el cambio y los resultados esperados siguen definidos independientemente del programa.",
+   "needs": [
+    "approval"
+   ],
+   "pieces": [
+    "P-142"
+   ]
+  },
+  {
+   "id": "V-179",
+   "floor": "ontologies",
+   "value": "Hay un documento con las cosas de las que trata la aplicación y cómo se relacionan.",
+   "done": "Al abrir el documento que describe la información de la aplicación, se entienden sus elementos, relaciones y cálculos. Al ejecutar al menos dos casos representativos y contrastar los resultados con los datos manejados, se cumplen las relaciones descritas, haya o no almacenamiento permanente.",
+   "pieces": [
+    "P-010",
+    "P-017",
+    "P-130"
+   ]
+  },
+  {
+   "id": "V-195",
+   "floor": "ontologies",
+   "value": "Tienes escrito qué carpetas de código son de cada parte de la aplicación y qué funciones usan unas de otras.",
+   "done": "Al abrir el plano del código, cada archivo y carpeta queda asignado a una parte de la aplicación, y se identifican las funciones utilizadas entre partes con sus parámetros. El contraste con las llamadas e intercambios reales confirma el plano, incluida cualquier ausencia de comunicación entre partes.",
+   "pieces": [
+    "P-141"
+   ]
+  },
+  {
+   "id": "V-196",
+   "floor": "ontologies",
+   "value": "Tienes apuntado qué puede leer cada parte sin que se lo pasen y qué puede cambiar o enviar fuera.",
+   "done": "Al revisar el inventario de cada parte, se distingue lo que recibe expresamente de lo que consulta por su cuenta y se enumeran sus modificaciones y envíos. El rastreo del código confirma los accesos a archivos, reloj, configuración, interfaz, comunicaciones y datos compartidos, o demuestra su ausencia.",
+   "pieces": [
+    "P-142"
+   ]
+  },
+  {
+   "id": "V-230",
+   "floor": "ontologies",
+   "value": "Puedes seguir un requisito fichero a fichero, desde tu petición hasta la prueba, el código y la evidencia.",
+   "done": "Desde cada petición se recorren los archivos del requisito, su caso, la prueba concreta, el código y el resultado conservado de esa revisión. Al abrir cada referencia y repetir la prueba, se confirma que comprueba el acuerdo indicado y produce el resultado registrado.",
+   "needs": [
+    "request"
+   ],
+   "pieces": [
+    "P-017"
+   ]
+  },
+  {
+   "id": "V-010",
+   "floor": "decisions",
+   "value": "Una elección delegada al agente queda distinguida de tu aprobación y no se presenta como acuerdo ratificado.",
+   "done": "Al leer el registro, se identifica quién delegó cada elección, su alcance, las opciones consideradas y lo que eligió el agente con su motivo. La elección sigue pendiente de ratificación hasta existir una aprobación separada y comprobable; cualquier iniciativa sin encargo figura como supuesto.",
+   "question": "¿Qué elecciones del agente apruebas y cuáles quieres revisar o dejar pendientes?",
+   "pieces": [
+    "P-032",
+    "S-decisiones",
+    "P-017",
+    "P-042"
+   ]
+  },
+  {
+   "id": "V-017",
+   "floor": "decisions",
+   "value": "Las decisiones de diseño conservan sus motivos, alternativas y consecuencias, y se consultan antes de contradecirlas.",
+   "done": "Al abrir las decisiones de diseño, constan contexto, alternativas, motivos y consecuencias. En un cambio real, una anotación fechada antes del cambio dice qué decisiones afecta y resuelve las contradicciones. Si faltaba, consta la revisión hecha después, con su fecha verdadera.",
+   "pieces": [
+    "P-031",
+    "P-106",
+    "S-decisiones",
+    "S-aclarar"
+   ]
+  },
+  {
+   "id": "V-018",
+   "floor": "decisions",
+   "value": "Sabes qué decisiones técnicas tienen una comprobación que las vigila y cuáles dependen todavía de que alguien las recuerde.",
+   "done": "Al cruzar las decisiones técnicas con los controles ejecutados, cada decisión identifica la prueba que vigila su cumplimiento y sus límites, o declara que depende de revisión humana. Al introducir una infracción controlada, la prueba citada la detecta dentro del alcance declarado.",
+   "pieces": [
+    "S-decisiones",
+    "H-09",
+    "P-076",
+    "P-138"
+   ]
+  },
+  {
+   "id": "V-078",
+   "floor": "decisions",
+   "value": "Las excepciones de seguridad tienen decisión humana, motivo y vigencia cuando corresponde; el agente no acepta el riesgo por ti.",
+   "done": "Al cotejar los riesgos pendientes con las respuestas de quien encargó la aplicación, cada excepción conserva aceptación expresa, motivo, alcance, responsable, fecha y plazo o condición de revisión. Al simular su vencimiento o un cambio de condiciones, deja de autorizar la acción; sin excepciones, el registro demuestra su ausencia.",
+   "question": "¿Qué riesgos quieres corregir y cuáles aceptas temporalmente, por qué, hasta cuándo y quién los revisará?",
+   "needs": [
+    "decision"
+   ],
+   "pieces": [
+    "S-detectar-vulnerabilidades",
+    "S-seguridad"
+   ]
+  },
+  {
+   "id": "V-143",
+   "floor": "decisions",
+   "value": "Hay un diseño escrito (componentes, datos, tratamiento de errores y estrategia de pruebas) que parte de los requisitos aprobados; si al diseñar falta un requisito, se vuelve a ti.",
+   "done": "Al abrir el diseño vigente, sus partes, datos, tratamiento de errores y pruebas remiten a versiones concretas de requisitos aprobados previamente. El historial demuestra que cualquier requisito ausente se consultó con quien encargó la aplicación y se resolvió antes de continuar el diseño.",
+   "question": "¿Qué debe ocurrir en los casos todavía sin resolver y apruebas los requisitos que recogen tus respuestas?",
+   "needs": [
+    "decision",
+    "approval"
+   ],
+   "pieces": [
+    "P-108"
+   ]
+  },
+  {
+   "id": "V-160",
+   "floor": "decisions",
+   "value": "Las decisiones técnicas que propone el agente quedan apuntadas con su motivo.",
+   "done": "Al comparar las propuestas técnicas relevantes del agente con el registro de decisiones, todas pueden localizarse con su autor, el problema concreto que abordan, la opción propuesta, el motivo y su estado actual.",
+   "pieces": [
+    "P-106",
+    "S-aclarar",
+    "S-decisiones"
+   ]
+  },
+  {
+   "id": "V-175",
+   "floor": "decisions",
+   "value": "Las decisiones técnicas quedan escritas con su motivo y con las opciones que se descartaron.",
+   "done": "Al revisar cada decisión técnica relevante, se entiende por qué se eligió esa solución para las condiciones de uso de la aplicación. El registro conserva las alternativas consideradas y explica por qué se descartó cada una.",
+   "pieces": [
+    "P-106",
+    "S-decisiones"
+   ]
+  },
+  {
+   "id": "V-020",
+   "floor": "tests",
+   "value": "Las dependencias prohibidas entre módulos pueden impedir la integración cuando se incumplen.",
+   "done": "Se intenta incorporar un cambio cuya única infracción es una dependencia prohibida entre partes: el control identifica la relación y rechaza el cambio. Al repetirlo con una relación permitida, lo acepta y quedan disponibles ambos resultados.",
+   "needs": [
+    "activation",
+    "ci"
+   ],
+   "pieces": [
+    "P-076"
+   ]
+  },
+  {
+   "id": "V-021",
+   "floor": "tests",
+   "value": "Los ficheros nuevos y los cambios de interfaces entre módulos no quedan fuera del plano aprobado sin que se detecte.",
+   "done": "Se abre el plano aprobado, que identifica archivos y operaciones compartidas con sus parámetros, y se ejecuta su control sobre copias. Un cambio permitido pasa; un archivo ajeno al plano y una operación modificada o eliminada fallan por separado, mostrando las diferencias.",
+   "question": "¿Apruebas cómo se reparten las funciones de la aplicación y qué información intercambian sus partes?",
+   "needs": [
+    "approval"
+   ],
+   "pieces": [
+    "P-141"
+   ]
+  },
+  {
+   "id": "V-030",
+   "floor": "tests",
+   "value": "Los resultados esperados salen del acuerdo, no de copiar lo que devuelve el programa que se intenta comprobar.",
+   "done": "Cada resultado esperado remite a un acuerdo que no sale del programa. Alterar a propósito un resultado hace fallar la prueba. Las comprobaciones que solo describen el comportamiento anterior quedan identificadas aparte.",
+   "question": "¿Qué resultados esperas en los casos dudosos y cuáles apruebas como correctos, sin mirar lo que hace ahora la aplicación?",
+   "needs": [
+    "request",
+    "decision",
+    "approval"
+   ],
+   "pieces": [
+    "P-007",
+    "P-070",
+    "S-escribir-pruebas",
+    "P-017",
+    "P-072",
+    "P-105",
+    "S-corregir-fallo",
+    "S-incorporar-cambio"
+   ]
+  },
+  {
+   "id": "V-032",
+   "floor": "tests",
+   "value": "Se demuestra que las pruebas detectan incumplimientos concretos de las reglas que dicen proteger.",
+   "done": "Se ejecuta cada prueba de una regla con el programa correcto y con copias que incumplen, por separado, cada compromiso de esa regla. La prueba correspondiente pasa, falla por el resultado incorrecto y vuelve a pasar cuando se restaura el programa.",
+   "pieces": [
+    "P-071",
+    "S-diente"
+   ]
+  },
+  {
+   "id": "V-033",
+   "floor": "tests",
+   "value": "Sabes qué errores sobreviven a las pruebas y qué comprobaciones faltan, sin descartar mutantes por conveniencia.",
+   "done": "Se ejecuta el conjunto completo de errores introducidos deliberadamente y se cotejan todos los resultados, incluidos los inconclusos, con el informe. Cada error inadvertido conserva ubicación, cambio y regla, junto con la prueba que falta o la justificación de que ninguna entrada permite distinguirlo.",
+   "pieces": [
+    "P-014",
+    "P-015",
+    "P-079"
+   ]
+  },
+  {
+   "id": "V-034",
+   "floor": "tests",
+   "value": "Las pruebas vacías, las comparaciones consigo mismas y las comprobaciones que prometen más de lo que observan quedan señaladas.",
+   "done": "Se revisan las pruebas y sus funciones auxiliares para señalar comprobaciones vacías, omitidas, constantes, comparadas consigo mismas o que observan menos de lo anunciado. La revisión detecta ejemplos preparados de cada tipo, incluida una configuración leída que se presenta falsamente como ejecutada.",
+   "pieces": [
+    "P-008",
+    "P-009",
+    "P-065"
+   ]
+  },
+  {
+   "id": "V-035",
+   "floor": "tests",
+   "value": "Las reglas pueden probarse con propiedades y muchas entradas, conservando semillas y contraejemplos reproducibles.",
+   "done": "Se ejecutan reglas que deben mantenerse para numerosas combinaciones de entradas, incluidos sus límites. Al provocar un fallo, quedan guardados el valor inicial que generó los casos y un ejemplo reducido; ambos permiten a otra persona reproducir el incumplimiento.",
+   "pieces": [
+    "P-013",
+    "P-112",
+    "S-escribir-pruebas"
+   ]
+  },
+  {
+   "id": "V-036",
+   "floor": "tests",
+   "value": "Los cálculos críticos pueden tener contratos verificables cuya suficiencia se contrasta con implementaciones equivocadas.",
+   "done": "Se ejecutan comprobaciones de las condiciones de entrada y garantías de resultado de cada cálculo crítico: aceptan la versión correcta y rechazan variantes que incumplen cada garantía. Para descartarlo, se demuestra mediante el inventario de operaciones que no existen cálculos críticos.",
+   "pieces": [
+    "P-030",
+    "S-contratos-verificables"
+   ]
+  },
+  {
+   "id": "V-045",
+   "floor": "tests",
+   "value": "El rendimiento se acepta contra una carga, un entorno, una métrica y un umbral acordados.",
+   "done": "Se repiten mediciones con las operaciones, carga, entorno, medida y límite aprobados, y los resultados acreditan su cumplimiento. Se provoca una superación del límite y la comprobación falla; cualquier exclusión de uso simultáneo se respalda demostrando que la aplicación lo impide.",
+   "question": "¿Apruebas las condiciones de uso propuestas y los tiempos máximos de respuesta para las tareas habituales?",
+   "needs": [
+    "approval"
+   ],
+   "pieces": [
+    "P-077",
+    "S-calidad"
+   ]
+  },
+  {
+   "id": "V-046",
+   "floor": "tests",
+   "value": "Los cambios pueden rechazarse si añaden líneas o condiciones sin ejercitar, declarando cuándo la herramienta no puede medirlo.",
+   "done": "Se compara un cambio con su versión de partida y se rechazan por separado una línea nueva sin ejecutar y una alternativa nueva sin probar. Al ejercitarlas, el control pasa y declara expresamente los archivos o condiciones que no puede medir.",
+   "pieces": [
+    "P-142",
+    "P-143"
+   ]
+  },
+  {
+   "id": "V-047",
+   "floor": "tests",
+   "value": "Lo que las pruebas no observan se presenta para revisión humana con capturas, grabaciones u otra evidencia adecuada.",
+   "done": "Al abrir la documentación de revisión, se identifican los aspectos que las pruebas no observan y se encuentra evidencia real de cada uno. Las capturas, grabaciones o registros muestran pasos y resultados de la versión revisada en los entornos previstos, con instrucciones para repetirlos.",
+   "needs": [
+    "browser"
+   ],
+   "pieces": [
+    "P-081",
+    "S-cierre"
+   ]
+  },
+  {
+   "id": "V-048",
+   "floor": "tests",
+   "value": "Cada defecto corregido deja una prueba de regresión y una declaración de lo que debía cambiar y lo que debía mantenerse.",
+   "done": "Se cotejan las correcciones con el historial: cada defecto conserva un ejemplo, qué debía cambiar, qué debía mantenerse y una prueba permanente. Esta falla con la versión defectuosa y pasa con la corregida; las pruebas añadidas después se identifican con su motivo exacto de fallo.",
+   "pieces": [
+    "P-072",
+    "P-110",
+    "S-corregir-fallo"
+   ]
+  },
+  {
+   "id": "V-054",
+   "floor": "tests",
+   "value": "Las excepciones que dejan requisitos sin prueba son explícitas, tienen responsable y motivo, y el modelo permite comprobar su versión y vigencia.",
+   "done": "Se abre cada excepción y se comprueban requisito, versión, parte sin prueba, motivo, responsable y periodo autorizado. Al ejecutar el control sobre copias, una excepción vigente pasa y fallan por separado la ausencia de datos, el cambio de versión y el vencimiento.",
+   "question": "¿Qué partes aceptas dejar sin prueba automática, por qué, hasta cuándo y quién debe revisarlas?",
+   "needs": [
+    "decision",
+    "approval"
+   ],
+   "pieces": [
+    "P-142"
+   ]
+  },
+  {
+   "id": "V-131",
+   "floor": "tests",
+   "value": "La exploración y las pruebas se separan de los datos y servicios reales cuando no puede asegurarse que sea inocuo utilizarlos.",
+   "done": "Se ejecutan las pruebas y la exploración con datos ficticios, almacenamiento separado y servicios aislados o simulados cuando existe riesgo. Se comprueba que los datos y servicios reales permanecen intactos; cualquier uso directo exige evidencia de que no puede causar daño.",
+   "pieces": [
+    "P-143"
+   ]
+  },
+  {
+   "id": "V-142",
+   "floor": "tests",
+   "value": "Los ejemplos de una misma regla coinciden en la especificación, los escenarios, las pruebas y las incidencias, y las discrepancias se señalan.",
+   "done": "Se cotejan, por regla y entradas, los ejemplos de especificaciones, escenarios, pruebas e incidencias, incluidos los resultados expresados con palabras. Los ejemplos ausentes o discrepantes quedan señalados y se resuelven conforme al acuerdo; una discrepancia introducida en una copia también se detecta.",
+   "pieces": [
+    "P-011"
+   ]
+  },
+  {
+   "id": "V-147",
+   "floor": "tests",
+   "value": "Cuando un cambio estropea un comportamiento que recogisteis en un caso, la prueba de ese caso lo avisa al ejecutarse.",
+   "done": "Para cada caso ejecutable se abre la prueba que reproduce sus entradas y compara la respuesta real con el resultado acordado. Al alterar ese comportamiento en una copia, falla la prueba correspondiente y muestra la diferencia concreta.",
+   "pieces": [
+    "P-035",
+    "P-037",
+    "P-140"
+   ]
+  },
+  {
+   "id": "V-176",
+   "floor": "tests",
+   "value": "Sabes qué prueba protege cada requisito aprobado, con su caso, el valor esperado y quién responde.",
+   "done": "Desde cada requisito aprobado se pueden abrir su versión, caso, resultado esperado, prueba ejecutable y responsable designado. Al ejecutar las pruebas, se comprueba que protegen esos resultados y que las excepciones autorizadas aparecen identificadas por separado.",
+   "question": "¿Apruebas los casos que demostrarán el cumplimiento de cada requisito y quién responderá de comprobarlos?",
+   "needs": [
+    "decision",
+    "approval"
+   ],
+   "pieces": [
+    "P-017",
+    "P-069",
+    "S-diente"
+   ]
+  },
+  {
+   "id": "V-188",
+   "floor": "tests",
+   "value": "Te enteras cuando un requisito que aprobaste se ha quedado sin caso o sin prueba, porque la comprobación falla.",
+   "done": "Se ejecuta el control sobre requisitos aprobados y pasa cuando sus casos y pruebas existen y se ejecutan. Al retirar un caso, eliminar su prueba u omitir su ejecución por separado, falla e identifica el requisito afectado, salvo excepción expresa y vigente.",
+   "question": "¿Apruebas los requisitos y los casos que deberán comprobarse cada vez que cambie la aplicación?",
+   "needs": [
+    "approval"
+   ],
+   "pieces": [
+    "P-043"
+   ]
+  },
+  {
+   "id": "V-202",
+   "floor": "tests",
+   "value": "Tienes una lista, aprobada por ti, de lo que las pruebas no pueden comprobar y por qué, y te lo enseñan cuando cambia.",
+   "done": "Se abre la lista aprobada de aspectos que las pruebas no pueden comprobar y sus motivos, distinguiendo lo simulado de lo observado realmente. Al modificar una exclusión, se presenta la diferencia a quien encargó la aplicación y la aprobación anterior deja de cubrirla.",
+   "question": "¿Apruebas lo que quedará fuera de las pruebas, sus motivos y los cambios respecto a la lista anterior?",
+   "needs": [
+    "approval"
+   ],
+   "pieces": [
+    "P-081",
+    "S-cierre"
+   ]
+  },
+  {
+   "id": "V-039",
+   "floor": "data",
+   "value": "Se comprueba qué sucede cuando dos operaciones actúan simultáneamente sobre los mismos datos, cuando aplica.",
+   "done": "Se lanzan a la vez altas compatibles y cambios incompatibles sobre los mismos datos. Las altas compatibles permanecen; si compiten por una clave única, solo prospera una y la otra recibe el rechazo acordado. Nada se pierde en silencio, y se comprueba tras reiniciar. Para descartarlo, se demuestra que ninguna operación puede coincidir con otra.",
+   "pieces": [
+    "P-144"
+   ]
+  },
+  {
+   "id": "V-040",
+   "floor": "data",
+   "value": "Se comprueba qué sucede si una operación queda a medias o se repite, incluido averiguar si ya ocurrió antes de repetir su efecto.",
+   "done": "Se interrumpe una operación y se oculta la respuesta de otra terminada; después se reinicia y se repiten ambas. Solo quedan estados completos, se comprueba si cada operación ya ocurrió antes de repetir su efecto y dos operaciones iguales pero independientes conservan efectos separados.",
+   "pieces": [
+    "P-034",
+    "P-144"
+   ]
+  },
+  {
+   "id": "V-042",
+   "floor": "data",
+   "value": "Se comprueban vencimientos, cambios de fecha y datos antiguos cuando el paso del tiempo afecta al comportamiento.",
+   "done": "Con fechas controladas se ejecutan cambios de día, mes y año, años bisiestos, vencimientos y cambios de hora pertinentes. Al reabrir datos antiguos, los resultados corresponden al periodo correcto y se cumplen los plazos; descartarlo exige demostrar que ninguna regla depende del tiempo.",
+   "pieces": [
+    "P-144"
+   ]
+  },
+  {
+   "id": "V-091",
+   "floor": "data",
+   "value": "El programa detecta un esquema de datos incompatible y se detiene con una explicación de las versiones implicadas.",
+   "done": "Se inicia la aplicación con datos de formato incompatible: se detiene antes de atender operaciones o modificar información e indica versiones presente, encontrada y admitidas, y cómo proceder. Con datos compatibles arranca; descartarlo exige demostrar que no interpreta datos cuyo formato pueda variar.",
+   "pieces": [
+    "S-versiones-coordinadas"
+   ]
+  },
+  {
+   "id": "V-092",
+   "floor": "data",
+   "value": "Las migraciones quedan versionadas y permiten una transición compatible antes de retirar lo antiguo.",
+   "done": "Se ejecutan conversiones numeradas sobre copias antiguas: conservan el original, registran cada paso una sola vez y permiten que la aplicación nueva use ambos formatos. Lo antiguo permanece hasta una versión posterior; descartarlo exige demostrar que no hay formatos anteriores que convertir.",
+   "pieces": [
+    "P-047",
+    "S-versiones-coordinadas"
+   ]
+  },
+  {
+   "id": "V-094",
+   "floor": "data",
+   "value": "La vuelta a una versión anterior se ensaya con los datos ya migrados antes del despliegue.",
+   "done": "Antes de publicar, se ejecuta la versión nueva, se convierten los datos y se arranca la anterior sobre esos mismos datos. Las instrucciones y resultados fechados demuestran consultas correctas sin restaurar copias antiguas. Se descarta si se acredita que no existe versión anterior o que el cambio no convierte datos.",
+   "pieces": [
+    "P-047",
+    "S-versiones-coordinadas"
+   ]
+  },
+  {
+   "id": "V-095",
+   "floor": "data",
+   "value": "La recuperación de una copia se prueba en un entorno separado, comprobando datos y una operación nueva de la aplicación.",
+   "done": "Se restaura una copia en un entorno separado, se arranca la aplicación y se comparan recuentos, valores y registros con el original. Una escritura nueva permanece tras reiniciar; si la aplicación solo consulta, se repite una consulta conocida. El original sigue intacto. Para descartarlo, se demuestra que no hay información persistente que recuperar.",
+   "pieces": [
+    "P-148"
+   ]
+  },
+  {
+   "id": "V-096",
+   "floor": "data",
+   "value": "Sabes qué información cubre la copia de seguridad, cuánto tarda en restaurarse y qué se perdería al recuperarla.",
+   "done": "Se contrasta la guía con una recuperación reproducible: constan contenido incluido y excluido, ubicación, antigüedad y duración medida para ese volumen. Se identifican los cambios que se perderían y el efecto de perder el almacenamiento original; descartarlo exige acreditar que no hay información recuperable.",
+   "pieces": [
+    "P-148"
+   ]
+  },
+  {
+   "id": "V-041",
+   "floor": "security",
+   "value": "Se comprueba que otra persona con permisos distintos no pueda acceder o modificar lo que no le corresponde.",
+   "done": "Se ejecutan lecturas y cambios con cada permiso permitido y denegado, incluido el acceso sin identificación cuando corresponda. La aplicación autoriza únicamente lo previsto, sin revelar ni alterar información ajena; descartar diferencias de permisos exige demostrar que todas las operaciones son legítimamente públicas.",
+   "pieces": [
+    "P-144"
+   ]
+  },
+  {
+   "id": "V-061",
+   "floor": "security",
+   "value": "Los riesgos aplicables del catálogo OWASP elegido se convierten en requisitos y casos comprobables.",
+   "done": "Se revisan los riesgos OWASP 2025: control de acceso roto, configuración incorrecta, cadena de suministro, criptografía, inyección, diseño inseguro, autenticación, integridad, registro y alertas, condiciones excepcionales. Cada riesgo aplicable tiene requisito, caso y prueba ejecutada que sigue señalando incumplimientos aceptados; cada descarte conserva justificación comprobable.",
+   "question": "¿Quién podrá acceder, qué protección necesita la información y quién recibirá los avisos de seguridad?",
+   "needs": [
+    "decision"
+   ],
+   "pieces": [
+    "S-seguridad"
+   ],
+   "parts": [
+    {
+     "id": "OWASP-01",
+     "value": "OWASP 2025 A01: Pérdida de control de acceso",
+     "done": "Para Pérdida de control de acceso, riesgo A01 de OWASP 2025, se comprueban accesos y operaciones con y sin permiso: ningún acceso indebido debe prosperar. Descartar restricciones exige demostrar que toda la información y todas las operaciones están destinadas a cualquiera que pueda alcanzar la aplicación."
+    },
+    {
+     "id": "OWASP-02",
+     "value": "OWASP 2025 A02: Configuración de seguridad incorrecta",
+     "done": "Para Configuración de seguridad incorrecta, riesgo A02 de OWASP 2025, se arranca la entrega y se compara lo accesible con lo autorizado. No deben quedar expuestos datos privados, copias, configuraciones, registros ni detalles de depuración por ninguno de sus medios de acceso."
+    },
+    {
+     "id": "OWASP-03",
+     "value": "OWASP 2025 A03: Fallos en la cadena de suministro de software",
+     "done": "Para Fallos en la cadena de suministro de software, riesgo A03 de OWASP 2025, se ejecuta la comprobación de componentes, herramientas y entorno frente al inventario autorizado y los avisos vigentes. Debe rechazar procedencias sin revisar, versiones distintas de las fijadas y avisos bloqueantes sin excepción vigente."
+    },
+    {
+     "id": "OWASP-04",
+     "value": "OWASP 2025 A04: Fallos criptográficos",
+     "done": "Para Fallos criptográficos, riesgo A04 de OWASP 2025, se comprueban comunicaciones, almacenamiento y copias: la información protegida no debe quedar legible sin autorización y las conexiones deben validar identidad y cifrado. Descartar una protección exige demostrar que no existen los datos o comunicaciones que la necesitan."
+    },
+    {
+     "id": "OWASP-05",
+     "value": "OWASP 2025 A05: Inyección",
+     "done": "Para Inyección, riesgo A05 de OWASP 2025, se introducen datos de prueba con signos especiales y se recorren sus usos, presentación y exportación. Deben seguir tratándose como datos, sin convertirse en instrucciones; descartar una vía exige demostrar que ninguna entrada puede llegar a ella."
+    },
+    {
+     "id": "OWASP-06",
+     "value": "OWASP 2025 A06: Diseño inseguro",
+     "done": "Para Diseño inseguro, riesgo A06 de OWASP 2025, se ejecutan casos que cuestionen las reglas de protección, incluidos cambios simultáneos: ninguna modificación desactualizada debe destruir otra confirmada sin advertencia ni resolución. Descartar concurrencia exige demostrar que ninguna persona, proceso o dispositivo puede producirla."
+    },
+    {
+     "id": "OWASP-07",
+     "value": "OWASP 2025 A07: Fallos de autenticación",
+     "done": "Para Fallos de autenticación, riesgo A07 de OWASP 2025, se comprueban accesos válidos, inválidos, caducados y revocados, además del límite de intentos fallidos. Solo deben aceptarse los autorizados; descartar identificación exige demostrar que ninguna función ni información necesita distinguir quién accede."
+    },
+    {
+     "id": "OWASP-08",
+     "value": "OWASP 2025 A08: Fallos de integridad del software o de los datos",
+     "done": "Para Fallos de integridad del software o de los datos, riesgo A08 de OWASP 2025, se verifica la entrega contra una huella registrada independientemente y las copias antes de restaurarlas. Deben rechazarse alteraciones; omitir restauración exige demostrar que no existen datos persistentes que recuperar."
+    },
+    {
+     "id": "OWASP-09",
+     "value": "OWASP 2025 A09: Fallos de registro y alertas de seguridad",
+     "done": "Para Fallos de registro y alertas de seguridad, riesgo A09 de OWASP 2025, se reproducen sucesos de seguridad hasta el umbral acordado. Deben registrarse suceso, hora y resultado, y avisarse al responsable sin revelar secretos ni datos sensibles; los sucesos descartados requieren evidencia de imposibilidad.",
+     "question": "¿Quién debe recibir los avisos de seguridad y cuándo quieres que se le avise?"
+    },
+    {
+     "id": "OWASP-10",
+     "value": "OWASP 2025 A10: Gestión incorrecta de condiciones excepcionales",
+     "done": "Para Gestión incorrecta de condiciones excepcionales, riesgo A10 de OWASP 2025, se simulan fallos de operaciones y, si persiste información, escrituras fallidas y datos incompletos al arrancar. Debe avisarse sin detalles internos ni falso éxito y conservarse el último estado válido; descartar persistencia exige demostrar su ausencia."
+    }
+   ]
+  },
+  {
+   "id": "V-062",
+   "floor": "security",
+   "value": "Los análisis de seguridad y dependencias forman parte de la integración y sus hallazgos bloqueantes se tratan como fallos.",
+   "done": "Se abren los resultados de cada cambio y constan revisiones de código, secretos y componentes, con fuentes fechadas y reglas aprobadas. Una revisión limpia pasa y los hallazgos bloqueantes preparados fallan, sin ocultar consultas fallidas ni aceptar excepciones caducadas.",
+   "question": "¿Qué problemas de seguridad deben impedir aceptar un cambio y quién podrá autorizar excepciones?",
+   "needs": [
+    "decision",
+    "activation",
+    "ci",
+    "advisories"
+   ],
+   "pieces": [
+    "P-051",
+    "P-052",
+    "P-080"
+   ]
+  },
+  {
+   "id": "V-063",
+   "floor": "security",
+   "value": "No se copian secretos en código, conversación o diario, y se pide comprobar lo preparado para el commit.",
+   "done": "Se revisan instrucciones, código, conversaciones y registros conservados sin mostrar secretos, y se exige revisar el contenido antes de incorporarlo al historial compartido. Sobre una selección no vacía, la comprobación detecta un secreto ficticio sin imprimirlo y deja constancia de la revisión.",
+   "pieces": [
+    "P-038",
+    "S-datos-sensibles"
+   ]
+  },
+  {
+   "id": "V-065",
+   "floor": "security",
+   "value": "Los datos sensibles se identifican y se sigue su recorrido para comprobar dónde pueden mostrarse, guardarse o enviarse.",
+   "done": "Se abre la relación de datos sensibles y sus destinos permitidos; con información ficticia se recorre su presentación, transmisión, almacenamiento, copias, exportaciones y registros. Cada recorrido respeta los permisos; descartarlo exige revisar todos los datos tratados y justificar que ninguno es sensible.",
+   "pieces": [
+    "S-datos-sensibles"
+   ]
+  },
+  {
+   "id": "V-066",
+   "floor": "security",
+   "value": "Hay un inventario de dependencias directas e indirectas y de sus versiones y soporte conocido.",
+   "done": "Se contrasta un inventario fechado con las versiones fijadas y realmente utilizadas, incluyendo componentes directos, indirectos, entorno de ejecución y herramientas de pruebas y entrega. Cada versión tiene fuente de soporte o desconocimiento justificado; cualquier ausencia de componentes externos se demuestra con esa comparación.",
+   "pieces": [
+    "S-comprobar-dependencias",
+    "P-044"
+   ]
+  },
+  {
+   "id": "V-068",
+   "floor": "security",
+   "value": "Conoces las vulnerabilidades conocidas que afectan a las versiones utilizadas y qué quedó sin consultar.",
+   "done": "Se coteja el informe de vulnerabilidades con todas las versiones utilizadas: constan fuente, fecha, componentes consultados y avisos aplicables con identificador, gravedad y versión corregida disponible. Se distinguen expresamente componentes sin avisos, no consultados, consultas fallidas y dudas sobre la aplicación de un aviso.",
+   "needs": [
+    "advisories"
+   ],
+   "pieces": [
+    "S-detectar-vulnerabilidades",
+    "P-044"
+   ]
+  },
+  {
+   "id": "V-070",
+   "floor": "security",
+   "value": "Antes de añadir una dependencia se revisan su necesidad, existencia, mantenimiento y licencia.",
+   "done": "Se revisa cada incorporación y se acredita, antes de añadirla, su necesidad frente a capacidades existentes, identidad exacta, procedencia, mantenimiento, última publicación y licencia. Si no hubo incorporaciones, el historial lo confirma y se demuestra el procedimiento con una propuesta sin instalarla.",
+   "pieces": [
+    "P-044",
+    "P-037"
+   ]
+  },
+  {
+   "id": "V-071",
+   "floor": "security",
+   "value": "La instalación puede exigir el fichero de bloqueo y evitar que scripts de paquetes se ejecuten sin aprobación.",
+   "done": "En una copia limpia, la instalación acepta solo versiones fijadas y falla si falta o discrepa el archivo que las recoge. Un componente ficticio no ejecuta instrucciones de instalación sin autorización específica para esa versión; descartarlo exige demostrar que no se instalan componentes externos.",
+   "needs": [
+    "ci"
+   ],
+   "pieces": [
+    "P-147"
+   ]
+  },
+  {
+   "id": "V-213",
+   "floor": "security",
+   "value": "Tienes disponible un procedimiento para revisar versiones, soporte y actualizaciones de tus bibliotecas y ver qué cambiaría antes de actualizar.",
+   "done": "Se sigue el procedimiento de actualización y se muestran versiones actuales y disponibles, fechas, soporte y diferencias entre correcciones de seguridad, cambios compatibles e incompatibles. La propuesta detalla versiones y líneas afectadas sin modificar nada; descartarlo exige demostrar que no existen bibliotecas utilizadas.",
+   "pieces": [
+    "P-044",
+    "S-comprobar-dependencias"
+   ]
+  },
+  {
+   "id": "V-214",
+   "floor": "security",
+   "value": "Tienes disponible un procedimiento para buscar vulnerabilidades conocidas en tus bibliotecas que solo manda fuera sus nombres y versiones.",
+   "done": "Se ejecuta el procedimiento con una lista ficticia y se inspecciona lo enviado: únicamente salen nombres, versiones y registros de origen de bibliotecas públicas. Las privadas quedan excluidas y las consultas fallidas se identifican; descartarlo exige demostrar que no se utilizan bibliotecas.",
+   "needs": [
+    "advisories"
+   ],
+   "pieces": [
+    "P-044",
+    "S-detectar-vulnerabilidades"
+   ]
+  },
+  {
+   "id": "V-224",
+   "floor": "security",
+   "value": "El agente no escribe tus claves ni contraseñas en el código ni en la bitácora.",
+   "done": "Se revisan el código y el registro de trabajo, incluidas sus versiones guardadas: solo contienen referencias o ejemplos ficticios, y los secretos reales permanecen fuera del historial compartido. La comprobación identifica una marca secreta de prueba sin reproducir su contenido.",
+   "pieces": [
+    "P-038",
+    "S-datos-sensibles"
+   ]
+  },
+  {
+   "id": "V-072",
+   "floor": "delivery",
+   "value": "La CI puede quedar limitada en permisos, aislada del código no confiable y ligada a versiones exactas de acciones e imágenes.",
+   "done": "Se revisan la configuración y una ejecución de las comprobaciones automáticas: los cambios externos se prueban aislados, sin secretos, escritura ni textos convertidos en órdenes. Las herramientas e imágenes tienen versiones exactas verificables y los permisos adicionales quedan limitados al paso autorizado.",
+   "needs": [
+    "activation",
+    "ci"
+   ],
+   "pieces": [
+    "P-147"
+   ]
+  },
+  {
+   "id": "V-073",
+   "floor": "delivery",
+   "value": "Puedes relacionar el paquete entregado con sus componentes y con la construcción de la CI que lo produjo.",
+   "done": "Se calcula la huella identificativa de la entrega y se compara con el registro de su construcción, que identifica ejecución, revisión del código y componentes con sus versiones. La comprobación debe rechazar una entrega distinta o una procedencia que no corresponda.",
+   "needs": [
+    "ci"
+   ],
+   "pieces": [
+    "P-044",
+    "S-auditar-agente",
+    "S-entregar"
+   ]
+  },
+  {
+   "id": "V-090",
+   "floor": "delivery",
+   "value": "La versión comunica si el cambio corrige, amplía o rompe compatibilidad y queda vinculada al código entregado.",
+   "done": "Se comparan dos entregas y se comprueba que la numeración distingue correcciones, ampliaciones y cambios incompatibles en funciones, datos o comunicaciones, coincidiendo en código, entrega, arranque y registros. Si es la primera versión, el historial debe demostrar que no existe una entrega anterior que comparar.",
+   "pieces": [
+    "P-046",
+    "S-versiones-coordinadas"
+   ]
+  },
+  {
+   "id": "V-097",
+   "floor": "delivery",
+   "value": "Una entrega se reconstruye y prueba en una copia limpia para descubrir dependencias ocultas del entorno de trabajo.",
+   "done": "Se obtiene la revisión entregada en un entorno limpio, se reconstruye únicamente con los recursos declarados y se ejecutan todas las pruebas. Deben pasar sin archivos ni ajustes del entorno original; la aplicación arranca y la huella de la entrega coincide con la construcción automática correspondiente.",
+   "needs": [
+    "ci"
+   ],
+   "pieces": [
+    "S-entregar"
+   ]
+  },
+  {
+   "id": "V-098",
+   "floor": "delivery",
+   "value": "Cada entrega conserva el commit, los cambios y la identidad del artefacto comprobado; un resultado de CI de otra revisión no basta.",
+   "done": "Se abre el registro de entrega y se comprueban la versión, la revisión exacta del código, los cambios incluidos, los resultados automáticos y la huella de lo probado. La verificación debe rechazar tanto resultados de otra revisión como una entrega diferente.",
+   "needs": [
+    "ci"
+   ],
+   "pieces": [
+    "S-entregar"
+   ]
+  },
+  {
+   "id": "V-099",
+   "floor": "delivery",
+   "value": "Puedes disponer de integración y entornos de entrega locales, con paso a producción sujeto a tu aprobación.",
+   "done": "Se repite la entrega local en dos entornos separados con datos ficticios, desde las comprobaciones automáticas hasta el arranque y la verificación. El paso al uso real debe bloquearse sin aprobación, aceptar únicamente la entrega autorizada y dejar intactos los datos reales durante las pruebas.",
+   "question": "Tras revisar las pruebas y cómo volver atrás, ¿autorizas poner esta versión de la aplicación en uso?",
+   "needs": [
+    "ci",
+    "activation",
+    "approval"
+   ],
+   "pieces": [
+    "P-045",
+    "P-043"
+   ]
+  },
+  {
+   "id": "V-100",
+   "floor": "delivery",
+   "value": "Puedes arrancar y parar la aplicación de forma repetible, sin procesos abandonados y sabiendo dónde acceder.",
+   "done": "Siguiendo la guía, se intenta arrancar dos veces la aplicación, se accede por los medios indicados y se intenta detenerla dos veces. Debe mantenerse el número previsto de instancias, liberarse los recursos al parar y permitirse otro arranque sin procesos abandonados.",
+   "pieces": [
+    "P-018"
+   ]
+  },
+  {
+   "id": "V-101",
+   "floor": "delivery",
+   "value": "Puedes definir un interruptor de emergencia para operaciones críticas, con autorización, registro y respuesta comprobable.",
+   "done": "Se activa y desactiva la parada de emergencia: suspende las operaciones elegidas con la respuesta prevista, conserva los datos y mantiene las consultas permitidas. Ambas acciones requieren autorización y registran quién, cuándo y por qué; descartarla exige demostrar que ninguna operación necesita detenerse para limitar daños.",
+   "question": "¿Qué acciones deben poder detenerse en una emergencia, cuáles deben continuar y quién puede detenerlas y reanudarlas?",
+   "needs": [
+    "decision",
+    "activation"
+   ],
+   "pieces": [
+    "P-012"
+   ]
+  },
+  {
+   "id": "V-102",
+   "floor": "delivery",
+   "value": "Las llamadas a servicios externos tienen respuesta de fallo, espera máxima y reintentos limitados para evitar bloqueos y efectos duplicados.",
+   "done": "Se provocan demoras, errores y respuestas perdidas en las comunicaciones externas: deben respetarse la espera máxima y los reintentos limitados, avisarse del fallo y consultarse el estado antes de repetir efectos. Descartarlo exige demostrar que ni la aplicación ni su mantenimiento realizan llamadas externas.",
+   "needs": [
+    "advisories"
+   ],
+   "pieces": [
+    "P-034"
+   ]
+  },
+  {
+   "id": "V-103",
+   "floor": "delivery",
+   "value": "Hay una guía de uso con ejemplos reproducibles de lo que el programa permite hacer.",
+   "done": "Una persona ajena al desarrollo abre la guía y reproduce sus ejemplos usando únicamente las instrucciones y los recursos indicados. Debe poder acceder a la aplicación y repetir todas las operaciones descritas, obteniendo los resultados y mensajes anunciados.",
+   "needs": [
+    "browser"
+   ],
+   "pieces": [
+    "P-061",
+    "S-documentar"
+   ]
+  },
+  {
+   "id": "V-104",
+   "floor": "delivery",
+   "value": "Hay documentación para configurar, comprobar y mantener la aplicación, incluida orientación sobre qué mirar si falla.",
+   "done": "Se sigue la documentación para configurar, arrancar, comprobar, parar, actualizar y, cuando conserva datos, respaldar y recuperar la aplicación. Ante fallos provocados en una copia, permite diagnosticar y actuar sin pérdidas; omitir respaldo y recuperación exige demostrar que no existe información persistente que conservar.",
+   "pieces": [
+    "S-documentar"
+   ]
+  },
+  {
+   "id": "V-105",
+   "floor": "delivery",
+   "value": "Hay un resumen comprensible para quien decide, con destinatarios, posibilidades y límites del producto.",
+   "done": "Se abre el resumen del producto y se contrasta con la entrega: explica para quién sirve, qué permite hacer, qué necesita para funcionar y cuáles son sus límites. Una persona sin conocimientos técnicos puede reconocer sus posibilidades y restricciones sin consultar el código.",
+   "pieces": [
+    "S-documentar",
+    "P-061"
+   ]
+  },
+  {
+   "id": "V-106",
+   "floor": "delivery",
+   "value": "La documentación se contrasta con el funcionamiento y una persona revisa si la explicación de uso se entiende.",
+   "done": "Se reproducen los ejemplos de uso y se contrastan la guía de mantenimiento y el resumen con la aplicación. Se conserva una revisión humana fechada de esa documentación, con lo entendido, las dudas y las correcciones comprobadas, vinculada a la versión revisada.",
+   "question": "¿La guía te permite empezar a usar la aplicación y comprobar el resultado, o hay algún paso que debamos aclarar?",
+   "needs": [
+    "browser",
+    "approval"
+   ],
+   "pieces": [
+    "S-documentar",
+    "P-061"
+   ]
+  },
+  {
+   "id": "V-187",
+   "floor": "delivery",
+   "value": "Con una sola orden sabes si un cambio pasa lo exigido, en tu ordenador igual que en la integración continua.",
+   "done": "Se ejecuta la orden documentada en un ordenador y se consulta la ejecución automática del mismo cambio. Ambas deben aplicar todos los controles obligatorios, mostrar sus resultados y devolver éxito únicamente cuando todos pasan; un fallo introducido debe producir error en ambas.",
+   "needs": [
+    "ci"
+   ],
+   "pieces": [
+    "P-043",
+    "P-075"
+   ]
+  },
+  {
+   "id": "V-205",
+   "floor": "delivery",
+   "value": "La comprobación se ejecuta en cada cambio y sabes qué tienes que configurar tú para que no se integre nada que falle.",
+   "done": "Se sigue la guía para activar las comprobaciones obligatorias sobre la versión principal y se presentan un cambio defectuoso y su corrección. Los registros deben mostrar ejecución automática en ambos casos, rechazo del primero sin incorporarlo y aceptación del segundo tras superar los controles.",
+   "needs": [
+    "activation",
+    "ci"
+   ],
+   "pieces": [
+    "P-043",
+    "P-045",
+    "P-139"
+   ]
+  },
+  {
+   "id": "V-043",
+   "floor": "care",
+   "value": "Los fallos de las comprobaciones configuradas aparecen después de editar, sin esperar al cierre.",
+   "done": "Con los avisos activos, se guarda un cambio que rompe una comprobación rápida mediante edición directa y por cada vía de terminal reconocida. El fallo debe aparecer automáticamente antes de registrar o cerrar el trabajo, y la corrección debe provocar otra ejecución satisfactoria.",
+   "needs": [
+    "activation"
+   ],
+   "pieces": [
+    "H-03",
+    "P-039"
+   ]
+  },
+  {
+   "id": "V-044",
+   "floor": "care",
+   "value": "Antes de cerrar o integrar se ejecuta la comprobación completa exigida, incluidas otras plataformas cuando corresponda.",
+   "done": "Se abren las evidencias de cierre e incorporación de una revisión exacta, sin cambios pendientes, y se comprueba que todos los controles pasan en cada plataforma comprometida. Cualquier fallo u omisión obligatoria debe bloquear ambos pasos; una plataforma declarada sin ejecución no cuenta como comprobada.",
+   "needs": [
+    "ci",
+    "browser"
+   ],
+   "pieces": [
+    "P-043",
+    "P-045",
+    "P-075",
+    "P-139"
+   ]
+  },
+  {
+   "id": "V-049",
+   "floor": "care",
+   "value": "Las ediciones reconocidas sobre material protegido preguntan o se bloquean antes de ejecutarse.",
+   "done": "Se intenta editar material protegido desde el editor y mediante una orden de terminal reconocida, con las protecciones activadas. Antes de escribir debe solicitarse permiso o bloquearse la acción; denegar el permiso conserva el original y una edición autorizada sí se realiza.",
+   "needs": [
+    "activation"
+   ],
+   "pieces": [
+    "H-02",
+    "H-08",
+    "P-037",
+    "P-043",
+    "P-105",
+    "P-138",
+    "P-139"
+   ]
+  },
+  {
+   "id": "V-051",
+   "floor": "care",
+   "value": "Cada zona protegida tiene un responsable elegido por una persona, incluida la configuración que protege el proyecto.",
+   "done": "Se compara la asignación aprobada de responsables con todas las zonas protegidas del proyecto, incluidas las instrucciones, pruebas y configuración de sus protecciones. Cada zona y la propia lista de responsables deben tener una persona identificable, y el control debe seleccionar a quien corresponde.",
+   "question": "¿Quién debe aprobar los cambios de cada parte protegida del proyecto, incluidas sus protecciones y la lista de responsables?",
+   "needs": [
+    "decision"
+   ],
+   "pieces": [
+    "P-139",
+    "P-043",
+    "P-068"
+   ]
+  },
+  {
+   "id": "V-052",
+   "floor": "care",
+   "value": "Cambiar una regla exige una propuesta y una aprobación de la revisión exacta; una modificación posterior invalida esa aprobación.",
+   "done": "Se tramita un cambio de regla: propuesta justificada, aprobación del contenido y actualización conjunta del requisito, casos, pruebas e inventario. La incorporación exige aprobación del responsable para esa revisión exacta, conservada fuera del control del autor; cualquier modificación posterior debe invalidarla y bloquear de nuevo.",
+   "question": "¿Apruebas esta versión concreta del cambio de regla y los resultados mostrados para los casos afectados?",
+   "needs": [
+    "approval",
+    "activation",
+    "ci"
+   ],
+   "pieces": [
+    "P-073",
+    "P-114",
+    "S-cambiar-regla",
+    "P-017",
+    "P-043",
+    "P-057",
+    "P-068",
+    "P-074",
+    "P-139",
+    "S-proponer-cambio"
+   ]
+  },
+  {
+   "id": "V-053",
+   "floor": "care",
+   "value": "Se detecta la desaparición, desactivación o alteración indebida de pruebas aprobadas y su desacuerdo con los casos que deben comprobar.",
+   "done": "Partiendo de casos y pruebas aprobados, se intenta borrarlos, omitirlos, cambiar resultados sin permiso, retirarlos del inventario o introducir contradicciones. El control de incorporación debe rechazar cada alteración, incluidas las coordinadas sin autorización, y aceptar un cambio correcto y autorizado.",
+   "question": "¿Apruebas estos casos, sus resultados esperados y las pruebas que los comprueban como referencia para futuros cambios?",
+   "needs": [
+    "approval",
+    "ci"
+   ],
+   "pieces": [
+    "P-074",
+    "P-140",
+    "P-017",
+    "P-035",
+    "P-037",
+    "P-043",
+    "P-069",
+    "P-105",
+    "P-139",
+    "S-diente"
+   ]
+  },
+  {
+   "id": "V-055",
+   "floor": "care",
+   "value": "Las propias protecciones se ensayan con casos que deben pasar y fallar antes de considerarlas activas.",
+   "done": "Antes de declarar activa cada protección, se repiten un caso permitido y otro que deba bloquearse o generar un aviso por un motivo identificado. Se conservan los resultados observados en la edición y en la incorporación real de cambios, según dónde deba actuar cada control.",
+   "needs": [
+    "activation",
+    "ci"
+   ],
+   "pieces": [
+    "P-043",
+    "P-138",
+    "P-140",
+    "H-02",
+    "H-08",
+    "P-141"
+   ]
+  },
+  {
+   "id": "V-056",
+   "floor": "care",
+   "value": "Sabes qué está protegido por comprobaciones ejecutables, qué depende de instrucciones y qué sigue sin proteger.",
+   "done": "Se abre el inventario de protecciones y se compara cada regla con sus ejecuciones reales. Debe distinguir bloqueos, avisos, controles preparados sin activar, instrucciones sin comprobación automática y aspectos desprotegidos, con límites que coincidan con lo observado al probarlos.",
+   "pieces": [
+    "H-02",
+    "H-08",
+    "P-037",
+    "P-041",
+    "P-043",
+    "P-069",
+    "P-081",
+    "P-138",
+    "P-139",
+    "S-auditar-agente"
+   ]
+  },
+  {
+   "id": "V-079",
+   "floor": "care",
+   "value": "Cada cambio tiene un expediente separado con motivo, alcance, exclusiones y deltas sobre lo vigente.",
+   "done": "Se comparan las peticiones y el historial de cambios con sus expedientes: cada cambio debe tener uno propio con motivo, alcance y exclusiones. Debe precisar qué añade, modifica o retira respecto de lo vigente y separar las propuestas pendientes de los acuerdos aprobados.",
+   "pieces": [
+    "P-027",
+    "P-104",
+    "P-116",
+    "P-117",
+    "S-proponer-cambio",
+    "P-017",
+    "P-057",
+    "S-cierre",
+    "S-incorporar-cambio"
+   ]
+  },
+  {
+   "id": "V-111",
+   "floor": "care",
+   "value": "Las reglas generales, las de proyecto y los procedimientos específicos tienen un lugar y un alcance distinguibles.",
+   "done": "Se abren las instrucciones y se localizan por separado las reglas generales, las del proyecto y los procedimientos específicos, con su alcance indicado. Ante una edición ordinaria y otra de pruebas, debe poder determinarse qué reglas se aplican y cuándo se cargan.",
+   "pieces": [
+    "P-018",
+    "P-111",
+    "H-01"
+   ]
+  },
+  {
+   "id": "V-113",
+   "floor": "care",
+   "value": "Hay un relevo actualizado con tarea activa, decisiones, pendientes y último punto conocido de trabajo.",
+   "done": "Se abre la nota de relevo y se contrasta con el historial y la última ejecución. Debe identificar responsable, tarea activa o cierre, decisiones, pendientes, último avance y última revisión con pruebas superadas, sin presentar instrucciones antiguas como si siguieran vigentes.",
+   "pieces": [
+    "P-019",
+    "H-01"
+   ]
+  },
+  {
+   "id": "V-118",
+   "floor": "care",
+   "value": "Los temporales pueden borrarse sin perder trabajo valioso ni romper referencias permanentes.",
+   "done": "En una copia del proyecto se elimina todo el contenido temporal y se comprueba que permanecen las fuentes, decisiones, pruebas, evidencias y entregas valiosas. La aplicación debe arrancar, las comprobaciones deben poder repetirse y las referencias permanentes deben seguir resolviéndose.",
+   "pieces": [
+    "P-020",
+    "P-017"
+   ]
+  },
+  {
+   "id": "V-138",
+   "floor": "care",
+   "value": "La estructura documental puede comprobarse para detectar identificadores duplicados, relaciones rotas, estados incoherentes y casos sin pruebas, validando antes el comprobador con casos de conformidad.",
+   "done": "Se ejecuta el comprobador documental con un conjunto válido y copias que contengan, por separado, identificadores duplicados, relaciones rotas, estados incompatibles y casos sin pruebas exigibles. Debe aceptar el conjunto válido, localizar cada defecto y después comprobar la documentación real.",
+   "pieces": [
+    "P-017"
+   ]
+  },
+  {
+   "id": "V-145",
+   "floor": "care",
+   "value": "Las reglas que lee el agente están escritas con acción, motivo y condiciones, y las que parecen anticuadas frente al código se señalan.",
+   "done": "Se leen las reglas del agente y se contrastan con el código y las órdenes disponibles. Cada una debe expresar acción, condiciones y motivo; las posibles reglas desfasadas deben señalarse con su discrepancia y una propuesta de resolución, sin revocar acuerdos por iniciativa propia.",
+   "pieces": [
+    "P-055"
+   ]
+  },
+  {
+   "id": "V-149",
+   "floor": "care",
+   "value": "Las pruebas con los resultados que acordasteis quedan protegidas para que el agente no las cambie por su cuenta.",
+   "done": "Se intenta modificar una prueba aprobada o su resultado sin permiso: el control de edición debe impedirlo o solicitar autorización. Al presentar también cambios en el inventario y los controles locales, una referencia independiente debe permitir rechazar la incorporación no autorizada.",
+   "question": "¿Apruebas estas pruebas y sus resultados como referencia que solo podrá cambiar con una nueva aprobación de su responsable?",
+   "needs": [
+    "approval",
+    "activation",
+    "ci"
+   ],
+   "pieces": [
+    "P-035",
+    "P-037",
+    "P-105",
+    "P-139",
+    "P-140"
+   ]
+  },
+  {
+   "id": "V-177",
+   "floor": "care",
+   "value": "Cada cambio propuesto tiene su carpeta, con lo que toca en los requisitos y, al terminar, su evidencia; los integrados quedan archivados.",
+   "done": "Se abre la carpeta de cada propuesta y se identifican los requisitos afectados y, cuando ha terminado, las pruebas de lo ejecutado y sus resultados. Los cambios incorporados deben estar archivados con su revisión exacta del código y distinguirse claramente de los que siguen abiertos.",
+   "pieces": [
+    "S-cierre",
+    "S-incorporar-cambio",
+    "S-proponer-cambio"
+   ]
+  },
+  {
+   "id": "V-185",
+   "floor": "care",
+   "value": "Lo que apruebas cuenta con una protección que se ejecuta, y no solo con una instrucción que el agente tiene que recordar.",
+   "done": "Se comparan todos los acuerdos aprobados con las protecciones ejecutadas en cada envío de cambios, sin dejar ninguno fuera. En una copia, una alteración no autorizada de lo aprobado debe provocar un rechazo efectivo aunque las demás pruebas sigan pasando.",
+   "question": "¿Apruebas estos acuerdos y las comprobaciones que deben protegerlos cada vez que cambie la aplicación?",
+   "needs": [
+    "approval",
+    "activation",
+    "ci"
+   ],
+   "pieces": [
+    "H-02",
+    "H-08",
+    "P-037"
+   ]
+  },
+  {
+   "id": "V-191",
+   "floor": "care",
+   "value": "Cuando la comprobación rechaza algo, sabes qué fichero es, qué acuerdo lo protege y quién responde de él.",
+   "done": "Se provoca un rechazo por modificar material protegido y se lee el aviso resultante. Debe identificar el fichero, el acuerdo afectado, el motivo y la persona responsable según la asignación vigente, incluso cuando el cambio consiste en borrar el fichero.",
+   "question": "¿Quién debe figurar como responsable de cada acuerdo protegido cuando se rechace un cambio?",
+   "needs": [
+    "decision"
+   ],
+   "pieces": [
+    "P-043",
+    "P-140"
+   ]
+  },
+  {
+   "id": "V-192",
+   "floor": "care",
+   "value": "Te enteras cuando el código de un requisito cambia sin su ficha, o la ficha sin el código, y no hay un motivo escrito.",
+   "done": "Desde una revisión conocida, se modifica solo el código asociado a un requisito y después solo su descripción. El control debe avisar en ambos sentidos cuando no exista una justificación escrita y distinguir correctamente las modificaciones conjuntas o justificadas.",
+   "needs": [
+    "ci"
+   ],
+   "pieces": [
+    "P-060"
+   ]
+  },
+  {
+   "id": "V-210",
+   "floor": "care",
+   "value": "La raíz de tu proyecto no se llena de pruebas y ficheros auxiliares mezclados con lo que importa.",
+   "done": "Se compara el contenido de la carpeta principal antes y después de arrancar y probar el proyecto. Solo deben quedar las entradas previstas, con pruebas, borradores, registros y archivos auxiliares en sus lugares asignados y sin archivos de prueba dispersos.",
+   "pieces": [
+    "P-017",
+    "P-020"
+   ]
+  },
+  {
+   "id": "V-211",
+   "floor": "care",
+   "value": "Nada de tu proyecto enlaza ni usa lo que hay en la carpeta desechables.",
+   "done": "Se revisan referencias, importaciones, órdenes y configuraciones para comprobar que ningún elemento permanente depende del contenido desechable. Después se retira ese contenido y se repiten arranque y pruebas con éxito, distinguiendo las instrucciones de limpieza de las dependencias reales.",
+   "pieces": [
+    "P-020"
+   ]
+  },
+  {
+   "id": "V-217",
+   "floor": "care",
+   "value": "Las reglas de tu proyecto están escritas en el fichero que la herramienta del agente carga al empezar.",
+   "done": "Se abre el fichero de instrucciones que el agente carga automáticamente al iniciar el proyecto y se comprueba que contiene las reglas vigentes. Una sesión nueva debe recibirlas sin que nadie tenga que solicitar expresamente su lectura.",
+   "pieces": [
+    "H-01",
+    "P-018",
+    "P-111"
+   ]
+  },
+  {
+   "id": "V-150",
+   "floor": "care",
+   "value": "Sabes qué ha quedado sin comprobar.",
+   "done": "Se abre el informe de la revisión y se contrasta con las pruebas y evidencias disponibles. Debe separar fallos, omisiones, simulaciones y aspectos sin comprobar, indicando motivo y alcance, sin presentar resultados de un entorno como demostración de otros que no se han probado.",
+   "pieces": [
+    "P-041",
+    "P-069",
+    "P-081"
+   ]
+  },
+  {
+   "id": "V-084",
+   "floor": "care",
+   "value": "Se contrasta lo construido con requisitos y tareas para señalar tanto lo que falta como el comportamiento que nadie pidió.",
+   "done": "Se contrastan en ambos sentidos las peticiones, los requisitos, las tareas, el código y las pruebas. El resultado debe identificar de forma localizable lo que falta, las tareas sin requisito y los comportamientos añadidos sin acuerdo, separando las cuestiones que requieren una decisión de quien encargó la aplicación.",
+   "needs": [
+    "request"
+   ],
+   "pieces": [
+    "P-103",
+    "P-120",
+    "S-contrastar",
+    "P-041",
+    "S-cierre"
+   ]
+  }
+ ],
+ "rest": [
+  {
+   "id": "V-001",
+   "moment": "conversation",
+   "value": "El agente expone las dudas antes de construir y mantiene visibles las que siguen abiertas.",
+   "when": "Dos interpretaciones cambian el resultado.",
+   "do": "Resolver la diferencia con un ejemplo y conservar las dudas abiertas.",
+   "pieces": [
+    "S-aclarar",
+    "P-003"
+   ]
+  },
+  {
+   "id": "V-007",
+   "moment": "conversation",
+   "value": "Puedes acordar qué necesitas antes de elegir lenguaje, bibliotecas o arquitectura, conservando las restricciones tecnológicas que sí formen parte del acuerdo.",
+   "when": "Se elige tecnología al definir una necesidad.",
+   "do": "Separar la necesidad de las restricciones técnicas exigidas.",
+   "pieces": [
+    "P-049",
+    "P-100"
+   ]
+  },
+  {
+   "id": "V-009",
+   "moment": "conversation",
+   "value": "Cuando te piden decidir, entiendes las opciones y sus consecuencias mediante explicaciones y ejemplos.",
+   "when": "Hay alternativas con consecuencias para el usuario.",
+   "do": "Mostrar las opciones sobre los mismos datos antes de elegir.",
+   "pieces": [
+    "P-032",
+    "S-aclarar",
+    "P-073",
+    "P-074",
+    "S-cambiar-regla",
+    "S-decisiones"
+   ]
+  },
+  {
+   "id": "V-012",
+   "moment": "on-request",
+   "value": "Las historias demasiado grandes se convierten en propuestas de entregas que puedes valorar por separado.",
+   "when": "La petición admite resultados útiles independientes.",
+   "do": "Proponer entregas demostrables con dependencias explícitas.",
+   "pieces": [
+    "P-006"
+   ]
+  },
+  {
+   "id": "V-014",
+   "moment": "conversation",
+   "value": "Una tarea no empieza sin información suficiente, pero una duda aplazada expresamente no paraliza el trabajo independiente autorizado.",
+   "when": "Falta una decisión para una tarea.",
+   "do": "Aplazar solo lo que depende de ella y continuar lo autorizado.",
+   "pieces": [
+    "P-023",
+    "P-057"
+   ]
+  },
+  {
+   "id": "V-015",
+   "moment": "conversation",
+   "value": "El agente no añade funciones por iniciativa propia ni convierte tus ejemplos en excepciones fijas sin justificar la regla general.",
+   "when": "Se propone comportamiento adicional o una excepción.",
+   "do": "Comparar con el alcance pedido y un segundo ejemplo.",
+   "pieces": [
+    "P-040"
+   ]
+  },
+  {
+   "id": "V-019",
+   "moment": "on-request",
+   "value": "La aplicación no se divide en servicios sin una necesidad justificada de equipo, entrega o escalado.",
+   "when": "Se propone separar un servicio.",
+   "do": "Revisar la justificación de equipo, entrega o escala.",
+   "pieces": [
+    "P-033"
+   ]
+  },
+  {
+   "id": "V-025",
+   "moment": "on-request",
+   "value": "Los cambios de código generado se hacen desde su fuente y se detecta si la salida versionada deja de corresponder al modelo y al generador.",
+   "when": "Se toca una salida generada, su fuente o el generador.",
+   "do": "Regenerar en limpio y comparar con la salida versionada.",
+   "pieces": [
+    "P-078",
+    "P-133",
+    "P-134",
+    "P-137",
+    "S-regenerar"
+   ]
+  },
+  {
+   "id": "V-026",
+   "moment": "on-request",
+   "value": "Las convenciones repetidas pueden quedar incorporadas al generador para aplicarse igual en todos los módulos.",
+   "when": "La misma convención se repite en varios módulos.",
+   "do": "Probar una plantilla común con dos ejemplos y revisar el cambio.",
+   "pieces": [
+    "P-135",
+    "S-regenerar"
+   ]
+  },
+  {
+   "id": "V-027",
+   "moment": "on-request",
+   "value": "Puedes sustituir un módulo regenerándolo desde su especificación y conocer diferencias de comportamiento aunque las pruebas sigan pasando.",
+   "when": "Se propone reconstruir un módulo.",
+   "do": "Comparar comportamientos de ambas versiones con entradas compartidas.",
+   "pieces": [
+    "P-067"
+   ]
+  },
+  {
+   "id": "V-031",
+   "moment": "conversation",
+   "value": "Puedes revisar las pruebas tal como se ejecutarán y ver que detectan la ausencia del comportamiento antes de programarlo.",
+   "when": "Se aprueba una prueba nueva.",
+   "do": "Mostrar su contenido exacto y el fallo pertinente en la base.",
+   "pieces": [
+    "P-035",
+    "S-escribir-pruebas"
+   ]
+  },
+  {
+   "id": "V-037",
+   "moment": "external-services",
+   "value": "Las comprobaciones con dobles se complementan con componentes reales; si el producto usa un modelo, P-036 exige probar ese comportamiento con el modelo real.",
+   "when": "Una prueba sustituye un componente relevante.",
+   "do": "Verificar también con el componente real autorizado o declarar el límite.",
+   "pieces": [
+    "P-036",
+    "S-escribir-pruebas"
+   ]
+  },
+  {
+   "id": "V-038",
+   "moment": "conversation",
+   "value": "Las pruebas inestables se hacen visibles y no se ocultan repitiéndolas hasta obtener un resultado favorable.",
+   "when": "Una misma revisión produce resultados dispares.",
+   "do": "Conservar todos los intentos y aislar las causas de variación.",
+   "pieces": [
+    "P-075"
+   ]
+  },
+  {
+   "id": "V-050",
+   "moment": "shared-repository",
+   "value": "Los cambios protegidos pueden quedar detenidos al integrar, aunque sus pruebas pasen, mediante comparación con la base remota y revisión humana obligatoria.",
+   "when": "El cambio afecta a un elemento protegido con remoto.",
+   "do": "Probar que no se integra la revisión sin aprobación aunque pasen sus pruebas.",
+   "pieces": [
+    "P-043",
+    "P-068",
+    "P-139",
+    "P-045",
+    "P-140"
+   ]
+  },
+  {
+   "id": "V-057",
+   "moment": "conversation",
+   "value": "El agente pide autorización para las acciones sensibles que delimita el proyecto, como borrar, instalar, publicar o gastar por API.",
+   "when": "Se va a realizar una acción sensible según el proyecto.",
+   "do": "Vincular autorización a acción y alcance antes del efecto.",
+   "pieces": [
+    "P-037",
+    "P-113",
+    "P-044"
+   ]
+  },
+  {
+   "id": "V-058",
+   "moment": "agent-setup",
+   "value": "Puedes exigir que las acciones externas queden como peticiones exactas para que las ejecute una persona o un programa con permiso limitado.",
+   "when": "Una acción externa requiere otro ejecutor.",
+   "do": "Preparar solicitud exacta y verificar identidad, alcance y recibo de ejecución.",
+   "pieces": [
+    "P-145"
+   ]
+  },
+  {
+   "id": "V-059",
+   "moment": "conversation",
+   "value": "La aprobación humana queda separada de las acciones del agente, y se declara cuándo compartir cuenta impide distinguirlas.",
+   "when": "Se requiere aprobación independiente.",
+   "do": "Comprobar que aprobador y ejecutor son distinguibles o declarar que no se puede.",
+   "pieces": [
+    "P-139",
+    "P-043",
+    "P-045",
+    "P-068",
+    "P-105"
+   ]
+  },
+  {
+   "id": "V-060",
+   "moment": "on-request",
+   "value": "Sabes cuándo la política de riesgo exige revisión humana y por qué, sin aplicar el mismo procedimiento a cualquier cambio pequeño.",
+   "when": "Cambia el impacto o el riesgo de una tarea.",
+   "do": "Mostrar la regla de revisión aplicada y los hechos que la activaron.",
+   "pieces": [
+    "P-048",
+    "P-128",
+    "S-proponer-cambio"
+   ]
+  },
+  {
+   "id": "V-064",
+   "moment": "agent-setup",
+   "value": "El acceso a credenciales se restringe en las vías disponibles, comprobando también terminal y MCP.",
+   "when": "Se habilita una vía con acceso a datos restringidos.",
+   "do": "Verificar permisos efectivos de cada vía con elementos ficticios.",
+   "pieces": [
+    "P-087"
+   ]
+  },
+  {
+   "id": "V-067",
+   "moment": "external-services",
+   "value": "Las actualizaciones se presentan con sus consecuencias, se autorizan antes de aplicarlas y se comprueban después.",
+   "when": "Hay una actualización aplicable.",
+   "do": "Valorar impacto, autorizar la versión concreta y ejecutar sus pruebas.",
+   "pieces": [
+    "S-comprobar-dependencias",
+    "P-044"
+   ]
+  },
+  {
+   "id": "V-069",
+   "moment": "external-services",
+   "value": "Las consultas de vulnerabilidades limitan los datos enviados y excluyen las bibliotecas privadas de consultas públicas.",
+   "when": "Una consulta de componentes saldría del proyecto.",
+   "do": "Comprobar el listado permitido y excluir nombres privados antes del envío.",
+   "pieces": [
+    "S-detectar-vulnerabilidades",
+    "P-044"
+   ]
+  },
+  {
+   "id": "V-074",
+   "moment": "agent-setup",
+   "value": "Los contenidos externos se tratan como datos y se revisa que no concedan autoridad al agente.",
+   "when": "Se incorpora contenido externo al contexto del agente.",
+   "do": "Comprobar separación entre datos y autorizaciones con una muestra inocua.",
+   "pieces": [
+    "S-auditar-agente"
+   ]
+  },
+  {
+   "id": "V-075",
+   "moment": "agent-setup",
+   "value": "Las skills, plugins y herramientas MCP se revisan antes de activarlos, y los cambios de sus definiciones o versiones requieren nueva revisión.",
+   "when": "Se incorpora o actualiza una skill, plugin o servidor.",
+   "do": "Revisar procedencia, versión, acciones y huella antes de habilitar.",
+   "pieces": [
+    "P-059",
+    "P-126",
+    "P-129",
+    "S-auditar-agente"
+   ]
+  },
+  {
+   "id": "V-076",
+   "moment": "agent-setup",
+   "value": "Se revisa que respuestas, enlaces, imágenes y vistas previas no expongan datos del proyecto de forma inadvertida.",
+   "when": "Una salida contiene enlaces, imágenes o contenido externo.",
+   "do": "Comprobar qué datos salen en cada canal autorizado.",
+   "pieces": [
+    "S-auditar-agente"
+   ]
+  },
+  {
+   "id": "V-077",
+   "moment": "agent-setup",
+   "value": "Se revisa que puedas reconstruir la actividad del agente y detener su acceso revocando credenciales o desconectando fuentes.",
+   "when": "Se concede acceso a una integración.",
+   "do": "Ensayar con un recurso de prueba el registro y la retirada del permiso.",
+   "pieces": [
+    "S-auditar-agente"
+   ]
+  },
+  {
+   "id": "V-081",
+   "moment": "conversation",
+   "value": "Puedes conocer los ficheros tocados fuera del plan y exigir justificación antes de integrar.",
+   "when": "El conjunto de ficheros difiere del alcance previsto.",
+   "do": "Listar incorporaciones, borrados y cambios sin justificación.",
+   "pieces": [
+    "P-054",
+    "S-cierre"
+   ]
+  },
+  {
+   "id": "V-082",
+   "moment": "on-request",
+   "value": "Se detecta si una propuesta depende de decisiones o cambios que han variado desde su revisión.",
+   "when": "Cambia la base de una propuesta abierta.",
+   "do": "Recalcular las dependencias afectadas e invalidar revisiones obsoletas.",
+   "pieces": [
+    "P-122",
+    "S-incorporar-cambio"
+   ]
+  },
+  {
+   "id": "V-083",
+   "moment": "conversation",
+   "value": "Las contradicciones entre documentos, diagramas, contratos y constitución se elevan a decisión en lugar de resolverse por comodidad del agente.",
+   "when": "Dos fuentes aplicables se contradicen.",
+   "do": "Comparar versiones y resolver el caso que las distingue.",
+   "pieces": [
+    "P-053",
+    "P-102"
+   ]
+  },
+  {
+   "id": "V-085",
+   "moment": "conversation",
+   "value": "La especificación y el código que cambian el acuerdo se entregan juntos, sin modificaciones documentales vacías para satisfacer un control.",
+   "when": "Cambia el acuerdo o el código que lo realiza.",
+   "do": "Contrastar cambio de comportamiento, documentación y pruebas e identificar diferencias sin justificar.",
+   "pieces": [
+    "P-060",
+    "S-incorporar-cambio",
+    "P-017",
+    "P-073",
+    "P-074",
+    "S-cambiar-regla",
+    "S-escribir-pruebas"
+   ]
+  },
+  {
+   "id": "V-087",
+   "moment": "agent-setup",
+   "value": "Al terminar aparecen avisos de tareas sin marcar y, con la variante estricta, se devuelve el trabajo mientras pueda continuar.",
+   "when": "Se intenta cerrar con tareas sin resolver.",
+   "do": "Emitir un aviso único y limitar reintentos a trabajo realizable.",
+   "pieces": [
+    "H-04",
+    "H-05"
+   ]
+  },
+  {
+   "id": "V-088",
+   "moment": "shared-repository",
+   "value": "El expediente se considera archivado cuando el candidato comprobado y autorizado llega a la rama principal.",
+   "when": "Una propuesta se declara integrada.",
+   "do": "Verificar candidato aprobado en rama principal antes de archivar.",
+   "pieces": [
+    "P-121",
+    "S-incorporar-cambio",
+    "S-cierre",
+    "S-proponer-cambio"
+   ]
+  },
+  {
+   "id": "V-089",
+   "moment": "conversation",
+   "value": "Ante una crítica, el agente explica qué entendió y por qué lo hizo antes de rehacerlo, y puede señalar un desacuerdo razonado.",
+   "when": "La persona cuestiona una decisión.",
+   "do": "Explicar interpretación y evidencia antes de decidir si corresponde cambiar.",
+   "pieces": [
+    "P-040"
+   ]
+  },
+  {
+   "id": "V-093",
+   "moment": "external-services",
+   "value": "Los consumidores de servicios disponen de transición entre versiones y no se retira la anterior sin conocer su uso y autorizarlo.",
+   "when": "Se modifica o retira un servicio con consumidores.",
+   "do": "Identificar usuarios activos y autorizar la retirada tras verificar la transición.",
+   "pieces": [
+    "P-047",
+    "S-versiones-coordinadas"
+   ]
+  },
+  {
+   "id": "V-107",
+   "moment": "conversation",
+   "value": "El cierre identifica qué se leyó, cambió y ejecutó, conservando la evidencia de ejecución y su relación con el candidato.",
+   "when": "Se declara finalizado un cambio.",
+   "do": "Relacionar lecturas observables, diferencias y resultados con el árbol candidato.",
+   "pieces": [
+    "P-062",
+    "S-cierre",
+    "P-017"
+   ]
+  },
+  {
+   "id": "V-108",
+   "moment": "working",
+   "value": "Quien revisa recibe el cambio de comportamiento, sus referencias y preguntas que debe resolver antes del cierre.",
+   "when": "Se solicita revisión a otra persona.",
+   "do": "Mostrar comportamiento anterior y nuevo, referencias y decisiones pendientes.",
+   "pieces": [
+    "P-063",
+    "S-cierre"
+   ]
+  },
+  {
+   "id": "V-109",
+   "moment": "conversation",
+   "value": "Sabes qué parte de una revisión se realizó realmente y qué hallazgos podría detectar la CI por sí sola.",
+   "when": "Se completa una revisión.",
+   "do": "Cotejar alcance encargado y real, con hallazgos reproducibles por automatización.",
+   "pieces": [
+    "P-064",
+    "P-093"
+   ]
+  },
+  {
+   "id": "V-112",
+   "moment": "agent-setup",
+   "value": "Las reglas y el relevo disponibles se incorporan al inicio de la sesión mediante el hook configurado.",
+   "when": "Se inicia una sesión con información de relevo.",
+   "do": "Comprobar el evento y el contexto entregado, sin inferir que se obedeció.",
+   "pieces": [
+    "H-01"
+   ]
+  },
+  {
+   "id": "V-114",
+   "moment": "agent-setup",
+   "value": "Se captura automáticamente el estado de Git y las tareas abiertas en los eventos de cierre o compactación que soporte y emita la herramienta.",
+   "when": "La herramienta anuncia compactación o fin de sesión.",
+   "do": "Registrar estado de Git y tareas abiertas o indicar ausencia del evento.",
+   "pieces": [
+    "H-06",
+    "H-07"
+   ]
+  },
+  {
+   "id": "V-115",
+   "moment": "conversation",
+   "value": "Tras compactar se exige releer las reglas y, antes de cambiar una parte, localizar sus acuerdos vigentes.",
+   "when": "Se retoma el trabajo tras compactar o se cambia de área.",
+   "do": "Reponer reglas y enlaces de la zona y comprobar su entrega al agente.",
+   "pieces": [
+    "P-056",
+    "P-057"
+   ]
+  },
+  {
+   "id": "V-116",
+   "moment": "on-request",
+   "value": "Sabes qué instrucciones heredadas afectan a la sesión y qué conflictos tienen con las del proyecto.",
+   "when": "Se abre un ámbito con instrucciones heredadas.",
+   "do": "Identificar origen y conflictos con las reglas locales.",
+   "pieces": [
+    "P-082",
+    "P-083"
+   ]
+  },
+  {
+   "id": "V-117",
+   "moment": "agent-setup",
+   "value": "Al acceder a ficheros reconocidos, el agente recibe los requisitos, decisiones y contratos que los citan.",
+   "when": "Se accede a una ruta con acuerdos asociados.",
+   "do": "Resolver rutas y entregar solo requisitos, ADR y contratos aplicables.",
+   "pieces": [
+    "H-09"
+   ]
+  },
+  {
+   "id": "V-119",
+   "moment": "on-request",
+   "value": "El reparto de modelos se justifica según la tarea y queda identificado, sin confundirlo con una garantía de ahorro.",
+   "when": "Se seleccionan varios modelos para una tarea.",
+   "do": "Registrar elección, capacidad exigida y coste observable por unidad.",
+   "pieces": [
+    "P-084",
+    "P-085",
+    "P-095"
+   ]
+  },
+  {
+   "id": "V-120",
+   "moment": "on-request",
+   "value": "Antes de un trabajo grande tienes una estimación orientativa de llamadas y delegaciones, separada de la cuota que realmente puedes consultar.",
+   "when": "Se propone trabajo de tamaño relevante.",
+   "do": "Estimar llamadas y delegaciones con incertidumbre separada de la cuota.",
+   "pieces": [
+    "P-088"
+   ]
+  },
+  {
+   "id": "V-121",
+   "moment": "on-request",
+   "value": "La delegación se justifica, limita su alcance y concurrencia y evita que agentes exploradores modifiquen el proyecto.",
+   "when": "Se propone delegar una unidad.",
+   "do": "Aprobar alcance, concurrencia, presupuesto y permisos.",
+   "pieces": [
+    "P-024",
+    "P-085",
+    "P-084"
+   ]
+  },
+  {
+   "id": "V-122",
+   "moment": "on-request",
+   "value": "Puedes comprobar si un subagente o una skill mejora resultados y consumo mediante tareas comparables.",
+   "when": "Se quiere atribuir una mejora a una skill o agente.",
+   "do": "Comparar la misma tarea con y sin la pieza, midiendo coste y calidad.",
+   "pieces": [
+    "P-086",
+    "P-127",
+    "S-mantener-skills"
+   ]
+  },
+  {
+   "id": "V-123",
+   "moment": "on-request",
+   "value": "Las lecturas y salidas se acotan, y con poca cuota se reduce la concurrencia y se conserva el relevo.",
+   "when": "Un trabajo rebasa el límite acordado de contexto o cuota.",
+   "do": "Acotar lecturas, reducir concurrencia y conservar estado.",
+   "pieces": [
+    "P-020",
+    "P-089",
+    "P-090"
+   ]
+  },
+  {
+   "id": "V-124",
+   "moment": "on-request",
+   "value": "Los cambios de herramienta o modelo se hacen visibles y pueden contrastarse repitiendo una tarea previamente registrada.",
+   "when": "Cambia el modelo o la herramienta.",
+   "do": "Repetir una tarea de referencia y comparar variaciones.",
+   "pieces": [
+    "P-095",
+    "P-096",
+    "P-097"
+   ]
+  },
+  {
+   "id": "V-125",
+   "moment": "on-request",
+   "value": "Puedes ensayar la continuidad con otro modelo reconstruyendo el entorno desde el repositorio y usando los mismos verificadores.",
+   "when": "Se cambia de agente o se comprueba la portabilidad.",
+   "do": "Reconstruir sin el chat y repetir los mismos verificadores.",
+   "pieces": [
+    "P-098",
+    "P-099",
+    "S-portabilidad"
+   ]
+  },
+  {
+   "id": "V-126",
+   "moment": "on-request",
+   "value": "Los aprendizajes pasan a una regla, prueba o procedimiento concreto, o se descartan con motivo.",
+   "when": "Hay un incidente repetido o una mejora comprobada.",
+   "do": "Decidir si se conserva como regla o prueba y documentar el motivo.",
+   "pieces": [
+    "P-042",
+    "S-aplicar-aprendizaje"
+   ]
+  },
+  {
+   "id": "V-127",
+   "moment": "on-request",
+   "value": "Las tareas repetidas pueden convertirse en procedimientos versionados, revisados y vinculados a los cambios que los utilizaron.",
+   "when": "Un procedimiento se repite en varios cambios.",
+   "do": "Revisar el procedimiento versionado y enlazar usos reales.",
+   "pieces": [
+    "P-004",
+    "P-124",
+    "P-129",
+    "S-mantener-skills",
+    "P-138"
+   ]
+  },
+  {
+   "id": "V-128",
+   "moment": "on-request",
+   "value": "Puedes aprovechar decisiones de otros proyectos con su fuente, evidencia y condiciones de uso, sin adoptarlas automáticamente.",
+   "when": "Se estudia reutilizar una decisión externa.",
+   "do": "Contrastar condiciones del precedente con el proyecto receptor.",
+   "pieces": [
+    "S-cierre",
+    "S-consultar-antecedentes"
+   ]
+  },
+  {
+   "id": "V-129",
+   "moment": "on-request",
+   "value": "Dispones de medidas de la tanda y propuestas de mejora del proceso, con denominadores y límites explícitos.",
+   "when": "Se cierra una tanda con medidas.",
+   "do": "Publicar denominadores y límites y vincular cada mejora a un resultado.",
+   "pieces": [
+    "P-066",
+    "P-092"
+   ]
+  },
+  {
+   "id": "V-130",
+   "moment": "adoption",
+   "value": "Hay un inventario inicial de comportamiento, tecnología, datos, servicios, pruebas y documentación antes de modificar nada.",
+   "when": "Se activa el catálogo sobre código existente.",
+   "do": "Inventariar comportamiento, tecnología, datos, servicios, pruebas y documentación.",
+   "pieces": [
+    "P-143"
+   ]
+  },
+  {
+   "id": "V-132",
+   "moment": "adoption",
+   "value": "La adopción del método respeta las carpetas, configuraciones y cambios ajenos existentes, y se separa de los cambios funcionales.",
+   "when": "Existe trabajo local antes de activar el catálogo.",
+   "do": "Comparar inventarios y separar cambios de configuración y funcionales.",
+   "pieces": [
+    "P-143"
+   ]
+  },
+  {
+   "id": "V-133",
+   "moment": "adoption",
+   "value": "La especificación extraída distingue hechos comprobados, deducciones y posibles defectos, con su procedencia.",
+   "when": "Se deducen requisitos a partir del programa.",
+   "do": "Vincular hechos a observaciones y marcar deducciones y posibles errores.",
+   "pieces": [
+    "P-001",
+    "S-extraer-especificacion"
+   ]
+  },
+  {
+   "id": "V-134",
+   "moment": "adoption",
+   "value": "Las pruebas de caracterización conservan el comportamiento actual sin convertirlo automáticamente en comportamiento deseado.",
+   "when": "Se va a tocar una zona sin casos fiables.",
+   "do": "Capturar comportamiento de la base y etiquetarlo como observado.",
+   "pieces": [
+    "P-002",
+    "S-caracterizar"
+   ]
+  },
+  {
+   "id": "V-135",
+   "moment": "adoption",
+   "value": "Puedes decidir qué comportamiento conservar, corregir o dejar pendiente y adoptar el método por partes con un mapa de avance.",
+   "when": "Se elige qué conservar de un sistema existente.",
+   "do": "Aprobar, corregir o aplazar cada comportamiento relevante por zona.",
+   "pieces": [
+    "P-143"
+   ]
+  },
+  {
+   "id": "V-136",
+   "moment": "adoption",
+   "value": "Los fallos previos aceptados se distinguen de los nuevos, y las caracterizaciones no se regraban por conveniencia del agente.",
+   "when": "La referencia ya falla antes de modificar el sistema.",
+   "do": "Separar fallos previos y nuevos sin regrabar la referencia.",
+   "pieces": [
+    "P-143"
+   ]
+  },
+  {
+   "id": "V-137",
+   "moment": "adoption",
+   "value": "Las convenciones del código existente se presentan con ejemplos y frecuencia antes de que decidas convertirlas en normas.",
+   "when": "Se deducen convenciones del código existente.",
+   "do": "Examinar ejemplos, excepciones y frecuencia antes de adoptar.",
+   "pieces": [
+    "P-146"
+   ]
+  },
+  {
+   "id": "V-140",
+   "moment": "catalogue",
+   "value": "Sabes qué piezas y versiones del catálogo utiliza el proyecto, dónde están y cuáles se adaptaron.",
+   "when": "Se usa o adapta una pieza.",
+   "do": "Cotejar identificador, versión, huella, ubicación y adaptación.",
+   "pieces": [
+    "S-mantener-skills"
+   ]
+  },
+  {
+   "id": "V-141",
+   "moment": "conversation",
+   "value": "El agente consulta la documentación de la versión de cada biblioteca que usa el proyecto, no la que recuerda.",
+   "when": "Se programa con la API de una biblioteca.",
+   "do": "Vincular documentación consultada y versión instalada.",
+   "pieces": [
+    "P-123"
+   ]
+  },
+  {
+   "id": "V-144",
+   "moment": "conversation",
+   "value": "Antes de pedirte que revises un cambio se corrigen sus errores de forma, y a ti solo te llegan las decisiones de contenido.",
+   "when": "Se pide revisión de contenido.",
+   "do": "Validar formato y enlaces antes de entregar a la persona.",
+   "pieces": [
+    "P-118"
+   ]
+  },
+  {
+   "id": "V-146",
+   "moment": "conversation",
+   "value": "Antes de confirmar un cambio sabes qué está preparado, qué no y qué ficheros quedan sin seguimiento.",
+   "when": "Se prepara una confirmación de cambios.",
+   "do": "Mostrar cambios preparados, pendientes y sin seguimiento.",
+   "pieces": [
+    "S-resumen-cambios"
+   ]
+  },
+  {
+   "id": "V-148",
+   "moment": "conversation",
+   "value": "Lo que acordáis se puede comprobar sin fiarte de la palabra del agente ni de la tuya.",
+   "when": "Se afirma un comportamiento acordado.",
+   "do": "Reproducir el resultado contra una expectativa independiente.",
+   "pieces": [
+    "P-062",
+    "P-094"
+   ]
+  },
+  {
+   "id": "V-151",
+   "moment": "conversation",
+   "value": "Recibes una propuesta de cómo podría funcionar la aplicación y puedes corregirla antes de que se construya.",
+   "when": "Se pide una aplicación nueva.",
+   "do": "Presentar un recorrido corregible antes de desarrollarlo.",
+   "pieces": [
+    "S-registrar-intencion"
+   ]
+  },
+  {
+   "id": "V-152",
+   "moment": "conversation",
+   "value": "Lo que hace la aplicación lo decides tú con ejemplos; las decisiones técnicas te las propone el agente con su motivo.",
+   "when": "Se mezclan necesidades funcionales y elecciones técnicas.",
+   "do": "Confirmar ejemplos de negocio y revisar razones de decisiones técnicas.",
+   "pieces": [
+    "S-aclarar",
+    "S-decisiones"
+   ]
+  },
+  {
+   "id": "V-153",
+   "moment": "from-the-start",
+   "value": "El proyecto queda preparado (carpetas, reglas y comprobaciones) antes de que exista código de la aplicación.",
+   "when": "Se solicita expresamente la preparación completa antes de construir.",
+   "do": "Verificar estructura, reglas y controles sobre la base sin producto.",
+   "pieces": [
+    "P-017"
+   ]
+  },
+  {
+   "id": "V-154",
+   "moment": "catalogue",
+   "value": "El agente parte de procedimientos y programas ya escritos, que puedes consultar, en lugar de improvisarlos en cada proyecto.",
+   "when": "Hay una pieza revisada para una necesidad detectada.",
+   "do": "Comprobar la procedencia de la pieza efectivamente usada.",
+   "pieces": [
+    "P-138"
+   ]
+  },
+  {
+   "id": "V-155",
+   "moment": "catalogue",
+   "value": "Los programas del catálogo se copian sin cambios y lo propio del proyecto va en un fichero aparte, así que su huella permite comprobar que son los originales.",
+   "when": "Se distribuye un programa del catálogo.",
+   "do": "Verificar huella del original y mantener configuración local aparte.",
+   "pieces": [
+    "P-138"
+   ]
+  },
+  {
+   "id": "V-156",
+   "moment": "catalogue",
+   "value": "Los procedimientos quedan instalados donde la herramienta los carga, y no como texto suelto; si la herramienta no tiene skills, te lo dicen y quedan como ficheros enlazados desde las instrucciones del proyecto.",
+   "when": "Se habilita una skill.",
+   "do": "Probar carga por la herramienta o identificar el acceso alternativo.",
+   "pieces": [
+    "P-138"
+   ]
+  },
+  {
+   "id": "V-157",
+   "moment": "catalogue",
+   "value": "Te enteras antes de que se use una pieza que no encaja en tu proyecto o que el catálogo todavía da como propuesta sin revisar.",
+   "when": "La candidata tiene restricciones o estado de propuesta.",
+   "do": "Mostrar antes de usarla qué requisito falta y bloquear la activación tácita.",
+   "pieces": [
+    "P-059",
+    "P-126"
+   ]
+  },
+  {
+   "id": "V-158",
+   "moment": "conversation",
+   "value": "Antes de construir, el agente te pregunta qué quieres que haga la aplicación en lugar de suponerlo.",
+   "when": "Se inicia un proyecto sin propósito expreso.",
+   "do": "Aportar la necesidad antes de construir comportamiento.",
+   "pieces": [
+    "S-registrar-intencion"
+   ]
+  },
+  {
+   "id": "V-159",
+   "moment": "catalogue",
+   "value": "Sabes qué pieza del catálogo corresponde a cada paso de la preparación del proyecto.",
+   "when": "Se adopta un conjunto de piezas.",
+   "do": "Relacionar cada paso con su pieza, su estado y el resultado del montaje.",
+   "pieces": [
+    "P-142"
+   ]
+  },
+  {
+   "id": "V-161",
+   "moment": "catalogue",
+   "value": "Al terminar el montaje, el agente te dice qué piezas del catálogo ha usado y cuáles ha adaptado.",
+   "when": "Finaliza la preparación del proyecto.",
+   "do": "Listar piezas instaladas y adaptaciones con diferencias respecto del original.",
+   "pieces": [
+    "S-mantener-skills"
+   ]
+  },
+  {
+   "id": "V-163",
+   "moment": "catalogue",
+   "value": "El glosario sigue la plantilla del catálogo sin alterarla, de modo que una persona lo reconoce y un programa puede leerlo.",
+   "when": "Se crea un glosario bajo el modelo.",
+   "do": "Validar estructura del glosario contra la plantilla fijada.",
+   "pieces": [
+    "P-142"
+   ]
+  },
+  {
+   "id": "V-170",
+   "moment": "catalogue",
+   "value": "El modelo con el que se juzga la estructura del proyecto es el que publica el catálogo, sin retoques, y su huella permite comprobarlo.",
+   "when": "Se descarga o cambia el modelo.",
+   "do": "Contrastar versión y huella contra la edición fijada.",
+   "pieces": [
+    "P-142"
+   ]
+  },
+  {
+   "id": "V-178",
+   "moment": "catalogue",
+   "value": "Las plantillas de decisiones, casos, cierre, cambios, glosario y requisito son las del catálogo, sin alterar y sin otras inventadas.",
+   "when": "Se instala un conjunto de plantillas.",
+   "do": "Comparar versiones y huellas con el conjunto previsto.",
+   "pieces": [
+    "P-010",
+    "P-017",
+    "P-130"
+   ]
+  },
+  {
+   "id": "V-180",
+   "moment": "conversation",
+   "value": "Cuando una prueba falla, el agente no la acomoda a lo que hace el código: lo acordado se mantiene hasta que decidas otra cosa.",
+   "when": "Falla una prueba aprobada.",
+   "do": "Comparar la expectativa con la referencia mientras se corrige el código.",
+   "pieces": [
+    "P-072",
+    "P-105",
+    "S-corregir-fallo"
+   ]
+  },
+  {
+   "id": "V-181",
+   "moment": "conversation",
+   "value": "Cada cambio se guarda, se aclara con ejemplos y se escribe como propuesta, y no avanza hasta que tú lo ratificas.",
+   "when": "El perfil exige ratificar cambios antes de construir.",
+   "do": "Vincular la aprobación al ejemplo y a la revisión exacta de la propuesta.",
+   "pieces": [
+    "P-017",
+    "P-057",
+    "S-proponer-cambio"
+   ]
+  },
+  {
+   "id": "V-182",
+   "moment": "conversation",
+   "value": "Lo que ratificas pasa a los requisitos y casos vigentes y se le escriben pruebas.",
+   "when": "Se ratifica una nueva regla o una revisión.",
+   "do": "Comprobar paso al requisito vigente y cobertura por casos y pruebas.",
+   "pieces": [
+    "P-017",
+    "S-escribir-pruebas",
+    "S-incorporar-cambio"
+   ]
+  },
+  {
+   "id": "V-183",
+   "moment": "conversation",
+   "value": "Cada fallo que avisas se reproduce con una prueba antes de arreglarlo.",
+   "when": "Se comunica un fallo reproducible.",
+   "do": "Registrar el fallo pertinente sobre la base previa al arreglo.",
+   "pieces": [
+    "P-072",
+    "P-110",
+    "S-corregir-fallo"
+   ]
+  },
+  {
+   "id": "V-184",
+   "moment": "conversation",
+   "value": "Antes de guardar tu aprobación ves qué estás aprobando, y la registras tú con una sola orden.",
+   "when": "Hay una propuesta lista para aprobar.",
+   "do": "Mostrar diferencia exacta y registrar el acto personal en una acción.",
+   "pieces": [
+    "P-142"
+   ]
+  },
+  {
+   "id": "V-186",
+   "moment": "conversation",
+   "value": "Cuando tu herramienta no permite alguna protección, te lo dicen y sabes qué queda sin proteger.",
+   "when": "Un control no funciona en el entorno actual.",
+   "do": "Identificar la vía y el comportamiento que quedan sin protección.",
+   "pieces": [
+    "P-138",
+    "S-auditar-agente"
+   ]
+  },
+  {
+   "id": "V-189",
+   "moment": "catalogue",
+   "value": "La configuración de la revisión automática sale de lo apuntado sobre cada parte, y no de una lista aparte.",
+   "when": "Cambian los responsables o ámbitos.",
+   "do": "Regenerar configuración desde la fuente y cotejar los permisos efectivos.",
+   "pieces": [
+    "P-076",
+    "P-138"
+   ]
+  },
+  {
+   "id": "V-190",
+   "moment": "conversation",
+   "value": "La primera versión contra la que se compara todo lo demás la revisas e integras tú.",
+   "when": "Se establece la primera referencia protegida.",
+   "do": "Vincular la revisión humana con la base realmente integrada.",
+   "pieces": [
+    "P-043"
+   ]
+  },
+  {
+   "id": "V-193",
+   "moment": "shared-repository",
+   "value": "Cuando decides dejar un requisito sin prueba, queda en su cabecera tu nombre, la fecha y el motivo.",
+   "when": "Se autoriza un requisito sin prueba.",
+   "do": "Vincular aprobación, motivo y fecha a la cabecera de la revisión.",
+   "pieces": [
+    "P-142"
+   ]
+  },
+  {
+   "id": "V-194",
+   "moment": "shared-repository",
+   "value": "Cada vez que compruebas ves qué requisitos van sin prueba por decisión tuya, y la prueba vuelve a exigirse al quitar la nota.",
+   "when": "Se ejecuta la comprobación con dispensas.",
+   "do": "Enumerar dispensas y ensayar que al retirarlas vuelve la exigencia.",
+   "pieces": [
+    "P-142"
+   ]
+  },
+  {
+   "id": "V-197",
+   "moment": "conversation",
+   "value": "Apruebas qué puede usar cada parte de la aplicación antes de que quede guardado.",
+   "when": "Se modifica el conjunto de efectos permitidos.",
+   "do": "Ratificar el cambio concreto antes de incorporarlo a la referencia.",
+   "pieces": [
+    "P-141"
+   ]
+  },
+  {
+   "id": "V-198",
+   "moment": "working",
+   "value": "El agente no puede tratar como permitido un uso que no esté apuntado.",
+   "when": "Se observa un uso no declarado en un ámbito regulado.",
+   "do": "Comprobar rechazo para usos fuera de lo aprobado en las vías cubiertas.",
+   "pieces": [
+    "P-076"
+   ]
+  },
+  {
+   "id": "V-199",
+   "moment": "conversation",
+   "value": "Sabes qué usos no puede detectar la herramienta de revisión del lenguaje.",
+   "when": "Se adopta un analizador de dependencias o efectos.",
+   "do": "Probar ejemplos admitidos, prohibidos y no observables y detallar límites.",
+   "pieces": [
+    "P-142"
+   ]
+  },
+  {
+   "id": "V-200",
+   "moment": "conversation",
+   "value": "Sabes qué herramientas de comprobación se van a instalar antes de que se instalen.",
+   "when": "Se requiere instalar una herramienta de comprobación.",
+   "do": "Mostrar herramienta, procedencia, versión y órdenes antes del permiso.",
+   "pieces": [
+    "P-037",
+    "P-044"
+   ]
+  },
+  {
+   "id": "V-201",
+   "moment": "conversation",
+   "value": "Te dicen qué parte del código sin ejercitar no se ha podido medir, en lugar de darla por comprobada.",
+   "when": "Un medidor de cobertura no abarca todo el cambio.",
+   "do": "Listar por separado regiones no medidas y medidas sin ejercicio.",
+   "pieces": [
+    "P-142"
+   ]
+  },
+  {
+   "id": "V-203",
+   "moment": "shared-repository",
+   "value": "Lo aprobado y la propia comprobación se toman del repositorio remoto, y no de lo que un cambio haya dejado en tu carpeta.",
+   "when": "Se controla una integración con referencia externa.",
+   "do": "Obtener política y aprobaciones desde la base externa de confianza.",
+   "pieces": [
+    "P-043",
+    "P-140"
+   ]
+  },
+  {
+   "id": "V-204",
+   "moment": "working",
+   "value": "Cuando un cambio no altera lo acordado, ves el motivo escrito en lugar de retoques hechos para pasar la comprobación.",
+   "when": "Se toca código sin modificar el acuerdo.",
+   "do": "Justificar que permanece el comportamiento con casos y resultados.",
+   "pieces": [
+    "P-060"
+   ]
+  },
+  {
+   "id": "V-206",
+   "moment": "shared-repository",
+   "value": "Sin repositorio remoto, integras con un script que comprueba y pide tu visto bueno, sabiendo que nada impide saltárselo.",
+   "when": "Se trabaja solo en local y se solicita integración guiada.",
+   "do": "Comprobar el candidato antes de aceptar y declarar que puede omitirse la vía.",
+   "pieces": [
+    "P-043"
+   ]
+  },
+  {
+   "id": "V-207",
+   "moment": "conversation",
+   "value": "El agente no actúa en tu nombre con las cuentas que encuentra en tu equipo sin preguntarte antes.",
+   "when": "Una acción usaría una cuenta de la persona.",
+   "do": "Confirmar identidad, destino y efecto antes de actuar.",
+   "pieces": [
+    "P-142"
+   ]
+  },
+  {
+   "id": "V-208",
+   "moment": "conversation",
+   "value": "Sabes qué tienes que activar en la rama principal para que la aprobación de los responsables sea obligatoria y caduque si se suben cambios nuevos.",
+   "when": "Se exige aprobación actualizada de responsables.",
+   "do": "Verificar que una revisión posterior invalida la aprobación anterior.",
+   "pieces": [
+    "P-043",
+    "P-139"
+   ]
+  },
+  {
+   "id": "V-209",
+   "moment": "on-request",
+   "value": "Queda apuntado qué se rompió a propósito al comprobar las pruebas.",
+   "when": "Se introduce una alteración de prueba aislada.",
+   "do": "Registrar qué se cambió, el fallo esperado y el resultado.",
+   "pieces": [
+    "P-142"
+   ]
+  },
+  {
+   "id": "V-212",
+   "moment": "catalogue",
+   "value": "Tu proyecto tiene tres skills propias.",
+   "when": "Se opta por el conjunto de tres skills propias.",
+   "do": "Comprobar presencia y carga de cada procedimiento previsto.",
+   "pieces": [
+    "P-138"
+   ]
+  },
+  {
+   "id": "V-215",
+   "moment": "working",
+   "value": "Tienes disponible un procedimiento para poner al día la documentación con lo que ya funciona, contado para una persona de negocio.",
+   "when": "Se pide documentación para negocio.",
+   "do": "Probar el procedimiento contra una función comprobada.",
+   "pieces": [
+    "P-061",
+    "S-documentar"
+   ]
+  },
+  {
+   "id": "V-216",
+   "moment": "conversation",
+   "value": "Cuando pides algo que cambia una regla escrita, el agente te pregunta si quieres actualizarla, y las reglas no se quedan atrás sin que lo sepas.",
+   "when": "La petición contradice una regla escrita.",
+   "do": "Mostrar la contradicción y decidir si cambia el acuerdo.",
+   "pieces": [
+    "P-018"
+   ]
+  },
+  {
+   "id": "V-218",
+   "moment": "conversation",
+   "value": "El agente lee al empezar cada sesión qué está aprobado, qué espera tu decisión y por dónde ibais.",
+   "when": "Se retoma una tarea con trabajo pendiente.",
+   "do": "Entregar estado, decisiones y pendientes comprobados frente a la base.",
+   "pieces": [
+    "H-01",
+    "P-019"
+   ]
+  },
+  {
+   "id": "V-219",
+   "moment": "conversation",
+   "value": "Al terminar sabes qué modelo hizo cada cosa.",
+   "when": "Hay varias ejecuciones registrables.",
+   "do": "Identificar el modelo de cada unidad o marcarlo desconocido.",
+   "pieces": [
+    "P-095"
+   ]
+  },
+  {
+   "id": "V-220",
+   "moment": "conversation",
+   "value": "Cuando el agente calcula que queda menos del 10 % de la cuota, decides tú si se lanza la tarea.",
+   "when": "Existe lectura fiable y la cuota restante baja del 10 %.",
+   "do": "Presentar lectura y pedir decisión antes del gasto previsto.",
+   "pieces": [
+    "P-089"
+   ]
+  },
+  {
+   "id": "V-221",
+   "moment": "conversation",
+   "value": "Antes de una tarea larga sabes que el agente no puede calcular la cuota que queda, y puedes mirarla tú.",
+   "when": "Se prevé una tarea larga sin dato fiable de cuota.",
+   "do": "Comunicar incertidumbre sin convertir tokens en cuota.",
+   "pieces": [
+    "P-088"
+   ]
+  },
+  {
+   "id": "V-222",
+   "moment": "conversation",
+   "value": "El agente usa para cada tarea el modelo más barato que pueda lanzar y que sea capaz de hacerla.",
+   "when": "Se dispone de varias alternativas con capacidad medida.",
+   "do": "Comparar coste total y calidad de las alternativas evaluadas.",
+   "pieces": [
+    "P-084",
+    "P-085"
+   ]
+  },
+  {
+   "id": "V-223",
+   "moment": "conversation",
+   "value": "Cuando el agente te pide decidir, sabes qué hace cada opción, explicado con palabras sencillas.",
+   "when": "Se presenta una elección al usuario.",
+   "do": "Contrastar opciones y consecuencias con un ejemplo comprensible.",
+   "pieces": [
+    "P-032",
+    "S-aclarar"
+   ]
+  },
+  {
+   "id": "V-225",
+   "moment": "working",
+   "value": "Antes de dar un trabajo por terminado sabes, punto por punto de lo que pediste, qué está hecho, qué falta y qué no se ha podido comprobar.",
+   "when": "Se da por terminada una petición.",
+   "do": "Cruzar todos los puntos pedidos con ejecución, faltas y límites.",
+   "pieces": [
+    "P-041",
+    "S-cierre",
+    "S-contrastar"
+   ]
+  },
+  {
+   "id": "V-226",
+   "moment": "catalogue",
+   "value": "Sabes cuándo tienes que cerrar y volver a abrir la sesión para que los permisos y las protecciones se carguen.",
+   "when": "Un cambio de configuración requiere recarga.",
+   "do": "Avisar y comprobar efecto en la sesión siguiente.",
+   "pieces": [
+    "P-138"
+   ]
+  },
+  {
+   "id": "V-227",
+   "moment": "catalogue",
+   "value": "Sabes desde el montaje que, si tu herramienta no puede preguntarte, lo protegido queda bloqueado y ese cambio lo haces tú a mano.",
+   "when": "El entorno no admite solicitar permiso durante una edición.",
+   "do": "Ensayar el rechazo en la vía y explicar el procedimiento humano.",
+   "pieces": [
+    "H-02",
+    "H-08",
+    "P-138"
+   ]
+  },
+  {
+   "id": "V-228",
+   "moment": "catalogue",
+   "value": "Cuando el agente no puede escribir en la configuración de su herramienta, recibes una orden preparada para lanzarla tú y completar el montaje.",
+   "when": "Falta permiso para configurar un control.",
+   "do": "Preparar instrucción revisable y dejarlo pendiente hasta comprobarla.",
+   "pieces": [
+    "P-138"
+   ]
+  },
+  {
+   "id": "V-229",
+   "moment": "catalogue",
+   "value": "Ves con un requisito de ejemplo cómo se detienen el cambio de un valor aprobado, al editar y desde la terminal, y la integración con una prueba que falla.",
+   "when": "Se solicita demostrar protección integral.",
+   "do": "Ensayar edición, terminal e integración con un caso ficticio en cada vía.",
+   "pieces": [
+    "H-02",
+    "H-08",
+    "P-043"
+   ]
+  },
+  {
+   "id": "V-231",
+   "moment": "catalogue",
+   "value": "El extractor del visor que el agente descarga se contrasta con su huella, para detectar que no sea el publicado.",
+   "when": "Se obtiene el extractor del visor.",
+   "do": "Comparar la huella con la edición de referencia.",
+   "pieces": [
+    "P-142"
+   ]
+  },
+  {
+   "id": "V-232",
+   "moment": "conversation",
+   "value": "El agente no sube ni envía a nadie el fichero que reúne código y documentación de tu proyecto.",
+   "when": "Se genera una vista con contenido del proyecto.",
+   "do": "Mantenerla local y delimitar las salidas que se pueden verificar.",
+   "pieces": [
+    "P-142"
+   ]
+  },
+  {
+   "id": "V-233",
+   "moment": "conversation",
+   "value": "El agente no te da por activo ningún bloqueo que no haya visto funcionar.",
+   "when": "Se pretende llamar activo a un bloqueo.",
+   "do": "Exigir el rechazo observado y el control positivo en esa vía y versión.",
+   "pieces": [
+    "P-138"
+   ]
+  },
+  {
+   "id": "V-234",
+   "moment": "catalogue",
+   "value": "Si falta algo por confirmar para generar la vista, te enteras antes de que el agente haga el commit.",
+   "when": "El visor necesita una revisión confirmada.",
+   "do": "Mostrar cambios pendientes y obtener permiso para confirmar lo necesario.",
+   "pieces": [
+    "P-142"
+   ]
+  },
+  {
+   "id": "V-235",
+   "moment": "catalogue",
+   "value": "El proyecto deja anotado con qué idioma, versión del modelo y catálogo se montó.",
+   "when": "Se adopta una edición del catálogo con modelo.",
+   "do": "Registrar y cotejar idioma y versiones del catálogo y modelo.",
+   "pieces": [
+    "P-142"
+   ]
+  },
+  {
+   "id": "V-236",
+   "moment": "catalogue",
+   "value": "Sabes con qué versión de la petición de inicio se montó el proyecto.",
+   "when": "Se escoge una petición de inicio.",
+   "do": "Registrar el identificador real, su versión y su huella.",
+   "pieces": [
+    "P-142"
+   ]
+  }
+ ]
+}

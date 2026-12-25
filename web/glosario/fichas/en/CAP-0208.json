@@ -55,8 +55,7 @@
   "recomendaciones": [
     {
       "titulo": "Start with a small comparison",
-      "texto": "Solve the same task with the skill or the rule loaded and without it, with the same tests, and compare how many pass and how many tokens are spent in each case.",
-      "pieza": "P-127"
+      "texto": "Solve the same task with the skill or the rule loaded and without it, with the same tests, and compare how many pass and how many tokens are spent in each case. The prompt “Test that the context helps” (P-127 1.1) is a proposal awaiting review and can be used in the meantime: as well as the balance, it lists what the skill fixes and what it breaks, and it gives no headline figure if more than 5 % of the cases ended with no result."
     },
     {
       "titulo": "Record the environment of each trial",
@@ -76,5 +75,5 @@
   ],
   "fuentes": [],
   "libro": "Chapters 15, 16 and 21 and appendix C, pages 305, 310, 311, 354, 443, 445 and 446 (Spanish edition).",
-  "huella": "923dec65881cd240"
+  "huella": "998e8f272aa3397b"
 }

@@ -8,15 +8,15 @@
     "en": "Do not finish with pending work"
   },
   "descripcion": {
-    "es": "Variante estricta de H-04: no deja que el agente termine mientras el cambio en curso tenga tareas sin marcar. Hay que decirle qué cambio es al abrir la sesión. Si se le devuelve el trabajo y no cierra ninguna tarea más, lo deja parar y te avisa. Si no puede leer las tareas, también lo deja parar y te lo dice, para no dejarlo sin poder terminar nunca. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex.",
+    "es": "Variante estricta de H-04: no deja que el agente termine mientras el cambio en curso tenga tareas sin marcar. Hay que decirle qué cambio es al abrir la sesión. Si se le devuelve el trabajo y no cierra ninguna tarea más, lo deja parar y te avisa. Si no puede leer las tareas, también lo deja parar y te lo dice, para no dejarlo sin poder terminar nunca. Lo que el proyecto tenga distinto se escribe en project.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex.",
     "en": "Strict variant of H-04: does not let the agent finish while the current change has unticked tasks. You have to say which change it is when you open the session. If the work is sent back and it does not close any more tasks, it is allowed to stop and you are told. If it cannot read the tasks, it also lets it stop and tells you, so that the agent is never left unable to finish. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex."
   },
-  "version": "2.4",
-  "huella": "sha256:7092ff56348697e7b5b0f36dc8a7ead90bb2590cd554eb2066f38204e5336848",
+  "version": "2.5",
+  "huella": "sha256:b606bdf8bfe876d37c33324d3e0e490ee9670045e6838029bd783e860e56de01",
   "archivo": "configuracion.json",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:1ee4f1d795bed40e85c373c70e4a603fb4c3611f57dc14bb2544e95e46eb3942"
+    "version": "2.4",
+    "huella": "sha256:7092ff56348697e7b5b0f36dc8a7ead90bb2590cd554eb2066f38204e5336848"
   },
   "hook": {
     "evento": "Stop",
@@ -31,7 +31,7 @@
     },
     "programa": {
       "fichero": "pendientes-estricto.mjs",
-      "huella": "sha256:b4a6c4daefcbe83e705cf057355460f666f8f36a3a73cde8f3ed256bcbed48df"
+      "huella": "sha256:be9ef53872d93ff0e4c93b8cb450e902ddd8b61cea24cf71d2773b0681f7e8ed"
     }
   },
   "incompleto": false,

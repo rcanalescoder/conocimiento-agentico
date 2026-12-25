@@ -16,7 +16,7 @@
       "parrafos": [
         "En la tienda en línea de una ferretería, el agente encuentra un descuento del 3 % que solo se aplica los martes y propone quitarlo porque parece un resto de pruebas. Antes de hacerlo sigue el identificador que hay en el código y llega hasta el origen:"
       ],
-      "codigo": "src/precios.js      // ==FR-027==: descuento de los martes\nspecs/FR-027.md     Origen: petición PET-014,\n                    acuerdo con la asociación de fontaneros\ntests/FR-027.test   3 casos, en verde\nintenciones/PET-014 Lo pidió Compras el 03/02.\n                    Termina el 31/12.",
+      "codigo": "src/precios.js      // ==FR-027==: descuento de los martes\nspecs/FR-027.md     Origen: petición INT-014,\n                    acuerdo con la asociación de fontaneros\ntests/FR-027.test   3 casos, en verde\nintentions/INT-014  Lo pidió Compras el 03/02.\n                    Termina el 31/12.",
       "despues": [
         "El descuento responde a un acuerdo que sigue en vigor, así que se queda. La búsqueda ha descubierto además algo útil: termina a final de año, y nadie había escrito qué tenía que pasar ese día."
       ]

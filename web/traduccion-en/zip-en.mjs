@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { escribirZip, leerAviso, ficherosDelMetodo } from '../../build/nucleo.mjs';
+import { escribirZip, leerAviso, ficherosDelMetodo, ejemploRegistro } from '../../build/nucleo.mjs';
 import { construye } from './unir.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -39,6 +39,8 @@ the original is in Spanish and is the one that is sealed and versioned (\`catalo
   versions and checksums. Its \`fichero\` fields give the paths of the Spanish package, not of this one.
 - \`catalogo-en.json\`: the English side of the index (titles, descriptions, capability names, text of the pieces),
   keyed by the same identifiers as \`catalogo.json\`.
+- Start with \`starter/P-150/prompt.md\`. Keep the templates you use in \`docs/templates/\` and fill in \`docs/glossary.md\` separately.
+  Use the inventory template for reference only. Start \`tests/protected-tests.yaml\` with just a comment.
 - \`AGENTS.md\`: instructions for an agent that is given this package ("use this catalogue").
 ${aviso ? '- \`LEGAL-NOTICE.md\` and \`AVISO-LEGAL.md\`: the legal notice, in English and in the Spanish original, which prevails.\n' : ''}- \`SHA256SUMS\`: the sha256 checksum of every other file in this package. Check it with \`shasum -a 256 -c SHA256SUMS\`.
 - \`artifacts/prompts/<ID>/prompt.md\`, \`artifacts/skills/<ID>/SKILL.md\`, \`artifacts/hooks/<ID>/configuration.json\`
@@ -60,8 +62,9 @@ This package is a generated output: do not edit it by hand.
 }
 
 
-function agentes(indice, nombreSkill, aviso) {
-  const url = `https://hardment.com/conocimiento-agentico/${indice.id === 'equipo' ? 'equipo/' : ''}catalogo.json`;
+function agentes(indice, traduccion, aviso) {
+  const plantillas = indice.metodo?.plantillas || [];
+  const markdown = plantillas.filter(p => p.en.fichero.endsWith('.md')).length;
   return `# Instructions for the agent: ${indice.nombre.en || indice.nombre.es} ${indice.version} (English package)
 
 You have been given this package so that you can use its knowledge in a project. This is an English translation of the original
@@ -86,9 +89,15 @@ version ${aviso.versionEn}. Before installing, activating or applying any piece:
 - \`catalogo-en.json\`: the English side of the index (titles, descriptions, capability names, text of the pieces), keyed by the same identifiers.
 - \`artifacts/prompts/<ID>/prompt.md\`: prompts, texts for asking an agent to do something. \`artifacts/skills/<ID>/SKILL.md\`: skills.
   \`artifacts/hooks/<ID>/configuration.json\`: the configuration of the hooks (\`event\`, \`matcher\`, \`command\`), with the program each one runs (\`.mjs\`) next to it. \`artifacts/adrs/<ID>/adr.md\`: decisions (ADRs).
-  \`starter/P-142/prompt.md\`: the starter prompt, the same one the catalogue page shows; for an application that already exists, \`starter/P-143/prompt.md\`.
-- \`metodo/esquema.json\`: the schema of the method (folder and file names, keys, statuses, identifiers, with their read-only aliases). \`metodo/plantillas/en/\`: the seven verbatim templates; copy them to \`docs/templates/\` (\`teeth.yaml\` to \`tests/teeth.yaml\`, \`glossary.md\` to \`docs/glossary.md\`) without changing their form, and fill in only the content.
-  In \`catalogo.json\`, each has in \`pasos\` the pieces that go with each paragraph: use them before writing your own. \`starter/P-000/prompt.md\` is the first prompt in the book, as published.
+  \`starter/P-150/prompt.md\`: the starter prompt, for both an empty folder and an existing application. The agent delivers or tests the application first and then shows you the value map.
+  \`starter/P-142/prompt.md\` and \`starter/P-143/prompt.md\` explain the method step by step, for a new application and for an existing one. Use them if the person wants to look up the method.
+  In \`catalogo.json\`, each of those two has in \`pasos\` the pieces that go with each paragraph. \`starter/P-000/prompt.md\` is the first prompt in the book, as published.
+- \`metodo/value-map/en.json\`: the value map, what a well-made application has and almost nobody asks for: 118 values on eight floors, each with when it counts as done (\`done\`) and which pieces solve it (\`pieces\`), and another 118 that depend on a moment or on the conversation (\`rest\`).
+  When the application works, skill S-mapa-valor explains how to use it and hook H-10 does not let the agent finish while there is work left in what the person asked for; before counting anything as done, it runs the project’s tests. With their permission, install both and copy next to the program the map, as \`value-map.json\`, and \`metodo/value-map/page.html\`, as \`value-map-page.html\`: with it the hook writes \`docs/value-map.html\`, where the person sees how their application was and how it is now. Compare first without fixing anything, tell them what is unattended and ask whether they want everything, a part or nothing.
+- \`metodo/esquema.json\` defines the method. There are ${plantillas.length} templates per language, including ${markdown} Markdown files.
+  Copy the templates you use from \`metodo/plantillas/en/\` to \`docs/templates/\` unchanged, except for \`protected-tests.yaml\`.
+  Keep the glossary template blank and fill in a copy in \`docs/glossary.md\`. Start \`tests/protected-tests.yaml\` with just a comment
+  such as \`# Inventory\`. Use the template as a reference when adding the first real entry.
 - Each piece has in \`catalogo.json\` its \`id\`, its \`version\`, its \`huella\` (checksum) and its provenance. A piece with \`origen: "equipo"\`
   belongs to the team; if it has \`adapta\`, it is the team's version of a book piece and, in this team, it is the one that applies.
 - Some pieces have no English text yet; they are given in Spanish.
@@ -107,7 +116,7 @@ version ${aviso.versionEn}. Before installing, activating or applying any piece:
 ## When you install a piece
 
 Do not install or activate anything without the user's permission. When you have it, copy the file as it is and note it in
-\`conocimiento-agentico.json\`, at the root of the project. A prompt is used as text. A skill goes where your agent reads it
+\`agent-knowledge.json\`, at the root of the project. A prompt is used as text. A skill goes where your agent reads it
 (\`<name>\` is the \`name:\` in its frontmatter):
 
 - Claude Code: \`.claude/skills/<name>/SKILL.md\`.
@@ -118,20 +127,23 @@ A hook is two things: the \`.mjs\` program, which goes in \`.claude/hooks/\` (or
 deleting what is already there: \`event\` is the key inside \`hooks\`. Copy \`onFailure\` too where the configuration has it (\`siFalla: block\`): without it, if the program does not start, the hook blocks nothing. With \`siFalla: allow\` do not add it: if the program fails, the action goes ahead. In Codex it is added to \`.codex/hooks.json\` with the \`codex\` block of the configuration (event, matcher, command and timeout, and \`onFailure: block\` where it has it; whether Codex honours it when the program does not start has yet to be checked), pointing at the same copy of the program; the project has to be trusted, the hooks are approved with \`/hooks\`, they have to be approved again if their declaration changes, and Codex cannot ask from a hook, so what is protected stays blocked and the person makes the change by hand. Show the user the whole program before putting it in place, and
 check in a new session that it acts. Do not change the program: whatever differs in the project goes in \`project.json\`, next to the programs, and each program says at the top which keys it reads. Prompt P-138 explains how to do it and also works for other tools.
 
-Note in \`ruta\` the path where you left it:
+The value map package installs H-10 in \`.claude/hooks/\` even with Codex.
+In \`pieces\` keep the initial prompt first with \`path: null\`. Start with P-150. Use P-142 or P-143 only if you applied that guide directly.
+Then list installed hooks and skills once each, sorted by ID in UTF-8 byte order. Record the actual path of each hook and, with both tools,
+the skill path under \`.agents/skills/\`. Set \`adapted: true\` if you adapt a piece. Ask for any missing details.
+Adjust the language, counters, pieces and paths to the project. Model 3.0 uses the general catalogue.${indice.id === 'equipo' ? ' This example takes its version and hash from `base`. For team updates, specify the team catalogue and its version separately.' : ''}
 
 \`\`\`json
-{ "catalogo": "${url}", "version": "${indice.version}",
-  "piezas": [{ "id": "S-aclarar", "version": "1.1", "huella": "sha256:…", "ruta": ".claude/skills/${nombreSkill}/SKILL.md" }] }
+${ejemploRegistro(indice, 'en', traduccion.piezas['S-aclarar']?.contenido)}
 \`\`\`
 
-The \`huella\` you note is the one \`catalogo.json\` gives for the piece (the Spanish original), so that later you can tell whether there is a new version
+The \`hash\` you record is the one \`catalogo.json\` gives for the piece (the Spanish original), so that later you can tell whether there is a new version
 (tool \`novedades\` of the MCP, or \`node conocimiento-agentico-mcp.mjs --novedades\` in a session-start hook).
 
 ## If you adapt a piece
 
 If in the project you change a piece so that it works better, leave the local version where it is and note in
-\`conocimiento-agentico.json\` that it is adapted. When the adaptation has worked in real work (tests that pass, a failure
+\`agent-knowledge.json\` that it is adapted. When the adaptation has worked in real work (tests that pass, a failure
 that no longer repeats), offer to send it to the team with the \`propose\` tool of the MCP: only with the user's yes, only the text
 of the piece, saying what happened and where the log of the session is. Offer it only if the MCP server was started with \`--buzon <folder>\` (the
 folder where \`propose\` leaves the improvements); without it, \`propose\` writes nothing: do not offer it and, if the user wants to send
@@ -144,7 +156,10 @@ This package is a generated output: do not edit it by hand. Checksum of the Span
 
 /** Devuelve el catalogo-en.zip del catálogo `id` ('general' o 'equipo') como Buffer, leyendo dist/<id>/catalogo.json. */
 export function zipIngles(id) {
-  const jsonSellado = fs.readFileSync(path.join(RAIZ, 'dist', id, 'catalogo.json'));
+  return zipInglesDesdeIndice(fs.readFileSync(path.join(RAIZ, 'dist', id, 'catalogo.json')));
+}
+
+export function zipInglesDesdeIndice(jsonSellado) {
   const indice = JSON.parse(jsonSellado.toString('utf8'));
   const en = construye(indice);
   const entradas = [
@@ -157,28 +172,21 @@ export function zipIngles(id) {
     const t = en.piezas[p.id] || {};
     let texto = p.contenido;
     if (p.tipo === 'hook') {
-      const h = JSON.parse(p.contenido);
-      const ingles = { event: h.evento, matcher: h.matcher, command: t.orden !== undefined ? t.orden : h.orden, ...(h.siFalla === 'block' ? { onFailure: 'block' } : {}),
-        ...(h.codex ? { codex: { event: h.codex.evento, matcher: h.codex.matcher, command: t.ordenCodex !== undefined ? t.ordenCodex : h.codex.orden, timeout: h.codex.timeout, ...(h.codex.onFailure ? { onFailure: h.codex.onFailure } : {}) } } : {}) };
       if (p.programa) {
         const carpeta = p.fichero.slice(0, p.fichero.lastIndexOf('/') + 1);
         entradas.push(t.programa ? { ruta: carpeta + t.programa.fichero, datos: Buffer.from(t.programa.contenido, 'utf8') } : { ruta: p.programa.fichero, datos: Buffer.from(p.programa.contenido, 'utf8') });
       }
       if (t.orden !== undefined) traducidas++;
-      texto = JSON.stringify(ingles, null, 2) + '\n';
+      texto = t.configuracion;
     } else if (t.contenido !== undefined) {
       traducidas++;
       texto = t.contenido;
     }
     entradas.push({ ruta: rutaEn(p.fichero), datos: Buffer.from(texto, 'utf8') });
   }
-  // El nombre con el que se instala una skill es el `name:` de su texto ya traducido, nunca uno escrito a mano.
-  const textoSkill = (id) => { const e = entradas.find((x) => x.ruta === rutaEn((indice.piezas.find((p) => p.id === id) || {}).fichero || '')); return e ? e.datos.toString('utf8') : ''; };
-  const ejemplo = ['S-aclarar', ...indice.piezas.filter((p) => p.tipo === 'skill').map((p) => p.id)].find((id) => /^name:\s*\S/m.test(textoSkill(id)));
-  const nombreSkill = ejemplo ? textoSkill(ejemplo).match(/^name:\s*(\S+)/m)[1] : '<name>';
   const aviso = leerAviso(RAIZ);
   entradas.push({ ruta: 'README.md', datos: Buffer.from(leeme(indice, traducidas, indice.piezas.length, aviso), 'utf8') });
-  entradas.push({ ruta: 'AGENTS.md', datos: Buffer.from(agentes(indice, nombreSkill, aviso), 'utf8') });
+  entradas.push({ ruta: 'AGENTS.md', datos: Buffer.from(agentes(indice, en, aviso), 'utf8') });
   if (aviso) entradas.push({ ruta: 'AVISO-LEGAL.md', datos: aviso.es }, { ruta: 'LEGAL-NOTICE.md', datos: aviso.en });
   // SHA256SUMS: formato de `shasum -a 256 -c` (suma, dos espacios, ruta), de todo salvo él mismo.
   const sumas = [...entradas].sort((a, b) => (a.ruta < b.ruta ? -1 : a.ruta > b.ruta ? 1 : 0))

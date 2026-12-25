@@ -39,8 +39,7 @@
     },
     {
       "titulo": "Comprueba si el contexto ayuda",
-      "texto": "Resuelve la misma tarea con el contexto cargado y sin él, con las mismas pruebas, y compara cuántas pasan y cuántos tokens se gastan. La petición habla de una skill, así que adáptala para el fichero de configuración.",
-      "pieza": "P-127"
+      "texto": "Resuelve la misma tarea con el contexto cargado y sin él, con las mismas pruebas, y compara cuántas pasan y cuántos tokens se gastan. La petición habla de una skill, así que adáptala para el fichero de configuración. La petición «Probar que el contexto ayuda» (P-127 1.1) está en propuesta, pendiente de revisión, y se puede usar mientras tanto: además del saldo, lista lo que arregla y lo que rompe, y no da la cifra principal si más del 5 % de los casos se quedó sin resultado."
     }
   ],
   "relacionadas": [

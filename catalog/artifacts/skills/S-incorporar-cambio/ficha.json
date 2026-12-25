@@ -9,14 +9,14 @@
     "es": "incorporar-cambio"
   },
   "descripcion": {
-    "es": "Llevar a specs/ los deltas de un cambio ratificado y archivar su carpeta. Usar al preparar la integración de un cambio ratificado. Se incorpora una vez comprobada y aprobada la versión final."
+    "es": "Sincronizar specs/ y cases/ con los deltas ratificados y archivar el cambio tras el cierre. Usar al preparar la integración de un cambio ratificado. Se incorpora una vez comprobada y aprobada la versión final."
   },
-  "version": "1.2",
-  "huella": "sha256:fcbe0941b52b7037d3b97f148a13c8aad42d5e8073c9ff0664468a7821bef244",
+  "version": "1.4",
+  "huella": "sha256:c6155393622e1d37a097403691fffe88460baac73de40a22a0d323bca1e3bb93",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:a7f576559b58f8fa0d766501de1b64a2b7cab5a00c59f782a39576db26eb50a5"
+    "version": "1.3",
+    "huella": "sha256:98b6307ca890415cae69f0865a62ec06b04c53cf575bea2f9b21871a225e0afe"
   },
   "capacidades": [
     "CAP-0090"

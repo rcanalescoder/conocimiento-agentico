@@ -1,1 +1,1 @@
-En este cambio puedes editar src/ sin pedirme permiso, pero pregúntame antes de tocar specs/, las pruebas ratificadas, la configuración de la CI o los permisos.
+En este cambio puedes editar src/ sin pedirme permiso, pero pregúntame antes de tocar specs/, las pruebas ratificadas (`tests/protected/` y `tests/protected-tests.yaml` o las rutas que ya use el proyecto), la configuración de la CI o los permisos.

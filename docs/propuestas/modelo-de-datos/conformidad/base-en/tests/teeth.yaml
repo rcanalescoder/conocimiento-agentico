@@ -1,0 +1,12 @@
+- requirement: FR-001
+  case: FR-001-C01
+  version: 1
+  test: tests/teeth/FR-001.test.mjs
+  value: 32
+  owner: Ann Parker
+- requirement: FR-001
+  case: FR-001-C02
+  version: 1
+  test: tests/teeth/FR-001.test.mjs
+  value: 212
+  owner: Ann Parker

@@ -9,14 +9,14 @@
     "es": "cierre"
   },
   "descripcion": {
-    "es": "Dejar la nota de cierre de un cambio con la salida literal de las pruebas, la parte para quien revisa y los aprendizajes. Usar cuando contrastar no encuentre huecos y documentar haya terminado, antes de pedir la integración."
+    "es": "Dejar la nota de cierre de un cambio con los resultados por caso y el enlace a execution.json, la parte para quien revisa y los aprendizajes. Usar cuando contrastar no encuentre huecos y documentar haya terminado, antes de pedir la integración."
   },
-  "version": "2.0",
-  "huella": "sha256:ca2d1af69e844d819bfcb087f0c12948d6582f5d4cc60c921d75d44c22779c13",
+  "version": "2.2",
+  "huella": "sha256:49afe13cad166463a1dabdb248058a1764d9e075631945ec237db232ca06d897",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:dac1e1d7c40cc0a97c82e4c7824c5cba80bb28b76bc3224df4a9aff82d72f055"
+    "version": "2.1",
+    "huella": "sha256:4fa7a3ed979e93f4ea5a88faa8f3f7f42646963e795dc7c0e7b022227ec87a14"
   },
   "capacidades": [
     "CAP-0197"

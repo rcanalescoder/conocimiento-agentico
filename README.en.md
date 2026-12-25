@@ -14,9 +14,22 @@ When one person writes software with an AI agent (Claude Code, Codex, Antigravit
 
 ## What is in here
 
-The catalogue that comes from the book and the example team's catalogue, with their 348 capabilities and the pieces that cover them. The program that builds it and checks that everything published has been approved. An MCP server, which is the standard way to connect tools to an agent: with it your agent searches the catalogue, downloads pieces, finds out what is new and, if you let it, proposes an improvement. The team's administration: the proposals inbox, the screen where the administrator compares an improvement with the original piece, and the published versions, which can no longer be changed. And the web pages published on hardMent.
+The catalogue that comes from the book and the example team's catalogue, with their 349 capabilities and the pieces that cover them. The program that builds it and checks that everything published has been approved. An MCP server, which is the standard way to connect tools to an agent: with it your agent searches the catalogue, downloads pieces, finds out what is new and, if you let it, proposes an improvement. The team's administration: the proposals inbox, the screen where the administrator compares an improvement with the original piece, and the published versions, which can no longer be changed. And the web pages published on hardMent.
 
 You can use it as it is, or as a base for setting up your organisation's catalogue with your own assets, on your own infrastructure.
+
+## An example of what changes
+
+When you ask for an app, the agent deals with what you asked for, but it does not always warn you about what you forgot: backups, permissions or what happens when two people correct the same entry. The catalogue gathers these matters in a [value map](https://hardment.com/conocimiento-agentico/mapa-de-activos.html?lang=en). The start prompt (`P-150`) has the agent compare it with your project, show you what is missing and ask whether you want to complete it.
+
+We measured this with an app for household expenses. These are the values achieved, out of 118 that can be checked in a project:
+
+| | Naive request | With the catalogue | When you keep asking |
+| --- | ---: | ---: | ---: |
+| Claude | 2 | 47 | 68 |
+| Codex | 5 | 31 | 60 |
+
+This is a single run per agent, from December 2026, with edition 1.0.29; later editions have not been measured. The [full example](https://hardment.com/conocimiento-agentico/caso.html?lang=en#valor-medido) explains what improved, what was missing, why, and what it cost.
 
 ## Where to start
 

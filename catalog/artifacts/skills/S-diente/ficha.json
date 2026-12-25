@@ -11,12 +11,12 @@
   "descripcion": {
     "es": "Mantener el inventario de reglas ratificadas con la prueba que vigila cada una y comprobar que esa prueba falla cuando la regla se rompe. Usar cuando se ratifique una regla o se añada una prueba que la proteja."
   },
-  "version": "1.2",
-  "huella": "sha256:4dda879484112ba2fe7f122213413136b2f95a298c7b815fa4377f49f0490559",
+  "version": "1.4",
+  "huella": "sha256:56007216f95c3e9117321364981f86a5e2bcf8deda8b43d69fd5d054382e2c32",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.1",
-    "huella": "sha256:fb0ef6ea7c7a98f2fc7fdb20ac166f8e1fdbd07b598d374b73d3cd0f2caed96a"
+    "version": "1.3",
+    "huella": "sha256:d6113a2c96d1e31725ec0e3c5a4b71de27f9fd102b3ffb6326b6c1cdc0ec0053"
   },
   "capacidades": [
     "CAP-0028"

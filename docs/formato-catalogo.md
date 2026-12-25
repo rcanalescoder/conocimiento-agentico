@@ -53,6 +53,7 @@ Reglas generales:
   "capacidades": [ … ],
   "piezas": [ … ],
   "metodo": { "version": "1.0.0", "esquema": { "fichero": "metodo/esquema.json", "huella": "sha256:…", "contenido": "…" }, "plantillas": [{ "id": "adr", "seCopiaA": "docs/plantillas/adr.md", "es": { "fichero": "metodo/plantillas/es/adr.md", "huella": "sha256:…", "contenido": "…" }, "en": { … } }] },  // el esquema del método y sus siete plantillas literales (catalog/metodo/); también van en el zip
+                                         // "metodo" lleva además "mapa": { "version", "es": { "fichero": "metodo/value-map/es.json", "huella", "contenido" }, "en": { … } }, el mapa de valor
   "arranque": { "pieza": "P-000", "pagina": 24, "frases": ["…"] },
   "cambios": [ … ]                      // solo en "equipo"; lista vacía si no hay nada propio
 }
@@ -132,6 +133,10 @@ Una capacidad es un **hueco** cuando `piezas` y `piezasPropuestas` están vacía
   "origen": "libro",                    // "libro" o "equipo"
   "estado": "publicado-en-el-libro",    // o "propuesta", o "aprobado-por-el-equipo"
   "adapta": null,                       // en el equipo: identificador de la pieza del libro que adapta
+  "adaptaBase": { "version": "2.1", "huella": "sha256:…" },
+                                        // solo en las adaptaciones que lo declaran: versión y huella de la base sobre
+                                        // la que se hizo. Si la base cambia de contenido, la construcción falla («[adaptacion]»)
+                                        // hasta que se revise la adaptación y se vuelva a aprobar
   "desde": null                         // en el equipo: fecha en la que entró
 }
 ```
@@ -149,3 +154,17 @@ En cada carpeta de `dist/`:
 - `catalogo.json`: este índice.
 - `catalogo.zip`: las piezas en su formato nativo, con las rutas del campo `fichero`, más `catalogo.json` y un `LEEME.md` con la procedencia. Se genera de forma determinista: mismas entradas, mismo zip, misma huella.
 - `huellas.json`: `{ "catalogo.json": { "sha256": "…", "bytes": 0 }, "catalogo.zip": { "sha256": "…", "bytes": 0 }, "version": "1.0.0", "fecha": "2026-11-20" }`. Es lo que enseña la página de descargas. Aquí las huellas van **sin** el prefijo `sha256:`, para compararlas tal cual con lo que imprime `shasum -a 256`.
+
+## El mapa de valor y el arranque breve (desde la edición 1.0.30)
+
+`catalog/metodo/value-map/{es,en}.json` (formato `value-map/1`) dice qué gana una aplicación con el catálogo. Los dos idiomas llevan los mismos valores, plantas y piezas, y el generador falla si difieren.
+
+- `floors`: las ocho plantas en las que se agrupan los valores, con `id` y `name`.
+- `values`: los 118 valores que se pueden mirar en la carpeta de una aplicación. Cada uno trae `id`, `floor`, `value` (qué gana la persona), `done` (cuándo se da por hecho), `pieces` y, si procede, `question` (lo que solo puede decidir la persona), `needs` y `parts` (los diez riesgos de OWASP).
+- `rest`: los otros 118, que dependen de un momento o de la conversación, con `moment`, `when` y `do`. `moments` les pone nombre.
+
+El estado de cada proyecto no va en ese fichero, sino en `docs/value-map.json` del propio proyecto, y lo comprueba el hook H-10.
+
+Hay cuatro papeles de arranque. `inicial-breve` (P-150) e `inicial-existente-breve` (P-151) son las peticiones que se copian; `inicial` (P-142) e `inicial-existente` (P-143) son las completas, que explican todo el modelo. En el MCP, `get arranque` y `get arranque-existente` dan las breves; `get arranque-completo` y `get arranque-existente-completo`, las completas.
+
+`kit.valor` es la descarga `valor/descargas/mapa-valor.zip`: el mapa, el procedimiento y el programa de comprobación en los dos idiomas. La construye `node build/paquete-valor.mjs`, que hay que repetir si cambia cualquiera de los tres.

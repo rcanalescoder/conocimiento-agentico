@@ -20,8 +20,8 @@
   ],
   "capacidadesPropuestas": [],
   "aplicabilidad": {
-    "es": "En un proyecto con el modelo común, usa `deltas.md` del cambio en lugar de `requirements.md`, `plan.md` en lugar de `design.md` y `tareas.md` en lugar de `tasks.md`; los hooks del catálogo buscan esos nombres.",
-    "en": "In a project using the common model, use `deltas.md` of the change instead of `requirements.md`, `plan.md` instead of `design.md` and `tasks.md` for the tasks; the catalogue hooks look for those names."
+    "es": "En `changes/<cambio>/` del modelo común, `requirements.md`, `design.md` y `tasks.md` de Kiro corresponden a `deltas.md`, `plan.md` y `tasks.md`. La ratificación del cambio se registra en `proposal.md` con `ratified-by`, `ratified-at`, `ratified-commit` y `ratified-content`. La aprobación de un documento suelto no ratifica el cambio entero.",
+    "en": "In the common model's `changes/<change>/` folder, Kiro's `requirements.md`, `design.md` and `tasks.md` correspond to `deltas.md`, `plan.md` and `tasks.md`. Ratification of the change is recorded in `proposal.md` with `ratified-by`, `ratified-at`, `ratified-commit` and `ratified-content`. Approval of a single document does not ratify the entire change."
   },
   "relaciones": [],
   "procedencia": {

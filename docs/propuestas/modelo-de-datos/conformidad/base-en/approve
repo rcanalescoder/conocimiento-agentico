@@ -1,0 +1,2 @@
+#!/bin/sh
+# Will record the person's ratification of a piece: its three ratified_* fields.

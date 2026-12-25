@@ -1,9 +1,0 @@
-# tests/dientes.yaml
-# Inventario de pruebas protegidas. Una entrada por regla ratificada, con estas cinco claves y en este orden:
-# - requisito: FR-NNN            # el requisito que protege
-#   version: N                   # la versión de su ficha en specs/ que se ratificó
-#   prueba: tests/dientes/FR-NNN.test.js
-#   valor: <valor ratificado que la prueba comprueba y la ficha cita>
-#   responsable: <persona que ratifica la regla>
-# Mientras no haya ninguna, el fichero contiene solo la lista vacía.
-[]

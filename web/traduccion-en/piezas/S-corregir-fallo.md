@@ -3,7 +3,7 @@ name: fix-failure
 description: Fix a failure by writing down what the program does today, what it should do and what must not change, with a test that reproduces it. Use when a behaviour that contradicts a requirement is reported.
 ---
 
-Version: 1.1
+Version: 1.2
 
 Do not use when: the behaviour matches the requirement and what is wanted is a different rule (use change-rule), or the module has no tests (the characterise skill comes first).
 

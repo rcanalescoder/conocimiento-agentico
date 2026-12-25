@@ -1,4 +1,6 @@
 [
   { "idioma": "es", "pieza": "equipo/artifacts/adrs/EQ-ADR-009/adr.md", "token": "changes/aprobacion-gastos/adr-excepcion-identidad.md", "motivo": "Un ADR provisional dentro de la carpeta de un cambio; el esquema no declara ficheros de cambio fuera de propuesta, deltas, plan, tareas y cierre. Por resolver con el hilo de nombres." },
-  { "idioma": "en", "pieza": "web/traduccion-en/piezas/EQ-ADR-009.md", "token": "changes/aprobacion-gastos/adr-excepcion-identidad.md", "motivo": "El mismo, en la traducción." }
+  { "idioma": "en", "pieza": "web/traduccion-en/piezas/EQ-ADR-009.md", "token": "changes/aprobacion-gastos/adr-excepcion-identidad.md", "motivo": "El mismo, en la traducción." },
+  { "idioma": "es", "pieza": "equipo/artifacts/skills/EQ-S-proponer-cambio/SKILL.md", "token": "docs/templates/delta.md", "motivo": "El modelo 3.0 no trae plantilla del delta: la skill de equipo lleva la suya y propone guardarla en docs/templates/delta.md (PR-0011). Por resolver en el modelo 3.0 (vuelta 28)." },
+  { "idioma": "en", "pieza": "web/traduccion-en/piezas/EQ-S-proponer-cambio.md", "token": "docs/templates/delta.md", "motivo": "El mismo, en la traducción." }
 ]

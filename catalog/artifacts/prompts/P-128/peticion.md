@@ -1,1 +1,1 @@
-Antes de proponer la integración, mira qué ficheros toca el cambio y dime si nuestra política de riesgo exige revisión humana y por qué regla.
+Antes de proponer la integración, compara los ficheros que toca el cambio con las rutas de `human-review-paths` en `docs/integration-policy.yaml` o con la política de riesgo que ya use el proyecto. Dime si hace falta revisión humana y por qué regla.

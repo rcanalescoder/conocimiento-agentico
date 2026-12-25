@@ -9,18 +9,22 @@
     "es": "auditar-agente"
   },
   "descripcion": {
-    "es": "Repasar las defensas de un proyecto en el que trabaja un agente o que usa un modelo: qué puede leer y hacer el agente, cómo se trata lo que llega de fuera, qué rastro queda y si cada paquete entregado se puede relacionar con el código y la construcción que lo produjeron. Usar antes de una entrega, al dar al agente una herramienta o un permiso nuevo y al conectar una fuente externa (incidencias, páginas web o servidores MCP)."
+    "es": "Repasar las defensas de un proyecto en el que trabaja un agente o que usa un modelo: qué puede leer y hacer el agente, cómo se trata lo que llega de fuera, qué rastro queda y si cada paquete entregado se puede relacionar con el código y la construcción que lo produjeron. Usar antes de una entrega, al dar al agente una herramienta o un permiso nuevo, cuando cambie la definición de una herramienta o de un servidor MCP y al conectar una fuente externa (incidencias, páginas web o servidores MCP)."
   },
-  "version": "1.0",
-  "huella": "sha256:f7c095f4dfadebee550ce9d5c11b532f951f3251f87643d08e902ad363c90fce",
+  "version": "1.2",
+  "huella": "sha256:3c28244a9f0544308c57433928484193344f0dd349820554a415fd2ccdee2b25",
   "archivo": "SKILL.md",
-  "versionAnterior": null,
+  "versionAnterior": {
+    "version": "1.1",
+    "huella": "sha256:fda8dbbb5050e9615d7f48670420c5bab6ecb1544160afde49d771c71bb966aa"
+  },
   "capacidades": [],
   "capacidadesPropuestas": [
+    "CAP-0103",
     "CAP-0110"
   ],
   "motivoPropuesta": {
-    "es": "Comprueba que la huella del paquete entregado es la del construido y que su procedencia es la de la CI del proyecto."
+    "es": "Revisa lo que llega de fuera y lo que sale al mostrarse, contrasta la huella de las herramientas y de los servidores MCP aprobados y la del paquete entregado con la construcción de la CI."
   },
   "aplicabilidad": {
     "es": "Proyectos en los que un agente trabaja con permisos sobre el repositorio o sobre entornos, o que usan un modelo. No recoge los requisitos de ninguna norma de seguridad; quien deba cumplir una (por ejemplo, el Esquema Nacional de Seguridad en España) tiene que contrastarla aparte.",
@@ -38,6 +42,10 @@
     {
       "tipo": "amplia",
       "pieza": "P-059"
+    },
+    {
+      "tipo": "amplia",
+      "pieza": "P-126"
     }
   ],
   "procedencia": {

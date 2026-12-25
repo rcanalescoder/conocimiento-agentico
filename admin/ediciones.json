@@ -95,6 +95,47 @@
     "1.0.21": {
       "huella": "sha256:e43bfb20802d405ac9e402f06a69b3f064614863a2ad392c360a9a413f126406",
       "sellada": "2026-12-19"
+    },
+    "1.0.22": {
+      "huella": "sha256:b9ef4e9246cff83f681d462c29a7aa38cebae6ccf2d24d3cc8f2726de07d82e4",
+      "sellada": "2026-12-22"
+    },
+    "1.0.23": {
+      "huella": "sha256:c9f9fbface368ca1f5e83c3ca65a2f46e45962747da0df13a51d3f81115cc518",
+      "sellada": "2026-12-22"
+    },
+    "1.0.24": {
+      "huella": "sha256:58d175d9e799d75bdefc45b617fd2ddd1eb8f37107e12cf310bbb465dc484b0b",
+      "sellada": "2026-12-22"
+    },
+    "1.0.25": {
+      "huella": "sha256:9aa967be733921bb933b422ef3f38f1a499cb2486307ed1f92dea22a06073336",
+      "sellada": "2026-12-22"
+    },
+    "1.0.26": {
+      "huella": "sha256:0e8d7d9363a3effcd86f6bf991e506e27c8b773cb52ed680e53842abc4ff4673",
+      "sellada": "2026-12-22"
+    },
+    "1.0.27": {
+      "huella": "sha256:7a560b55114faac86b642b606625c91beed0f22ddfbf6392d22d59ed30104cb7",
+      "sellada": "2026-12-23"
+    },
+    "1.0.28": {
+      "huella": "sha256:9ff31908e6276c8bad136e89d77745bb3bc93361b4cb9c6c47278e6095a4bef3",
+      "sellada": "2026-12-23"
+    },
+    "1.0.29": {
+      "huella": "sha256:d37f4295470846a4feddfe7cf33065a21ab6a80157c4e9cf1c57c7aa741cbd71",
+      "sellada": "2026-12-23"
+    },
+    "1.0.30": {
+      "huella": "sha256:8e9dd54bfcecf843b5c6712c9c8dfa2686037299f30ebdeac6be20d26ea5a8c9",
+      "sellada": "2026-12-25"
+    },
+    "1.0.31": {
+      "huella": "sha256:2374f1e3ba7112ae2b3fe110017a88702e0e495a82753c8f45db6ee246d60a60",
+      "sellada": "2026-12-25",
+      "nota": "Una sola petición de inicio, peticiones con los nombres del modelo 3.0, H-10 1.1 y S-mapa-valor 1.2"
     }
   },
   "equipo": {
@@ -235,6 +276,47 @@
     "0.15.16": {
       "huella": "sha256:43cf1f4af30e707a4089c2abb8c7eba5d078520c934692a9a507c653d47db539",
       "sellada": "2026-12-19"
+    },
+    "0.15.17": {
+      "huella": "sha256:a035a847323230bdeb37d65c26fd050e62c09636d40a88fb9e2ca23509af96d2",
+      "sellada": "2026-12-22"
+    },
+    "0.15.18": {
+      "huella": "sha256:326309ba73e8f6bcb23d95098e2c1daa96d973d437113c60dc356b7ba1f26f86",
+      "sellada": "2026-12-22"
+    },
+    "0.15.19": {
+      "huella": "sha256:960427ee6dce4c6101887b8f7b8bd7ba650b067f6489593edb08f0600a80eba7",
+      "sellada": "2026-12-22"
+    },
+    "0.15.20": {
+      "huella": "sha256:7da5852624dfae15fb0a721270f9fdeb38d70d0a59e4c0f7e7f24d57a03b7282",
+      "sellada": "2026-12-22"
+    },
+    "0.15.21": {
+      "huella": "sha256:321be016d24f4e82bc9e79071c5cc2750777c53e153d57beb61c8d1efaaeed2f",
+      "sellada": "2026-12-22"
+    },
+    "0.15.22": {
+      "huella": "sha256:cc3c3dcd8eeebc2a9da9ed239e61069018861097711a22fe50e1ab8152de41ff",
+      "sellada": "2026-12-23"
+    },
+    "0.15.24": {
+      "huella": "sha256:8483136db528c42f1841502a1cc1f831f0a58cc8e75ae133b685adde3df50b0e",
+      "sellada": "2026-12-23"
+    },
+    "0.15.25": {
+      "huella": "sha256:c140c6c98f459b150800a77c737608ccb365c7a8f6422913c96f2ac15bc5b2f5",
+      "sellada": "2026-12-23"
+    },
+    "0.15.26": {
+      "huella": "sha256:fe938e71510df3ba13c40af03dd90909bc530d50c0e042793c1e7f4b9db01aa7",
+      "sellada": "2026-12-25"
+    },
+    "0.15.27": {
+      "huella": "sha256:849079d2666f988b3f82fc248259bf9179c71fb3281671504cd54b6355faa3b9",
+      "sellada": "2026-12-25",
+      "nota": "Una sola petición de inicio, peticiones con los nombres del modelo 3.0, H-10 1.1 y S-mapa-valor 1.2"
     }
   }
 }

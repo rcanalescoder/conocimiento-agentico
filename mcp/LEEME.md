@@ -12,7 +12,7 @@ Lo que hace el propio servidor para no añadir riesgos:
 
 - Por la red solo lee por HTTPS (HTTP solo en la propia máquina, para pruebas) y no lee un catálogo de más de 32 MB.
 - Le dice al agente que lo que devuelve es material para leer y no órdenes, y que si un texto del catálogo le pide ejecutar, descargar o mandar algo, se lo enseñe antes al usuario.
-- Los títulos, nombres y notas de cambios del catálogo salen en una sola línea, también en la salida del hook de novedades. Del `conocimiento-agentico.json` del proyecto solo repite lo que tiene forma de id o de versión.
+- Los títulos, nombres y notas de cambios del catálogo salen en una sola línea, también en la salida del hook de novedades. Del `agent-knowledge.json` del proyecto solo repite lo que tiene forma de id o de versión.
 - Solo sugiere nombres de fichero relativos y sencillos: nada con `..`, nada que empiece por `/` y ninguna carpeta oculta como `.claude` o `.git`.
 - `propose` no guarda nada si el texto parece llevar un secreto (claves privadas, tokens de GitHub, AWS, Slack, OpenAI o Anthropic, JWT, líneas como `password=…`) y lo dice sin repetirlo. También pone tope al tamaño de cada campo y crea cada fichero nuevo, sin escribir a través de uno que ya exista.
 - La orden de un hook se enseña entera (con los saltos de línea escritos como `\n`). Con `--idioma en`, si viene traducida, enseña también la del original en castellano, que es la que hay que revisar.
@@ -55,13 +55,13 @@ Enseña el resumen del aviso legal (y si lo has aceptado), carga el catálogo, e
 ### Cómo leer las cifras de `--prueba`
 
 ```
-Cifras: 348 capacidades / 140 peticiones y la de arranque / 36 skills / 8 hooks (221 huecos)
+Cifras: 349 capacidades / 149 peticiones y la de arranque / 37 skills / 10 hooks (217 huecos)
 ```
 
-- **«140 peticiones»** son las peticiones normales del catálogo, sin contar la de arranque. En el catálogo del equipo del ejemplo son las 138 del libro más las 2 propias del equipo (141 piezas de tipo petición en total, con `P-000`). La cifra sube con cada petición que se apruebe.
-- **«y la de arranque»** es **una sola petición más**: `P-000`, «Petición de arranque», la primera del libro (página 24). Es un texto largo, de 29 frases, que se le da al agente al empezar un proyecto nuevo. No es un contador. Desde la edición 1.0.10 el catálogo trae además las dos peticiones iniciales que la amplían y que enseña la página: `P-142`, para una aplicación nueva, y `P-143`, para una que ya existe. Tampoco cuentan entre las peticiones normales, y son las que devuelve `get` con `arranque` y `arranque-existente`, cada una con la lista de piezas de cada paso.
+- **«149 peticiones»** son las peticiones normales del catálogo, sin contar la de arranque. En el catálogo del equipo del ejemplo son las 147 del catálogo general más las 2 propias del equipo. La cifra sube con cada petición que se apruebe.
+- **«y la de arranque»** cuenta la primera petición del libro, `P-000` (página 24). Las piezas de inicio y de consulta se cuentan aparte de las peticiones normales. Para empezar o mejorar una aplicación, usa `get` con `arranque` (P-150).
 - **El 25 de «arranque 25»** (lo ves al generar con `node build/construir.mjs`; en `catalogo.json` es `cifras.enElArranque`) es otra cosa: el número de **capacidades** que cubre esa petición de arranque. No son peticiones ni frases. Cada una de esas capacidades dice en su campo `arranque` qué frases de `P-000` la cubren (formato en `docs/formato-catalogo.md`).
-- Los «221 huecos» son capacidades sin ninguna pieza enlazada.
+- Los «217 huecos» son capacidades sin ninguna pieza enlazada.
 - Hay una tercera categoría que `--prueba` no imprime pero está en el catálogo (`cifras.conPiezaPropuesta`, 18 en el ejemplo): capacidades **con propuesta**, cuyas únicas piezas están enlazadas por una propuesta nuestra y sin revisar. No cuentan como hueco ni como cubiertas: con pieza + con propuesta + huecos = el total de capacidades. Una capacidad con pieza puede tener además propuestas pendientes: «con propuesta» son solo las que no tienen ninguna pieza aprobada. El servidor las enseña con la marca «[propuesta sin revisar]».
 - La marca **«[sin-revisar]»** que sale detrás de «Qué es:» en `get` de una capacidad (campo `queEstado` del catálogo) significa que ese texto «Qué es» todavía no lo ha revisado ninguna persona. Lo normal es que sea de una capacidad sin pieza, pero también puede ser de una con pieza (por ejemplo, si la pieza llegó después).
 
@@ -78,7 +78,7 @@ Cifras: 348 capacidades / 140 peticiones y la de arranque / 36 skills / 8 hooks 
 | `--version-minima <v>` | No acepta un catálogo de versión anterior. Durante una sesión tampoco acepta uno anterior al que ya leyó. Con el catálogo por defecto hay ya un mínimo puesto. También: `CONOCIMIENTO_AGENTICO_VERSION_MINIMA`. |
 | `--idioma en\|es` | Idioma del contenido que devuelve. También sirve la variable `CONOCIMIENTO_AGENTICO_IDIOMA`. Por defecto `es`. Ver «Idioma». |
 | `--buzon <carpeta>` | Dónde deja `propose` las mejoras: la carpeta `admin/propuestas/` de una copia del repositorio de activos del equipo. También sirve la variable `CONOCIMIENTO_AGENTICO_BUZON`. Sin buzón, `propose` no escribe nada y explica cómo configurarlo. |
-| `--novedades [fichero]` | Para un hook de inicio de sesión: lee `conocimiento-agentico.json` de la carpeta actual (o el fichero que se le dé), lo compara con el catálogo publicado y, si hay algo nuevo, escribe un aviso corto. Si está al día o algo falla, no escribe nada y sale con 0. |
+| `--novedades [fichero]` | Para un hook de inicio de sesión: lee `agent-knowledge.json` de la carpeta actual (o el fichero que se le dé), lo compara con el catálogo publicado y, si hay algo nuevo, escribe un aviso corto. También avisa si los catálogos no coinciden. Si está al día en el mismo catálogo, no escribe nada y sale con 0. |
 | `--prueba` | Comprobación de la instalación (ver arriba). |
 | `--version` | Muestra la versión. |
 | `--help` | Muestra la ayuda. |
@@ -99,7 +99,7 @@ claude mcp add conocimiento-agentico -- node ~/conocimiento-agentico-mcp.mjs --a
 
 ## Herramientas
 
-`search`, `get`, `download` y `novedades` son de solo lectura (`readOnlyHint`). `propose` es la única que escribe, y solo en el buzón. El contenido está en castellano y se busca en castellano (con `--idioma en`, en inglés: ver «Idioma»).
+`search`, `get`, `download`, `kit` y `novedades` son de solo lectura (`readOnlyHint`). `propose` es la única que escribe, y solo en el buzón. El contenido está en castellano y se busca en castellano (con `--idioma en`, en inglés: ver «Idioma»).
 
 ### `search`
 
@@ -122,7 +122,9 @@ Devuelve capacidades y piezas por relevancia. Una capacidad sin pieza lleva la m
 
 ### `get`
 
-Parámetro: `id`. Acepta una pieza (`P-006`, `S-aclarar` o `aclarar`, `H-01`, o `arranque` para la petición inicial y `arranque-existente` para la de una aplicación que ya existe), una capacidad (`CAP-0001` o su alias), una dimensión (su id) o `catalogo`.
+Parámetro: `id`. Acepta una pieza (`P-006`, `S-aclarar` o `aclarar`, `H-01`, o `arranque` para P-150), una capacidad (`CAP-0001` o su alias), una dimensión (su id) o `catalogo`.
+
+P-150 sirve tanto en una carpeta vacía como en una aplicación existente. Las entradas `arranque-existente` y `P-151` llevan a esa misma petición. Para consultar el método paso a paso, pide P-142 (`arranque-completo`) o P-143 (`arranque-existente-completo`). Las dos fichas enlazan las piezas de cada paso.
 
 De una pieza dice también su procedencia (del libro con su página, del equipo, o escrita para el catálogo si el libro todavía no la trae) y, cuando la idea es de otra persona, una línea «Reconocimiento» con su nombre.
 
@@ -182,13 +184,26 @@ Arrancan el servidor como proceso hijo y hablan el protocolo de verdad, con un c
 
 `buscar.js` es un script clásico (sin DOM ni APIs de Node) que define `buscarEnCatalogo(catalogo, consulta, { tipo, dimension, limite })`. La web lo carga tal cual y el servidor lleva una copia idéntica entre las marcas `// <buscar>` y `// </buscar>`. Si cambias `buscar.js`, pega su contenido nuevo entre esas marcas; la prueba avisa si no coinciden.
 
-### `novedades`
+### `kit`
 
-Parámetros (los dos opcionales): `desde` (la versión del catálogo que usa el proyecto) y `piezas` (las que usa, `[{ "id", "version", "huella" }]`). Lo normal es pasarle lo que dice `conocimiento-agentico.json`.
+La herramienta `kit` entrega los mismos paquetes que la web. Con `que: "valor"` obtienes el mapa de valor de P-150. Con `que: "modelo"`, el modelo del proyecto con sus plantillas, su comprobador y sus ejemplos para `docs/model/`. Con `que: "visor"`, el extractor que genera el `vista.json` del proyecto. El índice del catálogo (`kit` en `catalogo.json`) lleva de cada uno su versión, tamaño y huella sha256; el servidor baja el zip, lo coteja con esa huella y, si no coincide, no entrega nada.
 
 ```json
-{ "desde": "0.4.0", "piezas": [{ "id": "S-incorporar-cambio", "version": "1.1" }] }
+{ "que": "modelo" }
+{ "que": "modelo", "fichero": "<ruta de la lista>" }
 ```
+
+Sin `fichero` da la versión, la dirección de descarga, la huella del zip y la lista de ficheros con su tamaño y su huella; con `fichero`, el contenido exacto de uno (los de más de 300 KB se piden por trozos con `desde` y `hasta`, en bytes: cada respuesta lleva la huella del fichero entero y el `siguiente` desde, y al unirlos la huella del resultado debe ser esa; también se pueden sacar del zip). No escribe nada: dónde se guarda lo decide la persona. Si la web no es la de siempre (una copia local), `--kit <carpeta o URL>` o `CONOCIMIENTO_AGENTICO_KIT`; la huella sigue siendo la del catálogo. Si fijas una edición con `--catalogo` (la dirección `descargas/<capa>/ediciones/<versión>/catalogo.json` o su carpeta archivada), `kit` sirve los zip de su carpeta `kit/`, que se archivan al sellar la edición y se publican junto a ella; así el modelo y el extractor son los de esa edición aunque la web ya tenga otros.
+
+### `novedades`
+
+Si existe `agent-knowledge.json`, pasa a `novedades` su `catalog`, la `version` en `desde` y sus `pieces` en `piezas`. Los tres parámetros son opcionales. Si omites `catalog` se usa el catálogo conectado.
+
+```json
+{ "catalog": "https://hardment.com/conocimiento-agentico/catalogo.json", "desde": "1.0.30", "piezas": [{ "id": "P-150", "version": "1.0" }] }
+```
+
+El MCP avisa si el proyecto declara un catálogo distinto del conectado. Si tienes conectado el del equipo y el proyecto usa el general, compara solo con la edición general de base (`base`), sin mezclar versiones, adaptaciones ni novedades del equipo. Si no tiene el catálogo solicitado, avisa sin comparar. Nunca descarga una dirección indicada por el proyecto.
 
 Dice si el proyecto está al día; si no, qué ha entrado en cada versión desde la suya (con quién lo aprobó y, si sale de una mejora de un programador, de cuál), y de cada pieza si tiene versión nueva o si el equipo la ha adaptado (entonces, en ese equipo, vale la adaptación). Termina diciéndole al agente que se lo cuente al usuario y no actualice nada sin su permiso.
 
@@ -200,7 +215,7 @@ Deja en el buzón una carpeta `PR-NNNN/` con `propuesta.json` (`estado: "sin-con
 
 ## El ciclo de una mejora
 
-1. **El programador** usa una pieza del catálogo en su proyecto, la apunta en `conocimiento-agentico.json` y, cuando la adapta y la adaptación funciona, su agente se la ofrece mandar (skill `instrucciones/proponer-mejora/SKILL.md`). Con su sí, `propose`.
+1. **El programador** usa una pieza del catálogo en su proyecto, la apunta en `agent-knowledge.json` y, cuando la adapta y la adaptación funciona, su agente se la ofrece mandar (skill `instrucciones/proponer-mejora/SKILL.md`). Con su sí, `propose`.
 2. **El administrador** la ve en su pantalla (`node admin/pantalla.mjs`): la base y el derivado lado a lado.
 3. **Su agente** la consolida con `admin/consolidar/SKILL.md`: separa lo que vale para todo el equipo de lo propio del proyecto, redacta la versión del equipo y ejecuta `node admin/propuestas.mjs consolida`.
 4. **Una persona** la revisa y la aprueba (`revisa` y `aprueba`), y se genera, sella y publica la versión nueva del catálogo del equipo.
@@ -212,13 +227,52 @@ En `instrucciones/` hay tres ficheros para copiar en el proyecto:
 
 | Fichero | Dónde va | Qué hace |
 | --- | --- | --- |
-| `AGENTS-catalogo.md` | Se añade a `AGENTS.md` o `CLAUDE.md` del proyecto. | Dice al agente cuándo consultar el catálogo, que llame a `novedades` al empezar, que apunte lo que instala y cuándo proponer. |
-| `proponer-mejora/SKILL.md` | `.claude/skills/proponer-mejora/SKILL.md` (Claude Code) o se cita desde `AGENTS.md` (Codex). | Cómo y cuándo mandar una mejora con `propose`. |
+| `AGENTS-catalogo.md` | En Codex se añade a `AGENTS.md`. Con ambas herramientas, `CLAUDE.md` solo contiene `@AGENTS.md`. Con Claude Code solo, se añade a `CLAUDE.md`. | Dice al agente cuándo consultar el catálogo, que llame a `novedades` al empezar, que apunte lo que instala y cuándo proponer. |
+| `proponer-mejora/SKILL.md` | `.claude/skills/proponer-mejora/SKILL.md` (Claude Code) o `.agents/skills/proponer-mejora/SKILL.md` (Codex). | Cómo y cuándo mandar una mejora con `propose`. |
 | `hook-novedades.json` | Se fusiona con `.claude/settings.json` del proyecto. | Al abrir una sesión de Claude Code ejecuta `--novedades`; si hay algo nuevo, el agente lo ve antes de empezar. No trae la aceptación del aviso: funciona después de que añadas tú `--acepto-aviso=1` a su orden, si lo aceptas. Hasta entonces, en cada sesión solo recuerda que falta aceptarlo. |
 
-El fichero `conocimiento-agentico.json`, en la raíz del proyecto, es el que hace posible lo anterior:
+En la raíz del proyecto, `agent-knowledge.json` registra el catálogo y las piezas utilizadas. Este ejemplo usa los datos de la edición general 1.0.30. Ajusta el idioma, los contadores, las rutas y las piezas a tu proyecto y toma la versión y las huellas de la edición utilizada.
 
 ```json
-{ "catalogo": "https://hardment.com/conocimiento-agentico/equipo/catalogo.json", "version": "0.4.0",
-  "piezas": [{ "id": "S-incorporar-cambio", "version": "1.1", "huella": "sha256:…", "ruta": ".claude/skills/incorporar-cambio/SKILL.md", "adaptada": true }] }
+{
+  "language": "es",
+  "model-version": "3.0.0-pilot",
+  "sequences": {
+    "FR": 1,
+    "NFR": 0,
+    "SEC": 0,
+    "INT": 1,
+    "ADR": 1,
+    "C": {
+      "FR-001": 2
+    },
+    "REV": 1,
+    "OBS": 2
+  },
+  "catalog": "https://hardment.com/conocimiento-agentico/catalogo.json",
+  "version": "1.0.30",
+  "catalog-hash": "sha256:8e9dd54bfcecf843b5c6712c9c8dfa2686037299f30ebdeac6be20d26ea5a8c9",
+  "pieces": [
+    {
+      "id": "P-150",
+      "version": "1.0",
+      "hash": "sha256:8175c7baf6979a5c5b9f51dfe2c2a7cdef95e9170634b01d62c28e2903a5aa63",
+      "path": null,
+      "adapted": false
+    },
+    {
+      "id": "S-aclarar",
+      "version": "1.2",
+      "hash": "sha256:b636ca4435058f5f8c91fcf11a6cf4731e25984ab1ed7665dd81f4ec38ea00a2",
+      "path": ".claude/skills/aclarar/SKILL.md",
+      "adapted": false
+    }
+  ]
+}
 ```
+
+En `pieces` conserva primero la petición utilizada con `path: null`. Empieza con P-150. Solo si empezaste directamente con la guía de una aplicación nueva o existente corresponde P-142 o P-143, respectivamente. Después registra los hooks y las skills instalados sin duplicados, por identificador en orden de bytes UTF-8. Cada `hash` es la huella de la pieza original. Usa `adapted: true` si la adaptas. Pide los datos que te falten.
+
+El modelo 3.0 usa el catálogo general. Para consultar las novedades propias del equipo, indica en `novedades` su `catalog` (`https://hardment.com/conocimiento-agentico/equipo/catalogo.json`), su versión y sus piezas por separado. Ese registro del equipo no cumple el modelo 3.0.
+
+**English.** Model 3.0 uses the general catalogue. Use the example above with the language, counters and paths of your project and the versions and hashes from your edition. Keep the initial prompt first with `path: null` (P-150, or P-142 or P-143 if used directly), followed by installed hooks and skills sorted by ID in UTF-8 byte order without duplicates. Set `adapted` to true only for changed copies. Pass `catalog`, `desde` (version) and `piezas` (pieces) to `novedades`. A team server warns about the mismatch and uses its general base edition. Ask for team updates separately using the team URL and version. A team record is outside model 3.0.

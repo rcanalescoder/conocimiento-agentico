@@ -45,8 +45,13 @@
       "texto": "Tufano, M. et al. (2026). *Grounding AI agents in contracts: An empirical evaluation of spec-driven test generation* [Preprint, version 2]. arXiv.",
       "url": "https://arxiv.org/abs/2608.17177v2",
       "etiqueta": "arxiv.org"
+    },
+    {
+      "texto": "Trail of Bits (2026, 17 August). *property-based-testing* [Skill]. GitHub.",
+      "url": "https://github.com/trailofbits/skills/blob/04b241176fd9c10738a61df53d2c677c53e42990/plugins/property-based-testing/skills/property-based-testing/SKILL.md",
+      "etiqueta": "GitHub"
     }
   ],
   "libro": "Chapter 4, page 111; chapter 9, page 207 (Spanish edition).",
-  "huella": "b9680247d8dc883b"
+  "huella": "503872187354c928"
 }

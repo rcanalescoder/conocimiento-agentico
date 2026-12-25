@@ -11,12 +11,12 @@
   "descripcion": {
     "es": "Proponer escenarios con Dado, Cuando y Entonces para cada regla de un cambio y apuntar las preguntas que la especificación no responde. Usar cuando los requisitos estén redactados y antes de preparar los casos límite."
   },
-  "version": "1.2",
-  "huella": "sha256:4b852dfee2674b0005216fcb3e7e090f50ea61661b042a69e06936812eeeee0d",
+  "version": "1.4",
+  "huella": "sha256:348c06fd44901bca01896dc1703d0dd959d9a85c99f8bcd8e88299f9423c7165",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.1",
-    "huella": "sha256:5faf0ff94a699749a1cde546e17406686569e600bb074b4017aa86045b796ee0"
+    "version": "1.3",
+    "huella": "sha256:dd9be415e45e2e3f728c7842b7b182cf47c5086a8c57d5a097222ea3a9ef8f2d"
   },
   "capacidades": [
     "CAP-0052"

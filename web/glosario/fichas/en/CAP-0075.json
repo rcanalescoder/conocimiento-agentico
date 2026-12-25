@@ -7,7 +7,7 @@
       "titulo": "What the starting rules are",
       "parrafos": [
         "When a project starts, a set of working rules is fixed that the agent will read in every session: how the project is organised, which technology is used, what it must ask before doing something and where changes are recorded. They are usually kept in an instructions file in the repository, such as CLAUDE.md.",
-        "Over time, a new request can clash with one of those rules without anyone noticing. If the agent follows it to the letter, it does not do what you asked; if it ignores it, the rules stop being what they claim to be. The starter prompt therefore includes an instruction: if a requested change alters the given rules, the agent asks whether they should be updated."
+        "Over time, a new request can clash with one of those rules without anyone noticing. If the agent follows it to the letter, it does not do what you asked; if it ignores it, the rules stop being what they claim to be. P-142 explains what to do. If a requested change alters the given rules, the agent asks whether they should be updated."
       ]
     },
     {
@@ -30,8 +30,8 @@
   "recomendaciones": [
     {
       "titulo": "Include the question in the project's instructions",
-      "texto": "Add to CLAUDE.md a line saying that, if a requested change contradicts the general rules, the agent must ask before going on. After pasting the starter prompt, read what the agent has saved, because that is what it will read in every session.",
-      "aparte": "The [starter prompt](#arranque) already includes this instruction."
+      "texto": "Add a line to `AGENTS.md` (or `CLAUDE.md` if you only use Claude Code) saying that, if a requested change contradicts the general rules, the agent must ask before going on. If you use both tools, put only `@AGENTS.md` in `CLAUDE.md`. Read what the agent has saved, because that is what it will read in every session.",
+      "aparte": "P-142 explains when the agent should ask. To build or improve an application, use the [starter prompt (P-150)](#arranque)."
     },
     {
       "titulo": "Protect what must not change without your permission",
@@ -51,5 +51,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 2, page 39 (Spanish edition).",
-  "huella": "5733a620a4fb5292"
+  "huella": "e83dfaa7c39c491e"
 }

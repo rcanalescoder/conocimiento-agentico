@@ -1,0 +1,2 @@
+#!/bin/sh
+# Comprobará que el proyecto sigue docs/modelo/modelo.json, con el comportamiento de docs/modelo/comprobador.md.

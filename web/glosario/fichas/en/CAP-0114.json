@@ -25,8 +25,7 @@
   "recomendaciones": [
     {
       "titulo": "Prepare the release with the skill",
-      "texto": "Use it when the changes are already on the main branch and the tests have passed on that commit. It gathers the changes, notes the package, writes the way back and waits for somebody to decide. It does not release anything by itself.",
-      "pieza": "S-entregar"
+      "texto": "Skill release 1.1 is a proposal, still waiting for review, and you can use it in the meantime. Use it when the changes are already on the main branch and the tests have passed on that commit. It gathers the changes, notes the package, builds and tests it in a clean copy, writes the way back and waits for somebody to decide. If the clean copy does not build or its tests fail, it does not release."
     },
     {
       "titulo": "Write the changes for the people who will use them",
@@ -45,5 +44,5 @@
   ],
   "fuentes": [],
   "libro": "Chapters 5, 6, 18 and 19 and appendices A and B, pages 135, 156, 157, 165, 170, 340, 350, 414, 427 and 439 (Spanish edition).",
-  "huella": "b9b2411564828f0e"
+  "huella": "b7a88ec6df38c482"
 }

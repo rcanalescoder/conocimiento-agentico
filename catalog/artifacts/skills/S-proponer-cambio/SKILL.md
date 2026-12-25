@@ -7,18 +7,18 @@ Versión: 2.0
 
 No usar cuando: el cambio respeta el comportamiento y los requisitos vigentes, incluidos los de accesibilidad que le apliquen, y lo has comprobado. En ese caso, hazlo en un solo commit con sus pruebas y cita el requisito al que afecta. Tampoco cuando la petición todavía no está en intentions/; antes va registrar-intencion.
 
-Lee: la intención que dejó registrar-intencion en intentions/, los requisitos de specs/ sobre la misma capacidad, los cambios abiertos en changes/ y las entradas de docs/aprendizajes.md sobre esa capacidad.
+Lee: la intención que dejó registrar-intencion en intentions/, los requisitos de specs/ sobre la misma capacidad, los cambios abiertos en changes/ y las entradas de docs/lessons.md sobre esa capacidad.
 
 Proceso:
 1. Clasificar el cambio con el tipo que la especificación da a los requisitos afectados. Si toca una regla de negocio, pagos, identidad o datos personales, la especificación cambia primero y la revisa una persona.
-2. Crear changes/<nombre>/ si todavía no existe y escribir propuesta.md con el motivo y el alcance, incluido lo que queda fuera.
-3. Escribir o completar deltas.md con docs/plantillas/delta.md, un delta por capacidad: cada requisito marcado como añadido, modificado, eliminado o renombrado, con al menos un escenario.
+2. Crear changes/<nombre>/ si todavía no existe y escribir proposal.md con el motivo y el alcance, incluido lo que queda fuera.
+3. Escribir o completar deltas.md, un delta por capacidad: cada requisito marcado como añadido, modificado, eliminado o renombrado, con al menos un escenario.
 4. En los modificados, copiar el requisito completo con su nueva redacción.
-5. Enlazar desde propuesta.md los ADR y las otras propuestas de las que depende, y avisar si alguno ha cambiado desde que se escribió.
+5. Enlazar desde proposal.md los ADR y las otras propuestas de las que depende, y avisar si alguno ha cambiado desde que se escribió.
 6. ESPERA: una persona revisa si el motivo y el alcance están bien recogidos. Aclarar las preguntas y completar los requisitos, escenarios y decisiones que falten.
-7. Cuando los deltas estén completos, ESPERA: quien tenga autoridad los ratifica o pide cambios. Anotar su identidad, la fecha y la revisión ratificada en propuesta.md.
+7. Cuando los deltas estén completos, ESPERA: quien tenga autoridad los ratifica o pide cambios. Anotar su identidad, la fecha y la revisión ratificada en proposal.md.
 
-Escribe: propuesta.md y deltas.md en la carpeta del cambio. No modifica specs/.
+Escribe: proposal.md y deltas.md en la carpeta del cambio. No modifica specs/.
 
 Límites: no rebaja el tipo del cambio ni modifica specs/. Con los deltas ratificados, incorporar-cambio prepara la actualización en la rama candidata. Para integrarla en la rama principal, la CI debe pasar sobre el candidato completo.
 

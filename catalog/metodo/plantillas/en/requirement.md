@@ -1,30 +1,30 @@
 ---
-schema_version: 1
-artifact_type: requirement
-id: FR-000
+schema-version: 3
+artifact-type: requirement
+id: <id>
 status: proposed
 version: 1
 owner:
 capability:
-uses_terms: []
+uses-terms: []
+watched-values: []
 relations:
-  derives_from: []
-  decided_by: []
-  cases: []
-  verified_by: []
-  implemented_by: []
-ratified_by:
-ratified_at:
-ratified_commit:
-replaced_by:
-deprecation_reason:
+  derives-from: []
+  is-governed-by: []
+  is-implemented-by: []
+test-exemption:
+ratified-by:
+ratified-at:
+ratified-commit:
+ratified-content:
+deprecated-by:
+deprecated-at:
+replaced-by:
+deprecation-reason:
 ---
 
-# FR-000 — Short title
+# FR-NNN — Requirement title
 
-When <trigger>, the system SHALL <observable response>.
+When <situation>, the system SHALL <observable behaviour>.
 
-Cases: `cases/FR-000.md`
-
-Open questions:
--
+## Open questions

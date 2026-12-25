@@ -7,7 +7,7 @@
       "titulo": "Por qué los nombres importan tanto",
       "parrafos": [
         "Un agente empieza cada sesión sin recordar dónde quedó nada. Si los requisitos están unas veces en un documento, otras en un comentario y otras en la conversación de ayer, tendrá que buscar, y trabajará con lo primero que encuentre. Una estructura conocida le ahorra ese recorrido y reduce el riesgo de que use una versión antigua.",
-        "Además, la carpeta dice qué valor tiene un fichero. Lo que está en `specs/` es un acuerdo. Lo que está en `changes/` todavía es una propuesta. Lo que está en `desechables/` se puede borrar."
+        "Además, la carpeta dice qué valor tiene un fichero. Lo que está en `specs/` es un acuerdo. Lo que está en `changes/` todavía es una propuesta. Lo que está en `throwaway/` se puede borrar."
       ]
     },
     {
@@ -16,7 +16,7 @@
       "parrafos": [
         "Una consulta veterinaria quiere una aplicación para las vacunas. Antes de escribir código, el agente prepara las carpetas, y la primera petición que llega recorre todas. Así queda el proyecto cuando el aviso de vacunación está terminado:"
       ],
-      "codigo": "intentions/INT-0001.md   lo que pidió la veterinaria\nspecs/vacunas/FR-001.md  el requisito, con su versión\ncases/FR-001.md          los casos acordados\nadr/ADR-001.md           por qué se avisa por SMS\ncontracts/sms.yaml       lo que se envía al operador\ntests/FR-001.test.js     la prueba de esos casos\nchanges/archivo/         el cambio, ya integrado\ndesechables/             ==se puede borrar entera==",
+      "codigo": "intentions/INT-0001.md   lo que pidió la veterinaria\nspecs/vacunas/FR-001.md  el requisito, con su versión\ncases/FR-001.md          los casos acordados\nadr/ADR-001.md           por qué se avisa por SMS\ncontracts/sms.yaml       lo que se envía al operador\ntests/FR-001.test.js     la prueba de esos casos\nchanges/archive/         el cambio, ya integrado\nthrowaway/               ==se puede borrar entera==",
       "despues": [
         "Dos meses después, otra persona tiene que cambiar el aviso. Abre FR-001 y desde su cabecera llega a la petición, a los casos y a la decisión, sin haber hablado con quien lo hizo."
       ]

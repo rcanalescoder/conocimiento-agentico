@@ -1,13 +1,13 @@
 {
   "id": "CAP-0123",
-  "definicion": "Son dos scripts con nombres fijos, arrancar y parar, que ponen en marcha y detienen lo que necesite el proyecto sin fallar si ya estaba arrancado o parado, sin dejar procesos colgados y diciendo dónde queda la aplicación.",
+  "definicion": "Son dos scripts con nombres fijos, `start` y `stop`, que ponen en marcha y detienen lo que necesite el proyecto sin fallar si ya estaba arrancado o parado, sin dejar procesos colgados y diciendo dónde queda la aplicación.",
   "bloques": [
     {
       "tipo": "texto",
       "titulo": "Qué problema evitan",
       "parrafos": [
         "Un agente que trabaja en un proyecto necesita a menudo tener algo en marcha, como el servidor con el que se prueba el juego en el navegador. Si ese arranque se hace con órdenes sueltas, cada sesión las escribe de una forma distinta: una segunda vez falla porque ya estaba arrancado, al terminar quedan procesos sin cerrar y nadie sabe en qué dirección está la aplicación.",
-        "Los dos scripts fijan un comportamiento previsible. Arrancar no falla si ya hay algo en marcha y, en ambos casos, dice dónde queda la aplicación. Parar no falla si ya estaba parado y no deja procesos colgados. Hay que escribirlos para cada proyecto, porque dependen de lo que arranque cada uno."
+        "Los dos scripts fijan un comportamiento previsible. `start` no falla si ya hay algo en marcha y, en ambos casos, dice dónde queda la aplicación. `stop` no falla si ya estaba parado y no deja procesos colgados. Hay que escribirlos para cada proyecto, porque dependen de lo que arranque cada uno."
       ]
     },
     {
@@ -15,7 +15,7 @@
       "titulo": "Probar el juego dos veces seguidas",
       "parrafos": [
         "En el juego de romper ladrillos, el agente arranca la aplicación para comprobar un cambio. Más tarde, en otra sesión, vuelve a lanzar el arranque sin acordarse de que seguía activo.",
-        "Con el script, la segunda llamada no da un error ni abre un segundo proceso: detecta que ya está en marcha y repite dónde se puede abrir. Al acabar, parar cierra lo que arrancó, y si se llama otra vez, termina sin quejarse. Ni la persona ni el agente tienen que averiguar qué quedó abierto."
+        "Con el script, la segunda llamada no da un error ni abre un segundo proceso: detecta que ya está en marcha y repite dónde se puede abrir. Al acabar, `stop` cierra lo que arrancó, y si se llama otra vez, termina sin quejarse. Ni la persona ni el agente tienen que averiguar qué quedó abierto."
       ]
     },
     {
@@ -29,13 +29,13 @@
   "recomendaciones": [
     {
       "titulo": "Pide los dos scripts en cada proyecto que arranque algo",
-      "texto": "Indica que se llamen arrancar y parar, que no fallen si ya estaba arrancado o parado, que no dejen procesos colgados y que al arrancar digan dónde queda la aplicación.",
+      "texto": "Indica que se llamen `start` y `stop`, que no fallen si ya estaba arrancado o parado, que no dejen procesos colgados y que al arrancar digan dónde queda la aplicación.",
       "pieza": "P-018",
-      "aparte": "La petición de contexto del proyecto incluye mucho más que los scripts: describe producto, tecnología y reglas. La [petición de arranque](#arranque) los pide dentro de un conjunto mayor."
+      "aparte": "La petición de contexto también describe el producto, la tecnología y las reglas. P-142 explica cómo comprobar las órdenes `start` y `stop`. Para empezar o mejorar una aplicación, usa la [petición de inicio (P-150)](#arranque)."
     },
     {
       "titulo": "Pruébalos tú dos veces seguidas",
-      "texto": "Ejecuta arrancar dos veces y parar dos veces, y comprueba que no queda ningún proceso y que el mensaje dice dónde está la aplicación."
+      "texto": "Ejecuta `start` dos veces y `stop` dos veces, y comprueba que no queda ningún proceso y que el mensaje dice dónde está la aplicación."
     },
     {
       "titulo": "Añade su uso a las instrucciones",

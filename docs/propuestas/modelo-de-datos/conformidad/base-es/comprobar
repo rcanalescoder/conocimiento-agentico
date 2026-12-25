@@ -1,0 +1,2 @@
+#!/bin/sh
+# Ejecutará comprobar-modelo, las pruebas y la comparación de lo ratificado con su commit.

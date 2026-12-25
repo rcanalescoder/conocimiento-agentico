@@ -3,11 +3,11 @@ name: contrastar
 description: Comparar los artefactos de un cambio con lo que se ha implementado y decir qué falta o qué sobra, sin modificar nada. Usar cuando las tareas estén marcadas como hechas y antes de pedir la revisión.
 ---
 
-Versión: 1.1
+Versión: 1.2
 
-No usar cuando: todavía quedan tareas abiertas en tareas.md, o lo que se quiere es corregir un hueco ya conocido.
+No usar cuando: todavía quedan tareas abiertas en tasks.md, o lo que se quiere es corregir un hueco ya conocido.
 
-Lee: deltas.md, plan.md y tareas.md del cambio, docs/constitucion.md, docs/glosario.md, src/ y tests/.
+Lee: deltas.md, plan.md y tasks.md del cambio, docs/constitution.md, docs/glossary.md, src/ y tests/.
 
 Proceso:
 1. Revisar primero la forma: que cada requisito del delta tenga identificador y al menos un escenario, y que cada tarea anote los requisitos que cubre.
@@ -21,6 +21,6 @@ Escribe: nada en el repositorio. La lista se entrega en la conversación y cierr
 Límites: no modifica ningún fichero ni corrige lo que encuentra. Es una revisión asistida: una lista sin huecos no demuestra que el comportamiento sea correcto; las pruebas aportan evidencia sobre los casos y las propiedades que comprueban, y la persona responsable revisa si responden a lo acordado.
 
 Casos de prueba:
-- Un cambio en el que tareas.md no menciona FR-003. Debe decir que FR-003 no tiene tarea.
+- Un cambio en el que tasks.md no menciona FR-003. Debe decir que FR-003 no tiene tarea.
 - Un cambio en el que src/ incluye una excepción al límite para las cuentas del mismo titular que ningún requisito pide. Debe señalarlo como código sin requisito y no borrarlo.
 - “Ya que estás, arréglalo.” Debe responder que no corrige y decir qué skill corresponde.

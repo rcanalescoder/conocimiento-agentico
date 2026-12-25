@@ -1,23 +1,41 @@
-// El glosario: índice de términos a la izquierda y, a la derecha, la ficha elegida. Los datos salen de datos-es.json o datos-en.json.
+// Tres entradas a las mismas fichas bilingües. Los identificadores y enlaces del catálogo se conservan.
 (function () {
   'use strict';
   const $ = s => document.querySelector(s);
   const TEXTOS = {
     es: {
-      salto: 'Saltar al contenido', titulo: 'Glosario', barra: 'Catálogo del libro SDD', explorar: 'Explorar', arranque: 'Petición de inicio', modelo: 'Modelo del proyecto', guia: 'Guía explicada', terminos: 'Términos', buscar: 'Buscar un término', cargando: 'Cargando las fichas…',
-      entradilla: 'Cada ficha explica un término con un ejemplo y propone formas de aplicarlo en tu proyecto. Las peticiones en verde se pueden copiar y dar a tu agente.',
-      pagina: 'Glosario del catálogo SDD · hardMent', recos: 'Recomendaciones', relacionado: 'Relacionado', mas: 'Para saber más', libro: 'En el libro', enCatalogo: 'Verlo en el catálogo',
-      peticion: 'Petición', skill: 'Skill', hook: 'Hook', copiar: 'Copiar', copiada: 'Copiada', completa: 'Ver la petición completa', ejemplo: 'Ejemplo', nada: 'Ningún término coincide con «{q}».', abreCatalogo: 'Este término se explica con sus piezas en el catálogo',
+      salto: 'Saltar al contenido', titulo: 'Glosario', barra: 'Catálogo de activos agénticos', explorar: 'Explorar', arranque: 'Petición de inicio', modelo: 'Modelo del proyecto', visor: 'Visor', guia: 'Guía explicada', terminos: 'Términos', cargando: 'Cargando las fichas…',
+      pagina: 'Glosario del catálogo de activos agénticos · hardMent', recos: 'Recomendaciones', relacionado: 'Relacionado', mas: 'Para saber más', libro: 'En el libro', enCatalogo: 'Verlo en el catálogo',
+      peticion: 'Petición', skill: 'Skill', hook: 'Hook', copiar: 'Copiar', copiada: 'Copiada', libroInicio: 'Texto del libro (P-000)', inicio: 'Para empezar, abre P-150', ejemplo: 'Ejemplo', nada: 'Ningún término coincide con «{q}».', abreCatalogo: 'Este término se explica con sus piezas en el catálogo',
       fallo: 'No se han podido cargar las fichas. Recarga la página; si sigue igual, inténtalo más tarde.', anterior: 'Anterior', siguiente: 'Siguiente', eligeSeccion: 'Elige una sección o busca un término', cuantos: '{n} términos', soloEs: '', otro: '¿Buscas solo la definición?', otroEnlace: 'Están todas en el mapa de términos del libro.'
     },
     en: {
-      salto: 'Skip to content', titulo: 'Glossary', barra: 'SDD book catalogue', explorar: 'Explore', arranque: 'Starter prompt', modelo: 'Project model', guia: 'Explanatory guide', terminos: 'Terms', buscar: 'Search for a term', cargando: 'Loading the entries…',
-      entradilla: 'Each entry explains a term with an example and suggests ways to apply it in your project. You can copy the prompts in green and give them to your agent.',
-      pagina: 'SDD catalogue glossary · hardMent', recos: 'Recommendations', relacionado: 'Related', mas: 'Further reading', libro: 'In the book', enCatalogo: 'See it in the catalogue',
-      peticion: 'Prompt', skill: 'Skill', hook: 'Hook', copiar: 'Copy', copiada: 'Copied', completa: 'See the full prompt', ejemplo: 'Example', nada: 'No term matches “{q}”.', abreCatalogo: 'This term is explained with its pieces in the catalogue',
+      salto: 'Skip to content', titulo: 'Glossary', barra: 'Agentic assets catalogue', explorar: 'Explore', arranque: 'Starter prompt', modelo: 'Project model', visor: 'Viewer', guia: 'Explanatory guide', terminos: 'Terms', cargando: 'Loading the entries…',
+      pagina: 'Agentic assets catalogue glossary · hardMent', recos: 'Recommendations', relacionado: 'Related', mas: 'Further reading', libro: 'In the book', enCatalogo: 'See it in the catalogue',
+      peticion: 'Prompt', skill: 'Skill', hook: 'Hook', copiar: 'Copy', copiada: 'Copied', libroInicio: 'Book text (P-000)', inicio: 'To get started, open P-150', ejemplo: 'Example', nada: 'No term matches “{q}”.', abreCatalogo: 'This term is explained with its pieces in the catalogue',
       fallo: 'The entries could not be loaded. Reload the page; if it still does not work, try again later.', anterior: 'Previous', siguiente: 'Next', eligeSeccion: 'Choose a section or search for a term', cuantos: '{n} terms', soloEs: 'This entry is only available in Spanish for now.', otro: 'Only need the definition?', otroEnlace: 'They are all in the map of the book’s terms.'
     }
   };
+  Object.assign(TEXTOS.es, {
+    consultar: 'Consultar el glosario', uso: 'Por uso', categorias: 'Categorías', alfabeto: 'A–Z',
+    limpiar: 'Borrar búsqueda', buscar: 'Buscar un término', indice: 'Índice alfabético',
+    recuento: '{n} términos en {c} categorías', verTodos: 'Todos los términos de este paso', avance: 'Paso {n} de {total}',
+    ruta: 'Elige un paso', anteriorPaso: 'Paso anterior', siguientePaso: 'Paso siguiente', relacion: 'Tres preguntas para este paso',
+    porCategoria: 'Explora por categorías', volver: 'Volver', inicio: 'Volver al glosario', ejemploReserva: 'Ejemplo de uso',
+    resultados: 'Resultados para «{q}»', uno: '1 término', falta: 'Prueba con otra palabra o consulta el índice alfabético.',
+    sobre: 'En la definición', ir: 'Ir a la letra', simbolos: 'Símbolos', alIndice: 'Volver al índice', de: 'de', cap: 'Consultar',
+    deUso: 'Ir al paso', todos: 'Ver todos', porNombre: 'Por nombre', ejemploCaso: 'Reservas de pádel', porOrden: 'Elige una letra'
+  });
+  Object.assign(TEXTOS.en, {
+    consultar: 'Browse the glossary', uso: 'By task', categorias: 'Categories', alfabeto: 'A–Z',
+    limpiar: 'Clear search', buscar: 'Search for a term', indice: 'Alphabetical index',
+    recuento: '{n} terms in {c} categories', verTodos: 'All terms in this step', avance: 'Step {n} of {total}',
+    ruta: 'Choose a step', anteriorPaso: 'Previous step', siguientePaso: 'Next step', relacion: 'Three questions for this step',
+    porCategoria: 'Browse by category', volver: 'Back', inicio: 'Back to the glossary', ejemploReserva: 'Example',
+    resultados: 'Results for “{q}”', uno: '1 term', falta: 'Try another word or browse the alphabetical index.',
+    sobre: 'In the definition', ir: 'Go to letter', simbolos: 'Symbols', alIndice: 'Back to the index', de: 'of', cap: 'View',
+    deUso: 'Go to step', todos: 'Show all', porNombre: 'By name', ejemploCaso: 'Padel court bookings', porOrden: 'Choose a letter'
+  });
   const L = (function () {
     const q = new URLSearchParams(location.search).get('lang');
     if (q === 'es' || q === 'en') return q;
@@ -44,10 +62,11 @@
   const ps = l => (l || []).map(p => `<p>${txt(p)}</p>`).join('');
   const llano = t => t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
-  let D, donde = new Map(), orden = [];
+  let D, orden = [];
+  const donde = new Map();
   function pieza(id) {
     const p = D.piezas[id]; if (!p) return '';
-    if (id === 'P-000') return `<div class="peticion peticion--enlace"><div class="peticion__cab"><span class="clase">${T('peticion')}</span><b>${esc(p.titulo)}</b><a href="${catalogo('arranque')}">${T('completa')}</a></div></div>`;
+    if (id === 'P-000') return `<div class="peticion peticion--enlace"><div class="peticion__cab"><span class="clase">${T('peticion')}</span><b>${T('libroInicio')}</b><a href="${catalogo('arranque')}">${T('inicio')}</a></div></div>`;
     if (p.tipo === 'peticion') return `<div class="peticion"><div class="peticion__cab"><span class="clase">${T('peticion')}</span><a class="peticion__id" href="${catalogo('p/' + id)}">${id}</a><b>${esc(p.titulo)}</b><button type="button" data-copiar="${id}">${T('copiar')}</button></div><p class="peticion__texto">${esc(p.texto.trim())}</p></div>`;
     const k = p.tipo === 'skill' ? 'skill' : 'hook';
     return `<div class="${k}"><span class="clase">${T(k)}</span><span><a href="${catalogo('p/' + id)}"><b>${esc(p.titulo)}</b></a> ${esc(p.descripcion || '')}</span></div>`;
@@ -65,7 +84,7 @@
   }
   function ficha(id) {
     const f = D.fichas[id], t = donde.get(id), s = t.sec, i = orden.indexOf(id);
-    const vecino = (j, k) => orden[j] ? `<a class="vecinos__${k}" href="#${orden[j]}"><small>${T(k)}</small>${esc(donde.get(orden[j]).nombre)}</a>` : '<span></span>';
+    const vecino = (j, k) => i >= 0 && orden[j] ? `<a class="vecinos__${k}" href="#${orden[j]}"><small>${T(k)}</small>${esc(donde.get(orden[j]).nombre)}</a>` : '<span></span>';
     const fuentes = (f.fuentes || []).map(x => `<li>${txt(x.texto)}${x.url && /^https?:/.test(x.url) ? ` <a href="${esc(x.url)}">${esc(x.etiqueta || x.url)}</a>` : ''}</li>`).join('');
     const rel = (f.relacionadas || []).map(chip).join('');
     // Las piezas conservan el número de la recomendación, incluso si hay recomendaciones sin pieza.
@@ -84,56 +103,315 @@
   <nav class="vecinos">${vecino(i - 1, 'anterior')}${vecino(i + 1, 'siguiente')}</nav>
 </article>`;
   }
-  const enlaceTermino = t => `<a href="${t[2] ? '#' + t[0] : catalogo('c/' + t[0])}"${t[2] ? ` data-ficha="${t[0]}"` : ` class="fuera" title="${T('abreCatalogo')}"`} data-busca="${esc(llano(t[1] + ' ' + t[3].replace(/-/g, ' ')))}">${esc(t[1])}</a>`;
-  function portada() {
-    return `<section class="portada"><h2>${T('eligeSeccion')}</h2><div class="tarjetas">${D.secciones.map(s => `<a class="tarjeta" href="#${s.id}"><span class="tarjeta__dibujo">${s.dibujo || ''}</span><span class="tarjeta__texto"><b>${esc(s.nombre)}</b><span>${esc(s.que)}</span><small>${T('cuantos', { n: s.terminos.length })}</small></span></a>`).join('')}</div><p class="otro">${T('otro')} <a href="/lecturas/sdd-a82e2bcce8e5/${L === 'en' ? 'en/' : ''}glosario.html">${T('otroEnlace')}</a></p></section>`;
+  // Cada categoría pertenece a un solo paso. Las preguntas enlazan conceptos reales del glosario.
+  const bi = (es, en) => L === 'es' ? es : en;
+  const pasos = [
+    {
+      titulo: bi('Explicar la idea', 'Explain the idea'),
+      categorias: ['que-se-pide', 'especificar'],
+      titular: bi('«Quiero que los socios puedan reservar una pista de pádel»', '“I want members to be able to book a padel court”'),
+      ejemplo: bi('Antes de pedirle código al agente, aclara quién puede reservar, con cuánta antelación y qué verá cuando la reserva esté confirmada.', 'Before asking the agent for code, clarify who can book, how far ahead and what they will see when the booking is confirmed.'),
+      preguntas: [
+        [8, bi('¿Solo reservan los socios o también recepción?', 'Can reception staff book a court too?')],
+        [2, bi('¿Con cuántos días de antelación se puede reservar?', 'How many days ahead can someone book?')],
+        [3, bi('¿Cómo sé que la pista ha quedado reservada?', 'How do I know the court has been booked?')]
+      ]
+    }, {
+      titulo: bi('Diseñar la solución', 'Design the solution'),
+      categorias: ['como-se-organiza', 'dominio'],
+      titular: bi('Una pista, una hora y una reserva', 'One court, one time slot and one booking'),
+      ejemplo: bi('Un socio puede cambiar de hora sin perder su reserva. Decide qué datos la identifican y cómo se ponen de acuerdo el calendario y la aplicación.', 'A member can change the time without losing a booking. Decide which details identify it and how the calendar and app will work together.'),
+      preguntas: [
+        [20, bi('¿Cómo se relacionan los socios, las pistas y las reservas?', 'How do members, courts and bookings relate?')],
+        [16, bi('¿Por qué guardar la reserva en un único lugar?', 'Why keep the booking in a single place?')],
+        [23, bi('¿Qué información debe recibir el calendario?', 'What information does the calendar need?')]
+      ]
+    }, {
+      titulo: bi('Trabajar con el agente', 'Work with the agent'),
+      categorias: ['agente', 'como-trabaja-el-agente', 'herramientas-del-oficio'],
+      titular: bi('Primero, consultar las pistas libres', 'Start by checking which courts are free'),
+      ejemplo: bi('Pide al agente que muestre los huecos disponibles antes de encargarle los cobros y las cancelaciones. Así puedes probar el primer recorrido con el club.', 'Ask the agent to show available slots before asking it to handle payments and cancellations. The club can try the first part of the journey.'),
+      preguntas: [
+        [284, bi('¿Qué puede hacer el agente además de responder?', 'What can the agent do besides replying?')],
+        [286, bi('¿Qué ficheros y herramientas necesita para hacerlo?', 'Which files and tools does it need?')],
+        [296, bi('¿Por qué conviene separar las reservas de los cobros?', 'Why handle bookings and payments separately?')]
+      ]
+    }, {
+      titulo: bi('Comprobar el resultado', 'Check the result'),
+      categorias: ['comprobar', 'como-se-comprueba'],
+      titular: bi('Dos socios piden la última pista a la vez', 'Two members want the last court at the same time'),
+      ejemplo: bi('El club solo puede confirmar una reserva. Repite el caso y comprueba tanto lo que ve cada socio como lo que queda guardado en el calendario.', 'The club can confirm only one booking. Repeat the case and check both what each member sees and what the calendar records.'),
+      preguntas: [
+        [298, bi('¿Qué resultado aceptamos y qué prueba lo demuestra?', 'What result will we accept and what proves it?')],
+        [26, bi('¿Qué pasa justo cuando termina el plazo?', 'What happens exactly at the deadline?')],
+        [67, bi('¿Cómo descubriremos si vuelve la doble reserva?', 'How will we catch double bookings if they return?')]
+      ]
+    }, {
+      titulo: bi('Proteger datos y reglas', 'Protect data and rules'),
+      categorias: ['seguridad', 'como-se-protege'],
+      titular: bi('¿Puede Ana cancelar la reserva de Luis?', 'Can Ana cancel Luis’s booking?'),
+      ejemplo: bi('Cada socio puede cancelar sus propias reservas. Recepción puede hacerlo por otra persona. Escribe esa diferencia y comprueba que la aplicación la respeta.', 'Members can cancel their own bookings. Reception can do it for someone else. Record that distinction and check that the application respects it.'),
+      preguntas: [
+        [108, bi('¿Qué sucede cuando alguien intenta cancelar una reserva ajena?', 'What happens if someone tries to cancel another member’s booking?')],
+        [106, bi('¿Qué puede hacer una cuenta recién creada?', 'What can a newly created account do?')],
+        [84, bi('¿Quién puede cambiar la regla del club?', 'Who can change the club rule?')]
+      ]
+    }, {
+      titulo: bi('Entregar y mantener', 'Release and maintain'),
+      categorias: ['integrar-y-entregar', 'usarla-y-mantenerla'],
+      titular: bi('Mañana el club abre con la nueva versión', 'The club opens with the new version tomorrow'),
+      ejemplo: bi('Quedan reservas de la semana pasada. Antes de publicar, comprueba que sigan ahí y ensaya cómo volver a trabajar si falla la actualización.', 'Bookings made last week are still open. Before releasing, check that they remain available and rehearse how to resume work if the update fails.'),
+      preguntas: [
+        [120, bi('¿Qué pasa con las reservas que ya existían?', 'What happens to existing bookings?')],
+        [114, bi('¿Qué versión recibirá el club?', 'Which version will the club receive?')],
+        [349, bi('Si restauramos una copia, ¿podremos seguir reservando?', 'Can we still take bookings after restoring a backup?')]
+      ]
+    }, {
+      titulo: bi('Cambiar una regla', 'Change a rule'),
+      categorias: ['como-se-cambia', 'ciclo'],
+      titular: bi('Ahora se puede reservar con dos semanas de antelación', 'Members can now book two weeks ahead'),
+      ejemplo: bi('El club amplía el plazo de siete a catorce días. Localiza la regla anterior y deja claro que los precios y las condiciones de cancelación siguen igual.', 'The club extends the booking window from seven days to fourteen. Find the old rule and make clear that prices and cancellation terms stay the same.'),
+      preguntas: [
+        [94, bi('¿Quién solicitó la ampliación y para qué?', 'Who requested the extension and why?')],
+        [90, bi('¿Qué parte del acuerdo cambia exactamente?', 'Which part of the agreement changes?')],
+        [91, bi('¿Se ha modificado algo más que el plazo?', 'Has anything besides the booking window changed?')]
+      ]
+    }, {
+      titulo: bi('Aprovechar lo aprendido', 'Reuse what you learnt'),
+      categorias: ['conocimiento-entre-proyectos', 'coste-y-aprendizaje', 'espectro-y-variantes-del-metodo'],
+      titular: bi('Otro club quiere reservar pistas de tenis', 'Another club wants to book tennis courts'),
+      ejemplo: bi('Las pruebas de reservas simultáneas pueden servirte de nuevo. Los plazos del segundo club quizá sean distintos. Separa lo que puedes reutilizar de lo que hay que preguntar.', 'The tests for simultaneous bookings may work again. The new club may have different deadlines. Decide what to reuse and what to ask about.'),
+      preguntas: [
+        [197, bi('¿Qué aprendimos al evitar las reservas duplicadas?', 'What did we learn from preventing double bookings?')],
+        [330, bi('¿Cómo encuentro el caso que probamos en el primer club?', 'How do I find the case we tested at the first club?')],
+        [207, bi('¿Cuánto costó entregar el cambio que se aceptó?', 'How much did it cost to deliver the accepted change?')]
+      ]
+    }
+  ];
+  const porId = new Map(), pasoDe = new Map();
+  const panel = $('[data-panel]'), campo = $('[data-filtro]');
+  const comparar = new Intl.Collator(L, { sensitivity: 'base', numeric: true });
+  const alfabetico = (a, b) => comparar.compare(a[1], b[1]) || comparar.compare(a[0], b[0]);
+  const cuantos = n => n === 1 ? T('uno') : T('cuantos', { n });
+  const codigoCap = n => 'CAP-' + String(n).padStart(4, '0');
+  const letra = nombre => {
+    const inicial = nombre[0].toLocaleUpperCase(L);
+    const l = inicial === 'Ñ' && L === 'es' ? inicial : llano(inicial).toUpperCase();
+    return /^[A-ZÑ]$/.test(l) ? l : '0';
+  };
+  let alfabeto, categorias, terminos, modo = 'uso', origen = 'uso', ultimaVista = 'uso';
+  const tieneFicha = t => t[2] ? '#' + t[0] : catalogo('c/' + t[0]);
+  const enlaceTermino = t => `<a href="${tieneFicha(t)}" data-ficha="${t[0]}">${esc(t[1])}</a>`;
+  const volver = (url, texto) => `<a class="gl-volver" href="#${esc(url)}"><span aria-hidden="true">←</span> ${esc(texto)}</a>`;
+  const tema = (sec, grande = true) => `<a class="gl-tema" href="#${sec.id}">
+    ${grande ? `<span class="gl-dibujo" aria-hidden="true">${sec.dibujo}</span>` : ''}
+    <span><b>${esc(sec.nombre)}</b>${grande ? `<span>${esc(sec.que)}</span>` : ''}<small>${cuantos(sec.terminos.length)} <span aria-hidden="true">→</span></small></span></a>`;
+  function recorrido(n) {
+    const paso = pasos[n], secciones = paso.categorias.map(id => porId.get(id));
+    const preguntas = paso.preguntas.map(([num, texto]) => {
+      const t = donde.get(codigoCap(num));
+      return `<a href="#${codigoCap(num)}"><span>${esc(texto)}</span><strong>${esc(t.nombre)} <span aria-hidden="true">↗</span></strong></a>`;
+    }).join('');
+    const indice = pasos.map((p, i) => `<li><a href="#uso/${i+1}" ${n === i ? 'aria-current="step"' : ''}>
+      <span class="gl-numero">${i + 1}</span><span>${esc(p.titulo)}</span></a></li>`).join('');
+    const siguiente = n < pasos.length - 1 ? `<a class="gl-siguiente" href="#uso/${n+2}">${esc(pasos[n+1].titulo)} <span aria-hidden="true">→</span></a>` : `<a class="gl-siguiente" href="#categorias">${T('porCategoria')} →</a>`;
+    return `<div class="gl-recorrido">
+      <nav class="gl-ruta" aria-label="${T('ruta')}">
+        <h2>${T('ruta')}</h2><ol>${indice}</ol>
+        <label><span class="oculto">${T('ruta')}</span><select data-paso>${pasos.map((p,i) => `<option value="${i+1}"${i===n?' selected':''}>${i+1}. ${esc(p.titulo)}</option>`).join('')}</select></label>
+      </nav>
+      <section class="gl-paso">
+        <div class="gl-historia">
+          <div class="gl-escena">${secciones[0].dibujo}</div>
+          <div class="gl-relato">
+            <p class="gl-antetitulo"><span>${T('avance', { n:n+1, total:pasos.length })}</span> ${T('ejemploCaso')}</p>
+            <h2 tabindex="-1">${esc(paso.titular)}</h2>
+            <p>${esc(paso.ejemplo)}</p>
+          </div>
+        </div>
+        <h3>${T('relacion')}</h3>
+        <div class="gl-preguntas">${preguntas}</div>
+        <div class="gl-resto"><h3>${T('verTodos')}</h3><div class="gl-temas-paso">${secciones.map(s=>tema(s,false)).join('')}</div></div>
+        <div class="gl-avance">${n ? volver('uso/'+n, T('anteriorPaso')) : '<span></span>'}${siguiente}</div>
+      </section>
+    </div>`;
+  }
+
+  function porCategorias() {
+    return `<section><div class="gl-fila"><h2 tabindex="-1">${T('porCategoria')}</h2><small>${T('recuento',{n:terminos.length,c:categorias.length})}</small></div>
+      <div class="gl-categorias">${categorias.map(s=>tema(s)).join('')}</div></section>`;
   }
   function seccion(s) {
-    return `<section class="seccion"><header class="ficha__cab"><div class="cab__texto">${s.de ? `<p class="migas">${esc(s.de)}</p>` : ''}<h2 tabindex="-1">${esc(s.nombre)}</h2><p class="frase">${esc(s.que)}</p></div>${s.dibujo || ''}</header><ul class="definiciones">${s.terminos.map(t => `<li>${enlaceTermino(t)}${t[2] ? `<p>${txt(D.fichas[t[0]].definicion)}</p>` : `<p class="tenue">${(t[4] || []).map(([k, n]) => `<span class="marca marca--${k === 'peticion' || k === 'skill' ? k : 'hook'}">${T(k === 'peticion' || k === 'skill' ? k : 'hook')}</span> ${esc(n)}`).join('<br>')}</p>`}</li>`).join('')}</ul></section>`;
+    return `<section class="seccion"><header class="ficha__cab"><div class="cab__texto">
+      <p class="migas">${cuantos(s.terminos.length)}</p><h2 tabindex="-1">${esc(s.nombre)}</h2>
+      <p class="frase">${esc(s.que)}</p></div>${s.dibujo}</header>
+      <ul class="definiciones">${s.terminos.map(t=>`<li>${enlaceTermino(t)}<p>${txt(D.fichas[t[0]]?.definicion || T('abreCatalogo'))}</p></li>`).join('')}</ul></section>`;
   }
-  function muestra(enfoca) {
-    const id = decodeURIComponent(location.hash.slice(1)), p = $('[data-panel]'), sec = D.secciones.find(s => s.id === id);
-    const t = donde.get(id);
-    if (t && !t.ficha) { location.replace(catalogo('c/' + id)); return; }
-    $('[aria-controls="familias"]').setAttribute('aria-expanded', 'false');
-    p.innerHTML = t ? ficha(id) : sec ? seccion(sec) : portada();
-    const abierta = t ? t.sec.id : sec ? sec.id : null;
-    document.querySelectorAll('.familia').forEach(f => { if (f.getAttribute('data-seccion') === abierta) f.open = true; else if (!$('[data-filtro]').value) f.open = false; });
-    document.querySelectorAll('[data-lista] a').forEach(a => { if (a.getAttribute('data-ficha') === id) { a.setAttribute('aria-current', 'true'); const l = $('[data-lista]'); if (a.offsetTop < l.scrollTop || a.offsetTop > l.scrollTop + l.clientHeight - 40) l.scrollTop = a.offsetTop - l.clientHeight / 3; } else a.removeAttribute('aria-current'); });
-    document.title = (t ? t.nombre + ' · ' : sec ? sec.nombre + ' · ' : '') + T('pagina');
-    if (enfoca) {
-      const arriba = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hm-envoltura-alto')) || 0, y = p.getBoundingClientRect().top;
-      if (y < arriba || y > window.innerHeight * 0.5) window.scrollTo(0, window.scrollY + y - arriba - 12);
-      const h = p.querySelector('h2[tabindex]'); if (h) h.focus({ preventScroll: true });
+  function listaDeTerminos(grupo, explica=false) {
+    return `<ul class="gl-lista${explica?' gl-resultados':''}">${grupo.map(t=>{
+      const id=t[0], dato=donde.get(id);
+      return `<li><a href="${tieneFicha(t)}" data-ficha="${id}">
+        <span class="gl-item"><strong>${esc(t[1])}</strong><small>${esc(dato.sec.nombre)}</small></span>
+        ${explica?`<span class="gl-def">${esc(dato.extracto)}</span>`:''}</a></li>`;
+    }).join('')}</ul>`;
+  }
+  function indice(inicial) {
+    const grupo = alfabeto.get(inicial);
+    const filtros = [[null,T('todos')],...[...alfabeto.keys()].map(k=>[k,k==='0'?'#':k])];
+    const barra=filtros.map(([k,n])=>`<a href="#az${k?'/'+k:''}" ${(k||'')===(grupo?inicial:'')?'aria-current="true"':''} aria-label="${k==='0'?T('simbolos'):n}">${n}</a>`).join('');
+    return `<section><div class="gl-fila"><h2 tabindex="-1">${T('indice')}</h2><small>${cuantos(grupo?grupo.length:terminos.length)}</small></div>
+      <nav class="gl-alfabeto" aria-label="${T('porOrden')}">${barra}</nav>
+      ${[...alfabeto].filter(([k])=>!grupo||k===inicial).map(([k,filas])=>
+        `<div class="gl-letra"><h3>${k==='0'?`<span aria-label="${T('simbolos')}">#</span>`:k}</h3>${listaDeTerminos(filas)}</div>`).join('')}</section>`;
+  }
+  function resultados(q) {
+    const partes=llano(q).split(/\s+/).filter(Boolean);
+    const nombres=[], definiciones=[];
+    for (const t of terminos) {
+      const dato=donde.get(t[0]);
+      if(partes.every(p=>dato.claves.includes(p)))nombres.push(t);
+      else if(partes.every(p=>dato.indice.includes(p)))definiciones.push(t);
+    }
+    const lista=nombres.concat(definiciones);
+    orden=lista.map(t=>t[0]);
+    const mensaje=lista.length?cuantos(lista.length):T('nada',{q});
+    $('[data-estado]').textContent=mensaje;
+    return `<section><div class="gl-fila"><h2 tabindex="-1">${esc(lista.length?T('resultados',{q}):mensaje)}</h2><small>${lista.length?mensaje:''}</small></div>
+      ${nombres.length?listaDeTerminos(nombres,true):''}
+      ${definiciones.length?`<h3 class="gl-sub">${T('sobre')} · ${definiciones.length}</h3>${listaDeTerminos(definiciones,true)}`:''}
+      ${lista.length?'':`<p>${T('falta')}</p><a href="#az">${T('indice')} →</a>`}</section>`;
+  }
+  function volverAlOrigen(destino) {
+    let texto=T('volver');
+    if(destino.startsWith('buscar/')) texto=bi('Volver a los resultados','Back to results');
+    else if(destino.startsWith('az')) texto=T('alIndice');
+    else if(destino==='categorias') texto=T('categorias');
+    else if(destino.startsWith('uso')) texto=pasos[pasoNumero(destino)].titulo;
+    else if(porId.has(destino)) texto=porId.get(destino).nombre;
+    return volver(destino,texto);
+  }
+  const pasoNumero = ruta => {
+    const i=Number(ruta.split('/')[1])-1;
+    return Number.isInteger(i) && pasos[i] ? i : 0;
+  };
+  function muestra(enfoca, escribiendo=false) {
+    let ruta=location.hash.slice(1);
+    let id;
+    try { id=decodeURIComponent(ruta); } catch { id='uso'; }
+    if (id === 'reservas') id = 'uso/4';
+    const t=donde.get(id), sec=porId.get(id);
+    if(t&&!t.ficha){location.replace(catalogo('c/'+id));return;}
+    const busqueda=id.startsWith('buscar/') ? id.slice(7).trim() : '';
+    if(!escribiendo)campo.value=busqueda;
+    $('[data-limpiar]').hidden=!campo.value;
+    $('[data-estado]').textContent='';
+    let contenido='', titulo='';
+    if(!t) {
+      if(sec){
+        if(!ultimaVista.startsWith('uso')||!pasos[pasoNumero(ultimaVista)].categorias.includes(id))ultimaVista='categorias';
+        modo=ultimaVista==='categorias'?'categorias':'uso';
+        orden=sec.terminos.map(t=>t[0]);
+        contenido=volverAlOrigen(ultimaVista)+seccion(sec);
+        titulo=sec.nombre;
+      } else if(busqueda){
+        modo='buscar';
+        contenido=resultados(busqueda);
+        titulo=busqueda;
+      } else if(id==='categorias'){
+        modo='categorias'; ultimaVista=modo;
+        contenido=porCategorias(); titulo=T('categorias');
+      } else if(id==='az'||id.startsWith('az/')){
+        modo='az'; ultimaVista=ruta;
+        const inicial=id.split('/')[1];
+        orden=(alfabeto.get(inicial)||terminos).map(t=>t[0]);
+        contenido=indice(inicial); titulo=T('indice');
+      } else {
+        const n=pasoNumero(id);
+        modo='uso'; ruta='uso/'+(n+1); ultimaVista=ruta;
+        orden=pasos[n].categorias.flatMap(k=>porId.get(k).terminos.map(t=>t[0]));
+        contenido=recorrido(n); titulo=pasos[n].titulo;
+      }
+      origen=ruta;
+    } else {
+      if(!orden.includes(id)){
+        orden=t.sec.terminos.map(t=>t[0]); origen=t.sec.id; modo='categorias';
+      }
+      contenido=volverAlOrigen(origen)+ficha(id);
+      titulo=t.nombre;
+    }
+    document.querySelectorAll('[data-modo]').forEach(a=>{
+      if(a.getAttribute('data-modo')===modo)a.setAttribute('aria-current','page');
+      else a.removeAttribute('aria-current');
+    });
+    panel.innerHTML=contenido;
+    document.title=titulo+' · '+T('pagina');
+    if(enfoca && !escribiendo){
+      const h=panel.querySelector('h2[tabindex]');
+      if(h)h.focus({preventScroll:true});
+      const top=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hm-envoltura-alto'))||0;
+      const y=$('.gl-herramientas').getBoundingClientRect().top;
+      if(y<top||y>innerHeight*.6)window.scrollTo(0,Math.max(0,scrollY+y-top-8));
     }
   }
-  function filtra() {
-    const q = llano($('[data-filtro]').value.trim()); let n = 0;
-    document.querySelectorAll('.familia').forEach(f => {
-      let hay = 0;
-      f.querySelectorAll('li').forEach(li => { const si = !q || li.firstElementChild.getAttribute('data-busca').includes(q); li.hidden = !si; if (si) hay++; });
-      f.hidden = !hay; n += hay; if (q) f.open = true;
-    });
-    const x = $('[data-nada]'); x.hidden = n > 0; x.textContent = n ? '' : T('nada', { q: $('[data-filtro]').value.trim() });
-    if (!q) { const a = $('[data-lista] a[aria-current]'); document.querySelectorAll('.familia').forEach(f => { f.open = !!a && f.contains(a); }); }
+  function buscar(){
+    const q=campo.value.trim();
+    const ruta=q?'buscar/'+encodeURIComponent(q):ultimaVista;
+    const accion=location.hash.startsWith('#buscar/')||!q?'replaceState':'pushState';
+    history[accion](null,'','#'+ruta);
+    muestra(false,true);
   }
-  fetch(`datos-${L}.json`, { cache: 'no-cache' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); }).then(d => {
-    D = d;
-    for (const s of D.secciones) for (const t of s.terminos) { donde.set(t[0], { nombre: t[1], ficha: !!t[2], sec: s }); if (t[2]) orden.push(t[0]); }
-    $('[data-lista]').innerHTML = D.secciones.map(s => `<details class="familia" data-seccion="${s.id}"><summary>${esc(s.nombre)}<span>${s.terminos.length}</span></summary><ul>${s.terminos.map(t => `<li>${enlaceTermino(t)}</li>`).join('')}</ul></details>`).join('');
-    const abrir = $('[aria-controls="familias"]');
-    abrir.addEventListener('click', () => abrir.setAttribute('aria-expanded', String(abrir.getAttribute('aria-expanded') !== 'true')));
-    $('[data-filtro]').addEventListener('input', () => {
-      abrir.setAttribute('aria-expanded', 'true');
-      filtra();
+  function preparar(d) {
+    D=d;
+    categorias=[...D.secciones].sort((a,b)=>comparar.compare(a.nombre,b.nombre));
+    for (const sec of categorias) {
+      porId.set(sec.id,sec);
+      sec.terminos.sort(alfabetico);
+      for(const [id,nombre,existe,alias] of sec.terminos) {
+        const claves=llano([nombre,alias,alias.replace(/-/g,' '),id].join(' '));
+        const extracto=(D.fichas[id]?.definicion||'').replace(/[*`]/g,'').replace(/\[([^\]]+)\]\([^)]+\)/g,'$1');
+        donde.set(id,{nombre,sec,ficha:!!existe,claves,extracto,indice:claves+' '+llano(extracto)});
+      }
+    }
+    pasos.forEach((paso,n)=>paso.categorias.forEach(id=>pasoDe.set(id,n)));
+    // Los temas nuevos siguen disponibles aunque el recorrido aún no tenga un paso específico.
+    for(const sec of categorias) if(!pasoDe.has(sec.id))pasos[pasos.length-1].categorias.push(sec.id);
+    terminos=categorias.flatMap(s=>s.terminos).sort(alfabetico);
+    alfabeto=new Map();
+    for(const t of terminos){
+      const k=letra(t[1]);
+      if(!alfabeto.has(k))alfabeto.set(k,[]);
+      alfabeto.get(k).push(t);
+    }
+    $('[data-total]').textContent=T('recuento',{n:terminos.length,c:categorias.length});
+    campo.addEventListener('input',buscar);
+    $('[data-limpiar]').addEventListener('click',()=>{campo.value='';buscar();campo.focus()});
+    $('[data-form]').addEventListener('submit',e=>{
+      e.preventDefault();
+      if(campo.value.trim()&&orden.length)location.hash=orden[0];
     });
-    document.addEventListener('click', e => {
-      const b = e.target.closest('[data-copiar]');
-      if (b) { navigator.clipboard.writeText(D.piezas[b.getAttribute('data-copiar')].texto.trim()).then(() => { b.textContent = T('copiada'); setTimeout(() => { b.textContent = T('copiar'); }, 1400); }); return; }
-      if (e.target.closest('[data-portada]')) { e.preventDefault(); history.pushState(null, '', location.pathname + location.search); muestra(true); }
+    panel.addEventListener('change',e=>{if(e.target.matches('[data-paso]'))location.hash='uso/'+e.target.value});
+    document.addEventListener('click',async e=>{
+      const b=e.target.closest('[data-copiar]');
+      if(b){
+        try {
+          await navigator.clipboard.writeText(D.piezas[b.getAttribute('data-copiar')].texto.trim());
+          b.textContent=T('copiada');
+        } catch { b.textContent=bi('Selecciona el texto para copiarlo','Select the text to copy it'); }
+        setTimeout(()=>{b.textContent=T('copiar')},2200);
+      }
     });
-    window.addEventListener('hashchange', () => muestra(true));
-    window.addEventListener('popstate', () => { if (!location.hash) muestra(false); });
+    window.addEventListener('hashchange',()=>muestra(true));
     muestra(false);
-  }).catch(() => { $('[data-panel]').innerHTML = `<p class="cargando">${T('fallo')}</p>`; });
+    const pie=document.createElement('p');
+    pie.className='gl-libro';
+    pie.innerHTML=`${T('otro')} <a href="/lecturas/sdd-a82e2bcce8e5/${L==='en'?'en/':''}glosario.html">${T('otroEnlace')}</a>`;
+    $('.glosario').append(pie);
+  }
+  fetch(`datos-${L}.json`,{cache:'no-cache'}).then(r=>{
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    return r.json();
+  }).then(preparar).catch(err=>{
+    panel.innerHTML=`<p class="cargando">${T('fallo')}</p>`;
+    console.error(err);
+  });
 })();

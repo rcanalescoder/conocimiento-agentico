@@ -1,0 +1,60 @@
+{
+  "id": "H-10",
+  "alias": [],
+  "tipo": "hook",
+  "papel": null,
+  "titulo": {
+    "es": "No terminar con valor sin entregar",
+    "en": "Do not finish with value undelivered"
+  },
+  "descripcion": {
+    "es": "Cuando el agente va a terminar, compara lo construido con el mapa de valor. La primera vez le pide que te enseñe lo que está sin atender y te pregunte si lo quieres. Después, mientras quede trabajo en lo que hayas aceptado, le devuelve los siguientes valores, como mucho seis de una planta cada vez. Antes de dar algo por hecho ejecuta las pruebas del proyecto: si fallan, no terminan o no existen, nada cuenta como hecho. Tampoco acepta la misma línea ni la misma revisión como prueba de más de cuatro valores. Deja terminar cuando todo está hecho con su prueba y revisado, descartado con motivo o pendiente de tu respuesta. Si el agente lo intenta cinco veces seguidas sin cerrar nada nuevo, también lo deja terminar y te avisa. No arregla nada que no hayas pedido. No puede saber si la revisión apuntada se hizo de verdad ni si las pruebas comprueban lo que importa. Necesita value-map.json y value-map-page.html junto al programa. Lee el estado de docs/value-map.json y con él escribe docs/value-map.html, una página que se abre sin conexión y en la que ves cómo estaba tu aplicación y cómo está. Funciona en Claude Code y en Codex.",
+    "en": "When the agent is about to finish, it compares what has been built with the value map. The first time it asks the agent to show you what is unattended and to ask whether you want it. After that, while there is work left in what you have accepted, it hands back the next values, at most six from one floor each time. Before counting anything as done it runs the project’s tests: if they fail, do not finish or do not exist, nothing counts as done. Nor does it accept the same line or the same review as evidence for more than four values. It lets the agent finish when everything is done with its evidence and reviewed, discarded with a reason or waiting for your answer. If the agent tries five times in a row without closing anything new, it also lets it finish and tells you. It fixes nothing you have not asked for. It cannot know whether the review noted down really took place or whether the tests check what matters. It needs value-map.json and value-map-page.html next to the program. It reads the state from docs/value-map.json and uses it to write docs/value-map.html, a page that opens offline and shows how your application was and how it is now. It works in Claude Code and in Codex."
+  },
+  "version": "1.1",
+  "huella": "sha256:bb72b695f2f42278e9474ef697092372ec9edf4ae7de590aa5a642f712306f13",
+  "archivo": "configuracion.json",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:5490ef9ea8da57c638639e618b32b04776a5ce4970f7a53ca1a4b36a28470d88"
+  },
+  "hook": {
+    "evento": "Stop",
+    "matcher": "",
+    "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/value-gate.mjs\"",
+    "siFalla": "allow",
+    "codex": {
+      "evento": "Stop",
+      "matcher": "",
+      "orden": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/value-gate.mjs\"",
+      "timeout": 600
+    },
+    "programa": {
+      "fichero": "value-gate.mjs",
+      "huella": "sha256:73183d9bc1e8a0807fda4269824efdd3af8f4f3912d8f9e016eae0507e7318b1"
+    }
+  },
+  "incompleto": false,
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0150",
+    "CAP-0167"
+  ],
+  "aplicabilidad": {
+    "es": "Claude Code y Codex, con Node 18 o posterior. En otra herramienta, usa P-138 para que tu agente escriba el equivalente.",
+    "en": "Claude Code and Codex, with Node 18 or later. In another tool, use P-138 so that your agent writes the equivalent."
+  },
+  "relaciones": [
+    {
+      "tipo": "requiere",
+      "pieza": "S-mapa-valor"
+    }
+  ],
+  "motivoPropuesta": {
+    "es": "En un ensayo con la misma aplicación y dos agentes, la petición sola dejaba atendidos entre 2 y 5 de los 118 valores que se pueden medir en el proyecto. Al enseñar a la persona lo que quedaba sin atender y trabajar por plantas con comprobación, se llegó a 60 y 68. El procedimiento y su comprobación nacen de ese ensayo."
+  },
+  "procedencia": {
+    "fuente": "catalogo"
+  },
+  "estado": "propuesta"
+}

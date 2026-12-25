@@ -49,7 +49,7 @@ Para eso hay cinco piezas, que se ven en este dibujo: el catálogo en la web de 
 
 ## El catálogo, dibujado como un edificio
 
-El libro identifica 348 capacidades: prácticas concretas que un proyecto puede tener resueltas o no, como las pruebas de regresión o los casos de abuso. Están agrupadas en 14 plantas. Revisar 348 filas en una tabla cansa a cualquiera, así que el catálogo se dibuja como un edificio. La planta baja es la aplicación que un agente construye con un solo encargo: funciona y por eso parece terminada. Encima están las plantas de lo que no se ve (qué se pide, cómo se comprueba, la seguridad, cómo se cambia) y debajo, los cimientos del oficio.
+El libro identifica 349 capacidades: prácticas concretas que un proyecto puede tener resueltas o no, como las pruebas de regresión o los casos de abuso. Están agrupadas en 14 plantas. Revisar 349 filas en una tabla cansa a cualquiera, así que el catálogo se dibuja como un edificio. La planta baja es la aplicación que un agente construye con un solo encargo: funciona y por eso parece terminada. Encima están las plantas de lo que no se ve (qué se pide, cómo se comprueba, la seguridad, cómo se cambia) y debajo, los cimientos del oficio.
 
 ![El catálogo del libro como un edificio de 14 plantas, con su dirección web](imagenes/es/edificio.webp)
 
@@ -111,6 +111,7 @@ Todo esto está construido y funciona, pero conviene decir sus límites. Los eje
 
 - El vídeo, «Gobierno corporativo de activos en la construcción agéntica de software verificable» (18 minutos): https://www.youtube.com/watch?v=FJ61B7e0WhI
 - El sistema, las descargas y cómo conectar tu agente: https://hardment.com/conocimiento-agentico/?lang=es
+- Un ejemplo medido, la aplicación de gastos de casa con y sin el catálogo: https://hardment.com/conocimiento-agentico/caso.html?lang=es#valor-medido
 - El catálogo para recorrerlo: https://hardment.com/catalogosdd/?lang=es
 - El ejemplo de la aplicación de tickets, contado de principio a fin: https://hardment.com/proyectos/sdd-tickets-por-etapas.html
 - Los registros de cada etapa del ejemplo, también los de Elena y Jorge: https://github.com/rcanalescoder/tickets-por-etapas

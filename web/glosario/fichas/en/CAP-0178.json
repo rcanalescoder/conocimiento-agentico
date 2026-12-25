@@ -54,8 +54,7 @@
   "recomendaciones": [
     {
       "titulo": "Compare with the instruction and without it",
-      "texto": "Use this prompt when creating or changing a skill. The agent solves the task both ways, with the same tests, and tells you how many pass and how much it has used. Ask for several repeats, because a single one may be chance.",
-      "pieza": "P-127"
+      "texto": "Use this prompt when creating or changing a skill. The agent solves the task both ways, with the same tests, and tells you how many pass and how much it has used. Ask for several repeats, because a single one may be chance. The prompt “Test that the context helps” (P-127 1.1) is a proposal awaiting review and can be used in the meantime: as well as the balance, it lists what the skill fixes and what it breaks, and it gives no headline figure if more than 5 % of the cases ended with no result."
     },
     {
       "titulo": "Choose a task with a clear result",
@@ -74,5 +73,5 @@
   ],
   "fuentes": [],
   "libro": "Chapters 2 and 14 and appendix A, pages 44, 301 and 381 (Spanish edition).",
-  "huella": "e3ce0ae4eafe0aa8"
+  "huella": "1ba33dcfa962f80c"
 }

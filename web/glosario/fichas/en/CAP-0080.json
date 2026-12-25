@@ -22,7 +22,7 @@
       "tipo": "texto",
       "titulo": "What each layer protects",
       "parrafos": [
-        "Asking for it in the starter prompt guides the agent, but does not oblige it. A hook that blocks the editing of test files prevents it only for its own editing tools, and it has gaps, as the table shows."
+        "Putting this in writing guides the agent, but does not oblige it. A hook that blocks the editing of test files prevents it only for its own editing tools, and it has gaps, as the table shows."
       ]
     },
     {
@@ -83,5 +83,5 @@
     }
   ],
   "libro": "Chapters 2 and 4, pages 39 and 80 (Spanish edition).",
-  "huella": "6ef35cc2e260cd0c"
+  "huella": "87839742730f7c0b"
 }

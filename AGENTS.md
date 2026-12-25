@@ -8,7 +8,7 @@ Este material se usa bajo el aviso legal de `AVISO-LEGAL.md` (en inglés, `LEGAL
 
 1. Dile a la persona, en una o dos frases, que es material gratuito y sin garantía, que lo usa bajo su responsabilidad y que responde de lo que tú hagas con él, y dónde está el aviso completo.
 2. Antes de instalar un hook o una skill que ejecute órdenes, dile qué órdenes son.
-3. Si no está de acuerdo, no sigas. No aceptes el aviso en su nombre: la opción `--acepto-aviso=1` del servidor MCP la escribe la persona. Tú solo la escribes si te contesta, con sus palabras, que acepta el aviso legal, versión 1; que te pida «instálalo» no basta.
+3. Si no está de acuerdo, no sigas con las piezas. No aceptes el aviso en su nombre: la opción `--acepto-aviso=1` del servidor MCP la escribe la persona. Tú solo la escribes si te contesta, con sus palabras, que acepta el aviso legal, versión 1; que te pida «instálalo» no basta. Mientras no lo haya aceptado así (si dice que lo leerá más tarde o no contesta, sigue sin aceptar), no copies, instales ni apliques ninguna pieza, tampoco las de la petición inicial: sigue con el resto sin ellas, dilo y apunta cuáles quedan pendientes.
 
 No apliques nada a ciegas: evalúa cada pieza en su contexto y dile a la persona lo que no encaje o lo que no puedas comprobar.
 
@@ -76,6 +76,8 @@ No intentes saltártelo editando `cambios.json` o `ediciones.json` para que case
 
 ## Consumidor: cómo consultar el catálogo
 
+Para empezar, usa P-150. En `agent-knowledge.json` la primera entrada de `pieces` conserva la petición utilizada con `path: null` (P-142 o P-143 solo si se aplicó directamente la guía). Después registra los hooks y las skills instalados por identificador sin repetirlos. Incluye `id`, `version`, `hash`, `path` y `adapted`.
+
 Con el servidor MCP (recomendado):
 
 ```bash
@@ -88,7 +90,7 @@ codex mcp add conocimiento-agentico -- node ~/conocimiento-agentico-mcp.mjs --ac
 - `search`: busca por problema o tema, en castellano, con filtros opcionales de tipo y dimensión.
 - `get`: ficha y contenido de una pieza, capacidad o dimensión; `get catalogo` da el resumen.
 - `download`: el contenido exacto de una pieza con su huella sha256. No la instala.
-- `novedades`: qué ha cambiado en el catálogo desde la versión que usa el proyecto (`conocimiento-agentico.json`). Cuéntaselo a la persona y no actualices nada sin su permiso.
+- `novedades` compara el catálogo declarado en `agent-knowledge.json`. Pasa `catalog`, `desde` (version) y `piezas` (pieces). Cuéntaselo a la persona y no actualices nada sin su permiso.
 - `propose`: manda al buzón del equipo una pieza adaptada en el proyecto, como mejora sin consolidar. **Solo con el sí de la persona** y cuando la adaptación ya ha funcionado (skill `mcp/instrucciones/proponer-mejora/SKILL.md`). No aprueba ni publica nada.
 
 Sin MCP, lee `dist/equipo/catalogo.json` (formato en `docs/formato-catalogo.md`): busca en `capacidades` y `piezas` y no lo cargues entero en el contexto si puedes filtrar antes.
@@ -103,7 +105,7 @@ Busca en castellano, con las palabras del problema. Usa las piezas tal como vien
 
 ## Reglas de trabajo
 
-- **Cifras.** «140 peticiones y la de arranque» son 140 peticiones más una (`P-000`, la primera del libro): en el ejemplo, las 138 del libro más las 2 propias del equipo. «Arranque 25» son 25 capacidades que cubre esa petición. Las dos peticiones iniciales que la amplían (`P-142` y `P-143`) tampoco cuentan entre las normales. «Con propuesta» son capacidades cuyas únicas piezas están propuestas y sin revisar: ni hueco ni cubiertas. Más en `mcp/LEEME.md`.
+- **Cifras.** «149 peticiones y la de arranque» son 149 peticiones más una (`P-000`, la primera del libro): en el ejemplo, las 147 del catálogo general más las 2 propias del equipo. «Arranque 25» son 25 capacidades que cubre esa petición. La petición de inicio (`P-150`) y las dos explicaciones del método (`P-142` y `P-143`) tampoco cuentan entre las normales. «Con propuesta» son capacidades cuyas únicas piezas están propuestas y sin revisar: ni hueco ni cubiertas. Más en `mcp/LEEME.md`.
 - **Prueba saltada.** Cuando la persona empieza su catálogo (borra `ediciones/equipo/*` y sella una `0.2.0` propia), una prueba del servidor se salta, y es normal: «sin ADR la salida es idéntica a la de antes (equipo 0.2.0)», de `mcp/pruebas/adr.test.mjs`. Compara la salida del servidor con `mcp/pruebas/salidas-referencia.json`, que se grabó con la edición `equipo 0.2.0` del ejemplo; si esa edición ya no es la del ejemplo (otra huella, o no existe), la prueba no tiene sentido y se salta con ese motivo. La del libro (`general 1.0.0`) sigue ejecutándose. Las demás deben pasar.
 - **No inventes piezas.** Si una capacidad es un HUECO, dilo claramente; no la rellenes ni la presentes como del catálogo.
 - **No instales ni actives nada sin permiso.** Descargar o leer una pieza no la instala. Dónde se guarda (por ejemplo `.claude/skills/`, `.claude/settings.json`) y si se activa lo decide la persona. Tampoco envíes contenido de su proyecto a ningún sitio sin su permiso explícito (eso incluye `propose`).

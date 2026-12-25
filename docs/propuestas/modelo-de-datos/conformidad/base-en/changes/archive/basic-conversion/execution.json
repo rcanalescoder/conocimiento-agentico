@@ -1,0 +1,46 @@
+{
+  "formato": "ejecucion-sdd/1",
+  "commit": "0000000000000000000000000000000000000000",
+  "arbol_integrado": "0000000000000000000000000000000000000000000000000000000000000000",
+  "plan": [
+    {
+      "caso": "FR-001-C01",
+      "prueba": "tests/teeth/FR-001.test.mjs"
+    },
+    {
+      "caso": "FR-001-C02",
+      "prueba": "tests/teeth/FR-001.test.mjs"
+    }
+  ],
+  "integrado": [
+    {
+      "requisito": "FR-001",
+      "huella": "0000000000000000000000000000000000000000000000000000000000000000"
+    }
+  ],
+  "ejecuciones": [
+    {
+      "n": 1,
+      "arbol": "0000000000000000000000000000000000000000000000000000000000000000",
+      "orden": "node --test tests/teeth/FR-001.test.mjs",
+      "entorno": "Node.js 24",
+      "seleccion": "todas",
+      "pruebas": [
+        {
+          "caso": "FR-001-C01",
+          "prueba": "tests/teeth/FR-001.test.mjs",
+          "resultado": "passed",
+          "ejecutadas": 1,
+          "total": 1
+        },
+        {
+          "caso": "FR-001-C02",
+          "prueba": "tests/teeth/FR-001.test.mjs",
+          "resultado": "passed",
+          "ejecutadas": 1,
+          "total": 1
+        }
+      ]
+    }
+  ]
+}

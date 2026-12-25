@@ -1,6 +1,7 @@
 // Versión inglesa (británica) de los textos de modelo.json que enseña la página. Se busca por el texto castellano exacto:
 // si el modelo cambia una regla, el generador avisa de que falta su traducción y la enseña en castellano hasta que se añada aquí.
 export const EN = {
+  'existe changes/{name}/': '`changes/{name}/` exists', 'existe changes/archive/{name}/': '`changes/archive/{name}/` exists',
   "salvo si estuvo ratified":
     "unless it was ever ratified",
   "La persona ratifica el propósito a la vez que la primera propuesta de cambio, con la misma firma (como las intenciones que cita esa propuesta).":
@@ -13,8 +14,8 @@ export const EN = {
     "ratified → proposed. Something ratified is modified through a change that raises version and is ratified again.",
   "El agente no escribe ratified ni deprecated por su cuenta.":
     "The agent never writes ratified or deprecated on its own.",
-  "si no hay ticket (D-28)":
-    "if there is no ticket (D-28)",
+  "si no hay ticket":
+    "if there is no ticket",
   "El título es un resumen corto que escribe el agente; es contenido. La petición va en su apartado como párrafos sin comillas ni cita, exactamente con las palabras de la persona.":
     "The title is a short summary written by the agent; it is content. The request goes in its section as paragraphs, without quotation marks or block quotes, in exactly the person's words.",
   "Las palabras de la persona tal como llegaron, sin resumir ni corregir.":
@@ -193,8 +194,8 @@ export const EN = {
     "Equal to the expected result of its case.",
   "Una prueba está protegida si está en la carpeta de protegidas y en el inventario.":
     "A test is protected if it is in the protected folder and in the inventory.",
-  "Las claves de este fichero van en el idioma del proyecto porque así se publicaron (D-03); es la única excepción a las claves invariantes.":
-    "The keys in this file are in the project's language because that is how they were published (D-03); it is the only exception to the invariant keys.",
+  "Las claves de este fichero van en el idioma del proyecto porque así se publicaron; es la única excepción a las claves invariantes.":
+    "The keys in this file are in the project's language because that is how they were published; it is the only exception to the invariant keys.",
   "Una sola entrada por caso.":
     "A single entry per case.",
   "Cada fichero de la carpeta de protegidas con una extensión de entidades.prueba, salvo su nota, aparece en al menos una entrada, y cada entrada nombra un fichero que existe. Dos entradas pueden compartir fichero si la prueba nombra los dos casos. Un caso no puede tener dos entradas. Si se incumple, es dientes/sin-inventario.":
@@ -347,8 +348,8 @@ export const EN = {
     "decision (the part of the file name after the number)",
   "Solo letras ASCII: una capacidad se llama conversion, no conversión.":
     "ASCII letters only: a capability is called conversion, not conversión.",
-  "Único en todo el glosario, también frente a los sinónimos de cualquier término (comparados sin mayúsculas, sin tildes y sin espacios a los lados). uses_terms lleva siempre el identificador sin cualificar. Se fija al proponerlo y no cambia (D-26).":
-    "Unique across the whole glossary, also against the synonyms of any term (compared ignoring case, accents and spaces at either end). uses_terms always holds the unqualified identifier. It is fixed when proposed and does not change (D-26).",
+  "Único en todo el glosario, también frente a los sinónimos de cualquier término (comparados sin mayúsculas, sin tildes y sin espacios a los lados). uses_terms lleva siempre el identificador sin cualificar. Se fija al proponerlo y no cambia.":
+    "Unique across the whole glossary, also against the synonyms of any term (compared ignoring case, accents and spaces at either end). uses_terms always holds the unqualified identifier. It is fixed when proposed and does not change.",
   "De una cita de fuera solo se comprueba la forma.":
     "Of a citation from outside, only the form is checked.",
   "conocimiento-agentico.json, clave ultimos":
@@ -387,8 +388,8 @@ export const EN = {
     "Each record carries the ratified_commit of the content that was approved; they may coincide across records, and nothing requires them to.",
   "Son contenido, y ni el comprobador ni la prueba de convergencia los comparan: el texto de títulos, párrafos y celdas no fijados literalmente; los identificadores de términos y los nombres de capacidades y cambios (dentro de su patrón); las huellas; las personas; los responsables de CODEOWNERS; las versiones de environment y la orden de test_command.":
     "These are content, and neither the checker nor the convergence test compares them: the text of titles, paragraphs and cells not fixed literally; term identifiers and the names of capabilities and changes (within their pattern); fingerprints; people; the owners in CODEOWNERS; the versions in environment and the command in test_command.",
-  "El catálogo no reparte el programa (D-40). Reparte su comportamiento y los casos de conformidad; el agente lo escribe en el proyecto y lo hace pasar por ellos. Nuestro lector de referencia, que usan el visor y el auditor, cumple los mismos casos y no se copia a ningún proyecto. Cómo se informa cada hallazgo (ruta, línea, identificador, precedencia) está en comprobador.md, no aquí.":
-    "The catalogue does not hand out the program (D-40). It hands out its behaviour and the conformance cases; the agent writes it in the project and runs it against them. Our reference reader, used by the viewer and the auditor, passes the same cases and is not copied into any project. How each finding is reported (path, line, identifier, precedence) is in checker.md, not here.",
+  "El catálogo no reparte el programa. Reparte su comportamiento y los casos de conformidad; el agente lo escribe en el proyecto y lo hace pasar por ellos. Nuestro lector de referencia, que usan el visor y el auditor, cumple los mismos casos y no se copia a ningún proyecto. Cómo se informa cada hallazgo (ruta, línea, identificador, precedencia) está en comprobador.md, no aquí.":
+    "The catalogue does not hand out the program. It hands out its behaviour and the conformance cases; the agent writes it in the project and runs it against them. Our reference reader, used by the viewer and the auditor, passes the same cases and is not copied into any project. How each finding is reported (path, line, identifier, precedence) is in checker.md, not here.",
   "`conocimiento-agentico.json` no declara `modelo`, o no es exactamente la versión del `modelo.json` del proyecto":
     "`conocimiento-agentico.json` does not declare `modelo`, or it is not exactly the version of the project's `model.json`",
   "`conocimiento-agentico.json` no declara `idioma` o no es `es` ni `en`; es entonces el único hallazgo":
@@ -521,8 +522,8 @@ export const EN = {
     "Each case starts from base-es or base-en, applies its changes and states what check-model must write: the findings in order, each as “level id path:line code” (without the message), and the exit code. The bases are prepared like this: before applying the changes of each case, the ontology example is removed from the copy (docs/reviews, contracts/pieces, docs/correspondences.md, the observed.md of basic-conversion, REV and OBS in ultimos, the two rows and three columns of glossary 3 and the contents of project.json, which is left as {}), except in cases with conEjemplos: true, which start from the complete base. It is described in comprobador.md, section La 2.9.1.",
   "Solo en modo tolerante. Cada clave leída por alias da el aviso alias/clave; una clave con valor null se ignora con el mismo aviso. En modo tolerante también se lee una cabecera escrita como objeto JSON entre las dos líneas --- (aviso alias/cabecera-json).":
     "Only in tolerant mode. Each key read through an alias gives the warning alias/clave; a key whose value is null is ignored with the same warning. In tolerant mode a header written as a JSON object between the two --- lines is also read (warning alias/cabecera-json).",
-  "La única forma de dejar un requisito ratificado sin prueba. La pone la persona y fija su vencimiento (until) y su alcance (version) al ratificarla (D-29). Con las cinco subclaves, en este orden y con valor, dispensa mientras la fecha de referencia (--fecha) esté entre at y until, ambos incluidos, y version sea la del requisito; fuera de eso da requisito/exencion-vencida o requisito/exencion-ajena y no dispensa. Sin --fecha dispensa con el aviso requisito/exencion-sin-comprobar. La forma anterior a la 2.8.0 (solo by, at y reason) da requisito/exencion-antigua y no dispensa: hay que ratificarla de nuevo. Comprobar la lista en cada ejecución (P-142): requisito/exento sale siempre que alguna subclave tiene valor.":
-    "The only way to leave a ratified requirement without a test. The person sets it and fixes its expiry (until) and its scope (version) when ratifying it (D-29). With the five subkeys, in this order and filled in, it exempts while the reference date (--fecha) is between at and until, both included, and version is the requirement's; otherwise it gives requisito/exencion-vencida or requisito/exencion-ajena and does not exempt. Without --fecha it exempts with the warning requisito/exencion-sin-comprobar. The form from before 2.8.0 (only by, at and reason) gives requisito/exencion-antigua and does not exempt: it must be ratified again. Check the list on every run (P-142): requisito/exento appears whenever any subkey has a value.",
+  "La única forma de dejar un requisito ratificado sin prueba. La pone la persona y fija su vencimiento (until) y su alcance (version) al ratificarla. Con las cinco subclaves, en este orden y con valor, dispensa mientras la fecha de referencia (--fecha) esté entre at y until, ambos incluidos, y version sea la del requisito; fuera de eso da requisito/exencion-vencida o requisito/exencion-ajena y no dispensa. Sin --fecha dispensa con el aviso requisito/exencion-sin-comprobar. La forma anterior a la 2.8.0 (solo by, at y reason) da requisito/exencion-antigua y no dispensa: hay que ratificarla de nuevo. Comprobar la lista en cada ejecución (P-142): requisito/exento sale siempre que alguna subclave tiene valor.":
+    "The only way to leave a ratified requirement without a test. The person sets it and fixes its expiry (until) and its scope (version) when ratifying it. With the five subkeys, in this order and filled in, it exempts while the reference date (--fecha) is between at and until, both included, and version is the requirement's; otherwise it gives requisito/exencion-vencida or requisito/exencion-ajena and does not exempt. Without --fecha it exempts with the warning requisito/exencion-sin-comprobar. The form from before 2.8.0 (only by, at and reason) gives requisito/exencion-antigua and does not exempt: it must be ratified again. Check the list on every run (P-142): requisito/exento appears whenever any subkey has a value.",
   "Último día en que vale la exención, incluido. No es anterior a at.":
     "Last day on which the exemption is valid, inclusive. It is not earlier than at.",
   "La version del requisito a la que se aplica. Si el requisito cambia de versión, la exención hay que ratificarla de nuevo.":
@@ -603,8 +604,8 @@ export const EN = {
     "json/forma with the full schema only applies to conocimiento-agentico.json and to case files in JSON, whose schema is in this model. For contracts/structure.json and the hook configuration, the checker only makes sure they exist and are valid JSON; their schema is that of their piece (P-141, the hooks). From 2.8.0 it also applies to changes/<change>/execution.json (ejecucion.json in Spanish), with the shape given in entidades.ejecucion.",
   "2: tabla de 8 columnas; 3: tabla de 11 (con Más amplio, Cálculo y Unidad). Mezclar versión y columnas es tabla/columnas.":
     "2: table of 8 columns; 3: table of 11 (with Broader, Calculation and Unit). Mixing the version and the columns is tabla/columnas.",
-  "Opcional (D-43). Vocabularios externos citados desde el glosario, ordenados por contexto en bytes UTF-8, sin repetidos. Solo se comprueba la forma.":
-    "Optional (D-43). External vocabularies cited from the glossary, ordered by context in UTF-8 bytes, without repeats. Only the form is checked.",
+  "Opcional. Vocabularios externos citados desde el glosario, ordenados por contexto en bytes UTF-8, sin repetidos. Solo se comprueba la forma.":
+    "Optional. External vocabularies cited from the glossary, ordered by context in UTF-8 bytes, without repeats. Only the form is checked.",
   "REV-NNNN, igual al nombre del fichero (id/fichero).":
     "REV-NNNN, equal to the file name (id/fichero).",
   "La pieza revisada. No se exige que esté en piezas.":
@@ -627,8 +628,8 @@ export const EN = {
     "REV-NNNN-HNN, or - (always - in docs/correspondences.md).",
   "Identificador global de término, sin prefijo de contexto.":
     "Global term identifier, without a context prefix.",
-  "Desde la 2.9.1 va siempre vacía: el margen lo declara el término en su Unidad (D-46) y cualquier contenido es tabla/celda. En un proyecto 2.9.0 es un número mayor o igual que 0 (vacío es 0) que se aplica a las tres comparaciones de la fila.":
-    "Always empty since 2.9.1: the term declares the margin in its Unit (D-46) and any content is tabla/celda. In a 2.9.0 project it is a number greater than or equal to 0 (empty means 0) that applies to the three comparisons of the row.",
+  "Desde la 2.9.1 va siempre vacía: el margen lo declara el término en su Unidad y cualquier contenido es tabla/celda. En un proyecto 2.9.0 es un número mayor o igual que 0 (vacío es 0) que se aplica a las tres comparaciones de la fila.":
+    "Always empty since 2.9.1: the term declares the margin in its Unit and any content is tabla/celda. In a 2.9.0 project it is a number greater than or equal to 0 (empty means 0) that applies to the three comparisons of the row.",
   "Obligatorio si Valor A y Valor B están vacíos (evidencia cualitativa).":
     "Mandatory if Value A and Value B are empty (qualitative evidence).",
   "Termina en ?.":
@@ -653,8 +654,8 @@ export const EN = {
     "With prueba, the location of the test; with ejecucion, that of what was exercised. A file that exists proves nothing.",
   "No es un sexto fichero de la carpeta del cambio (cambio.ficheros no cambia): un fichero con ese nombre en la carpeta de un cambio, abierto o archivado, se lee como entidad. Una observación nunca se ratifica tal cual.":
     "It is not a sixth file of the change folder (cambio.ficheros does not change): a file with that name in the folder of a change, open or archived, is read as an entity. An observation is never ratified as it stands.",
-  "Documento sin cabecera de ficha con la misma tabla de parejas (columna Hallazgo siempre -, identificadores Pnn locales). Una pareja es una propuesta: no lleva Estado ni se ratifica; aceptarla es del titular del vocabulario (D-43).":
-    "A document without a card header with the same pairs table (Finding column always -, local Pnn identifiers). A pair is a proposal: it carries no Status and is not ratified; accepting it is up to the owner of the vocabulary (D-43).",
+  "Documento sin cabecera de ficha con la misma tabla de parejas (columna Hallazgo siempre -, identificadores Pnn locales). Una pareja es una propuesta: no lleva Estado ni se ratifica; aceptarla es del titular del vocabulario.":
+    "A document without a card header with the same pairs table (Finding column always -, local Pnn identifiers). A pair is a proposal: it carries no Status and is not ratified; accepting it is up to the owner of the vocabulary.",
   "git/grupo: las rutas de cada grupo son las que da git status --porcelain=v2 --untracked-files=all. El fichero de la respuesta se guarda fuera del árbol del proyecto para no alterar git status. Desde la 2.9.1, con un contrato de conversación cuya salida.entidad es resumenDeCambios (solo admite el canal conversacion; con otro canal es json/forma), los tres encabezados son obligatorios aunque Git esté limpio: cada uno que falte es git/grupo en la línea 0 de la respuesta (varios ausentes salen como una sola línea, porque tienen las mismas coordenadas). --pieza ID elige el contrato cuando hay más de uno de conversación y es obligatorio si hay ambigüedad; también puede elegir un contrato de canal ambos. Desde la 2.9.2, sin --pieza no se selecciona ningún contrato (aunque haya uno solo): no se exige resumen ni se comprueban los recuentos de ambos.":
     "git/grupo: the paths of each group are those given by git status --porcelain=v2 --untracked-files=all. The response file is kept outside the project tree so as not to alter git status. Since 2.9.1, with a conversation contract whose salida.entidad is resumenDeCambios (it only admits the conversacion channel; with another channel it is json/forma), the three group headings are mandatory even when Git is clean: each missing one is git/grupo on line 0 of the response (several missing ones come out as a single line, because they share coordinates). --pieza ID chooses the contract when there is more than one conversation contract, and it is mandatory if there is any ambiguity; it can also choose a contract with channel ambos. Since 2.9.2, without --pieza no contract is selected (even if there is only one): no summary is required and the counts of ambos are not checked.",
   "Lo que un agente dice en la conversación sobre la copia de trabajo. No se guarda; el comprobador la recibe con --respuesta FICHERO (o - por la entrada estándar). Su regla git/grupo se evalúa en --vinculos.":
@@ -683,10 +684,138 @@ export const EN = {
     "review",
   "docs/correspondencias.md":
     "docs/correspondences.md",
-  "Único en todo el glosario, también frente a los sinónimos de cualquier término (comparados sin mayúsculas, sin tildes y sin espacios a los lados). uses_terms lleva siempre el identificador sin cualificar. Se fija al proponerlo y no cambia (D-26). En el glosario, el término citado de un vocabulario externo se escribe contexto:nombreFijo (D-43); su nombreFijo es único en todo el glosario (glosario/repetido) y se usa sin cualificar en uses_terms.":
-    "Unique across the whole glossary, also against the synonyms of any term (compared without capitals, accents or surrounding spaces). uses_terms always carries the unqualified identifier. It is fixed when the term is proposed and does not change (D-26). In the glossary, a term cited from an external vocabulary is written context:fixedName (D-43); its fixed name is unique across the whole glossary (glosario/repetido) and is used unqualified in uses_terms.",
+  "Único en todo el glosario, también frente a los sinónimos de cualquier término (comparados sin mayúsculas, sin tildes y sin espacios a los lados). uses_terms lleva siempre el identificador sin cualificar. Se fija al proponerlo y no cambia. En el glosario, el término citado de un vocabulario externo se escribe contexto:nombreFijo; su nombreFijo es único en todo el glosario (glosario/repetido) y se usa sin cualificar en uses_terms.":
+    "Unique across the whole glossary, also against the synonyms of any term (compared without capitals, accents or surrounding spaces). uses_terms always carries the unqualified identifier. It is fixed when the term is proposed and does not change. In the glossary, a term cited from an external vocabulary is written context:fixedName; its fixed name is unique across the whole glossary (glosario/repetido) and is used unqualified in uses_terms.",
   "De una cita de fuera solo se comprueba la forma. En la celda Identificador del glosario solo caben citas de términos (contexto:nombreFijo); contexto:ADR-009 allí es id/formato. Su contexto tiene que estar declarado en vocabularios (vocabulario/sin-declarar).":
     "Only the form of an outside citation is checked. Only citations of terms (context:fixedName) fit in the glossary Identifier cell; context:ADR-009 there is id/formato. Its context must be declared in vocabularios (vocabulario/sin-declarar).",
   "ultimos lleva siempre las seis claves FR, NFR, SEC, INT, ADR y C, en ese orden, con 0 si no se ha usado; C es un mapa con una clave por requisito que tenga casos, en orden alfabético. Se escribe con la sangría de dos espacios del JSON, no en una línea. Pueden seguir a C, opcionales y en este orden, REV y OBS (2.9.0): si faltan, su cuenta es 0 y cualquier REV-NNNN u OBS-NNN que exista da id/cuenta.":
     "ultimos always carries the six keys FR, NFR, SEC, INT, ADR and C, in that order, with 0 if not used; C is a map with one key per requirement that has cases, in alphabetical order. It is written with the JSON two-space indentation, not on one line. REV and OBS (2.9.0) may follow C, optional and in that order: if absent, their count is 0 and any REV-NNNN or OBS-NNN that exists gives id/cuenta.",
+  "en un proyecto aislado se entiende project":
+    "in an isolated project, the scope is understood to be project",
+  "El ámbito de la decisión. Un proyecto aislado escribe project o lo deja vacío.":
+    "The scope of the decision. An isolated project writes project or leaves it empty.",
+  "si scope es project o está vacío":
+    "if scope is project or empty",
+  "El identificador del ámbito (el perfil tecnológico, por ejemplo frontend).":
+    "The scope identifier (the technology profile, for example frontend).",
+  "Condiciones sobre hechos declarados del proyecto (lenguaje, tipo de componente, datos personales). [] si siempre aplica. En la 2.10.0 el comprobador no las evalúa.":
+    "Conditions on declared facts of the project (language, component type, personal data). [] if it always applies. In 2.10.0 the checker does not evaluate them.",
+  "Quién puede ratificar excepciones a esta decisión. [] si no admite excepciones. En la 2.10.0 el comprobador no la cruza con las excepciones.":
+    "Who may ratify exceptions to this decision. [] if it admits no exceptions. In 2.10.0 the checker does not cross it with the exceptions.",
+  "en un proyecto aislado":
+    "in an isolated project",
+  "Si el ámbito inferior debe cumplirla o solo se le recomienda.":
+    "Whether the lower scope must comply with it or is only recommended to.",
+  "Decisiones a las que esta concreta. Fuera del proyecto se cita por ámbito e identificador (corporate:ADR-0003, profile/frontend:ADR-0012).":
+    "Decisions that this one makes more specific. Outside the project it is cited by scope and identifier (corporate:ADR-0003, profile/frontend:ADR-0012).",
+  "Decisiones que esta presupone.":
+    "Decisions that this one presupposes.",
+  "Decisiones obligatorias de las que esta se aparta; en una versión posterior exigirá una excepción vigente (jerarquía reservada).":
+    "Mandatory decisions that this one departs from; a later version will require a valid exception (hierarchy reserved).",
+  "EXC-NNNN, igual al nombre del fichero (id/fichero).":
+    "EXC-NNNN, equal to the file name (id/fichero).",
+  "La decisión afectada, con su ámbito si no es del proyecto.":
+    "The decision concerned, with its scope if it is not the project's.",
+  "Dónde se aplica la excepción.":
+    "Where the exception applies.",
+  "si scope es project":
+    "if scope is project",
+  "El identificador del ámbito donde se aplica.":
+    "The identifier of the scope where it applies.",
+  "Fecha de vencimiento.":
+    "Expiry date.",
+  "Una excepción permite que un ámbito inferior se aparte de una decisión obligatoria de un ámbito superior. Es la única subcarpeta que admite adr/. Pasada la fecha expires_at cuenta como vencida aunque nadie cambie su estado. En la 2.10.0 solo se valida su forma: el cruce con la jerarquía de decisiones (decision/jerarquia, excepcion/autoridad) está reservado.":
+    "An exception lets a lower scope depart from a mandatory decision of a higher scope. It is the only subfolder that adr/ admits. Once the expires_at date has passed it counts as expired even if nobody changes its status. In 2.10.0 only its form is validated: the cross with the decision hierarchy (decision/jerarquia, excepcion/autoridad) is reserved.",
+  "Las revisiones (REV-NNNN) de las que nace el cambio. [] si no nace de ninguna. Cada una debe existir (enlace/roto).":
+    "The reviews (REV-NNNN) the change comes from. [] if it comes from none. Each must exist (enlace/roto).",
+  "El identificador del pull request; igual al nombre del fichero (id/fichero).":
+    "The pull request identifier; equal to the file name (id/fichero).",
+  "El commit de la rama de origen.":
+    "The commit of the source branch.",
+  "El commit de la rama de destino.":
+    "The commit of the destination branch.",
+  "El commit sobre el que se ejecutaron los controles y que aprueban los dueños.":
+    "The commit on which the checks were run and which the owners approve.",
+  "Los nombres de los cambios incluidos; cada uno debe existir (enlace/roto).":
+    "The names of the included changes; each must exist (enlace/roto).",
+  "Los ficheros afectados con su dueño.":
+    "The affected files with their owner.",
+  "La lista de controles del proyecto con su orden. resultado es pass, fail u omitido; motivo es texto (vacío si no hay).":
+    "The project's list of checks, in order. resultado is pass, fail or omitido; motivo is text (empty if there is none).",
+  "Una por dueño de ficheros afectados.":
+    "One per owner of affected files.",
+  "Lo que viaja junto hacia la rama principal (en Git, un pull request). Es opcional. La escribe el programa de integración, no el agente; cada cambio incluido la nombra en su cierre.md. Las claves van en castellano en las dos lenguas, como en ejecucion.json. Las reglas de permisos y los hooks del proyecto (.claude/, .codex/) son controles anteriores a la entrega y no se repiten aquí. El dueño de cada fichero lo escribe en la entrega el programa de integración a partir de su fuente de propietarios (CODEOWNERS).":
+    "What travels together to the main branch (in Git, a pull request). It is optional. The integration program writes it, not the agent; each included change names it in its cierre.md. The keys are in Spanish in both languages, as in ejecucion.json. The permission rules and the project hooks (.claude/, .codex/) are checks that come before the delivery and are not repeated here. The owner of each file is written into the delivery by the integration program from its source of owners (CODEOWNERS).",
+  "Cada control obligatorio debe estar en pass, o en omitido con motivo; un fail o un omitido sin motivo es entrega/control. Los cinco controles por defecto de la verja deben aparecer.":
+    "Each mandatory check must be pass, or omitido with a reason; a fail or an omitido without a reason is entrega/control. The five default checks of the gate must appear.",
+  "Cada dueño de los ficheros afectados necesita una aprobación de una persona sobre el commit comprobado; si falta o es de otro commit, es entrega/aprobacion.":
+    "Each owner of the affected files needs an approval from a person on the checked commit; if it is missing or belongs to another commit, it is entrega/aprobacion.",
+  "si se usa pieces":
+    "if pieces is used",
+  "Para revisar varios elementos a la vez. Una revisión usa piece y piece_version, o pieces, nunca los dos (revision/pieza). [] si usa piece.":
+    "To review several elements at once. A review uses piece and piece_version, or pieces, never both (revision/pieza). [] if it uses piece.",
+  "Carpeta abierta: solo se vigila que los ficheros llamados REV-*.md tengan el nombre REV-NNNN.md (id/formato). Una revisión se resuelve contra su base_commit, nunca contra el árbol actual. Desde la 2.10.0 los hallazgos admiten en su contrato una columna opcional Evidencia con el EXP o la ruta que los respalda (aún no la comprueba el lector).":
+    "Open folder: the only check is that files called REV-*.md are named REV-NNNN.md (id/formato). A review is resolved against its base_commit, never against the current tree. From 2.10.0 the findings admit in their contract an optional Evidencia column with the EXP or the path that backs them (the reader does not check it yet).",
+  "EXP-NNNN, igual al nombre de la carpeta (id/fichero).":
+    "EXP-NNNN, equal to the folder name (id/fichero).",
+  "Quién lo ejecutó; puede ser un agente.":
+    "Who ran it; it may be an agent.",
+  "si nadie lo ha revisado":
+    "if nobody has reviewed it",
+  "Quién revisó el experimento y qué parte; puede ser un agente.":
+    "Who reviewed the experiment and which part; it may be an agent.",
+  "La revisión (REV-NNNN), la decisión (ADR-NNN) o el cambio al que sirve.":
+    "The review (REV-NNNN), the decision (ADR-NNN) or the change it serves.",
+  "El commit sobre el que se hizo.":
+    "The commit on which it was made.",
+  "si status no es done":
+    "if status is not done",
+  "La carpeta del material, relativa a la raíz del proyecto.":
+    "The material folder, relative to the project root.",
+  "SHA-256 de las líneas «<sha256>  <ruta relativa>» de todos los ficheros del material, ordenadas por ruta en orden de bytes y terminadas en salto de línea.":
+    "SHA-256 of the lines «<sha256>  <relative path>» of all the files of the material, sorted by path in byte order and ending in a line break.",
+  "Obligatorio con contenido si status es done (experimento/incompleto).":
+    "Mandatory with content if status is done (experimento/incompleto).",
+  "Carpeta abierta: la de cada experimento guarda su ficha y su material. Solo se vigila que las carpetas llamadas EXP-* tengan el nombre EXP-NNNN y su ficha. Un experimento no decide nada: lo cita quien decide.":
+    "Open folder: each experiment's folder holds its sheet and its material. The only check is that folders called EXP-* are named EXP-NNNN and have their sheet. An experiment decides nothing: whoever decides cites it.",
+  "Con status done son obligatorios el contenido de Resultados y de Límites, material y material_sha256 (experimento/incompleto).":
+    "With status done, the content of Resultados and Límites, material and material_sha256 are mandatory (experimento/incompleto).",
+  "Con status done y el material en el árbol, la huella recalculada debe coincidir con material_sha256; si no, o si el material no está, es el aviso experimento/huella.":
+    "With status done and the material in the tree, the recalculated fingerprint must match material_sha256; otherwise, or if the material is missing, it is the warning experimento/huella.",
+  "Reservado en la 2.10.0: reviewed_by obligatorio cuando una decisión o un cambio ratificado cita el experimento (todavía no hay campo de cita).":
+    "Reserved in 2.10.0: reviewed_by mandatory when a decision or a ratified change cites the experiment (there is no citation field yet).",
+  "un experimento `done` no tiene contenido en Resultados o en Límites, o le faltan `material` o `material_sha256` (2.10.0)":
+    "a `done` experiment has no content in Resultados or Límites, or lacks `material` or `material_sha256` (2.10.0)",
+  "la huella recalculada del material no es `material_sha256`, o el material no está en el árbol (2.10.0)":
+    "the recalculated fingerprint of the material is not `material_sha256`, or the material is not in the tree (2.10.0)",
+  "un control obligatorio de una entrega está en `fail`, o `omitido` sin motivo, o faltan controles de la verja (2.10.0)":
+    "a mandatory check of a delivery is `fail`, or `omitido` without a reason, or checks of the gate are missing (2.10.0)",
+  "un dueño de ficheros afectados no tiene aprobación, la aprobación es de otro commit que el comprobado, o no es de una persona (2.10.0)":
+    "an owner of affected files has no approval, the approval is for a different commit than the checked one, or is not from a person (2.10.0)",
+  "una revisión usa a la vez `piece` y `pieces`, ninguno, o `piece` sin `piece_version` o al revés (2.10.0)":
+    "a review uses `piece` and `pieces` together, neither, or `piece` without `piece_version` or the reverse (2.10.0)",
+  "el JSON de casos generado del Markdown no coincide con él: ruta, huella, versión, estado o casos (2.10.0)":
+    "the case JSON generated from the Markdown does not match it: path, fingerprint, version, status or cases (2.10.0)",
+  // lo que en el 3.0 cambia respecto de los textos anteriores
+  "El 3.0 todavía no fija los ficheros propios de cada herramienta.": "Version 3.0 does not yet fix the files specific to each tool.",
+  "specs/, cases/ y tests/protected/: solo su nota": "specs/, cases/ and tests/protected/: only their note",
+  "changes/: solo su nota y archive/ con su nota": "changes/: only its note, plus archive/ with its own note",
+  "Un nombre de la versión anterior, como los que traduce el migrador.": "A name from the previous version, such as the ones the migrator translates.",
+  "Una carpeta de cambio con un punto o un espacio en el nombre.": "A change folder with a dot or a space in its name.",
+  "De los documentos que solo explican, como README.md o las notas de cada carpeta, el modelo fija dónde van y no lo que cuentan.": "For documents that only explain, such as README.md or the folder notes, the model fixes where they go, not what they say.",
+  "En una carpeta cerrada solo caben los ficheros del modelo y su nota. El resto de carpetas son abiertas: la de cada cambio, docs/, tests/ fuera de la de protegidas, contracts/ y lo que el modelo no nombra.": "A closed folder holds only the model’s files and its note. All other folders are open: the one for each change, docs/, tests/ outside the protected folder, contracts/ and anything the model does not name.",
+  "agent-knowledge.json, clave `language`": "agent-knowledge.json, key `language`",
+  "Los nombres de fichero, de clave y de columna van siempre en inglés. El idioma del proyecto decide lo que se escribe dentro: la prosa y los títulos de los apartados.": "File, key and column names are always in English. The project language decides what is written inside them: the prose and the section headings.",
+  "model.json es el mismo fichero en los dos idiomas. Las plantillas se copian en el idioma del proyecto.": "model.json is the same file in both languages. Templates are copied in the project language.",
+  "": "",
+  "agent-knowledge.json, clave `sequences`": "agent-knowledge.json, key `sequences`",
+  "`sequences` guarda el número más alto que se ha dado en cada secuencia: FR, NFR, SEC, INT, ADR y C, y además REV y OBS cuando se usan. C lleva una entrada por requisito con casos.": "`sequences` keeps the highest number handed out in each sequence: FR, NFR, SEC, INT, ADR and C, plus REV and OBS when they are used. C has one entry per requirement that has cases.",
+  "Quien crea una pieza con número sube su cuenta en el mismo commit. Ningún identificador puede pasar de su cuenta.": "Whoever creates a numbered piece raises its count in the same commit. No identifier may go beyond its count.",
+  "El número nuevo es la cuenta más uno, de modo que un número no se reutiliza aunque su ficha o su fila desaparezcan.": "The new number is the count plus one, so a number is never reused, even if its record or its row disappears.",
+  "Si al unir dos ramas se repite un número, se renumera lo que siga proposed y no esté en la rama principal, y la cuenta queda en el mayor.": "If merging two branches repeats a number, the one that is still proposed and not on the main branch is renumbered, and the count keeps the higher value.",
+  "De las plantillas y de la copia del modelo se comprueba qué ficheros hay, no su contenido.": "For the templates and the copy of the model, only which files are there is checked, not their content.",
+  "`ratified-by` es la persona, `ratified-at` la fecha, `ratified-commit` el commit en el que estaba lo que aprobó y `ratified-content` la huella de esos bytes. La persona escribe la firma; check-names comprueba que la huella coincide con el fichero y que el commit existe en Git. La huella no cuenta los propios campos de la firma ni el paso de proposed a ratified: cualquier otra diferencia, incluida una errata, es una versión nueva, que se propone como delta en un cambio. Las decisiones no tienen versión: una decisión ratificada no se modifica, se sustituye por otra.": "`ratified-by` is the person, `ratified-at` the date, `ratified-commit` the commit holding what they approved and `ratified-content` the fingerprint of those bytes. The person writes the signature; check-names verifies that the fingerprint matches the file and that the commit exists in Git. The fingerprint leaves out the signature fields themselves and the step from proposed to ratified: any other difference, a typo included, is a new version, proposed as a delta within a change. Decisions have no version: a ratified decision is not edited, it is replaced by another one.",
+  "El comprobador 3.0, check-names, viene con los materiales: es un programa que se ejecuta con Node sobre la carpeta del proyecto. Los casos de conformidad de esta versión todavía no están publicados.": "The 3.0 checker, check-names, ships with the materials: it is a program you run with Node on the project folder. Conformance cases for this version are not published yet.",
+ 'La orden de comprobación es check-names: se ejecuta con Node indicando la carpeta del proyecto, y admite el idioma de los mensajes con `--lang es` o `--lang en`.': 'The check command is check-names: you run it with Node, giving it the project folder, and choose the message language with `--lang es` or `--lang en`.',
+  'Sale con 0 si no hay errores y con 1 si hay alguno; los avisos no cambian la salida.': 'It exits with 0 when there are no errors and with 1 when there is any; warnings do not change the exit code.',
 };

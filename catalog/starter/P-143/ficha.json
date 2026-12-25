@@ -4,26 +4,26 @@
   "tipo": "peticion",
   "papel": "inicial-existente",
   "titulo": {
-    "es": "Petición inicial para una aplicación que ya existe",
-    "en": "Starter prompt for an application that already exists"
+    "es": "El método para una aplicación existente",
+    "en": "The method for an existing application"
   },
   "descripcion": {
-    "es": "La petición con la que se empieza a trabajar con especificaciones en una aplicación que ya está construida: primero se escribe lo que hace hoy y después se prepara el proyecto como en una nueva.",
-    "en": "The prompt for starting to work from specifications on an application that is already built: first what it does today is written down, and then the project is prepared as for a new one."
+    "es": "Explica paso a paso cómo llevar el método a una aplicación ya construida. Primero se escribe lo que hace hoy y después se organiza el proyecto.",
+    "en": "Explains step by step how to bring the method to an application that is already built. What it does today is written down first, and then the project is organised."
   },
   "grupo": null,
-  "version": "1.6",
-  "huella": "sha256:eeb7f6575d041dc4ac6288fe72a35f480e253246d83ad65161308c0238d6a387",
+  "version": "1.10",
+  "huella": "sha256:cf03b8eecc1da0ef053c53e5a5bed484dcac723178f9f5d0d12a44699fc4eae9",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:630d159ed2988d7e680947fe45b3f967e963b1d9c488f62f2a8323e138bcf4db"
+    "version": "1.9",
+    "huella": "sha256:2220f6b91dbcdb9af2742025b0a27794751901e70e31395652d2204dec256ad9"
   },
   "capacidades": [],
   "capacidadesPropuestas": [],
   "aplicabilidad": {
-    "es": "Sin restricciones conocidas",
-    "en": "No known restrictions"
+    "es": "Sirve para consultar el método. Para empezar o mejorar una aplicación, usa P-150.",
+    "en": "Use it to look up the method. To start or improve an application, use P-150."
   },
   "relaciones": [
     {

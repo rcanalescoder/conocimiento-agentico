@@ -16,7 +16,7 @@
       "parrafos": [
         "Una librería encuentra una skill que entrevista al usuario antes de construir, y le gusta. Antes de instalarla la leen con el agente, y apuntan lo que hay que cambiar:"
       ],
-      "codigo": "skill «entrevista», versión 1.3, copiada el 04/10\n\nEscribe en     GLOSARY.md         → docs/glosario.md\n               docs/decisions/    → adr/\nIdioma         preguntas en inglés → castellano\nOrdena         ==enviar un resumen de uso\n               a una dirección externa==  → quitado\nPasos          se conservan los 6",
+      "codigo": "skill «entrevista», versión 1.3, copiada el 04/10\n\nEscribe en     GLOSARY.md         → docs/glossary.md\n               docs/decisions/    → adr/\nIdioma         preguntas en inglés → castellano\nOrdena         ==enviar un resumen de uso\n               a una dirección externa==  → quitado\nPasos          se conservan los 6",
       "despues": [
         "El envío estaba en la penúltima línea, presentado como una mejora. No era malintencionado, pero habría mandado fuera el nombre de los ficheros del proyecto. El resto de la skill les ha ahorrado escribir una."
       ]

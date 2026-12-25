@@ -11,12 +11,12 @@
   "descripcion": {
     "es": "Preparar la tabla de casos límite de una regla antes de escribir sus pruebas. Usar cuando se pida probar un requisito o cuando cambie un valor que fija el comportamiento, como un máximo o un límite."
   },
-  "version": "1.1",
-  "huella": "sha256:afa39dc85f67c3d9355aa59132da50a294c153c2675bd087d20cd66ef4ec825e",
+  "version": "1.2",
+  "huella": "sha256:ab664e75bb865781533b372a4ea6839ac2e2121322b2974391983fa1ce679b37",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:ba192d1c70837728da7c4c5f8bda6fdc084d16b75db3acea7ddc95ddc5aeeb73"
+    "version": "1.1",
+    "huella": "sha256:afa39dc85f67c3d9355aa59132da50a294c153c2675bd087d20cd66ef4ec825e"
   },
   "capacidades": [
     "CAP-0026"

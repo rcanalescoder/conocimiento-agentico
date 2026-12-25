@@ -3,7 +3,7 @@ name: edge-cases
 description: Prepare the table of edge cases for a rule before writing its tests. Use when you are asked to test a requirement or when a value that sets the behaviour changes, such as a maximum or a limit.
 ---
 
-Version: 1.1
+Version: 1.2
 
 Do not use when: the rule is not yet in specs/ or in a delta (write-requirements comes first), or all that is missing is writing the test for a case that is already ratified (that is write-tests).
 

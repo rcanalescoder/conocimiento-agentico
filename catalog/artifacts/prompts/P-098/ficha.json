@@ -4,16 +4,17 @@
   "tipo": "peticion",
   "papel": null,
   "titulo": {
-    "es": "CLAUDE.md derivado"
+    "es": "Instrucciones derivadas del repositorio",
+    "en": "Instructions derived from the repository"
   },
   "descripcion": null,
   "grupo": "Peticiones para preparar la portabilidad",
-  "version": "2.0",
-  "huella": "sha256:765333b807ead5ad90bc50e295ab8d12b04a5e8cff895c40d7fc5ce29a67ad3f",
+  "version": "2.1",
+  "huella": "sha256:a3f414f2edd2492a36243cdd62c1c89a55a6757bb8c655c73c4ef48f65ee7645",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:43cd84fbb04f43be454181fff5d84ad3d16fbd2c9ac376e73e24f580a7d6dbc5"
+    "version": "2.0",
+    "huella": "sha256:765333b807ead5ad90bc50e295ab8d12b04a5e8cff895c40d7fc5ce29a67ad3f"
   },
   "capacidades": [
     "CAP-0154"

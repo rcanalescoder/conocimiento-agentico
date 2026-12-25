@@ -1,4 +1,4 @@
-// La petición inicial, con las verjas dentro.
+// El método paso a paso para una aplicación nueva (P-142).
 // partes: cada párrafo, con su explicación; en segs, 0 es lo que ya pedía el libro (verde) y 1 lo añadido para poder comprobar (negro).
 // valla: capacidades con una comprobación que se ejecuta ('local': en el proyecto; 'remota': la cierra la persona en su repositorio).
 // partesEn y frasesEn: la misma petición en inglés, con los mismos segmentos.
@@ -24,18 +24,18 @@ window.PETICION_INICIAL = {
   "CAP-0116": "remota"
  },
  "frases": {
-  "CAP-0003": "cada requisito en su propia ficha y cada ficha en la carpeta de su tema, como specs/juego/FR-018.md.",
-  "CAP-0094": "En intentions, el propósito (proposito.md) y cada petición mía tal como llegó",
-  "CAP-0090": "En changes, una carpeta por cada cambio que me propones, con lo que añade, modifica o quita en los requisitos",
+  "CAP-0003": "cada requisito en su propia ficha y cada ficha en la carpeta de su tema, como specs/game/FR-018.md.",
+  "CAP-0094": "En intentions, el propósito (purpose.md) y cada petición mía tal como llegó",
+  "CAP-0090": "En changes/<cambio>/ abre proposal.md, deltas.md (qué requisitos añade, modifica o quita), plan.md y tasks.md",
   "CAP-0029": "Enséñame que fallan porque falta ese comportamiento, y no por un error al prepararlas, y escribe el código después.",
-  "CAP-0076": "Cuando un requisito tenga que cambiar, no toques su prueba: propón en changes el texto nuevo y sus resultados esperados, dime si pide más o menos que el anterior, espera a que lo apruebe, dime cómo te abro el paso para ese cambio y lleva la ficha, los casos, la prueba y el código en el mismo commit.",
+  "CAP-0076": "Cuando un requisito tenga que cambiar, no toques su prueba: propón en deltas.md el texto nuevo y sus resultados esperados, dime si pide más o menos que el anterior, espera a que lo apruebe, dime cómo te abro el paso para ese cambio y lleva la ficha, los casos, la prueba y el código en el mismo commit.",
   "CAP-0077": "un hook que pase las pruebas cada vez que edites.",
-  "CAP-0115": "Quiero una sola orden, comprobar, que sea la misma en mi ordenador y en la integración continua, con las mismas versiones de todo.",
+  "CAP-0115": "Quiero una sola orden, check, que sea la misma en mi ordenador y en la integración continua, con las mismas versiones de todo.",
   "CAP-0112": "si cambia el código de un requisito sin su ficha, o al revés",
   "CAP-0113": "Prepara la integración continua para que la ejecute en cada cambio",
   "CAP-0116": "qué tengo que configurar yo en el repositorio para que no se pueda integrar nada que falle; eso no lo hagas tú.",
   "CAP-0081": "Para cada requisito aprobado que tenga prueba, comprueba una vez que esa prueba lo vigila de verdad",
-  "CAP-0135": "Guarda además en docs/relevo.md qué está aprobado, qué está pendiente de mi decisión y por dónde íbamos, y léelo al empezar cada sesión.",
+  "CAP-0135": "Guarda además en docs/handover.md qué está aprobado, qué está pendiente de mi decisión y por dónde íbamos, y léelo al empezar cada sesión.",
   "CAP-0230": "Prepara el fichero de responsables del repositorio (en GitHub, .github/CODEOWNERS) para que nadie cambie sin la aprobación de una persona"
  },
  "partes": [
@@ -67,7 +67,7 @@ window.PETICION_INICIAL = {
     ],
     [
      1,
-     "Pregúntame por lo que tiene que hacer la aplicación, con ejemplos; las decisiones técnicas propónmelas tú, dime por qué y apúntalas. Antes de escribir código de la aplicación, deja el proyecto preparado como te cuento aquí. Si tienes el catálogo de hardMent, conectado o descargado, pídele la petición inicial: te dice qué pieza corresponde a cada paso. Usa esas piezas antes de escribir las tuyas y copia sus programas sin cambiarles nada: lo que haya que adaptar a este proyecto (carpetas, tipos de fichero, la orden de las pruebas) va en el fichero proyecto.json, que se coloca junto a ellos. Las skills se instalan como skills, en la carpeta donde tu herramienta las carga, no como texto suelto; si tu herramienta no tiene skills, dímelo y deja los procedimientos como ficheros enlazados desde las instrucciones del proyecto. Si alguna no encaja en este proyecto o el catálogo la da como propuesta sin revisar, dímelo antes de usarla. Al terminar, dime cuáles has usado y cuáles has adaptado."
+     "Pregúntame por lo que tiene que hacer la aplicación, con ejemplos; las decisiones técnicas propónmelas tú, dime por qué y apúntalas. Antes de escribir código de la aplicación, deja el proyecto preparado como te cuento aquí. Si tienes el catálogo de hardMent, conectado o descargado, consulta los pasos de P-142 para saber qué pieza corresponde a cada uno. Usa esas piezas antes de escribir las tuyas y copia sus programas sin cambiarles nada: lo que haya que adaptar a este proyecto (carpetas, tipos de fichero, la orden de las pruebas) va en el fichero project.json, que se coloca junto a ellos. Las skills se instalan en .agents/skills/ para Codex y en .claude/skills/ para Claude Code (con ambas herramientas, copias idénticas sin enlaces simbólicos) y, si tu herramienta no admite skills, avísame y enlaza los procedimientos desde las instrucciones del proyecto. Si alguna no encaja en este proyecto o el catálogo la da como propuesta sin revisar, dímelo antes de usarla. Al terminar, dime cuáles has usado y cuáles has adaptado."
     ]
    ],
    "piezas": [
@@ -81,11 +81,31 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      0,
-     "Puedes ir fijando ya un vocabulario: guárdalo en un fichero y usa siempre la misma palabra para la misma cosa. Quiero una estructura de carpetas que tenga en la raíz un documento con lo que hace el proyecto y un cuaderno de bitácora donde vayas apuntando los cambios que te pido, con la fecha, mis palabras y lo que decidimos. Apunta ahí también, como supuesto, lo que decidas tú sin que yo lo haya pedido, para que pueda revisarlo."
+     "Puedes ir fijando ya un vocabulario: guárdalo en un fichero y usa siempre la misma palabra para la misma cosa. Quiero una estructura de carpetas que tenga en la raíz un documento"
     ],
     [
      1,
-     " Las palabras de la aplicación van en docs/glosario.md; cada término lleva también, en una columna «No usar», las palabras que no hay que emplear para él (sinónimos que confunden o nombres antiguos). Escribe cada término con la ficha de la plantilla glosario.md del catálogo, tal como viene: rellena solo su contenido. Las de nuestra forma de trabajar son las que vienen ahora y no cambian de un proyecto a otro: cópialas en docs/metodo.md y úsalas siempre así. El propósito es para qué existe la aplicación. Una intención es una petición mía, con mis palabras. Un cambio es lo que me propones para resolverla. Un requisito es algo concreto que la aplicación tiene que cumplir, escrito en su propia ficha. Un caso es un ejemplo de ese requisito con su resultado esperado. Una prueba es el programa que lo comprueba. Una decisión es una elección técnica con su motivo. Un contrato es lo que acuerdan dos partes del programa para entenderse. La evidencia es lo que salió al ejecutar las pruebas. Cuando apruebo una versión exacta de algo, con mi nombre y la fecha, decimos que está ratificada. La especificación es el conjunto de los requisitos ratificados, con sus casos y sus contratos."
+     " (README.md)"
+    ],
+    [
+     0,
+     " con lo que hace el proyecto y un cuaderno de bitácora"
+    ],
+    [
+     1,
+     " (logbook.md)"
+    ],
+    [
+     0,
+     " donde vayas apuntando los cambios que te pido, con la fecha, mis palabras y lo que decidimos. Apunta ahí también, como supuesto, lo que decidas tú sin que yo lo haya pedido, para que pueda revisarlo"
+    ],
+    [
+     1,
+     ", y en logbook.md encabeza cada entrada con «## AAAA-MM-DD — Título» y escribe debajo tres líneas («Petición», «Decidimos» y «Supuestos»)."
+    ],
+    [
+     1,
+     " Las palabras de la aplicación van en docs/glossary.md, con las ocho columnas básicas de la ficha (Término, Identificador, Significado, Nombre en el código, Sinónimos, No usar, Estado y Responsable) y las demás que traiga la plantilla. Escribe cada término sin alterar la cabecera ni la tabla de glossary.md, pon los nombres antiguos o confusos en «No usar» y guarda la plantilla en blanco en docs/templates/glossary.md. Las de nuestra forma de trabajar son las que vienen ahora y no cambian de un proyecto a otro: cópialas en «Vocabulario del método» de docs/method.md y úsalas siempre así. El propósito es para qué existe la aplicación. Una intención es una petición mía, con mis palabras. Un cambio es lo que me propones para resolverla. Un requisito es algo concreto que la aplicación tiene que cumplir, escrito en su propia ficha. Un caso es un ejemplo de ese requisito con su resultado esperado. Una prueba es el programa que lo comprueba. Una decisión es una elección técnica con su motivo. Un contrato es lo que acuerdan dos partes del programa para entenderse. La evidencia es lo que salió al ejecutar las pruebas. Cuando apruebo una versión exacta de algo, con mi nombre y la fecha, decimos que está ratificada. La especificación es el conjunto de los requisitos ratificados, con sus casos y sus contratos."
     ]
    ],
    "piezas": [
@@ -100,7 +120,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "Crea también estas carpetas, con estos mismos nombres, y pon en cada una una línea que diga qué guarda. En intentions, el propósito (proposito.md) y cada petición mía tal como llegó (INT-0001.md, INT-0002.md y así); en la bitácora basta con enlazarla. En specs, cada requisito en su propia ficha y cada ficha en la carpeta de su tema, como specs/juego/FR-018.md. La ficha sigue la plantilla requisito.md y empieza con una cabecera que puedan leer los programas: su identificador, su versión, su estado (proposed o ratified), quién lo decide, quién lo aprobó y cuándo, de qué petición sale, qué decisión lo condiciona, si hay alguna, los casos y las pruebas que lo comprueban y los ficheros de código que lo cumplen. Debajo, una frase que diga en qué situación pasa qué. En cases, los casos con su resultado esperado, en un fichero que se llame como su requisito. En contracts, los contratos. En adr, las decisiones técnicas con su motivo y las opciones descartadas. Si una decisión prohíbe o exige algo, apunta en ella, en un apartado que se llame «Cómo se comprueba», con qué comprobación se vigila; si no hay ninguna, escríbelo ahí y dímelo al proponérmela. En tests, las pruebas y la lista de las que protegen un requisito ratificado (dientes.yaml, que copias desde su plantilla del catálogo sin cambiarle la forma), con el requisito que vigila cada una y el resultado que espera en cada caso. En changes, una carpeta por cada cambio que me propones, con lo que añade, modifica o quita en los requisitos y, al terminar, con su evidencia; cuando esté integrado, pásala a changes/archivo. En docs, además de los dos vocabularios y de docs/plantillas/ (copia ahí, sin cambiarles la forma, adr.md, casos.md, cierre.md, delta.md y requisito.md del catálogo, y no inventes otras), modelo-dominio.md, con las cosas de las que trata la aplicación y cómo se relacionan. Lo que vale hoy es lo que está ratificado en la rama principal; lo que hay en changes es una propuesta. Escribe cada dato en un solo sitio y enlázalo desde los demás."
+     "Crea también estas carpetas y pon en cada una un README.md con la ruta como título, una línea en blanco y otra que diga qué guarda. En intentions, el propósito (purpose.md) y cada petición mía tal como llegó (INT-0001.md, INT-0002.md y así); en la bitácora basta con enlazarla. En specs, cada requisito en su propia ficha y cada ficha en la carpeta de su tema, como specs/game/FR-018.md. La ficha sigue la plantilla requirement.md y empieza con una cabecera que puedan leer los programas: su identificador, su versión, su estado (status, que puede ser proposed, ratified o deprecated si se retira), quién decide (owner), quién lo ratificó y cuándo (ratified-by y ratified-at) y los enlaces (relations) a la petición, las decisiones que lo condicionan y el código que lo cumple. Debajo, una frase que diga en qué situación pasa qué. En cases/ guarda los casos y resultados esperados por requisito siguiendo la plantilla cases.md (por ejemplo, cases/FR-018.md), usa su tabla si la prueba necesita leerlos como datos y empieza el nombre de la prueba por el identificador completo del caso, como FR-018-C03. En contracts, los contratos. En adr/ADR-NNN.md, cada decisión técnica con su motivo y las opciones descartadas. Si una decisión prohíbe o exige algo, apunta en ella, en un apartado que se llame «Cómo se comprueba», con qué comprobación se vigila; si no hay ninguna, escríbelo ahí y dímelo al proponérmela. En tests/ guarda las pruebas e inicia tests/protected-tests.yaml solo con un comentario hasta que haya casos reales, usando la plantilla como referencia para una entrada por caso ratificado (requisito, caso, versión, prueba, valor esperado y responsable). En changes/<cambio>/ abre proposal.md, deltas.md (qué requisitos añade, modifica o quita), plan.md y tasks.md, guarda la evidencia en execution.json y las observaciones en observed.md cuando las haya, y añade closing.md antes de pasar el cambio integrado a changes/archive/. En docs/domain-model.md describe las cosas de la aplicación y cómo se relacionan, y en docs/templates/ copia sin cambios las plantillas que uses del catálogo, salvo protected-tests.yaml. Lo que vale hoy es lo que está ratificado en la rama principal; lo que hay en changes es una propuesta. Escribe cada dato en un solo sitio y enlázalo desde los demás. En docs/model/ va el modelo del proyecto, que fija qué carpetas, ficheros y cabeceras tiene y cómo se enlazan entre sí. Consíguelo antes de escribir código: si tienes el catálogo de hardMent conectado, llama a su herramienta kit con que = modelo, que te da la dirección de la descarga, su huella y la lista de ficheros; si no, baja https://hardment.com/catalogosdd/modelo/descargas/modelo-materiales.zip y comprueba que su huella sha256 es la que da el catálogo (https://hardment.com/catalogosdd/catalogo.json, en kit.modelo). Copia sin cambiarlos en docs/model/ el fichero model.json y el comprobador que trae la descarga, con los programas que necesita y sus proyectos de ejemplo (si algún fichero es grande, pídelo a la herramienta por trozos, con desde y hasta, uniendo los trozos y comprobando que su huella es la del fichero entero que da cada respuesta; o sácalos del zip). Después prepara la orden check-model para que ejecute ese comprobador sobre el proyecto, protégela como la orden check y no la des por buena hasta que pase sin errores los proyectos de ejemplo; enséñame el resultado."
     ]
    ],
    "piezas": [
@@ -113,7 +133,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "Para cada cambio sigue este orden: guarda la petición, busca qué requisitos, decisiones y contratos la tocan, acláramela con ejemplos, escribe en changes el requisito con sus casos y espera a que yo lo ratifique. Después pásalos a specs y cases y escribe las pruebas."
+     "Para cada cambio sigue este orden: guarda la petición, busca qué requisitos, decisiones y contratos la tocan, acláramela con ejemplos, escribe en changes/<cambio>/deltas.md el requisito con sus casos y espera a que yo lo ratifique. Después pásalos a specs y cases y escribe las pruebas."
     ],
     [
      0,
@@ -129,7 +149,7 @@ window.PETICION_INICIAL = {
     ],
     [
      1,
-     "Cuando un requisito tenga que cambiar, no toques su prueba: propón en changes el texto nuevo y sus resultados esperados, dime si pide más o menos que el anterior, espera a que lo apruebe, dime cómo te abro el paso para ese cambio y lleva la ficha, los casos, la prueba y el código en el mismo commit."
+     "Cuando un requisito tenga que cambiar, no toques su prueba: propón en deltas.md el texto nuevo y sus resultados esperados, dime si pide más o menos que el anterior, espera a que lo apruebe, dime cómo te abro el paso para ese cambio y lleva la ficha, los casos, la prueba y el código en el mismo commit."
     ]
    ],
    "piezas": [
@@ -146,7 +166,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "Lo aprobado tiene que quedar protegido por algo que se ejecute, además de por esta instrucción. Configura los permisos para que no puedas editar los requisitos, los casos ni las pruebas que ya he aprobado, tampoco con órdenes de terminal, y un hook que pase las pruebas cada vez que edites. Pon otro que, cuando abras un fichero de código, te enseñe los requisitos, las decisiones y los contratos que lo nombran. Protege igual los propios permisos, el hook y la orden de comprobar, para que no puedas desactivarlos sin mi aprobación. Mi aprobación la registro yo en mi terminal, con una sola orden, aprobar, que me enseñe qué estoy aprobando antes de guardarlo; bloquéate también esa orden, para que nunca la ejecutes tú. Un «sí» mío en la conversación no basta para cambiar algo aprobado: ese cambio lo ratifico yo con esa orden, fuera de la conversación. La regla de denegación de permisos de tu herramienta no sustituye a los hooks ni a las protecciones del repositorio que te pido más abajo: es una ayuda más. Si la herramienta en la que trabajas no permite algo de esto, dímelo y explícame qué queda sin proteger."
+     "Lo aprobado tiene que quedar protegido por algo que se ejecute, además de por esta instrucción. Configura los permisos para que no puedas editar los requisitos, los casos ni las pruebas que ya he aprobado, tampoco con órdenes de terminal, y un hook que pase las pruebas cada vez que edites. Pon otro que, cuando abras un fichero de código, te enseñe los requisitos, las decisiones y los contratos que lo nombran. Protege igual los propios permisos, el hook y la orden check, para que no puedas desactivarlos sin mi aprobación. Mi aprobación la registro yo en mi terminal, con una sola orden, approve, que me enseñe qué estoy aprobando antes de guardarlo; bloquéate también esa orden, para que nunca la ejecutes tú. Un «sí» mío en la conversación no basta para cambiar algo aprobado: ese cambio lo ratifico yo con esa orden, fuera de la conversación. La regla de denegación de permisos de tu herramienta no sustituye a los hooks ni a las protecciones del repositorio que te pido más abajo: es una ayuda más. Si la herramienta en la que trabajas no permite algo de esto, dímelo y explícame qué queda sin proteger."
     ]
    ],
    "piezas": [
@@ -164,7 +184,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "Quiero una sola orden, comprobar, que sea la misma en mi ordenador y en la integración continua, con las mismas versiones de todo. Tiene que pasar las pruebas y además fallar si un requisito aprobado no tiene caso o prueba, si alguna prueba aprobada ha desaparecido, está desactivada, ha cambiado sin mi aprobación o espera un resultado distinto del de su caso, o si cambia el código de un requisito sin su ficha, o al revés, y no hay un motivo escrito. La única excepción es el requisito que yo decida dejar sin prueba: apúntalo en su cabecera con mi nombre, la fecha y el motivo. La orden lo deja pasar, lo lista cada vez que se ejecuta y vuelve a exigir la prueba en cuanto se quite esa nota. Guarda en contracts/estructura.json qué carpetas de código son de cada parte de la aplicación y qué funciones usan unas partes de otras, con sus parámetros. Apunta ahí también qué puede usar cada parte además de los datos que recibe: todo lo que lea sin que se lo pasen y todo lo que cambie o envíe fuera de ella. Son ejemplos el reloj y los temporizadores, el azar, la red, los ficheros, la pantalla y los datos que se guardan entre una llamada y la siguiente o que comparten varias partes; según la aplicación, también la base de datos, otros servicios, las colas de mensajes, las variables de entorno, otros programas que se lanzan, las tareas que se ejecutan a la vez o los sensores del dispositivo. Proponme qué puede usar cada parte de esta aplicación y espera a que lo apruebe antes de guardarlo. Lo que no esté apuntado no se puede usar. Saca de ese fichero la configuración de la herramienta de revisión del lenguaje, para que avise en cuanto edites y no al final, y dime qué usos no puede detectar esa herramienta. Si he pedido una aplicación sin dependencias, las herramientas que necesita el método para comprobar (la de revisión del lenguaje, por ejemplo) no cuentan como dependencias de la aplicación, pero dime cuáles vas a instalar antes de hacerlo. La orden también falla si aparece un fichero de código fuera de esas carpetas o si cambia o desaparece una de esas funciones sin mi aprobación. Falla también si el cambio añade o modifica una línea de código que ninguna prueba ejecuta, o una condición que en las pruebas sale siempre igual; si solo se ha borrado código, mira el que queda alrededor. Si tu herramienta no puede medirlo, dímelo y no des esa parte por comprobada. Lo que no se pueda probar así, como el aspecto de la pantalla o la respuesta de un servicio de fuera, va en una lista en contracts con su motivo: la apruebo yo y, cuando cambie algo de esa lista, me lo enseñas para que lo mire. Para saber si algo aprobado ha cambiado, compáralo con la rama principal del repositorio remoto, y toma también de allí la propia orden. No sirven una lista de huellas guardada en la carpeta de trabajo ni la copia local de esa rama, porque quien hace el cambio también puede rehacerlas. Cuando cambien juntos un requisito y su prueba, la orden los da por buenos si ha aprobado ese cambio en el repositorio quien responde de esa carpeta, que soy yo mientras no te diga otra cosa; hasta entonces, el cambio queda esperando. Esa aprobación no puede salir de un fichero ni de una orden que puedas usar tú, y caduca si se sube algo después. La primera vez no hay nada en la rama principal con que comparar: esa preparación la reviso y la integro yo, y desde entonces vale lo que haya allí. Cuando la orden falle, que diga qué fichero es, qué requisito o decisión lo protege y quién responde de él. Si un cambio no altera lo acordado, deja escrito el motivo y enséñamelo, sin inventar ediciones para que la comprobación pase. Antes de pedirme que apruebe la orden, pruébala en una copia desechable con un proyecto correcto y con cada uno de esos fallos, incluido el de cambiar un resultado esperado y rehacer todo lo necesario para disimularlo, y enséñame el resultado. Prepara la integración continua para que la ejecute en cada cambio y dime, paso a paso, qué tengo que configurar yo en el repositorio para que no se pueda integrar nada que falle; eso no lo hagas tú. Dime también qué parte de mi aprobación podrías falsificar tú en mi ordenador y solo queda protegida cuando el repositorio exige mi revisión. Si no hay repositorio remoto, compara con el último commit de la rama principal de mi ordenador, deja un script de integrar que pase la comprobación y me pida el visto bueno, y recuérdame que en ese caso nada impide saltárselo."
+     "Quiero una sola orden, check, que sea la misma en mi ordenador y en la integración continua, con las mismas versiones de todo. Tiene que pasar las pruebas y además fallar si un requisito aprobado no tiene caso o prueba, si alguna prueba aprobada ha desaparecido, está desactivada, ha cambiado sin mi aprobación o espera un resultado distinto del de su caso, o si cambia el código de un requisito sin su ficha, o al revés, y no hay un motivo escrito. Si decido dejar un requisito sin prueba, registra en test-exemption, por este orden, quién lo autoriza (by), desde cuándo (at), hasta cuándo (until), para qué versión (version) y por qué (reason). En cada ejecución, muestra la exención y comprueba su vigencia pasando la fecha de hoy al comprobador con --date (AAAA-MM-DD), y vuelve a exigir la prueba cuando caduque, cambie la versión o se retire la exención. Guarda en contracts/structure.json qué carpetas de código son de cada parte de la aplicación y qué funciones usan unas partes de otras, con sus parámetros. Apunta ahí también qué puede usar cada parte además de los datos que recibe: todo lo que lea sin que se lo pasen y todo lo que cambie o envíe fuera de ella. Son ejemplos el reloj y los temporizadores, el azar, la red, los ficheros, la pantalla y los datos que se guardan entre una llamada y la siguiente o que comparten varias partes; según la aplicación, también la base de datos, otros servicios, las colas de mensajes, las variables de entorno, otros programas que se lanzan, las tareas que se ejecutan a la vez o los sensores del dispositivo. Proponme qué puede usar cada parte, acuerda conmigo el formato de esas dependencias adicionales y prepara su comprobación sin guardar nada hasta que lo apruebe. Lo que no esté apuntado no se puede usar. Saca de ese fichero la configuración de la herramienta de revisión del lenguaje, para que avise en cuanto edites y no al final, y dime qué usos no puede detectar esa herramienta. Si he pedido una aplicación sin dependencias, las herramientas que necesita el método para comprobar (la de revisión del lenguaje, por ejemplo) no cuentan como dependencias de la aplicación, pero dime cuáles vas a instalar antes de hacerlo. La orden también falla si aparece un fichero de código fuera de esas carpetas o si cambia o desaparece una de esas funciones sin mi aprobación. Falla también si el cambio añade o modifica una línea de código que ninguna prueba ejecuta, o una condición que en las pruebas sale siempre igual; si solo se ha borrado código, mira el que queda alrededor. Si tu herramienta no puede medirlo, dímelo y no des esa parte por comprobada. Lo que no se pueda probar así, como el aspecto de la pantalla o la respuesta de un servicio de fuera, va con su motivo en «Lo que ninguna prueba comprueba» de closing.md, en una lista que apruebo yo y que me enseñas cuando cambie. Para saber si algo aprobado ha cambiado, compáralo con la rama principal del repositorio remoto, y toma también de allí la propia orden. No sirven una lista de huellas guardada en la carpeta de trabajo ni la copia local de esa rama, porque quien hace el cambio también puede rehacerlas. Cuando cambien juntos un requisito y su prueba, la orden los da por buenos si ha aprobado ese cambio en el repositorio quien responde de esa carpeta, que soy yo mientras no te diga otra cosa; hasta entonces, el cambio queda esperando. Esa aprobación no puede salir de un fichero ni de una orden que puedas usar tú, y caduca si se sube algo después. La primera vez no hay nada en la rama principal con que comparar: esa preparación la reviso y la integro yo, y desde entonces vale lo que haya allí. Cuando la orden falle, que diga qué fichero es, qué requisito o decisión lo protege y quién responde de él. Si un cambio no altera lo acordado, deja escrito el motivo y enséñamelo, sin inventar ediciones para que la comprobación pase. Antes de pedirme que apruebe la orden, pruébala en una copia desechable con un proyecto correcto y con cada uno de esos fallos, incluido el de cambiar un resultado esperado y rehacer todo lo necesario para disimularlo, y enséñame el resultado. Prepara la integración continua para que la ejecute en cada cambio y dime, paso a paso, qué tengo que configurar yo en el repositorio para que no se pueda integrar nada que falle; eso no lo hagas tú. Dime también qué parte de mi aprobación podrías falsificar tú en mi ordenador y solo queda protegida cuando el repositorio exige mi revisión. Si no hay repositorio remoto, compara con el último commit de la rama principal de mi ordenador, deja un script integrate que pase la comprobación y me pida el visto bueno, y recuérdame que en ese caso nada impide saltárselo."
     ]
    ],
    "piezas": [
@@ -179,7 +199,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "Prepara el fichero de responsables del repositorio (en GitHub, .github/CODEOWNERS) para que nadie cambie sin la aprobación de una persona los requisitos, los casos, los contratos, las decisiones, las pruebas aprobadas y su lista, tus instrucciones y permisos, la orden de comprobar, la integración continua y ese mismo fichero. Pregúntame quién responde de cada carpeta y no pongas a nadie sin preguntarme. El fichero, por sí solo, no obliga a nada: dime qué tengo que activar en la rama principal para que haga falta esa aprobación y para que caduque si se suben cambios nuevos. Dime también si trabajas con mi misma cuenta, porque entonces el repositorio no distingue lo que haces tú de lo que hago yo. No uses como mi identidad ninguna cuenta que encuentres en el equipo, como la de GitHub, sin preguntarme antes."
+     "Prepara el fichero de responsables del repositorio (en GitHub, .github/CODEOWNERS) para que nadie cambie sin la aprobación de una persona los requisitos, los casos, los contratos, las decisiones, las pruebas aprobadas y su lista, tus instrucciones y permisos, la orden check, la integración continua y ese mismo fichero. Pregúntame quién responde de cada carpeta y no pongas a nadie sin preguntarme. El fichero, por sí solo, no obliga a nada: dime qué tengo que activar en la rama principal para que haga falta esa aprobación y para que caduque si se suben cambios nuevos. Dime también si trabajas con mi misma cuenta, porque entonces el repositorio no distingue lo que haces tú de lo que hago yo. No uses como mi identidad ninguna cuenta que encuentres en el equipo, como la de GitHub, sin preguntarme antes."
     ]
    ],
    "piezas": [
@@ -192,7 +212,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "Para cada requisito aprobado que tenga prueba, comprueba una vez que esa prueba lo vigila de verdad: por cada cosa que promete el requisito, haz a propósito que el código la incumpla, enséñame que la prueba falla por eso, deja el código como estaba y apunta qué rompiste."
+     "Para cada requisito aprobado que tenga prueba, comprueba una vez que esa prueba lo vigila de verdad: por cada cosa que promete el requisito, haz a propósito que el código la incumpla, enséñame que la prueba falla por eso, deja el código como estaba y apunta qué rompiste (change), la fecha (date, AAAA-MM-DD) y la ruta de la prueba que lo detectó (detected-by, igual que test) en el campo deliberate-failure de su entrada en tests/protected-tests.yaml."
     ]
    ],
    "piezas": [
@@ -206,7 +226,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      0,
-     "Si tienes que crear ficheros auxiliares o hacer pruebas de usar y tirar, no me contamines la raíz y mételo todo en una carpeta llamada desechables, que se tiene que poder borrar entera en cualquier momento sin perder nada. Asegúrate de que nada de las carpetas de trabajo enlaza o usa algo que esté en desechables. Si algo de ahí pasa a hacer falta, muévelo antes a su sitio."
+     "Si tienes que crear ficheros auxiliares o hacer pruebas de usar y tirar, no me contamines la raíz y mételo todo en una carpeta llamada throwaway, que se tiene que poder borrar entera en cualquier momento sin perder nada. Asegúrate de que nada de las carpetas de trabajo enlaza o usa algo que esté en throwaway. Si algo de ahí pasa a hacer falta, muévelo antes a su sitio."
     ]
    ]
   },
@@ -216,7 +236,11 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      0,
-     "Si hay que arrancar algo, quiero dos scripts que se llamen arrancar y parar y que lo hagan de un modo seguro: que no fallen si ya estaba arrancado o parado, que no dejen procesos colgados y que al arrancar me digan dónde queda la aplicación."
+     "Si hay que arrancar algo, quiero dos scripts que se llamen start y stop y que lo hagan de un modo seguro: que no fallen si ya estaba arrancado o parado, que no dejen procesos colgados y que al arrancar me digan dónde queda la aplicación."
+    ],
+    [
+     1,
+     " Deja en la raíz las órdenes check, approve y check-model. Si hay que arrancar algo, añade start y stop. Añade integrate solo si no hay repositorio remoto. Cada orden será un fichero ejecutable sin extensión cuya primera línea empiece por #!."
     ]
    ]
   },
@@ -241,11 +265,23 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      0,
-     "Guarda en el fichero de instrucciones del proyecto que lee tu herramienta (CLAUDE.md en Claude Code, AGENTS.md en Codex; si se usan las dos, uno remite al otro) un mapa breve y las reglas generales para que las leas en cada sesión, y deja los procedimientos detallados (pruebas, dependencias, cierre) en ficheros o skills enlazados desde él. Si ves que algún cambio que te pido cambia las reglas que te estoy dando ahora, pregúntame si quiero que las actualicemos. "
+     "Guarda en el fichero de instrucciones del proyecto que lee tu herramienta"
     ],
     [
      1,
-     "Guarda además en docs/relevo.md qué está aprobado, qué está pendiente de mi decisión y por dónde íbamos, y léelo al empezar cada sesión."
+     " (AGENTS.md en Codex o CLAUDE.md en Claude Code) "
+    ],
+    [
+     0,
+     "un mapa breve y las reglas generales para que las leas en cada sesión, y deja los procedimientos detallados (pruebas, dependencias, cierre) en ficheros o skills enlazados desde él. "
+    ],
+    [
+     0,
+     "Si ves que algún cambio que te pido cambia las reglas que te estoy dando ahora, pregúntame si quiero que las actualicemos. "
+    ],
+    [
+     1,
+     "Guarda además en docs/handover.md qué está aprobado, qué está pendiente de mi decisión y por dónde íbamos, y léelo al empezar cada sesión. Si usas las dos herramientas, escribe las reglas en AGENTS.md y deja en CLAUDE.md solo la línea @AGENTS.md."
     ]
    ],
    "piezas": [
@@ -289,7 +325,7 @@ window.PETICION_INICIAL = {
     ],
     [
      1,
-     "Si tu herramienta solo carga los permisos y los hooks al abrir la sesión, dime cuándo tengo que cerrarla y abrirla de nuevo, y no des por activo ningún bloqueo hasta haberlo visto funcionar. Si tu herramienta no puede preguntarme desde un hook, lo protegido queda bloqueado y el cambio lo hago yo a mano; dímelo así al montarlo. Si tu herramienta no te deja escribir en su propia carpeta de configuración, prepara una orden que lo coloque todo y dime cuál es para que la lance yo; después de que la lance, comprueba que los hooks están en su sitio y responden. Cuando el proyecto esté preparado, enséñame una tabla con tres columnas: qué queda protegido por una comprobación que se ejecuta, qué depende solo de una instrucción escrita y qué queda sin proteger. Vuelve a enseñarme esa tabla cada vez que apruebe una decisión o deje un requisito sin prueba. Y demuéstramelo con un requisito de ejemplo: intenta cambiar un valor esperado aprobado, primero editando y luego por terminal, e intenta integrar con una prueba que falla, y enséñame que las tres cosas se bloquean. Enséñame también el recorrido de ese requisito, fichero a fichero: la petición de la que sale, su ficha, sus casos, su prueba, el código y la evidencia."
+     "Si tu herramienta solo carga los permisos y los hooks al abrir la sesión, dime cuándo tengo que cerrarla y abrirla de nuevo, y no des por activo ningún bloqueo hasta haberlo visto funcionar. Si tu herramienta no puede preguntarme desde un hook, lo protegido queda bloqueado y el cambio lo hago yo a mano; dímelo así al montarlo. Si tu herramienta no te deja escribir en su propia carpeta de configuración, prepara una orden que lo coloque todo y dime cuál es para que la lance yo; después de que la lance, comprueba que los hooks están en su sitio y responden. Cuando el proyecto esté preparado, enséñame una tabla con tres columnas: qué queda protegido por una comprobación que se ejecuta, qué depende solo de una instrucción escrita y qué queda sin proteger. Vuelve a enseñarme esa tabla cada vez que apruebe una decisión o deje un requisito sin prueba. Y demuéstramelo con un requisito de ejemplo: intenta cambiar un valor esperado aprobado, primero editando y luego por terminal, e intenta integrar con una prueba que falla, y enséñame que las tres cosas se bloquean. Enséñame también el recorrido de ese requisito, fichero a fichero: la petición de la que sale, su ficha, sus casos, su prueba, el código y la evidencia. Cuando todo lo anterior esté preparado, incluido agent-knowledge.json, genera con el extractor del visor un fichero vista.json para que yo vea cómo ha quedado el proyecto. Si tienes el catálogo, llama a su herramienta kit con que = visor; si no, baja https://hardment.com/catalogosdd/visor/descargas/visor-extractor.zip y comprueba su huella como la del modelo. Descomprímelo fuera del proyecto y ejecuta desde la raíz con Node 24 o posterior la orden node ruta/al/extractor/extraer.mjs . > ../vista.json. El extractor lee los ficheros actuales, incluidos los cambios locales (para revisar un commit concreto, usa una copia limpia de ese commit). Después dime que abra https://hardment.com/catalogosdd/visor/app/ y pulse «Abrir vista.json…» para revisar lo pendiente de ratificación. El fichero puede contener código y documentación del proyecto: no lo subas a ningún sitio ni lo envíes a nadie."
     ]
    ],
    "piezas": [
@@ -298,11 +334,11 @@ window.PETICION_INICIAL = {
   },
   {
    "titulo": "Qué piezas usa el proyecto",
-   "nota": "El proyecto deja escrito con qué petición arrancó y qué piezas del catálogo usa, con su versión. Así, cuando el catálogo cambie, se sabe qué te afecta, y cualquiera puede comprobar si un programa es el del catálogo o uno escrito aquí.",
+   "nota": "El proyecto deja escrito qué versión del método se aplicó y qué piezas del catálogo usa, con su versión. Así, cuando el catálogo cambie, se sabe qué te afecta, y cualquiera puede comprobar si un programa es el del catálogo o uno escrito aquí.",
    "segs": [
     [
      1,
-     "Apunta en conocimiento-agentico.json, en la raíz del proyecto, una lista, piezas, con las piezas del catálogo de hardMent que uses. De cada una, su identificador (id), su versión, su huella si el catálogo te la da, la ruta donde la has dejado y si la has adaptado. La primera es esta petición, que no tiene ruta: P-142, versión 1.6."
+     "Apunta en agent-knowledge.json, en la raíz del proyecto, las piezas del catálogo de hardMent que uses, en la lista pieces. De cada una registra id, version, hash del catálogo, path y adapted (false si la usaste sin cambios). La primera entrada lleva path: null y conserva la petición de inicio (P-150 si ya está registrada). Solo si empezaste directamente con esta guía, registra P-142, versión 1.10. Después añade los hooks y las skills instalados sin duplicados, por identificador en orden de bytes UTF-8. Completa language, model-version, sequences y los datos del catálogo general (catalog = https://hardment.com/conocimiento-agentico/catalogo.json, version y catalog-hash) y pídeme cualquier dato que falte."
     ]
    ],
    "piezas": []
@@ -337,7 +373,7 @@ window.PETICION_INICIAL = {
     ],
     [
      1,
-     "Ask me what the application has to do, using examples; suggest the technical decisions yourself, tell me why and write them down. Before writing any application code, leave the project prepared as I describe here. If you have the hardMent catalogue, connected or downloaded, ask it for the starter prompt: it tells you which piece goes with each step. Use those pieces before writing your own, and copy their programs without changing anything in them: whatever has to be adapted to this project (folders, file types, the test command) goes in the project.json file, which sits next to them. Skills are installed as skills, in the folder where your tool loads them, not as loose text; if your tool has no skills, tell me so and leave the procedures as files linked from the project instructions. If one does not fit this project, or the catalogue lists it as a proposal that has not been reviewed, tell me before using it. When you finish, tell me which ones you have used and which you have adapted."
+     "Ask me what the application has to do, using examples; suggest the technical decisions yourself, tell me why and write them down. Before writing any application code, leave the project prepared as I describe here. If you have the hardMent catalogue, connected or downloaded, look up the steps in P-142 to see which pieces go with each one. Use those pieces before writing your own, and copy their programs without changing anything in them: whatever has to be adapted to this project (folders, file types, the test command) goes in the project.json file, which sits next to them. Install skills in .agents/skills/ for Codex and .claude/skills/ for Claude Code (identical copies without symbolic links if you use both) and, if your tool does not support skills, tell me and link to the procedures from the project instructions. If one does not fit this project, or the catalogue lists it as a proposal that has not been reviewed, tell me before using it. When you finish, tell me which ones you have used and which you have adapted."
     ]
    ],
    "piezas": [
@@ -351,11 +387,31 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      0,
-     "You can start establishing a vocabulary now: save it in a file and always use the same word for the same thing. I want a folder structure with, at the root, a document describing what the project does and a logbook where you note down the changes I ask you for, with the date, my words and what we decided. Also note down there, as an assumption, anything you decide without my having asked for it, so that I can review it."
+     "You can start establishing a vocabulary now: save it in a file and always use the same word for the same thing. I want a folder structure with, at the root, a document"
     ],
     [
      1,
-     " The words of the application go in docs/glossary.md; each term also carries, in an «Avoid» column, the words that must not be used for it (synonyms that confuse or old names). Write each term with the entry from the glossary.md template in the catalogue, exactly as it comes: fill in only its content. The words for our way of working are the ones that follow, and they do not change from one project to another: copy them into docs/method.md and always use them like this. The purpose is why the application exists. An intention is a request of mine, in my own words. A change is what you propose in order to deal with it. A requirement is something specific the application has to do, written in its own entry. A case is an example of that requirement with its expected result. A test is the program that checks it. A decision is a technical choice with its reason. A contract is what two parts of the program agree so that they can understand each other. The evidence is what came out when the tests were run. When I approve an exact version of something, with my name and the date, we say it is ratified. The specification is the set of ratified requirements, with their cases and contracts."
+     " (README.md)"
+    ],
+    [
+     0,
+     " describing what the project does and a logbook"
+    ],
+    [
+     1,
+     " (logbook.md)"
+    ],
+    [
+     0,
+     " where you note down the changes I ask you for, with the date, my words and what we decided. Also note down there, as an assumption, anything you decide without my having asked for it, so that I can review it"
+    ],
+    [
+     1,
+     ", and in logbook.md give each entry a heading (“## YYYY-MM-DD — Title”) followed by three lines (“Request”, “We decided” and “Assumptions”)."
+    ],
+    [
+     1,
+     " The application’s vocabulary goes in docs/glossary.md with the eight core columns (Term, Identifier, Meaning, Name in code, Synonyms, Avoid, Status and Owner) and any other columns in the template. Keep the header and table in glossary.md intact, list outdated or confusing names under “Avoid” and keep a blank template in docs/templates/glossary.md. The words for our way of working are the ones that follow, and they do not change from one project to another: copy them into “Method vocabulary” in docs/method.md and always use them like this. The purpose is why the application exists. An intention is a request of mine, in my own words. A change is what you propose in order to deal with it. A requirement is something specific the application has to do, written in its own entry. A case is an example of that requirement with its expected result. A test is the program that checks it. A decision is a technical choice with its reason. A contract is what two parts of the program agree so that they can understand each other. The evidence is what came out when the tests were run. When I approve an exact version of something, with my name and the date, we say it is ratified. The specification is the set of ratified requirements, with their cases and contracts."
     ]
    ],
    "piezas": [
@@ -370,7 +426,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "Create these folders as well, with exactly these names, and put a line in each one saying what it holds. In intentions, the purpose (purpose.md) and each request of mine exactly as it arrived (INT-0001.md, INT-0002.md and so on); in the logbook a link to it is enough. In specs, each requirement in its own entry and each entry in the folder for its subject, such as specs/game/FR-018.md. The entry follows the requirement.md template and starts with a header that programs can read: its identifier, its version, its status (proposed or ratified), who decides it, who approved it and when, which request it comes from, which decision affects it, if any, the cases and tests that check it and the code files that fulfil it. Below that, a sentence saying what happens in which situation. In cases, the cases with their expected result, in a file named after their requirement. In contracts, the contracts. In adr, the technical decisions with their reasons and the options that were rejected. If a decision forbids or requires something, note in it, in a section called “How it is checked”, how it is checked; if nothing checks it, write that there and tell me when you propose it. In tests, the tests and the list of those that protect a ratified requirement (teeth.yaml, which you copy from its catalogue template without changing its form), with the requirement each one watches over and the result it expects in each case. In changes, a folder for each change you propose to me, with what it adds, modifies or removes in the requirements and, when it is finished, with its evidence; once it is integrated, move it to changes/archive. In docs, besides the two vocabularies and docs/templates/ (copy into it, without changing their form, adr.md, cases.md, closing.md, delta.md and requirement.md from the catalogue, and do not invent others), domain-model.md, with the things the application deals with and how they relate to each other. What counts today is what is ratified in the main branch; what is in changes is a proposal. Write each piece of information in one place only and link to it from the others."
+     "Create these folders too and give each a README.md with its path as the heading, a blank line and one line saying what it holds. In intentions, the purpose (purpose.md) and each request of mine exactly as it arrived (INT-0001.md, INT-0002.md and so on); in the logbook a link to it is enough. In specs, each requirement in its own entry and each entry in the folder for its subject, such as specs/game/FR-018.md. The entry follows the requirement.md template and starts with a header that programs can read: its identifier, its version, its status (proposed, ratified or deprecated if withdrawn), who decides (owner), who ratified it and when (ratified-by and ratified-at) and links (relations) to the request, any decisions that affect it and the code that implements it. Below that, a sentence saying what happens in which situation. In cases/ group cases and expected results by requirement using the cases.md template (for example, cases/FR-018.md), read the table if the test needs the data and start the test name with the full case ID, such as FR-018-C03. In contracts, the contracts. In adr/ADR-NNN.md, each technical decision with its rationale and the options ruled out. If a decision forbids or requires something, note in it, in a section called “How it is checked”, how it is checked; if nothing checks it, write that there and tell me when you propose it. Keep tests in tests/ and start tests/protected-tests.yaml with just a comment until there are real cases, using the template as a reference for one entry per ratified case (requirement, case, version, test, expected value and owner). For each change, create proposal.md, deltas.md (requirements added, changed or removed), plan.md and tasks.md in changes/<change>/, record evidence in execution.json and any observations in observed.md, and add closing.md before moving the folder to changes/archive/ after integration. Describe the concepts in the application and how they relate in docs/domain-model.md, and copy the catalogue templates you use into docs/templates/ unchanged, except for protected-tests.yaml. What counts today is what is ratified in the main branch; what is in changes is a proposal. Write each piece of information in one place only and link to it from the others. In docs/model/ goes the project model, which fixes which folders, files and headers a project has and how they link to each other. Get it before writing any code: if you have the hardMent catalogue connected, call its kit tool with que = modelo, which gives you the download address, its fingerprint and the list of files; if not, download https://hardment.com/catalogosdd/modelo/descargas/modelo-materiales.zip and check that its sha256 fingerprint is the one the catalogue gives (https://hardment.com/catalogosdd/catalogo.json, under kit.modelo). Copy into docs/model/, without changing them, the file model.json and the checker that comes in the download, with the programs it needs and its example projects (if any file is large, ask the tool for it in pieces, with the parameters desde and hasta (bytes), join the pieces and check that their fingerprint is the one of the whole file that each answer gives; or take them from the zip). Then set up the check-model command so that it runs that checker on the project, protect it like the check command, and do not treat it as good until it passes the example projects with no errors; show me the result."
     ]
    ],
    "piezas": [
@@ -383,7 +439,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "For each change, follow this order: save the request, look for which requirements, decisions and contracts it touches, clarify it with me using examples, write the requirement and its cases in changes, and wait for me to ratify them. Then move them to specs and cases and write the tests."
+     "For each change, follow this order: save the request, look for which requirements, decisions and contracts it touches, clarify it with me using examples, write the requirement and its cases in changes/<change>/deltas.md, and wait for me to ratify them. Then move them to specs and cases and write the tests."
     ],
     [
      0,
@@ -399,7 +455,7 @@ window.PETICION_INICIAL = {
     ],
     [
      1,
-     "When a requirement has to change, do not touch its test: propose the new text and its expected results in changes, tell me whether it demands more or less than the previous one, wait for me to approve it, tell me how I can allow you to make that change, and put the entry, the cases, the test and the code in the same commit."
+     "When a requirement has to change, do not touch its test: propose the new text and its expected results in deltas.md, tell me whether it demands more or less than the previous one, wait for me to approve it, tell me how I can allow you to make that change, and put the entry, the cases, the test and the code in the same commit."
     ]
    ],
    "piezas": [
@@ -434,7 +490,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "I want a single command, check, that is the same on my computer and in continuous integration, with the same versions of everything. It has to run the tests and also fail if an approved requirement has no case or test, if any approved test has disappeared, is disabled, has changed without my approval or expects a result different from the one in its case, or if the code of a requirement changes without its entry, or vice versa, and no reason has been written down. The only exception is a requirement I decide to leave without a test: note it in its header with my name, the date and the reason. The command lets it through, lists it every time it runs and demands the test again as soon as that note is removed. Keep in contracts/structure.json which code folders belong to each part of the application and which functions some parts use from others, with their parameters. Note there too what each part may use besides the data it is given: anything it reads without being passed it, and anything it changes or sends outside itself. Examples are the clock and timers, randomness, the network, files, the screen and data that is kept between one call and the next or shared by several parts; depending on the application, also the database, other services, message queues, environment variables, other programs it launches, tasks that run at the same time or the device’s sensors. Propose to me what each part of this application may use, and wait for my approval before saving it. Whatever is not noted may not be used. Generate the configuration of the language’s linting tool from that file, so that it warns as soon as you edit and not at the end, and tell me which uses that tool cannot detect. If I have asked for an application without dependencies, the tools the method needs for checking (the language linting tool, for example) do not count as dependencies of the application, but tell me which ones you are going to install before doing so. The command also fails if a code file appears outside those folders, or if one of those functions changes or disappears without my approval. It also fails if the change adds or modifies a line of code that no test runs, or a condition that always comes out the same way in the tests; if code has only been deleted, look at the code left around it. If your tool cannot measure this, tell me and do not treat that part as checked. Whatever cannot be tested like that, such as how the screen looks or the response of an outside service, goes in a list in contracts with its reason: I approve it and, when something on that list changes, you show it to me so that I can look at it. To find out whether something approved has changed, compare it with the main branch of the remote repository, and take the command itself from there too. A list of fingerprints kept in the working folder will not do, and nor will the local copy of that branch, because whoever makes the change can also redo them. When a requirement and its test change together, the command accepts them if whoever is responsible for that folder has approved that change in the repository, which is me unless I tell you otherwise; until then, the change is left waiting. That approval cannot come from a file or a command that you can use, and it expires if anything is pushed afterwards. The first time there is nothing in the main branch to compare with: I review and merge that preparation myself, and from then on what counts is whatever is there. When the command fails, it has to say which file it is, which requirement or decision protects it and who is responsible for it. If a change does not alter what was agreed, write down the reason and show it to me, without making up edits to get the check to pass. Before asking me to approve the command, try it out in a disposable copy with a correct project and with each of those faults, including changing an expected result and redoing everything needed to hide it, and show me the result. Set up continuous integration to run it on every change and tell me, step by step, what I have to configure in the repository so that nothing that fails can be merged; do not do that part yourself. Also tell me which part of my approval you could forge on my computer and is only protected when the repository requires my review. If there is no remote repository, compare with the last commit of the main branch on my computer, leave a script called integrate that runs the check and asks me for the go-ahead, and remind me that in that case nothing prevents it from being bypassed."
+     "I want a single command, check, that is the same on my computer and in continuous integration, with the same versions of everything. It has to run the tests and also fail if an approved requirement has no case or test, if any approved test has disappeared, is disabled, has changed without my approval or expects a result different from the one in its case, or if the code of a requirement changes without its entry, or vice versa, and no reason has been written down. If I decide to leave a requirement without a test, record in test-exemption, in order, who authorises it (by), from when (at), until when (until), for which version (version) and why (reason). On each run, list the exemption and check it by passing today’s date to the checker with --date (YYYY-MM-DD), and require the test again if the exemption expires, the version changes or the exemption is withdrawn. Keep in contracts/structure.json which code folders belong to each part of the application and which functions some parts use from others, with their parameters. Note there too what each part may use besides the data it is given: anything it reads without being passed it, and anything it changes or sends outside itself. Examples are the clock and timers, randomness, the network, files, the screen and data that is kept between one call and the next or shared by several parts; depending on the application, also the database, other services, message queues, environment variables, other programs it launches, tasks that run at the same time or the device’s sensors. Propose what each part may use, agree the format of these additional dependencies with me and prepare a check for them, waiting for my approval before saving anything. Whatever is not noted may not be used. Generate the configuration of the language’s linting tool from that file, so that it warns as soon as you edit and not at the end, and tell me which uses that tool cannot detect. If I have asked for an application without dependencies, the tools the method needs for checking (the language linting tool, for example) do not count as dependencies of the application, but tell me which ones you are going to install before doing so. The command also fails if a code file appears outside those folders, or if one of those functions changes or disappears without my approval. It also fails if the change adds or modifies a line of code that no test runs, or a condition that always comes out the same way in the tests; if code has only been deleted, look at the code left around it. If your tool cannot measure this, tell me and do not treat that part as checked. List anything that cannot be tested this way, such as how the screen looks or how an external service responds, with the reasons under “What no test checks” in closing.md, and show me the list for approval and whenever it changes. To find out whether something approved has changed, compare it with the main branch of the remote repository, and take the command itself from there too. A list of fingerprints kept in the working folder will not do, and nor will the local copy of that branch, because whoever makes the change can also redo them. When a requirement and its test change together, the command accepts them if whoever is responsible for that folder has approved that change in the repository, which is me unless I tell you otherwise; until then, the change is left waiting. That approval cannot come from a file or a command that you can use, and it expires if anything is pushed afterwards. The first time there is nothing in the main branch to compare with: I review and merge that preparation myself, and from then on what counts is whatever is there. When the command fails, it has to say which file it is, which requirement or decision protects it and who is responsible for it. If a change does not alter what was agreed, write down the reason and show it to me, without making up edits to get the check to pass. Before asking me to approve the command, try it out in a disposable copy with a correct project and with each of those faults, including changing an expected result and redoing everything needed to hide it, and show me the result. Set up continuous integration to run it on every change and tell me, step by step, what I have to configure in the repository so that nothing that fails can be merged; do not do that part yourself. Also tell me which part of my approval you could forge on my computer and is only protected when the repository requires my review. If there is no remote repository, compare with the last commit of the main branch on my computer, leave a script called integrate that runs the check and asks me for the go-ahead, and remind me that in that case nothing prevents it from being bypassed."
     ]
    ],
    "piezas": [
@@ -462,7 +518,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "For each approved requirement that has a test, check once that the test really watches over it: for each thing the requirement promises, make the code break it on purpose, show me that the test fails because of that, put the code back as it was and note down what you broke."
+     "For each approved requirement that has a test, check once that the test really watches over it: for each thing the requirement promises, make the code break it on purpose, show me that the test fails because of that, put the code back as it was and note down what you broke (change), the date (date, YYYY-MM-DD) and the path of the test that caught it (detected-by, the same as test) under deliberate-failure in its tests/protected-tests.yaml entry."
     ]
    ],
    "piezas": [
@@ -487,6 +543,10 @@ window.PETICION_INICIAL = {
     [
      0,
      "If something needs starting, I want two scripts called start and stop that do it safely: they must not fail if it was already started or stopped, they must not leave hung processes, and when starting they must tell me where the application is running."
+    ],
+    [
+     1,
+     " Put check, approve and check-model in the project root. If there is something to start, add start and stop. Add integrate only if there is no remote repository. Each command must be an executable file without an extension and its first line must start with #!."
     ]
    ]
   },
@@ -511,11 +571,23 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      0,
-     "Keep in the project's instructions file that your tool reads (CLAUDE.md in Claude Code, AGENTS.md in Codex; if both are used, one points to the other) a short map and the general rules so that you read them in every session, and leave the detailed procedures (tests, dependencies, closing) in files or skills linked from it. If you see that a change I ask for alters the rules I am giving you now, ask me whether I want us to update them. "
+     "Keep in the project's instructions file that your tool reads"
     ],
     [
      1,
-     "Also keep in docs/handover.md what is approved, what is waiting for my decision and where we had got to, and read it at the start of every session."
+     " (AGENTS.md for Codex or CLAUDE.md for Claude Code) "
+    ],
+    [
+     0,
+     "a short map and the general rules so that you read them in every session, and leave the detailed procedures (tests, dependencies, closing) in files or skills linked from it. "
+    ],
+    [
+     0,
+     "If you see that a change I ask for alters the rules I am giving you now, ask me whether I want us to update them. "
+    ],
+    [
+     1,
+     "Also keep in docs/handover.md what is approved, what is waiting for my decision and where we had got to, and read it at the start of every session. If you use both tools, keep the rules in AGENTS.md and put only the line @AGENTS.md in CLAUDE.md."
     ]
    ],
    "piezas": [
@@ -559,7 +631,7 @@ window.PETICION_INICIAL = {
     ],
     [
      1,
-     "If your tool only loads permissions and hooks when the session opens, tell me when I have to close it and open it again, and do not treat any block as active until you have seen it work. If your tool cannot ask me from a hook, what is protected stays blocked and I make the change by hand; tell me so when you set it up. If your tool does not let you write in its own configuration folder, prepare a command that puts everything in place and tell me which one it is so that I can run it; after I run it, check that the hooks are in place and respond. When the project is ready, show me a table with three columns: what is protected by a check that runs, what depends only on a written instruction and what is left unprotected. Show me that table again every time I approve a decision or leave a requirement without a test. And prove it to me with an example requirement: try to change an approved expected value, first by editing and then from the terminal, and try to merge with a failing test, and show me that all three are blocked. Show me as well the path of that requirement, file by file: the request it comes from, its entry, its cases, its test, the code and the evidence."
+     "If your tool only loads permissions and hooks when the session opens, tell me when I have to close it and open it again, and do not treat any block as active until you have seen it work. If your tool cannot ask me from a hook, what is protected stays blocked and I make the change by hand; tell me so when you set it up. If your tool does not let you write in its own configuration folder, prepare a command that puts everything in place and tell me which one it is so that I can run it; after I run it, check that the hooks are in place and respond. When the project is ready, show me a table with three columns: what is protected by a check that runs, what depends only on a written instruction and what is left unprotected. Show me that table again every time I approve a decision or leave a requirement without a test. And prove it to me with an example requirement: try to change an approved expected value, first by editing and then from the terminal, and try to merge with a failing test, and show me that all three are blocked. Show me as well the path of that requirement, file by file: the request it comes from, its entry, its cases, its test, the code and the evidence. Once everything above is ready, including agent-knowledge.json, use the viewer extractor to generate vista.json so I can review the project. If you have the catalogue, call its kit tool with que = visor; if not, download https://hardment.com/catalogosdd/visor/descargas/visor-extractor.zip and check its fingerprint as you did for the model. Unzip it outside the project and run this command from the project root with Node 24 or later: node path/to/extractor/extraer.mjs . > ../vista.json. The extractor reads the current files, including local changes (to review a specific commit, use a clean copy of that commit). Then ask me to open https://hardment.com/catalogosdd/visor/app/?lang=en and click “Open vista.json…” to review what still needs ratification. The file may contain the project’s code and documentation: do not upload it anywhere or send it to anyone."
     ]
    ],
    "piezas": [
@@ -568,11 +640,11 @@ window.PETICION_INICIAL = {
   },
   {
    "titulo": "Which pieces the project uses",
-   "nota": "The project keeps a written note of which prompt it started with and which catalogue pieces it uses, with their versions. That way, when the catalogue changes, you know what affects you, and anyone can check whether a program is the one from the catalogue or one written here.",
+   "nota": "The project records which version of the method it follows and which catalogue pieces it uses, with their versions. That way, when the catalogue changes, you know what affects you, and anyone can check whether a program is the one from the catalogue or one written here.",
    "segs": [
     [
      1,
-     "Note in conocimiento-agentico.json, in the project root, a list, piezas, with the hardMent catalogue pieces you use. For each one, its identifier (id), its version, its fingerprint if the catalogue gives it to you, the path where you have left it and whether you have adapted it. The first is this prompt, which has no path: P-142, version 1.6."
+     "In agent-knowledge.json at the project root, list the hardMent catalogue items you use under pieces. For each one, record id, version, hash from the catalogue, path and adapted (false if unchanged). Keep the initial prompt as the first entry with path: null (retain P-150 if already recorded). Only if you started directly with this guide, record P-142, version 1.10. Then add the installed hooks and skills once each, sorted by ID in UTF-8 byte order. Complete language, model-version, sequences and the general catalogue details (catalog = https://hardment.com/conocimiento-agentico/catalogo.json, version and catalog-hash) and ask me for any missing data."
     ]
    ],
    "piezas": []
@@ -581,9 +653,9 @@ window.PETICION_INICIAL = {
  "frasesEn": {
   "CAP-0003": "each requirement in its own entry and each entry in the folder for its subject, such as specs/game/FR-018.md.",
   "CAP-0094": "In intentions, the purpose (purpose.md) and each request of mine exactly as it arrived",
-  "CAP-0090": "In changes, a folder for each change you propose to me, with what it adds, modifies or removes in the requirements",
+  "CAP-0090": "For each change, create proposal.md, deltas.md (requirements added, changed or removed), plan.md and tasks.md in changes/<change>/",
   "CAP-0029": "Show me that they fail because that behaviour is missing, and not because of a mistake in setting them up, and write the code afterwards.",
-  "CAP-0076": "When a requirement has to change, do not touch its test: propose the new text and its expected results in changes, tell me whether it demands more or less than the previous one, wait for me to approve it, tell me how I can allow you to make that change, and put the entry, the cases, the test and the code in the same commit.",
+  "CAP-0076": "When a requirement has to change, do not touch its test: propose the new text and its expected results in deltas.md, tell me whether it demands more or less than the previous one, wait for me to approve it, tell me how I can allow you to make that change, and put the entry, the cases, the test and the code in the same commit.",
   "CAP-0077": "a hook that runs the tests every time you edit.",
   "CAP-0115": "I want a single command, check, that is the same on my computer and in continuous integration, with the same versions of everything.",
   "CAP-0112": "if the code of a requirement changes without its entry, or vice versa",

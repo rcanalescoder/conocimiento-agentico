@@ -8,10 +8,13 @@
   },
   "descripcion": null,
   "grupo": "Peticiones al agente a partir de otras propuestas",
-  "version": "1.0",
-  "huella": "sha256:8771471e9abd4b061f33253687f3e1c7f0f754560668cc52acaf822fd31e0d6c",
+  "version": "1.1",
+  "huella": "sha256:5ad7745a2f007b7267acb6c5b9da944b8b433974d23b0f9038df287214a325d8",
   "archivo": "peticion.md",
-  "versionAnterior": null,
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:8771471e9abd4b061f33253687f3e1c7f0f754560668cc52acaf822fd31e0d6c"
+  },
   "capacidades": [],
   "capacidadesPropuestas": [
     "CAP-0122"

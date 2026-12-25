@@ -28,7 +28,7 @@
   "recomendaciones": [
     {
       "titulo": "Pide un agregado solo cuando un fallo o un requisito lo justifique",
-      "texto": "Al encargar el modelo del dominio, pide que agrupe en un agregado lo que comparta una misma regla, que nombre su raíz y que escriba la regla que protege. La petición ya indica que no se añadan agregados sin un requisito o un fallo que los justifique. Menciona los ficheros docs/glosario.md y docs/modelo-dominio.md: si no existen, créalos o quita esas referencias.",
+      "texto": "Al encargar el modelo del dominio, pide que agrupe en un agregado lo que comparta una misma regla, que nombre su raíz y que escriba la regla que protege. La petición ya indica que no se añadan agregados sin un requisito o un fallo que los justifique. Menciona los ficheros docs/glossary.md y docs/domain-model.md: si no existen, créalos o quita esas referencias.",
       "pieza": "P-010"
     },
     {

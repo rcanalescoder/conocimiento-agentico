@@ -8,12 +8,12 @@
   },
   "descripcion": null,
   "grupo": "Lo que podemos montar con Claude Code",
-  "version": "2.0",
-  "huella": "sha256:ea879f5f37a8758add541ca30aba3586d6074d34eca9c552e84a30eaaa6d1904",
+  "version": "2.1",
+  "huella": "sha256:ff6e24103412bac9bd20a9622d0d770bfd292ceafde2b5f0f32b54b82a0bb6e6",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:e0cbd38a38573dfaa0c469ae1c0b0e4a6fbb22c59e108d69fe27afd62e1294c3"
+    "version": "2.0",
+    "huella": "sha256:ea879f5f37a8758add541ca30aba3586d6074d34eca9c552e84a30eaaa6d1904"
   },
   "capacidades": [
     "CAP-0137",

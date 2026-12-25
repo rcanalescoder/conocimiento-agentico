@@ -62,7 +62,7 @@
       "titulo": "Deja las reglas del proyecto en el repositorio",
       "texto": "Guarda en un fichero breve qué hace el producto, dónde están el código y las pruebas y qué reglas debe seguir el agente. Añade qué no puede tocar sin consultarte, por ejemplo una prueba ya aprobada.",
       "pieza": "P-018",
-      "aparte": "Si el proyecto es nuevo, la [petición de arranque](#arranque) prepara todo esto en un solo paso."
+      "aparte": "P-142 explica dónde se guardan las reglas de un proyecto nuevo y P-143 cómo revisar las de una aplicación existente. Para empezar o mejorar una aplicación, usa la [petición de inicio (P-150)](#arranque)."
     },
     {
       "titulo": "Revisa tú el cambio antes de incorporarlo",

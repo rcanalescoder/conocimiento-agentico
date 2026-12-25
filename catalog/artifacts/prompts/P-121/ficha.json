@@ -17,8 +17,8 @@
   ],
   "capacidadesPropuestas": [],
   "aplicabilidad": {
-    "es": "Sin restricciones conocidas",
-    "en": "No known restrictions"
+    "es": "En el modelo común, al ratificar los deltas de `changes/<cambio>/deltas.md`, prepara el candidato con `specs/` y `cases/` actualizados y el expediente en `changes/archive/<cambio>/`, incluido el cierre (`closing.md`) y el registro de pruebas (`execution.json`). El archivo se confirma al llegar a la rama principal.",
+    "en": "With the common model, once the deltas in `changes/<change>/deltas.md` are ratified, prepare the candidate with `specs/` and `cases/` updated and the change record in `changes/archive/<change>/`, including the closing note (`closing.md`) and test record (`execution.json`). Confirm archival once the change reaches the main branch."
   },
   "relaciones": [],
   "procedencia": {

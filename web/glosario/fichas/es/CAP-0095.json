@@ -11,9 +11,9 @@
     },
     {
       "tipo": "ejemplo",
-      "titulo": "Después de la petición de arranque",
+      "titulo": "El repaso de las tareas del proyecto",
       "parrafos": [
-        "Supón que pides la estructura de carpetas, un cuaderno de bitácora, los scripts arrancar y parar y tres skills (comprobar dependencias, detectar vulnerabilidades y documentar). Al terminar, el repaso podría decir que están hechas las carpetas, el cuaderno y los scripts, que falta la skill de detectar vulnerabilidades y que no se ha podido comprobar la cuota restante porque no se puede calcular.",
+        "Supón que pides la estructura de carpetas, un cuaderno de bitácora, los scripts `start` y `stop` y tres skills (comprobar dependencias, detectar vulnerabilidades y documentar). Al terminar, el repaso podría decir que están hechas las carpetas, el cuaderno y los scripts, que falta la skill de detectar vulnerabilidades y que no se ha podido comprobar la cuota restante porque no se puede calcular.",
         "Con esa respuesta sabes qué reclamar y qué mirar tú. Una respuesta como «todo listo» no te lo dice."
       ]
     },

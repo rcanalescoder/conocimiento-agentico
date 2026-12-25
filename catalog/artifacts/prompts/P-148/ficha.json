@@ -1,0 +1,42 @@
+{
+  "id": "P-148",
+  "alias": [
+    "ensayar-recuperacion"
+  ],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Ensayar la recuperación del servicio y sus datos",
+    "en": "Rehearsing the recovery of the service and its data"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones de control de versiones, integración y entrega",
+  "version": "1.1",
+  "huella": "sha256:7647506e7f648179ae48932e2d1b4842512888ec712d2ae1759eaac118eeb565",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:359bf72571c46038cf4ea57a5c92a4dd013594e4994c788d6f153e881a55c0ff"
+  },
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0349"
+  ],
+  "motivoPropuesta": {
+    "es": "Restaura la copia aparte, la compara con el original, hace una operación nueva sobre lo restaurado y deja el ensayo como prueba repetible, sin reescribir lo que ya funciona."
+  },
+  "aplicabilidad": {
+    "es": "Aplicaciones que guardan datos propios: bases de datos, ficheros, colas o contadores. No aplica a programas sin estado.",
+    "en": "Applications that keep their own data: databases, files, queues or counters. It does not apply to stateless programs."
+  },
+  "relaciones": [
+    {
+      "tipo": "amplia",
+      "pieza": "P-047"
+    }
+  ],
+  "procedencia": {
+    "fuente": "catalogo"
+  },
+  "estado": "propuesta"
+}

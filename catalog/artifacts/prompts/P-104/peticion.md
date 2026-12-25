@@ -1,1 +1,1 @@
-No modifiques la especificación aprobada. Escribe el cambio en un fichero aparte de la carpeta de propuestas, con los requisitos que añade, cambia o elimina, y espera a que lo ratifique antes de llevarlo a la especificación.
+No modifiques la especificación aprobada. Describe el cambio en `changes/<cambio>/proposal.md` con `status: proposed` y detalla en `deltas.md` de esa carpeta los requisitos que añade, modifica, elimina o renombra. Si el proyecto guarda las propuestas en otro sitio, usa ese. Espera a que lo ratifique antes de llevarlo a la especificación.

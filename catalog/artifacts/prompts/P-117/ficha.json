@@ -20,8 +20,8 @@
   ],
   "capacidadesPropuestas": [],
   "aplicabilidad": {
-    "es": "Sin restricciones conocidas",
-    "en": "No known restrictions"
+    "es": "En el modelo común, reúne los deltas por capacidad de OpenSpec en `changes/<cambio>/deltas.md`, en «Añadidos», «Modificados», «Eliminados» y «Renombrados». Los casos de la propuesta llevan su identificador completo, por ejemplo `FR-001-C01`.",
+    "en": "In the common model, bring OpenSpec's per-capability deltas together in `changes/<change>/deltas.md` under ‘Added’, ‘Modified’, ‘Removed’ and ‘Renamed’. Give each proposed case its full ID, for example `FR-001-C01`."
   },
   "relaciones": [],
   "procedencia": {

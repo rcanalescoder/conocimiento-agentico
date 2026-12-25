@@ -9,7 +9,7 @@ import { dirname, join } from 'node:path';
 
 // Default values. Do not change them here: whatever differs in your project goes in .claude/hooks/project.json.
 // The note goes into a folder that Git does not track.
-const NOTE = 'throwaway/where-we-left-off.md';
+const NOTE = 'throwaway/workpoint.md';
 const CHANGES = 'changes';
 const TASKS = 'tasks.md';
 

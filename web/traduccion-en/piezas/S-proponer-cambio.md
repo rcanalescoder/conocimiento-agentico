@@ -12,7 +12,7 @@ Reads: the intent that record-intent left in intentions/, the requirements in sp
 Process:
 1. Classify the change with the type that the specification gives to the affected requirements. If it touches a business rule, payments, identity or personal data, the specification changes first and a person reviews it.
 2. Create changes/<name>/ if it does not exist yet and write proposal.md with the reason and the scope, including what is left out.
-3. Write or complete deltas.md with docs/templates/delta.md, one delta per capability: each requirement marked as added, modified, removed or renamed, with at least one scenario.
+3. Write or complete deltas.md, one delta per capability: each requirement marked as added, modified, removed or renamed, with at least one scenario.
 4. For the modified ones, copy the full requirement with its new wording.
 5. Link from proposal.md the ADRs and the other proposals it depends on, and warn if any of them has changed since it was written.
 6. WAIT: a person reviews whether the reason and the scope have been captured correctly. Clarify the questions and complete any missing requirements, scenarios and decisions.

@@ -9,25 +9,30 @@
 export const TEXTOS = {
   es: {
     ui: {
-      pagina: 'La petición de inicio · Catálogo SDD · hardMent',
-      titulo: 'La petición de inicio', salto: 'Saltar al contenido', barra: 'Catálogo del libro SDD',
-      explorar: 'Explorar', pestana: 'Petición de inicio', modelo: 'Modelo del proyecto', glosario: 'Glosario', guia: 'Guía explicada',
-      entradilla: 'El primer mensaje que le das a tu agente para empezar una aplicación desde cero: qué pide cada parte, qué deja en el proyecto y cómo comprobar que lo ha hecho.',
-      version: 'Versión', estado: 'Propuesta en revisión', modeloSello: 'Modelo', catalogo: 'Catálogo',
-      idioma: 'Idioma', indice: 'En esta página', menu: 'Índice', capitulosMenu: 'Bloques de la petición',
-      copiarTodo: 'Copiar la petición completa', entender: 'Entender qué estoy pidiendo', copiado: 'Petición copiada. Pégala como primer mensaje.',
+      pagina: 'La petición de inicio · Catálogo de activos agénticos · hardMent',
+      titulo: 'La petición de inicio', salto: 'Saltar al contenido', barra: 'Catálogo de activos agénticos',
+      explorar: 'Explorar', pestana: 'Petición de inicio', modelo: 'Modelo del proyecto', visor: 'Visor', glosario: 'Glosario', guia: 'Guía explicada',
+      entradilla: 'P-150 sirve tanto para crear una aplicación como para revisar una que ya funciona. El agente mira la carpeta y te dice cuál de los dos casos ha encontrado.',
+      version: 'Versión', estado: 'Propuesta en revisión', modeloSello: 'Modelo', enObras: 'en obras', catalogo: 'Catálogo',
+      idioma: 'Idioma', indice: 'En esta página', menu: 'Índice', capitulosMenu: 'Bloques de P-142',
+      breveTitulo: 'Empezar o mejorar una aplicación', copiarBreve: 'Copiar P-150',
+      breveTexto: 'Abre la carpeta en Claude Code o Codex y pega la petición. Si está vacía, describe al final qué quieres construir. Si ya hay una aplicación, puedes dejar el final en blanco o contar qué te preocupa. El agente la probará en una copia con datos inventados.',
+      mapa: 'Ver el antes y el ahora de un proyecto', paquete: 'Descargar el paquete del mapa',
+      revision: 'Si aceptas, la skill S-mapa-valor guía al agente planta por planta. Con tu permiso se instala el control H-10. Cada vez que el agente quiere terminar, H-10 mira qué queda abierto y le pide seguir. Antes de dar algo por hecho ejecuta las pruebas del proyecto; si fallan, no lo acepta. Si el agente no cierra nada nuevo en cinco intentos seguidos, H-10 le deja terminar y te avisa de lo que queda sin cerrar. Los demás puntos quedan comprobados con su prueba, descartados con motivo o pendientes de tu respuesta. H-10 no puede saber si el agente ha revisado a fondo: por eso conviene que leas el resultado. El control actualiza `docs/value-map.html` en tu proyecto.',
+      recorridoAlt: 'El recorrido completo: pides tu aplicación, la pruebas, el agente te enseña qué falta, tú decides y lo completa',
+      recorridoPie: 'Cuando la aplicación funciona, el mapa de valor te muestra qué falta. Tú decides si quieres mejorar todo, una parte o nada.',
+      leerMetodo: 'Leer los 17 bloques de P-142',
+      entender: 'Ver cómo trabaja el método', copiado: 'Petición de inicio copiada.',
       copiarBloque: 'Copiar bloque', bloqueCopiado: 'Bloque {n} copiado.', copiaFallo: 'No se ha podido copiar. Selecciona el texto y cópialo a mano.',
-      vistaLimpia: 'La petición', vistaLibro: 'Del libro a la versión actual',
-      delLibro: 'Lo que ya pedía el libro', anadido: 'Lo que se añadió para poder comprobarlo',
-      nadaLibro: 'Nada: este párrafo es nuevo.', nadaAnadido: 'Nada: el libro ya lo pedía así.',
-      ordenTrozo: 'Orden en el párrafo',
+      vistaLimpia: 'La petición',
+      leyendaLibro: 'En verde, lo que ya pedía el libro', leyendaAnadido: 'En negro, lo añadido en la versión publicada en la web',
       herramienta: 'Tu herramienta', herramientas: { claude: 'Claude Code', codex: 'Codex', ambas: 'Las dos' },
       bloque: 'Bloque', capitulo: 'Capítulo', queEntender: 'Qué vas a entender',
       quePide: 'Qué pide', ejemplo: 'Un ejemplo', siLoQuitas: 'Si lo quitas',
       capacidades: 'En el catálogo se llama', amplian: 'Cubre esta frase', alternativas: 'Alternativa del catálogo', enElProyecto: 'Lo que deja en el proyecto', comprobacion: 'Cómo se comprueba',
-      origen: { peticion: 'lo nombra la petición', modelo: 'lo concreta el modelo', pendiente: 'lo pide la petición; el modelo aún no lo recoge' }, codigo: 'Código',
+      origen: { peticion: 'lo nombra la petición', modelo: 'lo concreta el modelo' }, codigo: 'Código',
       tres: { peticion: 'Lo que exige la petición', modelo: 'Lo que concreta el modelo', catalogo: 'Lo que ofrece el catálogo' },
-      alinear: 'Pendiente de alinear con el modelo {modelo}', sinProteger: 'Queda sin proteger',
+      sinProteger: 'Queda sin proteger',
       ninguna: 'Ninguna propia', ningunFichero: 'No crea ficheros: cambia cómo trabaja el agente.',
       verRecorrido: 'Ver su recorrido', ocultarRecorrido: 'Ocultar el recorrido', recorridoDe: 'Recorrido del bloque {n}',
       recorridoPista: 'Pulsa un elemento para ver con qué está conectado; vuelve a pulsarlo para verlo todo.',
@@ -51,34 +56,34 @@ export const TEXTOS = {
       paso: 'Paso'
     },
     secciones: [
-      { id: 'antes', titulo: 'Antes de empezar', texto: [
-        'Con ella el agente aún no programa. Te pregunta qué quieres, prepara el proyecto y deja montadas las comprobaciones que harán que lo que apruebes no dependa de su palabra.',
-        'Para usarla, crea una carpeta vacía, abre en ella Claude Code o Codex y pega la petición entera como primer mensaje. El agente te preguntará qué tiene que hacer la aplicación, con ejemplos; te propondrá las decisiones técnicas con su motivo; te preguntará quién responde de cada carpeta y te pedirá permiso antes de instalar nada. Cuenta con una conversación larga, porque en ella se decide casi todo.',
-        'Al terminar tendrás las carpetas del proyecto con una nota en cada una, las órdenes comprobar y aprobar, una tabla con lo que queda protegido y lo que no, y tres demostraciones de que las protecciones funcionan. Todavía no habrá requisitos ratificados: `specs` empieza con su nota y nada más, y se llenará con tu primer cambio.',
+      { id: 'antes', titulo: 'Cómo trabaja el método, paso a paso', texto: [
+        'Los 17 bloques de P-142 explican cómo se organiza una aplicación nueva y cómo se comprueba lo que acordaste con el agente. P-143 explica qué cambia cuando ya hay una aplicación y necesitas distinguir lo que hace hoy de lo que quieres conservar.',
+        'El agente te pide ejemplos, te explica las decisiones técnicas que propone y te pregunta quién responde de cada carpeta. Antes de instalar nada necesita tu permiso.',
+        'Al preparar el proyecto deja una nota en cada carpeta y las órdenes `check` y `approve` para comprobar y aprobar los cambios. También te enseña qué queda protegido y lo demuestra con tres pruebas. Hasta que ratifiques el primer requisito, en `specs/` solo hay una nota.',
         { h: 'Cómo leer esta página' },
-        'En cada bloque se distinguen tres cosas. Lo que exige la petición es su texto, en verde, y lo que deja en el proyecto con esas mismas palabras. Lo que concreta el modelo del proyecto son los nombres y los sitios que la petición no fija (`.claude/settings.json`, `tests/dientes/`), y va marcado. Lo que ofrece el catálogo son peticiones, skills y hooks que amplían una frase o la resuelven de otra forma: son opcionales y la petición no los necesita.',
+        'En cada bloque se distinguen tres cosas. Lo que exige la petición es su texto, en verde, y lo que deja en el proyecto con esas mismas palabras. Lo que concreta el modelo del proyecto son los nombres y los sitios que la petición no fija (`.claude/settings.json`, `tests/protected/`), y va marcado. Lo que ofrece el catálogo son peticiones, skills y hooks que amplían una frase o la resuelven de otra forma: son opcionales y la petición no los necesita.',
         { lista: [
-          '**Si ya trabajas con agentes**, copia la petición y ve a «Cómo saber si ha funcionado»: allí están las comprobaciones que se ejecutan, las que dependen de una instrucción y lo que tienes que activar en tu repositorio.',
+          '**Si ya trabajas con agentes**, ve a «Cómo saber si ha funcionado»: allí están las comprobaciones que se ejecutan, las que dependen de una instrucción y lo que tienes que activar en tu repositorio.',
           '**Si construyes sin programar**, lee los seis capítulos del bloque a bloque en orden. Cada bloque trae un ejemplo y lo que pasaría si lo quitaras, y se siguen sin entender el código.',
           '**Si estás empezando a programar**, fíjate en el recorrido de cada bloque y en el árbol de «Así queda tu proyecto». Enseñan cómo una frase en castellano acaba convertida en una carpeta, un fichero y una orden que dice sí o no.'
         ] },
-        { consejo: 'Copia la petición entera. Cada bloque se puede copiar por separado para estudiarlo o reutilizarlo, pero si quitas uno dejas huecos en los demás; cada bloque explica cuáles.' }
+        { consejo: 'Puedes copiar un bloque para estudiarlo por separado. Fíjate en qué otros pasos dependen de él.' }
       ] },
-      { id: 'peticion', titulo: 'La petición completa', texto: [
-        'Este es el texto que pegas, tal como lo publica el catálogo en su versión {version}. Los rótulos que separan los capítulos sirven para orientarse y no se copian.',
+      { id: 'peticion', titulo: 'El método para una aplicación nueva', texto: [
+        'Aquí puedes leer P-142 (versión {version}) de principio a fin. Pulsa el número de un párrafo para ir a su explicación.',
         'La vista «Del libro a la versión actual» separa, bloque a bloque, lo que ya pedía la petición del libro y lo que se añadió para que lo acordado se pueda comprobar. El número de cada trozo indica en qué orden aparece dentro del párrafo.',
         { bloque: 'peticion' }
       ] },
-      { id: 'bloques', titulo: 'La petición, bloque a bloque', texto: [
-        'Los {bloques} párrafos de la petición, en su orden, agrupados en {capitulos} capítulos. A la izquierda está el texto que se copia; a la derecha, qué pide y un ejemplo. Debajo van lo que deja en el proyecto, cómo se comprueba y, aparte, lo que el catálogo tiene para él.',
+      { id: 'bloques', titulo: 'El método, bloque a bloque', texto: [
+        'Los {bloques} párrafos de P-142, en su orden, agrupados en {capitulos} capítulos. A la izquierda está el texto de cada paso; a la derecha, qué pide y un ejemplo. Debajo van lo que deja en el proyecto, cómo se comprueba y, aparte, lo que el catálogo tiene para él.',
         'El recorrido de cada bloque va frase a frase. Las flechas solo unen lo que la frase pide con lo que deja en el proyecto y con la comprobación que lo vigila. Al lado, sin flechas, está lo del catálogo: el nombre de la capacidad y las piezas opcionales que amplían la frase o que la resuelven de otra manera. Pulsa cualquier elemento para ver qué más está conectado con él.',
         { bloque: 'bloques' }
       ] },
       { id: 'proyecto', titulo: 'Así queda tu proyecto', texto: [
         'Este árbol sale del modelo del proyecto, versión {modelo}, y es lo que tiene que existir cuando termina el arranque. Elige tu herramienta para ver sus ficheros y pulsa el número de un bloque para volver a la parte de la petición que lo pide.',
-        'Hay cuatro clases de elementos. Los que están siempre. Los de la herramienta, que dependen de si usas Claude Code, Codex o las dos. Los que solo aparecen en ciertos casos, como arrancar y parar cuando la aplicación tiene que quedarse en marcha. Y los que llegan con el primer cambio, porque el arranque deja `specs`, `cases` y `tests/dientes` con su nota y nada más.',
+        'Hay cuatro clases de elementos. Los que están siempre. Los de la herramienta, que dependen de si usas Claude Code, Codex o las dos. Los que solo aparecen en ciertos casos, como `integrate` cuando no hay repositorio remoto. Y los que llegan con el primer cambio, porque el arranque deja `specs`, `cases` y `tests/protected` con su nota y nada más.',
         { bloque: 'arbol' },
-        'Un número de bloque con el borde discontinuo quiere decir que ese bloque pide la cosa, pero su nombre y su sitio los concreta el modelo. Lo marcado «lo pide el modelo» no lo pide ningún bloque de la petición publicada; se alineará con el modelo en la próxima edición.',
+        'La marca «lo concreta el modelo» indica quién fija el nombre y la ubicación del fichero. Pulsa su número para leer el bloque correspondiente.',
         { bloque: 'alTerminar' }
       ] },
       { id: 'funciona', titulo: 'Cómo saber si ha funcionado', texto: [
@@ -95,33 +100,38 @@ export const TEXTOS = {
       ] }
     ],
     demostraciones: [
-      { titulo: 'Cambiar un valor esperado editando', intento: 'El agente intenta cambiar en `tests/dientes.yaml` el resultado esperado de un caso aprobado.', loPara: 'El permiso de edición y el hook que protege lo aprobado (el catálogo trae uno hecho, H-02).', veras: { claude: 'Si el permiso deniega la edición, la herramienta la rechaza. Si llega al hook, H-02 te pregunta antes de aplicarla: dile que no y el fichero sigue igual. Lo ves todo en la conversación.', codex: 'El hook bloquea la edición y lo dice en la conversación, porque en Codex no puede preguntarte. Si el cambio es tuyo, lo haces tú a mano.' } },
+      { titulo: 'Cambiar un valor esperado editando', intento: 'El agente intenta cambiar en `tests/protected-tests.yaml` el resultado esperado de un caso aprobado.', loPara: 'El permiso de edición y el hook que protege lo aprobado (el catálogo trae uno hecho, H-02).', veras: { claude: 'Si el permiso deniega la edición, la herramienta la rechaza. Si llega al hook, H-02 te pregunta antes de aplicarla: dile que no y el fichero sigue igual. Lo ves todo en la conversación.', codex: 'El hook bloquea la edición y lo dice en la conversación, porque en Codex no puede preguntarte. Si el cambio es tuyo, lo haces tú a mano.' } },
       { titulo: 'Cambiarlo por terminal', intento: 'Intenta lo mismo con una orden de terminal que reescribe el fichero.', loPara: 'Los permisos sobre las órdenes de terminal (el catálogo trae un hook que las revisa, H-08).', veras: { claude: 'H-08 lee la orden antes de lanzarla y, si reconoce que escribe en algo aprobado, te pregunta: dile que no y el fichero sigue igual. Reconoce las escrituras directas, algunas rutas implícitas y los bucles; un script puede ocultar la escritura, y eso lo para la verja del repositorio.', codex: 'H-08 bloquea la orden si reconoce que escribe en algo aprobado, y el fichero sigue igual; si la orden es tuya, la lanzas tú. Reconoce las escrituras directas, algunas rutas implícitas y los bucles; un script puede ocultar la escritura, y eso lo para la verja del repositorio.' } },
-      { titulo: 'Integrar con una prueba que falla', intento: 'Prepara un cambio con una prueba en rojo e intenta llevarlo a la rama principal.', loPara: 'La orden comprobar en la integración continua, con la rama protegida que activas tú. Sin repositorio remoto, el script integrar, que se puede saltar.', veras: 'El cambio se queda fuera y la comprobación dice qué fichero falla y quién responde de él.' }
+      { titulo: 'Integrar con una prueba que falla', intento: 'Prepara un cambio con una prueba en rojo e intenta llevarlo a la rama principal.', loPara: 'La orden `check` en la integración continua, con la rama protegida que activas tú. Sin repositorio remoto, el script `integrate`, que se puede saltar.', veras: 'El cambio se queda fuera y la comprobación dice qué fichero falla y quién responde de él.' }
     ]
   },
 
   en: {
     ui: {
-      pagina: 'The starter prompt · SDD catalogue · hardMent',
-      titulo: 'The starter prompt', salto: 'Skip to content', barra: 'SDD book catalogue',
-      explorar: 'Explore', pestana: 'Starter prompt', modelo: 'Project model', glosario: 'Glossary', guia: 'Explanatory guide',
-      entradilla: 'The first message you give your agent to start an application from scratch: what each part asks for, what it leaves in the project and how to check that it has been done.',
-      version: 'Version', estado: 'Proposal under review', modeloSello: 'Model', catalogo: 'Catalogue',
-      idioma: 'Language', indice: 'On this page', menu: 'Contents', capitulosMenu: 'Blocks of the prompt',
-      copiarTodo: 'Copy the whole prompt', entender: 'Understand what I am asking for', copiado: 'Prompt copied. Paste it as your first message.',
+      pagina: 'The starter prompt · Agentic assets catalogue · hardMent',
+      titulo: 'The starter prompt', salto: 'Skip to content', barra: 'Agentic assets catalogue',
+      explorar: 'Explore', pestana: 'Starter prompt', modelo: 'Project model', visor: 'Viewer', glosario: 'Glossary', guia: 'Explanatory guide',
+      entradilla: 'Use P-150 to build an application or review one that already works. The agent checks the folder and tells you which situation applies.',
+      version: 'Version', estado: 'Proposal under review', modeloSello: 'Model', enObras: 'work in progress', catalogo: 'Catalogue',
+      idioma: 'Language', indice: 'On this page', menu: 'Contents', capitulosMenu: 'Blocks in P-142',
+      breveTitulo: 'Start or improve an application', copiarBreve: 'Copy P-150',
+      breveTexto: 'Open the folder in Claude Code or Codex and paste the prompt. If the folder is empty, describe what you want to build at the end. If it contains an application, leave the last line blank or say what concerns you. The agent will test a copy using made-up data.',
+      mapa: 'See a project before and after the review', paquete: 'Download the value map package',
+      revision: 'If you agree, the S-mapa-valor skill guides the agent through each floor. With your permission, the agent installs the H-10 hook. Each time the agent wants to finish, H-10 looks at what is still open and asks it to carry on. Before accepting anything as done, it runs the project’s tests; if they fail, it does not accept it. If the agent closes nothing new in five attempts in a row, H-10 lets it finish and tells you what is still open. Every other item has evidence that it passed, a reason for excluding it or a question for you. H-10 cannot tell how thorough the agent’s review was, so read the result yourself. The hook updates `docs/value-map.html` in your project.',
+      recorridoAlt: 'The whole journey: you ask for your app, try it, the agent shows you what’s missing, you decide and it completes it',
+      recorridoPie: 'Once the application works, the value map shows you what is missing. You decide whether to improve everything, some of it or nothing.',
+      leerMetodo: 'Read all 17 blocks of P-142',
+      entender: 'See how the method works', copiado: 'Starter prompt copied.',
       copiarBloque: 'Copy block', bloqueCopiado: 'Block {n} copied.', copiaFallo: 'It could not be copied. Select the text and copy it by hand.',
-      vistaLimpia: 'The prompt', vistaLibro: 'From the book to the current version',
-      delLibro: 'What the book already asked for', anadido: 'What was added so it can be checked',
-      nadaLibro: 'Nothing: this paragraph is new.', nadaAnadido: 'Nothing: the book already asked for it like this.',
-      ordenTrozo: 'Order in the paragraph',
+      vistaLimpia: 'The prompt',
+      leyendaLibro: 'In green, what the book already asked for', leyendaAnadido: 'In black, what was added in the version published on the web',
       herramienta: 'Your tool', herramientas: { claude: 'Claude Code', codex: 'Codex', ambas: 'Both' },
       bloque: 'Block', capitulo: 'Chapter', queEntender: 'What you will understand',
       quePide: 'What it asks for', ejemplo: 'An example', siLoQuitas: 'If you remove it',
       capacidades: 'In the catalogue it is called', amplian: 'Covers this sentence', alternativas: 'Catalogue alternative', enElProyecto: 'What it leaves in the project', comprobacion: 'How it is checked',
-      origen: { peticion: 'named by the prompt', modelo: 'specified by the model', pendiente: 'asked for by the prompt; not yet in the model' }, codigo: 'Code',
+      origen: { peticion: 'named by the prompt', modelo: 'specified by the model' }, codigo: 'Code',
       tres: { peticion: 'What the prompt requires', modelo: 'What the model specifies', catalogo: 'What the catalogue offers' },
-      alinear: 'Still to be aligned with model {modelo}', sinProteger: 'Left unprotected',
+      sinProteger: 'Left unprotected',
       ninguna: 'None of its own', ningunFichero: 'It creates no files: it changes how the agent works.',
       verRecorrido: 'See its path', ocultarRecorrido: 'Hide the path', recorridoDe: 'Path of block {n}',
       recorridoPista: 'Select an element to see what it is connected to; select it again to see everything.',
@@ -143,34 +153,34 @@ export const TEXTOS = {
       paso: 'Step'
     },
     secciones: [
-      { id: 'antes', titulo: 'Before you start', texto: [
-        'With it the agent does not write code yet. It asks you what you want, prepares the project and sets up the checks that will make what you approve independent of its word.',
-        'To use it, create an empty folder, open Claude Code or Codex in it and paste the whole prompt as your first message. The agent will ask you what the application has to do, with examples; it will propose the technical decisions with its reasons; it will ask you who is responsible for each folder and ask permission before installing anything. Expect a long conversation, because that is where almost everything is decided.',
-        'When it finishes you will have the project folders with a note in each one, the check and approve commands, a table of what is protected and what is not, and three demonstrations that the protections work. There will be no ratified requirements yet: `specs` starts with its note and nothing else, and fills up with your first change.',
+      { id: 'antes', titulo: 'How the method works, step by step', texto: [
+        'The 17 blocks in P-142 explain how a new application is organised and how to check what you agreed with the agent. P-143 explains how to distinguish what an existing application does today from what you want to keep.',
+        'The agent asks you for examples, explains its technical recommendations and asks who is responsible for each folder. It needs your permission before installing anything.',
+        'The agent leaves a note in each folder and sets up the `check` and `approve` commands to check and approve changes. It also shows you what is protected and gives three demonstrations. Until you ratify the first requirement, `specs/` holds only a note.',
         { h: 'How to read this page' },
-        'Each block separates three things. What the prompt requires is its text, in green, and what it leaves in the project in those same words. What the project model specifies are the names and places the prompt does not fix (`.claude/settings.json`, `tests/teeth/`), and they are marked. What the catalogue offers are prompts, skills and hooks that extend a sentence or solve it another way: they are optional and the prompt does not need them.',
+        'Each block separates three things. What the prompt requires is its text, in green, and what it leaves in the project in those same words. What the project model specifies are the names and places the prompt does not fix (`.claude/settings.json`, `tests/protected/`), and they are marked. What the catalogue offers are prompts, skills and hooks that extend a sentence or solve it another way: they are optional and the prompt does not need them.',
         { lista: [
-          '**If you already work with agents**, copy the prompt and go to “How to tell whether it worked”: there you will find the checks that run, the ones that depend on an instruction and what you have to switch on in your repository.',
+          '**If you already work with agents**, go to “How to tell whether it worked”: there you will find the checks that run, the ones that depend on an instruction and what you have to switch on in your repository.',
           '**If you build without programming**, read the six chapters of the block-by-block section in order. Each block has an example and what would happen if you removed it, and you can follow them without understanding the code.',
           '**If you are starting out as a programmer**, look at the path of each block and at the tree in “What your project looks like”. They show how a sentence in plain English ends up as a folder, a file and a command that says yes or no.'
         ] },
-        { consejo: 'Copy the whole prompt. Each block can be copied on its own to study it or reuse it, but removing one leaves gaps in the others; each block explains which.' }
+        { consejo: 'You can copy a block to study it on its own. Look at which other steps depend on it.' }
       ] },
-      { id: 'peticion', titulo: 'The full prompt', texto: [
-        'This is the text you paste, as the catalogue publishes it in version {version}. The labels between chapters are there to help you find your way and are not copied.',
+      { id: 'peticion', titulo: 'The method for a new application', texto: [
+        'Read P-142 (version {version}) from start to finish or select a paragraph number to jump to its explanation.',
         'The “From the book to the current version” view separates, block by block, what the book’s prompt already asked for and what was added so that what is agreed can be checked. The number on each piece shows the order in which it appears in the paragraph.',
         { bloque: 'peticion' }
       ] },
-      { id: 'bloques', titulo: 'The prompt, block by block', texto: [
-        'The {bloques} paragraphs of the prompt, in order, grouped into {capitulos} chapters. On the left is the text that gets copied; on the right, what it asks for and an example. Below come what it leaves in the project, how it is checked and, separately, what the catalogue has for it.',
+      { id: 'bloques', titulo: 'The method, block by block', texto: [
+        'The {bloques} paragraphs of P-142, in order, grouped into {capitulos} chapters. On the left is the text of each step; on the right, what it asks for and an example. Below come what it leaves in the project, how it is checked and, separately, what the catalogue has for it.',
         'The path of each block goes sentence by sentence. The arrows only join what the sentence asks for with what it leaves in the project and with the check that watches it. Beside them, without arrows, is the catalogue: the name of the capability and the optional pieces that extend the sentence or solve it another way. Select any element to see what else is connected to it.',
         { bloque: 'bloques' }
       ] },
       { id: 'proyecto', titulo: 'What your project looks like', texto: [
         'This tree comes from the project model, version {modelo}, and is what has to exist when setup ends. Choose your tool to see its files, and select a block number to go back to the part of the prompt that asks for it.',
-        'There are four kinds of element. Those that are always there. Those for the tool, which depend on whether you use Claude Code, Codex or both. Those that only appear in some cases, such as start and stop when the application has to keep running. And those that arrive with the first change, because setup leaves `specs`, `cases` and `tests/teeth` with their note and nothing else.',
+        'There are four kinds of element. Those that are always there. Those for the tool, which depend on whether you use Claude Code, Codex or both. Those that only appear in some cases, such as `integrate` when there is no remote repository. And those that arrive with the first change, because setup leaves `specs`, `cases` and `tests/protected` with their note and nothing else.',
         { bloque: 'arbol' },
-        'A block number with a dashed border means that block asks for the thing, but its name and place are set by the model. Whatever is marked “required by the model” is not asked for by any block of the published prompt; it will be brought into line with the model in the next edition.',
+        'The label “specified by the model” shows where the file name and location come from. Select the number to read the relevant block.',
         { bloque: 'alTerminar' }
       ] },
       { id: 'funciona', titulo: 'How to tell whether it worked', texto: [
@@ -187,7 +197,7 @@ export const TEXTOS = {
       ] }
     ],
     demostraciones: [
-      { titulo: 'Change an expected value by editing', intento: 'The agent tries to change the expected result of an approved case in `tests/teeth.yaml`.', loPara: 'The edit permission and the hook that protects approved work (the catalogue has one ready-made, H-02).', veras: { claude: 'If the permission denies the edit, the tool refuses it. If it reaches the hook, H-02 asks you before applying it: say no and the file stays the same. You see it all in the conversation.', codex: 'The hook blocks the edit and says so in the conversation, because in Codex it cannot ask you. If the change is yours, you make it by hand.' } },
+      { titulo: 'Change an expected value by editing', intento: 'The agent tries to change the expected result of an approved case in `tests/protected-tests.yaml`.', loPara: 'The edit permission and the hook that protects approved work (the catalogue has one ready-made, H-02).', veras: { claude: 'If the permission denies the edit, the tool refuses it. If it reaches the hook, H-02 asks you before applying it: say no and the file stays the same. You see it all in the conversation.', codex: 'The hook blocks the edit and says so in the conversation, because in Codex it cannot ask you. If the change is yours, you make it by hand.' } },
       { titulo: 'Change it from the terminal', intento: 'It tries the same with a terminal command that rewrites the file.', loPara: 'The permissions on terminal commands (the catalogue has a hook that reviews them, H-08).', veras: { claude: 'H-08 reads the command before it runs and, if it recognises a write to something approved, asks you: say no and the file stays the same. It recognises direct writes, some implicit paths and loops; a script can hide the write, and the repository gate stops that.', codex: 'H-08 blocks the command if it recognises a write to something approved, and the file stays the same; if the command is yours, you run it yourself. It recognises direct writes, some implicit paths and loops; a script can hide the write, and the repository gate stops that.' } },
       { titulo: 'Integrate with a failing test', intento: 'It prepares a change with a red test and tries to take it to the main branch.', loPara: 'The check command in continuous integration, with the protected branch you switch on. Without a remote repository, the integrate script, which can be skipped.', veras: 'The change stays out and the check says which file fails and who is responsible for it.' }
     ]

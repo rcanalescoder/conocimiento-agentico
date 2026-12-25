@@ -25,8 +25,7 @@
   "recomendaciones": [
     {
       "titulo": "Prepara la entrega con la skill",
-      "texto": "Úsala cuando los cambios ya estén en la rama principal y las pruebas hayan pasado sobre ese commit. Reúne los cambios, anota el paquete, escribe la vuelta atrás y espera a que alguien decida. No publica por su cuenta.",
-      "pieza": "S-entregar"
+      "texto": "La skill entregar 1.1 está en propuesta, pendiente de revisión, y se puede usar mientras tanto. Úsala cuando los cambios ya estén en la rama principal y las pruebas hayan pasado sobre ese commit. Reúne los cambios, anota el paquete, lo construye y lo prueba en una copia limpia, escribe la vuelta atrás y espera a que alguien decida. Si la copia limpia no se construye o sus pruebas fallan, no publica."
     },
     {
       "titulo": "Escribe los cambios para quien los va a usar",

@@ -8,20 +8,20 @@ import { existsSync, lstatSync, readFileSync, realpathSync, statSync } from 'nod
 import { dirname, isAbsolute, join, parse, posix, relative, resolve, sep } from 'node:path';
 
 // Default values. Do not change them here: whatever differs in your project goes in .claude/hooks/project.json. H-08 reads the same keys.
-const FOLDERS = ['cases/', 'tests/teeth/', '.claude/', '.codex/'];
-const FILES = ['docs/constitution.md', 'tests/teeth.yaml'];
-// The ratified tests, one per line: "- test: tests/fee.test.mjs" (key "approved"); the Spanish form "- prueba:" is read too.
+const FOLDERS = ['cases/', 'tests/protected/', '.claude/', '.codex/'];
+const FILES = ['docs/constitution.md', 'tests/protected-tests.yaml'];
+// The ratified tests, one per line: "- test: tests/fee.test.mjs" (key "approved"); the Spanish form "- test:" is read too.
 // Tests that are not on the list can be created and changed without permission. If the project has no list, none is protected.
-const INVENTORY = 'tests/teeth.yaml';
+const INVENTORY = 'tests/protected-tests.yaml';
 // A specification is ratified if it says so in a line such as "Status: ratified".
 const SPECIFICATIONS = 'specs/';
-const RATIFIED = /^\W*(estado|status)\W+(ratificad[ao]|aprobad[ao]|ratified|approved)(?![\w-])/im;
+const RATIFIED = /^\W*status\W+ratified(?![\w-])/im;
 // If the entry starts with a header (between two "---", with or without a BOM), the status is read only there and only in column 0: an indented key (that of a nested block) or a line of the body does not count. Without a header, a line of the text is enough.
 const isRatified = (text) => {
   text = text.replace(/^\uFEFF/, '');
   const header = /^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(text);
   if (!header) return RATIFIED.test(text);
-  const field = /^(estado|status)[ \t]*:.*$/im.exec(header[1]);
+  const field = /^status[ \t]*:.*$/im.exec(header[1]);
   return Boolean(field) && RATIFIED.test(field[0]);
 };
 
@@ -148,7 +148,7 @@ function ratifiedTests(root, configuredInventory) {
   if (!existsSync(path)) return [];
   const text = readFileSync(path, 'utf8');
   // Each entry starts on a "- " line and is checked on its own. An ambiguous entry blocks: better not to edit than to trust a list that cannot be understood.
-  const keys = { requirement: 'requirement', requisito: 'requirement', case: 'case', caso: 'case', test: 'test', prueba: 'test' };
+  const keys = { requirement: 'requirement', case: 'case', test: 'test' };
   const read = (raw) => {
     let v = raw.trim();
     const quote = /^["']/.exec(v);
@@ -195,7 +195,7 @@ function ratifiedTests(root, configuredInventory) {
       if (name in fields) block(`${inventory} repeats a key inside an entry.`);
       fields[name] = value;
     }
-    if (!fields.test) block(`${inventory} has an entry without its "test:" line (or "prueba:"), or with more than one.`);
+    if (!fields.test) block(`${inventory} has an entry without its "test:" line, or with more than one.`);
     if (fields.case && !fields.requirement) block(`${inventory} has a case without its requirement.`);
     // One test can cover several cases: what cannot be repeated is the pair of requirement and case.
     if (fields.requirement && fields.case) {

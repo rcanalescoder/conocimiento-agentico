@@ -3,11 +3,11 @@ name: consultar-antecedentes
 description: Buscar decisiones o aprendizajes de otros proyectos para una pregunta concreta y proponer qué se puede aprovechar en el actual.
 ---
 
-Versión: 1.1
+Versión: 1.2
 
 Usar cuando: queda una decisión abierta y la persona pide antecedentes o señala un proyecto donde se resolvió algo parecido.
 
-Lee: la pregunta, las reglas vigentes del proyecto actual y docs/catalogo-proyectos.md. Cada entrada del catálogo da el nombre del proyecto y un enlace autorizado a sus aprendizajes.
+Lee: la pregunta, las reglas vigentes del proyecto actual y docs/project-catalogue.md. Cada entrada del catálogo da el nombre del proyecto y un enlace autorizado a sus aprendizajes.
 
 Proceso:
 1. Concretar qué necesitamos decidir. Consultar las entradas pertinentes del catálogo y seguir sus enlaces hasta la fuente original. Si falta acceso, indicar qué fuente no se pudo abrir.

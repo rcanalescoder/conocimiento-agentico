@@ -29,7 +29,7 @@
         [
           "Al interrumpirse una sesión se pierde el estado del trabajo",
           "Fichero de relevo y hooks de inicio, fin y compactación",
-          "docs/relevo.md, .claude/settings.json"
+          "docs/handover.md, .claude/settings.json"
         ],
         [
           "Lo que no se ve puede quedar sin revisar",
@@ -50,7 +50,7 @@
       "tipo": "ejemplo",
       "titulo": "Una tarea de horas que se interrumpe",
       "parrafos": [
-        "Una tarea larga se corta a mitad por un límite de uso. Si todo estaba solo en el chat, hay que averiguar qué se hizo, qué falta y desde dónde seguir. Con este montaje, el estado de la tarea se guarda en un fichero, docs/relevo.md, y el agente lo actualiza. Se pueden configurar hooks (órdenes que se ejecutan solas) para leerlo al empezar y recordarlo al terminar. Ante un corte repentino puede quedar atrasado, así que conviene actualizarlo también a mitad de una tarea larga.",
+        "Una tarea larga se corta a mitad por un límite de uso. Si todo estaba solo en el chat, hay que averiguar qué se hizo, qué falta y desde dónde seguir. Con este montaje, el estado de la tarea se guarda en un fichero, docs/handover.md, y el agente lo actualiza. Se pueden configurar hooks (órdenes que se ejecutan solas) para leerlo al empezar y recordarlo al terminar. Ante un corte repentino puede quedar atrasado, así que conviene actualizarlo también a mitad de una tarea larga.",
         "Quien retome el trabajo, sea otra sesión u otra persona, puede empezar por ese fichero en lugar de por la conversación. Recargar las mismas instrucciones al comenzar una sesión ayuda a recordar las reglas, pero no conserva por sí solo el estado de una ejecución larga."
       ]
     },
@@ -64,7 +64,7 @@
   "recomendaciones": [
     {
       "titulo": "Empieza por un mapa breve del proyecto",
-      "texto": "Escribe en pocas líneas qué es el producto, con qué tecnología se construye y dónde están el código, las pruebas y la especificación. Deja el detalle en otros ficheros. La petición prepara además dos scripts para arrancar y parar la aplicación.",
+      "texto": "Escribe en pocas líneas qué es el producto, con qué tecnología se construye y dónde están el código, las pruebas y la especificación. Deja el detalle en otros ficheros. La petición prepara además dos scripts, `start` y `stop`, para arrancar y parar la aplicación.",
       "pieza": "P-018"
     },
     {

@@ -20,8 +20,8 @@
   ],
   "capacidadesPropuestas": [],
   "aplicabilidad": {
-    "es": "En un proyecto con el modelo común, usa `tareas.md` en lugar de `tasks.md`; los hooks del catálogo buscan esos nombres.",
-    "en": "In a project using the common model, keep the tasks in `tasks.md`; the catalogue hooks look for that name."
+    "es": "En el modelo común, las tareas de OpenSpec corresponden a `changes/<cambio>/tasks.md`, que leen los hooks del catálogo. Si cambia un requisito, revisa antes `deltas.md` de esa carpeta.",
+    "en": "In the common model, OpenSpec tasks correspond to `changes/<change>/tasks.md`, which the catalogue hooks read. If a requirement changes, update `deltas.md` in that folder first."
   },
   "relaciones": [],
   "procedencia": {

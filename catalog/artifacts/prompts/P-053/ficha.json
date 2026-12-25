@@ -8,12 +8,12 @@
   },
   "descripcion": null,
   "grupo": "Peticiones que añaden los estudios recientes",
-  "version": "2.0",
-  "huella": "sha256:1ca655acda1a4547c026fc86d94d0571ae2235070614309f97aab957b330bd75",
+  "version": "2.1",
+  "huella": "sha256:3a411e1bedc7c80fcd5494965e227985ec92363a17f6dec6e74a1d59fb473a0f",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:098b3ec7d9288786b79f9eeae7b98bcb3043076befaff27a756b4cd8479aefcf"
+    "version": "2.0",
+    "huella": "sha256:1ca655acda1a4547c026fc86d94d0571ae2235070614309f97aab957b330bd75"
   },
   "capacidades": [
     "CAP-0014"
@@ -28,5 +28,6 @@
     "fuente": "libro",
     "pagina": "375"
   },
-  "estado": "publicado-en-el-libro"
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:1ca655acda1a4547c026fc86d94d0571ae2235070614309f97aab957b330bd75"
 }

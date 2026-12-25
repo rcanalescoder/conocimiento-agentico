@@ -1,1 +1,1 @@
-Revisa esta prueba con la guía, la regla y el diff. Señala aserciones vacías, pruebas omitidas y valores copiados del propio código.
+Revisa esta prueba con la guía de pruebas (`docs/testing-guide.md` o la que use el proyecto), la regla y el diff. Señala aserciones vacías, pruebas omitidas y valores copiados del propio código. Si dejas informe, usa `docs/reviews/REV-NNNN.md` o la ruta de revisiones del proyecto.

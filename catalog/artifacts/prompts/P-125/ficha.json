@@ -20,8 +20,8 @@
     "es": "Enlaza la especificación con los ficheros que describe y cada requisito con su prueba."
   },
   "aplicabilidad": {
-    "es": "Sin restricciones conocidas",
-    "en": "No known restrictions"
+    "es": "`targets` y `[@test]` son de Tessl. En el modelo común, los ficheros que implementan el requisito van en `is-implemented-by` dentro de `relations`. El nombre de la prueba empieza por el identificador completo del caso de `cases/<requisito>.md`. Si está protegida, se registra en `tests/protected-tests.yaml`.",
+    "en": "`targets` and `[@test]` belong to Tessl. In the common model, list the files implementing the requirement under `is-implemented-by` in `relations`. The test name starts with the full case ID from `cases/<requirement>.md`. Record protected tests in `tests/protected-tests.yaml`."
   },
   "relaciones": [],
   "procedencia": {

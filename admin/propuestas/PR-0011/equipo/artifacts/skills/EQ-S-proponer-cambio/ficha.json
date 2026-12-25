@@ -1,0 +1,41 @@
+{
+  "id": "EQ-S-proponer-cambio",
+  "alias": [
+    "eq-proponer-cambio"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "Proponer un cambio, con la plantilla del delta incluida"
+  },
+  "descripcion": {
+    "es": "Preparar un cambio como propuesta aislada, con su motivo, su alcance y sus deltas, sin tocar la especificación aprobada. Usar al empezar cualquier cambio que modifique el comportamiento y antes de planificar. Trae la plantilla del delta por si el proyecto no la tiene."
+  },
+  "version": "1.2",
+  "huella": "sha256:ff958d894a06bac523e34a8aed36f2ae8fb4b75b8ed4e07786e0c677c359f2d7",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.1",
+    "huella": "sha256:135fa3267d3916ecc30cbdd0f612f77367c6fa1483da21602683691c0bb54c60"
+  },
+  "capacidades": [
+    "CAP-0093"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "equipo",
+    "iteracion": "Nombres universales: el catálogo pasa al modelo 3.0 en obras (D-53)"
+  },
+  "estado": "propuesta",
+  "adapta": "S-proponer-cambio",
+  "desde": "2026-12-23",
+  "adaptaBase": {
+    "version": "2.2",
+    "huella": "sha256:052d46cca265bcccd63904342b3acca03edda396b88002000fc5542bb6294205"
+  }
+}

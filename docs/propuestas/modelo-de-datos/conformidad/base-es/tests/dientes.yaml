@@ -1,0 +1,12 @@
+- requisito: FR-001
+  caso: FR-001-C01
+  version: 1
+  prueba: tests/dientes/FR-001.test.mjs
+  valor: 32
+  responsable: Ana Pérez
+- requisito: FR-001
+  caso: FR-001-C02
+  version: 1
+  prueba: tests/dientes/FR-001.test.mjs
+  valor: 212
+  responsable: Ana Pérez

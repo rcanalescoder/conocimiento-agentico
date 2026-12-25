@@ -11,12 +11,12 @@
   "descripcion": {
     "es": "Buscar decisiones o aprendizajes de otros proyectos para una pregunta concreta y proponer qué se puede aprovechar en el actual."
   },
-  "version": "1.1",
-  "huella": "sha256:32e307b87c6590230922dbff92adb21356c97267d118a4fc5bfe0bdbd1c8da45",
+  "version": "1.2",
+  "huella": "sha256:669cfa5eb7b9ed4ee04f6931fbad2f6cc61466ed6ada9520634be67d9fab3b90",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:df891badb2461073922f1f610d287f3ecafda21e24f7fc4b2ba54874d73ab3ac"
+    "version": "1.1",
+    "huella": "sha256:32e307b87c6590230922dbff92adb21356c97267d118a4fc5bfe0bdbd1c8da45"
   },
   "capacidades": [],
   "capacidadesPropuestas": [

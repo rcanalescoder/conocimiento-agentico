@@ -23,8 +23,8 @@
     "es": "Crea una carpeta de cambio con propuesta, diseño, tareas y deltas, sin tocar specs/."
   },
   "aplicabilidad": {
-    "es": "En un proyecto con el modelo común, usa `propuesta.md` en lugar de `proposal.md`; los hooks del catálogo buscan esos nombres.",
-    "en": "In a project using the common model, keep the proposal in `proposal.md`; the catalogue hooks look for that name."
+    "es": "En el modelo común, la carpeta del cambio de OpenSpec corresponde a `changes/<cambio>/`. Guarda el motivo y el alcance en `proposal.md` con `status: proposed`, el diseño en `plan.md`, las tareas en `tasks.md` y los deltas en `deltas.md`, sin tocar `specs/`.",
+    "en": "In the common model, the OpenSpec change folder corresponds to `changes/<change>/`. Keep the reason and scope in `proposal.md` with `status: proposed`, the design in `plan.md`, the tasks in `tasks.md` and the deltas in `deltas.md`, without touching `specs/`."
   },
   "relaciones": [],
   "procedencia": {

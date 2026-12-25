@@ -15,17 +15,37 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { primerInvisible } from '../../build/nucleo.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.resolve(AQUI, '../..');
 
 export function cargaGuia() {
   const ctx = { window: {} };
-  vm.runInNewContext(fs.readFileSync(path.join(RAIZ, 'web/traduccion-en/guia-en.js'), 'utf8'), ctx);
+  const f = path.join(RAIZ, 'web/traduccion-en/guia-en.js');
+  vm.runInNewContext(sinInvisibles(f, fs.readFileSync(f, 'utf8')), ctx);
+  // También los valores ya interpretados: en un .js pueden venir escritos como '\u00AD'.
+  sinInvisibles(f, JSON.stringify(ctx.window.MAPA_EN), { escapado: true });
   return ctx.window.MAPA_EN;
 }
-const lee = f => fs.existsSync(f) ? fs.readFileSync(f, 'utf8') : null;
-const leeJson = f => { const t = lee(f); return t === null ? null : JSON.parse(t); };
+// La traducción llega al agente igual que el original, así que tampoco puede llevar caracteres invisibles (los mismos que rechaza el
+// generador, build/nucleo.mjs). Si alguno aparece, no se construye nada: se dice el fichero, la línea y el código.
+export function sinInvisibles(f, texto, { escapado = false } = {}) {
+  const h = primerInvisible(texto);
+  if (h) throw new Error(`[invisible] ${path.relative(RAIZ, f)}${escapado ? ' (escrito como escape)' : ':' + h.linea} ${h.codigo}: carácter invisible en una traducción; escribe su código o quítalo`);
+  return texto;
+}
+const lee = f => fs.existsSync(f) ? sinInvisibles(f, fs.readFileSync(f, 'utf8')) : null;
+// JSON.stringify no escapa los invisibles: al volver a escribir lo leído salen tal cual los que venían como \u202E.
+export const leeJson = f => { const t = lee(f); if (t === null) return null; const v = JSON.parse(t); sinInvisibles(f, JSON.stringify(v), { escapado: true }); return v; };
+
+/** La configuración de un hook en inglés (claves inglesas), con la orden ya traducida si la hay. La usan el ZIP y el catálogo inglés que lee el MCP. */
+export function configuracionHookEn(contenidoEs, orden, ordenCodex) {
+  const h = JSON.parse(contenidoEs);
+  const ingles = { event: h.evento, matcher: h.matcher, command: orden !== undefined ? orden : h.orden, ...(h.siFalla === 'block' ? { onFailure: 'block' } : {}),
+    ...(h.codex ? { codex: { event: h.codex.evento, matcher: h.codex.matcher, command: ordenCodex !== undefined ? ordenCodex : h.codex.orden, timeout: h.codex.timeout, ...(h.codex.onFailure ? { onFailure: h.codex.onFailure } : {}) } } : {}) };
+  return JSON.stringify(ingles, null, 2) + '\n';
+}
 
 export function construye(catalogo, { avisa = () => {} } = {}) {
   const guia = cargaGuia();
@@ -77,6 +97,8 @@ export function construye(catalogo, { avisa = () => {} } = {}) {
         else if (p.programa) avisa(`el hook ${p.id} no tiene su programa en inglés`);
       }
     }
+    // El texto exacto del hook en inglés (claves inglesas), el mismo que lleva el ZIP y el que entrega el MCP: una sola fuente.
+    if (p.tipo === 'hook' && p.contenido) x.configuracion = configuracionHookEn(p.contenido, x.orden, x.ordenCodex);
     if (Object.keys(x).length) salida.piezas[p.id] = x;
   }
 

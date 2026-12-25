@@ -32,6 +32,7 @@ Con cualquiera de estos casos, `node build/construir.mjs` da error y **no escrib
 | `[sin-capacidad]` | Una pieza no está enlazada a ninguna capacidad, o apunta a una capacidad que no existe. |
 | `[referencia]` | Algo apunta a lo que no existe: una capacidad a una dimensión inexistente, o una entrada de `cambios.json` a un elemento que no está en `equipo/` (o que dice que se retiró y sigue ahí). |
 | `[relacion]` | Una pieza se relaciona o adapta una pieza inexistente, se relaciona consigo misma, o la capa del libro intenta «adaptar» (solo lo puede hacer el equipo). |
+| `[adaptacion]` | Una adaptación del equipo se hizo sobre una versión de su base que ya no es la vigente: su `adaptaBase` (versión y huella de la base) no coincide con la base de hoy. Hay que revisar la adaptación sobre la base nueva, poner su versión y su huella en `adaptaBase` y aprobarla otra vez. También salta si una pieza lleva `adaptaBase` sin `adapta`. Una adaptación ya aprobada sin `adaptaBase` solo da aviso; una propuesta nueva sin él no se puede consolidar ni revisar. |
 
 Además, `node web/publicar.mjs` solo publica ediciones selladas.
 

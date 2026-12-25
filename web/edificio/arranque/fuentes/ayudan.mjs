@@ -119,7 +119,7 @@ export const AYUDAN = {
     'P-028': ['Redacta escenarios por regla y señala dudas abiertas.', 'Draft scenarios per rule and flag open questions.'],
     'P-144': ['De las cinco situaciones, propón casos para las que se apliquen, con sus resultados, y espera aprobación.', 'Propose cases and outcomes for whichever of the five situations apply and await approval.'],
     'P-122': ['Enlaza decisiones y propuestas de las que depende el cambio y comprueba si variaron.', 'Link decisions and proposals the change depends on and check for revisions.'],
-    'S-escenarios': ['Desarrolla el escenario del delta y somételo a ratificación. La skill deja un .feature por capacidad en tests/, con el identificador del caso en cada escenario.', 'Develop the delta scenario and submit it for ratification. The skill leaves one .feature per capability under tests/, with the case identifier in each scenario.', 'alternativa'],
+    'S-escenarios': ['Desarrolla el escenario del delta y somételo a ratificación. Si usas tests/*.feature, empieza el nombre de cada escenario con el identificador completo del caso.', 'Develop the delta scenario and submit it for ratification. If you use tests/*.feature, start each scenario name with the full case ID.', 'alternativa'],
   },
   '5.2': {
     'S-casos-limite': ['Guarda la tabla ratificada y pasa a escribir las pruebas.', 'Save the ratified table and move on to writing tests.'],
@@ -193,7 +193,7 @@ export const AYUDAN = {
     'P-015': ['Propone errores verosímiles por regla y dónde introducirlos. No los aplica.', 'Proposes plausible faults per rule and where to introduce them. It does not apply them.', 2],
   },
   '13.1': {
-    'P-017': ['Incluye las carpetas y la secuencia de trabajo en CLAUDE.md.', 'Put the folders and workflow in CLAUDE.md.'],
+    'P-017': ['Añade las carpetas y el orden de trabajo a AGENTS.md o, si solo usas Claude Code, a CLAUDE.md.', 'Put the folders and workflow in AGENTS.md, or in CLAUDE.md if you only use Claude Code.'],
     'P-055': ['Explica para cada regla la acción, el motivo y sus límites.', 'Give each rule an action, rationale and limits.'],
   },
   '13.3': {
@@ -223,6 +223,6 @@ export const AYUDAN = {
     'P-139': ['Tras activar la protección, demuestra que un cambio de valor espera revisión.', 'After enabling protection, show that a changed value awaits review.'],
   },
   '16.8': {
-    'S-cierre': ['Relaciona requisito y código y aporta la salida de pruebas al cierre.', 'Links requirement and code and provides test output at closure.'],
+    'S-cierre': ['Relaciona requisito y código y enlaza el registro de ejecución al cierre.', 'Links requirement and code and links to the execution log at closure.'],
   },
 };

@@ -22,7 +22,7 @@
       "tipo": "texto",
       "titulo": "Qué protege cada capa",
       "parrafos": [
-        "Pedirlo en la petición de arranque orienta al agente, pero no le obliga. Un hook que bloquee la edición de ficheros de pruebas lo impide solo para sus herramientas de edición, y tiene grietas, como se ve en la tabla."
+        "Pedirlo por escrito orienta al agente, pero no le obliga. Un hook que bloquee la edición de ficheros de pruebas lo impide solo para sus herramientas de edición, y tiene grietas, como se ve en la tabla."
       ]
     },
     {

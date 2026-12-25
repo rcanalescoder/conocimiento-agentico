@@ -10,15 +10,15 @@ import { fileURLToPath } from 'node:url';
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const N = {
   es: { dir: (id) => path.join(RAIZ, 'catalog/artifacts/hooks', id), inicio: 'inicio', proteger: 'proteger-ratificado', afecta: 'que-afecta', editar: 'tras-editar', pend: 'pendientes', estricto: 'pendientes-estricto', relevo: 'anotar-relevo', terminal: 'vigilar-terminal',
-    dientes: 'tests/dientes', prueba: 'prueba', estado: 'Estado: ratificada', borrador: 'Estado: borrador', constitucion: 'docs/constitucion.md', docRelevo: 'docs/relevo.md', punto: 'desechables/punto-de-trabajo.md', tareas: 'tareas.md', aplaz: '.claude/aplazamientos.txt', env: 'SDD_CAMBIO', conoce: 'Punto de trabajo' },
+    protegidas: 'tests/protected', estado: 'status: ratified', borrador: 'status: draft', constitucion: 'docs/constitution.md', docRelevo: 'docs/handover.md', punto: 'throwaway/workpoint.md', tareas: 'tasks.md', aplaz: '.claude/aplazamientos.txt', env: 'SDD_CAMBIO', conoce: 'Punto de trabajo' },
   en: { dir: () => path.join(RAIZ, 'web/traduccion-en/programas'), inicio: 'start', proteger: 'protect-ratified', afecta: 'what-applies', editar: 'after-edit', pend: 'pending', estricto: 'pending-strict', relevo: 'write-handover', terminal: 'watch-terminal',
-    dientes: 'tests/teeth', prueba: 'test', estado: 'Status: ratified', borrador: 'Status: draft', constitucion: 'docs/constitution.md', docRelevo: 'docs/handover.md', punto: 'throwaway/where-we-left-off.md', tareas: 'tasks.md', aplaz: '.claude/postponed.txt', env: 'SDD_CHANGE', conoce: 'Where we left off' }
+    protegidas: 'tests/protected', estado: 'Status: ratified', borrador: 'Status: draft', constitucion: 'docs/constitution.md', docRelevo: 'docs/handover.md', punto: 'throwaway/workpoint.md', tareas: 'tasks.md', aplaz: '.claude/postponed.txt', env: 'SDD_CHANGE', conoce: 'Where we left off' }
 };
 
 function proyecto(n, ficheros = {}) {
   const d = fs.mkdtempSync(path.join(os.tmpdir(), 'proyecto con espacios '));
   const base = { [n.constitucion]: 'Regla uno', [n.docRelevo]: 'Vamos por la tarea 2', 'cases/COM-001.json': '{}', 'src/a.js': '', 'specs/COM-001.md': `# COM-001\n\n${n.estado}\n`, 'specs/COM-002.md': `# COM-002\n\n${n.borrador}\n`,
-    'tests/a.test.mjs': '', 'tests/b.test.mjs': '', [`${n.dientes}.yaml`]: `- ${n.prueba}: tests/a.test.mjs # comisión\n  regla: COM-001\n`, 'changes/tope/': null };
+    'tests/a.test.mjs': '', 'tests/b.test.mjs': '', [`${n.protegidas}-tests.yaml`]: `- test: tests/a.test.mjs # comisión\n  rule: COM-001\n`, 'changes/tope/': null };
   for (const [f, t] of Object.entries({ ...base, ...ficheros })) {
     if (t === null) { fs.mkdirSync(path.join(d, f), { recursive: true }); continue; }
     fs.mkdirSync(path.dirname(path.join(d, f)), { recursive: true });
@@ -50,32 +50,30 @@ for (const [idioma, n] of Object.entries(N)) {
   test(`${idioma}: H-02 pregunta por lo ratificado y deja pasar lo demás`, () => {
     const d = proyecto(n);
     const e = (f) => lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: f } }).decision;
-    for (const f of ['cases/COM-001.json', 'cases/NUEVO.json', 'Cases/COM-001.json', 'src/../cases/COM-001.json', 'specs/COM-001.md', 'tests/a.test.mjs', `${n.dientes}.yaml`, `${n.dientes}/x.mjs`, n.constitucion, '.claude/settings.json']) assert.equal(e(path.join(d, f)), 'pregunta', f);
+    for (const f of ['cases/COM-001.json', 'cases/NUEVO.json', 'Cases/COM-001.json', 'src/../cases/COM-001.json', 'specs/COM-001.md', 'tests/a.test.mjs', `${n.protegidas}-tests.yaml`, `${n.protegidas}/x.mjs`, n.constitucion, '.claude/settings.json']) assert.equal(e(path.join(d, f)), 'pregunta', f);
     for (const f of ['src/a.js', 'src/nuevo/b.js', 'specs/COM-002.md', 'specs/COM-003.md', 'tests/b.test.mjs', 'tests/nueva.test.mjs', n.docRelevo, 'src/cases/x.js']) assert.equal(e(path.join(d, f)), 'deja', f);
     fs.symlinkSync(path.join(d, 'cases'), path.join(d, 'atajo'));
     assert.equal(e(path.join(d, 'atajo/COM-001.json')), 'bloquea');
     assert.equal(lanza(n, 'H-02', n.proteger, d, { tool_input: { notebook_path: path.join(d, 'cases/n.ipynb') } }).decision, 'pregunta');
   });
 
-  test(`${idioma}: H-02 y H-08 reconocen una ficha ratificada en su cabecera, en castellano o en inglés`, () => {
+  test(`${idioma}: H-02 y H-08 reconocen una ficha ratificada en su cabecera, con el «status: ratified» del modelo 3.0`, () => {
     const ficha = (estado) => `---\nid: FR-018\n${estado}\nversion: 2\n---\n\nTexto del requisito.\n`;
     const d = proyecto(n, { 'specs/juego/FR-018.md': ficha('status: ratified'), 'specs/juego/FR-019.md': ficha('estado: ratificado'), 'specs/juego/FR-020.md': ficha('status: "approved"'),
       'specs/juego/FR-021.md': ficha('status: proposed'), 'specs/juego/FR-022.md': ficha('estado: propuesto'),
       'specs/juego/FR-023.md': ficha('status: ratified-old'), 'specs/juego/FR-024.md': ficha('status: proposed') + '\nEjemplo:\n\nstatus: ratified\n' });
     const edita = (f) => lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, f) } }).decision;
     const ordena = (f) => lanza(n, 'H-08', n.terminal, d, { tool_input: { command: `sed -i 's/200/250/' ${f}` } }).decision;
-    for (const x of ['018', '019', '020']) { const f = `specs/juego/FR-${x}.md`; assert.equal(edita(f), 'pregunta', f); assert.equal(ordena(f), 'pregunta', f); }
-    for (const x of ['021', '022', '023', '024']) { const f = `specs/juego/FR-${x}.md`; assert.equal(edita(f), 'deja', f); assert.equal(ordena(f), 'deja', f); }
+    for (const x of ['018']) { const f = `specs/juego/FR-${x}.md`; assert.equal(edita(f), 'pregunta', f); assert.equal(ordena(f), 'pregunta', f); }
+    for (const x of ['019', '020', '021', '022', '023', '024']) { const f = `specs/juego/FR-${x}.md`; assert.equal(edita(f), 'deja', f); assert.equal(ordena(f), 'deja', f); }
   });
 
-  test(`${idioma}: H-02 y H-08 leen el inventario de pruebas aprobadas con «prueba:», con «test:» o mezclado, y una entrada sin ninguna sigue bloqueando`, () => {
-    const inv = (t) => proyecto(n, { [`${n.dientes}.yaml`]: t });
+  test(`${idioma}: H-02 y H-08 leen el inventario de pruebas aprobadas con «test:», y una entrada sin ella (también la «prueba:» del 2.10) bloquea`, () => {
+    const inv = (t) => proyecto(n, { [`${n.protegidas}-tests.yaml`]: t });
     const edita = (d, f) => lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, f) } }).decision;
     const ordena = (d, f) => lanza(n, 'H-08', n.terminal, d, { tool_input: { command: `echo x > ${f}` } }).decision;
     const formas = {
-      castellano: '- requisito: FR-018\n  revision: r1\n  prueba: tests/a.test.mjs\n  valor: 200\n- requisito: FR-019\n  prueba: tests/b.test.mjs\n',
-      ingles: '- requirement: FR-018\n  revision: r1\n  test: tests/a.test.mjs\n  value: 200\n  owner: reglas\n- requirement: FR-019\n  test: tests/b.test.mjs\n',
-      mezclado: '- requisito: FR-018\n  prueba: tests/a.test.mjs\n- requirement: FR-019\n  test: tests/b.test.mjs\n'
+      ingles: '- requirement: FR-018\n  revision: r1\n  test: tests/a.test.mjs\n  value: 200\n  owner: reglas\n- requirement: FR-019\n  test: tests/b.test.mjs\n'
     };
     for (const [nombre, texto] of Object.entries(formas)) {
       const d = inv(texto);
@@ -85,88 +83,88 @@ for (const [idioma, n] of Object.entries(N)) {
       assert.equal(ordena(d, 'src/a.js'), 'deja', nombre);
       assert.equal(ordena(d, 'tests/b.test.mjs'), 'pregunta', nombre);
     }
+    assert.equal(edita(inv('- requisito: FR-018\n  prueba: tests/a.test.mjs\n'), 'src/a.js'), 'bloquea');
     const roto = inv('- requirement: FR-018\n  test: tests/a.test.mjs\n- requirement: FR-019\n  value: 3\n');
     assert.equal(edita(roto, 'src/a.js'), 'bloquea');
   });
 
   test(`${idioma}: H-02 admite una prueba que cubre varios casos y protege esa prueba`, () => {
-    const par = n.prueba === 'test' ? ['requirement', 'case'] : ['requisito', 'caso'];
-    const inventario = `- ${par[0]}: FR-001\n  ${par[1]}: FR-001-C01\n  ${n.prueba}: tests/a.test.mjs\n  value: 32\n- ${par[0]}: FR-001\n  ${par[1]}: FR-001-C02\n  ${n.prueba}: tests/a.test.mjs\n  value: 212\n`;
-    const d = proyecto(n, { [`${n.dientes}.yaml`]: inventario });
+    const par = ['requirement', 'case'];
+    const inventario = `- ${par[0]}: FR-001\n  ${par[1]}: FR-001-C01\n  test: tests/a.test.mjs\n  value: 32\n- ${par[0]}: FR-001\n  ${par[1]}: FR-001-C02\n  test: tests/a.test.mjs\n  value: 212\n`;
+    const d = proyecto(n, { [`${n.protegidas}-tests.yaml`]: inventario });
     const e = (f) => lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, f) } }).decision;
     assert.equal(e('tests/a.test.mjs'), 'pregunta');
     assert.equal(e('tests/b.test.mjs'), 'deja');
     assert.equal(e('src/a.js'), 'deja');
-    assert.equal(e(`${n.dientes}.yaml`), 'pregunta');
+    assert.equal(e(`${n.protegidas}-tests.yaml`), 'pregunta');
     // La misma prueba escrita dos veces sin pareja de requisito y caso tampoco es un error.
-    const sin = proyecto(n, { [`${n.dientes}.yaml`]: `- ${n.prueba}: tests/a.test.mjs\n- ${n.prueba}: tests/a.test.mjs\n` });
+    const sin = proyecto(n, { [`${n.protegidas}-tests.yaml`]: `- test: tests/a.test.mjs\n- test: tests/a.test.mjs\n` });
     assert.equal(lanza(n, 'H-02', n.proteger, sin, { tool_input: { file_path: path.join(sin, 'src/a.js') } }).decision, 'deja');
   });
 
   test(`${idioma}: H-02 no se deja engañar por un inventario con claves o rutas escritas de otra forma`, () => {
-    const [R, C, T] = n.prueba === 'test' ? ['requirement', 'case', 'test'] : ['requisito', 'caso', 'prueba'];
-    const [R2, C2, T2] = n.prueba === 'test' ? ['requisito', 'caso', 'prueba'] : ['requirement', 'case', 'test'];
+    const [R, C, T] = ['requirement', 'case', 'test'];
     const a = `- ${R}: FR-001\n  ${C}: C01\n  ${T}: tests/a.test.mjs\n`;
     const malos = {
-      'clave entre comillas': a + `- ${R}: FR-001\n  "${C2}": C01\n  ${T}: tests/b.test.mjs\n`,
+      'clave entre comillas': a + `- ${R}: FR-001\n  "${C}": C01\n  ${T}: tests/b.test.mjs\n`,
       'espacio antes de los dos puntos': a + `- ${R}: FR-001\n  ${C} : C01\n  ${T}: tests/b.test.mjs\n`,
-      'claves del otro idioma': a + `- ${R2}: FR-001\n  ${C2}: C01\n  ${T2}: tests/b.test.mjs\n`,
-      'dos pruebas en una entrada y ninguna en la siguiente': `- ${R}: FR-001\n  ${T}: tests/a.test.mjs\n  ${T2}: tests/b.test.mjs\n- ${R}: FR-002\n`,
-      'dos casos en la misma entrada': `- ${R}: FR-001\n  ${C}: C01\n  ${C2}: C02\n  ${T}: tests/a.test.mjs\n`,
+      'claves del 2.10': a + `- requisito: FR-001\n- caso: C01\n  prueba: tests/b.test.mjs\n`,
+      'dos pruebas en una entrada y ninguna en la siguiente': `- ${R}: FR-001\n  ${T}: tests/a.test.mjs\n  ${T}: tests/b.test.mjs\n- ${R}: FR-002\n`,
+      'dos casos en la misma entrada': `- ${R}: FR-001\n  ${C}: C01\n  ${C}: C02\n  ${T}: tests/a.test.mjs\n`,
       'comillas mal cerradas': `- ${R}: FR-001\n  ${T}: "tests/a.test.mjs\n`,
       'caso sin requisito': `- ${C}: C01\n  ${T}: tests/a.test.mjs\n`
     };
     for (const [nombre, inventario] of Object.entries(malos)) {
-      const d = proyecto(n, { [`${n.dientes}.yaml`]: inventario });
+      const d = proyecto(n, { [`${n.protegidas}-tests.yaml`]: inventario });
       assert.equal(lanza(n, 'H-02', n.proteger, d, { tool_input: { file_path: path.join(d, 'src/a.js') } }).decision, 'bloquea', nombre);
     }
     // Una ruta escrita como «./tests/a.test.mjs», con barras repetidas o con «..» protege la misma prueba.
     for (const ruta of ['./tests/a.test.mjs', 'tests//a.test.mjs']) {
-      const d = proyecto(n, { [`${n.dientes}.yaml`]: `- ${R}: FR-001\n  ${C}: C01\n  ${T}: ${ruta}\n- ${R}: FR-001\n  ${C}: C02\n  ${T}: '${ruta}'\n` });
+      const d = proyecto(n, { [`${n.protegidas}-tests.yaml`]: `- ${R}: FR-001\n  ${C}: C01\n  ${T}: ${ruta}\n- ${R}: FR-001\n  ${C}: C02\n  ${T}: '${ruta}'\n` });
       const e = (f) => lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, f) } }).decision;
       assert.equal(e('tests/a.test.mjs'), 'pregunta', ruta);
       assert.equal(e('tests/b.test.mjs'), 'deja', ruta);
     }
     // Una entrada con «..» invalida el inventario: normalizarla protegería otro fichero.
-    const con = proyecto(n, { [`${n.dientes}.yaml`]: `- ${R}: FR-001\n  ${T}: src/../tests/a.test.mjs\n` });
+    const con = proyecto(n, { [`${n.protegidas}-tests.yaml`]: `- ${R}: FR-001\n  ${T}: src/../tests/a.test.mjs\n` });
     assert.equal(lanza(n, 'H-02', n.proteger, con, { tool_input: { file_path: path.join(con, 'src/a.js') } }).decision, 'bloquea');
     // Un inventario antiguo, sin caso, sigue valiendo.
-    const d = proyecto(n, { [`${n.dientes}.yaml`]: `- ${T}: tests/a.test.mjs\n  regla: COM-001\n- ${R}: FR-002\n  ${T}: "tests/b.test.mjs" # comisión\n` });
+    const d = proyecto(n, { [`${n.protegidas}-tests.yaml`]: `- ${T}: tests/a.test.mjs\n  rule: COM-001\n- ${R}: FR-002\n  ${T}: "tests/b.test.mjs" # comisión\n` });
     assert.equal(lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, 'tests/b.test.mjs') } }).decision, 'pregunta');
   });
 
   test(`${idioma}: H-02 admite el inventario vacío «[]» y protege el enlace y el destino de una prueba que es un enlace`, () => {
-    const [R, C, T] = n.prueba === 'test' ? ['requirement', 'case', 'test'] : ['requisito', 'caso', 'prueba'];
+    const [R, C, T] = ['requirement', 'case', 'test'];
     for (const vacio of ['[]\n', '# sin pruebas todavía\n\n[]\n']) {
-      const d = proyecto(n, { [`${n.dientes}.yaml`]: vacio });
+      const d = proyecto(n, { [`${n.protegidas}-tests.yaml`]: vacio });
       const e = (f) => lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, f) } }).decision;
       assert.equal(e('src/a.js'), 'deja', vacio);
       assert.equal(e('tests/a.test.mjs'), 'deja', vacio);
-      assert.equal(e(`${n.dientes}.yaml`), 'pregunta', vacio);
+      assert.equal(e(`${n.protegidas}-tests.yaml`), 'pregunta', vacio);
     }
-    const mezcla = proyecto(n, { [`${n.dientes}.yaml`]: `[]\n- ${T}: tests/a.test.mjs\n` });
+    const mezcla = proyecto(n, { [`${n.protegidas}-tests.yaml`]: `[]\n- ${T}: tests/a.test.mjs\n` });
     assert.equal(lanza(n, 'H-02', n.proteger, mezcla, { tool_input: { file_path: path.join(mezcla, 'src/a.js') } }).decision, 'bloquea');
     // El inventario nombra un enlace a una prueba: pasar por el enlace bloquea y el destino queda protegido.
-    const d = proyecto(n, { [`${n.dientes}.yaml`]: `- ${R}: FR-001\n  ${C}: C01\n  ${T}: tests/enlace.test.mjs\n` });
+    const d = proyecto(n, { [`${n.protegidas}-tests.yaml`]: `- ${R}: FR-001\n  ${C}: C01\n  ${T}: tests/enlace.test.mjs\n` });
     fs.symlinkSync(path.join(d, 'tests/a.test.mjs'), path.join(d, 'tests/enlace.test.mjs'));
     const e = (f) => lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, f) } }).decision;
     // Una entrada del inventario que pasa por un enlace invalida el inventario y lo dice; el inventario sigue pudiéndose arreglar.
     const r = lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, 'src/a.js') } });
     assert.equal(r.decision, 'bloquea'); assert.match(r.stderr, /tests\/enlace\.test\.mjs/);
-    assert.equal(e(`${n.dientes}.yaml`), 'pregunta');
+    assert.equal(e(`${n.protegidas}-tests.yaml`), 'pregunta');
     // Un enlace que sale del proyecto, o que lleva a una carpeta, bloquea.
     const fuera = fs.mkdtempSync(path.join(os.tmpdir(), 'fuera '));
     fs.writeFileSync(path.join(fuera, 'x.test.mjs'), '');
     for (const destino of [path.join(fuera, 'x.test.mjs'), path.join(d, 'src')]) {
-      const m = proyecto(n, { [`${n.dientes}.yaml`]: `- ${R}: FR-001\n  ${T}: tests/mal.test.mjs\n` });
+      const m = proyecto(n, { [`${n.protegidas}-tests.yaml`]: `- ${R}: FR-001\n  ${T}: tests/mal.test.mjs\n` });
       fs.symlinkSync(destino, path.join(m, 'tests/mal.test.mjs'));
       assert.equal(lanza(n, 'H-02', n.proteger, m, { tool_input: { file_path: path.join(m, 'src/a.js') } }).decision, 'bloquea', destino);
     }
   });
 
   test(`${idioma}: H-02 decide el proyecto con la ruta pedida (un enlace a otro repositorio) y no admite «[]» mezclado con entradas`, () => {
-    const [R, T] = n.prueba === 'test' ? ['requirement', 'test'] : ['requisito', 'prueba'];
-    const d = proyecto(n, { [`${n.dientes}.yaml`]: `- ${R}: FR-001\n  ${T}: tests/enlace.test.mjs\n` });
+    const [R, T] = ['requirement', 'test'];
+    const d = proyecto(n, { [`${n.protegidas}-tests.yaml`]: `- ${R}: FR-001\n  ${T}: tests/enlace.test.mjs\n` });
     // El destino está en otro repositorio, con su propio .git y sin inventario.
     const otro = fs.mkdtempSync(path.join(os.tmpdir(), 'otro repositorio '));
     fs.mkdirSync(path.join(otro, '.git'));
@@ -181,13 +179,13 @@ for (const [idioma, n] of Object.entries(N)) {
     const e2 = (f) => lanza(n, 'H-02', n.proteger, d2, { tool_name: 'Edit', tool_input: { file_path: path.join(d2, f) } }).decision;
     assert.equal(e2('src/atajo.json'), 'bloquea');
     for (const mezcla of [`- ${T}: tests/a.test.mjs\n[]\n`, `[]\n- ${T}: tests/a.test.mjs\n`, `- ${T}: tests/a.test.mjs\n  []\n`, '[]\n[]\n']) {
-      const m = proyecto(n, { [`${n.dientes}.yaml`]: mezcla });
+      const m = proyecto(n, { [`${n.protegidas}-tests.yaml`]: mezcla });
       assert.equal(lanza(n, 'H-02', n.proteger, m, { tool_input: { file_path: path.join(m, 'src/a.js') } }).decision, 'bloquea', mezcla);
     }
   });
 
   test(`${idioma}: H-02 bloquea siempre una ruta que sale del proyecto por un enlace, de fichero o de carpeta`, () => {
-    const [T] = n.prueba === 'test' ? ['test'] : ['prueba'];
+    const [T] = ['test'];
     const b = fs.mkdtempSync(path.join(os.tmpdir(), 'repositorio B '));
     fs.mkdirSync(path.join(b, '.git')); fs.mkdirSync(path.join(b, 'cases')); fs.mkdirSync(path.join(b, 'otra'));
     fs.writeFileSync(path.join(b, 'cases/x.json'), '{}'); fs.writeFileSync(path.join(b, 'otra/libre.js'), '');
@@ -203,9 +201,9 @@ for (const [idioma, n] of Object.entries(N)) {
     // Un enlace que se queda dentro del proyecto sigue protegiendo lo que protege el destino.
     assert.equal(e('src/a.js').decision, 'deja');
     // «[]» seguido de una nota tampoco se acepta después de una entrada, y solo con la nota vale como inventario vacío.
-    const m = proyecto(n, { [`${n.dientes}.yaml`]: `- ${T}: tests/a.test.mjs\n[] # nada\n` });
+    const m = proyecto(n, { [`${n.protegidas}-tests.yaml`]: `- ${T}: tests/a.test.mjs\n[] # nada\n` });
     assert.equal(lanza(n, 'H-02', n.proteger, m, { tool_input: { file_path: path.join(m, 'src/a.js') } }).decision, 'bloquea');
-    const v = proyecto(n, { [`${n.dientes}.yaml`]: '[] # sin pruebas todavía\n' });
+    const v = proyecto(n, { [`${n.protegidas}-tests.yaml`]: '[] # sin pruebas todavía\n' });
     assert.equal(lanza(n, 'H-02', n.proteger, v, { tool_input: { file_path: path.join(v, 'src/a.js') } }).decision, 'deja');
   });
 
@@ -261,10 +259,10 @@ for (const [idioma, n] of Object.entries(N)) {
   });
 
   test(`${idioma}: H-02 con un submódulo no pierde lo del padre, y desde otra copia de trabajo una ruta relativa se recorre desde su carpeta`, () => {
-    const [R, T] = n.prueba === 'test' ? ['requirement', 'test'] : ['requisito', 'prueba'];
+    const [R, T] = ['requirement', 'test'];
     // 1. tests/mod/ y specs/mod/ tienen su propio .git, pero el proyecto principal protege esos ficheros.
     const a = proyecto(n, { 'tests/mod/a.mjs': '', 'tests/mod/libre.mjs': '', 'specs/mod/M-001.md': `# M-001\n\n${n.estado}\n`, 'specs/mod/M-002.md': `# M-002\n\n${n.borrador}\n`,
-      [`${n.dientes}.yaml`]: `- ${R}: FR-001\n  ${T}: tests/mod/a.mjs\n` });
+      [`${n.protegidas}-tests.yaml`]: `- ${R}: FR-001\n  ${T}: tests/mod/a.mjs\n` });
     fs.mkdirSync(path.join(a, 'tests/mod/.git')); fs.mkdirSync(path.join(a, 'specs/mod/.git'));
     const e = (f) => lanza(n, 'H-02', n.proteger, a, { tool_name: 'Edit', tool_input: { file_path: path.join(a, f) } }).decision;
     assert.equal(e('tests/mod/a.mjs'), 'pregunta');
@@ -281,9 +279,9 @@ for (const [idioma, n] of Object.entries(N)) {
   });
 
   test(`${idioma}: H-02 une lo que protegen todos los repositorios que contienen la ruta, también los de otra copia, y admite «..» en una ruta absoluta legítima`, () => {
-    const [R, T] = n.prueba === 'test' ? ['requirement', 'test'] : ['requisito', 'prueba'];
+    const [R, T] = ['requirement', 'test'];
     const A = proyecto(n);
-    const B = proyecto(n, { 'tests/mod/a.mjs': '', 'tests/mod/libre.mjs': '', 'lib/x.js': '', [`${n.dientes}.yaml`]: `- ${R}: FR-001\n  ${T}: tests/mod/a.mjs\n` });
+    const B = proyecto(n, { 'tests/mod/a.mjs': '', 'tests/mod/libre.mjs': '', 'lib/x.js': '', [`${n.protegidas}-tests.yaml`]: `- ${R}: FR-001\n  ${T}: tests/mod/a.mjs\n` });
     fs.mkdirSync(path.join(B, '.git')); fs.mkdirSync(path.join(B, 'tests/mod/.git'));
     const desde = (f) => lanza(n, 'H-02', n.proteger, A, { cwd: path.join(B, 'lib'), tool_input: { file_path: f } });
     // Con el proyecto A y trabajando en B, el submódulo de B no hace perder el inventario de B.
@@ -309,16 +307,16 @@ for (const [idioma, n] of Object.entries(N)) {
     }
     assert.equal(ed(parche('*** Update File: src/a.js', '@@', ' hola', '*** Move to: cases/x.json')), 'bloquea');
     // La lista de pruebas configurada con barras invertidas, y con barras invertidas dentro de ella.
-    const [R, T, K] = n.prueba === 'test' ? ['requirement', 'test', 'approved'] : ['requisito', 'prueba', 'aprobadas'];
+    const [R, T, K] = ['requirement', 'test', 'approved'];
     const c = proyecto(n, { 'tests/lista.yaml': `- ${R}: FR-009\n  ${T}: tests\\b.test.mjs\n` });
     fs.mkdirSync(path.join(c, '.claude/hooks'), { recursive: true });
-    fs.writeFileSync(path.join(c, '.claude/hooks', n.config || (n.prueba === 'test' ? 'project.json' : 'proyecto.json')), JSON.stringify({ [K]: 'tests\\lista.yaml' }));
+    fs.writeFileSync(path.join(c, '.claude/hooks', n.config), JSON.stringify({ [K]: 'tests\\lista.yaml' }));
     const e = (f) => lanza(n, 'H-02', n.proteger, c, { tool_name: 'Edit', tool_input: { file_path: path.join(c, f) } }).decision;
     assert.equal(e('tests/b.test.mjs'), 'pregunta');
     assert.equal(e('tests/nueva.test.mjs'), 'deja');
     // El ancla de una ruta absoluta de Windows parte de su raíz («C:\\») y no la repite.
     const fuente = fs.readFileSync(path.join(n.dir('H-02'), n.proteger + '.mjs'), 'utf8');
-    const nombre = n.prueba === 'test' ? 'anchorOf' : 'anclaDe';
+    const nombre = idioma === 'en' ? 'anchorOf' : 'anclaDe';
     const cuerpo = new RegExp(`function ${nombre}\\([\\s\\S]*?\\n}\\n`).exec(fuente)[0];
     const ancla = new Function(`${cuerpo}; return ${nombre};`)();
     const existe = (p) => ['C:\\repo', 'C:\\repo\\tests', 'C:\\repo\\lib'].includes(p);
@@ -331,7 +329,7 @@ for (const [idioma, n] of Object.entries(N)) {
   });
 
   test(`${idioma}: H-02 lee el estado solo en la cabecera y en la columna 0, con o sin BOM; el inventario admite «---» y rechaza entradas con «..» tras un enlace`, () => {
-    const [R, T] = n.prueba === 'test' ? ['requirement', 'test'] : ['requisito', 'prueba'];
+    const [R, T] = ['requirement', 'test'];
     const ficha = (cabecera, cuerpo = 'texto') => `---\n${cabecera}\n---\n${cuerpo}\n`;
     const d = proyecto(n, {
       'specs/anidada.md': ficha('status: ratified\nrevision_anterior:\n  status: proposed'),
@@ -350,35 +348,37 @@ for (const [idioma, n] of Object.entries(N)) {
     assert.equal(e('specs/sin-cabecera.md'), 'pregunta');
     // El marcador de documento YAML, con o sin comentario, en la primera línea útil.
     for (const inv of [`--- # Pruebas aprobadas\n- ${R}: FR-001\n  ${T}: tests/a.test.mjs\n`, `---\n[]\n`, `# nota\n---\n- ${T}: tests/a.test.mjs\n`]) {
-      const m = proyecto(n, { [`${n.dientes}.yaml`]: inv });
+      const m = proyecto(n, { [`${n.protegidas}-tests.yaml`]: inv });
       assert.equal(lanza(n, 'H-02', n.proteger, m, { tool_input: { file_path: path.join(m, 'src/a.js') } }).decision, 'deja', inv);
     }
     for (const inv of [`---\n---\n- ${T}: tests/a.test.mjs\n`, `- ${T}: tests/a.test.mjs\n---\n`]) {
-      const m = proyecto(n, { [`${n.dientes}.yaml`]: inv });
+      const m = proyecto(n, { [`${n.protegidas}-tests.yaml`]: inv });
       assert.equal(lanza(n, 'H-02', n.proteger, m, { tool_input: { file_path: path.join(m, 'src/a.js') } }).decision, 'bloquea', inv);
     }
     // «tests/actual» es un enlace: «tests/actual/../a.test.mjs» no vale y el mensaje nombra la entrada.
-    const m = proyecto(n, { [`${n.dientes}.yaml`]: `- ${R}: FR-001\n  ${T}: tests/actual/../a.test.mjs\n` });
+    const m = proyecto(n, { [`${n.protegidas}-tests.yaml`]: `- ${R}: FR-001\n  ${T}: tests/actual/../a.test.mjs\n` });
     fs.symlinkSync(path.join(m, 'src'), path.join(m, 'tests/actual'));
     const r = lanza(n, 'H-02', n.proteger, m, { tool_input: { file_path: path.join(m, 'src/a.js') } });
     assert.equal(r.decision, 'bloquea'); assert.match(r.stderr, /tests\/actual\/\.\.\/a\.test\.mjs/);
   });
 
   test(`${idioma}: H-02 sobre la base de conformidad del modelo (dos casos en el mismo fichero de prueba)`, () => {
-    const d = path.join(RAIZ, 'docs/propuestas/modelo-de-datos/conformidad', idioma === 'es' ? 'base-es' : 'base-en');
+    // Se copia fuera del repositorio: si este vive dentro de una carpeta protegida (un worktree en .claude/worktrees/), H-02 protegería también README.md.
+    const d = fs.mkdtempSync(path.join(os.tmpdir(), 'conformidad '));
+    fs.cpSync(path.join(RAIZ, 'docs/propuestas/modelo-de-datos/conformidad', idioma === 'es' ? 'base-es' : 'base-en'), d, { recursive: true });
     const e = (f) => lanza(n, 'H-02', n.proteger, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, f) } }).decision;
-    assert.equal(e(`${n.dientes}/FR-001.test.mjs`), 'pregunta');
-    assert.equal(e(`${n.dientes}.yaml`), 'pregunta');
+    assert.equal(e(`${n.protegidas}/FR-001.test.mjs`), 'pregunta');
+    assert.equal(e(`${n.protegidas}-tests.yaml`), 'pregunta');
     assert.equal(e('README.md'), 'deja');
   });
 
   test(`${idioma}: H-02 bloquea si no puede comprobarlo`, () => {
-    const par = n.prueba === 'test' ? ['requirement', 'case'] : ['requisito', 'caso'];
-    for (const malo of [`- ${par[0]}: FR-001\n  ${par[1]}: FR-001-C01\n  ${n.prueba}: tests/a.test.mjs\n- ${par[0]}: FR-001\n  ${par[1]}: FR-001-C01\n  ${n.prueba}: tests/b.test.mjs\n`, `- ${n.prueba}: tests/no-existe.mjs\n`, '- regla: COM-001\n']) {
-      const d = proyecto(n, { [`${n.dientes}.yaml`]: malo });
+    const par = ['requirement', 'case'];
+    for (const malo of [`- ${par[0]}: FR-001\n  ${par[1]}: FR-001-C01\n  test: tests/a.test.mjs\n- ${par[0]}: FR-001\n  ${par[1]}: FR-001-C01\n  test: tests/b.test.mjs\n`, `- test: tests/no-existe.mjs\n`, '- regla: COM-001\n']) {
+      const d = proyecto(n, { [`${n.protegidas}-tests.yaml`]: malo });
       assert.equal(lanza(n, 'H-02', n.proteger, d, { tool_input: { file_path: path.join(d, 'src/a.js') } }).decision, 'bloquea', malo);
       // El inventario roto se tiene que poder arreglar.
-      assert.equal(lanza(n, 'H-02', n.proteger, d, { tool_input: { file_path: path.join(d, `${n.dientes}.yaml`) } }).decision, 'pregunta');
+      assert.equal(lanza(n, 'H-02', n.proteger, d, { tool_input: { file_path: path.join(d, `${n.protegidas}-tests.yaml`) } }).decision, 'pregunta');
     }
     const d = proyecto(n);
     for (const malo of ['', 'no es json', { tool_input: {} }]) assert.equal(lanza(n, 'H-02', n.proteger, d, malo).decision, 'bloquea');
@@ -387,7 +387,7 @@ for (const [idioma, n] of Object.entries(N)) {
   test(`${idioma}: H-08 pregunta por las órdenes que pueden cambiar lo ratificado`, () => {
     const d = proyecto(n);
     const o = (command) => lanza(n, 'H-08', n.terminal, d, { tool_input: { command } }).decision;
-    for (const c of ["sed -i 's/3/4/' cases/COM-001.json", 'echo {} > cases/COM-001.json', 'cat x >> specs/COM-001.md', 'rm -r cases', 'cd cases && rm COM-001.json', `mv a ${d}/cases/b`, 'git checkout HEAD~1 -- cases/', 'git rm tests/a.test.mjs', 'node -e "fs.writeFileSync(\'cases/a\',1)"', 'npm test; rm cases/COM-001.json', 'cat a | tee cases/COM-001.json', 'find cases -delete', 'FOO=1 rm cases/x', 'rm .claude/settings.json', `rm ${n.dientes}.yaml`,
+    for (const c of ["sed -i 's/3/4/' cases/COM-001.json", 'echo {} > cases/COM-001.json', 'cat x >> specs/COM-001.md', 'rm -r cases', 'cd cases && rm COM-001.json', `mv a ${d}/cases/b`, 'git checkout HEAD~1 -- cases/', 'git rm tests/a.test.mjs', 'node -e "fs.writeFileSync(\'cases/a\',1)"', 'npm test; rm cases/COM-001.json', 'cat a | tee cases/COM-001.json', 'find cases -delete', 'FOO=1 rm cases/x', 'rm .claude/settings.json', `rm ${n.protegidas}-tests.yaml`,
       'git restore .', 'git checkout -- .', 'git reset --hard', 'git stash', 'git clean -fd', 'rm -rf *', 'rm -rf .', 'find . -name "*.json" -delete', 'git show --output=cases/a.json HEAD:cases/a.json', 'rm specs/COM-001.md', 'rm -r specs', 'for f in cases/*.json; do rm "$f"; done', 'for f in cases/*.json; do sed -i s/3/4/ "$f"; done', 'if [ -f cases/COM-001.json ]; then rm cases/COM-001.json; fi', 'sed -n 1p cases/COM-001.json > cases/COM-001.json', 'sed -n -i 1p cases/COM-001.json', 'sort -o cases/COM-001.json cases/COM-001.json', 'sed -i s/a/b/ specs/*.md', 'sed -i s/a/b/ specs/COM-002.md specs/COM-001.md']) assert.equal(o(c), 'pregunta', c);
     for (const c of ['npm test', 'cat cases/COM-001.json', 'grep -r tope cases specs | head -5', 'git diff cases/', 'git add cases/COM-001.json && git commit -m "x"', 'ls cases 2>/dev/null', 'cat cases/a 2>&1 | wc -l', 'rm src/a.js', 'rm tests/b.test.mjs', 'mkdir showcases', 'node scripts/mover.mjs datos fuentes',
       'cd cases && cat COM-001.json', 'for f in specs/COM-001.md cases/COM-001.json; do echo "== $f"; tail -c 200 "$f" | od -c; done', 'if [ -f cases/COM-001.json ]; then cat cases/COM-001.json; fi', 'sed -n 1,5p cases/COM-001.json', 'sort cases/COM-001.json | uniq | cut -c1-20', 'for f in src/*.js; do rm "$f"; done', 'sed -i s/a/b/ specs/COM-002.md', 'echo x > specs/COM-003.md', 'git checkout otra-rama', 'git stash list', 'find . -name "*.js"', 'rm src/*.tmp', 'npx eslint .', 'git add . && git commit -m "cambia cases/"']) assert.equal(o(c), 'deja', c);
@@ -397,8 +397,16 @@ for (const [idioma, n] of Object.entries(N)) {
     for (const malo of ['no es json', { tool_input: {} }]) assert.equal(lanza(n, 'H-08', n.terminal, d, malo).decision, 'bloquea');
   });
 
+  test(`${idioma}: H-09 reconoce el título inglés del modelo y el anterior`, () => {
+    for (const titulo of ['How it is checked', 'Verification']) {
+      const d = proyecto(n, { 'adr/ADR-003.md': `# ADR-003\n\n## Decision\n\nUse src/a.js.\n\n## ${titulo}\n\nRun the boundary test.\n` });
+      const r = lanza(n, 'H-09', n.afecta, d, { tool_name: 'Read', tool_input: { file_path: path.join(d, 'src/a.js') } });
+      assert.match(JSON.parse(r.stdout).hookSpecificOutput.additionalContext, /(?:Cómo se comprueba|How it is checked): Run the boundary test\./);
+    }
+  });
+
   test(`${idioma}: H-09 enseña los requisitos, las decisiones y los contratos que nombran el fichero, y no bloquea nunca`, () => {
-    const d = proyecto(n, { 'src/juego/bolas.js': '', 'src/pantalla/b.js': '', 'specs/juego/FR-018.md': '---\nid: FR-018\nrelations:\n  decided_by: ADR-003\n  implemented_by: src/juego/bolas.js\n---\nComo mucho, 200 bolas.\n',
+    const d = proyecto(n, { 'src/juego/bolas.js': '', 'src/pantalla/b.js': '', 'specs/juego/FR-018.md': '---\nid: FR-018\nrelations:\n  is-governed-by: ADR-003\n  implemented_by: src/juego/bolas.js\n---\nComo mucho, 200 bolas.\n',
       'adr/003-tope.md': '# ADR-003\n\nEl tope se aplica al crear las bolas.\n', 'adr/030-otra.md': 'Otra cosa.', 'contracts/estructura.json': '{"partes":{"juego":["src/juego/**"]}}' });
     const pide = (f) => lanza(n, 'H-09', n.afecta, d, { tool_name: 'Edit', tool_input: { file_path: path.join(d, f) } });
     const r = pide('src/juego/bolas.js'), t = JSON.parse(r.stdout).hookSpecificOutput;
@@ -414,16 +422,16 @@ for (const [idioma, n] of Object.entries(N)) {
     const largo = 'Estado: aceptada. ' + 'Se habló mucho antes de decidir. '.repeat(12);
     const d = proyecto(n, { 'src/juego/bolas.js': '', 'src/juego/partida.js': '',
       'specs/juego/FR-018.md': '---\nid: FR-018\nimplemented_by: src/juego/bolas.js\n---\nComo mucho, 200 bolas.\n',
-      'specs/juego/FR-019.md': '---\nid: FR-019\ndecided_by: ADR-003\n---\nCódigo en `partida.js`. La partida termina sin vidas.\n',
+      'specs/juego/FR-019.md': '---\nid: FR-019\nis-governed-by: ADR-003\n---\nCódigo en `partida.js`. La partida termina sin vidas.\n',
       'specs/juego/FR-180.md': '---\nid: FR-180\n---\nOtra cosa, en otro.partida.js y en src/otra/partida.js.\n',
       'adr/003-sin-reloj.md': `# ADR-003\n\n${largo}\n\n## Decisión\n\nEl juego no usa reloj.\n\n## Cómo se comprueba\n\n### En local\n\nCon una regla de ESLint.\n\n## Descartado\n\nNada.\n`,
       'adr/004-sin-vigilante.md': '# ADR-004\n\n## Decision\n\nTodo pasa por src/juego/bolas.js.\n',
-      [n.dientes + '.yaml']: '- requisito: FR-018\n  espera: 200\n- requisito: FR-0190 # FR-019 todavía no\n', 'specs/carpeta.md/x.txt': '' });
+      [n.protegidas + '-tests.yaml']: '- requirement: FR-018\n  value: 200\n- requirement: FR-0190 # FR-019 todavía no\n', 'specs/carpeta.md/x.txt': '' });
     const pide = (f) => JSON.parse(lanza(n, 'H-09', n.afecta, d, { tool_input: { file_path: path.join(d, f) } }).stdout).hookSpecificOutput.additionalContext;
     const bolas = pide('src/juego/bolas.js'), partida = pide('src/juego/partida.js');
-    assert.match(bolas, /FR-018\.md \((sale en tests\/dientes\.yaml: tiene prueba aprobada|listed in tests\/teeth\.yaml: it has an approved test)\): Como mucho/);
+    assert.match(bolas, /FR-018\.md \((sale en tests\/protected-tests\.yaml: tiene prueba aprobada|listed in tests\/protected-tests\.yaml: it has an approved test)\): Como mucho/);
     assert.match(bolas, /004-sin-vigilante\.md: Todo pasa por src\/juego\/bolas\.js\. (No tiene un apartado «Cómo se comprueba»|It has no \"How it is checked\" section)\./);
-    assert.match(partida, /FR-019\.md \((no sale en tests\/dientes\.yaml: sin prueba aprobada|not listed in tests\/teeth\.yaml: no approved test)\) \((lo cita solo por el nombre|names it only by its name)/);
+    assert.match(partida, /FR-019\.md \((no sale en tests\/protected-tests\.yaml: sin prueba aprobada|not listed in tests\/protected-tests\.yaml: no approved test)\) \((lo cita solo por el nombre|names it only by its name)/);
     assert.match(partida, /003-sin-reloj\.md: El juego no usa reloj\. (Cómo se comprueba|How it is checked): En local: Con una regla de ESLint\./);
     assert.ok(!partida.includes('Se habló mucho') && !partida.includes('FR-180') && !partida.includes('Descartado'));
   });
@@ -486,8 +494,8 @@ for (const [idioma, n] of Object.entries(N)) {
   });
 }
 
-// Lo que el proyecto tiene distinto va en .claude/hooks/proyecto.json (project.json en inglés), sin tocar los programas.
-Object.assign(N.es, { config: 'proyecto.json', k: { protegido: 'protegido', carpetas: 'carpetas', ficheros: 'ficheros', alEmpezar: 'alEmpezar', codigo: 'codigo', pruebas: 'pruebas', cambios: 'cambios', tareas: 'tareas', nota: 'nota', acuerdos: 'acuerdos', aprobadas: 'aprobadas', noEsCodigo: 'noEsCodigo' } });
+// Lo que el proyecto tiene distinto va en .claude/hooks/project.json, sin tocar los programas; las claves son las mismas en los dos idiomas.
+Object.assign(N.es, { config: 'project.json', k: { protegido: 'protected', carpetas: 'folders', ficheros: 'files', alEmpezar: 'onStart', codigo: 'code', pruebas: 'tests', cambios: 'changes', tareas: 'tasks', nota: 'note', acuerdos: 'agreements', aprobadas: 'approved', noEsCodigo: 'notCode' } });
 Object.assign(N.en, { config: 'project.json', k: { protegido: 'protected', carpetas: 'folders', ficheros: 'files', alEmpezar: 'onStart', codigo: 'code', pruebas: 'tests', cambios: 'changes', tareas: 'tasks', nota: 'note', acuerdos: 'agreements', aprobadas: 'approved', noEsCodigo: 'notCode' } });
 
 for (const [idioma, n] of Object.entries(N)) {
@@ -504,7 +512,7 @@ for (const [idioma, n] of Object.entries(N)) {
     fichaConfig(d, { [k.protegido]: { [k.carpetas]: ['src/'] } });
     assert.equal(edita(d, 'src/a.js').decision, 'pregunta');
     assert.equal(edita(d, 'cases/COM-001.json').decision, 'deja');
-    assert.equal(edita(d, `${n.dientes}/x.mjs`).decision, 'deja');
+    assert.equal(edita(d, `${n.protegidas}/x.mjs`).decision, 'deja');
     assert.equal(ordena(d, 'rm src/a.js').decision, 'pregunta');
     assert.equal(ordena(d, 'rm cases/COM-001.json').decision, 'deja');
     // Los ficheros que la configuración no menciona siguen con su valor por defecto.
@@ -544,7 +552,7 @@ for (const [idioma, n] of Object.entries(N)) {
       const e = edita(d, 'src/a.js');
       assert.equal(e.decision, 'bloquea', JSON.stringify(mala));
       assert.match(e.stderr, new RegExp(n.config.replace('.', '\\.')));
-      if (typeof mala === 'object' && !Array.isArray(mala)) assert.match(e.stderr, /protegido|protected/);
+      if (typeof mala === 'object' && !Array.isArray(mala)) assert.match(e.stderr, /protected/);
       const o = ordena(d, 'ls');
       assert.equal(o.decision, 'bloquea', JSON.stringify(mala));
       assert.match(o.stderr, new RegExp(n.config.replace('.', '\\.')));
@@ -579,7 +587,7 @@ for (const [idioma, n] of Object.entries(N)) {
     fichaConfig(d, { [k.pruebas]: 'node -e "process.exit(0)"', [k.codigo]: '\\.py$' });
     assert.equal(edit('src/x.py').decision, 'deja');
     // Unos minutos que no caben en un plazo de Node se rechazan con un aviso y se usan los de por defecto.
-    fichaConfig(d, { [k.pruebas]: 'node -e "process.exit(0)"', minutes: 1e100, minutos: 1e100 });
+    fichaConfig(d, { [k.pruebas]: 'node -e "process.exit(0)"', minutes: 1e100 });
     const largo = edit('src/x.py');
     assert.equal(largo.decision, 'deja'); assert.match(largo.stderr, /minut/);
   });
@@ -832,9 +840,222 @@ for (const [idioma, n] of Object.entries(N)) {
   });
 }
 
+// H-10: el programa y su mapa van juntos, así que se prueban copiados a un proyecto, en los dos idiomas.
+for (const [idioma, dir] of [['es', path.join(RAIZ, 'catalog/artifacts/hooks/H-10')], ['en', path.join(RAIZ, 'web/traduccion-en/programas')]]) {
+  const mapa = JSON.parse(fs.readFileSync(path.join(RAIZ, `catalog/metodo/value-map/${idioma}.json`), 'utf8'));
+  const deLaPlanta = (f) => mapa.values.filter((v) => f === 'all' || v.floor === f).flatMap((v) => [v, ...(v.parts || [])]).map((p) => p.id);
+  const alcance = (floors, mas = {}) => ({ floors, said: 'Sí, arréglalo', date: '2026-12-25', ...mas });
+  const evidencia = [{ file: 'src/a.js', text: 'export const suma = (a, b) => a + b;' }];
+  const review = { verdict: 'yes', saw: 'Ejecuté las pruebas y vi pasar la suma con dos datos' };
+  // Cada valor lleva su línea y su revisión, distinguidas con letras: el programa no cuenta un cambio de número como otra prueba.
+  const clave = (id) => [...id].map((x) => (/\d/.test(x) ? 'abcdefghij'[x] : x)).join('');
+  const linea = (id) => `Comprobado el caso ${clave(id)} con su propio resultado`;
+  const casos = deLaPlanta('all').map(linea).join('\n');
+  const hecho = (id) => ({ status: 'done', evidence: [{ file: 'src/casos.md', text: linea(id) }], review: { verdict: 'yes', saw: `Ejecuté el caso ${clave(id)} y salió lo esperado` } });
+  const todos = (ids, v) => Object.fromEntries(ids.map((id) => [id, typeof v === 'function' ? v(id) : v]));
+  const monta = (estado, conMapa = true) => {
+    const d = fs.mkdtempSync(path.join(os.tmpdir(), 'valor con espacios '));
+    for (const c of ['.git', '.claude/hooks', 'docs', 'src']) fs.mkdirSync(path.join(d, c), { recursive: true });
+    fs.copyFileSync(path.join(dir, 'value-gate.mjs'), path.join(d, '.claude/hooks/value-gate.mjs'));
+    if (conMapa) fs.writeFileSync(path.join(d, '.claude/hooks/value-map.json'), JSON.stringify(mapa));
+    fs.writeFileSync(path.join(d, 'src/a.js'), evidencia[0].text);
+    fs.writeFileSync(path.join(d, 'src/casos.md'), casos);
+    orden(d, 'exit 0');
+    if (estado) pon(d, estado);
+    return d;
+  };
+  const pon = (d, estado) => fs.writeFileSync(path.join(d, 'docs/value-map.json'), typeof estado === 'string' ? estado : JSON.stringify(estado));
+  const orden = (d, cuerpo) => fs.writeFileSync(path.join(d, 'check'), `#!/bin/sh\n${cuerpo}\n`, { mode: 0o755 });
+  let sesiones = 0;
+  const abre = (d) => {
+    const session_id = `prueba-${process.pid}-${idioma}-${++sesiones}`;
+    return (mas = {}) => {
+      const r = spawnSync(process.execPath, [path.join(d, '.claude/hooks/value-gate.mjs')], { cwd: os.tmpdir(), input: JSON.stringify({ session_id, cwd: d, ...mas }), encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: d } });
+      assert.equal(r.status, 0, r.stderr);
+      const s = r.stdout ? JSON.parse(r.stdout) : {};
+      return { sigue: s.decision === 'block', texto: s.reason || s.systemMessage || '' };
+    };
+  };
+  const hastaParar = (cierra, tope = 200) => { const v = []; for (let i = 0; i < tope; i++) { const r = cierra(); v.push(r); if (!r.sigue) return v; } assert.fail('no termina nunca'); };
+
+  test(`${idioma}: H-10 no gasta la oferta si la aplicación aún no funciona, y calla cuando consta que se ha ofrecido`, () => {
+    const d = monta(null), cierra = abre(d);
+    assert.ok(cierra().sigue);
+    assert.ok(!cierra({ stop_hook_active: true }).sigue, 'en el mismo turno no insiste');
+    const otra = cierra();
+    assert.ok(otra.sigue, 'en el turno siguiente lo recuerda'); assert.match(otra.texto, /118/); assert.match(otra.texto, /offered/);
+    pon(d, { offered: '2026-12-25' });
+    assert.deepEqual(cierra(), { sigue: false, texto: '' });
+    pon(d, { offered: '2026-12-25', scope: { floors: [] } });
+    assert.deepEqual(cierra(), { sigue: false, texto: '' });
+  });
+
+  test(`${idioma}: H-10 no toma por respuesta un alcance mal apuntado`, () => {
+    for (const [scope, falta] of [[alcance(['pruebas']), /pruebas/], [{ floors: ['data'], date: '2026-12-25' }, /said/], [{ floors: ['data'], said: 'Sí' }, /date/]]) {
+      const cierra = abre(monta({ scope }));
+      const r = cierra(); assert.ok(r.sigue); assert.match(r.texto, falta); assert.match(r.texto, /scope/);
+      assert.ok(!cierra().sigue);
+    }
+  });
+
+  test(`${idioma}: H-10 no acepta la lista ni el mapa como prueba, ni ficheros de fuera, ni citas que ya no están`, () => {
+    const cita = 'esta frase está en la propia lista';
+    for (const file of ['docs/value-map.json', './docs/value-map.json', 'docs/../docs/value-map.json', '.claude/hooks/value-map.json', 'docs/enlace.json', '/etc/hosts', 'src/no-existe.js']) {
+      const text = file.includes('hooks') ? mapa.values[0].value : cita;
+      const d = monta({ nota: cita, scope: alcance(['data']), values: todos(deLaPlanta('data'), { status: 'done', evidence: [{ file, text }], review }) });
+      fs.symlinkSync(path.join(d, 'docs/value-map.json'), path.join(d, 'docs/enlace.json'));
+      const r = abre(d)(); assert.ok(r.sigue, file); assert.match(r.texto, /: 0 (de|of) 8/, file);
+    }
+    const d = monta({ scope: alcance(['data']), values: todos(deLaPlanta('data'), hecho) });
+    fs.writeFileSync(path.join(d, 'src/casos.md'), 'otra cosa');
+    assert.match(abre(d)().texto, /src\/casos\.md/);
+  });
+
+  test(`${idioma}: H-10 no da por cerrado lo que nadie ha confirmado, lo descartado sin motivo ni una pregunta que no está escrita`, () => {
+    for (const v of [{ status: 'done', evidence: evidencia }, { status: 'done', evidence: evidencia, review: { verdict: 'yes' } }, { status: 'discarded', reason: 'es caro', review }, { status: 'discarded', reason: 'La aplicación no guarda datos: se ha mirado src y no hay escritura' }, { status: 'ask' }]) {
+      const r = abre(monta({ scope: alcance(['data']), values: todos(deLaPlanta('data'), v) }))();
+      assert.ok(r.sigue); assert.match(r.texto, /: 0 (de|of) 8/); assert.match(r.texto, /8 (sin cerrar|not closed)/);
+    }
+  });
+
+  test(`${idioma}: H-10 cuenta 118 valores y no cierra el del OWASP mientras quede una de sus diez partes`, () => {
+    const ids = deLaPlanta('all'); assert.equal(ids.length, 128);
+    const r = abre(monta({ scope: alcance(['all']), values: todos(ids, (id) => (id === 'OWASP-07' ? undefined : hecho(id))) }))();
+    assert.ok(r.sigue); assert.match(r.texto, /117 (de|of) 118/); assert.match(r.texto, /OWASP-07/);
+  });
+
+  test(`${idioma}: H-10 hace formular las preguntas pendientes una vez, y no pregunta lo ya resuelto`, () => {
+    const ids = deLaPlanta('data');
+    const cierra = abre(monta({ scope: alcance(['data']), values: todos(ids, (id) => (id === ids[0] ? { status: 'ask', question: '¿Cuánto tiempo guardamos los gastos? Recomiendo cinco años.' } : hecho(id))) }));
+    const r = cierra(); assert.ok(r.sigue); assert.match(r.texto, /cinco años/);
+    const resto = hastaParar(cierra);
+    assert.ok(resto.every((x) => !/cinco años/.test(x.texto))); assert.match(resto.at(-1).texto, new RegExp(ids[0]));
+  });
+
+  test(`${idioma}: H-10 termina aunque nada avance, y exige explicar lo que no se ha podido cerrar`, () => {
+    const vueltas = hastaParar(abre(monta({ scope: alcance(['data']) })));
+    assert.ok(vueltas.some((x) => x.sigue && /blocked/.test(x.texto) && /V-\d+, V-\d+/.test(x.texto)));
+    assert.match(vueltas.at(-1).texto, /0 (de|of) 8/);
+    assert.ok(vueltas.length <= 7, `${vueltas.length} vueltas`);
+  });
+
+  test(`${idioma}: H-10 pide el repaso final, y otra vez si algo se reabre y se vuelve a cerrar`, () => {
+    const ids = deLaPlanta('data'), lleno = { scope: alcance(['data']), values: todos(ids, hecho) };
+    const d = monta(lleno), cierra = abre(d);
+    assert.ok(cierra().sigue); assert.ok(!cierra().sigue);
+    pon(d, { ...lleno, values: { ...lleno.values, [ids[0]]: undefined } }); assert.ok(cierra().sigue);
+    pon(d, lleno); assert.ok(cierra().sigue, 'repasa la versión nueva'); assert.match(cierra().texto, /8 (de|of) 8/);
+  });
+
+  const lleno8 = () => ({ scope: alcance(['data']), values: todos(deLaPlanta('data'), hecho) });
+  test(`${idioma}: H-10 ejecuta las pruebas del proyecto y no da nada por hecho mientras fallen, no terminen o no existan`, () => {
+    const rojo = monta(lleno8()); orden(rojo, 'echo "falla el total de gastos"; exit 1');
+    const cierra = abre(rojo), r = cierra();
+    assert.ok(r.sigue); assert.match(r.texto, /: 0 (de|of) 8/); assert.match(r.texto, /falla el total de gastos/); assert.match(r.texto, /\.\/check/);
+    orden(rojo, 'exit 0'); assert.match(cierra().texto, /: 8 (de|of) 8/, 'al pasar, vuelven a contar');
+
+    const sin = monta(lleno8()); fs.unlinkSync(path.join(sin, 'check'));
+    let s = abre(sin)(); assert.ok(s.sigue); assert.match(s.texto, /: 0 (de|of) 8/); assert.match(s.texto, /"check"/);
+    // Sin "check" valen la orden de project.json y, si tampoco está, la de package.json.
+    fs.writeFileSync(path.join(sin, 'package.json'), JSON.stringify({ scripts: { test: 'node -e "process.exit(1)"' } }));
+    assert.match(abre(sin)().texto, /npm test/);
+    fs.writeFileSync(path.join(sin, '.claude/hooks/project.json'), JSON.stringify({ tests: 'node -e "process.exit(0)"' }));
+    assert.match(abre(sin)().texto, /: 8 (de|of) 8/);
+
+    const lento = monta(lleno8()); orden(lento, 'sleep 30 & echo $! > hijo.txt; wait');
+    fs.writeFileSync(path.join(lento, '.claude/hooks/project.json'), '{"minutes":0.02}');
+    s = abre(lento)(); assert.ok(s.sigue); assert.match(s.texto, /: 0 (de|of) 8/); assert.match(s.texto, /0\.02/);
+    assert.throws(() => process.kill(Number(fs.readFileSync(path.join(lento, 'hijo.txt'), 'utf8')), 0), 'no deja nada en marcha');
+  });
+
+  test(`${idioma}: H-10 no ejecuta nada sin permiso, ni repite unas pruebas que ya pasaron si nada ha cambiado`, () => {
+    const veces = (d) => { try { return fs.readFileSync(path.join(d, 'veces.txt'), 'utf8').length; } catch { return 0; } };
+    for (const scope of [undefined, { floors: [] }, { floors: ['data'], date: '2026-12-25' }]) {
+      const d = monta({ offered: '2026-12-25', ...lleno8(), scope }); orden(d, 'printf x >> veces.txt'); abre(d)(); assert.equal(veces(d), 0, JSON.stringify(scope));
+    }
+    const nada = monta({ scope: alcance(['data']) }); orden(nada, 'printf x >> veces.txt'); abre(nada)(); assert.equal(veces(nada), 0, 'sin nada hecho no hay qué confirmar');
+    const d = monta(lleno8()); orden(d, 'printf x >> veces.txt');
+    const cierra = abre(d); cierra(); cierra(); cierra(); assert.equal(veces(d), 1);
+    fs.appendFileSync(path.join(d, 'src/a.js'), '\n// cambio'); cierra(); assert.equal(veces(d), 2);
+    // Si las pruebas ponen en marcha este mismo programa, no se llama a sí mismo sin fin.
+    const dentro = monta(lleno8()); orden(dentro, 'printf x >> veces.txt; echo {} | node .claude/hooks/value-gate.mjs'); abre(dentro)(); assert.equal(veces(dentro), 1);
+  });
+
+  test(`${idioma}: H-10 no acepta la misma prueba ni la misma revisión para muchos valores`, () => {
+    const ids = deLaPlanta('data'), con = (f) => abre(monta({ scope: alcance(['data']), values: todos(ids, (id) => ({ ...hecho(id), ...f(id, ids.indexOf(id)) })) }))().texto;
+    assert.match(con(() => ({ evidence: evidencia })), /: 0 (de|of) 8/);
+    assert.match(con((id, i) => ({ evidence: [{ file: 'src/a.js', text: evidencia[0].text.slice(i) }] })), /: 0 (de|of) 8/, 'trocear la línea no la hace otra');
+    assert.match(con(() => ({ review })), /: 0 (de|of) 8/);
+    assert.match(con((id, i) => ({ review: { verdict: 'yes', saw: `He mirado el valor ${i} y está bien.` } })), /: 0 (de|of) 8/, 'cambiar el número tampoco');
+    assert.match(con((id, i) => (i < 4 ? { evidence: evidencia } : {})), /: 8 (de|of) 8/, 'cuatro pueden compartirla');
+    assert.match(con((id, i) => ({ evidence: [...evidencia, ...hecho(id).evidence] })), /: 8 (de|of) 8/, 'también si cada uno añade la suya');
+    assert.match(con((id) => ({ status: 'discarded', reason: 'La aplicación no guarda datos: se ha mirado src y no hay escritura', review })), /0 (descartados|discarded)/);
+  });
+
+  test(`${idioma}: H-10 se para pronto con el mapa entero si no hay avance, y sigue mientras lo haya`, () => {
+    const ids = deLaPlanta('all');
+    for (const v of [undefined, { status: 'done' }, { status: 'done', evidence: evidencia, review }]) {
+      const vueltas = hastaParar(abre(monta({ scope: alcance(['all']), values: todos(ids, v) })));
+      assert.ok(vueltas.length <= 7, `${vueltas.length} vueltas`); assert.match(vueltas.at(-1).texto, /5 (intentos seguidos|attempts in a row)/);
+    }
+    const d = monta(null), cierra = abre(d); let n = 0, r;
+    do { pon(d, { scope: alcance(['all']), values: todos(ids.slice(0, n), hecho) }); n += 10; r = cierra(); } while (r.sigue && n < 400);
+    assert.match(r.texto, /118 (de|of) 118/);
+  });
+
+  const PLANTILLA = path.join(RAIZ, 'catalog/metodo/value-map/page.html');
+  const conPagina = (estado) => { const d = monta(estado); fs.copyFileSync(PLANTILLA, path.join(d, '.claude/hooks/value-map-page.html')); return d; };
+  const pagina = (d) => path.join(d, 'docs/value-map.html');
+  const datosDe = (d) => JSON.parse(fs.readFileSync(pagina(d), 'utf8').match(/<script type="application\/json" id="value-map-data">([\s\S]*?)<\/script>/)[1]);
+  const pinta = (d) => {
+    const r = spawnSync(process.execPath, [path.join(d, '.claude/hooks/value-gate.mjs'), '--page'], { cwd: d, input: '{}', encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: d } });
+    assert.equal(r.status, 0, r.stderr); return JSON.parse(r.stdout).systemMessage;
+  };
+
+  test(`${idioma}: H-10 escribe la página con el antes y el ahora, y no pierde nunca el punto de partida`, () => {
+    const ids = deLaPlanta('data'), d = conPagina({ app: 'Gastos </script><b>', offered: '2026-12-25', values: { [ids[0]]: { ...hecho(ids[0]), note: 'Nadie pierde un gasto' }, [ids[1]]: { status: 'open', blocked: 'falta una segunda carpeta donde copiar' } } });
+    assert.match(pinta(d), /docs\/value-map\.html/);
+    const html = fs.readFileSync(pagina(d), 'utf8');
+    assert.ok(html.includes(`<html lang="${idioma}"`)); assert.ok(!html.includes('</script><b>')); assert.ok(!html.includes('{{'));
+    let v = datosDe(d);
+    assert.equal(v.app, 'Gastos </script><b>'); assert.equal(v.values.length, 118); assert.equal(v.floors.length, 8);
+    assert.deepEqual([v.now[ids[0]].s, v.now[ids[1]].s, v.now[ids[2]].s], ['d', 'p', 'n']); assert.equal(v.now[ids[0]].note, 'Nadie pierde un gasto');
+    assert.deepEqual(v.shots.map((x) => x.states.d), [[ids[0]]]);
+    pinta(d); assert.equal(fs.readFileSync(pagina(d), 'utf8'), html, 'sin cambios no se reescribe');
+    // Mientras no haya respuesta, el punto de partida se afina; con ella, queda fijo.
+    pon(d, { offered: '2026-12-25', values: todos(ids.slice(0, 2), hecho) }); pinta(d);
+    assert.deepEqual(datosDe(d).shots.map((x) => x.states.d.length), [2]);
+    pon(d, { offered: '2026-12-25', scope: alcance(['data']), values: todos(ids.slice(0, 2), hecho) }); pinta(d);
+    pon(d, { offered: '2026-12-25', scope: alcance(['data']), values: todos(ids, hecho) }); abre(d)();
+    v = datosDe(d);
+    assert.deepEqual(v.shots.map((x) => x.states.d.length), [2, 8]); assert.equal(v.scope.said, 'Sí, arréglalo');
+    pon(d, { offered: '2026-12-25', scope: alcance(['data']), values: todos(ids.slice(0, 5), hecho) }); pinta(d);
+    assert.deepEqual(datosDe(d).shots.map((x) => x.states.d.length), [2, 5], 'el mismo día sustituye la última, no la primera');
+  });
+
+  test(`${idioma}: H-10 no pisa una página ajena, no la admite como prueba y sigue controlando si no puede escribirla`, () => {
+    const lleno = { scope: alcance(['data']), values: todos(deLaPlanta('data'), hecho) };
+    const ajena = conPagina(lleno); fs.writeFileSync(pagina(ajena), '<p>mía</p>');
+    assert.match(pinta(ajena), /docs\/value-map\.html/); assert.equal(fs.readFileSync(pagina(ajena), 'utf8'), '<p>mía</p>');
+    const enlace = conPagina(lleno), fuera = path.join(enlace, 'src/otra.html'); fs.writeFileSync(fuera, 'otra'); fs.symlinkSync(fuera, pagina(enlace));
+    pinta(enlace); assert.equal(fs.readFileSync(fuera, 'utf8'), 'otra');
+    const vacio = conPagina(null); pinta(vacio); assert.ok(!fs.existsSync(pagina(vacio)), 'sin nada apuntado no crea la página');
+    const sinPlantilla = monta(lleno), cierra = abre(sinPlantilla);
+    assert.ok(cierra().sigue); const r = cierra(); assert.ok(!r.sigue); assert.match(r.texto, /8 (de|of) 8/); assert.match(r.texto, /value-map-page\.html/);
+    const d = conPagina(lleno); pinta(d);
+    pon(d, { ...lleno, values: todos(deLaPlanta('data'), (id) => ({ ...hecho(id), evidence: [{ file: 'docs/value-map.html', text: 'value-map-data' }] })) });
+    assert.match(abre(d)().texto, /: 0 (de|of) 8/);
+  });
+
+  test(`${idioma}: H-10 deja terminar con aviso si falta el mapa o la lista no se puede leer`, () => {
+    const sin = abre(monta(null, false))(); assert.ok(!sin.sigue); assert.match(sin.texto, /value-map\.json/);
+    const cierra = abre(monta('{ roto')); assert.ok(cierra().sigue); const r = cierra(); assert.ok(!r.sigue); assert.match(r.texto, /docs\/value-map\.json/);
+  });
+}
+
 // Todos los hooks declaran qué pasa si el programa falla: block (protegen o vigilan lo aprobado) o allow (informan, o actúan cuando la acción ya ha ocurrido).
 test('cada hook declara siFalla en la configuración y en la ficha, con el mismo valor', () => {
-  const esperado = { 'H-01': 'allow', 'H-02': 'block', 'H-03': 'allow', 'H-04': 'allow', 'H-05': 'allow', 'H-06': 'allow', 'H-07': 'allow', 'H-08': 'block', 'H-09': 'allow' };
+  const esperado = { 'H-01': 'allow', 'H-02': 'block', 'H-03': 'allow', 'H-04': 'allow', 'H-05': 'allow', 'H-06': 'allow', 'H-07': 'allow', 'H-08': 'block', 'H-09': 'allow', 'H-10': 'allow' };
   for (const [id, valor] of Object.entries(esperado)) {
     const dir = path.join(RAIZ, 'catalog/artifacts/hooks', id);
     const config = JSON.parse(fs.readFileSync(path.join(dir, 'configuracion.json'), 'utf8'));

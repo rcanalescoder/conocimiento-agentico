@@ -1,1 +1,1 @@
-Lee los ADR antes de cambiar el diseño. Si tu propuesta contradice uno o añade una pieza nueva al sistema, para y redacta un ADR.
+Lee los ADR antes de cambiar el diseño. Si tu propuesta contradice uno o añade una pieza nueva al sistema, para y redacta un ADR en `adr/ADR-NNN.md` o donde el proyecto guarde sus decisiones. Déjalo en `status: proposed` y explica en «Cómo se comprueba» qué lo verifica.

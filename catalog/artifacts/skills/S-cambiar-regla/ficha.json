@@ -9,14 +9,14 @@
     "es": "cambiar-regla"
   },
   "descripcion": {
-    "es": "Proponer el cambio de una regla ratificada sin tocar su prueba y esperar la ratificación antes de actualizar nada. Usar cuando haya que cambiar un valor o un comportamiento que figura en tests/dientes.yaml."
+    "es": "Proponer el cambio de una regla ratificada sin tocar su prueba y esperar la ratificación antes de actualizar nada. Usar cuando haya que cambiar un valor o un comportamiento que figura en tests/protected-tests.yaml."
   },
-  "version": "1.1",
-  "huella": "sha256:f315b71e67efc89a20ce4979737e111266f019af2c5e27885e5611c8f0ce3ecb",
+  "version": "1.3",
+  "huella": "sha256:8976884a70c31955517ff58210874d5e59574c458eb94a7a22fef45652e04be2",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:547b534d2406d221208f6f9c579225b07d5cd4be5a80dc6d2a7ca398bb1e5feb"
+    "version": "1.2",
+    "huella": "sha256:64a7d21b9498155c87db7cddf4c20c14d9a91a574e6789524cc089ce85208a02"
   },
   "capacidades": [
     "CAP-0076"

@@ -1,1 +1,1 @@
-Si a mitad de una tarea ves que haría falta otro modelo o un servidor MCP nuevo, no me lo pidas en ese momento salvo que estés bloqueado. Apúntalo en el relevo y propónmelo al cerrar la tarea, antes de empezar la siguiente.
+Si a mitad de una tarea ves que haría falta otro modelo o un servidor MCP nuevo, no me lo pidas en ese momento salvo que estés bloqueado. Apúntalo en `docs/handover.md` o en el relevo que ya use el proyecto y propónmelo al cerrar la tarea, antes de empezar la siguiente.

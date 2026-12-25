@@ -8,10 +8,13 @@
   },
   "descripcion": null,
   "grupo": "Peticiones para trabajar con proyectos que ya existen",
-  "version": "1.0",
-  "huella": "sha256:385317268e7183ac303e07ef1d25f90e37e55545178940f623968e063ca922eb",
+  "version": "1.1",
+  "huella": "sha256:8ded0e4a6b3ba92c6740c889a8bdead0401c86bbe4e8afac77e2b2ee59ac0983",
   "archivo": "peticion.md",
-  "versionAnterior": null,
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:385317268e7183ac303e07ef1d25f90e37e55545178940f623968e063ca922eb"
+  },
   "capacidades": [
     "CAP-0124"
   ],

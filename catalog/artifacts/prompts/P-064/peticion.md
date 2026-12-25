@@ -1,1 +1,1 @@
-Como revisor, no arregles nada: deja una lista con fichero, línea y motivo, y marca cuáles de tus hallazgos detectaría la CI y cuáles no. Lo que no detecte es candidato a una comprobación nueva.
+Como revisor, no arregles nada. Enumera los hallazgos en `docs/reviews/REV-NNNN.md` o donde el proyecto guarde las revisiones. Para cada uno, indica el fichero, la línea, el motivo y si la CI lo detectaría. Lo que no detecte es candidato a una comprobación nueva.

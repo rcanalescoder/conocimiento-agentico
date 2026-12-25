@@ -61,6 +61,11 @@
       "texto": "Anthropic (2026). *Building agents: When to fold subagents into your main agent loop*.",
       "url": "https://claude.com/resources/articles/building-agents-when-to-fold-subagents-into-your-main-agent-loop",
       "etiqueta": "claude.com"
+    },
+    {
+      "texto": "jpoindexter (2026, 5 de junio). *harness-and-context-engineering* [Skill]. GitHub.",
+      "url": "https://github.com/jpoindexter/design-and-ai-skills/blob/2348f5afcf5bdc6ea56b202b79d46e135f041119/ai-engineering-skills/harness-and-context-engineering/SKILL.md",
+      "etiqueta": "GitHub"
     }
   ],
   "libro": "Capítulo 10, página 230."

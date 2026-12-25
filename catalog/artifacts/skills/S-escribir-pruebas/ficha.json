@@ -9,14 +9,14 @@
     "es": "escribir-pruebas"
   },
   "descripcion": {
-    "es": "Escribir o modificar pruebas siguiendo docs/guia-de-pruebas.md, con la prueba antes que el código. Usar cada vez que se toque tests/ y siempre después de casos-limite."
+    "es": "Escribir o modificar pruebas siguiendo docs/testing-guide.md, con la prueba antes que el código. Usar cada vez que se toque tests/ y siempre después de casos-limite."
   },
-  "version": "1.1",
-  "huella": "sha256:2c59bd48f8b4bc6e9adbf1924edc775c03f883ff155be19e83b5fe6a164df415",
+  "version": "1.3",
+  "huella": "sha256:d84d4cb6c99c0193a7b6fcff635439c2c261f2e22494f9a933696b464096d10b",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:ba00c812f75e7ffa0b66fcdb48d3e9ead04b52ff86cf44bfc3b7808f2960b258"
+    "version": "1.2",
+    "huella": "sha256:5d8c11b4055f8774c40bdaa13762a134aeaec5a63d2fbf24a5b59790e34c70b1"
   },
   "capacidades": [
     "CAP-0057"

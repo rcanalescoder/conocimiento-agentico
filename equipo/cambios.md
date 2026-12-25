@@ -2,7 +2,7 @@
 
 Qué entró en `equipo/`, en qué iteración, de dónde salió y quién lo aprobó. La fuente estructurada es `cambios.json` (de ahí sale el campo `cambios` del catálogo del equipo); este fichero es su lectura para personas y lo escribe la orden `aprueba`.
 
-Parte del catálogo del libro 1.0.20. Versión 0.15.15, con 9 entradas.
+Parte del catálogo del libro 1.0.31. Versión 0.15.27, con 11 entradas.
 
 ## Las tres reglas
 
@@ -103,3 +103,21 @@ No se edita esta carpeta a mano. Lo propuesto vive en `admin/propuestas/`, que e
 - **De dónde sale:** docs/propuestas/evaluacion-estudio-skills/ensayo-equipo/ (conclusiones.md, dictamen-codex.md, resumen.md, diseno.md)
 - **Lo aprobó:** Roberto Canales Mora
 - **Huella de lo aprobado:** `EQ-S-incorporar-cambio` sha256:ae8e4fa8f151…, `EQ-S-proponer-cambio` sha256:b53f44a41ec4…
+
+### 2026-12-23 · Nombres universales: el catálogo pasa al modelo 3.0 en obras (D-53) · PR-0011
+
+- **Qué:** EQ-S-incorporar-cambio pasa de la 1.2 a la 1.3 y EQ-S-proponer-cambio de la 1.1 a la 1.2. Solo cambian los nombres de rutas y ficheros al modelo 3.0 (proposal.md, docs/templates/requirement.md, docs/templates/delta.md, changes/archive/, agent-knowledge.json, docs/lessons.md), según la tabla de renombrado del piloto. El texto libre no cambia.
+- **Tipo:** cambio
+- **Elementos:** `EQ-S-incorporar-cambio`, `EQ-S-proponer-cambio`
+- **De dónde sale:** docs/propuestas/nombres-universales/publicar-3-en-obras.md (unidad C); renombrado con docs/propuestas/nombres-universales/publicar-3/renombrar-catalogo.mjs
+- **Lo aprobó:** Roberto Canales Mora
+- **Huella de lo aprobado:** `EQ-S-incorporar-cambio` sha256:7c2b9530b363…, `EQ-S-proponer-cambio` sha256:16af9e95dc9c…
+
+### 2026-12-25 · Peticiones y skills alineadas con el modelo 3.0 · PR-0012
+
+- **Qué:** EQ-S-incorporar-cambio pasa de la 1.3 a la 1.4 para seguir a la skill general S-incorporar-cambio 1.4: lleva también los casos a cases/, comprueba los cuatro datos de la ratificación, conserva los requisitos retirados como deprecated y exige closing.md con sus resultados antes de archivar. La sección de equipo se conserva entera, con tres precisiones de nombres.
+- **Tipo:** cambio
+- **Elementos:** `EQ-S-incorporar-cambio`
+- **De dónde sale:** docs/propuestas/alinear-peticiones-3.0/informe-peticiones.md
+- **Lo aprobó:** Roberto Canales Mora
+- **Huella de lo aprobado:** `EQ-S-incorporar-cambio` sha256:65ead31c1503…

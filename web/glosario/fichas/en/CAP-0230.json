@@ -14,9 +14,9 @@
       "tipo": "ejemplo",
       "titulo": "The Arkanoid rules with two teams",
       "parrafos": [
-        "In the game project, `/specs/`, `/cases/` and the teeth tests have the rules team as their owners. The constitution, `.claude/`, `.github/`, `scripts/` and the dependency and linter configuration files belong to the platform team."
+        "In the game project, `/specs/`, `/cases/` and the protected tests have the rules team as their owners. The constitution, `.claude/`, `.github/`, `scripts/` and the dependency and linter configuration files belong to the platform team."
       ],
-      "codigo": "# .github/CODEOWNERS\n/specs/             @arkanoid/rules\n/tests/teeth/       @arkanoid/rules\n/.github/           @arkanoid/platform\n/.claude/           @arkanoid/platform",
+      "codigo": "# .github/CODEOWNERS\n/specs/             @arkanoid/rules\n/tests/protected/   @arkanoid/rules\n/.github/           @arkanoid/platform\n/.claude/           @arkanoid/platform",
       "despues": [
         "If the agent proposes a pull request that changes a specification, GitHub asks for the rules team's review and the branch does not allow merging without it. To test the configuration you need two accounts with the project's real permissions."
       ]
@@ -52,5 +52,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 11, page 254, and appendix C, page 484 (Spanish edition).",
-  "huella": "0be709f28059bab2"
+  "huella": "fc137489834d5569"
 }

@@ -1,4 +1,4 @@
-Escribe la política de integración en policy/integracion.yaml: qué pruebas son obligatorias, qué rutas exigen la revisión de una persona y qué cambios detienen siempre el trabajo (tocar una prueba ratificada, añadir una dependencia).
+Escribe la política de integración en `docs/integration-policy.yaml` o donde el proyecto ya la guarde. Enumera las pruebas obligatorias (`required-tests`), las rutas que exigen revisión de una persona (`human-review-paths`) y los cambios que detienen siempre el trabajo (`blocking-changes`), como tocar una prueba ratificada o añadir una dependencia.
 
 Añade a la CI un paso que la evalúe sobre el commit candidato y que falle si las pruebas o la aprobación son de otro commit.
 

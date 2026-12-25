@@ -1,1 +1,1 @@
-Antes de especificar, enumera quién usa el sistema o se relaciona con él (tipos de usuario, administradores, otros sistemas) y comprueba que cada uno tiene sus historias.
+Antes de especificar, enumera en «Para quién» de `intentions/purpose.md` (o donde se recoja el propósito) quién usa el sistema o se relaciona con él (tipos de usuario, administradores, otros sistemas) y comprueba que cada uno tiene sus historias.

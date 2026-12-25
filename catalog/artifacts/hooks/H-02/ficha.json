@@ -8,15 +8,15 @@
     "en": "Protect what has been ratified"
   },
   "descripcion": {
-    "es": "Antes de editar, te pregunta si el cambio toca especificaciones, casos o pruebas ya ratificados, y bloquea si la lista de pruebas protegidas está rota (una misma prueba puede cubrir varios casos; lo que no puede repetirse es la pareja de requisito y caso). Las pruebas nuevas se crean sin preguntar. No sigue enlaces simbólicos: si la ruta pasa por uno, bloquea. No ve las órdenes de terminal: para eso está H-08. Avisa pronto; lo que impide integrar es la verja (P-043), porque compara con la rama principal. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. En Codex no puede preguntar: bloquea y el cambio lo hace la persona a mano. Solo ve las ediciones con apply_patch; lo que se cambie desde la terminal lo mira H-08.",
+    "es": "Antes de editar, te pregunta si el cambio toca especificaciones, casos o pruebas ya ratificados, y bloquea si la lista de pruebas protegidas está rota (una misma prueba puede cubrir varios casos; lo que no puede repetirse es la pareja de requisito y caso). Las pruebas nuevas se crean sin preguntar. No sigue enlaces simbólicos: si la ruta pasa por uno, bloquea. No ve las órdenes de terminal: para eso está H-08. Avisa pronto; lo que impide integrar es la verja (P-043), porque compara con la rama principal. Lo que el proyecto tenga distinto se escribe en project.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. En Codex no puede preguntar: bloquea y el cambio lo hace la persona a mano. Solo ve las ediciones con apply_patch; lo que se cambie desde la terminal lo mira H-08.",
     "en": "Before an edit, asks you if the change touches specifications, cases or tests that are already ratified, and blocks if the list of protected tests is broken (one test can cover several cases; what cannot be repeated is the pair of requirement and case). New tests are created without asking. It does not follow symbolic links: if the path goes through one, it blocks. It does not see terminal commands: H-08 does that. It warns early; what stops a change from being merged is the gate (P-043), because it compares with the main branch. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. In Codex it cannot ask: it blocks and the person makes the change by hand. It only sees edits made with apply_patch; whatever is changed from the terminal is checked by H-08."
   },
-  "version": "2.5",
-  "huella": "sha256:c9034a269cd48ea6a1a47a2fe40ac21f29144237e58ea413442f9822570d4e57",
+  "version": "2.6",
+  "huella": "sha256:19742e7fcd2acb62e2bfcebe347058a9733fb8d9f278db72fec1ee0a91e79258",
   "archivo": "configuracion.json",
   "versionAnterior": {
-    "version": "2.0",
-    "huella": "sha256:c1a8edc2b3cd14ddf45b3bbd921ba5c0a36e1b3fe25e3ba199717cbbd2e2bcef"
+    "version": "2.5",
+    "huella": "sha256:c9034a269cd48ea6a1a47a2fe40ac21f29144237e58ea413442f9822570d4e57"
   },
   "hook": {
     "evento": "PreToolUse",
@@ -32,7 +32,7 @@
     },
     "programa": {
       "fichero": "proteger-ratificado.mjs",
-      "huella": "sha256:24e02dee07d9ad71c651d92f6910aa5791f1064978de6dd6adbc49934283c0aa"
+      "huella": "sha256:261c89201c9aebf545475e76e6a171e38ad6a5f0aaa403ae323b2e1da517c0c4"
     }
   },
   "incompleto": false,

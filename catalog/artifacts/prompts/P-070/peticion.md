@@ -1,1 +1,1 @@
-Escribe la prueba a partir del texto del requisito, antes de abrir la implementación. El valor esperado sale de la regla; si la regla no lo da, pregúntame. Pon el identificador del requisito en el nombre de la prueba.
+Escribe la prueba a partir del texto del requisito, antes de abrir la implementación. El valor esperado sale de la regla; si la regla no lo da, pregúntame. Busca el caso en `cases/<requisito>.md` o donde el proyecto guarde sus casos y empieza el nombre de la prueba por su identificador completo (por ejemplo, `FR-001-C01`).

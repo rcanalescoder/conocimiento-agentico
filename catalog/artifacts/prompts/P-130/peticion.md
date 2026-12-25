@@ -1,1 +1,1 @@
-Antes de escribir código, propón un modelo de dominio de la funcionalidad con las entidades, sus atributos con tipo y las asociaciones con su cardinalidad. Escríbelo en texto en un fichero del repositorio y espera a que lo revise.
+Antes de escribir código, propón un modelo de dominio de la funcionalidad con las entidades, sus atributos con tipo y las asociaciones con su cardinalidad. Deja la propuesta por escrito en `docs/domain-model.md` o donde el proyecto guarde el modelo de dominio. Espera a que lo revise.

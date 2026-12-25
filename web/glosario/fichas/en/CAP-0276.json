@@ -62,7 +62,7 @@
       "titulo": "Keep the project's rules in the repository",
       "texto": "Keep in a short file what the product does, where the code and the tests are and what rules the agent must follow. Add what it cannot touch without consulting you, for example an already approved test.",
       "pieza": "P-018",
-      "aparte": "If the project is new, the [starter prompt](#arranque) prepares all of this in a single step."
+      "aparte": "P-142 explains where to keep the rules for a new project and P-143 how to review them in an existing application. To build or improve an application, use the [starter prompt (P-150)](#arranque)."
     },
     {
       "titulo": "Review the change yourself before taking it in",
@@ -97,5 +97,5 @@
     }
   ],
   "libro": "Chapter 1, page 21 (Spanish edition).",
-  "huella": "d09c6a70d7083c7e"
+  "huella": "b8c4dd583d859d53"
 }

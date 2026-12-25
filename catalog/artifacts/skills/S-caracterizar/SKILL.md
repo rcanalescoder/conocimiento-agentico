@@ -3,7 +3,7 @@ name: caracterizar
 description: Escribir pruebas de caracterización de un módulo sin pruebas antes de cambiarlo. Usar cuando haya que tocar código heredado cuyo comportamiento actual no está fijado.
 ---
 
-Versión: 1.1
+Versión: 1.2
 
 No usar cuando: la regla ya está ratificada en specs/ (va escribir-pruebas, con el valor esperado de la especificación).
 
@@ -17,7 +17,7 @@ Proceso:
 5. Si una salida parece un defecto, apuntarla como pregunta sin corregirla.
 6. ESPERA: una persona da por buena la salida guardada o señala lo que es un defecto.
 
-Escribe: tests/caracterizacion/, con las entradas, la salida guardada y las pruebas.
+Escribe: tests/characterisation/, con las entradas, la salida guardada y las pruebas.
 
 Límites: no cambia el código del módulo. La salida guardada describe lo que el sistema hace y todavía no dice si coincide con lo que debería hacer.
 

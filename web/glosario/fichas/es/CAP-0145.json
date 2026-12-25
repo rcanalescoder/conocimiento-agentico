@@ -16,7 +16,7 @@
       "parrafos": [
         "En el proyecto del juego de romper ladrillos, el fichero empieza con una línea de descripción y la tecnología, y sigue con una lista «dónde está cada cosa»:"
       ],
-      "codigo": "# Proyecto: Arkanoid\nClon para navegador (HTML5 Canvas y JavaScript).\n\nDónde está cada cosa:\n- docs/constitucion.md: principios que todo plan debe respetar\n- docs/glosario.md: términos del dominio; usa esos nombres\n- specs/: requisitos vigentes; mandan sobre el código\n- tests/: pruebas ratificadas; no se editan sin aprobación\n- adr/: decisiones de arquitectura\n\nReglas generales:\n- ==Lee la especificación antes de cambiar un comportamiento==",
+      "codigo": "# Proyecto: Arkanoid\nClon para navegador (HTML5 Canvas y JavaScript).\n\nDónde está cada cosa:\n- docs/constitution.md: principios que todo plan debe respetar\n- docs/glossary.md: términos del dominio; usa esos nombres\n- specs/: requisitos vigentes; mandan sobre el código\n- tests/: pruebas ratificadas; no se editan sin aprobación\n- adr/: decisiones de arquitectura\n\nReglas generales:\n- ==Lee la especificación antes de cambiar un comportamiento==",
       "despues": [
         "Un compañero que se incorpora encuentra en el mismo mapa que consulta el agente dónde están los principios del proyecto. Y cuando alguien pide que el agente no use una función de más de cuarenta líneas, la frase de CLAUDE.md explica el criterio, pero quien lo hace cumplir es el linter (el programa que revisa el código sin ejecutarlo) o la integración continua, porque el agente puede saltarse una instrucción."
       ]

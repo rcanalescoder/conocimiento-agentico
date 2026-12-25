@@ -9,12 +9,12 @@
   },
   "descripcion": null,
   "grupo": "Peticiones para el entorno del agente",
-  "version": "1.4",
-  "huella": "sha256:ac891df4aa8e49e97e8d23bb592a64848292ea92410af02ad0edc2d486138f8f",
+  "version": "1.6",
+  "huella": "sha256:97436dad307f853f95cba7a37945225ff1d1d366e40d9e2b96dd31c4f492c2a7",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:b3dec218f6b382538c18df41b8355e8bdc8349ee9e9651c17d9ed352d56ea8d1"
+    "version": "1.5",
+    "huella": "sha256:51ea7dca7fa26774d8cc61458f08a75ec26299babc8c95a069c1877c1b191fcd"
   },
   "capacidades": [],
   "capacidadesPropuestas": [

@@ -1,5 +1,5 @@
 {
   "id": "S-auditar-agente",
-  "descripcion": "Go through the defences of a project where an agent works or that uses a model: what the agent can read and do, how whatever comes from outside is treated, what trail is left and whether each delivered package can be traced back to the code and the build that produced it. Use before a delivery, when giving the agent a new tool or permission, and when connecting an external source (issues, web pages or MCP servers).",
+  "descripcion": "Go through the defences of a project where an agent works or that uses a model: what the agent can read and do, how whatever comes from outside is treated, what trail is left and whether each delivered package can be traced back to the code and the build that produced it. Use before a delivery, when giving the agent a new tool or permission, when the definition of a tool or an MCP server changes, and when connecting an external source (issues, web pages or MCP servers).",
   "titulo": "audit-agent"
 }

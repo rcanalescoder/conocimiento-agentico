@@ -183,5 +183,43 @@
       "EQ-S-incorporar-cambio": "sha256:ae8e4fa8f15175ae25f3c102c30e1eef012dd4262e056b3a750a1cdadb90deb1",
       "EQ-S-proponer-cambio": "sha256:b53f44a41ec45991845479ba0e371b3b1261dd35e5ada08d0a14a5c52327e375"
     }
+  },
+  {
+    "fecha": "2026-12-23",
+    "version": "0.15.24",
+    "iteracion": "Nombres universales: el catálogo pasa al modelo 3.0 en obras (D-53)",
+    "que": {
+      "es": "EQ-S-incorporar-cambio pasa de la 1.2 a la 1.3 y EQ-S-proponer-cambio de la 1.1 a la 1.2. Solo cambian los nombres de rutas y ficheros al modelo 3.0 (proposal.md, docs/templates/requirement.md, docs/templates/delta.md, changes/archive/, agent-knowledge.json, docs/lessons.md), según la tabla de renombrado del piloto. El texto libre no cambia."
+    },
+    "elementos": [
+      "EQ-S-incorporar-cambio",
+      "EQ-S-proponer-cambio"
+    ],
+    "aprobadoPor": "Roberto Canales Mora",
+    "tipo": "cambio",
+    "propuesta": "PR-0011",
+    "sesion": "docs/propuestas/nombres-universales/publicar-3-en-obras.md (unidad C); renombrado con docs/propuestas/nombres-universales/publicar-3/renombrar-catalogo.mjs",
+    "huellas": {
+      "EQ-S-incorporar-cambio": "sha256:7c2b9530b363ae86e9c27e3c19fe1cc83c2a5779f8144016863f3020d028c30e",
+      "EQ-S-proponer-cambio": "sha256:16af9e95dc9ca749d7a4328e62b07bdbb4a19679dc7bb2a206595fb4953b8c12"
+    }
+  },
+  {
+    "fecha": "2026-12-25",
+    "version": "0.15.27",
+    "iteracion": "Peticiones y skills alineadas con el modelo 3.0",
+    "que": {
+      "es": "EQ-S-incorporar-cambio pasa de la 1.3 a la 1.4 para seguir a la skill general S-incorporar-cambio 1.4: lleva también los casos a cases/, comprueba los cuatro datos de la ratificación, conserva los requisitos retirados como deprecated y exige closing.md con sus resultados antes de archivar. La sección de equipo se conserva entera, con tres precisiones de nombres."
+    },
+    "elementos": [
+      "EQ-S-incorporar-cambio"
+    ],
+    "aprobadoPor": "Roberto Canales Mora",
+    "tipo": "cambio",
+    "propuesta": "PR-0012",
+    "sesion": "docs/propuestas/alinear-peticiones-3.0/informe-peticiones.md",
+    "huellas": {
+      "EQ-S-incorporar-cambio": "sha256:65ead31c15038431c9684e3621b9151f2ebc3f7245bb1d8a439c856261e5dcf5"
+    }
   }
 ]

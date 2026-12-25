@@ -1,0 +1,16 @@
+{
+  "evento": "Stop",
+  "matcher": "",
+  "orden": "node \"${CLAUDE_PROJECT_DIR}/.claude/hooks/value-gate.mjs\"",
+  "siFalla": "allow",
+  "codex": {
+    "evento": "Stop",
+    "matcher": "",
+    "orden": "node \"$(git rev-parse --show-toplevel)/.claude/hooks/value-gate.mjs\"",
+    "timeout": 600
+  },
+  "programa": {
+    "fichero": "value-gate.mjs",
+    "huella": "sha256:73183d9bc1e8a0807fda4269824efdd3af8f4f3912d8f9e016eae0507e7318b1"
+  }
+}

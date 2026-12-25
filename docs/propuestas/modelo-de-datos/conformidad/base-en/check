@@ -1,0 +1,2 @@
+#!/bin/sh
+# Will run check-model, the tests and the comparison of what is ratified with its commit.

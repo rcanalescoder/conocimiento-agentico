@@ -7,7 +7,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { generar, huellaDe } from '../../build/nucleo.mjs';
+import { generar, huellaDe, huellaIndice, componer, leerCapa } from '../../build/nucleo.mjs';
 import { fichaAdr, decision, escribeAdr } from '../../build/pruebas/adr-ayuda.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
@@ -210,6 +210,44 @@ function construye(raiz) {
   }
   return r;
 }
+
+test('sellar archiva con la edición los tres zip del kit tal como los fija su índice, y no pisa un archivo distinto', () => {
+  const { raiz } = proyecto();
+  try {
+    const ap = cli(raiz, 'aprueba', 'PR-0001', '--por', APROBADORA, '--revision', revisionDe(raiz), '--version', '0.2.0');
+    assert.equal(ap.codigo, 0, ap.texto);
+    const zips = { 'web/edificio/modelo/descargas/modelo-materiales.zip': 'zip del modelo, versión de esta edición', 'web/edificio/visor/descargas/visor-extractor.zip': 'zip del visor, versión de esta edición', 'web/edificio/valor/descargas/mapa-valor.zip': 'zip del mapa de valor, versión de esta edición' };
+    for (const [r, t] of Object.entries(zips)) { fs.mkdirSync(path.dirname(path.join(raiz, r)), { recursive: true }); fs.writeFileSync(path.join(raiz, r), t); }
+    // El kit entra en la huella del general: el equipo se concilia con la edición que lo lleva.
+    const baseRuta = path.join(raiz, 'equipo/base.json');
+    const base = JSON.parse(fs.readFileSync(baseRuta, 'utf8'));
+    // Con kit el general cambia de contenido: sale como edición nueva (no se pisa la sellada).
+    const catRuta = path.join(raiz, 'catalog/catalogo.json');
+    const cat = JSON.parse(fs.readFileSync(catRuta, 'utf8')); cat.version = '1.0.1';
+    fs.writeFileSync(catRuta, JSON.stringify(cat, null, 2) + '\n');
+    base.base.version = '1.0.1';
+    base.base = { ...base.base, huella: huellaIndice(componer(leerCapa(path.join(raiz, 'catalog'), 'libro'), null, { id: 'general' })) };
+    fs.writeFileSync(baseRuta, JSON.stringify(base, null, 2) + '\n');
+    const generado = construye(raiz);
+    const fijado = generado.salidas.equipo.indice.kit;
+    assert.ok(fijado && fijado.modelo && fijado.visor && fijado.valor, 'el índice fija el kit');
+    const r = cli(raiz, 'sella', '--fecha', '2026-01-06');
+    assert.equal(r.codigo, 0, r.texto);
+    for (const [ruta, texto] of Object.entries(zips)) {
+      const archivado = fs.readFileSync(path.join(raiz, 'ediciones/equipo/0.2.0/kit', path.basename(ruta)));
+      assert.equal(archivado.toString(), texto);
+    }
+    for (const id of ['modelo', 'visor', 'valor']) {
+      const a = fs.readFileSync(path.join(raiz, 'ediciones/equipo/0.2.0/kit', path.basename(fijado[id].ruta)));
+      assert.equal(huellaDe(a), fijado[id].huella);
+    }
+    // Si el zip vivo cambia después de sellar, el catálogo ya no es el sellado y lo archivado no se toca.
+    fs.writeFileSync(path.join(raiz, 'web/edificio/visor/descargas/visor-extractor.zip'), 'otro zip');
+    const de = cli(raiz, 'sella');
+    assert.notEqual(de.codigo, 0, 'con otro zip el catálogo generado ya no es el sellado');
+    assert.equal(fs.readFileSync(path.join(raiz, 'ediciones/equipo/0.2.0/kit/visor-extractor.zip'), 'utf8'), zips['web/edificio/visor/descargas/visor-extractor.zip']);
+  } finally { limpia(raiz); }
+});
 
 test('sellar apunta la edición nueva, la archiva tal como se publica y no cambia las ya selladas', () => {
   const { raiz } = proyecto();

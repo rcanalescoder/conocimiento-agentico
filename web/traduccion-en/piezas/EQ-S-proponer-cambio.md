@@ -3,7 +3,7 @@ name: eq-propose-change
 description: Prepare a change as an isolated proposal, with its reason, its scope and its deltas, without touching the approved specification. Use when starting any change that modifies behaviour and before planning. It brings the delta template in case the project does not have it.
 ---
 
-Version: 1.1
+Version: 1.2
 
 Do not use when: the change respects the current behaviour and requirements, including any accessibility requirements that apply to it, and you have checked this. In that case, do it in a single commit with its tests and cite the requirement it affects. Nor when the request is not yet in intentions/; record-intent comes first.
 

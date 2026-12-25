@@ -3,7 +3,7 @@ name: find-precedents
 description: Look for decisions or lessons from other projects for a specific question and propose what can be reused in the current one.
 ---
 
-Version: 1.1
+Version: 1.2
 
 Use when: a decision is still open and the person asks for precedents or points to a project where something similar was resolved.
 

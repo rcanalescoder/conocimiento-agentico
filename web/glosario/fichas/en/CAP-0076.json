@@ -30,7 +30,7 @@
   "recomendaciones": [
     {
       "titulo": "Use the skill when a protected value changes",
-      "texto": "It is useful when the change affects a ratified requirement that already has its test in the inventory (`tests/teeth.yaml`). It takes the agent through the entire route: proposal, affected cases, waiting and updating. If the requirement is still a draft, or if it is the code that fails, this is not the right skill.",
+      "texto": "It is useful when the change affects a ratified requirement that already has its test in the inventory (`tests/protected-tests.yaml`). It takes the agent through the entire route: proposal, affected cases, waiting and updating. If the requirement is still a draft, or if it is the code that fails, this is not the right skill.",
       "pieza": "S-cambiar-regla"
     },
     {
@@ -52,5 +52,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 8, page 190; appendix A, page 373 (Spanish edition).",
-  "huella": "6bee651ed15187cf"
+  "huella": "8db104c6007ccefd"
 }

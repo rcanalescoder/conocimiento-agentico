@@ -1,0 +1,389 @@
+{
+ "_nota": "Tarjetas de la página Ejemplos y vídeos de la página Vídeos. Las páginas de destino están en hardment.com/proyectos/ (castellano) y hardment.com/en/proyectos/ (inglés). Las imágenes están copiadas en web/sistema/recursos/. Una entrada por tarjeta; el orden es el de lectura.",
+ "destacado": {
+  "ruta": "sdd-tickets-por-etapas",
+  "imagen": "caso-escalera",
+  "ancho": 1024,
+  "alto": 994,
+  "titulo": [
+   "Los tickets de gastos, de una persona a una empresa",
+   "From personal expenses to a company-wide app"
+  ],
+  "frase": [
+   "La aplicación cambia de manos. Descubre qué necesita el equipo en cada etapa y qué aporta el catálogo.",
+   "The application changes hands. Find out what the team needs at each stage and what the catalogue adds."
+  ],
+  "alt": [
+   "Escalera de seis peldaños: de una persona a una empresa. Están hechas las etapas 0-1, 2, 3 y 5; la 4 y la 6 quedan para más adelante.",
+   "Staircase of six steps: from one person to a company. Stages 0-1, 2, 3 and 5 are done; 4 and 6 are still to come."
+  ]
+ },
+ "grupos": [
+  {
+   "id": "empieza",
+   "titulo": [
+    "Empieza aquí",
+    "Start here"
+   ],
+   "ejemplos": [
+    "gastos",
+    "oraculo",
+    "claude-code"
+   ]
+  },
+  {
+   "id": "compara",
+   "titulo": [
+    "Compara herramientas",
+    "Compare tools"
+   ],
+   "ejemplos": [
+    "spec-kit",
+    "kiro",
+    "openspec"
+   ]
+  },
+  {
+   "id": "aplica",
+   "titulo": [
+    "Aplica el método en un proyecto",
+    "Put the method into practice"
+   ],
+   "ejemplos": [
+    "taller",
+    "preparado",
+    "humanizador"
+   ]
+  }
+ ],
+ "ejemplos": {
+  "gastos": {
+   "ruta": "sdd-app-gastos",
+   "imagen": "gastos",
+   "ancho": 1600,
+   "alto": 758,
+   "etiqueta": [
+    "Primer ejercicio",
+    "First exercise"
+   ],
+   "titulo": [
+    "La misma aplicación de gastos, dos veces",
+    "The same expenses app, built twice"
+   ],
+   "frase": [
+    "El mismo agente entrega una versión sin pruebas y otra con 49. Compara qué le pedimos en cada ronda.",
+    "The same agent delivers one version without tests and another with 49. Compare what we asked for in each round."
+   ],
+   "ensena": [
+    "Preguntas antes de construir, especificación y pruebas.",
+    "Questions before building, specification and tests."
+   ],
+   "alt": [
+    "Captura del ejercicio de la aplicación de gastos.",
+    "Screenshot of the expenses application exercise."
+   ],
+   "rondas": [
+    [
+     "ronda-a",
+     "Sin método",
+     "Without a method"
+    ],
+    [
+     "ronda-b",
+     "Con método",
+     "With a method"
+    ]
+   ]
+  },
+  "oraculo": {
+   "ruta": "sdd-oraculo-67-bolas",
+   "imagen": "oraculo",
+   "ancho": 1600,
+   "alto": 758,
+   "titulo": [
+    "La prueba de las 67 bolas",
+    "The 67-ball test"
+   ],
+   "frase": [
+    "Cambia el límite de 200 a 201 y comprueba si la prueba detecta que has roto la regla.",
+    "Change the limit from 200 to 201 and check whether the test notices that you have broken the rule."
+   ],
+   "ensena": [
+    "Pruebas independientes y casos límite.",
+    "Independent tests and edge cases."
+   ],
+   "alt": [
+    "Captura del ejercicio de las 67 bolas.",
+    "Screenshot of the 67-ball exercise."
+   ],
+   "rondas": [
+    [
+     "ronda-practica",
+     "Ronda de práctica",
+     "Practice round"
+    ]
+   ]
+  },
+  "claude-code": {
+   "ruta": "ejemplosdd",
+   "imagen": "claude-code",
+   "ancho": 1600,
+   "alto": 758,
+   "titulo": [
+    "Arkanoid con Claude Code de serie",
+    "Arkanoid with Claude Code out of the box"
+   ],
+   "frase": [
+    "Sigue la construcción del juego y la incorporación de la multibola con las herramientas que trae Claude Code.",
+    "Follow the building of the game and the addition of the multiball with the tools Claude Code ships with."
+   ],
+   "ensena": [
+    "Permisos, planificación, skills y hooks.",
+    "Permissions, planning, skills and hooks."
+   ],
+   "alt": [
+    "Captura del juego Arkanoid construido con Claude Code.",
+    "Screenshot of the Arkanoid game built with Claude Code."
+   ],
+   "rondas": []
+  },
+  "spec-kit": {
+   "ruta": "ejemplospeckit",
+   "imagen": "spec-kit",
+   "ancho": 1600,
+   "alto": 758,
+   "titulo": [
+    "GitHub Spec Kit por dos caminos",
+    "Two ways to use GitHub Spec Kit"
+   ],
+   "frase": [
+    "Nueve órdenes frente a cinco. ¿Qué decisiones quedan pendientes en cada recorrido?",
+    "Nine commands against five. Which decisions are left open on each route?"
+   ],
+   "ensena": [
+    "Especificación, aclaración y planificación.",
+    "Specification, clarification and planning."
+   ],
+   "alt": [
+    "Captura del ejercicio con GitHub Spec Kit.",
+    "Screenshot of the GitHub Spec Kit exercise."
+   ],
+   "rondas": [
+    [
+     "ronda-larga",
+     "Camino largo",
+     "Long route"
+    ],
+    [
+     "ronda-corta",
+     "Camino corto",
+     "Short route"
+    ]
+   ]
+  },
+  "kiro": {
+   "ruta": "sdd-kiro",
+   "imagen": "kiro",
+   "ancho": 1600,
+   "alto": 758,
+   "titulo": [
+    "Kiro y las 48 pruebas que pasan",
+    "Kiro and the 48 passing tests"
+   ],
+   "frase": [
+    "Con 66 bolas deberían salir 198. Salen 117. Descubre por qué las pruebas del agente no lo detectan.",
+    "With 66 balls the answer should be 198. It comes out as 117. Find out why the agent's own tests do not catch it."
+   ],
+   "ensena": [
+    "Verificación externa del resultado.",
+    "Independent verification of the result."
+   ],
+   "alt": [
+    "Captura del ejercicio con Kiro.",
+    "Screenshot of the Kiro exercise."
+   ],
+   "rondas": [
+    [
+     "ronda-ronda-libro",
+     "Ronda del libro",
+     "Book round"
+    ]
+   ]
+  },
+  "openspec": {
+   "ruta": "sdd-openspec",
+   "imagen": "openspec",
+   "ancho": 1600,
+   "alto": 758,
+   "titulo": [
+    "OpenSpec en tres rondas",
+    "Three rounds with OpenSpec"
+   ],
+   "frase": [
+    "Compara qué ocurre al introducir el mismo cambio con las reglas acordadas y sin ellas.",
+    "Compare what happens when the same change is introduced with the agreed rules and without them."
+   ],
+   "ensena": [
+    "Gestión de cambios y coherencia de las especificaciones.",
+    "Change management and consistency of the specifications."
+   ],
+   "alt": [
+    "Captura del ejercicio con OpenSpec.",
+    "Screenshot of the OpenSpec exercise."
+   ],
+   "rondas": [
+    [
+     "ronda-libro",
+     "Ronda del libro",
+     "Book round"
+    ],
+    [
+     "ronda-larga",
+     "Camino largo",
+     "Long route"
+    ],
+    [
+     "ronda-corta",
+     "Camino corto",
+     "Short route"
+    ]
+   ]
+  },
+  "taller": {
+   "ruta": "sdd-taller-arkanoid",
+   "imagen": "taller",
+   "ancho": 1600,
+   "alto": 762,
+   "titulo": [
+    "El Arkanoid del taller",
+    "The workshop Arkanoid"
+   ],
+   "frase": [
+    "Repite el ejercicio desde una carpeta vacía y comprueba qué sucede cuando alguien altera una regla aprobada.",
+    "Repeat the exercise from an empty folder and see what happens when someone alters an approved rule."
+   ],
+   "ensena": [
+    "Protección de pruebas y controles automáticos.",
+    "Test protection and automatic checks."
+   ],
+   "alt": [
+    "Tarjeta del ejercicio del Arkanoid del taller.",
+    "Card for the workshop Arkanoid exercise."
+   ],
+   "rondas": []
+  },
+  "preparado": {
+   "ruta": "ejemploFinalSdd",
+   "imagen": "preparado",
+   "ancho": 1400,
+   "alto": 540,
+   "titulo": [
+    "El proyecto preparado para Claude Code",
+    "A project set up for Claude Code"
+   ],
+   "frase": [
+    "Sigue diecisiete pasos para incorporar la multibola a un proyecto que ya tiene sus reglas y controles.",
+    "Follow seventeen steps to add the multiball to a project that already has its rules and checks."
+   ],
+   "ensena": [
+    "Preparación del repositorio y automatización.",
+    "Repository set-up and automation."
+   ],
+   "alt": [
+    "Captura del juego con la multibola rota, antes de corregirla.",
+    "Screenshot of the game with the multiball broken, before fixing it."
+   ],
+   "rondas": []
+  },
+  "humanizador": {
+   "ruta": "humanizador",
+   "imagen": "humanizador",
+   "ancho": 1600,
+   "alto": 762,
+   "titulo": [
+    "Humanizador",
+    "Humanizador"
+   ],
+   "frase": [
+    "Revisa un PDF, contrasta las sugerencias del agente y decide qué cambios llegan al manuscrito.",
+    "Review a PDF, check the agent's suggestions and decide which changes reach the manuscript."
+   ],
+   "ensena": [
+    "Aplicación del método a la revisión editorial y aprobación humana.",
+    "Applying the method to editorial review, with human approval."
+   ],
+   "alt": [
+    "Captura de la revisión de un PDF con el Humanizador.",
+    "Screenshot of a PDF review with Humanizador."
+   ],
+   "rondas": []
+  }
+ },
+ "videos": [
+  {
+   "id": "gastos",
+   "es": "EwpBsq-5O7w",
+   "en": "6ly4b14NH2Y",
+   "minutos": [
+    16,
+    16
+   ],
+   "imagen": "video-ingenieria-vibe-coders",
+   "titulo": [
+    "Una aplicación de gastos, con método y sin él",
+    "An expenses app, with and without a method"
+   ],
+   "texto": [
+    "Construimos dos veces la misma aplicación. Mira qué cambia cuando el agente tiene que preguntar, especificar y demostrar que cumple lo acordado.",
+    "We build the same application twice. See what changes when the agent has to ask, specify and show that it meets what was agreed."
+   ],
+   "enlace": [
+    "sdd-app-gastos",
+    "Ver el ejercicio de gastos",
+    "See the expenses exercise"
+   ]
+  },
+  {
+   "id": "gobierno",
+   "es": "FJ61B7e0WhI",
+   "en": "njHIOsp-SIw",
+   "minutos": [
+    18,
+    18
+   ],
+   "imagen": "video-gobierno",
+   "titulo": [
+    "Cómo una empresa comparte y mejora lo que saben sus equipos",
+    "How a company shares and improves what its teams know"
+   ]
+  },
+  {
+   "id": "claude-code",
+   "es": "wPsWQCX99sM",
+   "en": "VdLZRys6eII",
+   "minutos": [
+    20,
+    20
+   ],
+   "imagen": "video-claude-code",
+   "titulo": [
+    "¿Qué trae Claude Code de serie?",
+    "What does Claude Code ship with?"
+   ]
+  },
+  {
+   "id": "preparado",
+   "es": "g0xu1GgV3ow",
+   "en": "K6_Zq-KmVa8",
+   "minutos": [
+    6,
+    6
+   ],
+   "imagen": "video-proyecto-preparado",
+   "titulo": [
+    "Lo que Claude no trae de serie",
+    "What Claude does not ship with"
+   ]
+  }
+ ]
+}

@@ -1,17 +1,17 @@
 ---
 name: escribir-pruebas
-description: Escribir o modificar pruebas siguiendo docs/guia-de-pruebas.md, con la prueba antes que el código. Usar cada vez que se toque tests/ y siempre después de casos-limite.
+description: Escribir o modificar pruebas siguiendo docs/testing-guide.md, con la prueba antes que el código. Usar cada vez que se toque tests/ y siempre después de casos-limite.
 ---
 
-Versión: 1.1
+Versión: 1.3
 
 No usar cuando: el caso todavía no tiene resultado esperado ratificado (antes va casos-limite) o la prueba vigila una regla del inventario (va diente; si lo que cambia es la regla, cambiar-regla).
 
-Lee: docs/guia-de-pruebas.md, la tabla de cases/, los escenarios y el requisito.
+Lee: docs/testing-guide.md, la tabla de cases/, los escenarios y el requisito.
 
 Proceso:
 1. Tomar el valor esperado de la tabla de cases/ o del requisito. Si ninguno lo da, preguntar; nunca se obtiene ejecutando el código.
-2. Escribir una prueba por caso, que compruebe una sola cosa a través del comportamiento visible y lleve el identificador del requisito en el nombre.
+2. Escribir una prueba por caso, que compruebe una sola cosa a través del comportamiento visible y cuyo nombre empiece por el identificador completo del caso (por ejemplo, FR-001-C01).
 3. Sustituir por dobles solo el tiempo, el azar, la red, el disco y el dibujado en pantalla: stubs o fakes para controlar respuestas y mocks o spies para comprobar llamadas. La lógica que se prueba va con el código real.
 4. Dejar al menos una prueba con los componentes reales por cada regla que se pruebe con dobles.
 5. Para cada requisito EARS, proponer una propiedad que deba cumplirse con cualquier entrada válida.

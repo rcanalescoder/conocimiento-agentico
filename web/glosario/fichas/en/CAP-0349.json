@@ -1,0 +1,52 @@
+{
+  "id": "CAP-0349",
+  "definicion": "Rehearsed recovery means accepting a backup as good only once it has been restored separately, compared with the original and the application has worked on the restored data. A backup that has never been restored is an assumption.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Why having the backup is not enough",
+      "parrafos": [
+        "A backup can exist, run every night and still be useless. An attachment lives outside the copied folder, the counter that hands out order numbers was not saved, or the restore leaves the files where the application does not look for them. None of this shows when you look at the backup; it shows when you restore it.",
+        "The rehearsal has four steps: list everything the application keeps (the database, files, queues, counters and any configuration that is not in the repository), restore the backup in a separate folder or environment, compare what was restored with the original (counts, totals and one specific record with its files) and carry out a new operation on it, such as creating an order, to check that the application still works without clashing with what was already there."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "The shop and last night’s backup",
+      "parrafos": [
+        "An online shop keeps its orders in a database and its scanned delivery notes in a folder. The nightly backup included the database but not the folder or the order counter. The rehearsal finds this when restoring separately: the orders appear, but opening a delivery note gives an error, and the first new order repeats a number that already existed.",
+        "The backup is corrected to include the delivery notes and the counter, and the rehearsal is repeated until everything matches. The recovery guide also records how long the restore took and what would be lost if last night’s backup had to be used: today’s four orders, 118.54 euros."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "What it leaves behind",
+      "parrafos": [
+        "The rehearsal is not a one-off check. It is left as a separate test in the project’s test folder, so it can be repeated with every change that affects where or how the data is stored, and the guide records the exact commands, the backup used, the duration of the restore and the quantified loss."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Ask for the rehearsal before trusting the backup",
+      "texto": "The prompt “Rehearsing the recovery of the service and its data” (P-148, 1.0) is a proposal, still waiting for review, and you can use it in the meantime. It is for applications that keep their own data; it does not apply to stateless programs."
+    },
+    {
+      "titulo": "What to expect from it",
+      "texto": "In the test bench it does not raise the number of successes the agents already got on their own, which are the faults in the backups; the final text also stops them rewriting what already worked. What it adds is that the rehearsal is left as a test that can be repeated, the duration of the restore is recorded in all forty runs and the loss is quantified in the eight runs of the same case where today’s data was missing from the backup. In exchange it costs somewhat more: with the final text, Claude spends 14 % more per run and Codex practically the same (with the first text it was 38 and 17 % more)."
+    },
+    {
+      "titulo": "If the rehearsal succeeds, do not redo what works",
+      "texto": "The prompt asks to leave the backup and the restore as they are and, if something could be improved, to say so instead of changing it. Without that sentence, the agents rewrote scripts that already worked."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0117",
+    "CAP-0122",
+    "CAP-0114",
+    "CAP-0120"
+  ],
+  "fuentes": [],
+  "libro": "This capability is not in the Spanish edition of the book; it relates to rollback (chapter 6 and appendix A, Spanish edition).",
+  "huella": "04740a96f2190590"
+}

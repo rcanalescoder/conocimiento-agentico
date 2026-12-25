@@ -1,0 +1,40 @@
+{
+  "id": "S-mapa-valor",
+  "alias": [
+    "mapa-valor"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "mapa-valor"
+  },
+  "descripcion": {
+    "es": "Comparar una aplicación que ya funciona con el mapa de valor del catálogo, contar a la persona qué tiene sin atender y, si dice que sí, completarlo planta a planta hasta cerrarlo. Usar cuando la primera versión funcione, cuando pregunten qué le falta a la aplicación o cuando lo pida el hook value-gate."
+  },
+  "version": "1.2",
+  "huella": "sha256:4594ff6f2295cd2a33f91659b96791515a2a93a425d9ee7ea01ed432c18b730a",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.1",
+    "huella": "sha256:1d15190b9f8328a606c6575dd28e7aa7d985e023f03feca31b07e9573440d92d"
+  },
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0032",
+    "CAP-0139",
+    "CAP-0150"
+  ],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "motivoPropuesta": {
+    "es": "En un ensayo con la misma aplicación y dos agentes, la petición sola dejaba atendidos entre 2 y 5 de los 118 valores que se pueden medir en el proyecto. Al enseñar a la persona lo que quedaba sin atender y trabajar por plantas con comprobación, se llegó a 60 y 68. El procedimiento y su comprobación nacen de ese ensayo. En otro ensayo, las mejoras que aguantaron partían de un fallo visto en la aplicación, y las pruebas detectaban los errores anunciados pero no otros, como cortar los céntimos. De ahí salen anotar por qué importa cada valor, provocar primero el fallo y que el revisor elija los errores."
+  },
+  "procedencia": {
+    "fuente": "catalogo",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

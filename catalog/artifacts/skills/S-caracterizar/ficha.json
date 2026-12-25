@@ -11,12 +11,12 @@
   "descripcion": {
     "es": "Escribir pruebas de caracterización de un módulo sin pruebas antes de cambiarlo. Usar cuando haya que tocar código heredado cuyo comportamiento actual no está fijado."
   },
-  "version": "1.1",
-  "huella": "sha256:670b71cda8bf30d4e6bce866a046afb361fb3811748a5dac16e925ed96ef2719",
+  "version": "1.2",
+  "huella": "sha256:bfcb83fedef037dffc0a386db267fa6154cb90caade85be84f45e8f4088588cf",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:d63a5b9b2357b4b73d0fc7df52210a5205b0a9ba9b3e47250d835ba629e36ce2"
+    "version": "1.1",
+    "huella": "sha256:670b71cda8bf30d4e6bce866a046afb361fb3811748a5dac16e925ed96ef2719"
   },
   "capacidades": [
     "CAP-0126"

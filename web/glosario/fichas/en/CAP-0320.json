@@ -55,8 +55,13 @@
       "texto": "Leino, K. R. M. (2010). *Dafny: An automatic program verifier for functional correctness*. LPAR-16.",
       "url": "https://doi.org/10.1007/978-3-642-17511-4_20",
       "etiqueta": "LPAR-16"
+    },
+    {
+      "texto": "tlaplus (2026, 30 January). *tlaplus-split-action* [Skill]. GitHub.",
+      "url": "https://github.com/tlaplus/AgentSkills/blob/e989d50fb9504de9d349597ba181dfb872e9f666/skills/tlaplus-split-action/SKILL.md",
+      "etiqueta": "GitHub"
     }
   ],
   "libro": "Chapter 4, pages 109 and 110 (Spanish edition).",
-  "huella": "f08db7a19cbb9d90"
+  "huella": "52c7fdfb360cfa60"
 }

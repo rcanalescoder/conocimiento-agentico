@@ -16,7 +16,7 @@
       "parrafos": [
         "Una empresa de ascensores lleva tres horas con el agente en la aplicación de averías. Se compacta la conversación, y así se ve lo que entra y lo que sale del resumen:"
       ],
-      "codigo": "Se dijo al principio\n  No avisar a los vecinos hasta que lo apruebe Luis\n  Los plazos salen de FR-008\n\nResumen tras compactar\n  Cambiando el aviso de averías. Faltan los textos\n  y ==enviarlo a los vecinos==. Plazos en FR-008.\n\nEl agente relee CLAUDE.md y docs/relevo.md\n  Regla: los avisos los aprueba Luis.\n  Detengo el envío. Sigo con los textos.",
+      "codigo": "Se dijo al principio\n  No avisar a los vecinos hasta que lo apruebe Luis\n  Los plazos salen de FR-008\n\nResumen tras compactar\n  Cambiando el aviso de averías. Faltan los textos\n  y ==enviarlo a los vecinos==. Plazos en FR-008.\n\nEl agente relee CLAUDE.md y docs/handover.md\n  Regla: los avisos los aprueba Luis.\n  Detengo el envío. Sigo con los textos.",
       "despues": [
         "Sin esa lectura, el siguiente paso era mandar un aviso de prueba a doscientas familias. El resumen no era falso, solo le faltaba una condición."
       ]

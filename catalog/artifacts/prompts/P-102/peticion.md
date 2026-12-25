@@ -1,1 +1,1 @@
-Antes de proponer el plan, repasa cada principio de la constitución y dime si el plan lo cumple. Si alguno se incumple, explica por qué hace falta y qué alternativa más sencilla has descartado, y espera a que lo apruebe.
+Antes de proponer el plan (`changes/<cambio>/plan.md`), repasa cada principio de la constitución (`docs/constitution.md`) y dime si el plan lo cumple. Si el proyecto guarda estos documentos en otro sitio, usa ese. Si algún principio se incumple, explica por qué hace falta y qué alternativa más sencilla has descartado, y espera a que lo apruebe.

@@ -36,8 +36,11 @@ Proceso:
    mayor (2.0) si cambia lo que hace la skill o quita un paso; nunca de parche para cambios de comportamiento.
 6. Escribir la pieza en `admin/propuestas/PR-NNNN/equipo/artifacts/<tipo>/<id>/` (la carpeta de la primera mejora del grupo):
    el fichero de contenido y su `ficha.json` con `estado: "propuesta"`, `desde: null`, `procedencia: { fuente: "equipo",
-   iteracion }` sin `aprobadoPor`, `adapta`, las mismas capacidades que la base y la `huella` del contenido
+   iteracion }` sin `aprobadoPor`, `adapta`, `adaptaBase`, las mismas capacidades que la base y la `huella` del contenido
    (`shasum -a 256 <fichero>`, con `sha256:` delante). Ejemplo completo de ficha en admin/LEEME.md.
+   `adaptaBase` es `{ version, huella }` de la base del libro tal como está hoy en el catálogo, no la que se bajó el proyecto:
+   si el proyecto partió de una versión anterior, primero hay que llevar la adaptación a la base vigente y decirlo en
+   CONSOLIDACION.md. Sin `adaptaBase`, `consolida` se niega; con una base que ya no coincide, la construcción falla.
 7. Escribir `admin/propuestas/PR-NNNN/CONSOLIDACION.md`: de qué mejoras sale; una tabla con cada cambio de cada derivado y si
    entra, se queda en el proyecto o se descarta, con el motivo; la versión elegida y por qué; lo que no se ha podido comprobar.
 8. Medirla, como pide S-mantener-skills: pasar sus casos de prueba con la base y con la consolidada, y anotar en CONSOLIDACION.md

@@ -3,7 +3,7 @@ name: check-dependencies
 description: Review which version of each library the project has, whether it is still supported and which compatible updates exist, separating the security ones from those that break something, and show what would change before updating anything. Use before a delivery, when someone wants to add or update a dependency, and from time to time even if nothing has changed.
 ---
 
-Version: 1.0
+Version: 1.1
 
 Do not use when: the project uses no third-party libraries (say so in one line and stop), or what you want to know is whether a version has known vulnerabilities; detect-vulnerabilities does that.
 

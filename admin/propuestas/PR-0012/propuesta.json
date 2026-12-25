@@ -1,0 +1,35 @@
+{
+  "id": "PR-0012",
+  "fecha": "2026-12-25",
+  "estado": "aprobada",
+  "proponente": "Hilo coordinador del catálogo (Claude Opus 5.6)",
+  "iteracion": "Peticiones y skills alineadas con el modelo 3.0",
+  "sesion": "docs/propuestas/alinear-peticiones-3.0/informe-peticiones.md",
+  "que": {
+    "es": "EQ-S-incorporar-cambio pasa de la 1.3 a la 1.4 para seguir a la skill general S-incorporar-cambio 1.4: lleva también los casos a cases/, comprueba los cuatro datos de la ratificación, conserva los requisitos retirados como deprecated y exige closing.md con sus resultados antes de archivar. La sección de equipo se conserva entera, con tres precisiones de nombres."
+  },
+  "motivo": {
+    "es": "La skill general ha cambiado para que lo que manda escribir coincida con el modelo 3.0. La adaptación del equipo sigue sobre la versión anterior y dejaría un proyecto sin los casos en cases/ y sin parte de los datos de ratificación."
+  },
+  "evidencia": [
+    "El catálogo no se construye mientras la adaptación declare la base 1.3 y la general sea la 1.4.",
+    "docs/propuestas/alinear-peticiones-3.0/informe-peticiones.md y revision-final.md: diferencias entre las piezas y el modelo."
+  ],
+  "comparacion": {
+    "es": "Sustituye a EQ-S-incorporar-cambio 1.3 (mismo identificador). Las líneas nuevas son las de la general 1.4; la plantilla del requisito no cambia."
+  },
+  "limites": {
+    "es": "No se ha probado con un agente. La plantilla del requisito es la del modelo, que está en obras."
+  },
+  "sustituye": true,
+  "decision": {
+    "tipo": "aprobada",
+    "por": "Roberto Canales Mora",
+    "fecha": "2026-12-25",
+    "revision": "sha256:a71a70dbdb83c539b2a6ad2e3da07acf425a60798e0dae341c0a7130f59e6b9b",
+    "version": "0.15.27",
+    "huellas": {
+      "EQ-S-incorporar-cambio": "sha256:65ead31c15038431c9684e3621b9151f2ebc3f7245bb1d8a439c856261e5dcf5"
+    }
+  }
+}

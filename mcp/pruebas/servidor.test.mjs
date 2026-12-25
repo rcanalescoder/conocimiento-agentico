@@ -2,7 +2,9 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
-import { readFileSync } from 'node:fs';
+import { readFileSync, mkdtempSync, writeFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { leerCapa, componer } from '../../build/nucleo.mjs';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { dirname, join } from 'node:path';
@@ -73,11 +75,11 @@ test('initialize devuelve la versión pedida si la conoce y la más reciente si 
   } finally { c.cierra(); }
 });
 
-test('tools/list: cuatro herramientas de solo lectura y propose, la única que escribe, sin poder publicar ni borrar', async () => {
+test('tools/list: cinco herramientas de solo lectura y propose, la única que escribe, sin poder publicar ni borrar', async () => {
   const c = cliente();
   try {
     const { tools } = (await c.pide('tools/list')).result;
-    assert.deepEqual(tools.map((t) => t.name).sort(), ['download', 'get', 'novedades', 'propose', 'search']);
+    assert.deepEqual(tools.map((t) => t.name).sort(), ['download', 'get', 'kit', 'novedades', 'propose', 'search']);
     for (const t of tools) {
       assert.equal(t.inputSchema.type, 'object');
       if (t.name === 'propose') {
@@ -333,4 +335,97 @@ test('buscar.js es un script clásico, determinista y con la firma acordada', ()
   // si no hay nada con todas las palabras, se relaja a alguna
   assert.ok(f(cat, 'contraseñas zzzz').capacidades.some((x) => x.id === 'CAP-0004'));
   assert.deepEqual(f(cat, 'zzzz'), { capacidades: [], piezas: [] });
+});
+
+test('P-150 es la única entrada de inicio. Los accesos anteriores la explican sin modificar la descarga', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'mcp-inicio-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const indice = componer(leerCapa(join(aqui, '../../catalog'), 'libro'), null, { id: 'general' });
+  assert.ok(!indice.piezas.some(p => p.id === 'P-151'));
+  const fichero = join(dir, 'catalogo.json');
+  writeFileSync(fichero, JSON.stringify(indice));
+  const c = cliente(['--catalogo', fichero]);
+  try {
+    for (const [clave, pieza] of [['arranque', 'P-150'], ['arranque-completo', 'P-142'], ['arranque-existente-completo', 'P-143']])
+      assert.match(texto(await c.llama('get', { id: clave })), new RegExp('^# ' + pieza), clave);
+    for (const id of ['P-142', 'P-143']) {
+      const guia = texto(await c.llama('get', { id }));
+      assert.match(guia, /El método para una aplicación/);
+      assert.match(guia, /Para empezar, usa P-150/);
+      assert.doesNotMatch(guia, /Petición inicial|La petición con la que se/);
+    }
+    const original = readFileSync(join(aqui, '../../catalog/starter/P-150/peticion.md'), 'utf8');
+    const fichaInicio = texto(await c.llama('get', { id: 'arranque' }));
+    assert.ok(fichaInicio.includes(original));
+    assert.match(fichaInicio, /path: null/);
+    assert.match(fichaInicio, /adapted/);
+    assert.ok(fichaInicio.includes('catalog-hash: ' + indice.huella));
+    assert.match(texto(await c.llama('get', { id: 'P-000' })), /^# P-000 · Texto original del libro/);
+    for (const consulta of ['arranque', 'petición de inicio', 'starter prompt', 'start']) {
+      const r = texto(await c.llama('search', { consulta, limite: 1 }));
+      assert.match(r, /P-150/, consulta);
+      assert.doesNotMatch(r, /P-000/);
+    }
+    for (const id of ['arranque-existente', 'P-151', 'p-151']) {
+      const ficha = texto(await c.llama('get', { id }));
+      assert.match(ficha, /^# P-150/);
+      assert.match(ficha, /P-150 sirve para los dos casos/);
+      const descarga = await c.llama('download', { id });
+      assert.match(descarga.content[0].text, /P-150 sirve para los dos casos/);
+      assert.equal(descarga.content[1].text, original);
+      assert.match(texto(await c.llama('search', { consulta: id })), /P-150 sirve para los dos casos/);
+    }
+    assert.match(texto(await c.llama('get', { id: 'S-mapa-valor' })), /value-map\.json/);
+  } finally { c.cierra(); }
+});
+
+test('novedades y el hook respetan el catálogo declarado en ambos idiomas', async t => {
+  const dir = mkdtempSync(join(tmpdir(), 'mcp-registro-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const fichero = join(dir, 'catalogo.json');
+  const registro = join(dir, 'agent-knowledge.json');
+  const general = 'https://hardment.com/conocimiento-agentico/catalogo.json';
+  const equipo = 'https://hardment.com/conocimiento-agentico/equipo/catalogo.json';
+  const base = { id: 'general', version: '1.0.31' };
+  const indice = { ...cat, id: 'equipo', version: '0.15.27', base };
+  const piezas = [{ id: 'S-aclarar', version: indice.piezas.find(p => p.id === 'S-aclarar').version }];
+  writeFileSync(fichero, JSON.stringify(indice));
+  for (const idioma of ['es', 'en']) {
+    const ingles = idioma === 'en';
+    const args = ['--catalogo', fichero, '--idioma', idioma];
+    const c = cliente(args);
+    const novedades = async (catalog, desde, lista = piezas) => texto(await c.llama('novedades', { catalog, desde, piezas: lista }));
+    const hook = (catalog, version) => {
+      writeFileSync(registro, JSON.stringify({ catalog, version, pieces: piezas }));
+      const r = spawnSync(process.execPath, [SERVIDOR, '--acepto-aviso=1', ...args, '--novedades', registro], { encoding: 'utf8' });
+      assert.equal(r.status, 0, r.stderr);
+      return r.stdout;
+    };
+    try {
+      const aviso = ingles ? /general base edition/ : /edición general de base/;
+      const actual = ingles ? /up to date/ : /al día/;
+      const incompatibles = ingles ? /does not match/ : /no coincide/;
+      for (const r of [await novedades(general, base.version), hook(general, base.version)]) {
+        assert.match(r, aviso);
+        assert.match(r, actual);
+        assert.match(r, /1\.0\.31/);
+        assert.doesNotMatch(r, /0\.15\.27|mayor que|later version/);
+      }
+      const anterior = await novedades(general, '1.0.30', [{ id: 'EQ-P-001' }]);
+      assert.match(anterior, ingles ? /newer version/ : /versión nueva/);
+      assert.match(anterior, ingles ? /missing/ : /ya no está/);
+      assert.match(await novedades(equipo, indice.version), actual);
+      assert.equal(hook(equipo, indice.version), '');
+      for (const r of [await novedades('https://otro.invalid/catalogo.json', '8.0'), hook('desconocido', '8.0')]) {
+        assert.match(r, incompatibles);
+        assert.doesNotMatch(r, /mayor que|later version|S-aclarar|otro\.invalid/);
+      }
+    } finally { c.cierra(); }
+  }
+  writeFileSync(fichero, JSON.stringify({ ...cat, id: 'general', version: base.version }));
+  const c = cliente(['--catalogo', fichero]);
+  try {
+    assert.match(texto(await c.llama('novedades', { catalog: equipo, desde: indice.version })), /no coincide/);
+    assert.match(texto(await c.llama('novedades', { catalog: general, desde: base.version })), /al día/);
+  } finally { c.cierra(); }
 });

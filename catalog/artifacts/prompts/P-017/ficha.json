@@ -8,12 +8,12 @@
   },
   "descripcion": null,
   "grupo": "Peticiones de las piezas que SDD hereda",
-  "version": "2.1",
-  "huella": "sha256:ca86a0748ec909c808bc30aee080db131fcfd1cf2306842e376cdc74f4b96bb1",
+  "version": "2.3",
+  "huella": "sha256:e1ddb8eb8d405a86b882728d3b65fd17f374d806e47e7aa3890c28670ee1493a",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "2.0",
-    "huella": "sha256:a286ead0fc989f17cdda07cd842f1e66c2af7e7a9fa9380bb44ba470eb2445c4"
+    "version": "2.2",
+    "huella": "sha256:a9b5b2c120122f845bb804d39dd8ac30a1341e959db2cb1d6d480ea61b51d06d"
   },
   "capacidades": [
     "CAP-0018"
@@ -28,5 +28,6 @@
     "fuente": "libro",
     "pagina": "118"
   },
-  "estado": "publicado-en-el-libro"
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:ca86a0748ec909c808bc30aee080db131fcfd1cf2306842e376cdc74f4b96bb1"
 }

@@ -11,12 +11,12 @@
   "descripcion": {
     "es": "Comprobar si un cambio ya cerrado se puede repetir con otro modelo usando solo lo que hay en el repositorio. Usar antes de cambiar de modelo o de entorno, y de vez en cuando para saber cuánto depende el proyecto del actual."
   },
-  "version": "1.1",
-  "huella": "sha256:f11cdc707866ce54ddea90a95b8997c8b502c8d49e77a9f2d25520ec0526388c",
+  "version": "1.3",
+  "huella": "sha256:2210e44ebbb3ccf1532f8048293b35cf0c20add9438f75f3d347f2f0edc1a215",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:4705f3b885ccb159622b0910a5c8a5a4b46a73be74c55a972db0ec481d005e32"
+    "version": "1.2",
+    "huella": "sha256:1317a840c804a37c90a4cfc13f4366b3f294891b19684b128f239066282c2bd4"
   },
   "capacidades": [
     "CAP-0258"

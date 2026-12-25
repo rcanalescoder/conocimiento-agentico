@@ -16,7 +16,7 @@
       "parrafos": [
         "Una empresa hace una aplicación que usan setenta peluquerías. Cada sesión nueva, el agente arrancaba el programa equivocado. Lo resuelven con media página:"
       ],
-      "codigo": "Agenda para peluquerías pequeñas. La usan\n70 locales; casi todos, desde una tableta.\n\nsrc/agenda/    citas y horarios\nsrc/caja/      cobros. Delicado: pide revisión\nspecs/         requisitos, uno por fichero\n==src/viejo/     no se usa. No lo leas.==\n\narrancar.sh    deja la aplicación en localhost:4000\nparar.sh       se puede ejecutar aunque esté parada\nnpm test       necesita la base de datos arrancada",
+      "codigo": "Agenda para peluquerías pequeñas. La usan\n70 locales; casi todos, desde una tableta.\n\nsrc/agenda/    citas y horarios\nsrc/caja/      cobros. Delicado: pide revisión\nspecs/         requisitos, uno por fichero\n==src/viejo/     no se usa. No lo leas.==\n\nstart          deja la aplicación en localhost:4000\nstop           se puede ejecutar aunque esté parada\nnpm test       necesita la base de datos arrancada",
       "despues": [
         "La línea de la tableta parece un detalle de ventas y cambia el trabajo: el agente empieza a hacer los botones más grandes sin que nadie se lo pida."
       ]
@@ -25,7 +25,7 @@
   "recomendaciones": [
     {
       "titulo": "Encarga la primera versión al agente",
-      "texto": "Usa esta petición al empezar o al heredar un proyecto. Describe el producto, dice dónde está cada cosa y prepara los guiones para arrancar y parar. Corrige tú lo que se refiera a los usuarios, porque eso no está en el código.",
+      "texto": "Usa esta petición al empezar o al heredar un proyecto. Describe el producto, dice dónde está cada cosa y prepara los guiones `start` y `stop`, que arrancan y paran la aplicación. Corrige tú lo que se refiera a los usuarios, porque eso no está en el código.",
       "pieza": "P-018"
     },
     {

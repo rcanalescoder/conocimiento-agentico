@@ -49,7 +49,13 @@
     "CAP-0257",
     "CAP-0210"
   ],
-  "fuentes": [],
+  "fuentes": [
+    {
+      "texto": "GitHub (2026, 7 August). *mcp-release-qa* [Skill]. Awesome Copilot.",
+      "url": "https://github.com/github/awesome-copilot/blob/11deaef5976fad9a1e325762cb55810b2d94baff/skills/mcp-release-qa/SKILL.md",
+      "etiqueta": "GitHub"
+    }
+  ],
   "libro": "Chapters 2 and 4, pages 36, 89 and 103 (Spanish edition).",
-  "huella": "6add4ec66d67f29d"
+  "huella": "b8fcdc508e952b0e"
 }

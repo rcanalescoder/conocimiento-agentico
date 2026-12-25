@@ -1,1 +1,1 @@
-Mantén un glosario con los términos del dominio. Usa esos mismos nombres en la especificación, los escenarios y el código, y avísame si aparece un sinónimo o un término sin definir.
+Mantén los términos del dominio en `docs/glossary.md` o en el glosario que ya use el proyecto. Usa esos mismos nombres en la especificación, los escenarios y el código. En «Nombre en el código» anota el nombre exacto o un guion (`-`) si el término no aparece allí. Avísame si aparece un sinónimo o un término sin definir.

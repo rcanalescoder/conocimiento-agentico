@@ -9,14 +9,14 @@
     "es": "Incorporar un cambio con preparación y evidencia verificables"
   },
   "descripcion": {
-    "es": "Llevar a specs/ los deltas de un cambio ratificado y archivar su carpeta. Usar al preparar la integración de un cambio ratificado. Se incorpora una vez comprobada y aprobada la versión final. Trae la plantilla del requisito por si el proyecto no la tiene."
+    "es": "Sincronizar specs/ y cases/ con los deltas ratificados y archivar el cambio tras el cierre. Usar al preparar la integración de un cambio ratificado. Se incorpora una vez comprobada y aprobada la versión final. Trae la plantilla del requisito por si el proyecto no la tiene."
   },
-  "version": "1.2",
-  "huella": "sha256:02d0e75c096d8ab3684ff175148933299e91594cb4dda83d07b573e41cb1aae0",
+  "version": "1.4",
+  "huella": "sha256:5335904a7264d0a69c74a5769c91b5652cfe03c450c1046501837902dadae9c6",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.1",
-    "huella": "sha256:f529614141d2695e3dda198a3a8daa1e0eb02fb40a311c1b1e9062489197cd50"
+    "version": "1.3",
+    "huella": "sha256:a9986a1e6df0bff1f2cdb53b43bc479d0b67846c0fe6bb47de14c570aed3e718"
   },
   "capacidades": [
     "CAP-0093"
@@ -29,10 +29,14 @@
   "relaciones": [],
   "procedencia": {
     "fuente": "equipo",
-    "iteracion": "Etapa 5: los programadores mejoran el catálogo",
+    "iteracion": "Peticiones y skills alineadas con el modelo 3.0",
     "aprobadoPor": "Roberto Canales Mora"
   },
   "estado": "aprobado-por-el-equipo",
   "adapta": "S-incorporar-cambio",
-  "desde": "2026-12-19"
+  "adaptaBase": {
+    "version": "1.4",
+    "huella": "sha256:c6155393622e1d37a097403691fffe88460baac73de40a22a0d323bca1e3bb93"
+  },
+  "desde": "2026-12-25"
 }

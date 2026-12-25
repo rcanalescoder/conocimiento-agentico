@@ -15,7 +15,7 @@
       "titulo": "Dos personas, un cambio de la multibola",
       "parrafos": [
         "Dos compañeros llevan el cambio de la multibola. A mitad del trabajo se decide que las bolas nuevas hereden la velocidad de la bola original. El agente lo eligió y falta que la persona responsable de las reglas lo ratifique.",
-        "Si esa decisión solo queda en lo que el agente recuerda en el ordenador de uno de ellos, al día siguiente la sesión del otro no sabe que existe. Para evitarlo, la decisión se anota en docs/relevo.md, en el apartado de lo pendiente de ratificar, junto con la tarea activa y el último commit con las pruebas en verde. Cualquier sesión, de cualquiera, empieza leyendo ese fichero."
+        "Si esa decisión solo queda en lo que el agente recuerda en el ordenador de uno de ellos, al día siguiente la sesión del otro no sabe que existe. Para evitarlo, la decisión se anota en docs/handover.md, en el apartado de lo pendiente de ratificar, junto con la tarea activa y el último commit con las pruebas en verde. Cualquier sesión, de cualquiera, empieza leyendo ese fichero."
       ],
       "codigo": "## Pendiente de ratificar\n- Las bolas nuevas ==heredan la velocidad== de la bola original.\n  Lo eligió el agente; falta la ratificación de la persona\n  responsable de las reglas."
     },

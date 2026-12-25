@@ -11,10 +11,13 @@
   "descripcion": {
     "es": "Marcar en el modelo y en el glosario qué datos son sensibles y comprobar que lo que se genera o se escribe (código, registros, trazas, datos de prueba y lo que queda escrito para el agente) respeta esa marca. Usar cuando un cambio añada o toque datos de personas, secretos o datos que la organización considere reservados, y después de cada regeneración."
   },
-  "version": "1.0",
-  "huella": "sha256:61f4005b8f17e19713ffc67bf8f1a4d7aa18a461e6922e64143aa940dba545a6",
+  "version": "1.1",
+  "huella": "sha256:6588fdbf6666a453fff1b1c2f203aa459109dc1d495f41b2f156d945c7d6df1e",
   "archivo": "SKILL.md",
-  "versionAnterior": null,
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:61f4005b8f17e19713ffc67bf8f1a4d7aa18a461e6922e64143aa940dba545a6"
+  },
   "capacidades": [],
   "capacidadesPropuestas": [
     "CAP-0109"

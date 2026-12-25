@@ -1,5 +1,4 @@
-// El modelo del proyecto. Todo lo que se pinta sale de modelo-datos.js, que genera build/modelo-pagina.mjs desde
-// modelo.json y los proyectos de ejemplo: aquí no se escribe ni una carpeta, ni un campo, ni una relación.
+// El modelo del proyecto se lee de modelo-datos.js.
 (function () {
   'use strict';
   const D = window.MODELO, NS = 'http://www.w3.org/2000/svg';
@@ -30,14 +29,17 @@
   const sinTraducir = x => !!(x && typeof x === 'object' && !Array.isArray(x) && x.es);
   // Solo las decisiones tienen un color de pieza propio en el modelo.
   const color = (nodo, c) => { if (c) { nodo.style.setProperty('--f', c); nodo.setAttribute('data-color', ''); } return nodo; };
-  const familia = Object.fromEntries(D.familias.flatMap(f => f.entidades.map(k => [k, f])));
+  const piezasDe = f => [...f.entidades, ...(f.documentos || [])];
+  const familia = Object.fromEntries(D.familias.flatMap(f => piezasDe(f).map(k => [k, f])));
   const colorFamilia = f => f?.id === 'decision' ? 'var(--cat-adr)' : 'var(--cat-titulo)';
   const colorDe = k => colorFamilia(familia[k]);
   const nombre = k => M.nombresEntidad[k] || k;
-  const ENTIDADES = new Map(M.entidades.map(e => [e.id, e]));
+  // Se conservan los dos trazos del grafo al precisar el rótulo de la procedencia.
+  const claseProcedencia = p => p === 'extraida' ? 'deducida' : p === 'auxiliar' ? 'declarada' : p;
+  const ENTIDADES = new Map([...M.entidades, ...M.documentos].map(e => [e.id, e]));
 
   const num = x => Number(x).toLocaleString(L === 'es' ? 'es-ES' : 'en-GB', { maximumFractionDigits: 1 });
-  const EV = D.evolucion, R0 = EV.rondas[0], RN = EV.rondas[EV.rondas.length - 1];
+  const EV = D.evolucion, R0 = EV.rondas[0] || {}, RN = EV.rondas[EV.rondas.length - 1] || {};
   // las cifras entre llaves ({g.relaciones}, {c.total}…) llegan calculadas del generador en M.cifrasTexto; aquí solo
   // quedan los porcentajes, que se escriben con la coma o el punto del idioma, y los textos que se insertan enteros
   const CT = M.cifrasTexto;
@@ -85,7 +87,7 @@
     h('span', { class: 'sello sello--estado' }, T.propuesta),
     h('span', { class: 'sello' }, T.fecha + ' ', h('time', { datetime: D.fecha }, D.fecha)),
 
-    h('p', { class: 'aviso' }, T.aviso)
+    h('p', { class: 'aviso' }, T.aviso, D.paginaEstado ? [' ', h('a', { href: D.paginaEstado + '?lang=' + L }, T.verEstado + ' →')] : null)
   );
 
   // ---------- estado: la pieza elegida ----------
@@ -106,6 +108,7 @@
   // unas líneas (se citan del proyecto con el primer cambio); con el primer cambio, siempre, porque ahí está toda pieza.
   // Cada enlace lo lleva escrito (data-momentos) y, al pulsarlo, se queda en el momento que se ve si existe en él.
   const momentosDe = (k, sitio) => {
+    if (ENTIDADES.get(k)?.opcional) return ['inicio', 'cambio']; // la ficha usa el ejemplo completo, independiente del momento
     if (sitio && sitio.momento) return [sitio.momento];
     const r = sitio ? sitio.ruta : M.inicio.ejemplos[k], m = [];
     if (r && INICIO.has(r) && !(sitio && sitio.lineas)) m.push('inicio');
@@ -114,7 +117,7 @@
   };
   const conMomentos = (k, sitio, attrs) => ({ ...attrs, 'data-momentos': momentosDe(k, sitio).join(' ') });
   // se empieza por el propósito: existe en los dos momentos, así que la página abre recién arrancada como dice el arranque
-  let elegida = 'proposito', actual = {};
+  let elegida = 'purpose', actual = {};
   const oyentes = [], historial = [];
   // sin sitio es lo mismo tanto si llega null como undefined: elegir otra vez la misma ficha no añade nada al historial
   // el fichero de ejemplo de la pieza, sin líneas concretas, es la ficha general: abrirlo desde el árbol o desde el índice es lo mismo
@@ -135,14 +138,21 @@
   const nombreSitio = st => (st ? ' · ' + (st.etiqueta || st.ruta.replace(/\/$/, '').split('/').pop() + (st.ruta.endsWith('/') ? '/' : '')) : '');
   const OTROS = new Map((M.otrosFicheros || []).map(f => [f.ruta, f]));
   // campo: la clave que se marca al abrir la ficha; sitio: las líneas de una fila o de un bloque dentro del fichero de ejemplo
-  function irAlExplorador(k, campo, sitio) {
-    elegir(k, { campo, sitio, abrirFicha: true });
+  function irAFicha(k, opciones) {
+    elegir(k, { ...(opciones || {}), abrirFicha: true });
     // en el móvil el selector de piezas ocupa casi toda la pantalla: se llega al momento y a la ficha elegida, con el selector plegado encima
     const estrecha = window.matchMedia('(max-width: 899px)').matches;
     const x = document.querySelector(estrecha ? '#explorador .explorador__momento' : '#explorador');
     if (x) x.scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
-  const botonPieza = (k, extra, campo, sitio) => color(h('button', conMomentos(k, sitio, { type: 'button', class: 'pieza-enlace', onclick: () => irAlExplorador(k, campo, sitio), title: T.verEnExplorador }), extra || nombre(k)), colorDe(k));
+  // desde el recorrido (03) y las consultas (06) una pieza se abre en el plano de arriba, con su fichero y su línea; el
+  // plano lleva a la ficha (07) y deja volver a la sección. Sin plano, se va a la ficha como siempre.
+  function irAlExplorador(k, campo, sitio, boton) {
+    const desde = boton && boton.closest ? boton.closest('#recorrido, #grafo') : null;
+    if (desde && window.planoPagina && window.planoPagina.abrir(k, campo, sitio, boton)) return;
+    irAFicha(k, { campo, sitio });
+  }
+  const botonPieza = (k, extra, campo, sitio) => color(h('button', conMomentos(k, sitio, { type: 'button', class: 'pieza-enlace', onclick: ev => irAlExplorador(k, campo, sitio, ev && ev.currentTarget), title: T.verEnExplorador }), extra || nombre(k)), colorDe(k));
 
   // ---------- árbol de carpetas (sección 2 y vista «Carpeta») ----------
   function arbol(marcar, alPulsar) {
@@ -197,7 +207,7 @@
   // ---------- bloques generados ----------
   const BLOQUES = {
     cifras() {
-      return h('p', { class: 'cifras' }, ['entidades', 'claves', 'siempre', 'codigos', 'variantes'].map((k, i) => [i ? ' · ' : '', h('strong', null, String(M.cifras[k])), ' ' + T.cifras[k]]));
+      return h('p', { class: 'cifras' }, ['entidades', 'claves', 'siempre', 'codigos'].filter(k => M.cifras[k]).map((k, i) => [i ? ' · ' : '', h('strong', null, String(M.cifras[k])), ' ' + T.cifras[k]]));
     },
     dosAgentes() {
       return caja(null, tablaClaves(4), p(T.verClaves, 'pie'));
@@ -229,8 +239,21 @@
     condiciones() {
       return tabla([T.vive, T.cuando], M.arranque.siCondicion.map(c => [h('span', { class: 'mchips' }, c.rutas.map(codigo)), h('span', null, linea(c.condicion), c.quien ? h('span', { class: 'pie' }, ' (', linea(c.quien), ')') : null)]));
     },
+    excepciones() {
+      return caja(T.carpetasEspeciales, h('p', { class: 'mchips' }, M.arranque.excepciones.map(c => h('code', { class: 'chip-carpeta' }, c))));
+    },
     ordenes() {
-      return caja(null, h('p', { class: 'mchips' }, M.arranque.ordenes.nombres.map(n => h('code', { class: 'chip-orden' }, n))), p(M.arranque.ordenes.forma), p(M.arranque.ordenes.comprobacion, 'pie'), p(M.arranque.enlaces, 'pie'));
+      const o = M.arranque.ordenes;
+      const chips = xs => h('p', { class: 'mchips' }, xs.map(n => botonPieza('commands', n, n)));
+      return h('div', null, caja(o.nombres.join(', '), p(o.forma), p(o.comprobacion, 'pie'), p(M.arranque.enlaces, 'pie')),
+        caja(T.siempreOrdenes, chips(o.siempre), h('strong', null, T.sinRemoto), chips(o.sinRemoto), p(ENTIDADES.get('commands').resumen, 'pie')));
+    },
+    documentos() {
+      return h('div', { class: 'opcionales' }, D.familias.map(f => {
+        const ids = (f.documentos || []).filter(k => k !== 'commands');
+        return ids.length ? color(h('div', { class: 'familia-x' }, h('span', { class: 'familia-x__titulo' }, T.familias[f.id]),
+          ids.map(k => botonPieza(k))), colorFamilia(f)) : null;
+      }));
     },
     alTerminar() {
       return caja(null, p(T.alTerminarEstado), lista(M.arranque.vacias), h('h4', null, T.rechaza), lista(T.alTerminarRechaza));
@@ -246,6 +269,9 @@
         tabla([T.estado, T.seLeeComo], M.alias.estados.map(x => [h('span', { class: 'mchips' }, x.alias.map(a => h('code', { class: 'tachado' }, a))), codigo(x.estado)]), 'mtabla--alias'),
         p(M.alias.notaEstados, 'pie'));
     },
+    migracion() {
+      return h('details', { class: 'mas' }, h('summary', null, T.verMigracion), h('pre', { class: 'codigo-suelto' }, M.migracion));
+    },
     recorrido() {
       return h('ol', { class: 'recorrido', role: 'list' }, M.recorrido.map((x, i) => color(h('li', { class: 'paso' },
         x.enlace ? h('p', { class: 'paso__enlace' }, x.enlace.desde
@@ -257,14 +283,14 @@
         h('pre', { class: 'paso__texto' }, x.texto)), colorDe(x.entidad))));
     },
     secuencias() {
-      const ejemplo = pt => { const m = /\\d\{(\d)\}\$$/.exec(pt); if (/-C/.test(pt)) return 'FR-001-C01'; const pre = (/\^\(?([A-Z|]+)\)?-/.exec(pt) || [])[1] || ''; return pre.split('|')[0] + '-' + '1'.padStart(m ? Number(m[1]) : 3, '0'); };
+      const ejemplo = pt => { if (/\\d\{4\}-[HQP]\(/.test(pt)) return 'REV-0001-' + /-([HQP])\(/.exec(pt)[1] + '01'; if (/^\^[QP]\(/.test(pt)) return pt[1] + '01'; const m = /\\d\{(\d)\}\$$/.exec(pt); if (/-C/.test(pt)) return 'FR-001-C01'; const pre = (/\^\(?([A-Z|]+)\)?-/.exec(pt) || [])[1] || ''; return pre.split('|')[0] + '-' + '1'.padStart(m ? Number(m[1]) : 3, '0'); };
       return tabla([T.prefijo, T.patron, T.ejemploId, T.maximo, T.ambito], M.identidad.secuencias.map(x => [codigo(x.prefijo), h('code', { class: 'patron' }, x.patron), codigo(ejemplo(x.patron)), String(x.maximo), x.ambito ? linea(x.ambito) : '—']));
     },
     cuenta() {
-      const json = JSON.stringify({ ultimos: M.identidad.cuenta.ejemplo }, null, 2);
+      const json = JSON.stringify({ sequences: M.identidad.cuenta.ejemplo }, null, 2);
       return h('div', { class: 'dos' },
         caja(null, h('p', { class: 'pie' }, linea(M.identidad.cuenta.donde)), h('pre', { class: 'codigo-suelto' }, json)),
-        caja(null, tabla([T.siguiente, T.responde], M.identidad.siguiente.map(x => [codigo((L === 'es' ? 'comprobar-modelo' : 'check-model') + ' siguiente ' + x.tipo), codigo(x.esperado)])), lista(M.identidad.reglas)),
+        caja(null, M.identidad.siguiente.length ? tabla([T.siguiente, T.responde], M.identidad.siguiente.map(x => [codigo(x.tipo), codigo(x.esperado)])) : null, lista(M.identidad.reglas)),
         h('details', { class: 'mas dos__todo' }, h('summary', null, T.reglasCuenta), lista(M.identidad.cuenta.reglas)));
     },
     glosario() {
@@ -283,27 +309,29 @@
         caja(T.citaFuera, h('dl', { class: 'datos' }, fila(T.ejemploId, codigo(M.identidad.cita.ejemplo)), fila(T.patron, h('code', { class: 'patron' }, M.identidad.cita.patron))), p(M.identidad.cita.regla, 'pie')));
     },
     relaciones() {
+      // El botón lleva a la ficha que guarda el dato; el rótulo nombra la entidad exacta que declara el modelo
+      const extremo = (k, exacta) => (k === 'code-file' ? h('span', { class: 'pieza-enlace pieza-enlace--libre' }, nombre('code-file')) : botonPieza(k, exacta ? `${nombre(exacta)} (${T.relDentro} ${nombre(k)})` : undefined));
       return tabla([T.relDesde, T.relEnlace, T.relDonde, T.relCuantas, T.fuente], M.relaciones.map(r => [
-        h('span', { class: 'rel-de' }, botonPieza(r.de)),
-        h('span', { class: 'flecha flecha--' + (r.escrita ? 'escrita' : 'calculada') }, codigo(r.nombre), ' → ', r.a === 'codigo' ? h('span', { class: 'pieza-enlace pieza-enlace--libre' }, nombre('codigo')) : botonPieza(r.a)),
+        h('span', { class: 'rel-de' }, extremo(r.de, r.deExacta)),
+        h('span', { class: 'flecha flecha--' + (r.escrita ? 'escrita' : 'calculada') }, codigo(r.nombre), ' → ', extremo(r.a, r.aExacta)),
         r.escrita ? T.donde[r.donde] : linea(r.como),
         T.cuantas[r.cuantas],
         h('code', { class: 'fuente' }, r.fuente)
       ]), 'mtabla--relaciones');
     },
     fragmentos() {
-      const rq = ENTIDADES.get('requisito').ejemplo, cs = ENTIDADES.get('casos').ejemplo;
+      const rq = ENTIDADES.get('requirement').ejemplo, cs = ENTIDADES.get('case-set').ejemplo;
       return h('div', { class: 'dos' },
         h('div', null, vistaCodigo(rq.ruta, rq.texto, new Set(M.marcas.relacionesFR)), p(T.marcasFR, 'pie')),
         h('div', null, vistaCodigo(cs.ruta, cs.texto, new Set(M.marcas.casos)), p(T.marcasCasos, 'pie')));
     },
     relacionesCabecera() {
-      const rq = ENTIDADES.get('requisito').ejemplo;
+      const rq = ENTIDADES.get('requirement').ejemplo;
       const ls = rq.texto.split('\n'), fin = ls.indexOf('---', 1);
       return h('div', { class: 'cabecera-rel' }, vistaCodigo(rq.ruta, ls.slice(0, fin + 1).join('\n'), new Set(M.marcas.relacionesFR)), p(T.marcasRelCab, 'pie'));
     },
     firmaFR() {
-      const rq = ENTIDADES.get('requisito').ejemplo;
+      const rq = ENTIDADES.get('requirement').ejemplo;
       const ls = rq.texto.split('\n'), fin = ls.indexOf('---', 1);
       return h('div', null, vistaCodigo(rq.ruta, ls.slice(0, fin + 1).join('\n'), new Set(M.marcas.firmaFR)), p(T.marcasFirma, 'pie'));
     },
@@ -332,7 +360,7 @@
         tabla([T.relacionGrafo, T.deA, T.procedencia, T.inversa, T.enElEjemplo], Gr.vocabulario.map(r => [
           h('span', null, codigo(r.tipo), T.relTexto[r.tipo] ? h('span', { class: 'pie rel-texto' }, linea(T.relTexto[r.tipo])) : null),
           r.de.split(', ').map(tipo).join(', ') + ' → ' + r.a.split(', ').map(tipo).join(', '),
-          h('span', { class: 'procedencia procedencia--' + r.procedencia }, T.procedencias[r.procedencia]),
+          h('span', { class: 'procedencia procedencia--' + claseProcedencia(r.procedencia) }, T.procedencias[r.procedencia]),
           r.inversa ? h('span', null, codigo(r.inversa), ' ', h('span', { class: 'procedencia procedencia--deducida' }, T.procedencias.deducida)) : '—',
           h('span', null, String(r.n) + (r.inversa ? ' + ' + r.nInversa : ''), h('span', { class: 'pie' }, ' · ' + r.ejemplo))
         ]), 'mtabla--grafo'),
@@ -351,11 +379,11 @@
     usuarios() {
       const dato = id => {
         const U = M.usuarios;
-        if (id === 'agente') return h('p', { class: 'mchips' }, U.copia.map(codigo));
-        if (id === 'visor') return h('div', null, p(T.visorDato, 'pie'), h('p', { class: 'pie' }, T.vigiladoVer + ' ', codigo('watched_values'), ' · ', botonPieza('requisito', T.verEnExplorador + ' →', 'watched_values')));
-        if (id === 'plantillas') return h('p', { class: 'mchips' }, U.plantillas.map(r => codigo(r.split('/').pop())));
-        if (id === 'arranque') return h('p', null, h('a', { class: 'descarga__enlace', href: '../arranque/?lang=' + L }, T.verArranque + ' →'));
-        if (id === 'web') return h('p', { class: 'pie' }, T.webDato.replace('{v}', D.version).replace('{f}', D.fecha));
+        if (id === 'check-names') return h('p', { class: 'mchips' }, U.copia.map(codigo));
+        if (id === 'viewer') return h('div', null, p(T.visorDato, 'pie'), h('p', { class: 'pie' }, T.vigiladoVer + ' ', codigo('watched-values'), ' · ', botonPieza('requirement', T.verEnExplorador + ' →', 'watched-values')));
+        if (id === 'templates') return h('p', { class: 'mchips' }, U.plantillas.map(r => codigo(r.split('/').pop())));
+        if (id === 'migrator') return h('p', null, h('a', { class: 'descarga__enlace', href: '../arranque/?lang=' + L }, T.verArranque + ' →'));
+        if (id === 'diagram') return h('p', { class: 'pie' }, T.webDato.replace('{v}', D.version).replace('{f}', D.fecha));
         return null;
       };
       return h('div', { class: 'usuarios' }, T.usuarios.map(u => h('article', { class: 'usuario' }, h('h4', null, u.titulo), p(u.texto), dato(u.id))));
@@ -371,7 +399,16 @@
       return h('div', { class: 'descarga' },
         h('a', { class: 'descarga__enlace', href: d.ruta, download: 'modelo-' + D.version + '.zip' }, '↓ ' + T.descargar),
         p(T.descargaDetalle.replace('{n}', d.ficheros).replace('{kb}', Math.round(d.bytes / 1024)), 'pie'),
-        h('p', { class: 'pie descarga__huella' }, T.huella + ': ', h('code', null, d.sha256)));
+        h('p', { class: 'pie descarga__huella' }, T.huella + ': ', h('code', null, d.sha256)),
+        // la descripción completa, en el idioma de la página, sin abrir el zip; la otra lengua, al lado
+        d.descrito ? (() => {
+          const x = d.descrito[L], otra = L === 'es' ? 'en' : 'es', y = d.descrito[otra], nombre = r => r.split('/').pop();
+          return h('div', { class: 'descarga__descrito' },
+            h('a', { class: 'descarga__enlace', href: x.ruta, download: nombre(x.ruta) }, '↓ ' + T.descargarDescrito),
+            p(T.descritoDetalle.replace('{kb}', Math.round(x.bytes / 1024)), 'pie'),
+            h('p', { class: 'pie' }, T.descritoOtro + ' ', h('a', { href: y.ruta, download: nombre(y.ruta), hreflang: otra }, nombre(y.ruta))),
+            h('p', { class: 'pie descarga__huella' }, T.huella + ': ', h('code', null, x.sha256)));
+        })() : null);
     },
     formas() {
       return h('div', { class: 'dos' },
@@ -386,7 +423,7 @@
       return h('div', null, diagramaEstados(M.estados.transiciones, M.estados.valores), h('h4', null, T.noSePuede), lista(M.estados.prohibidas));
     },
     cambio() {
-      const c = ENTIDADES.get('cambio');
+      const c = ENTIDADES.get('change');
       return caja(null,
         tabla([T.ficherosCambio, T.cuando], c.ficha.ficheros.map(f => [h('span', null, codigo(f.nombre), ' ', botonPieza(f.entidad)), linea(f.desde)])),
         h('p', { class: 'pie' }, c.rutas.map((r, i) => [i ? ' · ' : '', codigo(r)])),
@@ -396,11 +433,11 @@
       return tabla([T.vistas.estados, T.seDeduce], M.estados.deducidos.flatMap(d => d.valores.map(v => [h('span', null, botonPieza(d.de === 'delta' ? 'deltas' : d.de), ' ', codigo(v.valor)), linea(v.cuando)])));
     },
     dientes() {
-      const e = ENTIDADES.get('pruebaProtegida'), pr = ENTIDADES.get('prueba');
+      const e = ENTIDADES.get('protected-test-entry'), pr = ENTIDADES.get('test');
       return h('div', { class: 'dos' },
         e.ejemplo ? vistaCodigo(e.ejemplo.ruta, e.ejemplo.texto) : null,
         pr.ejemplo ? vistaCodigo(pr.ejemplo.ruta, pr.ejemplo.texto) : null,
-        h('div', { class: 'dos__todo' }, lista(e.ficha.reglas)));
+        h('div', { class: 'dos__todo' }, lista(e.ficha.reglas), p(ENTIDADES.get('deliberate-failure').resumen), botonPieza('deliberate-failure', T.verEnsayo)));
     },
     demo: () => demo(),
     codigos() {
@@ -408,17 +445,58 @@
         tabla([T.campos.codigo, T.nivel, T.fallaCuando], M.comprobador.codigos.map(c => [h('span', { class: 'mchips' }, c.codigos.map(codigo)), c.nivel, linea(c.cuando)]), 'mtabla--codigos'));
     },
     conformidad() {
-      const filas = M.comprobador.variantes.map(v => h('details', { class: 'variante' },
-        h('summary', null, h('code', { class: 'variante__nombre' }, v.nombre), h('span', { class: 'variante__base' }, 'base-' + v.base + (v.argumentos.length ? ' ' + v.argumentos.join(' ') : '')),
-          h('span', { class: 'variante__codigos' }, v.esperado.length ? v.esperado.map(x => codigo(x.codigo)) : codigo('—')), h('span', { class: 'variante__salida salida--' + v.salida }, T.saleCon + ' ' + v.salida)),
-        h('div', { class: 'variante__cuerpo' }, cambiosDe(v), salidaDe(v))));
-      return h('div', null, p(M.comprobador.notaVariantes, 'pie'), h('div', { class: 'variantes' }, filas), p(M.comprobador.nota, 'pie'));
+      const es = L === 'es';
+      const TX = es
+        ? { buscar: 'Buscar un caso por nombre o código', abrir: 'Desplegar todos', cerrar: 'Plegar todos', pasa: 'Casos que pasan', casos: 'casos', mostrados: 'Mostrando {n} de {t} casos', ninguno: 'Ningún caso coincide con la búsqueda.' }
+        : { buscar: 'Search a case by name or code', abrir: 'Expand all', cerrar: 'Collapse all', pasa: 'Cases that pass', casos: 'cases', mostrados: 'Showing {n} of {t} cases', ninguno: 'No case matches the search.' };
+      const variantes = M.comprobador.variantes;
+      const claveDe = v => (v.esperado.length ? String(v.esperado[0].codigo).split('/')[0] : '');
+      const fila = v => {
+        const el = h('details', { class: 'variante' },
+          h('summary', null, h('code', { class: 'variante__nombre' }, v.nombre), h('span', { class: 'variante__base' }, 'base-' + v.base + (v.argumentos.length ? ' ' + v.argumentos.join(' ') : '')),
+            h('span', { class: 'variante__codigos' }, v.esperado.length ? v.esperado.map(x => codigo(x.codigo)) : codigo('—')), h('span', { class: 'variante__salida salida--' + v.salida }, T.saleCon + ' ' + v.salida)),
+          h('div', { class: 'variante__cuerpo' }, cambiosDe(v), salidaDe(v)));
+        el.setAttribute('data-buscar', (v.nombre + ' ' + v.esperado.map(x => x.codigo).join(' ')).toLowerCase());
+        return el;
+      };
+      const grupos = new Map();
+      variantes.forEach(v => { const k = claveDe(v); if (!grupos.has(k)) grupos.set(k, []); grupos.get(k).push(v); });
+      const orden = [...grupos.keys()].sort((a, b) => (a === '') - (b === '') || grupos.get(b).length - grupos.get(a).length || a.localeCompare(b));
+      const bloques = orden.map(k => {
+        const cuerpo = h('div', { class: 'variantes' }, grupos.get(k).map(fila));
+        const d = h('details', { class: 'variante-grupo' },
+          h('summary', null, h('strong', null, k === '' ? TX.pasa : k), h('span', { class: 'variante-grupo__n' }, grupos.get(k).length + ' ' + TX.casos)), cuerpo);
+        return d;
+      });
+      const campo = h('input', { type: 'search', class: 'variantes-barra__buscar', placeholder: TX.buscar, 'aria-label': TX.buscar });
+      const bAbrir = h('button', { type: 'button', class: 'variantes-barra__boton' }, TX.abrir);
+      const bCerrar = h('button', { type: 'button', class: 'variantes-barra__boton' }, TX.cerrar);
+      const estado = h('p', { class: 'variantes-barra__estado', role: 'status' }, '');
+      const ninguno = h('p', { class: 'pie', hidden: '' }, TX.ninguno);
+      const todos = h('div', { class: 'variantes-grupos' }, bloques, ninguno);
+      const filtrar = () => {
+        const q = campo.value.trim().toLowerCase();
+        let n = 0;
+        bloques.forEach(g => {
+          let dentro = 0;
+          g.querySelectorAll('.variante').forEach(f => { const ok = !q || f.getAttribute('data-buscar').includes(q); f.hidden = !ok; if (ok) dentro++; });
+          g.hidden = dentro === 0; n += dentro;
+          if (q && dentro) g.open = true;
+        });
+        ninguno.hidden = n !== 0;
+        estado.textContent = q ? TX.mostrados.replace('{n}', n).replace('{t}', variantes.length) : '';
+      };
+      campo.addEventListener('input', filtrar);
+      bAbrir.addEventListener('click', () => bloques.forEach(g => { if (!g.hidden) { g.open = true; g.querySelectorAll('.variante:not([hidden])').forEach(f => { f.open = true; }); } }));
+      bCerrar.addEventListener('click', () => bloques.forEach(g => { g.querySelectorAll('.variante').forEach(f => { f.open = false; }); g.open = false; }));
+      return h('div', null, p(M.comprobador.notaVariantes, 'pie'),
+        h('div', { class: 'variantes-barra' }, campo, bAbrir, bCerrar, estado), todos, p(M.comprobador.nota, 'pie'));
     }
   };
 
   // ---------- el grafo del proyecto de ejemplo, tal como lo devuelve el lector ----------
-  const FAMILIA_GRAFO = { caso: 'casos', termino: 'glosario' };
-  const colorGrafo = t => (t === 'codigo' ? 'var(--cat-secundario)' : colorDe(FAMILIA_GRAFO[t] || t));
+  const FAMILIA_GRAFO = { case: 'case-set', term: 'glossary', 'code-file': 'codigo' };
+  const colorGrafo = t => (t === 'codigo' || t === 'code-file' ? 'var(--cat-secundario)' : colorDe(FAMILIA_GRAFO[t] || t));
   function grafoDibujo() {
     const Gr = M.grafo, Gd = Gr.dibujo, R = Gr.relaciones;
     // cada relación se enseña una vez, en el sentido en que se escribe; su inversa va debajo, como dato técnico
@@ -465,7 +543,7 @@
       h('strong', null, pieza(k).etiqueta), h('span', null, tipoDe(pieza(k).tipo)));
     // lo que sale se lee «frase → vecino»; lo que llega, «vecino → frase → esta pieza», para que la frase diga siempre quién hace qué
     function vecino(g, llega, aqui) {
-      return color(h('li', { class: 'vecino vecino--' + g.procedencia },
+      return color(h('li', { class: 'vecino vecino--' + claseProcedencia(g.procedencia) },
         llega ? ir(g.otro) : null,
         h('span', { class: 'vecino__frase' }, frase(g.tipo, g.sitios.length), llega ? h('span', { class: 'vecino__aqui' }, ' ' + aqui) : null),
         h('span', { class: 'vecino__clave' }, codigo(g.tipo), inversaDe[g.tipo] ? h('span', null, ' · ' + T.alReves + ' ', codigo(inversaDe[g.tipo])) : null),
@@ -504,14 +582,14 @@
         centro.focus({ preventScroll: true });
       }
     }
-    marcar((Gd.nodos.find(n => n.tipo === 'requisito') || Gd.nodos[0]).clave);
+    marcar((Gd.nodos.find(n => n.tipo === 'requirement') || Gd.nodos[0]).clave);
 
     // ---- todas las relaciones, en una tabla: sustituye al dibujo completo, que con tantas flechas no se leía ----
     const celda = (etiqueta, ...hijos) => h('td', { 'data-etiqueta': etiqueta }, hijos);
     const todas = h('details', { class: 'mas grafo__todas' }, h('summary', null, linea(T.todasT)),
       h('div', { class: 'tabla-envoltura' }, h('table', { class: 'mtabla mtabla--todas' },
         h('thead', null, h('tr', null, [T.desdeCol, T.relacionCol, T.haciaCol, T.dondeCol].map(t => h('th', null, t)))),
-        h('tbody', null, directas.map(r => h('tr', { class: 'todas--' + r.procedencia },
+        h('tbody', null, directas.map(r => h('tr', { class: 'todas--' + claseProcedencia(r.procedencia) },
           celda(T.desdeCol, ir(r.de)),
           celda(T.relacionCol, h('span', { class: 'vecino__frase' }, T.relFrase[r.tipo] || r.tipo), h('br'), codigo(r.tipo), inversaDe[r.tipo] ? h('span', { class: 'pie' }, ' · ' + T.alReves + ' ', codigo(inversaDe[r.tipo])) : null),
           celda(T.haciaCol, ir(r.a)),
@@ -611,7 +689,8 @@
     const botones = new Map();
     const indice = h('div', { class: 'explorador__indice', role: 'group', 'aria-label': T.piezas }, D.familias.map(f => color(h('div', { class: 'familia-x' },
       h('span', { class: 'familia-x__titulo' }, T.familias[f.id] || f.id),
-      f.entidades.map(k => { const b = color(h('button', conMomentos(k, null, { type: 'button', class: 'pieza-boton', 'aria-pressed': 'false', onclick: () => elegir(k) }), nombre(k)), colorFamilia(f)); botones.set(k, b); return b; })), colorFamilia(f))));
+      piezasDe(f).map(k => { const b = color(h('button', conMomentos(k, null, { type: 'button', class: 'pieza-boton' + (ENTIDADES.get(k).opcional ? ' pieza-boton--opcional' : ''), 'aria-pressed': 'false', onclick: () => elegir(k) }), nombre(k)), colorFamilia(f)); botones.set(k, b); return b; })), colorFamilia(f))));
+    indice.append(p(T.ampliaciones, 'pie'));
     const cab = h('div', { class: 'explorador__cab', 'aria-live': 'polite' });
     // en pantallas estrechas el selector se pliega tras un botón; al elegir una pieza se vuelve a plegar
     const plegar = abierto => { raizX.classList.toggle('explorador--eligiendo', abierto); otra.setAttribute('aria-expanded', String(abierto)); };
@@ -640,7 +719,8 @@
     activar('ficha');
     const arbolX = arbol(true, (k, d) => elegir(k, d ? { sitio: d } : undefined));
     const cajaArbol = h('div', { class: 'vista__arbol' }, h('p', { class: 'arbol__raiz' }, M.arranque.proyecto + '/'), arbolX.nodo);
-    const momentoX = h('div', { class: 'explorador__momento' }, h('span', { class: 'pie' }, T.momentoExplorador), conmutadorMomento());
+    const selector = [h('span', { class: 'pie' }, T.momentoExplorador), conmutadorMomento()];
+    const momentoX = h('div', { class: 'explorador__momento' }, selector);
     alCambiarMomento.push(m => cajaArbol.classList.toggle('arbol-caja--arranque', m === 'inicio'));
     cajaArbol.classList.toggle('arbol-caja--arranque', momento === 'inicio');
     raizX.append(otra, indice, momentoX, cab, pestanas, h('div', { class: 'vistas' }, Object.values(paneles)));
@@ -648,6 +728,7 @@
     oyentes.push((k, o) => {
       const e = ENTIDADES.get(k), c = colorDe(k);
       color(raizX, c);
+      momentoX.replaceChildren(...(e.opcional ? [h('span', { class: 'pie' }, T.completo + ' · ' + T.opcional)] : selector));
       for (const [x, b] of botones) b.setAttribute('aria-pressed', String(x === k));
       plegar(false);
       const anterior = historial[historial.length - 1];
@@ -657,9 +738,12 @@
         h('h3', null, e.nombre),
         h('p', { class: 'explorador__resumen' }, linea(e.resumen)),
         h('p', { class: 'explorador__rutas' }, h('span', null, T.vive + ': '), e.rutas.map((r, i) => [i ? ' · ' : '', codigo(r)]), e.ficha.codificacion ? [' · ' + T.forma + ': ', h('strong', null, (M.codificaciones.find(x => x.id === e.ficha.codificacion) || {}).nombre || e.ficha.codificacion)] : null));
+      if (e.opcional) cab.append(h('p', { class: 'explorador__rutas' }, T.responsables + ' · ' + e.escriben.map(x => T.autores[x]).join(', ')));
       paneles.ficha.replaceChildren(h('h4', { class: 'vista__titulo' }, T.vistas.ficha), ficha(e, o));
       if (o.campo || o.sitio || o.abrirFicha) activar('ficha');
-      paneles.carpeta.replaceChildren(h('h4', { class: 'vista__titulo' }, T.vistas.carpeta), cajaArbol);
+      paneles.carpeta.replaceChildren(h('h4', { class: 'vista__titulo' }, T.vistas.carpeta), e.opcional
+        ? h('div', null, p(T.completo, 'pie'), [e.ejemplo, ...e.adicionales].map(f => h('details', { class: 'mas' }, h('summary', null, codigo(f.ruta)), vistaCodigo(f.ruta, f.texto))))
+        : cajaArbol);
       const marcado = arbolX.marcar(k, o.sitio && o.sitio.ruta);
       if (marcado) requestAnimationFrame(() => desplazarDentro(cajaArbol, marcado));
       paneles.relaciones.replaceChildren(h('h4', { class: 'vista__titulo' }, T.vistas.relaciones), relacionesDe(k));
@@ -675,7 +759,7 @@
     // si el sitio es otro fichero de la misma pieza (otra nota de carpeta, una carpeta), se enseña ese fichero; las líneas de
     // los campos son las del ejemplo, así que entonces no se numeran. Recién arrancado, todo se lee del proyecto de ese
     // momento: lo que aún no existe no se enseña, y los campos solo se numeran si el fichero conserva sus claves en su sitio.
-    const enInicio = momento === 'inicio';
+    const enInicio = !e.opcional && momento === 'inicio';
     const vista = f => (!f ? null : f.carpeta || f.ruta.endsWith('/') ? { ruta: f.ruta, carpeta: f.carpeta ? f.carpeta.split('\n') : [] } : { ruta: f.ruta, texto: f.texto });
     let ej, numerar, otro = null;
     if (enInicio) {
@@ -704,6 +788,8 @@
       if (c.patron) d.push([T.patron, c.patron]);
       if (c.obligatoria !== undefined) d.push([T.vacio, c.obligatoria ? '—' : T.opcional]);
       if (c.vacio) d.push([T.vacio, c.vacio]);
+      if (c.opcional) d.push([T.vacio, T.opcional]);
+      if (c.uso?.d && e.id === 'protected-test-entry') d.push(['', c.uso.d]);
       if (c.regla) d.push([T.reglas, c.regla]);
       if (c.tipo) { const t = M.tipos.find(x => x.tipo === c.tipo); if (t) d.push(['', t.regla]); }
       return d;
@@ -741,6 +827,10 @@
       for (const [b, x] of botones) b.setAttribute('aria-pressed', String(x === c));
       apuntarCampo(c.id);
       pintarDetalle(c);
+      if (e.id === 'commands') {
+        const f = [e.ejemplo, ...e.adicionales].find(x => x.ruta === c.etiqueta);
+        if (f) { const nuevo = vistaCodigo(f.ruta, f.texto); vistaFichero.replaceWith(nuevo); vistaFichero = nuevo; }
+      }
       if (vistaFichero) {
         for (const l of vistaFichero.querySelectorAll('.codigo__l')) l.classList.toggle('marcada', Number(l.getAttribute('data-n')) === lineaDe(c));
         const l = vistaFichero.querySelector(`.codigo__l[data-n="${lineaDe(c)}"]`);
@@ -761,7 +851,9 @@
     if (ej && ej.texto !== undefined) {
       vistaFichero = vistaCodigo(ej.ruta, ej.texto);
       vistaFichero.addEventListener('click', ev => { const l = ev.target.closest('.codigo__l'); if (l && lineasConCampo.has(Number(l.getAttribute('data-n')))) marcar(lineasConCampo.get(Number(l.getAttribute('data-n'))), true); });
-      muestra = h('div', { class: 'mficha__muestra' }, h('p', { class: 'pie' }, T.ejemplo), vistaFichero);
+      muestra = h('div', { class: 'mficha__muestra' }, h('p', { class: 'pie' }, e.opcional ? T.completo : T.ejemplo), vistaFichero);
+      if (e.id === 'characterisation') for (const f of e.adicionales) muestra.append(vistaCodigo(f.ruta, f.texto));
+      if (e.id === 'protected-test-entry') muestra.append(botonPieza('deliberate-failure', T.verEnsayo));
     } else if (ej && ej.carpeta) {
       muestra = h('div', { class: 'mficha__muestra' }, h('p', { class: 'pie' }, T.ejemplo), h('figure', { class: 'fichero' }, h('figcaption', null, codigo(ej.ruta)), h('ul', { class: 'mlista mlista--rutas' }, ej.carpeta.map(x => h('li', null, codigo(x))))));
     } else if (enInicio) muestra = h('div', { class: 'mficha__muestra mficha__muestra--aun' }, p(T.noExisteAun, 'pie'),
@@ -788,7 +880,7 @@
     }
     // al volver se recupera el campo que estaba marcado; si no, la fila o el bloque elegidos; si no, el primer campo
     const conCampo = o.campo && (botones.find(([, c]) => c.id === o.campo) || botones.find(([, c]) => c.etiqueta === o.campo));
-    const primero = botones.find(([, c]) => lineaDe(c));
+    const primero = botones.find(([, c]) => lineaDe(c)) || (e.id === 'commands' && botones[0]);
     // sin campos que pulsar (una nota de carpeta) no se invita a pulsarlos: se explica la forma del fichero
     const sinCampos = () => detalle.replaceChildren(...(F.forma ? [h('p', { class: 'campo-detalle__nombre' }, T.formaFichero), p(F.forma)] : [p(T.sinCampos, 'pie')]));
     if (!botones.length) queueMicrotask(sinCampos);
@@ -801,28 +893,31 @@
 
   function relacionesDe(k) {
     const R = M.relaciones;
+    const refs = [...new Set([...(ENTIDADES.get(k).relacionados || []), ...M.documentos.filter(d => d.relacionados.includes(k)).map(d => d.id)])];
+    const enlaces = refs.length ? caja(T.relacionados, h('p', { class: 'mchips' }, refs.map(x => ENTIDADES.has(x) ? botonPieza(x) : codigo(nombre(x))))) : null;
     const fila = (r, lado) => h('li', { class: 'rel rel--' + (r.escrita ? 'escrita' : 'calculada') },
-      lado === 'entra' ? (r.de === 'codigo' ? nombre('codigo') : h('button', conMomentos(r.de, null, { type: 'button', class: 'rel__pieza', onclick: () => elegir(r.de) }), color(h('span', null, nombre(r.de)), colorDe(r.de)))) : null,
-      h('span', { class: 'rel__flecha' }, h('code', null, r.nombre), h('small', null, T.cuantas[r.cuantas] + (r.escrita ? ' · ' + T.donde[r.donde] : ''))),
-      lado === 'sale' ? (r.a === 'codigo' ? h('span', { class: 'rel__pieza rel__pieza--libre' }, nombre('codigo')) : h('button', conMomentos(r.a, null, { type: 'button', class: 'rel__pieza', onclick: () => elegir(r.a) }), color(h('span', null, nombre(r.a)), colorDe(r.a)))) : null);
-    const sale = R.filter(r => r.de === k && r.escrita), entra = R.filter(r => r.a === k && r.escrita), calc = R.filter(r => !r.escrita && (r.de === k || r.a === k));
-    if (!sale.length && !entra.length && !calc.length) return p(T.sinRelaciones, 'pie');
+      lado === 'entra' ? (r.de === 'code-file' ? nombre('code-file') : h('button', conMomentos(r.de, null, { type: 'button', class: 'rel__pieza', onclick: () => elegir(r.de) }), color(h('span', null, nombre(r.de)), colorDe(r.de)))) : null,
+      h('span', { class: 'rel__flecha' }, h('code', null, r.nombre), h('small', null, T.cuantas[r.cuantas] + (r.escrita ? ' · ' + T.donde[r.donde] : ''), r.deExacta || r.aExacta ? ' · ' + [r.deExacta || r.de, r.aExacta || r.a].map(nombre).join(' → ') : null)),
+      lado === 'sale' ? (r.a === 'code-file' ? h('span', { class: 'rel__pieza rel__pieza--libre' }, nombre('code-file')) : h('button', conMomentos(r.a, null, { type: 'button', class: 'rel__pieza', onclick: () => elegir(r.a) }), color(h('span', null, nombre(r.a)), colorDe(r.a)))) : null);
+    const sale = R.filter(r => r.de === k && r.escrita), entra = R.filter(r => r.a === k && r.escrita), calc = R.filter(r => !r.escrita && r.de === k);
+    if (!sale.length && !entra.length && !calc.length) return enlaces || p(T.sinRelaciones, 'pie');
     return h('div', { class: 'relaciones' },
       h('div', { class: 'relaciones__mapa' },
         h('div', { class: 'relaciones__col' }, entra.length ? [h('h5', null, T.laCitan), h('ul', { role: 'list' }, entra.map(r => fila(r, 'entra')))] : null),
         color(h('div', { class: 'relaciones__centro' }, nombre(k)), colorDe(k)),
         h('div', { class: 'relaciones__col' }, sale.length ? [h('h5', null, T.escribe), h('ul', { role: 'list' }, sale.map(r => fila(r, 'sale')))] : null)),
       calc.length ? h('div', { class: 'relaciones__calc' }, h('h5', null, T.seCalcula), h('ul', { role: 'list' }, calc.map(r => h('li', { class: 'rel rel--calculada' },
-        h('button', conMomentos(r.de === k ? r.a : r.de, null, { type: 'button', class: 'rel__pieza', onclick: () => elegir(r.de === k ? r.a : r.de) }), color(h('span', null, nombre(r.de === k ? r.a : r.de)), colorDe(r.de === k ? r.a : r.de))),
+        r.a === 'code-file' ? h('span', { class: 'rel__pieza rel__pieza--libre' }, nombre('code-file')) : h('button', conMomentos(r.a, null, { type: 'button', class: 'rel__pieza', onclick: () => elegir(r.a) }), color(h('span', null, nombre(r.a)), colorDe(r.a))),
         h('span', { class: 'rel__como' }, codigo(r.nombre), ' · ', linea(r.como)))))) : null,
-      h('p', { class: 'leyenda-rel' }, h('span', { class: 'leyenda-rel__escrita' }, T.escrita), h('span', { class: 'leyenda-rel__calculada' }, T.calculada)));
+      h('p', { class: 'leyenda-rel' }, h('span', { class: 'leyenda-rel__escrita' }, T.escrita), h('span', { class: 'leyenda-rel__calculada' }, T.calculada)), enlaces);
   }
 
   function estadosDe(e) {
     const S = e.estados;
     if (!S) return p(T.sinEstados, 'pie');
-    if (S.tipo === 'acuerdo') return h('div', null, diagramaEstados(S.transiciones, S.valores), S.deQuien === 'termino' ? p(T.firmaGlosario, 'pie') : null, S.nota ? p(S.nota, 'pie') : null, h('h5', null, T.noSePuede), lista(S.prohibidas));
+    if (S.tipo === 'acuerdo') return h('div', null, diagramaEstados(S.transiciones, S.valores), S.deQuien === 'term' ? p(T.firmaGlosario, 'pie') : null, S.nota ? p(S.nota, 'pie') : null, h('h5', null, T.noSePuede), lista(S.prohibidas));
     if (S.tipo === 'deducido') return h('div', null, p(T.seDeduce + ':', 'pie'), tabla([T.estado, T.cuando], S.cuando.map(x => [codigo(x.valor), linea(x.cuando)])));
+    if (S.tipo === 'propios') return h('div', null, h('p', { class: 'mchips' }, S.valores.map(codigo)), lista(e.ficha.reglas));
     if (S.tipo === 'casilla') return h('div', null, h('p', { class: 'mchips' }, S.valores.map(codigo)), p(T.casilla, 'pie'));
     if (S.tipo === 'resultado') return h('div', null, h('p', { class: 'mchips' }, S.valores.map(v => codigo('outcome: ' + v))), p(T.resultado, 'pie'), lista(S.reglas));
     return null;
@@ -853,21 +948,23 @@
   }
   const descripcion = cod => { const c = M.comprobador.codigos.find(x => x.codigos.includes(cod)); return c ? texto(c.cuando).replace(/`/g, '') : ''; };
   function salidaDe(v) {
-    const orden = (v.base === 'es' ? 'comprobar-modelo' : 'check-model') + (v.argumentos.length ? ' ' + v.argumentos.join(' ') : '');
+    const ejemplo = 'examples/converter-' + v.base;
+    const orden = 'node tools/check-names.mjs ' + (v.cambios.length ? (v.base === 'es' ? '<copia-de-converter-es>' : '<copy-of-converter-en>') : ejemplo) + ' --lang ' + v.base;
     const errores = v.esperado.filter(x => x.nivel === 'error').length, avisos = v.esperado.length - errores;
-    const resumen = v.base === 'es' ? `resultado: ${errores} errores, ${avisos} avisos` : `result: ${errores} errors, ${avisos} warnings`;
+    const num = (n, uno, varios) => `${n} ${n === 1 ? uno : varios}`;
+    const resumen = v.base === 'es' ? `resultado: ${num(errores, 'error', 'errores')}, ${num(avisos, 'aviso', 'avisos')}` : `result: ${num(errores, 'error', 'errors')}, ${num(avisos, 'warning', 'warnings')}`;
     return h('div', { class: 'terminal', role: 'group', 'aria-label': T.escribeSalida },
       h('pre', null,
         h('span', { class: 'terminal__orden' }, '$ ' + orden),
         v.esperado.map(x => h('span', { class: 'terminal__l terminal__l--' + x.nivel, title: descripcion(x.codigo) },
-          h('span', { class: 't-nivel' }, x.nivel), ' ', h('span', { class: 't-id' }, x.id), ' ', h('span', { class: 't-ruta' }, x.ruta + ':' + x.linea), ' ', h('span', { class: 't-codigo' }, x.codigo))),
+          h('span', { class: 't-nivel' }, x.nivel), ' ', h('span', { class: 't-id' }, x.id), ' ', h('span', { class: 't-ruta' }, x.ruta + (x.linea ? ':' + x.linea : '')), x.detalle ? ' ' + x.detalle : '')),
         h('span', { class: 'terminal__resumen' }, resumen),
         h('span', { class: 'terminal__salida' }, '$ echo $?  → ' + v.salida)),
       v.esperado.length ? h('ul', { class: 'mlista mlista--explica' }, v.esperado.map(x => h('li', null, codigo(x.codigo), ' · ', descripcion(x.codigo)))) : null);
   }
   function demo() {
     const V = M.comprobador.variantes;
-    const correcto = V.find(v => v.nombre === 'base-' + 'es') || V[0];
+    const correcto = V.find(v => v.nombre === 'base-' + L) || V[0];
     const defecto = V.find(v => v.nombre === 'caso-sin-prueba') || V.find(v => v.salida === 1);
     const cuerpo = h('div', { class: 'demo__cuerpo', 'aria-live': 'polite' });
     const botones = [];
@@ -878,7 +975,7 @@
       if (boton) selector.value = '';
       const arreglo = v.cambios.map(c => codigo(c.ruta + (c.linea ? ':' + c.linea : '')));
       const donde = v.esperado.length && arreglo.length ? h('p', { class: 'demo__donde' },
-        h('span', null, h('strong', null, T.seDetecta + ': '), [...new Set(v.esperado.map(x => x.ruta + ':' + x.linea))].map((r, i) => [i ? ', ' : '', codigo(r)])),
+        h('span', null, h('strong', null, T.seDetecta + ': '), [...new Set(v.esperado.map(x => x.ruta + (x.linea ? ':' + x.linea : '')))].map((r, i) => [i ? ', ' : '', codigo(r)])),
         h('span', null, h('strong', null, T.seCorrige + ': '), arreglo.map((x, i) => [i ? ', ' : '', x]))) : null;
       cuerpo.replaceChildren(donde || '', h('div', { class: 'demo__lado' }, h('h4', null, T.cambia), cambiosDe(v)), h('div', { class: 'demo__lado' }, h('h4', null, T.salidaEsperada), salidaDe(v)));
     }
@@ -927,7 +1024,7 @@
   const buscador = h('input', { type: 'search', placeholder: T.buscar, 'aria-label': T.buscar, autocomplete: 'off' });
   const sinRes = h('p', { class: 'pie', hidden: true }, T.sinResultados);
   const piezasMenu = D.familias.map(f => {
-    const items = f.entidades.map(k => h('li', { 'data-busca': (nombre(k) + ' ' + k).toLowerCase() },
+    const items = piezasDe(f).map(k => h('li', { 'data-busca': [nombre(k), k, ...ENTIDADES.get(k).rutas, ...ENTIDADES.get(k).ficha.cabecera.map(c => c.clave)].join(' ').toLowerCase() },
       h('button', conMomentos(k, null, { type: 'button', onclick: () => { irAlExplorador(k); cerrarMenu(); } }), nombre(k))));
     return h('div', { class: 'menu__familia' }, h('p', { class: 'menu__familia-t' }, T.familias[f.id] || f.id), h('ul', { role: 'list' }, items));
   });
@@ -952,4 +1049,9 @@
   elegir(elegida, { momento });
 
   iniciarIndice({ raiz, menu, abrir, progreso, secciones, enlaces });
+  // lo que comparte la página con el plano (plano.js): el idioma, el momento del proyecto y la pieza elegida
+  window.modeloPagina = {
+    idioma: L, momento: () => momento, ponerMomento, alCambiarMomento: f => alCambiarMomento.push(f), conmutadorMomento,
+    elegir, irAFicha, tiene: k => ENTIDADES.has(k), nombre, estado: () => ({ k: elegida, ...actual, momento })
+  };
 })();

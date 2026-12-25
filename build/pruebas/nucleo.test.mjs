@@ -8,7 +8,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { aprobadosEnElEquipo, fichaAdr, decision, excepcion } from './adr-ayuda.mjs';
-import { generar, huellaIndice, huellaDe, huellaDeElemento, validarContraEsquema, crc32 } from '../nucleo.mjs';
+import { generar, huellaIndice, huellaDe, huellaDeElemento, validarContraEsquema, crc32, leerCapa, componer, salidas, primerInvisible } from '../nucleo.mjs';
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const EJEMPLO = path.join(AQUI, 'ejemplo');
@@ -249,6 +249,72 @@ test('sin capa del equipo solo sale el general', () => {
   assert.deepEqual(Object.keys(r.salidas), ['general']);
 });
 
+test('los cuatro ZIP enseñan el mismo registro 3.0 con las huellas de su edición general', async t => {
+  const { zipInglesDesdeIndice } = await import('../../web/traduccion-en/zip-en.mjs');
+  const raiz = path.resolve(AQUI, '../..');
+  const libro = leerCapa(path.join(raiz, 'catalog'), 'libro');
+  const equipo = leerCapa(path.join(raiz, 'equipo'), 'equipo');
+  const general = componer(libro, null, { id: 'general' });
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'registro-zip-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  for (const indice of [general, componer(libro, equipo, { id: 'equipo' })]) {
+    const paquete = salidas(indice);
+    for (const idioma of ['es', 'en']) {
+      const zip = path.join(dir, `${indice.id}-${idioma}.zip`);
+      fs.writeFileSync(zip, idioma === 'es' ? paquete['catalogo.zip'] : zipInglesDesdeIndice(paquete['catalogo.json']));
+      const r = spawnSync('unzip', ['-p', zip, 'AGENTS.md'], { encoding: 'utf8' });
+      if (r.error?.code === 'ENOENT') return t.skip('No está disponible unzip');
+      assert.equal(r.status, 0, r.stderr);
+      assert.match(r.stdout, /# Inventario|# Inventory/);
+      assert.doesNotMatch(r.stdout, /conocimiento-agentico\.json|proyecto\.json|starts empty|empieza vacío/);
+      assert.ok(r.stdout.includes('project.json'));
+      if (idioma === 'en') assert.match(r.stdout, /15 templates per language, including 12 Markdown/);
+      const registro = JSON.parse(r.stdout.match(/```json\n([\s\S]*?)\n```/)[1]);
+      assert.equal(registro.language, idioma);
+      assert.equal(registro['model-version'], '3.0.0-pilot');
+      assert.deepEqual(registro.sequences, { FR: 1, NFR: 0, SEC: 0, INT: 1, ADR: 1, C: { 'FR-001': 2 }, REV: 1, OBS: 2 });
+      assert.equal(registro.catalog, 'https://hardment.com/conocimiento-agentico/catalogo.json');
+      assert.equal(registro.version, general.version);
+      assert.equal(registro['catalog-hash'], general.huella);
+      assert.deepEqual(registro.pieces.map(p => p.id), ['P-150', 'S-aclarar']);
+      for (const pieza of registro.pieces) {
+        const original = general.piezas.find(p => p.id === pieza.id);
+        const nombre = idioma === 'es' ? 'aclarar' : 'clarify';
+        const ruta = pieza.id === 'P-150' ? null : `.claude/skills/${nombre}/SKILL.md`;
+        assert.deepEqual(pieza, { id: original.id, version: original.version, hash: original.huella, path: ruta, adapted: false });
+      }
+    }
+  }
+});
+
+test('el paquete conserva una sola petición de inicio y los destinos que fija el esquema', t => {
+  const indice = componer(leerCapa(path.join(AQUI, '../../catalog'), 'libro'), null, { id: 'general' });
+  const inicio = indice.piezas.find(p => p.id === 'P-150');
+  assert.ok(inicio.alias.includes('P-151'));
+  assert.ok(!indice.piezas.some(p => p.id === 'P-151'));
+  assert.equal(huellaDe(Buffer.from(inicio.contenido)), inicio.huella);
+  const { plantillas } = JSON.parse(indice.metodo.esquema.contenido);
+  for (const p of indice.metodo.plantillas) {
+    const nombre = path.basename(p.es.fichero);
+    assert.equal(p.seCopiaA, plantillas.lista[nombre].seCopiaA || plantillas.carpetaEnElProyecto + nombre);
+  }
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'inicio-'));
+  t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
+  const zip = path.join(dir, 'catalogo.zip');
+  fs.writeFileSync(zip, salidas(indice)['catalogo.zip']);
+  for (const f of ['LEEME.md', 'AGENTS.md', inicio.fichero]) {
+    const r = spawnSync('unzip', ['-p', zip, f], { encoding: 'utf8' });
+    if (r.error?.code === 'ENOENT') return t.skip('No está disponible unzip');
+    assert.equal(r.status, 0, r.stderr);
+    if (f === inicio.fichero) assert.equal(r.stdout, inicio.contenido);
+    else {
+      for (const ruta of [inicio.fichero, 'docs/templates/', 'docs/glossary.md', 'tests/protected-tests.yaml'])
+        assert.ok(r.stdout.includes(ruta), f + ' → ' + ruta);
+      assert.doesNotMatch(r.stdout, /P-151|docs\/plantillas|glosario\.md|dientes\.yaml/);
+    }
+  }
+});
+
 test('el zip es determinista y válido', () => {
   const a = conCambio().salidas.general.ficheros;
   const b = conCambio().salidas.general.ficheros;
@@ -412,4 +478,114 @@ test('candado: dos ADR no pueden sustituirse en círculo (ni uno a sí mismo)', 
 test('candado: cambiar el ámbito o la decisión de un ADR aprobado invalida la aprobación', () => {
   const r = conAdr([proyecto()], { cambiar: (raiz) => tocarFicha(raiz, 'equipo/artifacts/adrs/EQ-ADR-002/ficha.json', (f) => { f.ambito = 'empresa'; }) });
   assert.ok(hay(r.errores, /\[aprobacion\] pieza EQ-ADR-002: ha cambiado desde que/));
+});
+
+// ---------- Caracteres invisibles (docs/propuestas/seguridad-catalogo/) ----------
+const PETICION_P1 = 'catalog/artifacts/prompts/P-001';
+/** Cambia el texto de P-001 y le pone la huella buena, para que solo falle la comprobación de invisibles. */
+const conTextoP1 = (texto) => conCambio((raiz) => {
+  fs.writeFileSync(path.join(raiz, PETICION_P1, 'peticion.md'), texto);
+  tocarFicha(raiz, `${PETICION_P1}/ficha.json`, (f) => { f.huella = huellaDe(Buffer.from(texto)); });
+});
+
+test('invisibles: una pieza con su huella bien puesta y un carácter invisible no se genera', () => {
+  const familias = ['\u200B', '\u200C', '\u200D', '\u2060', '\uFEFF', '\u00AD', '\u202E', '\u2066', '\u2069', '\u2028', '\u2029', '\u{E0000}', '\u{E0041}', '\u{E007F}'];
+  for (const c of familias) {
+    const r = conTextoP1(`Primera línea.\nSegunda con algo${c} escondido.\n`);
+    const codigo = 'U+' + c.codePointAt(0).toString(16).toUpperCase().padStart(4, '0');
+    assert.ok(hay(r.errores, new RegExp(`^\\[invisible\\] catalog/artifacts/prompts/P-001/peticion\\.md:2 ${codigo.replace('+', '\\+')}:`)), `${codigo}: ${r.errores.join(' | ')}`);
+    assert.equal(r.salidas, null, `${codigo} tenía que impedir generar`);
+  }
+});
+
+test('invisibles: el texto visible pasa y se lee con sus bytes (tildes, eñes, inglés, tabuladores, emoji y códigos escritos)', () => {
+  const texto = 'Año, pingüino y canción.\tEnglish text.\nUn emoji ✅ y otro 👍🏽.\nSi hay que hablar de uno, se escribe U+202E o \\u202E.\r\n';
+  // Cambiar P-001 cambia la huella del índice general y el equipo pide conciliarlo ([base]): aquí solo importa que no haya [invisible]
+  const r = conTextoP1(texto);
+  assert.deepEqual(r.errores.filter((e) => !e.startsWith('[base]')), []);
+  // Y la capa lee exactamente esos bytes, que son los que van al índice y al zip
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), 'catalogo-prueba-'));
+  try {
+    fs.cpSync(EJEMPLO, raiz, { recursive: true });
+    fs.writeFileSync(path.join(raiz, PETICION_P1, 'peticion.md'), texto);
+    const capa = leerCapa(path.join(raiz, 'catalog'), 'libro');
+    assert.deepEqual(capa.errores, []);
+    assert.ok(capa.piezas.find((p) => p.ficha.id === 'P-001').datos.equals(Buffer.from(texto, 'utf8')));
+  } finally { fs.rmSync(raiz, { recursive: true, force: true }); }
+});
+
+test('invisibles: en una ficha se dice el fichero y la línea, o el campo si venía escapado', () => {
+  const tal = conCambio((raiz) => tocarFicha(raiz, `${PETICION_P1}/ficha.json`, (f) => { f.titulo.es = 'Requisitos\u200B pequeños'; }));
+  assert.ok(hay(tal.errores, /^\[invisible\] catalog\/artifacts\/prompts\/P-001\/ficha\.json:\d+ U\+200B:/), tal.errores.join(' | '));
+  // JSON.stringify no escapa U+202E: se escribe a mano como \u202E, que es como lo vería quien revisa el fichero
+  const escapado = conCambio((raiz) => {
+    const f = path.join(raiz, `${PETICION_P1}/ficha.json`);
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('"Requisitos pequeños"', '"Requisitos \\u202E pequeños"'));
+  });
+  assert.ok(hay(escapado.errores, /^\[invisible\] catalog\/artifacts\/prompts\/P-001\/ficha\.json \(titulo\.es\) U\+202E: .*escape/), escapado.errores.join(' | '));
+  const clave = conCambio((raiz) => tocarFicha(raiz, 'catalog/capabilities/CAP-0001.json', (f) => { f.nombre = { es: f.nombre.es, ['e\u{E0073}s']: 'x' }; }));
+  assert.ok(hay(clave.errores, /^\[invisible\] catalog\/capabilities\/CAP-0001\.json:\d+ U\+E0073:/), clave.errores.join(' | '));
+  assert.equal(clave.salidas, null);
+  // Una clave con el invisible escapado: el mensaje nombra el campo con el código, sin repetir el carácter
+  const claveEscapada = conCambio((raiz) => {
+    const f = path.join(raiz, 'catalog/capabilities/CAP-0001.json');
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8').replace('"nombre": {', '"nombre": {\n    "e\\u200Bs2": "x",'));
+  });
+  const m = claveEscapada.errores.find((e) => e.startsWith('[invisible]'));
+  assert.match(m || '', /^\[invisible\] catalog\/capabilities\/CAP-0001\.json \(clave nombre\.e\[U\+200B\]s2\) U\+200B: .*escape/, claveEscapada.errores.join(' | '));
+  assert.ok(!/\u200B/.test(m));
+});
+
+test('invisibles: también se revisan el esquema y las plantillas del método', () => {
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), 'catalogo-prueba-'));
+  try {
+    fs.cpSync(EJEMPLO, raiz, { recursive: true });
+    fs.cpSync(path.join(AQUI, '..', '..', 'catalog', 'metodo'), path.join(raiz, 'catalog', 'metodo'), { recursive: true });
+    assert.deepEqual(leerCapa(path.join(raiz, 'catalog'), 'libro').errores.filter((e) => e.startsWith('[invisible]')), [], 'el método real está limpio');
+    const plantilla = path.join(raiz, 'catalog/metodo/plantillas/es', fs.readdirSync(path.join(raiz, 'catalog/metodo/plantillas/es')).sort()[0]);
+    fs.writeFileSync(plantilla, 'Primera\nSegunda\u00AD\n');
+    const esquema = path.join(raiz, 'catalog/metodo/esquema.json');
+    const e = JSON.parse(fs.readFileSync(esquema, 'utf8'));
+    fs.writeFileSync(esquema, JSON.stringify({ ...e, nota: 'XX' }, null, 2).replace('"XX"', '"a\\u2066b"'));
+    const errores = leerCapa(path.join(raiz, 'catalog'), 'libro').errores;
+    assert.ok(hay(errores, new RegExp(`^\\[invisible\\] catalog/metodo/plantillas/es/${path.basename(plantilla).replace('.', '\\.')}:2 U\\+00AD:`)), errores.join(' | '));
+    assert.ok(hay(errores, /^\[invisible\] catalog\/metodo\/esquema\.json \(nota\) U\+2066: .*escape/), errores.join(' | '));
+  } finally { fs.rmSync(raiz, { recursive: true, force: true }); }
+});
+
+test('invisibles: también se revisan la petición de arranque, el equipo y el programa de un hook', () => {
+  const arranque = conCambio((raiz) => {
+    const f = path.join(raiz, 'catalog/starter/P-000/peticion.md');
+    fs.writeFileSync(f, fs.readFileSync(f, 'utf8') + 'Coletilla\u2066 final.\n');
+  });
+  assert.ok(hay(arranque.errores, /^\[invisible\] catalog\/starter\/P-000\/peticion\.md:\d+ U\+2066:/), arranque.errores.join(' | '));
+  const equipo = conCambio((raiz) => tocarFicha(raiz, 'equipo/capabilities/EQ-CAP-001.json', (f) => { f.nombre.es += '\u200C'; }));
+  assert.ok(hay(equipo.errores, /^\[invisible\] equipo\/capabilities\/EQ-CAP-001\.json:\d+ U\+200C:/), equipo.errores.join(' | '));
+  // El programa de un hook: el ejemplo no trae ninguno, así que se le pone uno y se lee la capa directamente
+  const raiz = fs.mkdtempSync(path.join(os.tmpdir(), 'catalogo-prueba-'));
+  try {
+    fs.cpSync(EJEMPLO, raiz, { recursive: true });
+    tocarFicha(raiz, 'catalog/artifacts/hooks/H-01/ficha.json', (f) => { f.hook = { ...(f.hook || {}), programa: { fichero: 'vigila.mjs' } }; });
+    fs.writeFileSync(path.join(raiz, 'catalog/artifacts/hooks/H-01/vigila.mjs'), "// programa\nconsole.log('hola');\nconst x = 1;\u202E\n");
+    const capa = leerCapa(path.join(raiz, 'catalog'), 'libro');
+    assert.ok(hay(capa.errores, /^\[invisible\] catalog\/artifacts\/hooks\/H-01\/vigila\.mjs:3 U\+202E:/), capa.errores.join(' | '));
+  } finally { fs.rmSync(raiz, { recursive: true, force: true }); }
+});
+
+test('invisibles: el detector da línea y código sin repetir el texto, y CRLF cuenta como un salto', () => {
+  assert.equal(primerInvisible('sin nada raro'), null);
+  assert.deepEqual(primerInvisible('a\r\nb\r\nsecreto\u200Bescondido'), { linea: 3, codigo: 'U+200B' });
+  assert.deepEqual(primerInvisible('\u{E0041}'), { linea: 1, codigo: 'U+E0041' });
+  assert.ok(!JSON.stringify(primerInvisible('a\nclave-que-no-debe-salir\u202E')).includes('clave-que-no-debe-salir'));
+});
+
+test('invisibles: el servidor MCP lleva una copia literal del detector del generador', () => {
+  const bloque = (f) => {
+    const t = fs.readFileSync(f, 'utf8');
+    const m = /\/\/ --- invisibles: inicio ---\n([\s\S]*?)\/\/ --- invisibles: fin ---/.exec(t);
+    assert.ok(m, `falta el bloque de invisibles en ${f}`);
+    return m[1];
+  };
+  assert.equal(bloque(path.join(AQUI, '..', '..', 'mcp', 'conocimiento-agentico-mcp.mjs')), bloque(path.join(AQUI, '..', 'nucleo.mjs')),
+    'Copia desactualizada: vuelve a pegar el bloque de invisibles de build/nucleo.mjs entre las marcas del servidor.');
 });

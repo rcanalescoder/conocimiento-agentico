@@ -2,24 +2,24 @@
 // Antes de lanzar una orden de terminal, pide permiso si puede cambiar algo ratificado. Si no puede comprobarlo, bloquea.
 // Solo lee el texto de la orden: si un script cambia un fichero ratificado sin que la orden lo nombre, no lo ve.
 // Por eso hay que comparar además lo ratificado antes de cada commit o en la integración continua.
-// Lee de .claude/hooks/proyecto.json: protegido.carpetas, protegido.ficheros, aprobadas, especificaciones.
+// Lee de .claude/hooks/project.json: protected.folders, protected.files, approved, specifications.
 // .claude/ y .codex/ están siempre protegidas, la lista las nombre o no.
 // Funciona en Claude Code y en Codex. Donde la herramienta no puede preguntar desde un hook (Codex), bloquea y la orden la lanza la persona a mano.
 import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { basename, dirname, isAbsolute, join, posix, relative, resolve, sep } from 'node:path';
 
-// Valores por defecto. No los cambies aquí: lo que tu proyecto tenga distinto va en .claude/hooks/proyecto.json. H-02 lee las mismas claves.
-const CARPETAS = ['cases/', 'tests/dientes/', '.claude/', '.codex/'];
-const FICHEROS = ['docs/constitucion.md', 'tests/dientes.yaml'];
-const INVENTARIO = 'tests/dientes.yaml';
+// Valores por defecto. No los cambies aquí: lo que tu proyecto tenga distinto va en .claude/hooks/project.json. H-02 lee las mismas claves.
+const CARPETAS = ['cases/', 'tests/protected/', '.claude/', '.codex/'];
+const FICHEROS = ['docs/constitution.md', 'tests/protected-tests.yaml'];
+const INVENTARIO = 'tests/protected-tests.yaml';
 const ESPECIFICACIONES = 'specs/';
-const RATIFICADA = /^\W*(estado|status)\W+(ratificad[ao]|aprobad[ao]|ratified|approved)(?![\w-])/im;
+const RATIFICADA = /^\W*status\W+ratified(?![\w-])/im;
 // Si la ficha empieza con una cabecera (entre dos «---», con o sin BOM), el estado se lee solo en ella y solo en la columna 0: una clave sangrada (la de un bloque anidado) o una línea del cuerpo no cuentan. Sin cabecera, vale una línea del texto.
 const estaRatificada = (texto) => {
   texto = texto.replace(/^\uFEFF/, '');
   const cabecera = /^---[ \t]*\r?\n([\s\S]*?)\r?\n---[ \t]*(?:\r?\n|$)/.exec(texto);
   if (!cabecera) return RATIFICADA.test(texto);
-  const campo = /^(estado|status)[ \t]*:.*$/im.exec(cabecera[1]);
+  const campo = /^status[ \t]*:.*$/im.exec(cabecera[1]);
   return Boolean(campo) && RATIFICADA.test(campo[0]);
 };
 
@@ -31,7 +31,7 @@ const GIT_TODO = /^(reset\s.*--hard|clean|stash(?!\s+(list|show))|(checkout|rest
 const CAMBIAN = /^(rm|mv|chmod|truncate|find|sed|perl)$/;
 const TODO = /^(\.|\.\.|\/|\*|\*\*|\.\/\*?)$/;
 
-// Lee proyecto.json de .claude/hooks/ (o de .codex/hooks/). Devuelve los valores (los de por defecto donde falte la clave) y los fallos que haya encontrado.
+// Lee project.json de .claude/hooks/ (o de .codex/hooks/). Devuelve los valores (los de por defecto donde falte la clave) y los fallos que haya encontrado.
 const esRuta = (v) => typeof v === 'string' && v.trim() !== '' && !/^([\\/]|[a-z]:)/i.test(v) && !/^[.\\/]*$/.test(v) && !v.split(/[\\/]/).includes('..');
 const TIPOS = {
   rutas: [(v) => Array.isArray(v) && v.every(esRuta), 'una lista de rutas relativas, sin «..»'],
@@ -42,12 +42,12 @@ function leerConfiguracion(raiz, esperado) {
   const fallos = [];
   let datos = {};
   // El fichero va en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/. Si están los dos, no se sabe cuál manda.
-  const rutaClaude = join(raiz, '.claude', 'hooks', 'proyecto.json');
-  const rutaCodex = join(raiz, '.codex', 'hooks', 'proyecto.json');
+  const rutaClaude = join(raiz, '.claude', 'hooks', 'project.json');
+  const rutaCodex = join(raiz, '.codex', 'hooks', 'project.json');
   const ambos = existsSync(rutaClaude) && existsSync(rutaCodex);
   const ruta = existsSync(rutaClaude) ? rutaClaude : rutaCodex;
-  const nombre = ruta === rutaCodex ? '.codex/hooks/proyecto.json' : '.claude/hooks/proyecto.json';
-  if (ambos) fallos.push('Existen .claude/hooks/proyecto.json y .codex/hooks/proyecto.json a la vez: deja solo uno.');
+  const nombre = ruta === rutaCodex ? '.codex/hooks/project.json' : '.claude/hooks/project.json';
+  if (ambos) fallos.push('Existen .claude/hooks/project.json y .codex/hooks/project.json a la vez: deja solo uno.');
   else if (existsSync(ruta)) {
     try {
       datos = JSON.parse(readFileSync(ruta, 'utf8'));
@@ -127,18 +127,18 @@ try {
   if (typeof orden !== 'string') bloquear('no se sabe qué orden se quiere lanzar.');
   const raiz = raizDe(entrada.cwd);
 
-  const { valores, fallos } = leerConfiguracion(raiz, { 'protegido.carpetas': ['rutas', CARPETAS], 'protegido.ficheros': ['rutas', FICHEROS], aprobadas: ['ruta', INVENTARIO], especificaciones: ['ruta', ESPECIFICACIONES] });
+  const { valores, fallos } = leerConfiguracion(raiz, { 'protected.folders': ['rutas', CARPETAS], 'protected.files': ['rutas', FICHEROS], approved: ['ruta', INVENTARIO], specifications: ['ruta', ESPECIFICACIONES] });
   if (fallos.length) bloquear(fallos.join(' ') + ' Arréglalo a mano y vuelve a intentarlo.');
   const sinBarra = (r) => posix.normalize(r.replace(/\\/g, '/')).replace(/\/+$/, '');
-  const especificaciones = sinBarra(valores.especificaciones);
+  const especificaciones = sinBarra(valores.specifications);
   const escapar = (t) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-  const inventario = join(raiz, valores.aprobadas);
+  const inventario = join(raiz, valores.approved);
   const pruebas = existsSync(inventario)
-    ? [...readFileSync(inventario, 'utf8').matchAll(/^\s*(?:-\s*)?(?:prueba|test):\s*["']?([^"'#\r\n]+?)["']?\s*(?:#.*)?$/gm)].map((m) => m[1])
+    ? [...readFileSync(inventario, 'utf8').matchAll(/^\s*(?:-\s*)?test:\s*["']?([^"'#\r\n]+?)["']?\s*(?:#.*)?$/gm)].map((m) => m[1])
     : [];
   // «cases/» se busca también sin la barra final, para ver órdenes como «rm -r cases». .claude/ y .codex/ cuentan siempre.
-  const rutas = [...new Set([...valores['protegido.carpetas'], ...valores['protegido.ficheros'], especificaciones, '.claude/', '.codex/', ...pruebas].map(sinBarra))];
+  const rutas = [...new Set([...valores['protected.folders'], ...valores['protected.files'], especificaciones, '.claude/', '.codex/', ...pruebas].map(sinBarra))];
 
   // Los borradores de especificación se pueden cambiar. Si no se sabe de qué fichero se trata, se pregunta.
   function soloBorradores(texto) {

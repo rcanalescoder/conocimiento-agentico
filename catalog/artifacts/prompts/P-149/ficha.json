@@ -1,0 +1,41 @@
+{
+  "id": "P-149",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Varios diseños medidos con la misma orden",
+    "en": "Several designs measured with the same command"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones del espectro y para proteger lo ratificado",
+  "version": "1.1",
+  "huella": "sha256:52a6a5c49322e2d3572176c91f463216608b29f945254a58a02a5b283929a9c5",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:4344f9bb300940bc73bab2e9e50ce9653736658f568d2be16b3182a08f28c3e4"
+  },
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0129",
+    "CAP-0040"
+  ],
+  "motivoPropuesta": {
+    "es": "Cuando una mejora se mide con un número, prueba dos o tres diseños distintos en copias aisladas, con la misma orden de medida que nadie puede cambiar, y se queda con el que gana de verdad."
+  },
+  "aplicabilidad": {
+    "es": "Mejoras que se miden con una orden que da un número de forma barata y repetible, como el tiempo de una operación, la memoria o el tamaño de un paquete. No sirve cuando el resultado no se mide así ni cuando preparar cada copia cuesta mucho. Probar varios diseños cuesta varias veces lo que cuesta uno.",
+    "en": "Improvements that are measured with a command that gives a number cheaply and repeatably, such as the time an operation takes, memory or the size of a package. It does not apply when the result cannot be measured that way or when preparing each copy is expensive. Trying several designs costs several times as much as trying one."
+  },
+  "relaciones": [
+    {
+      "tipo": "amplia",
+      "pieza": "P-077"
+    }
+  ],
+  "procedencia": {
+    "fuente": "catalogo"
+  },
+  "estado": "propuesta"
+}

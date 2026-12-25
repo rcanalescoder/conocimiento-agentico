@@ -29,8 +29,7 @@
   "recomendaciones": [
     {
       "titulo": "Prueba que el contexto ayuda",
-      "texto": "Resuelve la misma tarea con la skill cargada y sin ella, con las mismas pruebas, y compara cuántas pasan y cuántos tokens se gastan en cada caso. Repite la prueba si cambia la versión.",
-      "pieza": "P-127"
+      "texto": "Resuelve la misma tarea con la skill cargada y sin ella, con las mismas pruebas, y compara cuántas pasan y cuántos tokens se gastan en cada caso. Repite la prueba si cambia la versión. La petición «Probar que el contexto ayuda» (P-127 1.1) está en propuesta, pendiente de revisión, y se puede usar mientras tanto: además del saldo, lista lo que arregla y lo que rompe, y no da la cifra principal si más del 5 % de los casos se quedó sin resultado."
     },
     {
       "titulo": "Aprueba cada versión de una skill de terceros",

@@ -46,6 +46,12 @@
     "CAP-0237",
     "CAP-0116"
   ],
-  "fuentes": [],
+  "fuentes": [
+    {
+      "texto": "Trail of Bits (2026, 17 de agosto). *property-based-testing* [Skill]. GitHub.",
+      "url": "https://github.com/trailofbits/skills/blob/04b241176fd9c10738a61df53d2c677c53e42990/plugins/property-based-testing/skills/property-based-testing/SKILL.md",
+      "etiqueta": "GitHub"
+    }
+  ],
   "libro": "Capítulo 12, página 267."
 }

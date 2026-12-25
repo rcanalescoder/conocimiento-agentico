@@ -11,10 +11,13 @@
   "descripcion": {
     "es": "Consultar un servicio de internet que registre vulnerabilidades conocidas, enviándole solo el nombre y la versión de cada biblioteca, y decir cuáles afectan al proyecto. Usar antes de una entrega, después de añadir o actualizar una dependencia y cuando se publique un aviso de seguridad que pueda afectar al proyecto."
   },
-  "version": "1.0",
-  "huella": "sha256:fa59190536c25a53471b22770e547f7af92f0c4814f9fee650b687a7a0ca46de",
+  "version": "1.1",
+  "huella": "sha256:59d6c558e00f2dccbfe179f2ed03ac9e7cbf43722d51c4de89acf947fbc6a62a",
   "archivo": "SKILL.md",
-  "versionAnterior": null,
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:fa59190536c25a53471b22770e547f7af92f0c4814f9fee650b687a7a0ca46de"
+  },
   "capacidades": [],
   "capacidadesPropuestas": [
     "CAP-0107"
@@ -23,8 +26,8 @@
     "es": "Consulta una base de vulnerabilidades conocidas con el nombre y la versión de cada biblioteca y dice cuáles afectan."
   },
   "aplicabilidad": {
-    "es": "La petición de arranque (P-000) pide al agente que cree esta skill; aquí va ya escrita, a partir de esa definición y de la petición P-044. Los pasos 1 y 3 hay que ajustarlos al gestor de paquetes del proyecto y al servicio que se elija.",
-    "en": "The starter prompt (P-000) asks the agent to create this skill; here it is already written, based on that definition and on prompt P-044. Steps 1 and 3 have to be adjusted to the project's package manager and to the service chosen."
+    "es": "El texto original del libro (P-000) pide al agente que cree esta skill. La versión del catálogo se basa en esa definición y en P-044. Los pasos 1 y 3 hay que ajustarlos al gestor de paquetes del proyecto y al servicio que se elija.",
+    "en": "The original book prompt (P-000) asks the agent to create this skill. The catalogue version is based on that definition and P-044. Steps 1 and 3 have to be adjusted to the project's package manager and to the service chosen."
   },
   "relaciones": [
     {

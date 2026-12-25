@@ -1,0 +1,43 @@
+{
+  "id": "P-150",
+  "alias": [
+    "P-151"
+  ],
+  "tipo": "peticion",
+  "papel": "inicial-breve",
+  "titulo": {
+    "es": "Empezar o mejorar una aplicación",
+    "en": "Start or improve an application"
+  },
+  "descripcion": {
+    "es": "Si la carpeta está vacía, el agente construye y prueba una primera versión. Si ya hay una aplicación, la prueba en una copia. Después te enseña qué falta según el mapa de valor y tú decides qué mejorar.",
+    "en": "If the folder is empty, the agent builds and tests a first version. If it already contains an application, the agent tests a copy. The value map then shows you what is missing so you can decide what to improve."
+  },
+  "grupo": null,
+  "version": "1.1",
+  "huella": "sha256:509f4e04bef625c2715fa4fb250679ff46c894514269e8638e2a817c8227100a",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:8175c7baf6979a5c5b9f51dfe2c2a7cdef95e9170634b01d62c28e2903a5aa63"
+  },
+  "capacidades": [],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Usa esta petición de inicio tanto en una carpeta vacía como en una aplicación existente.",
+    "en": "Use this starter prompt for both an empty folder and an existing application."
+  },
+  "relaciones": [
+    {
+      "tipo": "amplia",
+      "pieza": "P-000"
+    }
+  ],
+  "motivoPropuesta": {
+    "es": "En un ensayo con la misma aplicación y dos agentes, la petición sola dejaba atendidos entre 2 y 5 de los 118 valores que se pueden medir en el proyecto. Al enseñar a la persona lo que quedaba sin atender y trabajar por plantas con comprobación, se llegó a 60 y 68. El procedimiento y su comprobación nacen de ese ensayo."
+  },
+  "procedencia": {
+    "fuente": "catalogo"
+  },
+  "estado": "propuesta"
+}

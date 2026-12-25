@@ -49,7 +49,7 @@ There are five parts for that, shown in this drawing: the catalogue on the hardM
 
 ## The catalogue, drawn as a building
 
-The book identifies 348 capabilities: concrete practices a project may or may not have in place, such as regression tests or abuse cases. They are grouped into 14 floors. Going through 348 rows in a table wears anyone out, so the catalogue is drawn as a building. The ground floor is the app an agent builds from a single request: it works, and that is why it looks finished. Above it are the floors of what you do not see (what is asked for, how it is checked, security, how it changes) and below, the foundations of the trade.
+The book identifies 349 capabilities: concrete practices a project may or may not have in place, such as regression tests or abuse cases. They are grouped into 14 floors. Going through 349 rows in a table wears anyone out, so the catalogue is drawn as a building. The ground floor is the app an agent builds from a single request: it works, and that is why it looks finished. Above it are the floors of what you do not see (what is asked for, how it is checked, security, how it changes) and below, the foundations of the trade.
 
 ![The book's catalogue as a 14-floor building, with its web address](imagenes/en/edificio.webp)
 
@@ -111,6 +111,7 @@ All of this is built and works, but its limits are worth stating. There are few 
 
 - The video, *Corporate Governance of Assets in the Agentic Construction of Verifiable Software* (18 minutes): https://www.youtube.com/watch?v=njHIOsp-SIw
 - The system, the downloads and how to connect your agent: https://hardment.com/conocimiento-agentico/?lang=en
+- A measured example, the household expenses app with and without the catalogue: https://hardment.com/conocimiento-agentico/caso.html?lang=en#valor-medido
 - The catalogue, to walk through: https://hardment.com/catalogosdd/?lang=en
 - The receipts app example, told from start to finish: https://hardment.com/en/proyectos/sdd-tickets-por-etapas.html
 - The logs of every stage of the example, Elena and Jorge's included: https://github.com/rcanalescoder/tickets-por-etapas

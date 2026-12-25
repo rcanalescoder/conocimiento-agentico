@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'">
-  <title>Glosario del catálogo SDD · hardMent</title>
+  <title>Glosario del catálogo de activos agénticos · hardMent</title>
   <link rel="icon" href="../recursos/favicon-hardment.svg">
   <link rel="stylesheet" href="../recursos/fonts/fonts.css">
   <link rel="stylesheet" href="../catalogo-base.css">
@@ -18,25 +18,32 @@
   <div class="catalogo-sdd">
 
   <section class="local">
-    <h1 data-t="titulo">Glosario</h1>
-    <nav class="barra-local" aria-label="Catálogo del libro SDD" data-t-label="barra">
+    <div class="gl-cab"><h1 data-t="titulo">Glosario</h1><span class="gl-recuento" data-total></span></div>
+    <nav class="barra-local" aria-label="Catálogo de activos agénticos" data-t-label="barra">
       <a href="../" data-t="explorar" data-idioma>Explorar</a>
       <a href="../arranque/" data-t="arranque" data-idioma>Petición de inicio</a>
       <a href="../modelo/" data-t="modelo" data-idioma>Modelo del proyecto</a>
+      <a href="../visor/" data-t="visor" data-idioma>Visor</a>
       <a href="./" aria-current="page" data-t="titulo" data-idioma data-portada>Glosario</a>
       <a href="../guia/" data-t="guia" data-idioma>Guía explicada</a>
     </nav>
-    <p class="entradilla" data-t="entradilla">Cada ficha explica un término con un ejemplo y propone formas de aplicarlo en tu proyecto. Las peticiones en verde se pueden copiar y dar a tu agente.</p>
   </section>
 
-  <main class="glosario" id="contenido">
-    <nav class="indice" aria-label="Términos" data-t-label="terminos">
-      <label class="filtro"><span class="oculto" data-t="buscar">Buscar un término</span><input type="search" data-filtro autocomplete="off" spellcheck="false"></label>
-      <button class="indice__abrir" type="button" aria-controls="familias" aria-expanded="false" data-t="terminos">Términos</button>
-      <div class="lista" id="familias" data-lista></div>
-      <p class="sin-resultados" data-nada hidden></p>
-    </nav>
-    <div class="panel" data-panel aria-live="polite"><p class="cargando" data-t="cargando">Cargando las fichas…</p></div>
+  <main class="glosario" id="contenido" tabindex="-1">
+    <div class="gl-herramientas">
+      <nav class="gl-vistas" aria-label="Consultar el glosario" data-t-label="consultar">
+        <a id="uso" href="#uso" data-modo="uso" aria-current="page" data-t="uso">Por uso</a>
+        <a id="categorias" href="#categorias" data-modo="categorias" data-t="categorias">Categorías</a>
+        <a id="az" href="#az" data-modo="az" data-t="alfabeto">A–Z</a>
+      </nav>
+      <form class="gl-busca" role="search" data-form>
+        <label class="oculto" for="termino" data-t="buscar">Buscar un término</label>
+        <input id="termino" type="search" data-filtro autocomplete="off" spellcheck="false">
+        <button type="button" data-limpiar hidden data-t-label="limpiar" aria-label="Borrar búsqueda">×</button>
+      </form>
+    </div>
+    <p role="status" class="oculto" data-estado></p>
+    <div class="panel" id="reservas" data-panel><p class="cargando" data-t="cargando">Cargando las fichas…</p></div>
   </main>
 
   </div>

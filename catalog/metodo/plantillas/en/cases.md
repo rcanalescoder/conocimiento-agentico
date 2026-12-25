@@ -1,9 +1,18 @@
-# Cases for FR-000 — <title of the rule>
+---
+schema-version: 3
+artifact-type: cases
+requirement:
+requirement-version:
+status: proposed
+ratified-by:
+ratified-at:
+ratified-commit:
+ratified-content:
+---
 
-Rule: FR-000, version <n>
+# Cases for FR-NNN
 
-| Case | Input | Expected result | Decision it fixes | Status |
+<!-- columns id kind input expected settles -->
+
+| Case | Kind | Input | Expected result | What it settles |
 |---|---|---|---|---|
-| FR-000-C01 | <input> | <result> | <what it settles> | doubtful |
-
-Ratified by: <person>, <date>, <commit>

@@ -1,0 +1,11 @@
+# Si no hubo ensayo, omite el bloque deliberate-failure.
+- requirement: <requirement>
+  case: <case>
+  version: <version>
+  test: <test>
+  value: <value>
+  owner: <owner>
+  deliberate-failure:
+    change: <change>
+    date: <date>
+    detected-by: <detected-by>

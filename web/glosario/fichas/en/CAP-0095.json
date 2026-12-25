@@ -11,7 +11,7 @@
     },
     {
       "tipo": "ejemplo",
-      "titulo": "After the starter prompt",
+      "titulo": "Reviewing the project tasks",
       "parrafos": [
         "Suppose you ask for the folder structure, a logbook, the start and stop scripts and three skills (check-dependencies, detect-vulnerabilities and document). When it finishes, the review might say that the folders, the logbook and the scripts are done, that the skill to detect vulnerabilities is missing and that it could not check the remaining quota because it cannot be calculated.",
         "With that answer you know what to ask for and what to look at yourself. An answer like “all done” does not tell you that."
@@ -56,5 +56,5 @@
     }
   ],
   "libro": "Chapter 2, page 40 (Spanish edition).",
-  "huella": "784d0eede3107c7d"
+  "huella": "6c72c4c22c38a672"
 }

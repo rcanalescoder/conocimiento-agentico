@@ -54,8 +54,7 @@
   "recomendaciones": [
     {
       "titulo": "Compara con la instrucción y sin ella",
-      "texto": "Usa esta petición al crear o cambiar una skill. El agente resuelve la tarea en los dos casos, con las mismas pruebas, y te dice cuántas pasan y cuánto ha gastado. Pídele varias repeticiones, porque una sola puede ser casualidad.",
-      "pieza": "P-127"
+      "texto": "Usa esta petición al crear o cambiar una skill. El agente resuelve la tarea en los dos casos, con las mismas pruebas, y te dice cuántas pasan y cuánto ha gastado. Pídele varias repeticiones, porque una sola puede ser casualidad. La petición «Probar que el contexto ayuda» (P-127 1.1) está en propuesta, pendiente de revisión, y se puede usar mientras tanto: además del saldo, lista lo que arregla y lo que rompe, y no da la cifra principal si más del 5 % de los casos se quedó sin resultado."
     },
     {
       "titulo": "Elige una tarea con un resultado claro",

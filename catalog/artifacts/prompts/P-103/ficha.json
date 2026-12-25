@@ -20,8 +20,8 @@
   ],
   "capacidadesPropuestas": [],
   "aplicabilidad": {
-    "es": "En un proyecto con el modelo común, usa `deltas.md` del cambio en lugar de `spec.md` y `tareas.md` en lugar de `tasks.md`; los hooks del catálogo buscan esos nombres.",
-    "en": "In a project using the common model, use `deltas.md` of the change instead of `spec.md`, and `tasks.md` for the tasks; the catalogue hooks look for those names."
+    "es": "En Spec Kit se revisan `spec.md`, `plan.md` y `tasks.md`. Con el modelo común, lee `deltas.md`, `plan.md` y `tasks.md` en `changes/<cambio>/` y contrástalos con `docs/constitution.md`. Entrega la revisión en la conversación, sin escribir ni modificar ficheros.",
+    "en": "In Spec Kit, review `spec.md`, `plan.md` and `tasks.md`. With the common model, read `deltas.md`, `plan.md` and `tasks.md` in `changes/<change>/` and compare them with `docs/constitution.md`. Report in the conversation without writing or modifying any files."
   },
   "relaciones": [],
   "procedencia": {

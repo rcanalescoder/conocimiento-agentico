@@ -30,7 +30,7 @@
   "recomendaciones": [
     {
       "titulo": "Usa la skill cuando cambie un valor protegido",
-      "texto": "Sirve cuando el cambio afecta a un requisito ratificado que ya tiene su prueba en el inventario (`tests/dientes.yaml`). Lleva al agente por todo el recorrido: propuesta, casos afectados, espera y actualización. Si el requisito todavía es un borrador, o si lo que falla es el código, no es la skill adecuada.",
+      "texto": "Sirve cuando el cambio afecta a un requisito ratificado que ya tiene su prueba en el inventario (`tests/protected-tests.yaml`). Lleva al agente por todo el recorrido: propuesta, casos afectados, espera y actualización. Si el requisito todavía es un borrador, o si lo que falla es el código, no es la skill adecuada.",
       "pieza": "S-cambiar-regla"
     },
     {

@@ -168,6 +168,30 @@
         "null"
       ]
     },
+    "adaptaBase": {
+      "description": "En una adaptación del equipo: la versión y la huella de la pieza base sobre la que se hizo. Si la base cambia, la construcción falla hasta que se revise la adaptación.",
+      "oneOf": [
+        {
+          "type": "null"
+        },
+        {
+          "type": "object",
+          "required": [
+            "version",
+            "huella"
+          ],
+          "properties": {
+            "version": {
+              "type": "string",
+              "minLength": 1
+            },
+            "huella": {
+              "$ref": "#/$defs/huella"
+            }
+          }
+        }
+      ]
+    },
     "desde": {
       "type": [
         "string",

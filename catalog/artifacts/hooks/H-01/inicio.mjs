@@ -1,14 +1,14 @@
 // .claude/hooks/inicio.mjs
 // Al abrir la sesión, enseña al agente las reglas del proyecto y cómo quedó el trabajo.
 // Lo que un hook de SessionStart escribe por pantalla entra en el contexto del agente.
-// Lee de .claude/hooks/proyecto.json: alEmpezar.
+// Lee de .claude/hooks/project.json: onStart.
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
-// Valores por defecto. No los cambies aquí: lo que tu proyecto tenga distinto va en .claude/hooks/proyecto.json.
-const FICHEROS = ['docs/constitucion.md', 'docs/relevo.md', 'desechables/punto-de-trabajo.md'];
+// Valores por defecto. No los cambies aquí: lo que tu proyecto tenga distinto va en .claude/hooks/project.json.
+const FICHEROS = ['docs/constitution.md', 'docs/handover.md', 'throwaway/workpoint.md'];
 
-// Lee proyecto.json de .claude/hooks/ (o de .codex/hooks/). Devuelve los valores (los de por defecto donde falte la clave) y los fallos que haya encontrado.
+// Lee project.json de .claude/hooks/ (o de .codex/hooks/). Devuelve los valores (los de por defecto donde falte la clave) y los fallos que haya encontrado.
 const esRuta = (v) => typeof v === 'string' && v.trim() !== '' && !/^([\\/]|[a-z]:)/i.test(v) && !/^[.\\/]*$/.test(v) && !v.split(/[\\/]/).includes('..');
 const TIPOS = {
   rutas: [(v) => Array.isArray(v) && v.every(esRuta), 'una lista de rutas relativas, sin «..»']
@@ -18,12 +18,12 @@ function leerConfiguracion(raiz, esperado) {
   const fallos = [];
   let datos = {};
   // El fichero va en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/. Si están los dos, no se sabe cuál manda.
-  const rutaClaude = join(raiz, '.claude', 'hooks', 'proyecto.json');
-  const rutaCodex = join(raiz, '.codex', 'hooks', 'proyecto.json');
+  const rutaClaude = join(raiz, '.claude', 'hooks', 'project.json');
+  const rutaCodex = join(raiz, '.codex', 'hooks', 'project.json');
   const ambos = existsSync(rutaClaude) && existsSync(rutaCodex);
   const ruta = existsSync(rutaClaude) ? rutaClaude : rutaCodex;
-  const nombre = ruta === rutaCodex ? '.codex/hooks/proyecto.json' : '.claude/hooks/proyecto.json';
-  if (ambos) fallos.push('Existen .claude/hooks/proyecto.json y .codex/hooks/proyecto.json a la vez: deja solo uno.');
+  const nombre = ruta === rutaCodex ? '.codex/hooks/project.json' : '.claude/hooks/project.json';
+  if (ambos) fallos.push('Existen .claude/hooks/project.json y .codex/hooks/project.json a la vez: deja solo uno.');
   else if (existsSync(ruta)) {
     try {
       datos = JSON.parse(readFileSync(ruta, 'utf8'));
@@ -52,9 +52,9 @@ function leerConfiguracion(raiz, esperado) {
 let entrada = {};
 try { if (!process.stdin.isTTY) entrada = JSON.parse(readFileSync(0, 'utf8')); } catch { /* sin datos, se usa la carpeta de la sesión */ }
 const raiz = process.env.CLAUDE_PROJECT_DIR || (typeof entrada.cwd === 'string' && entrada.cwd) || process.cwd();
-const { valores, fallos } = leerConfiguracion(raiz, { alEmpezar: ['rutas', FICHEROS] });
+const { valores, fallos } = leerConfiguracion(raiz, { onStart: ['rutas', FICHEROS] });
 if (fallos.length) console.error(`${fallos.join(' ')} Para lo que falla se usan los valores por defecto.`);
-for (const fichero of valores.alEmpezar) {
+for (const fichero of valores.onStart) {
   const ruta = join(raiz, fichero);
   if (existsSync(ruta)) console.log(`\n## ${fichero}\n\n${readFileSync(ruta, 'utf8').trim()}`);
 }

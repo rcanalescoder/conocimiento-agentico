@@ -153,7 +153,7 @@
 
     // en un lienzo grande los rótulos crecen con él y los nombres de planta se escriben enteros
     const aumento = () => ancho > 900 ? Math.min(1.7, Math.max(1, alto / 650)) : 1;
-    const hondoRotulo = () => ancho > 900 ? 226 * aumento() : 168;
+    const hondoRotulo = () => ancho > 900 ? 226 * aumento() : ancho > 560 ? 168 : 104;
     function texto(t, x, y, o) {
       o = o || {};
       ctx.font = `${o.peso || 700} ${o.tam || 12}px Manrope, system-ui, sans-serif`;
@@ -207,21 +207,36 @@
       }
 
       // etiquetas de planta con línea guía
-      if (estado.vista === 'edificio' && ancho >= 560) {
+      if (estado.vista === 'edificio' && ancho >= 300) {
         const xEt = Math.max(8, Math.min(...etiquetas.map(e => e.x)) - hondoRotulo());
         const u = aumento();
-        let ultimoY = -Infinity;
+        let ultimoY = -Infinity, ultimoDos = false;
         for (const e of etiquetas.slice().reverse()) {
-          let ey = e.y; if (ey < ultimoY + 19 * u) ey = ultimoY + 19 * u;
-          ultimoY = ey;
+          // en un lienzo estrecho los nombres largos se parten en dos líneas en vez de cortarse con «…»
+          const estrecho = ancho < 560;
+          const dos = ancho <= 900 && e.p.etiqueta.length > (estrecho ? 15 : 22) && e.p.etiqueta.includes(' ');
+          const hueco = (dos || ultimoDos ? (estrecho ? 22 : 25) : (estrecho ? 17 : 19)) * u;
+          let ey = e.y; if (ey < ultimoY + hueco) ey = ultimoY + hueco;
+          ultimoY = ey; ultimoDos = dos;
           ctx.globalAlpha = e.atenua ? 0.35 : 1;
           ctx.strokeStyle = claro(e.p.color, 0.3); ctx.lineWidth = 1;
           ctx.beginPath(); ctx.moveTo(xEt + hondoRotulo() - 18, ey); ctx.lineTo(e.x - 4, e.y); ctx.stroke();
-          ctx.fillStyle = e.p.color; ctx.fillRect(xEt, ey - 8 * u, 3 * u, 16 * u);
-          const t = ancho <= 900 && e.p.etiqueta.length > 24 ? e.p.etiqueta.slice(0, 23) + '…' : e.p.etiqueta;
-          texto(t, xEt + 8 * u, ey, { alinea: 'left', tam: (e.p.tipo === 'base' ? 12.5 : 11.5) * u, peso: e.p.tipo === 'base' ? 800 : 700, color: e.p.tipo === 'base' ? '#10233f' : oscuro(e.p.color, 0.35), halo: 'rgba(255,255,255,.9)' });
-          const w = ctx.measureText(t).width;
-          zonas.push({ tipo: 'planta', id: e.p.id, poly: [[xEt, ey - 10 * u], [xEt + 12 * u + w, ey - 10 * u], [xEt + 12 * u + w, ey + 10 * u], [xEt, ey + 10 * u]] });
+          ctx.fillStyle = e.p.color; ctx.fillRect(xEt, ey - (dos ? 12 : 8) * u, 3 * u, (dos ? 24 : 16) * u);
+          const estilo = { alinea: 'left', tam: (e.p.tipo === 'base' ? 12.5 : 11.5) * u * (estrecho ? 0.86 : 1), peso: e.p.tipo === 'base' ? 800 : 700, color: e.p.tipo === 'base' ? '#10233f' : oscuro(e.p.color, 0.35), halo: 'rgba(255,255,255,.9)' };
+          let lineas = [e.p.etiqueta];
+          if (dos) {
+            const palabras = e.p.etiqueta.split(' '); let corte = 1, mejor = Infinity;
+            for (let n = 1; n < palabras.length; n++) { const d = Math.abs(palabras.slice(0, n).join(' ').length - palabras.slice(n).join(' ').length); if (d < mejor) { mejor = d; corte = n; } }
+            lineas = [palabras.slice(0, corte).join(' '), palabras.slice(corte).join(' ')];
+            estilo.tam = 10.5 * u * (estrecho ? 0.88 : 1);
+          }
+          let w = 0;
+          lineas.forEach((l, n) => {
+            texto(l, xEt + 8 * u, dos ? ey + (n ? 6 : -6) * u : ey, estilo);
+            w = Math.max(w, ctx.measureText(l).width);
+          });
+          const alt = dos ? 17 : 10;
+          zonas.push({ tipo: 'planta', id: e.p.id, poly: [[xEt, ey - alt * u], [xEt + 12 * u + w, ey - alt * u], [xEt + 12 * u + w, ey + alt * u], [xEt, ey + alt * u]] });
           ctx.globalAlpha = 1;
         }
       }
@@ -282,7 +297,7 @@
           const h = Math.min(0.32, 1.7 / b.segs.length);
           let y0 = y;
           b.segs.forEach((s, i) => {
-            const col = estado.soloTipo && s[0] !== estado.soloTipo ? '#d3d9e2' : colores[s];   // con soloTipo, las demás piezas en gris
+            const col = estado.soloTipo && s.replace(/p$/, '') !== estado.soloTipo ? '#d3d9e2' : colores[s];   // con soloTipo, las demás piezas en gris
             const ultimo = i === b.segs.length - 1;
             const r = caja(q.x0, q.z0, q.x1, q.z1, y0, y0 + h, col, {
               tapa: ultimo ? (hov ? claro(col, 0.25) : col) : col,
@@ -328,7 +343,7 @@
           mny = Math.min(mny, syy - alto / 2); mxy = Math.max(mxy, syy - alto / 2);
         }
       }
-      const margenIzq = estado.vista === 'edificio' && ancho > 560 ? hondoRotulo() + 7 : 16;
+      const margenIzq = estado.vista === 'edificio' && ancho >= 300 ? hondoRotulo() + 7 : 16;
       const disponibleX = ancho - margenIzq - 24, disponibleY = alto - 56;
       const k = Math.min(disponibleX / (mxx - mnx), disponibleY / (mxy - mny));
       obj.k = k;

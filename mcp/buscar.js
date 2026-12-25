@@ -147,6 +147,14 @@
     piezas.forEach(function (p) { porId[p.id] = p; });
     caps.forEach(function (c) { capPorId[c.id] = c; });
 
+    // Solo los nombres explícitos del acceso. «Inicio de sesión» y «start server» siguen siendo búsquedas.
+    var acceso = norm(consulta).trim().replace(/\s+/g, ' ');
+    if (porId['P-150'] && /^(?:arranque|inicio|peticion (?:de )?(?:inicio|arranque|inicial)|empezar|start|starter|starter prompt|initial prompt|start prompt|getting started|get started)$/.test(acceso)) {
+      var inicio = porId['P-150'];
+      var coincide = (!tipo || tipo === inicio.tipo) && (!dimension || enDimension((inicio.capacidades || []).concat(inicio.capacidadesPropuestas || [])));
+      return { capacidades: [], piezas: coincide ? [{ id: inicio.id, puntos: 10 }] : [] };
+    }
+
     var crudas = norm(consulta).split(/[^a-z0-9]+/).filter(function (w) { return w.length > 1 && VACIAS.indexOf(w) < 0; });
     var q = [];
     for (var ci = 0; ci < crudas.length; ci++) {
@@ -204,9 +212,9 @@
           { peso: 8, conj: conjunto(p.id + ' ' + (p.alias || []).join(' ')) },
           { peso: 5, conj: conjunto(texto(p.descripcion)) },
           { peso: 3, conj: conjunto((p.grupo || '') + ' ' + nombresCaps) },
-          // Las dos peticiones iniciales hablan de casi todo: se encuentran por su título y su descripción, no por su texto,
+          // Las peticiones iniciales, breves y completas, hablan de casi todo: se encuentran por su título y su descripción, no por su texto,
           // para que no se pongan por delante de la pieza de cada tema.
-          { peso: 1, frecuencia: true, conj: conjunto(p.papel === 'inicial' || p.papel === 'inicial-existente' ? '' : p.contenido || '') }
+          { peso: 1, frecuencia: true, conj: conjunto(/^inicial/.test(p.papel || '') ? '' : p.contenido || '') }
         ];
         // Un ADR se encuentra también por lo que es: «ADR», «decisión», «norma», y de quién es («empresa» o «proyecto»).
         if (p.tipo === 'adr') campos.push({ peso: 3, conj: conjunto(textoAdr(p)) });

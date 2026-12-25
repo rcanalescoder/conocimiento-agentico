@@ -1,5 +1,5 @@
 {
   "id": "EQ-S-incorporar-cambio",
   "titulo": "Incorporating a change with verifiable preparation and evidence",
-  "descripcion": "Bring the deltas of a ratified change into specs/ and archive its folder. Use when preparing the integration of a ratified change. It is incorporated once the final version has been checked and approved. It brings the requirement template in case the project does not have it."
+  "descripcion": "Update specs/ and cases/ from the ratified deltas and archive the change after closing it. Use when preparing the integration of a ratified change. It is incorporated once the final version has been checked and approved. It brings the requirement template in case the project does not have it."
 }

@@ -29,8 +29,7 @@
     },
     {
       "titulo": "Compara con y sin ayuda",
-      "texto": "Si quieres medir con rigor, resuelve la misma tarea con el contexto cargado y sin él, con las mismas pruebas, y anota los resultados de cada caso.",
-      "pieza": "P-127",
+      "texto": "Si quieres medir con rigor, resuelve la misma tarea con el contexto cargado y sin él, con las mismas pruebas, y anota los resultados de cada caso. La petición «Probar que el contexto ayuda» (P-127 1.1) está en propuesta, pendiente de revisión, y se puede usar mientras tanto: además del saldo, lista lo que arregla y lo que rompe, y no da la cifra principal si más del 5 % de los casos se quedó sin resultado.",
       "aparte": "La petición compara tokens y pruebas superadas; añade tú el tiempo y las aclaraciones si te interesan."
     }
   ],

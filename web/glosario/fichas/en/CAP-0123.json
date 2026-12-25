@@ -31,7 +31,7 @@
       "titulo": "Ask for the two scripts in every project that starts something",
       "texto": "Say that they should be called start and stop, that they should not fail if it was already running or already stopped, that they should leave no hung processes and that, on starting, they should say where the application is.",
       "pieza": "P-018",
-      "aparte": "The project context prompt includes much more than the scripts: it describes the product, the technology and the rules. The [start-up prompt](#arranque) asks for them as part of a larger set."
+      "aparte": "The project context prompt also describes the product, technology and rules. P-142 explains how to check the `start` and `stop` commands. To build or improve an application, use the [starter prompt (P-150)](#arranque)."
     },
     {
       "titulo": "Try them yourself twice in a row",
@@ -49,5 +49,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 2, page 39 (Spanish edition).",
-  "huella": "32cd027b31c174c7"
+  "huella": "cb7c2c9e3ba449cb"
 }

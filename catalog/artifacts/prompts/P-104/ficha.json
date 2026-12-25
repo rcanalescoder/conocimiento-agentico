@@ -8,12 +8,12 @@
   },
   "descripcion": null,
   "grupo": "Peticiones al agente a partir de lo visto en Spec Kit",
-  "version": "2.0",
-  "huella": "sha256:e2c969aa54db4068de464bd8a2d3fef21e755fa1620890598c0c09aea46a4133",
+  "version": "2.1",
+  "huella": "sha256:fc3550858b679d8569d7055df3e1cfe72b9426c2e008d7ea97f60ac92b403ee7",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:c9fd8fc90ad23d859311d212ea2368fbf782086b0d48a43a3b51505b2b967d68"
+    "version": "2.0",
+    "huella": "sha256:e2c969aa54db4068de464bd8a2d3fef21e755fa1620890598c0c09aea46a4133"
   },
   "capacidades": [],
   "capacidadesPropuestas": [

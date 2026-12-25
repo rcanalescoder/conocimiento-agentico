@@ -6,8 +6,8 @@
       "tipo": "texto",
       "titulo": "Un relevo para cada cambio",
       "parrafos": [
-        "El relevo es un fichero donde el agente anota el estado del trabajo: quién lo lleva, la tarea activa, el último commit con las pruebas en verde, qué se decidió y qué queda pendiente. Si hay dos cambios en marcha en copias distintas del repositorio, ambas modifican la misma ruta, docs/relevo.md, y al integrarlas chocarían. Una dirá que la tarea activa es corregir la puntuación y la otra, que toca revisar el valor del ladrillo. Las dos afirmaciones son ciertas, y por eso el relevo de cada cambio se guarda en su propio expediente, en changes/<cambio>/relevo.md, con quién lo lleva, en qué versión trabaja, qué decisión espera y cuál es el siguiente paso.",
-        "En esa variante, docs/relevo.md conserva solo las instrucciones comunes para encontrar los expedientes, y al abrir una sesión se indica el cambio que se va a llevar. Hay que adaptar los hooks para que lean y escriban en el expediente elegido."
+        "El relevo es un fichero donde el agente anota el estado del trabajo: quién lo lleva, la tarea activa, el último commit con las pruebas en verde, qué se decidió y qué queda pendiente. Si hay dos cambios en marcha en copias distintas del repositorio, ambas modifican la misma ruta, docs/handover.md, y al integrarlas chocarían. Una dirá que la tarea activa es corregir la puntuación y la otra, que toca revisar el valor del ladrillo. Las dos afirmaciones son ciertas, y por eso el relevo de cada cambio se guarda en su propio expediente, en changes/<cambio>/relevo.md, con quién lo lleva, en qué versión trabaja, qué decisión espera y cuál es el siguiente paso.",
+        "En esa variante, docs/handover.md conserva solo las instrucciones comunes para encontrar los expedientes, y al abrir una sesión se indica el cambio que se va a llevar. Hay que adaptar los hooks para que lean y escriban en el expediente elegido."
       ]
     },
     {

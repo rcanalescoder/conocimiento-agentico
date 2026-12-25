@@ -1,0 +1,678 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'">
+<title data-t="enobras.titulo">Modelo 3.0 en obras | Activos agénticos</title>
+<link rel="canonical" href="https://hardment.com/conocimiento-agentico/modelo-3-en-obras.html">
+<link rel="icon" href="recursos/favicon-hardment.svg">
+<link rel="stylesheet" href="recursos/fonts/fonts.css">
+<link rel="stylesheet" href="sistema.css">
+</head>
+<body>
+<a class="salto" href="#contenido" data-t="common.skip">Saltar al contenido</a>
+<!-- hardment:cabecera -->
+<main id="contenido" data-pagina="enobras" tabindex="-1">
+
+<section class="hero">
+<div class="envoltorio">
+<p class="kicker" data-t="enobras.1">Modelo 3.0 · en obras</p>
+<h1 data-t="enobras.2">El modelo de datos 3.0, en obras</h1>
+<p class="entradilla" data-t="enobras.3">El modelo de datos dice qué ficheros tiene un proyecto, qué campos lleva cada uno y cómo se relacionan. Desde el 23 de diciembre de 2026 la web reparte el <strong>3.0</strong>, que sustituye al 2.10.1 aunque todavía está en obras. Esta página cuenta cómo va, qué cambia y qué falta. Se actualiza al terminar cada vuelta de trabajo.</p>
+<p class="experimental" data-t="enobras.4"><strong>Está en obras.</strong> Puede cambiar en cualquier vuelta y todavía no ha pasado la revisión independiente. Si arrancas un proyecto con él, vuelve a esta página antes de actualizarlo.</p>
+</div>
+</section>
+
+<section class="seccion" id="que-cambia" aria-labelledby="que-cambia-t">
+<div class="envoltorio">
+<h2 id="que-cambia-t" data-t="enobras.5">Qué cambia</h2>
+<p data-t="enobras.6">En el 2.10.1 convivían nombres en castellano y en inglés. Las carpetas de los cambios ya se llaman <code>changes/</code>, pero las pruebas protegidas se guardaban en <code>tests/dientes/</code>, y dentro de su inventario las claves eran <code>requisito</code>, <code>caso</code> y <code>prueba</code>. Quien leía un proyecto tenía que saber qué palabra estaba en qué idioma, y un proyecto escrito en castellano no se leía igual que uno escrito en inglés.</p>
+<p data-t="enobras.7">En el 3.0 todos los identificadores (carpetas, ficheros, claves y valores fijos) van en inglés y con guiones: <code>tests/protected/</code>, <code>requirement</code>, <code>case</code>, <code>test</code>. Son los mismos en cualquier proyecto, esté escrito en el idioma que esté. Lo que lee una persona, el texto de las fichas y los rótulos de las pantallas, sigue en su idioma: el visor y las páginas traducen cada identificador con un diccionario, y quien quiera ver el nombre exacto tiene la vista técnica.</p>
+<p data-t="enobras.8">El modelo tiene 32 tipos de elemento. De ellos, 29 tienen fichero, carpeta o respuesta propios y suman 287 campos; los otros 3 van dentro de esos: el caso, el término y el fichero de código. Un programa lo genera a partir del 2.10.1 y de una tabla de renombrado. Ningún nombre se escribe a mano en lo generado, y el comprobador de los proyectos lee sus reglas del propio modelo.</p>
+</div>
+</section>
+
+<section class="seccion" id="estado" aria-labelledby="estado-t">
+<div class="envoltorio">
+<h2 id="estado-t" data-t="enobras.9">Cómo va la revisión</h2>
+<p data-t="enobras.10">Al final de cada vuelta, un revisor independiente (Codex, de OpenAI) examina una muestra de 50 campos: cada uno tiene que estar declarado en el modelo, el comprobador tiene que aplicarlo y una prueba aislada tiene que demostrar que distingue lo válido de lo que no lo es. El 3.0 dejará de estar en obras cuando el revisor lo dé por conforme. La última revisión, la 27, da <strong>36 de 50</strong>.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.11">Revisión</th><th scope="col" data-t="enobras.12">Fecha</th><th scope="col" data-t="enobras.13">Campos conformes</th><th scope="col" data-t="enobras.14">Porcentaje</th><th scope="col" data-t="enobras.15">Veredicto</th></tr></thead>
+<tbody>
+<tr><td>21</td><td>2026-12-22</td><td><strong>24/50</strong></td><td>48 %</td><td><span class="etiqueta etiqueta--camino" data-t="enobras.noConforme">no conforme</span></td></tr>
+<tr><td>22</td><td>2026-12-22</td><td><strong>25/50</strong></td><td>50 %</td><td><span class="etiqueta etiqueta--camino" data-t="enobras.noConforme">no conforme</span></td></tr>
+<tr><td>23</td><td>2026-12-22</td><td><strong>27/50</strong></td><td>54 %</td><td><span class="etiqueta etiqueta--camino" data-t="enobras.noConforme">no conforme</span></td></tr>
+<tr><td>24</td><td>2026-12-22</td><td><strong>27/50</strong></td><td>54 %</td><td><span class="etiqueta etiqueta--camino" data-t="enobras.noConforme">no conforme</span></td></tr>
+<tr><td>25</td><td>2026-12-23</td><td><strong>28/50</strong></td><td>56 %</td><td><span class="etiqueta etiqueta--camino" data-t="enobras.noConforme">no conforme</span></td></tr>
+<tr><td>26</td><td>2026-12-23</td><td><strong>31/50</strong></td><td>62 %</td><td><span class="etiqueta etiqueta--camino" data-t="enobras.noConforme">no conforme</span></td></tr>
+<tr><td>27</td><td>2026-12-23</td><td><strong>36/50</strong></td><td>72 %</td><td><span class="etiqueta etiqueta--camino" data-t="enobras.noConforme">no conforme</span></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="seccion" id="vueltas" aria-labelledby="vueltas-t">
+<div class="envoltorio">
+<h2 id="vueltas-t" data-t="enobras.16">La última vuelta</h2>
+
+<h3 data-t="enobras.vuelta27.titulo">Vuelta 27 · 2026-12-23</h3>
+<p data-t="enobras.vuelta27.estado">Revisada por Codex: 36 de 50 campos conformes, cinco más que en la vuelta anterior. Sigue en obras.</p>
+<ul>
+<li><span data-t="enobras.vuelta27.que0">El modelo generado y el comprobador dicen lo mismo sobre el nombre de cada término en el código.</span></li>
+<li><span data-t="enobras.vuelta27.que1">Al leer un fichero ya no se pierde nada: las claves repetidas se detectan y una exención mal escrita no dispensa de nada.</span></li>
+<li><span data-t="enobras.vuelta27.que2">La prueba que compara el 3.0 con el 2.10 exige el diagnóstico exacto y que cada cambio tenga efecto.</span></li>
+<li><span data-t="enobras.vuelta27.que3">Cada secuencia de identificadores tiene una sola interpretación.</span></li>
+<li><span data-t="enobras.vuelta27.que4">La historia de cada ratificación se lee de Git, y ratificar no firma nada si el comprobador falla.</span></li>
+</ul>
+</div>
+</section>
+
+<section class="seccion" id="entidades" aria-labelledby="entidades-t">
+<div class="envoltorio">
+<h2 id="entidades-t" data-t="enobras.17">Los 29 tipos de ficha</h2>
+<p data-t="enobras.18">Cada tipo de ficha lleva su rótulo, su identificador, el fichero donde vive y, si cambia, el nombre que tenía en el 2.10.1. Al abrir uno se ven sus campos: el rótulo que lee la persona, el identificador que se escribe en el fichero y su nombre anterior.</p>
+<p class="texto" data-t="enobras.mapa">Si revisas la aplicación con el Mapa de valor, el agente registra las pruebas y tus decisiones en <code>docs/value-map.json</code>. H-10 actualiza la página <code>docs/value-map.html</code> a partir de ese registro. Estos ficheros acompañan a la revisión y quedan fuera del inventario de tipos de ficha del modelo. Mira <a href="mapa-de-activos.html?lang=es#en-un-proyecto">el antes y el ahora de un proyecto</a>.</p>
+<details class="respuesta-entera" id="ent-purpose">
+<summary><span data-t="enobras.ent.purpose">Propósito</span> · <code>purpose</code> · <code>intentions/purpose.md</code><span data-t="enobras.ent.purpose.antes"> · antes <code>proposito</code></span></summary>
+<p data-t="enobras.ent.purpose.def">Documento único del proyecto que dice qué se quiere construir, para quién y con qué límites. Las intenciones parten de él.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.col.rotulo">Rótulo</th><th scope="col" data-t="enobras.col.id">Identificador 3.0</th><th scope="col" data-t="enobras.col.grupo">Dónde va</th><th scope="col" data-t="enobras.col.antes">Nombre en 2.10.1</th></tr></thead>
+<tbody>
+<tr><td data-t="enobras.campo.purpose.header.schema-version">Versión del esquema</td><td><code>schema-version</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>schema_version</code></td></tr>
+<tr><td data-t="enobras.campo.purpose.header.artifact-type">Tipo de documento</td><td><code>artifact-type</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>artifact_type</code></td></tr>
+<tr><td data-t="enobras.campo.purpose.header.status">Estado</td><td><code>status</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>status</code></td></tr>
+<tr><td data-t="enobras.campo.purpose.header.owner">Responsable</td><td><code>owner</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>owner</code></td></tr>
+<tr><td data-t="enobras.campo.purpose.header.ratified-by">Ratificado por</td><td><code>ratified-by</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_by</code></td></tr>
+<tr><td data-t="enobras.campo.purpose.header.ratified-at">Ratificado el</td><td><code>ratified-at</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_at</code></td></tr>
+<tr><td data-t="enobras.campo.purpose.header.ratified-commit">Commit de ratificación</td><td><code>ratified-commit</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_commit</code></td></tr>
+<tr><td data-t="enobras.campo.purpose.header.ratified-content">Huella del contenido ratificado</td><td><code>ratified-content</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><span data-t="enobras.nuevo">nuevo</span></td></tr>
+<tr><td data-t="enobras.campo.purpose.sections.what">Qué queremos</td><td><code>what</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>que</code></td></tr>
+<tr><td data-t="enobras.campo.purpose.sections.who">Para quién</td><td><code>who</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>quien</code></td></tr>
+<tr><td data-t="enobras.campo.purpose.sections.limits">Límites</td><td><code>limits</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>limites</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="respuesta-entera" id="ent-intention">
+<summary><span data-t="enobras.ent.intention">Intención</span> · <code>intention</code> · <code>intentions/{id}.md</code><span data-t="enobras.ent.intention.antes"> · antes <code>intencion</code></span></summary>
+<p data-t="enobras.ent.intention.def">Lo que la persona pide, con sus palabras, antes de convertirse en requisito. Una intención puede originar varios requisitos.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.col.rotulo">Rótulo</th><th scope="col" data-t="enobras.col.id">Identificador 3.0</th><th scope="col" data-t="enobras.col.grupo">Dónde va</th><th scope="col" data-t="enobras.col.antes">Nombre en 2.10.1</th></tr></thead>
+<tbody>
+<tr><td data-t="enobras.campo.intention.header.schema-version">Versión del esquema</td><td><code>schema-version</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>schema_version</code></td></tr>
+<tr><td data-t="enobras.campo.intention.header.artifact-type">Tipo de documento</td><td><code>artifact-type</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>artifact_type</code></td></tr>
+<tr><td data-t="enobras.campo.intention.header.id">Identificador</td><td><code>id</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>id</code></td></tr>
+<tr><td data-t="enobras.campo.intention.header.status">Estado</td><td><code>status</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>status</code></td></tr>
+<tr><td data-t="enobras.campo.intention.header.requested-by">Pedida por</td><td><code>requested-by</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>requested_by</code></td></tr>
+<tr><td data-t="enobras.campo.intention.header.received-at">Recibida el</td><td><code>received-at</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>received_at</code></td></tr>
+<tr><td data-t="enobras.campo.intention.header.ratified-by">Ratificado por</td><td><code>ratified-by</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_by</code></td></tr>
+<tr><td data-t="enobras.campo.intention.header.ratified-at">Ratificado el</td><td><code>ratified-at</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_at</code></td></tr>
+<tr><td data-t="enobras.campo.intention.header.ratified-commit">Commit de ratificación</td><td><code>ratified-commit</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_commit</code></td></tr>
+<tr><td data-t="enobras.campo.intention.header.ratified-content">Huella del contenido ratificado</td><td><code>ratified-content</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><span data-t="enobras.nuevo">nuevo</span></td></tr>
+<tr><td data-t="enobras.campo.intention.header.ticket">Ticket</td><td><code>ticket</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ticket</code></td></tr>
+<tr><td data-t="enobras.campo.intention.sections.request">Petición</td><td><code>request</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>peticion</code></td></tr>
+<tr><td data-t="enobras.campo.intention.sections.clarifications">Aclaraciones</td><td><code>clarifications</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>aclaraciones</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="respuesta-entera" id="ent-capability">
+<summary><span data-t="enobras.ent.capability">Capacidad</span> · <code>capability</code> · <code>specs/{name}/</code><span data-t="enobras.ent.capability.antes"> · antes <code>capacidad</code></span></summary>
+<p data-t="enobras.ent.capability.def">Tema del proyecto. La carpeta <code>specs/{name}/</code> agrupa sus requisitos y aparece con el primero de ellos.</p>
+<p data-t="enobras.sinCampos">No tiene campos propios: es una carpeta que agrupa otras fichas.</p>
+</details>
+<details class="respuesta-entera" id="ent-requirement">
+<summary><span data-t="enobras.ent.requirement">Requisito</span> · <code>requirement</code> · <code>specs/{capability}/{id}.md</code><span data-t="enobras.ent.requirement.antes"> · antes <code>requisito</code></span></summary>
+<p data-t="enobras.ent.requirement.def">Comportamiento observable que el sistema debe tener, con identificador FR-NNN, NFR-NNN o SEC-NNN según sea funcional, de calidad o de seguridad.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.col.rotulo">Rótulo</th><th scope="col" data-t="enobras.col.id">Identificador 3.0</th><th scope="col" data-t="enobras.col.grupo">Dónde va</th><th scope="col" data-t="enobras.col.antes">Nombre en 2.10.1</th></tr></thead>
+<tbody>
+<tr><td data-t="enobras.campo.requirement.header.schema-version">Versión del esquema</td><td><code>schema-version</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>schema_version</code></td></tr>
+<tr><td data-t="enobras.campo.requirement.header.artifact-type">Tipo de documento</td><td><code>artifact-type</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>artifact_type</code></td></tr>
+<tr><td data-t="enobras.campo.requirement.header.id">Identificador</td><td><code>id</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>id</code></td></tr>
+<tr><td data-t="enobras.campo.requirement.header.status">Estado</td><td><code>status</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>status</code></td></tr>
+<tr><td data-t="enobras.campo.requirement.header.version">Versión</td><td><code>version</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>version</code></td></tr>
+<tr><td data-t="enobras.campo.requirement.header.owner">Responsable</td><td><code>owner</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>owner</code></td></tr>
+<tr><td data-t="enobras.campo.requirement.header.capability">Capacidad</td><td><code>capability</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>capability</code></td></tr>
+<tr><td data-t="enobras.campo.requirement.header.uses-terms">Usa los términos</td><td><code>uses-terms</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>uses_terms</code></td></tr>
+<tr><td data-t="enobras.campo.requirement.header.watched-values">Valores vigilados</td><td><code>watched-values</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>watched_values</code></td></tr>
+<tr><td data-t="enobras.campo.requirement.header.relations">Relaciones</td><td><code>relations</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>relations</code></td></tr>
+<tr><td data-t="enobras.campo.requirement.header.test-exemption">Exención de prueba</td><td><code>test-exemption</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>test_exemption</code></td></tr>
+<tr><td data-t="enobras.campo.requirement.header.ratified-by">Ratificado por</td><td><code>ratified-by</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_by</code></td></tr>
+<tr><td data-t="enobras.campo.requirement.header.ratified-at">Ratificado el</td><td><code>ratified-at</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_at</code></td></tr>
+<tr><td data-t="enobras.campo.requirement.header.ratified-commit">Commit de ratificación</td><td><code>ratified-commit</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_commit</code></td></tr>
+<tr><td data-t="enobras.campo.requirement.header.ratified-content">Huella del contenido ratificado</td><td><code>ratified-content</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><span data-t="enobras.nuevo">nuevo</span></td></tr>
+<tr><td data-t="enobras.campo.requirement.header.deprecated-by">Retirado por</td><td><code>deprecated-by</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>deprecated_by</code></td></tr>
+<tr><td data-t="enobras.campo.requirement.header.deprecated-at">Retirado el</td><td><code>deprecated-at</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>deprecated_at</code></td></tr>
+<tr><td data-t="enobras.campo.requirement.header.replaced-by">Sustituido por</td><td><code>replaced-by</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>replaced_by</code></td></tr>
+<tr><td data-t="enobras.campo.requirement.header.deprecation-reason">Motivo de la retirada</td><td><code>deprecation-reason</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>deprecation_reason</code></td></tr>
+<tr><td data-t="enobras.campo.requirement.sections.questions">Preguntas</td><td><code>questions</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>preguntas</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="respuesta-entera" id="ent-case-set">
+<summary><span data-t="enobras.ent.case-set">Conjunto de casos</span> · <code>case-set</code> · <code>cases/{requirement}.md</code><span data-t="enobras.ent.case-set.antes"> · antes <code>casos</code></span></summary>
+<p data-t="enobras.ent.case-set.def">Fichero que reúne los casos de una versión concreta de un requisito.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.col.rotulo">Rótulo</th><th scope="col" data-t="enobras.col.id">Identificador 3.0</th><th scope="col" data-t="enobras.col.grupo">Dónde va</th><th scope="col" data-t="enobras.col.antes">Nombre en 2.10.1</th></tr></thead>
+<tbody>
+<tr><td data-t="enobras.campo.case-set.header.schema-version">Versión del esquema</td><td><code>schema-version</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>schema_version</code></td></tr>
+<tr><td data-t="enobras.campo.case-set.header.artifact-type">Tipo de documento</td><td><code>artifact-type</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>artifact_type</code></td></tr>
+<tr><td data-t="enobras.campo.case-set.header.requirement">Requisito</td><td><code>requirement</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>requirement</code></td></tr>
+<tr><td data-t="enobras.campo.case-set.header.requirement-version">Versión del requisito</td><td><code>requirement-version</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>requirement_version</code></td></tr>
+<tr><td data-t="enobras.campo.case-set.header.status">Estado</td><td><code>status</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>status</code></td></tr>
+<tr><td data-t="enobras.campo.case-set.header.ratified-by">Ratificado por</td><td><code>ratified-by</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_by</code></td></tr>
+<tr><td data-t="enobras.campo.case-set.header.ratified-at">Ratificado el</td><td><code>ratified-at</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_at</code></td></tr>
+<tr><td data-t="enobras.campo.case-set.header.ratified-commit">Commit de ratificación</td><td><code>ratified-commit</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_commit</code></td></tr>
+<tr><td data-t="enobras.campo.case-set.header.ratified-content">Huella del contenido ratificado</td><td><code>ratified-content</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><span data-t="enobras.nuevo">nuevo</span></td></tr>
+<tr><td data-t="enobras.campo.case-set.columns.id">Identificador</td><td><code>id</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>id</code></td></tr>
+<tr><td data-t="enobras.campo.case-set.columns.kind">Tipo</td><td><code>kind</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>kind</code></td></tr>
+<tr><td data-t="enobras.campo.case-set.columns.input">Entrada</td><td><code>input</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>input</code></td></tr>
+<tr><td data-t="enobras.campo.case-set.columns.expected">Resultado esperado</td><td><code>expected</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>expected</code></td></tr>
+<tr><td data-t="enobras.campo.case-set.columns.settles">Decisión que fija</td><td><code>settles</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>settles</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="respuesta-entera" id="ent-decision">
+<summary><span data-t="enobras.ent.decision">Decisión</span> · <code>decision</code> · <code>adr/{id}.md</code></summary>
+<p data-t="enobras.ent.decision.def">Recoge la alternativa elegida, su motivo y sus consecuencias, con las opciones descartadas (ADR).</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.col.rotulo">Rótulo</th><th scope="col" data-t="enobras.col.id">Identificador 3.0</th><th scope="col" data-t="enobras.col.grupo">Dónde va</th><th scope="col" data-t="enobras.col.antes">Nombre en 2.10.1</th></tr></thead>
+<tbody>
+<tr><td data-t="enobras.campo.decision.header.schema-version">Versión del esquema</td><td><code>schema-version</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>schema_version</code></td></tr>
+<tr><td data-t="enobras.campo.decision.header.artifact-type">Tipo de documento</td><td><code>artifact-type</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>artifact_type</code></td></tr>
+<tr><td data-t="enobras.campo.decision.header.id">Identificador</td><td><code>id</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>id</code></td></tr>
+<tr><td data-t="enobras.campo.decision.header.status">Estado</td><td><code>status</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>status</code></td></tr>
+<tr><td data-t="enobras.campo.decision.header.owner">Responsable</td><td><code>owner</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>owner</code></td></tr>
+<tr><td data-t="enobras.campo.decision.header.ratified-by">Ratificado por</td><td><code>ratified-by</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_by</code></td></tr>
+<tr><td data-t="enobras.campo.decision.header.ratified-at">Ratificado el</td><td><code>ratified-at</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_at</code></td></tr>
+<tr><td data-t="enobras.campo.decision.header.ratified-commit">Commit de ratificación</td><td><code>ratified-commit</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_commit</code></td></tr>
+<tr><td data-t="enobras.campo.decision.header.ratified-content">Huella del contenido ratificado</td><td><code>ratified-content</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><span data-t="enobras.nuevo">nuevo</span></td></tr>
+<tr><td data-t="enobras.campo.decision.header.deprecated-by">Retirado por</td><td><code>deprecated-by</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>deprecated_by</code></td></tr>
+<tr><td data-t="enobras.campo.decision.header.deprecated-at">Retirado el</td><td><code>deprecated-at</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>deprecated_at</code></td></tr>
+<tr><td data-t="enobras.campo.decision.header.replaced-by">Sustituido por</td><td><code>replaced-by</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>replaced_by</code></td></tr>
+<tr><td data-t="enobras.campo.decision.header.deprecation-reason">Motivo de la retirada</td><td><code>deprecation-reason</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>deprecation_reason</code></td></tr>
+<tr><td data-t="enobras.campo.decision.header.scope">Ámbito</td><td><code>scope</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>scope</code></td></tr>
+<tr><td data-t="enobras.campo.decision.header.scope-id">Identificador del ámbito</td><td><code>scope-id</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>scope_id</code></td></tr>
+<tr><td data-t="enobras.campo.decision.header.applies-when">Se aplica cuando</td><td><code>applies-when</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>applies_when</code></td></tr>
+<tr><td data-t="enobras.campo.decision.header.authority">Autoridad</td><td><code>authority</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>authority</code></td></tr>
+<tr><td data-t="enobras.campo.decision.header.obligation">Obligación</td><td><code>obligation</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>obligation</code></td></tr>
+<tr><td data-t="enobras.campo.decision.header.refines">Decisiones que concreta</td><td><code>refines</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>refines</code></td></tr>
+<tr><td data-t="enobras.campo.decision.header.depends-on">Depende de</td><td><code>depends-on</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>depends_on</code></td></tr>
+<tr><td data-t="enobras.campo.decision.header.deviates-from">Se aparta de</td><td><code>deviates-from</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>deviates_from</code></td></tr>
+<tr><td data-t="enobras.campo.decision.sections.context">Contexto</td><td><code>context</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>contexto</code></td></tr>
+<tr><td data-t="enobras.campo.decision.sections.options">Opciones</td><td><code>options</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>opciones</code></td></tr>
+<tr><td data-t="enobras.campo.decision.sections.decision">Decisión</td><td><code>decision</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>decision</code></td></tr>
+<tr><td data-t="enobras.campo.decision.sections.consequences">Consecuencias</td><td><code>consequences</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>consecuencias</code></td></tr>
+<tr><td data-t="enobras.campo.decision.sections.verification">Cómo se comprueba</td><td><code>verification</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>comprobacion</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="respuesta-entera" id="ent-glossary">
+<summary><span data-t="enobras.ent.glossary">Glosario</span> · <code>glossary</code> · <code>docs/glossary.md</code><span data-t="enobras.ent.glossary.antes"> · antes <code>glosario</code></span></summary>
+<p data-t="enobras.ent.glossary.def">Fichero con las palabras del negocio y sus definiciones.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.col.rotulo">Rótulo</th><th scope="col" data-t="enobras.col.id">Identificador 3.0</th><th scope="col" data-t="enobras.col.grupo">Dónde va</th><th scope="col" data-t="enobras.col.antes">Nombre en 2.10.1</th></tr></thead>
+<tbody>
+<tr><td data-t="enobras.campo.glossary.header.schema-version">Versión del esquema</td><td><code>schema-version</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>schema_version</code></td></tr>
+<tr><td data-t="enobras.campo.glossary.header.artifact-type">Tipo de documento</td><td><code>artifact-type</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>artifact_type</code></td></tr>
+<tr><td data-t="enobras.campo.glossary.header.owner">Responsable</td><td><code>owner</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>owner</code></td></tr>
+<tr><td data-t="enobras.campo.glossary.header.ratified-by">Ratificado por</td><td><code>ratified-by</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_by</code></td></tr>
+<tr><td data-t="enobras.campo.glossary.header.ratified-at">Ratificado el</td><td><code>ratified-at</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_at</code></td></tr>
+<tr><td data-t="enobras.campo.glossary.header.ratified-commit">Commit de ratificación</td><td><code>ratified-commit</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_commit</code></td></tr>
+<tr><td data-t="enobras.campo.glossary.header.ratified-content">Huella del contenido ratificado</td><td><code>ratified-content</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><span data-t="enobras.nuevo">nuevo</span></td></tr>
+<tr><td data-t="enobras.campo.glossary.columns.term">Término</td><td><code>term</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>termino</code></td></tr>
+<tr><td data-t="enobras.campo.glossary.columns.term-id">Identificador</td><td><code>term-id</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>id</code></td></tr>
+<tr><td data-t="enobras.campo.glossary.columns.meaning">Significado</td><td><code>meaning</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>significado</code></td></tr>
+<tr><td data-t="enobras.campo.glossary.columns.code-name">Nombre en el código</td><td><code>code-name</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>codigo</code></td></tr>
+<tr><td data-t="enobras.campo.glossary.columns.synonyms">Sinónimos</td><td><code>synonyms</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>sinonimos</code></td></tr>
+<tr><td data-t="enobras.campo.glossary.columns.avoid">No usar</td><td><code>avoid</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>noUsar</code></td></tr>
+<tr><td data-t="enobras.campo.glossary.columns.status">Estado</td><td><code>status</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>estado</code></td></tr>
+<tr><td data-t="enobras.campo.glossary.columns.owner">Responsable</td><td><code>owner</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>responsable</code></td></tr>
+<tr><td data-t="enobras.campo.glossary.columns.broader-term">Más amplio</td><td><code>broader-term</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>masAmplio</code></td></tr>
+<tr><td data-t="enobras.campo.glossary.columns.related">Relacionado con</td><td><code>related</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><span data-t="enobras.nuevo">nuevo</span></td></tr>
+<tr><td data-t="enobras.campo.glossary.columns.calculation">Cálculo</td><td><code>calculation</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>calculo</code></td></tr>
+<tr><td data-t="enobras.campo.glossary.columns.unit">Unidad</td><td><code>unit</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>unidad</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="respuesta-entera" id="ent-change">
+<summary><span data-t="enobras.ent.change">Cambio</span> · <code>change</code> · <code>changes/{name}/</code><span data-t="enobras.ent.change.antes"> · antes <code>cambio</code></span></summary>
+<p data-t="enobras.ent.change.def">Mientras se estudia un cambio, <code>changes/{name}/</code> puede contener solo <code>observed.md</code>, solicitudes <code>external-action-{action}.md</code> o ambos. En cuanto se inicia la propuesta, los deltas, el plan o las tareas, se exigen los cuatro documentos. Al archivar el cambio, la carpeta pasa a <code>changes/archive/{name}/</code> con su cierre y, cuando corresponda, el registro de ejecución.</p>
+<p data-t="enobras.sinCampos">No tiene campos propios: es una carpeta que agrupa otras fichas.</p>
+</details>
+<details class="respuesta-entera" id="ent-proposal">
+<summary><span data-t="enobras.ent.proposal">Propuesta de cambio</span> · <code>proposal</code> · <code>changes/{name}/proposal.md</code><span data-t="enobras.ent.proposal.antes"> · antes <code>propuesta</code></span></summary>
+<p data-t="enobras.ent.proposal.def">Ficha que presenta un cambio: su motivo, su alcance y las intenciones de las que nace. La ratifica la persona antes de implementar.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.col.rotulo">Rótulo</th><th scope="col" data-t="enobras.col.id">Identificador 3.0</th><th scope="col" data-t="enobras.col.grupo">Dónde va</th><th scope="col" data-t="enobras.col.antes">Nombre en 2.10.1</th></tr></thead>
+<tbody>
+<tr><td data-t="enobras.campo.proposal.header.schema-version">Versión del esquema</td><td><code>schema-version</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>schema_version</code></td></tr>
+<tr><td data-t="enobras.campo.proposal.header.artifact-type">Tipo de documento</td><td><code>artifact-type</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>artifact_type</code></td></tr>
+<tr><td data-t="enobras.campo.proposal.header.id">Identificador</td><td><code>id</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>id</code></td></tr>
+<tr><td data-t="enobras.campo.proposal.header.status">Estado</td><td><code>status</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>status</code></td></tr>
+<tr><td data-t="enobras.campo.proposal.header.intention">Intenciones</td><td><code>intention</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>intention</code></td></tr>
+<tr><td data-t="enobras.campo.proposal.header.origin">Origen (revisiones)</td><td><code>origin</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>origin</code></td></tr>
+<tr><td data-t="enobras.campo.proposal.header.ratified-by">Ratificado por</td><td><code>ratified-by</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_by</code></td></tr>
+<tr><td data-t="enobras.campo.proposal.header.ratified-at">Ratificado el</td><td><code>ratified-at</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_at</code></td></tr>
+<tr><td data-t="enobras.campo.proposal.header.ratified-commit">Commit de ratificación</td><td><code>ratified-commit</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_commit</code></td></tr>
+<tr><td data-t="enobras.campo.proposal.header.ratified-content">Huella del contenido ratificado</td><td><code>ratified-content</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><span data-t="enobras.nuevo">nuevo</span></td></tr>
+<tr><td data-t="enobras.campo.proposal.sections.reason">Motivo</td><td><code>reason</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>motivo</code></td></tr>
+<tr><td data-t="enobras.campo.proposal.sections.scope">Alcance</td><td><code>scope</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>alcance</code></td></tr>
+<tr><td data-t="enobras.campo.proposal.sections.clarifications">Aclaraciones</td><td><code>clarifications</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>aclaraciones</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="respuesta-entera" id="ent-deltas">
+<summary><span data-t="enobras.ent.deltas">Deltas del cambio</span> · <code>deltas</code> · <code>changes/{name}/deltas.md</code></summary>
+<p data-t="enobras.ent.deltas.def">Documento con lo que el cambio añade, modifica, elimina o renombra en los requisitos, un apartado por requisito. Una vez ratificada la propuesta, queda fijo.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.col.rotulo">Rótulo</th><th scope="col" data-t="enobras.col.id">Identificador 3.0</th><th scope="col" data-t="enobras.col.grupo">Dónde va</th><th scope="col" data-t="enobras.col.antes">Nombre en 2.10.1</th></tr></thead>
+<tbody>
+<tr><td data-t="enobras.campo.deltas.sections.added">Añadidos</td><td><code>added</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>anadidos</code></td></tr>
+<tr><td data-t="enobras.campo.deltas.sections.modified">Modificados</td><td><code>modified</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>modificados</code></td></tr>
+<tr><td data-t="enobras.campo.deltas.sections.removed">Eliminados</td><td><code>removed</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>eliminados</code></td></tr>
+<tr><td data-t="enobras.campo.deltas.sections.renamed">Renombrados</td><td><code>renamed</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>renombrados</code></td></tr>
+<tr><td data-t="enobras.campo.deltas.columns.id">Identificador</td><td><code>id</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><span data-t="enobras.nuevo">nuevo</span></td></tr>
+<tr><td data-t="enobras.campo.deltas.columns.kind">Tipo</td><td><code>kind</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><span data-t="enobras.nuevo">nuevo</span></td></tr>
+<tr><td data-t="enobras.campo.deltas.columns.input">Entrada</td><td><code>input</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><span data-t="enobras.nuevo">nuevo</span></td></tr>
+<tr><td data-t="enobras.campo.deltas.columns.expected">Resultado esperado</td><td><code>expected</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><span data-t="enobras.nuevo">nuevo</span></td></tr>
+<tr><td data-t="enobras.campo.deltas.columns.settles">Decisión que fija</td><td><code>settles</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><span data-t="enobras.nuevo">nuevo</span></td></tr>
+</tbody></table></div>
+</details>
+<details class="respuesta-entera" id="ent-plan">
+<summary><span data-t="enobras.ent.plan">Plan del cambio</span> · <code>plan</code> · <code>changes/{name}/plan.md</code></summary>
+<p data-t="enobras.ent.plan.def">Documento libre con el plan de implementación del cambio. Solo se comprueba que existe y empieza con su título.</p>
+<p data-t="enobras.sinCampos">No tiene campos propios: es una carpeta que agrupa otras fichas.</p>
+</details>
+<details class="respuesta-entera" id="ent-tasks">
+<summary><span data-t="enobras.ent.tasks">Tareas del cambio</span> · <code>tasks</code> · <code>changes/{name}/tasks.md</code><span data-t="enobras.ent.tasks.antes"> · antes <code>tareas</code></span></summary>
+<p data-t="enobras.ent.tasks.def">Lista de tareas del cambio: una línea con casilla <code>[ ]</code> o <code>[x]</code>, un número y, entre paréntesis y de forma opcional, los requisitos que cumple.</p>
+<p data-t="enobras.sinCampos">No tiene campos propios: es una carpeta que agrupa otras fichas.</p>
+</details>
+<details class="respuesta-entera" id="ent-closing">
+<summary><span data-t="enobras.ent.closing">Cierre y evidencia</span> · <code>closing</code> · <code>changes/{name}/closing.md</code><span data-t="enobras.ent.closing.antes"> · antes <code>cierre</code></span></summary>
+<p data-t="enobras.ent.closing.def">Ficha con la que se cierra un cambio: cómo terminó, en qué commit y con qué orden se ejecutaron las pruebas, el resultado por caso y lo que ninguna prueba comprueba.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.col.rotulo">Rótulo</th><th scope="col" data-t="enobras.col.id">Identificador 3.0</th><th scope="col" data-t="enobras.col.grupo">Dónde va</th><th scope="col" data-t="enobras.col.antes">Nombre en 2.10.1</th></tr></thead>
+<tbody>
+<tr><td data-t="enobras.campo.closing.header.schema-version">Versión del esquema</td><td><code>schema-version</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>schema_version</code></td></tr>
+<tr><td data-t="enobras.campo.closing.header.artifact-type">Tipo de documento</td><td><code>artifact-type</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>artifact_type</code></td></tr>
+<tr><td data-t="enobras.campo.closing.header.id">Identificador</td><td><code>id</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>id</code></td></tr>
+<tr><td data-t="enobras.campo.closing.header.closed-at">Cerrado el</td><td><code>closed-at</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>closed_at</code></td></tr>
+<tr><td data-t="enobras.campo.closing.header.outcome">Cómo terminó</td><td><code>outcome</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>outcome</code></td></tr>
+<tr><td data-t="enobras.campo.closing.header.commit">Commit de las pruebas</td><td><code>commit</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>commit</code></td></tr>
+<tr><td data-t="enobras.campo.closing.header.test-command">Orden de las pruebas</td><td><code>test-command</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>test_command</code></td></tr>
+<tr><td data-t="enobras.campo.closing.header.test-result">Resultado de las pruebas</td><td><code>test-result</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>test_result</code></td></tr>
+<tr><td data-t="enobras.campo.closing.header.environment">Entorno de ejecución</td><td><code>environment</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>environment</code></td></tr>
+<tr><td data-t="enobras.campo.closing.sections.test-log">Registro de las pruebas</td><td><code>test-log</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>registro</code></td></tr>
+<tr><td data-t="enobras.campo.closing.sections.results">Resultados por caso</td><td><code>results</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>resultados</code></td></tr>
+<tr><td data-t="enobras.campo.closing.sections.unratified-decisions">Decisiones que tomé sin ratificar</td><td><code>unratified-decisions</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>sinRatificar</code></td></tr>
+<tr><td data-t="enobras.campo.closing.sections.review-notes">Para quien revisa</td><td><code>review-notes</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>revision</code></td></tr>
+<tr><td data-t="enobras.campo.closing.sections.untested">Lo que ninguna prueba comprueba</td><td><code>untested</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>sinPrueba</code></td></tr>
+<tr><td data-t="enobras.campo.closing.sections.lessons">Aprendizajes</td><td><code>lessons</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>aprendizajes</code></td></tr>
+<tr><td data-t="enobras.campo.closing.columns.case">Caso</td><td><code>case</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><span data-t="enobras.nuevo">nuevo</span></td></tr>
+<tr><td data-t="enobras.campo.closing.columns.test">Prueba</td><td><code>test</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><span data-t="enobras.nuevo">nuevo</span></td></tr>
+<tr><td data-t="enobras.campo.closing.columns.result">Resultado</td><td><code>result</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><span data-t="enobras.nuevo">nuevo</span></td></tr>
+</tbody></table></div>
+</details>
+<details class="respuesta-entera" id="ent-test">
+<summary><span data-t="enobras.ent.test">Prueba</span> · <code>test</code> · <code>tests/protected/{requirement}.mjs</code><span data-t="enobras.ent.test.antes"> · antes <code>prueba</code></span></summary>
+<p data-t="enobras.ent.test.def">El nombre de cada prueba activa empieza por el identificador completo de su caso, por ejemplo, <code>FR-001-C01</code>. El comprobador compara los valores que puede leer en la aserción con la entrada y el resultado del caso. Si algún valor se calcula, avisa de que falta comprobarlo. Las pruebas con <code>skip</code> o <code>todo</code> no cuentan. La ejecución dirá si la prueba pasa.</p>
+<p data-t="enobras.sinCampos">No tiene campos propios: es una carpeta que agrupa otras fichas.</p>
+</details>
+<details class="respuesta-entera" id="ent-protected-test-entry">
+<summary><span data-t="enobras.ent.protected-test-entry">Entrada del inventario de pruebas protegidas</span> · <code>protected-test-entry</code> · <code>tests/protected-tests.yaml</code><span data-t="enobras.ent.protected-test-entry.antes"> · antes <code>pruebaProtegida</code></span></summary>
+<p data-t="enobras.ent.protected-test-entry.def">Cada entrada de <code>tests/protected-tests.yaml</code> identifica un requisito, un caso, su versión, la prueba, el valor protegido y la persona responsable. Dos entradas pueden usar la misma prueba. Empieza el inventario con un comentario. Mientras no haya entradas, también se acepta el fichero vacío o <code>[]</code>.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.col.rotulo">Rótulo</th><th scope="col" data-t="enobras.col.id">Identificador 3.0</th><th scope="col" data-t="enobras.col.grupo">Dónde va</th><th scope="col" data-t="enobras.col.antes">Nombre en 2.10.1</th></tr></thead>
+<tbody>
+<tr><td data-t="enobras.campo.protected-test-entry.keys.requirement">Requisito</td><td><code>requirement</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>requisito</code></td></tr>
+<tr><td data-t="enobras.campo.protected-test-entry.keys.case">Caso</td><td><code>case</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>caso</code></td></tr>
+<tr><td data-t="enobras.campo.protected-test-entry.keys.version">Versión</td><td><code>version</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>version</code></td></tr>
+<tr><td data-t="enobras.campo.protected-test-entry.keys.test">Prueba</td><td><code>test</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>prueba</code></td></tr>
+<tr><td data-t="enobras.campo.protected-test-entry.keys.value">Valor</td><td><code>value</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>valor</code></td></tr>
+<tr><td data-t="enobras.campo.protected-test-entry.keys.owner">Responsable</td><td><code>owner</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>responsable</code></td></tr>
+<tr><td data-t="enobras.campo.protected-test-entry.keys.deliberate-failure">Incumplimiento provocado</td><td><code>deliberate-failure</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><span data-t="enobras.nuevo">nuevo</span></td></tr>
+</tbody></table></div>
+</details>
+<details class="respuesta-entera" id="ent-contract">
+<summary><span data-t="enobras.ent.contract">Contrato</span> · <code>contract</code> · <code>contracts/</code><span data-t="enobras.ent.contract.antes"> · antes <code>contrato</code></span></summary>
+<p data-t="enobras.ent.contract.def">Documentos JSON de <code>contracts/</code> con las reglas de cada contrato. Los contratos de las piezas se guardan en <code>contracts/pieces/</code>.</p>
+<p data-t="enobras.sinCampos">No tiene campos propios: es una carpeta que agrupa otras fichas.</p>
+</details>
+<details class="respuesta-entera" id="ent-handover">
+<summary><span data-t="enobras.ent.handover">Relevo</span> · <code>handover</code> · <code>docs/handover.md</code><span data-t="enobras.ent.handover.antes"> · antes <code>relevo</code></span></summary>
+<p data-t="enobras.ent.handover.def">Documento que deja el estado del trabajo para la sesión siguiente: lo aprobado, lo pendiente de ratificar, por dónde se iba y, opcionalmente, el encargo y su consumo.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.col.rotulo">Rótulo</th><th scope="col" data-t="enobras.col.id">Identificador 3.0</th><th scope="col" data-t="enobras.col.grupo">Dónde va</th><th scope="col" data-t="enobras.col.antes">Nombre en 2.10.1</th></tr></thead>
+<tbody>
+<tr><td data-t="enobras.campo.handover.sections.approved">Lo aprobado</td><td><code>approved</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>aprobado</code></td></tr>
+<tr><td data-t="enobras.campo.handover.sections.pending">Lo pendiente</td><td><code>pending</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>pendiente</code></td></tr>
+<tr><td data-t="enobras.campo.handover.sections.where-to-continue">Por dónde seguir</td><td><code>where-to-continue</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>porDonde</code></td></tr>
+<tr><td data-t="enobras.campo.handover.sections.assignment">Encargo</td><td><code>assignment</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>encargo</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="respuesta-entera" id="ent-logbook">
+<summary><span data-t="enobras.ent.logbook">Bitácora</span> · <code>logbook</code> · <code>logbook.md</code><span data-t="enobras.ent.logbook.antes"> · antes <code>bitacora</code></span></summary>
+<p data-t="enobras.ent.logbook.def">Diario del proyecto: una entrada por fecha con la petición que la originó, lo que se decidió y los supuestos. Las fechas van en orden no decreciente.</p>
+<p data-t="enobras.sinCampos">No tiene campos propios: es una carpeta que agrupa otras fichas.</p>
+</details>
+<details class="respuesta-entera" id="ent-agent-knowledge">
+<summary><span data-t="enobras.ent.agent-knowledge">Conocimiento agéntico del proyecto</span> · <code>agent-knowledge</code> · <code>agent-knowledge.json</code><span data-t="enobras.ent.agent-knowledge.antes"> · antes <code>conocimientoAgentico</code></span></summary>
+<p data-t="enobras.ent.agent-knowledge.def"><code>agent-knowledge.json</code> de la raíz: declara el idioma y la versión del modelo del proyecto, la cuenta de identificadores y las piezas del catálogo instaladas, con su huella.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.col.rotulo">Rótulo</th><th scope="col" data-t="enobras.col.id">Identificador 3.0</th><th scope="col" data-t="enobras.col.grupo">Dónde va</th><th scope="col" data-t="enobras.col.antes">Nombre en 2.10.1</th></tr></thead>
+<tbody>
+<tr><td data-t="enobras.campo.agent-knowledge.keys.language">Idioma</td><td><code>language</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>idioma</code></td></tr>
+<tr><td data-t="enobras.campo.agent-knowledge.keys.model-version">Versión del modelo</td><td><code>model-version</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>modelo</code></td></tr>
+<tr><td data-t="enobras.campo.agent-knowledge.keys.sequences">Últimos números usados</td><td><code>sequences</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>ultimos</code></td></tr>
+<tr><td data-t="enobras.campo.agent-knowledge.keys.catalog">Catálogo</td><td><code>catalog</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>catalogo</code></td></tr>
+<tr><td data-t="enobras.campo.agent-knowledge.keys.version">Versión</td><td><code>version</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>version</code></td></tr>
+<tr><td data-t="enobras.campo.agent-knowledge.keys.catalog-hash">Huella del catálogo</td><td><code>catalog-hash</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>huellaCatalogo</code></td></tr>
+<tr><td data-t="enobras.campo.agent-knowledge.keys.pieces">Piezas instaladas</td><td><code>pieces</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>piezas</code></td></tr>
+<tr><td data-t="enobras.campo.agent-knowledge.keys.vocabularies">Vocabularios</td><td><code>vocabularies</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>vocabularios</code></td></tr>
+<tr><td data-t="enobras.campo.agent-knowledge.piece.id">Identificador de la pieza</td><td><code>id</code></td><td><span data-t="enobras.grupo.piece">pieza</span></td><td><code>id</code></td></tr>
+<tr><td data-t="enobras.campo.agent-knowledge.piece.version">Versión de la pieza</td><td><code>version</code></td><td><span data-t="enobras.grupo.piece">pieza</span></td><td><code>version</code></td></tr>
+<tr><td data-t="enobras.campo.agent-knowledge.piece.hash">Huella de la pieza</td><td><code>hash</code></td><td><span data-t="enobras.grupo.piece">pieza</span></td><td><code>huella</code></td></tr>
+<tr><td data-t="enobras.campo.agent-knowledge.piece.path">Ruta de la pieza</td><td><code>path</code></td><td><span data-t="enobras.grupo.piece">pieza</span></td><td><code>ruta</code></td></tr>
+<tr><td data-t="enobras.campo.agent-knowledge.piece.adapted">Adaptada al proyecto</td><td><code>adapted</code></td><td><span data-t="enobras.grupo.piece">pieza</span></td><td><code>adaptada</code></td></tr>
+<tr><td data-t="enobras.campo.agent-knowledge.vocabulary.context">Contexto</td><td><code>context</code></td><td><span data-t="enobras.grupo.vocabulary">vocabulario</span></td><td><code>contexto</code></td></tr>
+<tr><td data-t="enobras.campo.agent-knowledge.vocabulary.origin">Origen</td><td><code>origin</code></td><td><span data-t="enobras.grupo.vocabulary">vocabulario</span></td><td><code>origen</code></td></tr>
+<tr><td data-t="enobras.campo.agent-knowledge.vocabulary.revision">Revisión del vocabulario</td><td><code>revision</code></td><td><span data-t="enobras.grupo.vocabulary">vocabulario</span></td><td><code>revision</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="respuesta-entera" id="ent-folder-note">
+<summary><span data-t="enobras.ent.folder-note">Nota de carpeta</span> · <code>folder-note</code> · <code>{folder}/README.md</code><span data-t="enobras.ent.folder-note.antes"> · antes <code>notaDeCarpeta</code></span></summary>
+<p data-t="enobras.ent.folder-note.def">El fichero <code>README.md</code> indica qué guarda la carpeta. Escribe su ruta como título (por ejemplo, <code># specs</code>), deja una línea en blanco y añade una línea descriptiva.</p>
+<p data-t="enobras.sinCampos">No tiene campos propios: es una carpeta que agrupa otras fichas.</p>
+</details>
+<details class="respuesta-entera" id="ent-execution">
+<summary><span data-t="enobras.ent.execution">Evidencia de ejecución</span> · <code>execution</code> · <code>changes/{name}/execution.json</code><span data-t="enobras.ent.execution.antes"> · antes <code>ejecucion</code></span></summary>
+<p data-t="enobras.ent.execution.def"><code>execution.json</code> del cambio: las parejas previstas de caso y prueba, la huella de cada requisito integrado y cada pasada de pruebas con el árbol sobre el que se hizo. Lo escribe el programa de pruebas del proyecto, no el agente; sin él no se puede integrar.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.col.rotulo">Rótulo</th><th scope="col" data-t="enobras.col.id">Identificador 3.0</th><th scope="col" data-t="enobras.col.grupo">Dónde va</th><th scope="col" data-t="enobras.col.antes">Nombre en 2.10.1</th></tr></thead>
+<tbody>
+<tr><td data-t="enobras.campo.execution.keys.format">Formato</td><td><code>format</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>formato</code></td></tr>
+<tr><td data-t="enobras.campo.execution.keys.commit">Commit</td><td><code>commit</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>commit</code></td></tr>
+<tr><td data-t="enobras.campo.execution.keys.integrated-tree">Árbol integrado</td><td><code>integrated-tree</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>arbol_integrado</code></td></tr>
+<tr><td data-t="enobras.campo.execution.keys.plan">Plan</td><td><code>plan</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>plan</code></td></tr>
+<tr><td data-t="enobras.campo.execution.keys.integrated">Integrado</td><td><code>integrated</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>integrado</code></td></tr>
+<tr><td data-t="enobras.campo.execution.keys.runs">Ejecuciones</td><td><code>runs</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>ejecuciones</code></td></tr>
+<tr><td data-t="enobras.campo.execution.run.number">Número de la ejecución</td><td><code>number</code></td><td><span data-t="enobras.grupo.run">ejecución</span></td><td><code>n</code></td></tr>
+<tr><td data-t="enobras.campo.execution.run.tree">Árbol del código</td><td><code>tree</code></td><td><span data-t="enobras.grupo.run">ejecución</span></td><td><code>arbol</code></td></tr>
+<tr><td data-t="enobras.campo.execution.run.command">Orden ejecutada</td><td><code>command</code></td><td><span data-t="enobras.grupo.run">ejecución</span></td><td><code>orden</code></td></tr>
+<tr><td data-t="enobras.campo.execution.run.environment">Entorno</td><td><code>environment</code></td><td><span data-t="enobras.grupo.run">ejecución</span></td><td><code>entorno</code></td></tr>
+<tr><td data-t="enobras.campo.execution.run.selection">Selección de pruebas</td><td><code>selection</code></td><td><span data-t="enobras.grupo.run">ejecución</span></td><td><code>seleccion</code></td></tr>
+<tr><td data-t="enobras.campo.execution.run.tests">Pruebas</td><td><code>tests</code></td><td><span data-t="enobras.grupo.run">ejecución</span></td><td><code>pruebas</code></td></tr>
+<tr><td data-t="enobras.campo.execution.run-test.case">Caso</td><td><code>case</code></td><td><span data-t="enobras.grupo.run-test">prueba ejecutada</span></td><td><code>caso</code></td></tr>
+<tr><td data-t="enobras.campo.execution.run-test.test">Prueba</td><td><code>test</code></td><td><span data-t="enobras.grupo.run-test">prueba ejecutada</span></td><td><code>prueba</code></td></tr>
+<tr><td data-t="enobras.campo.execution.run-test.result">Resultado</td><td><code>result</code></td><td><span data-t="enobras.grupo.run-test">prueba ejecutada</span></td><td><code>resultado</code></td></tr>
+<tr><td data-t="enobras.campo.execution.run-test.executed">Ejecutadas</td><td><code>executed</code></td><td><span data-t="enobras.grupo.run-test">prueba ejecutada</span></td><td><code>ejecutadas</code></td></tr>
+<tr><td data-t="enobras.campo.execution.run-test.total">Total</td><td><code>total</code></td><td><span data-t="enobras.grupo.run-test">prueba ejecutada</span></td><td><code>total</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="respuesta-entera" id="ent-review">
+<summary><span data-t="enobras.ent.review">Revisión</span> · <code>review</code> · <code>docs/reviews/REV-{n}.md</code><span data-t="enobras.ent.review.antes"> · antes <code>revision</code></span></summary>
+<p data-t="enobras.ent.review.def">Lo que un agente revisor encontró en una pieza: el alcance revisado, una tabla de hallazgos, parejas de términos opcionales, preguntas abiertas y las unidades sin hallazgos.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.col.rotulo">Rótulo</th><th scope="col" data-t="enobras.col.id">Identificador 3.0</th><th scope="col" data-t="enobras.col.grupo">Dónde va</th><th scope="col" data-t="enobras.col.antes">Nombre en 2.10.1</th></tr></thead>
+<tbody>
+<tr><td data-t="enobras.campo.review.header.schema-version">Versión del esquema</td><td><code>schema-version</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>schema_version</code></td></tr>
+<tr><td data-t="enobras.campo.review.header.artifact-type">Tipo de documento</td><td><code>artifact-type</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>artifact_type</code></td></tr>
+<tr><td data-t="enobras.campo.review.header.id">Identificador</td><td><code>id</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>id</code></td></tr>
+<tr><td data-t="enobras.campo.review.header.piece">Pieza</td><td><code>piece</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>piece</code></td></tr>
+<tr><td data-t="enobras.campo.review.header.piece-version">Versión de la pieza</td><td><code>piece-version</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>piece_version</code></td></tr>
+<tr><td data-t="enobras.campo.review.header.pieces">Piezas</td><td><code>pieces</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>pieces</code></td></tr>
+<tr><td data-t="enobras.campo.review.header.base-commit">Commit de partida</td><td><code>base-commit</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>base_commit</code></td></tr>
+<tr><td data-t="enobras.campo.review.header.change">Cambio</td><td><code>change</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>change</code></td></tr>
+<tr><td data-t="enobras.campo.review.sections.scope">Alcance</td><td><code>scope</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>alcance</code></td></tr>
+<tr><td data-t="enobras.campo.review.sections.findings">Hallazgos</td><td><code>findings</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>hallazgos</code></td></tr>
+<tr><td data-t="enobras.campo.review.sections.pairs">Parejas de términos</td><td><code>pairs</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>parejas</code></td></tr>
+<tr><td data-t="enobras.campo.review.sections.questions">Preguntas</td><td><code>questions</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>preguntas</code></td></tr>
+<tr><td data-t="enobras.campo.review.sections.no-findings">Sin hallazgos</td><td><code>no-findings</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>sinHallazgos</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="respuesta-entera" id="ent-observation">
+<summary><span data-t="enobras.ent.observation">Observación</span> · <code>observation</code> · <code>changes/{name}/observed.md</code><span data-t="enobras.ent.observation.antes"> · antes <code>observacion</code></span></summary>
+<p data-t="enobras.ent.observation.def">Comportamiento que el código ya tiene antes de especificarlo, dentro de un cambio (<code>observed.md</code>): cada fila declara los valores observados y dónde se ven. Siempre está en <code>proposed</code>.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.col.rotulo">Rótulo</th><th scope="col" data-t="enobras.col.id">Identificador 3.0</th><th scope="col" data-t="enobras.col.grupo">Dónde va</th><th scope="col" data-t="enobras.col.antes">Nombre en 2.10.1</th></tr></thead>
+<tbody>
+<tr><td data-t="enobras.campo.observation.header.schema-version">Versión del esquema</td><td><code>schema-version</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>schema_version</code></td></tr>
+<tr><td data-t="enobras.campo.observation.header.artifact-type">Tipo de documento</td><td><code>artifact-type</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>artifact_type</code></td></tr>
+<tr><td data-t="enobras.campo.observation.header.piece">Pieza</td><td><code>piece</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>piece</code></td></tr>
+<tr><td data-t="enobras.campo.observation.header.piece-version">Versión de la pieza</td><td><code>piece-version</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>piece_version</code></td></tr>
+<tr><td data-t="enobras.campo.observation.header.base-commit">Commit de partida</td><td><code>base-commit</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>base_commit</code></td></tr>
+<tr><td data-t="enobras.campo.observation.header.change">Cambio</td><td><code>change</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>change</code></td></tr>
+<tr><td data-t="enobras.campo.observation.header.status">Estado</td><td><code>status</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>status</code></td></tr>
+<tr><td data-t="enobras.campo.observation.sections.behaviors">Comportamientos observados</td><td><code>behaviors</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>comportamientos</code></td></tr>
+<tr><td data-t="enobras.campo.observation.sections.questions">Preguntas</td><td><code>questions</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>preguntas</code></td></tr>
+<tr><td data-t="enobras.campo.observation.sections.out-of-scope">Fuera de alcance</td><td><code>out-of-scope</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>fuera</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="respuesta-entera" id="ent-term-mappings">
+<summary><span data-t="enobras.ent.term-mappings">Correspondencias entre términos</span> · <code>term-mappings</code> · <code>docs/term-mappings.md</code><span data-t="enobras.ent.term-mappings.antes"> · antes <code>correspondencias</code></span></summary>
+<p data-t="enobras.ent.term-mappings.def">En <code>docs/term-mappings.md</code> se proponen correspondencias entre términos de dos vocabularios. Las acepta quien mantiene el vocabulario de destino.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.col.rotulo">Rótulo</th><th scope="col" data-t="enobras.col.id">Identificador 3.0</th><th scope="col" data-t="enobras.col.grupo">Dónde va</th><th scope="col" data-t="enobras.col.antes">Nombre en 2.10.1</th></tr></thead>
+<tbody>
+<tr><td data-t="enobras.campo.term-mappings.columns.pair-id">Identificador de la pareja</td><td><code>pair-id</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>id</code></td></tr>
+<tr><td data-t="enobras.campo.term-mappings.columns.finding">Hallazgo</td><td><code>finding</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>hallazgo</code></td></tr>
+<tr><td data-t="enobras.campo.term-mappings.columns.term-a">Término A</td><td><code>term-a</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>terminoA</code></td></tr>
+<tr><td data-t="enobras.campo.term-mappings.columns.term-b">Término B</td><td><code>term-b</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>terminoB</code></td></tr>
+<tr><td data-t="enobras.campo.term-mappings.columns.relation">Relación</td><td><code>relation</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>relacion</code></td></tr>
+<tr><td data-t="enobras.campo.term-mappings.columns.inputs">Entradas</td><td><code>inputs</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>entradas</code></td></tr>
+<tr><td data-t="enobras.campo.term-mappings.columns.value-a">Valor de A</td><td><code>value-a</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>valorA</code></td></tr>
+<tr><td data-t="enobras.campo.term-mappings.columns.value-b">Valor de B</td><td><code>value-b</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>valorB</code></td></tr>
+<tr><td data-t="enobras.campo.term-mappings.columns.margin">Margen</td><td><code>margin</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>margen</code></td></tr>
+<tr><td data-t="enobras.campo.term-mappings.columns.example">Ejemplo</td><td><code>example</code></td><td><span data-t="enobras.grupo.columns">columna</span></td><td><code>ejemplo</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="respuesta-entera" id="ent-change-summary">
+<summary><span data-t="enobras.ent.change-summary">Resumen de cambios</span> · <code>change-summary</code> · <span data-t="enobras.sinFichero">en la conversación, sin fichero</span><span data-t="enobras.ent.change-summary.antes"> · antes <code>resumenDeCambios</code></span></summary>
+<p data-t="enobras.ent.change-summary.def">Respuesta que un agente da en la conversación con lo que dejó preparado, sin preparar, sin seguimiento y los riesgos. No es un fichero: se comprueba con <code>--respuesta</code> si hay un contrato de canal conversación.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.col.rotulo">Rótulo</th><th scope="col" data-t="enobras.col.id">Identificador 3.0</th><th scope="col" data-t="enobras.col.grupo">Dónde va</th><th scope="col" data-t="enobras.col.antes">Nombre en 2.10.1</th></tr></thead>
+<tbody>
+<tr><td data-t="enobras.campo.change-summary.sections.staged">Preparados en Git</td><td><code>staged</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>preparados</code></td></tr>
+<tr><td data-t="enobras.campo.change-summary.sections.unstaged">Sin preparar en Git</td><td><code>unstaged</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>sinPreparar</code></td></tr>
+<tr><td data-t="enobras.campo.change-summary.sections.untracked">Sin seguimiento</td><td><code>untracked</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>sinSeguimiento</code></td></tr>
+<tr><td data-t="enobras.campo.change-summary.sections.risks">Riesgos</td><td><code>risks</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>riesgos</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="respuesta-entera" id="ent-piece-contract">
+<summary><span data-t="enobras.ent.piece-contract">Contrato de pieza</span> · <code>piece-contract</code> · <code>contracts/pieces/{piece}.json</code><span data-t="enobras.ent.piece-contract.antes"> · antes <code>contratoDePieza</code></span></summary>
+<p data-t="enobras.ent.piece-contract.def">El contrato <code>contracts/pieces/{piece}.json</code> (<code>piece-contract/1</code>) define los hallazgos que puede comunicar la pieza, sus columnas y orden, los ficheros que debe respetar y la cobertura de la fuente. El comprobador aplica el contrato a las revisiones de esa pieza.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.col.rotulo">Rótulo</th><th scope="col" data-t="enobras.col.id">Identificador 3.0</th><th scope="col" data-t="enobras.col.grupo">Dónde va</th><th scope="col" data-t="enobras.col.antes">Nombre en 2.10.1</th></tr></thead>
+<tbody>
+<tr><td data-t="enobras.campo.piece-contract.keys.format">Formato</td><td><code>format</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>formato</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.keys.piece">Pieza</td><td><code>piece</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>pieza</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.keys.piece-version">Versión de la pieza</td><td><code>piece-version</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>versionPieza</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.keys.version">Versión</td><td><code>version</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>version</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.keys.extends">Amplía a</td><td><code>extends</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>amplia</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.keys.role">Papel</td><td><code>role</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>papel</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.keys.reads">Lee</td><td><code>reads</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>lee</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.keys.output">Salida</td><td><code>output</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>salida</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.keys.unchanged">Lo que no cambia</td><td><code>unchanged</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>noCambia</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.keys.rules">Reglas</td><td><code>rules</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>reglas</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.keys.example">Ejemplo</td><td><code>example</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>ejemplo</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.output.entity">Entidad de salida</td><td><code>entity</code></td><td><span data-t="enobras.grupo.output">salida</span></td><td><code>entidad</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.output.channel">Canal</td><td><code>channel</code></td><td><span data-t="enobras.grupo.output">salida</span></td><td><code>canal</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.output.path">Ruta</td><td><code>path</code></td><td><span data-t="enobras.grupo.output">salida</span></td><td><code>ruta</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.output.finding-types">Tipos de hallazgo</td><td><code>finding-types</code></td><td><span data-t="enobras.grupo.output">salida</span></td><td><code>tiposDeHallazgo</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.output.extra-columns">Columnas adicionales</td><td><code>extra-columns</code></td><td><span data-t="enobras.grupo.output">salida</span></td><td><code>columnasExtra</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.output.extra-sections">Apartados adicionales</td><td><code>extra-sections</code></td><td><span data-t="enobras.grupo.output">salida</span></td><td><code>apartadosExtra</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.output.unit">Unidad</td><td><code>unit</code></td><td><span data-t="enobras.grupo.output">salida</span></td><td><code>unidad</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.output.sort-by">Ordenar por</td><td><code>sort-by</code></td><td><span data-t="enobras.grupo.output">salida</span></td><td><code>ordenPor</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.output.consistency-checks">Coherencias</td><td><code>consistency-checks</code></td><td><span data-t="enobras.grupo.output">salida</span></td><td><code>coherencias</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.output.source">Fuente</td><td><code>source</code></td><td><span data-t="enobras.grupo.output">salida</span></td><td><code>fuente</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.output.coverage">Cobertura</td><td><code>coverage</code></td><td><span data-t="enobras.grupo.output">salida</span></td><td><code>cobertura</code></td></tr>
+<tr><td data-t="enobras.campo.piece-contract.output.activation">Activación</td><td><code>activation</code></td><td><span data-t="enobras.grupo.output">salida</span></td><td><code>activacion</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="respuesta-entera" id="ent-experiment">
+<summary><span data-t="enobras.ent.experiment">Experimento</span> · <code>experiment</code> · <code>docs/experiments/EXP-{n}/sheet.md</code><span data-t="enobras.ent.experiment.antes"> · antes <code>experimento</code></span></summary>
+<p data-t="enobras.ent.experiment.def">Ficha de un experimento: qué hipótesis prueba, qué variantes, con qué banco y condiciones, cómo reproducirlo y qué resultó. Lleva la huella de su material cuando está hecho.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.col.rotulo">Rótulo</th><th scope="col" data-t="enobras.col.id">Identificador 3.0</th><th scope="col" data-t="enobras.col.grupo">Dónde va</th><th scope="col" data-t="enobras.col.antes">Nombre en 2.10.1</th></tr></thead>
+<tbody>
+<tr><td data-t="enobras.campo.experiment.header.schema-version">Versión del esquema</td><td><code>schema-version</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>schema_version</code></td></tr>
+<tr><td data-t="enobras.campo.experiment.header.artifact-type">Tipo de documento</td><td><code>artifact-type</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>artifact_type</code></td></tr>
+<tr><td data-t="enobras.campo.experiment.header.id">Identificador</td><td><code>id</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>id</code></td></tr>
+<tr><td data-t="enobras.campo.experiment.header.status">Estado</td><td><code>status</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>status</code></td></tr>
+<tr><td data-t="enobras.campo.experiment.header.owner">Responsable</td><td><code>owner</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>owner</code></td></tr>
+<tr><td data-t="enobras.campo.experiment.header.reviewed-by">Revisado por</td><td><code>reviewed-by</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>reviewed_by</code></td></tr>
+<tr><td data-t="enobras.campo.experiment.header.hypothesis-for">Hipótesis para</td><td><code>hypothesis-for</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>hypothesis_for</code></td></tr>
+<tr><td data-t="enobras.campo.experiment.header.base-commit">Commit de partida</td><td><code>base-commit</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>base_commit</code></td></tr>
+<tr><td data-t="enobras.campo.experiment.header.material">Material</td><td><code>material</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>material</code></td></tr>
+<tr><td data-t="enobras.campo.experiment.header.material-sha256">Huella SHA-256 del material</td><td><code>material-sha256</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>material_sha256</code></td></tr>
+<tr><td data-t="enobras.campo.experiment.sections.hypothesis">Hipótesis</td><td><code>hypothesis</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>hipotesis</code></td></tr>
+<tr><td data-t="enobras.campo.experiment.sections.variants">Variantes</td><td><code>variants</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>variantes</code></td></tr>
+<tr><td data-t="enobras.campo.experiment.sections.test-bench">Banco de pruebas</td><td><code>test-bench</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>banco</code></td></tr>
+<tr><td data-t="enobras.campo.experiment.sections.conditions">Condiciones</td><td><code>conditions</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>condiciones</code></td></tr>
+<tr><td data-t="enobras.campo.experiment.sections.reproduction">Cómo reproducirlo</td><td><code>reproduction</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>reproduccion</code></td></tr>
+<tr><td data-t="enobras.campo.experiment.sections.results">Resultados</td><td><code>results</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>resultados</code></td></tr>
+<tr><td data-t="enobras.campo.experiment.sections.limits">Límites</td><td><code>limits</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>limites</code></td></tr>
+<tr><td data-t="enobras.campo.experiment.sections.fingerprint">Huella</td><td><code>fingerprint</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>huella</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="respuesta-entera" id="ent-decision-exception">
+<summary><span data-t="enobras.ent.decision-exception">Excepción a una decisión</span> · <code>decision-exception</code> · <code>adr/exceptions/EXC-{n}.md</code><span data-t="enobras.ent.decision-exception.antes"> · antes <code>excepcion</code></span></summary>
+<p data-t="enobras.ent.decision-exception.def">Ficha de <code>adr/exceptions/</code> que permite apartarse de una decisión durante un tiempo. Incluye la justificación y la fecha de vencimiento. Al caducar deja de ser válida (<code>expired</code>).</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.col.rotulo">Rótulo</th><th scope="col" data-t="enobras.col.id">Identificador 3.0</th><th scope="col" data-t="enobras.col.grupo">Dónde va</th><th scope="col" data-t="enobras.col.antes">Nombre en 2.10.1</th></tr></thead>
+<tbody>
+<tr><td data-t="enobras.campo.decision-exception.header.schema-version">Versión del esquema</td><td><code>schema-version</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>schema_version</code></td></tr>
+<tr><td data-t="enobras.campo.decision-exception.header.artifact-type">Tipo de documento</td><td><code>artifact-type</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>artifact_type</code></td></tr>
+<tr><td data-t="enobras.campo.decision-exception.header.id">Identificador</td><td><code>id</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>id</code></td></tr>
+<tr><td data-t="enobras.campo.decision-exception.header.decision">Decisión afectada</td><td><code>decision</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>decision</code></td></tr>
+<tr><td data-t="enobras.campo.decision-exception.header.scope">Ámbito</td><td><code>scope</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>scope</code></td></tr>
+<tr><td data-t="enobras.campo.decision-exception.header.scope-id">Identificador del ámbito</td><td><code>scope-id</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>scope_id</code></td></tr>
+<tr><td data-t="enobras.campo.decision-exception.header.status">Estado</td><td><code>status</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>status</code></td></tr>
+<tr><td data-t="enobras.campo.decision-exception.header.ratified-by">Ratificado por</td><td><code>ratified-by</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_by</code></td></tr>
+<tr><td data-t="enobras.campo.decision-exception.header.ratified-at">Ratificado el</td><td><code>ratified-at</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_at</code></td></tr>
+<tr><td data-t="enobras.campo.decision-exception.header.ratified-commit">Commit de ratificación</td><td><code>ratified-commit</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>ratified_commit</code></td></tr>
+<tr><td data-t="enobras.campo.decision-exception.header.ratified-content">Huella del contenido ratificado</td><td><code>ratified-content</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><span data-t="enobras.nuevo">nuevo</span></td></tr>
+<tr><td data-t="enobras.campo.decision-exception.header.expires-at">Caduca el</td><td><code>expires-at</code></td><td><span data-t="enobras.grupo.header">cabecera</span></td><td><code>expires_at</code></td></tr>
+<tr><td data-t="enobras.campo.decision-exception.sections.justification">Justificación</td><td><code>justification</code></td><td><span data-t="enobras.grupo.sections">apartado</span></td><td><code>justificacion</code></td></tr>
+</tbody></table></div>
+</details>
+<details class="respuesta-entera" id="ent-delivery">
+<summary><span data-t="enobras.ent.delivery">Entrega</span> · <code>delivery</code> · <code>docs/deliveries/{id}.json</code><span data-t="enobras.ent.delivery.antes"> · antes <code>entrega</code></span></summary>
+<p data-t="enobras.ent.delivery.def">Fichero <code>docs/deliveries/{id}.json</code> (<code>delivery-sdd/1</code>) con los commits, cambios y ficheros de una entrega, sus responsables, los controles y las aprobaciones.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.col.rotulo">Rótulo</th><th scope="col" data-t="enobras.col.id">Identificador 3.0</th><th scope="col" data-t="enobras.col.grupo">Dónde va</th><th scope="col" data-t="enobras.col.antes">Nombre en 2.10.1</th></tr></thead>
+<tbody>
+<tr><td data-t="enobras.campo.delivery.keys.format">Formato</td><td><code>format</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>formato</code></td></tr>
+<tr><td data-t="enobras.campo.delivery.keys.id">Identificador</td><td><code>id</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>id</code></td></tr>
+<tr><td data-t="enobras.campo.delivery.keys.origin">Origen</td><td><code>origin</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>origen</code></td></tr>
+<tr><td data-t="enobras.campo.delivery.keys.destination">Destino</td><td><code>destination</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>destino</code></td></tr>
+<tr><td data-t="enobras.campo.delivery.keys.checked">Comprobado</td><td><code>checked</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>comprobado</code></td></tr>
+<tr><td data-t="enobras.campo.delivery.keys.changes">Cambios</td><td><code>changes</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>cambios</code></td></tr>
+<tr><td data-t="enobras.campo.delivery.keys.files">Ficheros</td><td><code>files</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>ficheros</code></td></tr>
+<tr><td data-t="enobras.campo.delivery.keys.controls">Controles</td><td><code>controls</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>controles</code></td></tr>
+<tr><td data-t="enobras.campo.delivery.keys.approvals">Aprobaciones</td><td><code>approvals</code></td><td><span data-t="enobras.grupo.keys">clave</span></td><td><code>aprobaciones</code></td></tr>
+</tbody></table></div>
+</details>
+<p data-t="enobras.contenidas">Los otros 3 tipos no tienen fichero propio en el método:</p>
+<ul>
+<li><strong><span data-t="enobras.cont.case">Caso</span></strong> · <code>case</code>. <span data-t="enobras.cont.case.def">Concreta una situación y su resultado esperado, que puede expresarse con números o sin ellos.</span></li>
+<li><strong><span data-t="enobras.cont.term">Término</span></strong> · <code>term</code>. <span data-t="enobras.cont.term.def">Concepto del negocio con identificador estable. Puede escribirse con varias palabras y tener varias denominaciones.</span></li>
+<li><strong><span data-t="enobras.cont.code-file">Código</span></strong> · <code>code-file</code>. <span data-t="enobras.cont.code-file.def">Fichero de la aplicación que implementa un requisito.</span></li>
+</ul>
+</div>
+</section>
+
+<section class="seccion" id="opcionales" aria-labelledby="opcionales-t">
+<div class="envoltorio">
+<h2 id="opcionales-t" data-t="enobras.19">Documentos que se añaden cuando hacen falta</h2>
+<p data-t="enobras.opcionales">Algunas peticiones del catálogo dejan documentos que no todos los proyectos necesitan. El modelo reserva un sitio para cada uno, de modo que el agente sabe dónde guardarlo. Si no existe, el comprobador no lo reclama. Se añadieron después de la revisión 27, que por tanto no los examinó.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.opc.col1">Documento</th><th scope="col" data-t="enobras.opc.col2">Dónde se guarda</th><th scope="col" data-t="enobras.opc.col3">Para qué sirve</th></tr></thead>
+<tbody>
+<tr><td><span data-t="enobras.opc.domain-model">Modelo del dominio</span></td><td><code>docs/domain-model.md</code></td><td><span data-t="enobras.opc.domain-model.def">Explica con los términos del glosario qué representa cada concepto y qué regla obliga a cambiar varios datos a la vez.</span></td></tr>
+<tr><td><span data-t="enobras.opc.method">Método de trabajo</span></td><td><code>docs/method.md</code></td><td><span data-t="enobras.opc.method.def">Define las palabras del método, el recorrido de un cambio y quién propone, comprueba y aprueba cada paso.</span></td></tr>
+<tr><td><span data-t="enobras.opc.architecture">Arquitectura</span></td><td><code>docs/architecture.md</code></td><td><span data-t="enobras.opc.architecture.def">Sitúa las partes de la aplicación existente. Distingue lo que se observa en el código de las hipótesis y enlaza cada decisión con su comprobación.</span></td></tr>
+<tr><td><span data-t="enobras.opc.constitution">Constitución</span></td><td><code>docs/constitution.md</code></td><td><span data-t="enobras.opc.constitution.def">Empareja cada regla del proyecto con la comprobación que la vigila. Separa las propuestas que aún carecen de comprobación.</span></td></tr>
+<tr><td><span data-t="enobras.opc.structure">Plano de carpetas</span></td><td><code>contracts/structure.json</code></td><td><span data-t="enobras.opc.structure.def">Indica qué carpetas pertenecen a cada parte y qué funciones utiliza una parte de otra.</span></td></tr>
+<tr><td><span data-t="enobras.opc.lessons">Lecciones</span></td><td><code>docs/lessons.md</code></td><td><span data-t="enobras.opc.lessons.def">Vincula lo observado al cerrar un cambio con la corrección que conviene hacer en una regla, una especificación o el código.</span></td></tr>
+<tr><td><span data-t="enobras.opc.integration-policy">Política de integración</span></td><td><code>docs/integration-policy.yaml</code></td><td><span data-t="enobras.opc.integration-policy.def">Define qué comprobar sobre el mismo commit que se va a integrar. Las tres claves contienen listas de rutas de prueba, rutas de fichero o carpeta y motivos de bloqueo, respectivamente.</span></td></tr>
+<tr><td><span data-t="enobras.opc.recovery">Ensayo de recuperación</span></td><td><code>docs/recovery.md</code></td><td><span data-t="enobras.opc.recovery.def">Contrasta lo que guarda la aplicación con lo que cubre la copia y registra el resultado de restaurarla en un entorno aislado.</span></td></tr>
+<tr><td><span data-t="enobras.opc.characterisation">Pruebas de caracterización</span></td><td><code>tests/characterisation/</code></td><td><span data-t="enobras.opc.characterisation.def">Registran lo que hace hoy el código con entradas fijas. El comportamiento sigue sin acordar y estas pruebas quedan fuera del inventario de protegidas.</span></td></tr>
+<tr><td><span data-t="enobras.opc.external-action">Petición de acción externa</span></td><td><code>changes/{name}/external-action-{action}.md</code></td><td><span data-t="enobras.opc.external-action.def">Guarda una petición por acción en la carpeta del cambio. La persona decide si la ejecuta. Anota los permisos que faltan sin incluir credenciales.</span></td></tr>
+<tr><td><span data-t="enobras.opc.commands">Órdenes de la raíz</span></td><td><code>./check</code>, <code>./approve</code>, <code>./check-model</code>, <code>./start</code>, <code>./stop</code>, <code>./integrate</code></td><td><span data-t="enobras.opc.commands.def">Órdenes que se ejecutan desde la raíz. Cada proyecto tiene solo las que necesita. <code>integrate</code> se usa únicamente cuando el proyecto carece de remoto. Cada orden es un fichero ejecutable sin extensión con primera línea que empieza por <code>#!</code>.</span></td></tr>
+</tbody></table></div>
+</div>
+</section>
+
+<section class="seccion" id="carpetas" aria-labelledby="carpetas-t">
+<div class="envoltorio">
+<h2 id="carpetas-t" data-t="enobras.20">Carpetas y ficheros que cambian de nombre</h2>
+<p data-t="enobras.21">Un proyecto escrito con el 2.10.1 se migra al 3.0 con un programa que solo cambia nombres de ficheros y de campos, y copia el texto libre tal cual. Estos son los nombres que cambian en un proyecto escrito en castellano.</p>
+<div class="tabla-marco"><table>
+<thead><tr><th scope="col" data-t="enobras.22">En el 2.10.1</th><th scope="col" data-t="enobras.23">En el 3.0</th></tr></thead>
+<tbody>
+<tr><td><code>cambios/</code></td><td><code>changes/</code></td></tr>
+<tr><td><code>changes/archivo/</code></td><td><code>changes/archive/</code></td></tr>
+<tr><td><code>tests/dientes/</code></td><td><code>tests/protected/</code></td></tr>
+<tr><td><code>tests/dientes.yaml</code></td><td><code>tests/protected-tests.yaml</code></td></tr>
+<tr><td><code>docs/plantillas/</code></td><td><code>docs/templates/</code></td></tr>
+<tr><td><code>docs/modelo/</code></td><td><code>docs/model/</code></td></tr>
+<tr><td><code>docs/glosario.md</code></td><td><code>docs/glossary.md</code></td></tr>
+<tr><td><code>docs/metodo.md</code></td><td><code>docs/method.md</code></td></tr>
+<tr><td><code>docs/modelo-dominio.md</code></td><td><code>docs/domain-model.md</code></td></tr>
+<tr><td><code>docs/correspondencias.md</code></td><td><code>docs/term-mappings.md</code></td></tr>
+<tr><td><code>docs/relevo.md</code></td><td><code>docs/handover.md</code></td></tr>
+<tr><td><code>contracts/estructura.json</code></td><td><code>contracts/structure.json</code></td></tr>
+<tr><td><code>contracts/piezas/</code></td><td><code>contracts/pieces/</code></td></tr>
+<tr><td><code>intentions/proposito.md</code></td><td><code>intentions/purpose.md</code></td></tr>
+<tr><td><code>conocimiento-agentico.json</code></td><td><code>agent-knowledge.json</code></td></tr>
+<tr><td><code>proyecto.json</code></td><td><code>project.json</code></td></tr>
+<tr><td><code>BITACORA.md</code></td><td><code>logbook.md</code></td></tr>
+<tr><td><code>desechables/</code></td><td><code>throwaway/</code></td></tr>
+<tr><td><code>propuesta.md</code></td><td><code>proposal.md</code></td></tr>
+<tr><td><code>tareas.md</code></td><td><code>tasks.md</code></td></tr>
+<tr><td><code>cierre.md</code></td><td><code>closing.md</code></td></tr>
+<tr><td><code>ejecucion.json</code></td><td><code>execution.json</code></td></tr>
+<tr><td><code>observado.md</code></td><td><code>observed.md</code></td></tr>
+<tr><td><code>comprobar</code></td><td><code>check</code></td></tr>
+<tr><td><code>comprobar-modelo</code></td><td><code>check-model</code></td></tr>
+<tr><td><code>aprobar</code></td><td><code>approve</code></td></tr>
+<tr><td><code>arrancar</code></td><td><code>start</code></td></tr>
+<tr><td><code>parar</code></td><td><code>stop</code></td></tr>
+<tr><td><code>LEEME.md</code></td><td><code>README.md</code></td></tr>
+<tr><td><code>docs/revisiones/</code></td><td><code>docs/reviews/</code></td></tr>
+<tr><td><code>docs/experimentos/</code></td><td><code>docs/experiments/</code></td></tr>
+<tr><td><code>docs/entregas/</code></td><td><code>docs/deliveries/</code></td></tr>
+<tr><td><code>adr/excepciones/</code></td><td><code>adr/exceptions/</code></td></tr>
+<tr><td><code>desechables/hooks</code></td><td><code>throwaway/hooks</code></td></tr>
+<tr><td><code>desechables/punto-de-trabajo.md</code></td><td><code>throwaway/workpoint.md</code></td></tr>
+<tr><td><code>desechables/vista.json</code></td><td><code>throwaway/view.json</code></td></tr>
+<tr><td><code>docs/aprendizajes.md</code></td><td><code>docs/lessons.md</code></td></tr>
+<tr><td><code>docs/arquitectura.md</code></td><td><code>docs/architecture.md</code></td></tr>
+<tr><td><code>docs/catalogo-proyectos.md</code></td><td><code>docs/project-catalogue.md</code></td></tr>
+<tr><td><code>docs/constitucion.md</code></td><td><code>docs/constitution.md</code></td></tr>
+<tr><td><code>docs/ensayos.md</code></td><td><code>docs/trials.md</code></td></tr>
+<tr><td><code>docs/guia-de-pruebas.md</code></td><td><code>docs/testing-guide.md</code></td></tr>
+<tr><td><code>docs/manual/guia-de-uso.md</code></td><td><code>docs/manual/user-guide.md</code></td></tr>
+<tr><td><code>docs/manual/mantenimiento.md</code></td><td><code>docs/manual/maintenance.md</code></td></tr>
+<tr><td><code>docs/manual/resumen.md</code></td><td><code>docs/manual/summary.md</code></td></tr>
+<tr><td><code>docs/seguridad.md</code></td><td><code>docs/security.md</code></td></tr>
+</tbody></table></div>
+</div>
+</section>
+</main>
+<footer class="pie">
+<div class="envoltorio">
+<p data-t="pie.origen">El conocimiento de este sistema sale del libro <em>Desarrollo agéntico de software basado en especificaciones</em>, de Roberto Canales Mora.</p>
+<ul>
+<li><span data-t="pie.pagina"><a href="https://hardment.com/sdd.html" rel="noopener">Página del libro</a></span></li>
+<li><span data-t="pie.leanpub"><a href="https://leanpub.com/desarrollo-agentico-de-software-basado-en-especificaciones" rel="noopener">PDF en Leanpub</a></span></li>
+<li><span data-t="pie.papel"><a href="https://www.amazon.es/dp/B0HSTFV5LC" rel="noopener">Tapa blanda en Amazon</a></span></li>
+<li><span data-t="pie.kindle"><a href="https://www.amazon.es/dp/B0HP67JBVX" rel="noopener">Kindle en Amazon</a></span></li>
+</ul>
+<p id="aviso-legal" data-t="pie.garantia"><strong>Aviso legal.</strong> Material gratuito, educativo y experimental, sin garantía. Lo usas bajo tu responsabilidad y respondes de lo que tu agente haga con él: revisa cada pieza antes de usarla y haz copias de seguridad. Lee el <a href="aviso-legal.html">aviso legal</a>.</p>
+<p data-t="pie.repo">Todo el sistema está en <a href="https://github.com/rcanalescoder/conocimiento-agentico" rel="noopener">GitHub</a>, con <a href="https://github.com/rcanalescoder/conocimiento-agentico/blob/main/LICENCIA.md" rel="noopener">licencia MIT</a>.</p>
+<p class="pie__aviso" data-t="pie.aviso">Conocimiento agéntico de hardMent.</p>
+</div>
+</footer>
+<p class="oculto" role="status" data-estado></p>
+<script src="textos.js"></script>
+<script src="sistema.js"></script>
+<!-- hardment:pie -->
+</body>
+</html>

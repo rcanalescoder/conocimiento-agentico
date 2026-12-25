@@ -39,8 +39,7 @@
     },
     {
       "titulo": "Check whether the context helps",
-      "texto": "Solve the same task with the context loaded and without it, with the same tests, and compare how many pass and how many tokens are used. The prompt speaks of a skill, so adapt it for the configuration file.",
-      "pieza": "P-127"
+      "texto": "Solve the same task with the context loaded and without it, with the same tests, and compare how many pass and how many tokens are used. The prompt speaks of a skill, so adapt it for the configuration file. The prompt “Test that the context helps” (P-127 1.1) is a proposal awaiting review and can be used in the meantime: as well as the balance, it lists what the skill fixes and what it breaks, and it gives no headline figure if more than 5 % of the cases ended with no result."
     }
   ],
   "relacionadas": [
@@ -51,5 +50,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 13, page 284 (Spanish edition).",
-  "huella": "6bfabc33af043b40"
+  "huella": "cf6afe0c9d65983d"
 }

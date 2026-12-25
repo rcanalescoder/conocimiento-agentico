@@ -20,8 +20,8 @@
   ],
   "capacidadesPropuestas": [],
   "aplicabilidad": {
-    "es": "En un proyecto con el modelo común, usa `deltas.md` del cambio en lugar de `requirements.md`; los hooks del catálogo buscan esos nombres.",
-    "en": "In a project using the common model, use `deltas.md` of the change instead of `requirements.md`; the catalogue hooks look for those names."
+    "es": "En Kiro se escribe `requirements.md`. En el modelo común, propón los requisitos y sus casos en `changes/<cambio>/deltas.md` y espera la aprobación antes de pasar al diseño.",
+    "en": "Kiro uses `requirements.md`. With the common model, propose the requirements and their cases in `changes/<change>/deltas.md` and wait for approval before moving on to design."
   },
   "relaciones": [],
   "procedencia": {

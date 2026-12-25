@@ -1,0 +1,60 @@
+{
+  "formato": "entrega-sdd/1",
+  "id": "PR-0042",
+  "origen": "0123456789012345678901234567890123456789",
+  "destino": "a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5a1b2c3d4e5",
+  "comprobado": "1111111111111111111111111111111111111111",
+  "cambios": [
+    "conversion-basica"
+  ],
+  "ficheros": [
+    {
+      "ruta": "src/conversion.mjs",
+      "dueno": "Ana Pérez"
+    },
+    {
+      "ruta": "tests/dientes/FR-001.test.mjs",
+      "dueno": "Ana Pérez"
+    }
+  ],
+  "controles": [
+    {
+      "control": "dependencias",
+      "obligatorio": true,
+      "resultado": "pass",
+      "motivo": ""
+    },
+    {
+      "control": "pruebas",
+      "obligatorio": true,
+      "resultado": "pass",
+      "motivo": ""
+    },
+    {
+      "control": "desaparecidas",
+      "obligatorio": true,
+      "resultado": "pass",
+      "motivo": ""
+    },
+    {
+      "control": "protegidas",
+      "obligatorio": true,
+      "resultado": "pass",
+      "motivo": ""
+    },
+    {
+      "control": "codigo-sin-especificacion",
+      "obligatorio": true,
+      "resultado": "pass",
+      "motivo": ""
+    }
+  ],
+  "aprobaciones": [
+    {
+      "dueno": "Ana Pérez",
+      "persona": "Ana Pérez",
+      "fecha": "2026-12-21",
+      "commit": "1111111111111111111111111111111111111111"
+    }
+  ]
+}

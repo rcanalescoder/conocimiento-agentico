@@ -1,5 +1,10 @@
 .catalogo-sdd { --ancho-lectura: var(--cat-lectura); --ancho-pagina: 1680px; }
 .local { padding-bottom: 0; }
+.primer-paso { margin-top: 20px; padding: 16px 18px; border: 1px solid var(--p-borde); border-radius: 8px; background: var(--p-fondo); }
+.primer-paso__titulo { margin: 0 0 12px; font-size: var(--cat-bloque); line-height: 1.35; }
+.primer-paso p { margin: 0 0 12px; color: var(--tinta-3); }
+.primer-paso__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.primer-paso .boton-arranque { display: inline-flex; margin: 0; background: #fff; }
 .local__consulta { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; margin-top: 20px; }
 .buscar { flex: 1 1 28rem; max-width: 36rem; }
 .buscar__etiqueta { display: block; margin-bottom: 6px; font-size: 1rem; font-weight: 700; }
@@ -411,18 +416,25 @@ a:hover .chip--p { background: var(--p); color: #fff; } a:hover .chip--s { backg
 blockquote.es-verja { color: #18202c !important; }
 .clave-colores { display: flex; flex-wrap: wrap; gap: 6px 10px; font-size: 13.5px; font-weight: 700; }
 .clave-colores span { background: var(--p-fondo); border: 1px solid var(--p-borde); border-radius: 5px; padding: 3px 10px; }
-.clave-colores .es-verja { border-left: 5px solid #18202c; } .clave-colores .es-base { border-left: 5px solid var(--p); }
+.inicial__texto .linea { display: block; }
+.ficha .inicial__fila--propia .inicial__texto { border-left: 4px solid #18202c; padding-left: 12px; }
+.clave-colores .es-propia { border-left: 4px solid #18202c; padding-left: 8px; }
+/* el filete a la izquierda es solo de la tercera entrada de la leyenda (párrafo propio); verde y negro se distinguen por el color */
+.clave-colores .es-verja, .clave-colores .es-base { border-left: 1px solid var(--p-borde); }
 .ficha { container-type: inline-size; }
 .inicial__cab { display: flex; align-items: center; gap: 10px; margin: 14px 0 10px; }
 .ficha .inicial__pie { margin: 10px 0 18px; }
-.copiar-todo { border: 1px solid var(--p); background: var(--cat-copiar); color: #fff; border-radius: 6px; padding: 10px 18px; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; }
-.copiar-todo:hover { background: #0f6330; border-color: #0f6330; }
+.copiar-breve { border: 1px solid var(--p); background: var(--cat-copiar); color: #fff; border-radius: 6px; padding: 10px 18px; font: inherit; font-weight: 800; font-size: 15px; cursor: pointer; }
+.copiar-breve:hover { background: #0f6330; border-color: #0f6330; }
 .ficha .inicial__pie { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.breve .caja-peticion { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 22px; }
+.breve__titulo { margin: 18px 0 6px; }
 .ir-arranque { display: inline-block; border: 1.5px solid #17365d; color: #17365d; background: #fff; border-radius: 6px; padding: 9px 16px; font-weight: 800; font-size: 15px; text-decoration: none; }
 .ir-arranque:hover { background: #fff; }
 .ir-arranque__pista { margin: -8px 0 14px; font-size: 14px; color: var(--tinta-2, #4a5563); }
 .inicial__fila { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0 0 18px; }
-.ficha .inicial__texto { margin: 0; background: var(--p-fondo); border: 1px solid var(--p-borde); border-radius: 6px; padding: 11px 13px; font-family: var(--mono); font-size: var(--cat-codigo); line-height: 1.6; }
+/* Mismo texto seguido que en /arranque/: tipografía proporcional, 16 px, interlineado 1,65, sin caja */
+.ficha .inicial__texto { margin: 0; background: none; border: 0; border-radius: 0; padding: 0; font-family: inherit; font-size: inherit; line-height: 1.65; text-wrap: pretty; }
 .ficha .inicial__nota h3 { margin: 0 0 4px; font-size: 15px; text-transform: none; letter-spacing: 0; color: var(--tinta); }
 .ficha .inicial__nota p { margin: 0 0 6px; font-size: 14px; color: var(--tinta-2); }
 .ficha .inicial__nota .cubre { font-size: 13px; }
@@ -430,3 +442,18 @@ blockquote.es-verja { color: #18202c !important; }
 @container (min-width: 620px) { .inicial__fila { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 20px; align-items: start; } }
 /* con la petición abierta, la ficha se ensancha para que quepan el texto y su explicación */
 @media (min-width: 1381px) { :root[data-ancha="si"] .zonas { grid-template-columns: 240px minmax(0, 1fr) minmax(0, 1.15fr); } }
+
+/* ADR: lo que explica la cifra de las decisiones de arquitectura (y por qué una edición puede traer cero) */
+.adr-panel { margin-top: 16px; }
+.adr-panel p, .adr-panel li { font-size: 15px; line-height: 1.55; text-wrap: pretty; }
+.adr-panel ul, .adr-panel ol { margin: 8px 0; padding-left: 22px; }
+.adr-panel code { font-size: .88em; background: #f3f5f8; border-radius: 3px; padding: 1px 4px; overflow-wrap: anywhere; }
+.adr-panel__ver { margin: 12px 0 18px; display: flex; flex-wrap: wrap; gap: 6px 20px; }
+.adr-panel__ver a { font-weight: 800; color: #1f4f8a; text-decoration: underline; text-underline-offset: 3px; }
+.adr-panel__sec { border-top: 1px solid #edf0f4; }
+.adr-panel__sec:last-child { border-bottom: 1px solid #edf0f4; }
+.adr-panel__sec summary { cursor: pointer; padding: 12px 0; font-weight: 800; font-size: 15px; color: #1f4f8a; }
+.adr-panel__sec summary:focus-visible { outline: 3px solid #3768a4; outline-offset: 2px; }
+.adr-panel__sec[open] summary { padding-bottom: 6px; }
+.adr-panel__sec > :not(summary):last-child { margin-bottom: 14px; }
+.adr-panel a { color: #1f4f8a; text-decoration: underline; text-underline-offset: 2px; }

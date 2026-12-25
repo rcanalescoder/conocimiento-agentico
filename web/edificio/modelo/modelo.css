@@ -164,6 +164,13 @@ button.arbol__fila:hover .arbol__nombre { text-decoration-color: currentColor; }
 .familia-x__titulo { flex-basis: 100%; font-size: .875rem; font-weight: 800; color: var(--f-texto); letter-spacing: .03em; }
 .pieza-boton { border: 1.5px solid var(--f-borde); background: #fff; color: var(--f-texto) !important; border-radius: 6px; padding: 6px 10px; font-size: .9375rem !important; font-weight: 700; }
 .pieza-boton:hover { border-color: var(--f); }
+.pieza-boton--opcional { border-style: dashed; }
+.explorador__indice > .pie { flex-basis: 100%; margin: 0; }
+.opcionales { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr)); gap: 16px 24px; }
+.opcionales .familia-x { align-content: flex-start; gap: 6px 12px; }
+.opcionales .pieza-enlace { text-align: left; }
+.bloque--ordenes .caja + .caja { margin-top: 12px; }
+.explorador__rutas, .vista--carpeta summary { overflow-wrap: anywhere; }
 .pieza-boton[aria-pressed="true"] { background: var(--f); border-color: var(--f); color: #fff !important; }
 .explorador__cab { padding: 12px 0 6px; }
 .explorador__familia { margin: 0; font-size: .875rem; font-weight: 800; color: var(--f-texto); text-transform: uppercase; letter-spacing: .05em; }
@@ -539,6 +546,10 @@ code.sin-corte { white-space: nowrap; }
 @media (max-width: 599px) {
   .mtabla--grafo td:first-child { min-width: 0; }
   .mtabla--fila td:first-child, .mtabla--relaciones .flecha { white-space: normal; }
+  /* en columnas estrechas las palabras se partían letra a letra: la tabla conserva su ancho y se desplaza dentro de su marco */
+  .mtabla--relaciones { min-width: 52rem; }
+  .mtabla--relaciones td:first-child { overflow-wrap: normal; min-width: 7.5rem; }
+  .mtabla--codigos, .mtabla--grafo { min-width: 40rem; }
 }
 /* versión 9: en el móvil el selector de piezas se pliega tras un botón y se llega directamente a la ficha */
 .explorador__otra { display: none; }
@@ -552,3 +563,21 @@ code.sin-corte { white-space: nowrap; }
 .codigo__l { display: grid; grid-template-columns: 4em minmax(0, 1fr); }
 .codigo__n { width: auto; }
 .codigo__t { min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+/* Conformidad: casos agrupados por familia de comprobación, con búsqueda y desplegar todo. */
+.variantes-barra { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; margin: 8px 0 12px; }
+.variantes-barra__buscar { flex: 1 1 18rem; min-width: 0; max-width: 32rem; padding: 8px 12px; border: 1px solid var(--mod-linea); border-radius: 8px; font: inherit; }
+.variantes-barra__boton { padding: 8px 14px; border: 1px solid var(--mod-linea); border-radius: 8px; background: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+.variantes-barra__boton:hover { border-color: var(--tinta-3); }
+.variantes-barra__estado { margin: 0; font-size: 14px; color: var(--tinta-3); }
+.variantes-grupos { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.variante-grupo { border: 1px solid var(--mod-linea); border-radius: 10px; background: #f8fafc; }
+.variante-grupo > summary { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 14px; cursor: pointer; font-family: var(--mono); }
+.variante-grupo__n { font-family: inherit; font-size: 13px; color: var(--tinta-3); }
+.variante-grupo > .variantes { padding: 0 10px 10px; }
+.variante[hidden], .variante-grupo[hidden] { display: none; }
+@media (min-width: 1180px) {
+  .variantes-grupos { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .variante-grupo > .variantes { grid-template-columns: minmax(0, 1fr); }
+}
+.descarga__descrito { border-top: 1px solid var(--mod-linea); margin-top: 14px; padding-top: 12px; }

@@ -1,1 +1,1 @@
-Cuando la conversación se compacte o se resuma, vuelve a leer la constitución y las reglas del proyecto antes de la siguiente edición; no te fíes del resumen para recordar lo prohibido.
+Cuando la conversación se compacte o se resuma, vuelve a leer la constitución (`docs/constitution.md`) y las reglas del proyecto (`AGENTS.md`) antes de la siguiente edición. Si el proyecto las guarda en otro sitio, léelas allí. No te fíes del resumen para recordar lo prohibido.

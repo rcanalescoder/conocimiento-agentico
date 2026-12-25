@@ -21,8 +21,8 @@
   ],
   "capacidadesPropuestas": [],
   "aplicabilidad": {
-    "es": "En un proyecto con el modelo común, usa `tareas.md` en lugar de `tasks.md`; los hooks del catálogo buscan esos nombres.",
-    "en": "In a project using the common model, keep the tasks in `tasks.md`; the catalogue hooks look for that name."
+    "es": "En el modelo común, contrasta `deltas.md` y `tasks.md` de `changes/<cambio>/` con el código y las pruebas. Si se pide un informe escrito, su lugar es `docs/reviews/REV-NNNN.md`. La revisión no autoriza correcciones.",
+    "en": "With the common model, compare `deltas.md` and `tasks.md` in `changes/<change>/` with the code and tests. If a written report is requested, it belongs in `docs/reviews/REV-NNNN.md`. The review does not authorise fixes."
   },
   "relaciones": [],
   "procedencia": {

@@ -52,15 +52,17 @@ const MEJORA = (indice) => {
     que: 'Fijar el orden de las listas antes de comparar', motivo: 'El contrato falló una vez por el orden', sesion: 'registro/elena/001', proponente: 'Elena', proyecto: 'tickets' };
 };
 
-/** Lo que haría el agente consolidador: la adaptación del equipo, en la carpeta equipo/ de la propuesta, y su nota. */
-function consolidaComoAgente(dir, contenido) {
+/** Lo que haría el agente consolidador: la adaptación del equipo, en la carpeta equipo/ de la propuesta, y su nota.
+ *  La ficha dice sobre qué versión de la base se hizo (adaptaBase), salvo que se pida lo contrario para probar el rechazo. */
+function consolidaComoAgente(dir, contenido, base, { sinAnclar = false } = {}) {
   const d = path.join(dir, 'equipo', 'artifacts', 'skills', 'EQ-S-ejemplo');
   fs.mkdirSync(d, { recursive: true });
   fs.writeFileSync(path.join(d, 'SKILL.md'), contenido);
   fs.writeFileSync(path.join(d, 'ficha.json'), JSON.stringify({
     id: 'EQ-S-ejemplo', alias: [], tipo: 'skill', papel: null, titulo: { es: 'ejemplo (equipo)' }, descripcion: { es: 'Adaptación del equipo.' },
     version: '1.0', huella: huellaDe(Buffer.from(contenido)), archivo: 'SKILL.md', versionAnterior: null, capacidades: ['CAP-0001'], capacidadesPropuestas: [],
-    aplicabilidad: { es: 'Proyectos del equipo' }, relaciones: [], procedencia: { fuente: 'equipo', iteracion: 'Trabajo en tickets' }, estado: 'propuesta', adapta: 'S-ejemplo'
+    aplicabilidad: { es: 'Proyectos del equipo' }, relaciones: [], procedencia: { fuente: 'equipo', iteracion: 'Trabajo en tickets' }, estado: 'propuesta', adapta: 'S-ejemplo',
+    ...(sinAnclar ? {} : { adaptaBase: { version: base.version, huella: base.huella } })
   }, null, 2) + '\n');
   fs.writeFileSync(path.join(dir, 'CONSOLIDACION.md'), '# Consolidación\n\nSe toma la regla del orden; nada se deja fuera.\n');
 }
@@ -113,7 +115,13 @@ test('el ciclo entero: proponer, consolidar, aprobar y enterarse', () => {
     fs.writeFileSync(path.join(dir, 'derivado', 'SKILL.md'), mejora.contenido);
 
     // 3. El agente del administrador consolida. Sin nota, no.
-    consolidaComoAgente(dir, mejora.contenido);
+    const base = indice.piezas.find((x) => x.id === 'S-ejemplo');
+    // Sin decir sobre qué versión de la base se hizo, no se consolida.
+    consolidaComoAgente(dir, mejora.contenido, base, { sinAnclar: true });
+    const sinAnclar = cli(raiz, 'consolida', 'PR-0001', '--por', 'Agente');
+    assert.notEqual(sinAnclar.codigo, 0);
+    assert.match(sinAnclar.texto, /EQ-S-ejemplo: adapta S-ejemplo y no dice sobre qué versión/);
+    consolidaComoAgente(dir, mejora.contenido, base);
     fs.rmSync(path.join(dir, 'CONSOLIDACION.md'));
     assert.match(cli(raiz, 'consolida', 'PR-0001', '--por', 'Agente').texto, /Falta .*CONSOLIDACION\.md/);
     fs.writeFileSync(path.join(dir, 'CONSOLIDACION.md'), '# Consolidación\n');
@@ -148,11 +156,11 @@ test('el ciclo entero: proponer, consolidar, aprobar y enterarse', () => {
     assert.match(llama(catalogo, 'novedades', { desde: '0.2.0' }).texto, /está al día/);
     const proyectoJorge = fs.mkdtempSync(path.join(os.tmpdir(), 'jorge-'));
     try {
-      fs.writeFileSync(path.join(proyectoJorge, 'conocimiento-agentico.json'), JSON.stringify({ version: '0.2.0', piezas: [] }));
+      fs.writeFileSync(path.join(proyectoJorge, 'agent-knowledge.json'), JSON.stringify({ version: '0.2.0', pieces: [] }));
       const calla = spawnSync('node', [MCP, '--acepto-aviso=1', '--catalogo', catalogo, '--novedades'], { cwd: proyectoJorge, encoding: 'utf8' });
       assert.equal(calla.status, 0);
       assert.equal(calla.stdout, '');
-      fs.writeFileSync(path.join(proyectoJorge, 'conocimiento-agentico.json'), JSON.stringify({ version: '0.1.0', piezas: [{ id: 'S-ejemplo', version: '1.0' }] }));
+      fs.writeFileSync(path.join(proyectoJorge, 'agent-knowledge.json'), JSON.stringify({ version: '0.1.0', pieces: [{ id: 'S-ejemplo', version: '1.0' }] }));
       const avisa = spawnSync('node', [MCP, '--acepto-aviso=1', '--catalogo', catalogo, '--novedades'], { cwd: proyectoJorge, encoding: 'utf8' });
       assert.equal(avisa.status, 0);
       assert.match(avisa.stdout, /hay novedades/);
@@ -168,7 +176,7 @@ test('dos mejoras de la misma pieza se juntan en una', () => {
     const m = MEJORA(indice);
     assert.equal(llama(catalogo, 'propose', m, ['--buzon', buzon]).error, false);
     assert.equal(llama(catalogo, 'propose', { ...m, contenido: m.contenido + 'Y repite las pruebas dos veces.\n', proponente: 'Jorge' }, ['--buzon', buzon]).error, false);
-    consolidaComoAgente(path.join(buzon, 'PR-0001'), m.contenido + 'Y repite las pruebas dos veces.\n');
+    consolidaComoAgente(path.join(buzon, 'PR-0001'), m.contenido + 'Y repite las pruebas dos veces.\n', indice.piezas.find((x) => x.id === 'S-ejemplo'));
     const c = cli(raiz, 'consolida', 'PR-0001', '--por', 'Agente', '--junta', 'PR-0002');
     assert.equal(c.codigo, 0, c.texto);
     const otra = JSON.parse(fs.readFileSync(path.join(buzon, 'PR-0002', 'propuesta.json'), 'utf8'));

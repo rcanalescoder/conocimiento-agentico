@@ -11,10 +11,13 @@
   "descripcion": {
     "es": "Crear, versionar, revisar y medir las skills del proyecto. Usar cuando una petición se repita en varias sesiones, cuando cambie una skill o cuando se quiera instalar una de terceros."
   },
-  "version": "1.0",
-  "huella": "sha256:09f1a90784f20fd413f915cc535c708b652ba75349968c9e80add7a29adda58a",
+  "version": "1.2",
+  "huella": "sha256:d3f29944f1f5f1e45e728ff5b99091dae05819f8ff4de8ef41a78882ff978a44",
   "archivo": "SKILL.md",
-  "versionAnterior": null,
+  "versionAnterior": {
+    "version": "1.1",
+    "huella": "sha256:4c3c6ed627f7b146107efb68175f5dc8be9c95251efa5c9338e8fde43a2d4112"
+  },
   "capacidades": [
     "CAP-0138"
   ],

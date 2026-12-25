@@ -3,7 +3,7 @@ name: scenarios
 description: Propose scenarios with Given, When and Then for each rule in a change and note the questions that the specification does not answer. Use when the requirements have been written and before preparing the edge cases.
 ---
 
-Version: 1.2
+Version: 1.4
 
 Do not use when: the rule does not yet have an identifier (write-requirements comes first) or what is needed is the table of boundary values (use edge-cases).
 
@@ -18,7 +18,7 @@ Process:
 6. Note the open questions next to the scenario, such as “pending: what happens if two identical operations arrive one after the other?”.
 7. WAIT: the people responsible review the scenarios, resolve the questions of meaning and ratify the ones they want to keep.
 
-Writes: one .feature file per capability in tests/, with the case identifier (for example, FR-001-C01) in the name of each scenario. The case must exist in cases/; cases/ admits no other files.
+Writes: if scenarios are used, one file per capability in tests/*.feature. The model preserves these files unchanged. Start each scenario name with the full case ID (for example, FR-001-C01), which must exist in cases/<requirement>.md.
 
 Limits: it does not decide what the business needs. Step definitions are test code and are written with write-tests.
 

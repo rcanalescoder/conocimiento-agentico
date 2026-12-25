@@ -9,26 +9,29 @@
     "es": "entregar"
   },
   "descripcion": {
-    "es": "Preparar la publicación de una versión y dejar escrito qué commit se publica, qué cambios lleva, con qué artefacto y cómo se vuelve a la anterior. Usar cuando los cambios estén integrados en la rama principal y alguien quiera publicar una versión."
+    "es": "Preparar la publicación de una versión y dejar escrito qué commit se publica, qué cambios lleva, con qué artefacto y cómo se vuelve a la anterior, después de comprobar que ese commit se construye y pasa las pruebas en una copia limpia. Usar cuando los cambios estén integrados en la rama principal y alguien quiera publicar una versión."
   },
-  "version": "1.0",
-  "huella": "sha256:1476174ead9bb061bef36034d3833a40e827be204f3e86ee2e22a484d5bc52a7",
+  "version": "1.3",
+  "huella": "sha256:a87495f32639fa161fe6db56d3fb5403bd396baec6edf2187d25b56bf71c7429",
   "archivo": "SKILL.md",
-  "versionAnterior": null,
+  "versionAnterior": {
+    "version": "1.2",
+    "huella": "sha256:37103d30b0247a6aa0d0b22626e98fdeb1f239d67d40edc3c41a548a08766946"
+  },
   "capacidades": [
     "CAP-0114",
     "CAP-0119"
   ],
-  "capacidadesPropuestas": [],
+  "capacidadesPropuestas": [
+    "CAP-0110"
+  ],
   "aplicabilidad": {
     "es": "Sin restricciones conocidas",
     "en": "No known restrictions"
   },
   "relaciones": [],
   "procedencia": {
-    "fuente": "libro",
-    "pagina": null
+    "fuente": "catalogo"
   },
-  "estado": "publicado-en-el-libro",
-  "huellaCatalogoLibro": "sha256:a140c85a6fad23d5a54924fda1f765c01e2179fc8b8ffd17313aeb9ce6a9c58f"
+  "estado": "propuesta"
 }

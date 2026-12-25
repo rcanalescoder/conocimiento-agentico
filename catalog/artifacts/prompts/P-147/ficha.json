@@ -1,0 +1,46 @@
+{
+  "id": "P-147",
+  "alias": [],
+  "tipo": "peticion",
+  "papel": null,
+  "titulo": {
+    "es": "Instalar dependencias y proteger la integración continua",
+    "en": "Installing dependencies and protecting continuous integration"
+  },
+  "descripcion": null,
+  "grupo": "Peticiones de control de versiones, integración y entrega",
+  "version": "1.1",
+  "huella": "sha256:e06a25e040e52baeb4395c452f691f8f65ece3c103407d6c92da50daeb01417e",
+  "archivo": "peticion.md",
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:ee7e626dfa0a2cf1a03e51f09cdedebfebf57a2062bb4277c69dcf7587186644"
+  },
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0103",
+    "CAP-0106",
+    "CAP-0110"
+  ],
+  "motivoPropuesta": {
+    "es": "Instala desde el fichero de bloqueo sin guiones de instalación, separa los datos de fuera de las órdenes de la CI y fija las acciones, las imágenes y los permisos del token."
+  },
+  "aplicabilidad": {
+    "es": "Proyectos con dependencias de terceros o con integración continua. Los ejemplos son de npm y de GitHub Actions; con otras herramientas se aplica la regla equivalente.",
+    "en": "Projects with third-party dependencies or continuous integration. The examples use npm and GitHub Actions; with other tools, apply the equivalent rule."
+  },
+  "relaciones": [
+    {
+      "tipo": "amplia",
+      "pieza": "P-044"
+    },
+    {
+      "tipo": "amplia",
+      "pieza": "P-059"
+    }
+  ],
+  "procedencia": {
+    "fuente": "catalogo"
+  },
+  "estado": "propuesta"
+}

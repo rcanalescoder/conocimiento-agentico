@@ -1,11 +1,11 @@
 {
   "formato": "metodo-sdd/1",
-  "version": "1.0.0",
-  "estado": "publicado",
-  "fecha": "2026-12-18",
+  "version": "2.1.0",
+  "estado": "propuesta",
+  "fecha": "2026-12-25",
   "nota": {
-    "es": "Esquema único del método. Fija dónde está cada cosa, cómo se identifica, qué estados tiene y qué valores de serie usan los hooks. Cada nombre es el publicado (D-03); los alias solo se aceptan al leer, nunca al escribir.",
-    "en": "Single schema of the method. It fixes where each thing is, how it is identified, which states it has and which default values the hooks use. Each name is the published one (D-03); aliases are accepted only when reading, never when writing. Each folder and file gives its Spanish name (ruta) and the name used in the English edition (en)."
+    "es": "Esquema único del método, para el modelo de datos 3.0 en obras. Fija dónde está cada cosa, cómo se identifica, qué estados tiene y qué valores de serie usan los hooks. Las rutas, las claves y los valores son identificadores en inglés y kebab-case, iguales en los dos idiomas; la prosa va en el idioma de la persona. Un proyecto anterior se pasa a estos nombres con la petición de migración.",
+    "en": "Single schema of the method, for data model 3.0, work in progress. It fixes where each thing is, how it is identified, which states it has and which default values the hooks use. Paths, keys and values are identifiers in English and kebab-case, the same in both languages; prose is written in the language of the person. An earlier project moves to these names with the migration request."
   },
   "decisiones": [
     "D-02",
@@ -13,14 +13,12 @@
     "D-25",
     "D-26",
     "D-27",
-    "D-28"
+    "D-28",
+    "D-53"
   ],
   "carpetas": {
     "intenciones": {
       "ruta": "intentions/",
-      "alias": [
-        "intenciones/"
-      ],
       "en": "intentions/",
       "descripcion": {
         "es": "El propósito del proyecto y cada petición de la persona, tal como llegó.",
@@ -29,9 +27,6 @@
     },
     "requisitos": {
       "ruta": "specs/",
-      "alias": [
-        "requisitos/"
-      ],
       "en": "specs/",
       "descripcion": {
         "es": "Un requisito por ficha, en la carpeta de su capacidad.",
@@ -40,10 +35,6 @@
     },
     "casos": {
       "ruta": "cases/",
-      "alias": [
-        "casos/",
-        "pruebas/casos/"
-      ],
       "en": "cases/",
       "descripcion": {
         "es": "Los casos de cada requisito, con su resultado esperado.",
@@ -52,9 +43,6 @@
     },
     "cambios": {
       "ruta": "changes/",
-      "alias": [
-        "cambios/"
-      ],
       "en": "changes/",
       "descripcion": {
         "es": "Un cambio abierto por carpeta: es una propuesta, no lo vigente.",
@@ -62,10 +50,7 @@
       }
     },
     "cambiosArchivados": {
-      "ruta": "changes/archivo/",
-      "alias": [
-        "changes/archive/"
-      ],
+      "ruta": "changes/archive/",
       "en": "changes/archive/",
       "descripcion": {
         "es": "Los cambios ya integrados en la rama principal.",
@@ -82,11 +67,6 @@
     },
     "decisiones": {
       "ruta": "adr/",
-      "alias": [
-        "decisiones/",
-        "docs/adr/",
-        "specs/decisiones/"
-      ],
       "en": "adr/",
       "descripcion": {
         "es": "Las decisiones técnicas con su motivo y las opciones descartadas.",
@@ -95,10 +75,6 @@
     },
     "pruebas": {
       "ruta": "tests/",
-      "alias": [
-        "pruebas/",
-        "test/"
-      ],
       "en": "tests/",
       "descripcion": {
         "es": "Las pruebas del proyecto.",
@@ -106,8 +82,8 @@
       }
     },
     "pruebasProtegidas": {
-      "ruta": "tests/dientes/",
-      "en": "tests/teeth/",
+      "ruta": "tests/protected/",
+      "en": "tests/protected/",
       "descripcion": {
         "es": "Una prueba por cada requisito ratificado que la persona protege.",
         "en": "One test for each ratified requirement that the person protects."
@@ -122,7 +98,7 @@
       }
     },
     "plantillas": {
-      "ruta": "docs/plantillas/",
+      "ruta": "docs/templates/",
       "en": "docs/templates/",
       "descripcion": {
         "es": "Las plantillas literales del catálogo, copiadas sin cambiarlas.",
@@ -130,20 +106,47 @@
       }
     },
     "desechables": {
-      "ruta": "desechables/",
+      "ruta": "throwaway/",
       "en": "throwaway/",
       "descripcion": {
         "es": "Lo que se puede borrar entero sin perder nada.",
         "en": "What can be deleted whole without losing anything."
       }
+    },
+    "pruebasCaracterizacion": {
+      "ruta": "tests/characterisation/",
+      "en": "tests/characterisation/",
+      "opcional": true,
+      "descripcion": {
+        "es": "Registran lo que hace hoy el código con entradas fijas. El comportamiento sigue sin acordar y estas pruebas quedan fuera del inventario de protegidas.",
+        "en": "Record what the code does today with fixed inputs. This behaviour has yet to be agreed and these tests stay out of the protected test inventory."
+      },
+      "escriben": [
+        "agent"
+      ],
+      "relacionadoCon": [
+        "observation",
+        "code-file"
+      ],
+      "apartados": {
+        "es": [
+          "Versión y entorno",
+          "Entradas fijas",
+          "Resultados observados",
+          "Variaciones entre ejecuciones"
+        ],
+        "en": [
+          "Version and environment",
+          "Fixed inputs",
+          "Observed results",
+          "Variations between runs"
+        ]
+      }
     }
   },
   "ficheros": {
     "proposito": {
-      "ruta": "intentions/proposito.md",
-      "alias": [
-        "specs/proposito.md"
-      ],
+      "ruta": "intentions/purpose.md",
       "en": "intentions/purpose.md",
       "descripcion": {
         "es": "Para qué existe el proyecto.",
@@ -151,12 +154,8 @@
       }
     },
     "glosario": {
-      "ruta": "docs/glosario.md",
-      "alias": [
-        "VOCABULARIO.md",
-        "docs/glossary.md"
-      ],
-      "plantilla": "glosario.md",
+      "ruta": "docs/glossary.md",
+      "plantilla": "glossary.md",
       "en": "docs/glossary.md",
       "descripcion": {
         "es": "Los términos del negocio, con ficha.",
@@ -164,31 +163,99 @@
       }
     },
     "metodo": {
-      "ruta": "docs/metodo.md",
+      "ruta": "docs/method.md",
       "en": "docs/method.md",
+      "opcional": true,
       "descripcion": {
-        "es": "Las palabras del método, iguales en todos los proyectos.",
-        "en": "The method words, the same in every project."
-      }
+        "es": "Define las palabras del método, el recorrido de un cambio y quién propone, comprueba y aprueba cada paso.",
+        "en": "Define the terms used in the method, how a change progresses and who proposes, checks and approves each step."
+      },
+      "escriben": [
+        "agent",
+        "person"
+      ],
+      "relacionadoCon": [
+        "glossary",
+        "change",
+        "commands"
+      ],
+      "apartados": {
+        "es": [
+          "Vocabulario del método",
+          "Recorrido de un cambio",
+          "Responsabilidades"
+        ],
+        "en": [
+          "Method vocabulary",
+          "How a change progresses",
+          "Responsibilities"
+        ]
+      },
+      "plantilla": "method.md"
     },
     "modeloDominio": {
-      "ruta": "docs/modelo-dominio.md",
+      "ruta": "docs/domain-model.md",
       "en": "docs/domain-model.md",
+      "opcional": true,
       "descripcion": {
-        "es": "Las cosas de las que trata la aplicación y cómo se relacionan.",
-        "en": "The things the application deals with and how they relate."
-      }
+        "es": "Explica con los términos del glosario qué representa cada concepto y qué regla obliga a cambiar varios datos a la vez.",
+        "en": "Use glossary terms to explain what each concept represents and which rules require several values to change together."
+      },
+      "escriben": [
+        "agent",
+        "person"
+      ],
+      "relacionadoCon": [
+        "glossary",
+        "requirement"
+      ],
+      "apartados": {
+        "es": [
+          "Entidades y objetos valor",
+          "Identidad y unidades",
+          "Agregados, raíces y reglas",
+          "Preguntas abiertas"
+        ],
+        "en": [
+          "Entities and value objects",
+          "Identity and units",
+          "Aggregates, roots and rules",
+          "Open questions"
+        ]
+      },
+      "plantilla": "domain-model.md"
     },
     "constitucion": {
-      "ruta": "docs/constitucion.md",
+      "ruta": "docs/constitution.md",
       "en": "docs/constitution.md",
+      "opcional": true,
       "descripcion": {
-        "es": "Las normas generales del proyecto.",
-        "en": "The general rules of the project."
-      }
+        "es": "Empareja cada regla del proyecto con la comprobación que la vigila. Separa las propuestas que aún carecen de comprobación.",
+        "en": "Pair each project rule with the check that enforces it. List proposed rules that still lack a check separately."
+      },
+      "escriben": [
+        "agent",
+        "person"
+      ],
+      "relacionadoCon": [
+        "decision",
+        "integration-policy",
+        "test"
+      ],
+      "apartados": {
+        "es": [
+          "Reglas y comprobaciones",
+          "Reglas pendientes de comprobación"
+        ],
+        "en": [
+          "Rules and checks",
+          "Rules awaiting checks"
+        ]
+      },
+      "plantilla": "constitution.md"
     },
     "relevo": {
-      "ruta": "docs/relevo.md",
+      "ruta": "docs/handover.md",
       "papel": "Estado del trabajo entre sesiones. Se conserva.",
       "en": "docs/handover.md",
       "descripcion": {
@@ -197,60 +264,212 @@
       }
     },
     "notaDeRelevo": {
-      "ruta": "desechables/punto-de-trabajo.md",
+      "ruta": "throwaway/workpoint.md",
       "papel": "Nota de paso que escriben los hooks. Se puede perder.",
-      "en": "throwaway/where-we-left-off.md",
+      "en": "throwaway/workpoint.md",
       "descripcion": {
         "es": "Nota de paso que escriben los hooks.",
         "en": "Hand-over note written by the hooks."
       }
     },
     "aprendizajes": {
-      "ruta": "docs/aprendizajes.md",
+      "ruta": "docs/lessons.md",
       "en": "docs/lessons.md",
+      "opcional": true,
       "descripcion": {
-        "es": "Lo aprendido que cambia la especificación, el código o una regla.",
-        "en": "What was learned that changes the specification, the code or a rule."
-      }
+        "es": "Vincula lo observado al cerrar un cambio con la corrección que conviene hacer en una regla, una especificación o el código.",
+        "en": "Link the evidence gathered when closing a change to a proposed correction to a rule, specification or piece of code."
+      },
+      "escriben": [
+        "agent",
+        "person"
+      ],
+      "relacionadoCon": [
+        "logbook",
+        "change",
+        "requirement"
+      ],
+      "apartados": {
+        "es": [
+          "Hecho y evidencia",
+          "Qué hemos aprendido",
+          "Cambio que se propone"
+        ],
+        "en": [
+          "Observation and evidence",
+          "What we learnt",
+          "Proposed change"
+        ]
+      },
+      "plantilla": "lessons.md"
     },
     "inventarioProtegidas": {
-      "ruta": "tests/dientes.yaml",
-      "plantilla": "dientes.yaml",
-      "en": "tests/teeth.yaml",
+      "ruta": "tests/protected-tests.yaml",
+      "plantilla": "protected-tests.yaml",
+      "en": "tests/protected-tests.yaml",
       "descripcion": {
         "es": "La lista de pruebas protegidas.",
         "en": "The list of protected tests."
       }
     },
     "estructura": {
-      "ruta": "contracts/estructura.json",
+      "ruta": "contracts/structure.json",
       "en": "contracts/structure.json",
+      "opcional": true,
       "descripcion": {
-        "es": "El plano: carpetas de cada parte y funciones que comparten.",
-        "en": "The map: folders of each part and the functions they share."
-      }
+        "es": "Indica qué carpetas pertenecen a cada parte y qué funciones utiliza una parte de otra.",
+        "en": "Identify the folders that belong to each part and the functions that one part calls in another."
+      },
+      "escriben": [
+        "agent",
+        "person"
+      ],
+      "relacionadoCon": [
+        "architecture",
+        "contract",
+        "code-file"
+      ],
+      "claves": {
+        "parts": {
+          "type": "list",
+          "item-keys": [
+            "part",
+            "folders"
+          ]
+        },
+        "calls": {
+          "type": "list",
+          "item-keys": [
+            "from",
+            "to",
+            "function",
+            "parameters"
+          ]
+        }
+      },
+      "plantilla": "structure.json"
     },
     "configuracionHooks": {
-      "ruta": ".claude/hooks/proyecto.json",
-      "alias": [
-        ".codex/hooks/proyecto.json"
-      ],
+      "ruta": ".claude/hooks/project.json",
       "en": ".claude/hooks/project.json",
       "descripcion": {
         "es": "Lo que el proyecto cambia de los valores de serie de los hooks.",
         "en": "What the project changes from the hooks' default values."
       }
+    },
+    "arquitectura": {
+      "ruta": "docs/architecture.md",
+      "en": "docs/architecture.md",
+      "opcional": true,
+      "descripcion": {
+        "es": "Sitúa las partes de la aplicación existente. Distingue lo que se observa en el código de las hipótesis y enlaza cada decisión con su comprobación.",
+        "en": "Map the parts of the existing application. Distinguish observations in the code from assumptions and link each decision to its check."
+      },
+      "escriben": [
+        "agent",
+        "person"
+      ],
+      "relacionadoCon": [
+        "code-file",
+        "decision",
+        "structure",
+        "observation"
+      ],
+      "apartados": {
+        "es": [
+          "Mapa de partes",
+          "Dependencias",
+          "Despliegue",
+          "Datos que salen del sistema",
+          "Decisiones y comprobaciones",
+          "Supuestos por confirmar"
+        ],
+        "en": [
+          "Map of application parts",
+          "Dependencies",
+          "Deployment",
+          "Data leaving the system",
+          "Decisions and checks",
+          "Assumptions to confirm"
+        ]
+      },
+      "plantilla": "architecture.md"
+    },
+    "politicaIntegracion": {
+      "ruta": "docs/integration-policy.yaml",
+      "en": "docs/integration-policy.yaml",
+      "opcional": true,
+      "descripcion": {
+        "es": "Define qué comprobar sobre el mismo commit que se va a integrar. Las tres claves contienen listas de rutas de prueba, rutas de fichero o carpeta y motivos de bloqueo, respectivamente.",
+        "en": "Define the checks for the exact commit to be integrated. The three keys hold lists of test paths, file or folder paths and reasons to stop work, respectively."
+      },
+      "escriben": [
+        "agent",
+        "person"
+      ],
+      "relacionadoCon": [
+        "delivery",
+        "protected-test-entry",
+        "constitution"
+      ],
+      "claves": {
+        "required-tests": {
+          "type": "list",
+          "required": true,
+          "item-type": "path"
+        },
+        "human-review-paths": {
+          "type": "list",
+          "required": true,
+          "item-type": "path-prefix"
+        },
+        "blocking-changes": {
+          "type": "list",
+          "required": true,
+          "item-type": "text"
+        }
+      },
+      "plantilla": "integration-policy.yaml"
+    },
+    "recuperacion": {
+      "ruta": "docs/recovery.md",
+      "en": "docs/recovery.md",
+      "opcional": true,
+      "descripcion": {
+        "es": "Contrasta lo que guarda la aplicación con lo que cubre la copia y registra el resultado de restaurarla en un entorno aislado.",
+        "en": "Compare the data the application stores with the contents of the backup and record the result of restoring it in isolation."
+      },
+      "escriben": [
+        "agent",
+        "person"
+      ],
+      "relacionadoCon": [
+        "architecture",
+        "logbook"
+      ],
+      "apartados": {
+        "es": [
+          "Qué se guarda",
+          "Qué recoge la copia",
+          "Cómo se restaura",
+          "Último ensayo"
+        ],
+        "en": [
+          "Stored data",
+          "Backup coverage",
+          "Restoration procedure",
+          "Last drill"
+        ]
+      },
+      "plantilla": "recovery.md"
     }
   },
   "cambio": {
-    "carpeta": "changes/{nombre}/",
+    "carpeta": "changes/{name}/",
     "nombre": "^[a-z0-9]+(-[a-z0-9]+)*$",
     "ficheros": {
       "propuesta": {
-        "nombre": "propuesta.md",
-        "alias": [
-          "proposal.md"
-        ],
+        "nombre": "proposal.md",
         "en": "proposal.md",
         "descripcion": {
           "es": "El motivo y el alcance del cambio.",
@@ -259,11 +478,6 @@
       },
       "deltas": {
         "nombre": "deltas.md",
-        "alias": [
-          "requirements.md",
-          "spec.md"
-        ],
-        "plantilla": "delta.md",
         "en": "deltas.md",
         "descripcion": {
           "es": "Lo que el cambio añade, modifica, elimina o renombra.",
@@ -272,9 +486,6 @@
       },
       "plan": {
         "nombre": "plan.md",
-        "alias": [
-          "design.md"
-        ],
         "en": "plan.md",
         "descripcion": {
           "es": "Cómo se hará el cambio.",
@@ -282,10 +493,7 @@
         }
       },
       "tareas": {
-        "nombre": "tareas.md",
-        "alias": [
-          "tasks.md"
-        ],
+        "nombre": "tasks.md",
         "en": "tasks.md",
         "descripcion": {
           "es": "Las tareas del cambio.",
@@ -293,85 +501,108 @@
         }
       },
       "cierre": {
-        "nombre": "cierre.md",
-        "plantilla": "cierre.md",
+        "nombre": "closing.md",
         "en": "closing.md",
         "descripcion": {
           "es": "La nota de cierre con la salida de las pruebas.",
           "en": "The closing note with the test output."
         }
+      },
+      "accionExterna": {
+        "nombre": "external-action-{action}.md",
+        "en": "external-action-{action}.md",
+        "opcional": true,
+        "descripcion": {
+          "es": "Guarda una petición por acción en la carpeta del cambio. La persona decide si la ejecuta. Anota los permisos que faltan sin incluir credenciales.",
+          "en": "Keep one request per action in the change folder. A person decides whether to carry it out. List missing permissions without including credentials."
+        },
+        "escriben": [
+          "agent"
+        ],
+        "relacionadoCon": [
+          "change",
+          "proposal",
+          "handover"
+        ],
+        "apartados": {
+          "es": [
+            "Acción solicitada",
+            "Destino",
+            "Contenido exacto",
+            "Motivo",
+            "Permisos que faltan"
+          ],
+          "en": [
+            "Requested action",
+            "Destination",
+            "Exact content",
+            "Reason",
+            "Missing permissions"
+          ]
+        },
+        "plantilla": "external-action.md"
       }
-    },
-    "siHayDos": "Si en la misma carpeta de cambio están el nombre publicado y uno de sus alias (tareas.md y tasks.md), es un error: no se sabe cuál manda."
+    }
   },
   "entidades": {
     "proposito": {
-      "fichero": "intentions/proposito.md",
+      "fichero": "intentions/purpose.md",
       "estados": "acuerdo"
     },
     "intencion": {
       "fichero": "intentions/{id}.md",
       "id": "^INT-\\d{4}$",
       "cabecera": {
+        "schema-version": "obligatoria",
+        "artifact-type": "obligatoria: intention",
         "id": "obligatoria",
         "status": "obligatoria",
         "ticket": "opcional: la clave del ticket de la empresa, tal como la escribe su herramienta (D-28)"
       },
-      "estados": "acuerdo"
+      "estados": "acuerdo",
+      "plantilla": "intention.md"
     },
     "requisito": {
-      "fichero": "specs/{capacidad}/{id}.md",
+      "fichero": "specs/{capability}/{id}.md",
       "id": "^(FR|NFR|SEC)-\\d{3}$",
       "citaDesdeFuera": "^[a-z][a-z0-9-]*:(FR|NFR|SEC)-\\d{3}$",
-      "plantilla": "requisito.md",
+      "plantilla": "requirement.md",
       "estados": "acuerdo",
       "cabecera": {
-        "schema_version": "obligatoria",
-        "artifact_type": "obligatoria: requirement",
+        "schema-version": "obligatoria",
+        "artifact-type": "obligatoria: requirement",
         "id": "obligatoria",
         "status": "obligatoria",
         "version": "obligatoria: entero que sube con cada modificación ratificada",
         "owner": "obligatoria",
         "capability": "obligatoria",
-        "uses_terms": "lista de identificadores del glosario",
-        "relations": "obligatoria: derives_from, decided_by, cases, verified_by, implemented_by",
-        "ratified_by": "obligatoria si status es ratified",
-        "ratified_at": "obligatoria si status es ratified",
-        "ratified_commit": "obligatoria si status es ratified",
-        "replaced_by": "obligatoria si status es deprecated: un requisito o «none»",
-        "deprecation_reason": "obligatoria si status es deprecated"
-      },
-      "aliasDeCabecera": {
-        "estado": "status",
-        "responsable": "owner",
-        "capacidad": "capability",
-        "relaciones": "relations",
-        "version_esquema": "schema_version",
-        "tipo": "artifact_type",
-        "ratified_on": "ratified_at"
+        "uses-terms": "lista de identificadores del glosario",
+        "relations": "obligatoria: derives-from, is-governed-by, is-implemented-by",
+        "ratified-by": "obligatoria si status es ratified",
+        "ratified-at": "obligatoria si status es ratified",
+        "ratified-commit": "obligatoria si status es ratified",
+        "replaced-by": "obligatoria si status es deprecated: un requisito o «none»",
+        "deprecation-reason": "obligatoria si status es deprecated"
       }
     },
     "caso": {
-      "fichero": "cases/{requisito}.md",
-      "alternativas": [
-        "cases/{requisito}.json"
-      ],
+      "fichero": "cases/{requirement}.md",
       "id": "^(FR|NFR|SEC)-\\d{3}-C\\d{2}$",
-      "plantilla": "casos.md",
-      "estados": "caso"
+      "plantilla": "cases.md",
+      "estados": "acuerdo"
     },
     "decision": {
-      "fichero": "adr/{numero}-{nombre}.md",
-      "id": "^(EQ-)?ADR-\\d{3}$",
-      "plantilla": "adr.md",
-      "estados": "decision",
+      "fichero": "adr/{id}.md",
+      "id": "^ADR-\\d{3}$",
+      "plantilla": "decision.md",
+      "estados": "acuerdo",
       "apartadoQueLeeH09": "Cómo se comprueba"
     },
     "termino": {
-      "fichero": "docs/glosario.md",
-      "id": "^[a-z][A-Za-z0-9]*$",
-      "citaDesdeFuera": "^[a-z][a-z0-9-]*:[a-z][A-Za-z0-9]*$",
-      "plantilla": "glosario.md",
+      "fichero": "docs/glossary.md",
+      "id": "^[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "citaDesdeFuera": "^[a-z][a-z0-9-]*:[a-z][a-z0-9]*(-[a-z0-9]+)*$",
+      "plantilla": "glossary.md",
       "estados": "acuerdo",
       "reglas": [
         "El identificador se fija al proponer el término y no cambia al ratificarlo, aunque el código se renombre (D-26).",
@@ -380,35 +611,39 @@
       ]
     },
     "pruebaProtegida": {
-      "fichero": "tests/dientes/{requisito}.test.{ext}",
-      "inventario": "tests/dientes.yaml",
-      "plantilla": "dientes.yaml",
+      "fichero": "tests/protected/{requirement}.{ext}",
+      "inventario": "tests/protected-tests.yaml",
+      "plantilla": "protected-tests.yaml",
       "claves": [
-        "requisito",
-        "version",
-        "prueba",
-        "valor",
-        "responsable"
-      ],
-      "aliasDeClaves": {
-        "requirement": "requisito",
-        "revision": "version",
-        "test": "prueba",
-        "value": "valor",
-        "espera": "valor",
-        "expects": "valor",
-        "owner": "responsable"
-      },
-      "clavesEn": [
         "requirement",
-        "revision",
+        "case",
+        "version",
         "test",
         "value",
         "owner"
       ],
-      "nota": {
-        "es": "En la edición inglesa las claves son las de clavesEn. En castellano, las de claves; las inglesas se leen como alias.",
-        "en": "In the English edition the keys are those in clavesEn. In Spanish, those in claves; the English ones are read as aliases."
+      "opcionales": {
+        "deliberate-failure": {
+          "claves": {
+            "change": {
+              "type": "text",
+              "required": true
+            },
+            "date": {
+              "type": "date",
+              "required": true
+            },
+            "detected-by": {
+              "type": "path",
+              "required": true,
+              "same-as": "test"
+            }
+          },
+          "descripcion": {
+            "es": "Si se ensayó la protección, anota en `change` qué se rompió a propósito, en `date` la fecha (AAAA-MM-DD) y en `detected-by` la ruta de la prueba que lo detectó (la de `test`). Omite el bloque completo si no hubo ensayo.",
+            "en": "If protection was tested, record what was deliberately broken in `change`, the date (YYYY-MM-DD) in `date` and the path of the test that caught it in `detected-by` (the same path as `test`). Omit the whole block if there was no trial."
+          }
+        }
       }
     },
     "piezaDelCatalogo": {
@@ -420,30 +655,9 @@
     "acuerdo": {
       "dondeSeEscribe": "status: en la cabecera; columna «Estado» en el glosario",
       "valores": {
-        "proposed": {
-          "alias": [
-            "propuesto",
-            "propuesta",
-            "borrador",
-            "draft"
-          ]
-        },
-        "ratified": {
-          "alias": [
-            "ratificado",
-            "ratificada",
-            "aprobado",
-            "aprobada",
-            "approved"
-          ]
-        },
+        "proposed": {},
+        "ratified": {},
         "deprecated": {
-          "alias": [
-            "retirado",
-            "retirada",
-            "obsoleto",
-            "obsoleta"
-          ],
           "nuevo": true
         }
       },
@@ -458,9 +672,9 @@
           "a": "ratified",
           "quien": "el responsable (owner)",
           "anota": [
-            "ratified_by",
-            "ratified_on",
-            "ratified_commit"
+            "ratified-by",
+            "ratified-at",
+            "ratified-commit"
           ]
         },
         {
@@ -468,7 +682,7 @@
           "a": "deprecated",
           "quien": "el responsable (owner)",
           "anota": [
-            "deprecation_reason"
+            "deprecation-reason"
           ]
         },
         {
@@ -476,8 +690,8 @@
           "a": "deprecated",
           "quien": "el responsable (owner)",
           "anota": [
-            "replaced_by",
-            "deprecation_reason"
+            "replaced-by",
+            "deprecation-reason"
           ],
           "como": "un cambio con el requisito en «Eliminados» de deltas.md"
         }
@@ -488,84 +702,45 @@
         "El agente nunca escribe ratified ni deprecated por su cuenta."
       ]
     },
-    "caso": {
-      "dondeSeEscribe": "columna «Estado» de la tabla de casos",
-      "valores": {
-        "ratificado": {
-          "alias": [
-            "ratified"
-          ]
-        },
-        "dudoso": {
-          "alias": [
-            "doubtful"
-          ]
-        }
-      }
-    },
-    "decision": {
-      "dondeSeEscribe": "línea «Estado:» del ADR",
-      "valores": {
-        "pendiente de ratificar": {
-          "alias": [
-            "pendiente",
-            "proposed"
-          ]
-        },
-        "aceptada": {
-          "alias": [
-            "accepted",
-            "ratified"
-          ],
-          "anota": "la fecha entre paréntesis"
-        },
-        "sustituida": {
-          "alias": [
-            "superseded"
-          ],
-          "anota": "«por ADR-NNN»"
-        }
-      }
-    },
     "cambio": {
       "dondeSeEscribe": "su carpeta",
       "valores": {
         "abierto": {
-          "ruta": "changes/{nombre}/"
+          "ruta": "changes/{name}/"
         },
         "archivado": {
-          "ruta": "changes/archivo/{nombre}/"
+          "ruta": "changes/archive/{name}/"
         }
       }
     }
   },
   "valoresDeSerie": {
-    "nota": {
+    "note": {
       "tipo": "ruta",
-      "valor": "desechables/punto-de-trabajo.md",
+      "valor": "throwaway/workpoint.md",
       "hooks": [
         "H-06",
         "H-07"
       ],
       "claveEn": "note"
     },
-    "alEmpezar": {
+    "onStart": {
       "tipo": "rutas",
       "valor": [
-        "docs/constitucion.md",
-        "docs/relevo.md",
-        "desechables/punto-de-trabajo.md"
+        "docs/constitution.md",
+        "docs/handover.md",
+        "throwaway/workpoint.md"
       ],
       "hooks": [
         "H-01"
       ],
       "claveEn": "onStart"
     },
-    "protegido.carpetas": {
+    "protected.folders": {
       "tipo": "rutas",
       "valor": [
         "cases/",
-        "tests/dientes/",
+        "tests/protected/",
         ".claude/",
         ".codex/"
       ],
@@ -575,11 +750,11 @@
       ],
       "claveEn": "protected.folders"
     },
-    "protegido.ficheros": {
+    "protected.files": {
       "tipo": "rutas",
       "valor": [
-        "docs/constitucion.md",
-        "tests/dientes.yaml"
+        "docs/constitution.md",
+        "tests/protected-tests.yaml"
       ],
       "hooks": [
         "H-02",
@@ -587,9 +762,9 @@
       ],
       "claveEn": "protected.files"
     },
-    "aprobadas": {
+    "approved": {
       "tipo": "ruta",
-      "valor": "tests/dientes.yaml",
+      "valor": "tests/protected-tests.yaml",
       "hooks": [
         "H-02",
         "H-08",
@@ -597,7 +772,7 @@
       ],
       "claveEn": "approved"
     },
-    "especificaciones": {
+    "specifications": {
       "tipo": "ruta",
       "valor": "specs/",
       "hooks": [
@@ -606,7 +781,7 @@
       ],
       "claveEn": "specifications"
     },
-    "codigo": {
+    "code": {
       "tipo": "expresion",
       "valor": "\\.(js|mjs|cjs|ts|tsx|jsx)$",
       "hooks": [
@@ -614,7 +789,7 @@
       ],
       "claveEn": "code"
     },
-    "pruebas": {
+    "tests": {
       "tipo": "texto",
       "valor": "npm test --silent",
       "hooks": [
@@ -622,7 +797,7 @@
       ],
       "claveEn": "tests"
     },
-    "minutos": {
+    "minutes": {
       "tipo": "numero",
       "valor": 5,
       "hooks": [
@@ -630,7 +805,7 @@
       ],
       "claveEn": "minutes"
     },
-    "cambios": {
+    "changes": {
       "tipo": "ruta",
       "valor": "changes",
       "hooks": [
@@ -641,9 +816,9 @@
       ],
       "claveEn": "changes"
     },
-    "tareas": {
+    "tasks": {
       "tipo": "ruta",
-      "valor": "tareas.md",
+      "valor": "tasks.md",
       "hooks": [
         "H-04",
         "H-05",
@@ -652,7 +827,7 @@
       ],
       "claveEn": "tasks"
     },
-    "acuerdos": {
+    "agreements": {
       "tipo": "rutas",
       "valor": [
         "specs",
@@ -664,9 +839,9 @@
       ],
       "claveEn": "agreements"
     },
-    "noEsCodigo": {
+    "notCode": {
       "tipo": "expresion",
-      "valor": "^(specs|cases|adr|contracts|changes|intentions|docs|desechables|\\.claude|\\.codex|\\.git)\\/",
+      "valor": "^(specs|cases|adr|contracts|changes|intentions|docs|throwaway|\\.claude|\\.codex|\\.git)\\/",
       "hooks": [
         "H-09"
       ],
@@ -676,56 +851,115 @@
   },
   "plantillas": {
     "carpetaEnElCatalogo": "metodo/plantillas/{idioma}/",
-    "carpetaEnElProyecto": "docs/plantillas/",
+    "carpetaEnElProyecto": "docs/templates/",
     "lista": {
-      "requisito.md": {
+      "requirement.md": {
         "usan": [
           "S-extraer-especificacion",
           "S-incorporar-cambio"
         ],
         "en": "requirement.md"
       },
-      "delta.md": {
-        "usan": [
-          "S-proponer-cambio",
-          "S-requisitos"
-        ],
-        "en": "delta.md"
-      },
-      "casos.md": {
+      "cases.md": {
         "usan": [
           "S-casos-limite"
         ],
         "en": "cases.md"
       },
-      "adr.md": {
+      "decision.md": {
         "usan": [
           "S-decisiones"
         ],
-        "en": "adr.md"
+        "en": "decision.md"
       },
-      "cierre.md": {
+      "intention.md": {
         "usan": [
-          "S-cierre"
+          "S-registrar-intencion"
         ],
-        "en": "closing.md"
+        "en": "intention.md"
       },
-      "dientes.yaml": {
+      "protected-tests.yaml": {
         "usan": [
           "S-diente",
           "S-cambiar-regla",
           "P-140"
         ],
-        "seCopiaA": "tests/dientes.yaml",
-        "en": "teeth.yaml"
+        "seCopiaA": "tests/protected-tests.yaml",
+        "en": "protected-tests.yaml"
       },
-      "glosario.md": {
+      "glossary.md": {
         "usan": [
           "S-requisitos",
           "P-010"
         ],
-        "seCopiaA": "docs/glosario.md",
         "en": "glossary.md"
+      },
+      "domain-model.md": {
+        "usan": [
+          "P-010",
+          "P-130",
+          "P-017"
+        ],
+        "en": "domain-model.md"
+      },
+      "method.md": {
+        "usan": [
+          "P-017",
+          "P-142"
+        ],
+        "en": "method.md"
+      },
+      "architecture.md": {
+        "usan": [
+          "P-016",
+          "P-053",
+          "P-143"
+        ],
+        "en": "architecture.md"
+      },
+      "constitution.md": {
+        "usan": [
+          "P-051",
+          "P-102",
+          "P-105"
+        ],
+        "en": "constitution.md"
+      },
+      "structure.json": {
+        "usan": [
+          "P-012",
+          "P-034",
+          "P-076",
+          "P-141"
+        ],
+        "en": "structure.json"
+      },
+      "lessons.md": {
+        "usan": [
+          "P-062",
+          "P-063",
+          "P-081"
+        ],
+        "en": "lessons.md"
+      },
+      "integration-policy.yaml": {
+        "usan": [
+          "P-068",
+          "P-128"
+        ],
+        "en": "integration-policy.yaml"
+      },
+      "recovery.md": {
+        "usan": [
+          "P-148"
+        ],
+        "en": "recovery.md"
+      },
+      "external-action.md": {
+        "usan": [
+          "P-145"
+        ],
+        "en": "external-action.md"
       }
     },
     "carpetaEnElProyectoEn": "docs/templates/",
@@ -734,38 +968,42 @@
       "en": "The agent copies each template from the catalogue without changing its form and fills in only the content. It does not invent others."
     }
   },
-  "valoresDeSerieEn": "Los valores de serie en la edición inglesa son los mismos con los nombres «en» de carpetas y ficheros (los de los hooks traducidos).",
+  "valoresDeSerieEn": "Los nombres de fichero, de carpeta, de clave y los valores de serie son los mismos en las dos ediciones.",
   "ficherosSinForma": [
     {
-      "ruta": "docs/arquitectura.md",
-      "en": "docs/architecture.md"
-    },
-    {
-      "ruta": "docs/guia-de-pruebas.md",
+      "ruta": "docs/testing-guide.md",
       "en": "docs/testing-guide.md"
     },
     {
-      "ruta": "docs/seguridad.md",
+      "ruta": "docs/security.md",
       "en": "docs/security.md"
     },
     {
-      "ruta": "docs/ensayos.md",
+      "ruta": "docs/trials.md",
       "en": "docs/trials.md"
     },
     {
-      "ruta": "docs/catalogo-proyectos.md",
+      "ruta": "docs/project-catalogue.md",
       "en": "docs/project-catalogue.md"
     },
     {
-      "ruta": "docs/manual/resumen.md",
+      "ruta": "docs/value-map.json",
+      "en": "docs/value-map.json"
+    },
+    {
+      "ruta": "docs/value-map.html",
+      "en": "docs/value-map.html"
+    },
+    {
+      "ruta": "docs/manual/summary.md",
       "en": "docs/manual/summary.md"
     },
     {
-      "ruta": "docs/manual/guia-de-uso.md",
+      "ruta": "docs/manual/user-guide.md",
       "en": "docs/manual/user-guide.md"
     },
     {
-      "ruta": "docs/manual/mantenimiento.md",
+      "ruta": "docs/manual/maintenance.md",
       "en": "docs/manual/maintenance.md"
     }
   ],
@@ -774,5 +1012,74 @@
       "ruta": "docs/manual/",
       "en": "docs/manual/"
     }
+  ],
+  "ordenes": {
+    "ruta": "./",
+    "opcional": true,
+    "siempre": [
+      "check",
+      "approve",
+      "check-model",
+      "start",
+      "stop"
+    ],
+    "sinRemoto": [
+      "integrate"
+    ],
+    "descripcion": {
+      "es": "Órdenes que se ejecutan desde la raíz. Cada proyecto tiene solo las que necesita. `integrate` se usa únicamente cuando el proyecto carece de remoto. Cada orden es un fichero ejecutable sin extensión con primera línea que empieza por `#!`.",
+      "en": "Commands you run from the project root. Each project has only the ones it needs. Use `integrate` only if the project has no remote. Each command is an executable file without an extension whose first line starts with `#!`."
+    },
+    "escriben": [
+      "agent",
+      "person"
+    ],
+    "relacionadoCon": [
+      "method",
+      "integration-policy",
+      "protected-test-entry"
+    ],
+    "uso": {
+      "es": {
+        "check": "Ejecutar las comprobaciones y las pruebas",
+        "approve": "Registrar la aprobación de la persona",
+        "check-model": "Comprobar el modelo del proyecto",
+        "start": "Arrancar la aplicación",
+        "stop": "Parar la aplicación",
+        "integrate": "Integrar localmente cuando no hay remoto"
+      },
+      "en": {
+        "check": "Run the checks and tests",
+        "approve": "Record human approval",
+        "check-model": "Check the project model",
+        "start": "Start the application",
+        "stop": "Stop the application",
+        "integrate": "Integrate locally when there is no remote"
+      }
+    }
+  },
+  "excepcionesDeRaiz": [
+    "AGENTS.md",
+    "CLAUDE.md",
+    ".claude",
+    ".github",
+    ".agents",
+    ".codex",
+    ".gitignore",
+    "Jenkinsfile"
+  ],
+  "rutasOpcionales": {
+    "notaPublicacion": {
+      "ruta": "docs/releases/{version}.md",
+      "en": "docs/releases/{version}.md"
+    },
+    "escenario": {
+      "ruta": "tests/{name}.feature",
+      "en": "tests/{name}.feature"
+    }
+  },
+  "carpetasExcluidas": [
+    "docs/model/",
+    "throwaway/"
   ]
 }

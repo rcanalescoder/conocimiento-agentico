@@ -8,12 +8,12 @@
   },
   "descripcion": null,
   "grupo": "Peticiones para preparar la portabilidad",
-  "version": "2.0",
-  "huella": "sha256:78cdd35a4ede03ab59d86eb867e7fb9e9670de5da84010acf9ef6c0874e92b56",
+  "version": "2.1",
+  "huella": "sha256:10597e1ed77ffc91efd6df92362aead32aacbeece751a057c44ebbccd87d049a",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:2151508e2b8831b4d5634d56bd01685786f0604a0dfccd6e6207e1a969f7db50"
+    "version": "2.0",
+    "huella": "sha256:78cdd35a4ede03ab59d86eb867e7fb9e9670de5da84010acf9ef6c0874e92b56"
   },
   "capacidades": [],
   "capacidadesPropuestas": [

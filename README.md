@@ -14,9 +14,22 @@ Cuando una persona programa con un agente de IA (Claude Code, Codex, Antigravity
 
 ## Qué hay aquí
 
-El catálogo que sale del libro y el del equipo de ejemplo, con sus 348 capacidades y las piezas que las cubren. El programa que lo genera y comprueba que todo lo publicado está aprobado. Un servidor MCP, que es la forma estándar de conectar herramientas a un agente: con él tu agente busca en el catálogo, descarga piezas, se entera de las novedades y, si tú le dejas, propone una mejora. La administración del equipo: el buzón de propuestas, la pantalla donde el administrador compara una mejora con la pieza de partida, y las versiones publicadas, que ya no se pueden cambiar. Y las páginas web que se publican en hardMent.
+El catálogo que sale del libro y el del equipo de ejemplo, con sus 349 capacidades y las piezas que las cubren. El programa que lo genera y comprueba que todo lo publicado está aprobado. Un servidor MCP, que es la forma estándar de conectar herramientas a un agente: con él tu agente busca en el catálogo, descarga piezas, se entera de las novedades y, si tú le dejas, propone una mejora. La administración del equipo: el buzón de propuestas, la pantalla donde el administrador compara una mejora con la pieza de partida, y las versiones publicadas, que ya no se pueden cambiar. Y las páginas web que se publican en hardMent.
 
 Puedes usarlo tal cual o como base para montar el catálogo de tu organización con tus propios activos, en tu propia infraestructura.
+
+## Un ejemplo de lo que cambia
+
+Cuando pides una aplicación, el agente resuelve lo que has pedido, pero no siempre te avisa de lo que has olvidado: las copias de seguridad, los permisos o qué ocurre si dos personas corrigen el mismo dato. El catálogo reúne esas cuestiones en un [mapa de valor](https://hardment.com/conocimiento-agentico/mapa-de-activos.html?lang=es). La petición de inicio (`P-150`) hace que el agente lo compare con tu proyecto, te enseñe lo que falta y te pregunte si quieres completarlo.
+
+Lo medimos con una aplicación para llevar los gastos de casa. Estos son los valores conseguidos, de 118 que se pueden comprobar en un proyecto:
+
+| | Petición ingenua | Con el catálogo | Al insistir |
+| --- | ---: | ---: | ---: |
+| Claude | 2 | 47 | 68 |
+| Codex | 5 | 31 | 60 |
+
+Es una sola ejecución por agente, de diciembre de 2026, con la edición 1.0.29; las posteriores no se han medido. El [ejemplo completo](https://hardment.com/conocimiento-agentico/caso.html?lang=es#valor-medido) explica qué mejoró, qué faltó, por qué y cuánto costó.
 
 ## Por dónde empezar
 

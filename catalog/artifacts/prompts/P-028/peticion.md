@@ -1,1 +1,1 @@
-Para cada regla, propón escenarios con Dado, Cuando y Entonces, y apunta las preguntas que la especificación no responde.
+Para cada regla, propón escenarios con Dado, Cuando y Entonces y apunta las preguntas que la especificación no responde. Identifica cada caso, por ejemplo `FR-001-C01`, en `cases/<requisito>.md` o donde el proyecto guarde sus casos. El nombre de la prueba empezará por ese identificador completo.

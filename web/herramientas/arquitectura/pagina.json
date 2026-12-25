@@ -1,0 +1,232 @@
+{
+  "nota": "Datos de la página «Arquitectura de hardMent» que no están en los ADR: grupos, nombre corto y resumen llano de cada decisión. Propuesta de Codex del 23/12/2026 (docs/propuestas/pagina-arquitectura/propuesta-codex.md). El texto de cada decisión sale siempre de docs/arquitectura/adr/.",
+  "grupos": [
+    {
+      "id": "proyecto",
+      "titulo": [
+        "Cómo se organiza y se comprueba un proyecto",
+        "How a project is organised and checked"
+      ],
+      "adrs": [
+        "ADR-001",
+        "ADR-002",
+        "ADR-003",
+        "ADR-004"
+      ]
+    },
+    {
+      "id": "terminos",
+      "titulo": [
+        "Qué significan los términos y cómo se comparan",
+        "What terms mean and how they are compared"
+      ],
+      "adrs": [
+        "ADR-006",
+        "ADR-007",
+        "ADR-005",
+        "ADR-009",
+        "ADR-008"
+      ]
+    },
+    {
+      "id": "cambios",
+      "titulo": [
+        "Qué se conserva cuando algo cambia",
+        "What is kept when something changes"
+      ],
+      "adrs": [
+        "ADR-010",
+        "ADR-011",
+        "ADR-012",
+        "ADR-013"
+      ]
+    }
+  ],
+  "adrs": {
+    "ADR-001": {
+      "corto": [
+        "Estructura común",
+        "Common structure"
+      ],
+      "resumen": [
+        "Todos los proyectos siguen el mismo modelo de carpetas y ficheros, y las ampliaciones se proponen como cambios de ese modelo común.",
+        "Every project follows the same model of folders and files, and extensions are proposed as changes to that shared model."
+      ]
+    },
+    "ADR-002": {
+      "corto": [
+        "Comprobación del modelo",
+        "Checking the model"
+      ],
+      "resumen": [
+        "El modelo es formal y el catálogo reparte un comprobador de referencia; cada proyecto puede usarlo o escribir el suyo.",
+        "The model is formal and the catalogue ships a reference checker; each project can use it or write its own."
+      ]
+    },
+    "ADR-003": {
+      "corto": [
+        "Lectura de los proyectos",
+        "Reading projects"
+      ],
+      "resumen": [
+        "Se propone que todas las herramientas usen un lector común para interpretar de la misma manera los ficheros de cada proyecto.",
+        "The proposal is that every tool uses one shared reader so that they all interpret each project's files in the same way."
+      ]
+    },
+    "ADR-004": {
+      "corto": [
+        "Resultados exigidos a cada pieza",
+        "What each piece must produce"
+      ],
+      "resumen": [
+        "En las salidas en fichero o mixtas, el contrato de cada pieza dice si su resultado se exige en cuanto aparece el documento de entrada (por defecto, `source`) o solo cuando alguien elige esa pieza.",
+        "For file or mixed outputs, each piece's contract says whether its output is required as soon as the input document appears (by default, `source`) or only when someone chooses that piece."
+      ]
+    },
+    "ADR-005": {
+      "corto": [
+        "Margen de comparación",
+        "Comparison margin"
+      ],
+      "resumen": [
+        "El margen admitido se indica junto a la unidad de cada término; si no se indica, los valores tienen que coincidir exactamente.",
+        "The accepted margin is stated next to each term's unit; if none is stated, the values must match exactly."
+      ]
+    },
+    "ADR-006": {
+      "corto": [
+        "Glosarios de proyecto",
+        "Project glossaries"
+      ],
+      "resumen": [
+        "Cada proyecto define sus términos en un glosario propio, y la organización mantiene los conceptos que comparten varios proyectos.",
+        "Each project defines its terms in its own glossary, and the organisation looks after the concepts that several projects share."
+      ]
+    },
+    "ADR-007": {
+      "corto": [
+        "Identidad de los términos",
+        "Identity of terms"
+      ],
+      "resumen": [
+        "Cada término conserva su identificador aunque cambie el nombre de la variable que lo representa en el código.",
+        "Each term keeps its identifier even if the name of the variable that represents it in the code changes."
+      ]
+    },
+    "ADR-008": {
+      "corto": [
+        "Vocabulario compartido",
+        "Shared vocabulary"
+      ],
+      "resumen": [
+        "Se recomienda esperar a que el vocabulario común supere las pruebas previstas y una revisión independiente antes de adoptarlo.",
+        "The advice is to wait until the shared vocabulary passes its planned tests and an independent review before adopting it."
+      ]
+    },
+    "ADR-009": {
+      "corto": [
+        "Equivalencia entre conceptos",
+        "Equivalent concepts"
+      ],
+      "resumen": [
+        "Dos términos de vocabularios distintos son equivalentes cuando lo acepta la persona responsable del vocabulario de destino.",
+        "Two terms from different vocabularies are equivalent when the person responsible for the target vocabulary accepts it."
+      ]
+    },
+    "ADR-010": {
+      "corto": [
+        "Identidad de los requisitos",
+        "Identity of requirements"
+      ],
+      "resumen": [
+        "Cada requisito conserva su identificador local y, cuando se cita desde otro proyecto, se añade su contexto de origen, como en pagos:FR-018.",
+        "Each requirement keeps its local identifier and, when another project cites it, its home context is added, as in pagos:FR-018."
+      ]
+    },
+    "ADR-011": {
+      "corto": [
+        "Identidad de las peticiones",
+        "Identity of requests"
+      ],
+      "resumen": [
+        "Las peticiones conservan su identificador aunque cambie el gestor de tickets, porque la clave externa se guarda aparte.",
+        "Requests keep their identifier even if the ticketing tool changes, because the external key is stored separately."
+      ]
+    },
+    "ADR-012": {
+      "corto": [
+        "Nombres universales",
+        "Universal names"
+      ],
+      "resumen": [
+        "Una única definición del modelo fija los nombres técnicos en inglés y con guiones, y los rótulos se muestran en el idioma de quien lee.",
+        "A single definition of the model fixes the technical names in English with hyphens, and labels are shown in the reader's language."
+      ]
+    },
+    "ADR-013": {
+      "corto": [
+        "Ediciones publicadas",
+        "Published editions"
+      ],
+      "resumen": [
+        "Cada edición del catálogo conserva su contenido, su versión y su huella; cualquier cambio exige publicar una edición nueva.",
+        "Each catalogue edition keeps its content, version and fingerprint; any change means publishing a new edition."
+      ]
+    }
+  },
+  "mapa": {
+    "ADR-003": [
+      0,
+      0
+    ],
+    "ADR-004": [
+      0,
+      1.2
+    ],
+    "ADR-005": [
+      0,
+      2.4
+    ],
+    "ADR-002": [
+      1,
+      1.2
+    ],
+    "ADR-012": [
+      2,
+      0.9
+    ],
+    "ADR-009": [
+      3,
+      0
+    ],
+    "ADR-007": [
+      3,
+      1.2
+    ],
+    "ADR-008": [
+      3,
+      2.4
+    ],
+    "ADR-006": [
+      4,
+      1.2
+    ]
+  },
+  "notaMapa": "Columna y fila de cada decisión con relaciones en el mapa; las que no tienen relaciones van solas a la fila de abajo.",
+  "rotulosMapa": [
+    {
+      "columna": 0,
+      "texto": [
+        "Modelo del proyecto",
+        "Project model"
+      ]
+    },
+    {
+      "columna": 3,
+      "texto": [
+        "Glosario",
+        "Glossary"
+      ]
+    }
+  ]
+}

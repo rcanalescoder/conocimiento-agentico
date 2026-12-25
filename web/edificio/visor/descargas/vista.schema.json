@@ -1,0 +1,1487 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "visor-sdd/1",
+  "title": "vista.json: lo que el visor sabe de un proyecto",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "formato",
+    "generado",
+    "origen",
+    "proyecto",
+    "cobertura",
+    "piezas",
+    "vinculos",
+    "programas",
+    "estados",
+    "peticiones",
+    "discrepancias",
+    "avisos"
+  ],
+  "properties": {
+    "formato": {
+      "const": "visor-sdd/1"
+    },
+    "generado": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+    },
+    "origen": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tipo"
+      ],
+      "properties": {
+        "tipo": {
+          "enum": [
+            "extractor",
+            "guion"
+          ]
+        },
+        "version": {
+          "type": "string"
+        },
+        "autor": {
+          "type": "string"
+        },
+        "nota": {
+          "type": "string"
+        }
+      }
+    },
+    "proyecto": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "nombre",
+        "rama",
+        "commit"
+      ],
+      "properties": {
+        "nombre": {
+          "type": "string",
+          "minLength": 1
+        },
+        "descripcion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "rama": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "servidor": {
+          "description": "Obsoleto desde D24: ahora va en `local.servidor`. Los casos antiguos lo traen aquí.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "rama",
+            "commit",
+            "delante",
+            "detras"
+          ],
+          "properties": {
+            "rama": {
+              "type": "string"
+            },
+            "commit": {
+              "type": "string"
+            },
+            "delante": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Commits de la rama que el servidor no tiene."
+            },
+            "detras": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Commits del servidor que la rama no tiene."
+            }
+          }
+        },
+        "idioma": {
+          "enum": [
+            "es",
+            "en"
+          ],
+          "description": "Idioma de la interfaz del visor para este caso. Si falta, castellano."
+        }
+      }
+    },
+    "cobertura": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "estructura",
+        "enlaces",
+        "verja",
+        "valores"
+      ],
+      "properties": {
+        "estructura": {
+          "type": "boolean"
+        },
+        "enlaces": {
+          "enum": [
+            "completos",
+            "parcial",
+            "ninguno"
+          ]
+        },
+        "verja": {
+          "enum": [
+            "registrada",
+            "configurada",
+            "ninguna"
+          ]
+        },
+        "valores": {
+          "enum": [
+            "declarados",
+            "parcial",
+            "ninguno"
+          ]
+        }
+      }
+    },
+    "piezas": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/pieza"
+      }
+    },
+    "vinculos": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/vinculo"
+      }
+    },
+    "programas": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/programa"
+      }
+    },
+    "estados": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/estado"
+      }
+    },
+    "peticiones": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/peticion"
+      }
+    },
+    "discrepancias": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/discrepancia"
+      }
+    },
+    "avisos": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/aviso"
+      }
+    },
+    "contenidos": {
+      "type": "object",
+      "description": "Texto de los ficheros, una vez por versión (D12): clave = huella del blob en Git (12 caracteres). Opcional.",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "pendientes": {
+      "type": "array",
+      "description": "Vínculos previstos (D16) cuyo destino no existe al terminar la historia: el cambio que los escribe sigue abierto o nunca llegó a dar de alta lo que anunciaba.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "pieza",
+          "destino",
+          "tipo",
+          "procedencia"
+        ],
+        "properties": {
+          "pieza": {
+            "type": "string"
+          },
+          "destino": {
+            "type": "string",
+            "description": "identificador del requisito o del caso que debería existir"
+          },
+          "entidad": {
+            "enum": [
+              "requisito",
+              "caso",
+              null
+            ]
+          },
+          "sentido": {
+            "enum": [
+              "saliente",
+              "entrante"
+            ]
+          },
+          "tipo": {
+            "$ref": "#/$defs/vinculo/properties/tipo"
+          },
+          "campo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "procedencia": {
+            "$ref": "#/$defs/procedencia"
+          },
+          "fuente": {
+            "$ref": "#/$defs/fuente"
+          },
+          "regla": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "estados": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "local": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clon"
+      ],
+      "description": "Metadatos de este clon (D24): no forman parte de la parte determinista de la vista.",
+      "properties": {
+        "clon": {
+          "type": "string",
+          "description": "nombre de la carpeta del clon"
+        },
+        "nombreDelClon": {
+          "type": "boolean",
+          "description": "true si proyecto.nombre salió del nombre del clon porque no se pidió otro"
+        },
+        "servidor": {
+          "description": "Obsoleto desde D24: ahora va en `local.servidor`. Los casos antiguos lo traen aquí.",
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "rama",
+            "commit",
+            "delante",
+            "detras"
+          ],
+          "properties": {
+            "rama": {
+              "type": "string"
+            },
+            "commit": {
+              "type": "string"
+            },
+            "delante": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Commits de la rama que el servidor no tiene."
+            },
+            "detras": {
+              "type": "integer",
+              "minimum": 0,
+              "description": "Commits del servidor que la rama no tiene."
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "procedencia": {
+      "enum": [
+        "declarado",
+        "inferido",
+        "deducido",
+        "guion"
+      ]
+    },
+    "fuente": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "ruta o ruta:línea donde consta"
+    },
+    "tipoPieza": {
+      "enum": [
+        "proposito",
+        "intencion",
+        "cambio",
+        "requisito",
+        "caso",
+        "decision",
+        "contrato",
+        "codigo",
+        "prueba",
+        "evidencia",
+        "verja",
+        "instrucciones",
+        "revision",
+        "hallazgo",
+        "comportamiento",
+        "termino",
+        "otro",
+        "glosario",
+        "bitacora",
+        "relevo",
+        "metodo",
+        "dominio",
+        "leeme",
+        "capacidad",
+        "pareja"
+      ]
+    },
+    "valor": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "pieza": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "tipo",
+        "ruta",
+        "titulo",
+        "procedencia"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "tipo": {
+          "$ref": "#/$defs/tipoPieza"
+        },
+        "ruta": {
+          "type": "string"
+        },
+        "contenedor": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "ident": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "titulo": {
+          "type": "string"
+        },
+        "descripcion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "estado": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "protegida": {
+          "type": "boolean"
+        },
+        "responsables": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "vigila": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "clave"
+            ],
+            "properties": {
+              "clave": {
+                "type": "string"
+              },
+              "nombre": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "unidad": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "procedencia": {
+          "$ref": "#/$defs/procedencia"
+        },
+        "fuente": {
+          "$ref": "#/$defs/fuente"
+        },
+        "regla": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Con `procedencia: deducido`, la regla con la que el visor dedujo el tipo de la pieza (D28): `tipo-por-ruta` o `tipo-por-presentacion`."
+        },
+        "rutas": {
+          "type": "array",
+          "description": "Historial de rutas de una pieza que cambia de carpeta al archivarse (D29), con los estados en que vivió en cada una.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ruta",
+              "estados"
+            ],
+            "properties": {
+              "ruta": {
+                "type": "string"
+              },
+              "estados": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        },
+        "vigencias": {
+          "type": "array",
+          "description": "La ficha de la pieza por vigencia (D32, D38): estado, fuente, protección, tipo, procedencia, regla, responsables y unidades, por tramos de estados. Los campos de la pieza son los del último estado.",
+          "items": {
+            "allOf": [
+              {
+                "$ref": "#/$defs/ficha"
+              }
+            ],
+            "type": "object",
+            "required": [
+              "estados"
+            ],
+            "properties": {
+              "estados": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "unevaluatedProperties": false
+          }
+        },
+        "propietario": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Persona que responde del documento (`owner`). No es quien lo aprueba: eso es `responsables` (CODEOWNERS)."
+        },
+        "ratificadoPor": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Persona que ratificó el documento (`ratified-by`)."
+        }
+      }
+    },
+    "vinculo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "de",
+        "a",
+        "tipo",
+        "procedencia"
+      ],
+      "properties": {
+        "de": {
+          "type": "string"
+        },
+        "a": {
+          "type": "string"
+        },
+        "tipo": {
+          "enum": [
+            "sirve",
+            "origina",
+            "condiciona",
+            "concreta",
+            "cumple",
+            "limita",
+            "comprueba",
+            "protege",
+            "autoriza",
+            "usa",
+            "lanza",
+            "cierra",
+            "vigila",
+            "menciona",
+            "revisa",
+            "rige",
+            "relaciona",
+            "amplia",
+            "calcula",
+            "pertenece",
+            "sustituye",
+            "resultado",
+            "modifica",
+            "elimina",
+            "renombra"
+          ]
+        },
+        "clave": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "campo": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "procedencia": {
+          "$ref": "#/$defs/procedencia"
+        },
+        "fuente": {
+          "$ref": "#/$defs/fuente"
+        },
+        "regla": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "estados": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Estados en que el vínculo está declarado o se infiere. Si falta, vale en todos los estados en que existen sus dos extremos."
+        },
+        "previsto": {
+          "type": "boolean",
+          "description": "Vínculo previsto (D16): lo escribe un cambio abierto hacia algo que ese mismo cambio da de alta (un requisito o un caso que su delta añade) y que todavía no existe en la rama. Vale solo en los estados que dice `estados`; no es un enlace roto."
+        },
+        "origen": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Rutas reales de los extremos cuando difieren de su identidad archivada (D29): lo que el vínculo decía mientras el cambio estaba abierto.",
+          "properties": {
+            "de": {
+              "type": "string"
+            },
+            "a": {
+              "type": "string"
+            }
+          }
+        },
+        "simbolo": {
+          "type": "string",
+          "description": "En un vínculo `vigila`, el símbolo del fichero de código que lleva el valor (D39): dos requisitos pueden vigilar la misma clave en un mismo fichero por constantes distintas."
+        }
+      }
+    },
+    "programa": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "nombre",
+        "orden",
+        "procedencia"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "nombre": {
+          "type": "string"
+        },
+        "orden": {
+          "type": "string"
+        },
+        "pieza": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "procedencia": {
+          "$ref": "#/$defs/procedencia"
+        },
+        "fuente": {
+          "$ref": "#/$defs/fuente"
+        }
+      }
+    },
+    "estado": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "titulo",
+        "piezas",
+        "valores"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fecha": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "titulo": {
+          "type": "string"
+        },
+        "piezas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "valores": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/valor"
+            }
+          }
+        },
+        "enlaces": {
+          "enum": [
+            "completos",
+            "parcial",
+            "ninguno"
+          ],
+          "description": "Cobertura de enlaces en este estado (D11). Si falta, se usa la del proyecto."
+        },
+        "ficheros": {
+          "type": "object",
+          "description": "Ruta → huella en «contenidos» de cada fichero de texto de este estado (D12). Opcional.",
+          "additionalProperties": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "resultado": {
+      "enum": [
+        "pasa",
+        "falla",
+        "no-ejecutado"
+      ]
+    },
+    "verja": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "required": [
+        "procedencia",
+        "resultados"
+      ],
+      "properties": {
+        "procedencia": {
+          "enum": [
+            "registrada",
+            "deducido",
+            "guion"
+          ]
+        },
+        "resultados": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/resultado"
+          }
+        },
+        "fuente": {
+          "$ref": "#/$defs/fuente"
+        },
+        "nota": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "cambioPaso": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "pieza",
+        "accion"
+      ],
+      "properties": {
+        "pieza": {
+          "type": "string"
+        },
+        "accion": {
+          "enum": [
+            "crea",
+            "modifica",
+            "borra"
+          ]
+        },
+        "valores": {
+          "type": "object",
+          "additionalProperties": {
+            "$ref": "#/$defs/valor"
+          }
+        },
+        "diff": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "diff unificado del fichero (git diff -U3), recortado; null si es binario o no consta"
+        },
+        "truncado": {
+          "type": "boolean"
+        },
+        "lineas": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "mas": {
+              "type": "integer"
+            },
+            "menos": {
+              "type": "integer"
+            }
+          }
+        }
+      }
+    },
+    "paso": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "n",
+        "titulo",
+        "cambian"
+      ],
+      "properties": {
+        "n": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "titulo": {
+          "type": "string"
+        },
+        "texto": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "quien": {
+          "enum": [
+            "persona",
+            "agente",
+            "oraculo",
+            "trinquete",
+            "verja",
+            null
+          ]
+        },
+        "commit": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cambian": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/cambioPaso"
+          }
+        },
+        "ratifica": {
+          "type": "boolean"
+        },
+        "paquete": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": "string"
+          }
+        },
+        "verja": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": {
+            "$ref": "#/$defs/resultado"
+          }
+        },
+        "aprueba": {
+          "enum": [
+            "espera",
+            "aprobada",
+            null
+          ]
+        },
+        "foco": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "enlaces": {
+          "enum": [
+            "completos",
+            "parcial",
+            "ninguno"
+          ],
+          "description": "Cobertura de enlaces en este paso (D11). Si falta, la del estado de partida."
+        },
+        "fase": {
+          "enum": [
+            "propuesta",
+            "ratificacion",
+            "implementacion",
+            "integracion",
+            "abandono",
+            "posterior"
+          ],
+          "description": "Fase del paso, deducida de datos declarados del commit (D17). Con `procedencia: deducido`, `regla` dice cuál."
+        },
+        "procedencia": {
+          "$ref": "#/$defs/procedencia"
+        },
+        "regla": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "estado": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "El estado de la rama que es la instantánea de este paso (D23), cuando el commit del paso está en la rama pintada. Con él el visor no reconstruye las piezas: usa las del estado."
+        },
+        "piezas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Las piezas de la instantánea del commit del paso, cuando ese commit no está en la rama pintada (un paso de una rama de trabajo fusionada) (D23)."
+        },
+        "valores": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/valor"
+            }
+          }
+        },
+        "vinculos": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/vinculo"
+          },
+          "description": "Los vínculos de la instantánea de este commit cuando no está en la rama pintada (un paso de una rama fusionada) (D26). Si el paso tiene `estado`, valen los vínculos de ese estado."
+        },
+        "fichas": {
+          "type": "object",
+          "description": "Ficha de las piezas en la instantánea de un paso de rama fusionada (D32, D38), solo donde difiere de la del último estado.",
+          "additionalProperties": {
+            "$ref": "#/$defs/ficha"
+          }
+        },
+        "previstos": {
+          "type": "array",
+          "description": "Vínculos previstos (D16, D38) de la instantánea de este commit de una rama fusionada, resueltos contra la rama al terminar.",
+          "items": {
+            "$ref": "#/$defs/vinculo"
+          }
+        },
+        "pendientes": {
+          "type": "array",
+          "description": "Previstos de la instantánea de este commit cuyo destino no existe al terminar (D16, D38).",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pieza",
+              "destino",
+              "tipo",
+              "procedencia"
+            ],
+            "properties": {
+              "pieza": {
+                "type": "string"
+              },
+              "destino": {
+                "type": "string",
+                "description": "identificador del requisito o del caso que debería existir"
+              },
+              "entidad": {
+                "enum": [
+                  "requisito",
+                  "caso",
+                  null
+                ]
+              },
+              "sentido": {
+                "enum": [
+                  "saliente",
+                  "entrante"
+                ]
+              },
+              "tipo": {
+                "$ref": "#/$defs/vinculo/properties/tipo"
+              },
+              "campo": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "procedencia": {
+                "$ref": "#/$defs/procedencia"
+              },
+              "fuente": {
+                "$ref": "#/$defs/fuente"
+              },
+              "regla": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "estados": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "peticion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "antes",
+        "despues",
+        "situacion",
+        "ficheros",
+        "commits"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "titulo": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "intencion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "frase": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cambio": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "antes": {
+          "type": "string"
+        },
+        "despues": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "situacion": {
+          "enum": [
+            "integrada",
+            "abandonada",
+            "abierta",
+            "borrador",
+            "sin-peticion"
+          ]
+        },
+        "commits": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "commit"
+            ],
+            "properties": {
+              "commit": {
+                "type": "string"
+              },
+              "fecha": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "mensaje": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "ficheros": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pieza",
+              "accion"
+            ],
+            "properties": {
+              "pieza": {
+                "type": "string"
+              },
+              "accion": {
+                "enum": [
+                  "crea",
+                  "modifica",
+                  "borra"
+                ]
+              },
+              "diff": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "diff unificado del fichero (git diff -U3), recortado; null si es binario o no consta"
+              },
+              "truncado": {
+                "type": "boolean"
+              },
+              "lineas": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "additionalProperties": false,
+                "properties": {
+                  "mas": {
+                    "type": "integer"
+                  },
+                  "menos": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ratificacion": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "procedencia"
+          ],
+          "properties": {
+            "quien": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "fecha": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "procedencia": {
+              "$ref": "#/$defs/procedencia"
+            },
+            "fuente": {
+              "$ref": "#/$defs/fuente"
+            }
+          }
+        },
+        "verja": {
+          "$ref": "#/$defs/verja"
+        },
+        "aprobacion": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "estado",
+            "procedencia",
+            "quien"
+          ],
+          "properties": {
+            "quien": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "procedencia": {
+              "$ref": "#/$defs/procedencia"
+            },
+            "fuente": {
+              "$ref": "#/$defs/fuente"
+            },
+            "estado": {
+              "enum": [
+                "acreditada",
+                "prevista"
+              ],
+              "description": "acreditada: hay constancia de que aprobó (revisión registrada, guion). prevista: solo se sabe a quién le toca, por ejemplo por CODEOWNERS."
+            }
+          }
+        },
+        "pasos": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "$ref": "#/$defs/paso"
+          }
+        },
+        "nota": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "de dónde sale lo que cuenta esta petición, si no es del repositorio"
+        },
+        "procedencia": {
+          "$ref": "#/$defs/procedencia",
+          "description": "Cómo se sabe que esta petición existe. La petición de arranque (D18) es `declarado`: conocimiento-agentico.json la nombra."
+        },
+        "fuente": {
+          "$ref": "#/$defs/fuente"
+        },
+        "regla": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Regla con la que se dedujo la procedencia, cuando es `deducido` (p. ej. arranque-p142-instalada)."
+        },
+        "cambiosValor": {
+          "type": "array",
+          "description": "Valores vigilados que cambian por los commits de esta petición y solo por ellos (D27), de lo que valía antes del primero a lo que vale después del último.",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "pieza",
+              "clave",
+              "antes",
+              "despues"
+            ],
+            "properties": {
+              "pieza": {
+                "type": "string"
+              },
+              "clave": {
+                "type": "string"
+              },
+              "antes": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "despues": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "unidad": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Unidad del valor después de los commits de la petición (D20)."
+              },
+              "unidadAntes": {
+                "type": [
+                  "string",
+                  "null"
+                ],
+                "description": "Unidad del valor antes de ellos, si cambió."
+              }
+            }
+          }
+        }
+      }
+    },
+    "discrepancia": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requisito",
+        "clave",
+        "pieza",
+        "espera",
+        "dice"
+      ],
+      "properties": {
+        "estado": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "peticion": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "paso": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "requisito": {
+          "type": "string"
+        },
+        "clave": {
+          "type": "string"
+        },
+        "pieza": {
+          "type": "string"
+        },
+        "espera": {
+          "$ref": "#/$defs/valor"
+        },
+        "dice": {
+          "$ref": "#/$defs/valor"
+        }
+      }
+    },
+    "aviso": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tipo",
+        "texto"
+      ],
+      "properties": {
+        "tipo": {
+          "enum": [
+            "sin-enlace",
+            "enlace-roto",
+            "sin-prueba",
+            "sin-caso",
+            "cabecera-en-prosa",
+            "sin-peticion",
+            "valor-sin-sitio",
+            "valor-no-comprobado",
+            "verja-sin-resultados",
+            "otro"
+          ]
+        },
+        "pieza": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "texto": {
+          "type": "string"
+        },
+        "estado": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Primer estado en que vale el aviso. Si falta, vale para todo el proyecto."
+        },
+        "hasta": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Último estado en que vale el aviso (D10). Si falta o es null, sigue valiendo en el último estado."
+        }
+      }
+    },
+    "ficha": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "estado",
+        "fuente",
+        "protegida",
+        "tipo",
+        "procedencia",
+        "regla",
+        "responsables",
+        "vigila"
+      ],
+      "properties": {
+        "estado": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "fuente": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "protegida": {
+          "type": "boolean"
+        },
+        "tipo": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "procedencia": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "regla": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "responsables": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "vigila": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "clave": {
+                "type": "string"
+              },
+              "nombre": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "unidad": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

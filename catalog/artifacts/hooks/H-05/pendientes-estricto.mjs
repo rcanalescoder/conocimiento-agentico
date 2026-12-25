@@ -4,7 +4,7 @@
 //   Mac y Linux:        SDD_CAMBIO=tope-de-recargo claude
 //   Windows PowerShell: $env:SDD_CAMBIO="tope-de-recargo"; claude
 // Sin esa variable no hace nada. Úsalo en lugar de pendientes.mjs, no a la vez.
-// Lee de .claude/hooks/proyecto.json: cambios, tareas.
+// Lee de .claude/hooks/project.json: changes, tasks.
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
@@ -12,11 +12,11 @@ import { dirname, join } from 'node:path';
 const cambio = (process.env.SDD_CAMBIO || '').trim();
 if (!cambio) process.exit(0);
 
-// Valores por defecto. No los cambies aquí: lo que tu proyecto tenga distinto va en .claude/hooks/proyecto.json.
+// Valores por defecto. No los cambies aquí: lo que tu proyecto tenga distinto va en .claude/hooks/project.json.
 const CAMBIOS = 'changes';
-const TAREAS = 'tareas.md';
+const TAREAS = 'tasks.md';
 
-// Lee proyecto.json de .claude/hooks/ (o de .codex/hooks/). Devuelve los valores (los de por defecto donde falte la clave) y los fallos que haya encontrado.
+// Lee project.json de .claude/hooks/ (o de .codex/hooks/). Devuelve los valores (los de por defecto donde falte la clave) y los fallos que haya encontrado.
 const esRuta = (v) => typeof v === 'string' && v.trim() !== '' && !/^([\\/]|[a-z]:)/i.test(v) && !/^[.\\/]*$/.test(v) && !v.split(/[\\/]/).includes('..');
 const TIPOS = {
   ruta: [esRuta, 'una ruta relativa, sin «..»']
@@ -26,12 +26,12 @@ function leerConfiguracion(raiz, esperado) {
   const fallos = [];
   let datos = {};
   // El fichero va en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/. Si están los dos, no se sabe cuál manda.
-  const rutaClaude = join(raiz, '.claude', 'hooks', 'proyecto.json');
-  const rutaCodex = join(raiz, '.codex', 'hooks', 'proyecto.json');
+  const rutaClaude = join(raiz, '.claude', 'hooks', 'project.json');
+  const rutaCodex = join(raiz, '.codex', 'hooks', 'project.json');
   const ambos = existsSync(rutaClaude) && existsSync(rutaCodex);
   const ruta = existsSync(rutaClaude) ? rutaClaude : rutaCodex;
-  const nombre = ruta === rutaCodex ? '.codex/hooks/proyecto.json' : '.claude/hooks/proyecto.json';
-  if (ambos) fallos.push('Existen .claude/hooks/proyecto.json y .codex/hooks/proyecto.json a la vez: deja solo uno.');
+  const nombre = ruta === rutaCodex ? '.codex/hooks/project.json' : '.claude/hooks/project.json';
+  if (ambos) fallos.push('Existen .claude/hooks/project.json y .codex/hooks/project.json a la vez: deja solo uno.');
   else if (existsSync(ruta)) {
     try {
       datos = JSON.parse(readFileSync(ruta, 'utf8'));
@@ -68,7 +68,7 @@ function raizDe(desde) {
 let entrada = {};
 try { entrada = JSON.parse(readFileSync(0, 'utf8')); } catch { /* sin datos, se usa la carpeta donde empezó la sesión */ }
 const raiz = raizDe(entrada.cwd);
-const { valores, fallos } = leerConfiguracion(raiz, { cambios: ['ruta', CAMBIOS], tareas: ['ruta', TAREAS] });
+const { valores, fallos } = leerConfiguracion(raiz, { changes: ['ruta', CAMBIOS], tasks: ['ruta', TAREAS] });
 if (fallos.length) console.error(`${fallos.join(' ')} Para lo que falla se usan los valores por defecto.`);
 
 // Devuelve el trabajo al agente. Si ya se le devolvió y no ha cerrado ninguna tarea, es que necesita algo de ti: puede parar.
@@ -94,13 +94,13 @@ try {
     .map((l) => l.slice(cambio.length + 1).trim())
     .filter(Boolean);
 
-  const tareas = join(raiz, valores.cambios, cambio, valores.tareas);
-  if (!existsSync(tareas)) seguir(1, `No existe ${valores.cambios}/${cambio}/${valores.tareas}, así que no se sabe qué tareas quedan.`);
+  const tareas = join(raiz, valores.changes, cambio, valores.tasks);
+  if (!existsSync(tareas)) seguir(1, `No existe ${valores.changes}/${cambio}/${valores.tasks}, así que no se sabe qué tareas quedan.`);
   const abiertas = [...readFileSync(tareas, 'utf8').matchAll(/^\s*- \[ \]\s*(.+?)\s*$/gm)]
     .map((m) => m[1])
     .filter((t) => !permitidas.some((p) => t.startsWith(p)));
 
-  if (abiertas.length) seguir(abiertas.length, `Tareas sin marcar en ${valores.cambios}/${cambio}/${valores.tareas}: ${abiertas.length} (${abiertas.slice(0, 5).join('; ')}).`);
+  if (abiertas.length) seguir(abiertas.length, `Tareas sin marcar en ${valores.changes}/${cambio}/${valores.tasks}: ${abiertas.length} (${abiertas.slice(0, 5).join('; ')}).`);
 } catch (error) {
   const aviso = `H-05 no ha podido leer las tareas del cambio «${cambio}» (${error.message}). Se deja terminar sin comprobarlas: arréglalo y revisa a mano qué queda.`;
   console.error(aviso);

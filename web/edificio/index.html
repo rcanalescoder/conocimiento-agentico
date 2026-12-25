@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'">
-  <title>Catálogo del libro SDD · hardMent</title>
+  <title>Catálogo de activos agénticos · hardMent</title>
   <link rel="icon" href="recursos/favicon-hardment.svg">
   <link rel="stylesheet" href="recursos/fonts/fonts.css">
   <link rel="stylesheet" href="catalogo-base.css">
@@ -21,11 +21,13 @@
        Los destinos están escritos aquí para que se pueda salir aunque falle el JavaScript; web/publicar.mjs
        adapta los del catálogo del equipo, y cargar.js les añade ?lang= con el idioma actual. -->
   <section class="local" aria-labelledby="local-titulo">
-    <h1 id="local-titulo" class="local__titulo"><span data-solo="libro" data-t="localTitleBook">Catálogo del libro SDD</span><span data-solo="equipo" data-t="localTitleTeam" hidden>Catálogo del equipo</span></h1>
-    <nav class="barra-local" data-solo="libro" aria-label="Catálogo del libro SDD" data-t-label="localNavLabel">
+    <h1 id="local-titulo" class="local__titulo"><span data-solo="libro" data-t="localTitleBook">Catálogo de activos agénticos</span><span data-solo="equipo" data-t="localTitleTeam" hidden>Catálogo del equipo de ejemplo</span></h1>
+    <p class="versiones" data-versiones data-solo="libro"></p>
+    <nav class="barra-local" data-solo="libro" aria-label="Catálogo de activos agénticos" data-t-label="localNavLabel">
       <a href="./" data-inicio data-enlace="explorar" aria-current="page" data-t="navExplore">Explorar</a>
       <a href="arranque/" data-enlace="arranque" data-t="navStart">Petición de inicio</a>
       <a href="modelo/" data-enlace="modelo" data-t="navModel">Modelo del proyecto</a>
+      <a href="visor/" data-enlace="visor" data-t="navViewer">Visor</a>
       <a href="glosario/" data-enlace="glosario" data-t="navGlossary">Glosario</a>
       <a href="guia/" data-enlace="guia" data-t="navGuideLocal">Guía explicada</a>
     </nav>
@@ -39,14 +41,22 @@
       </div>
     </section>
 
+    <section class="primer-paso" data-solo="libro" aria-labelledby="primer-paso-titulo">
+      <h2 id="primer-paso-titulo" class="primer-paso__titulo" data-t="firstStepTitle">Empezar o mejorar una aplicación</h2>
+      <p data-t="firstStepText">Si la carpeta está vacía, describe qué quieres construir. Si ya hay una aplicación, el agente la prueba en una copia. Después tú decides qué mejorar.</p>
+      <div class="primer-paso__acciones">
+        <span data-primer-copiar></span>
+        <a class="boton-arranque" href="arranque/" data-enlace="arranque" data-t="firstStepLink">Leer la petición de inicio y ver cómo trabaja el método</a>
+      </div>
+    </section>
+
     <div class="local__consulta">
-      <label class="buscar"><span class="buscar__etiqueta"><span data-solo="libro" data-t="searchLabelBook">Buscar en el catálogo del libro SDD</span><span data-solo="equipo" data-t="searchLabelTeam" hidden>Buscar en el catálogo del equipo</span></span>
+      <label class="buscar"><span class="buscar__etiqueta"><span data-solo="libro" data-t="searchLabelBook">Buscar en el catálogo de activos agénticos</span><span data-solo="equipo" data-t="searchLabelTeam" hidden>Buscar en el catálogo del equipo de ejemplo</span></span>
         <input type="search" data-buscar autocomplete="off" spellcheck="false"></label>
       <p class="local__relacionados" data-solo="libro"><span data-t="relatedLabel">Relacionados:</span>
-        <a href="../conocimiento-agentico/equipo/" data-enlace="equipoCat" data-t="navTeamCat">Catálogo del equipo</a> ·
         <a href="../conocimiento-agentico/agentes.html" data-enlace="agentes" data-t="navAgents">Para tu agente</a></p>
       <p class="local__relacionados" data-solo="equipo" hidden><span data-t="relatedLabel">Relacionados:</span>
-        <a href="./" data-enlace="libroCat" data-t="navBookCat">Catálogo del libro SDD</a></p>
+        <a href="./" data-enlace="libroCat" data-t="navBookCat">Catálogo de activos agénticos</a></p>
     </div>
   </section>
 
@@ -55,7 +65,7 @@
       <p class="hero__kicker" data-tc="heroKicker"></p>
       <h2 id="hero-titulo" data-tc="heroTitle"></h2>
       <p data-tc="heroText"></p>
-      <p class="diferencia"><span data-tc="diffText"></span> <a href="../conocimiento-agentico/equipo/" data-enlace="otro" data-tc="diffLink">el catálogo del equipo</a>.</p>
+      <p class="diferencia"><span data-tc="diffText"></span> <a href="../conocimiento-agentico/caso.html#equipo-ejemplo" data-enlace="otro" data-tc="diffLink">el caso del equipo de ejemplo</a>.</p>
       <p class="garantia" role="note"><strong data-t="noWarrantyTitle">Aviso legal.</strong> <span data-t="noWarrantyText">Material gratuito, educativo y experimental, sin garantía. Lo usas bajo tu responsabilidad y respondes de lo que tu agente haga con él: revisa cada pieza antes de usarla y haz copias de seguridad.</span> <a href="/conocimiento-agentico/aviso-legal.html" data-t="noWarrantyLink">Lee el aviso legal</a>.</p>
     </div>
     <!-- Las seis cifras, cada una junto a un ejemplar de lo que cuenta. Al pulsar una, el edificio se desmonta para contarla. -->
@@ -123,6 +133,8 @@
   <script src="peticion-inicial.js"></script>
   <script src="peticion-existente.js"></script>
   <script src="glosario-indice.js"></script>
+  <script src="versiones-datos.js"></script>
+  <script src="versiones.js"></script>
   <script src="cargar.js"></script>
   <script src="app.js"></script>
 

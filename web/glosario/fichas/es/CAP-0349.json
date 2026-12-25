@@ -1,0 +1,51 @@
+{
+  "id": "CAP-0349",
+  "definicion": "La recuperación ensayada consiste en dar la copia de seguridad por buena solo cuando se ha restaurado en un sitio aparte, se ha comparado con el original y la aplicación ha trabajado sobre lo restaurado. Una copia que nunca se ha restaurado es una suposición.",
+  "bloques": [
+    {
+      "tipo": "texto",
+      "titulo": "Por qué no basta con tener la copia",
+      "parrafos": [
+        "Una copia puede existir, ejecutarse cada noche y no servir. Falta un fichero adjunto que vive fuera de la carpeta copiada, el contador que reparte los números de pedido no se guardó, o la restauración deja los ficheros en un sitio donde la aplicación no los busca. Nada de eso se ve mirando la copia; se ve al restaurarla.",
+        "El ensayo tiene cuatro pasos: inventariar todo lo que guarda la aplicación (la base de datos, los ficheros, las colas, los contadores y la configuración que no está en el repositorio), restaurar la copia en una carpeta o un entorno aparte, comparar lo restaurado con el original (recuentos, totales y un registro concreto con sus ficheros) y hacer una operación nueva sobre ello, como crear un pedido, para comprobar que la aplicación sigue funcionando sin chocar con lo que ya había."
+      ]
+    },
+    {
+      "tipo": "ejemplo",
+      "titulo": "La tienda y la copia de anoche",
+      "parrafos": [
+        "Una tienda en línea guarda los pedidos en una base de datos y los albaranes escaneados en una carpeta. La copia nocturna incluía la base de datos, pero no la carpeta ni el contador de pedidos. El ensayo lo descubre al restaurar en un sitio aparte: los pedidos aparecen, pero abrir un albarán da error, y el primer pedido nuevo repite un número que ya existía.",
+        "Se corrige la copia para que incluya los albaranes y el contador, y se repite el ensayo hasta que todo cuadre. La guía de recuperación apunta además cuánto tardó la restauración y qué se perdería si hubiera que volver a la copia de anoche: los cuatro pedidos de hoy, 118,54 euros."
+      ]
+    },
+    {
+      "tipo": "texto",
+      "titulo": "Lo que deja hecho",
+      "parrafos": [
+        "El ensayo no se queda en una comprobación puntual. Se deja como una prueba aparte en la carpeta de pruebas del proyecto, de modo que se pueda repetir con cada cambio que afecte a dónde o cómo se guardan los datos, y la guía apunta las órdenes exactas, la copia usada, la duración de la restauración y la pérdida cuantificada."
+      ]
+    }
+  ],
+  "recomendaciones": [
+    {
+      "titulo": "Pide el ensayo antes de fiarte de la copia",
+      "texto": "La petición «Ensayar la recuperación del servicio y sus datos» (P-148, 1.0) está en propuesta, pendiente de revisión, y se puede usar mientras tanto. Sirve para aplicaciones que guardan datos propios; no aplica a programas sin estado."
+    },
+    {
+      "titulo": "Qué esperar de ella",
+      "texto": "En el banco de pruebas no sube los aciertos de lo que los agentes ya encontraban por sí solos, los fallos de las copias; el texto final evita además que reescriban lo que ya funcionaba. Lo que añade es que el ensayo queda como prueba que se puede repetir, la duración de la restauración queda apuntada en las cuarenta ejecuciones y la pérdida queda cuantificada en las ocho ejecuciones de un mismo caso en que había datos de hoy que la copia no tenía. A cambio cuesta algo más: con el texto final, Claude gasta un 14 % más por ejecución y Codex prácticamente lo mismo (con el primer texto eran un 38 y un 17 % más)."
+    },
+    {
+      "titulo": "Si el ensayo sale bien, no rehagas lo que funciona",
+      "texto": "La petición pide dejar la copia y la restauración como están y, si algo se podría mejorar, decirlo en vez de cambiarlo. Sin esa frase, los agentes reescribían scripts que ya servían."
+    }
+  ],
+  "relacionadas": [
+    "CAP-0117",
+    "CAP-0122",
+    "CAP-0114",
+    "CAP-0120"
+  ],
+  "fuentes": [],
+  "libro": "Esta capacidad no está en el libro; se relaciona con la vuelta atrás (capítulo 6 y apéndice A)."
+}

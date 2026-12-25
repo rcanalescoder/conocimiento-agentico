@@ -1,0 +1,9 @@
+# Pruebas obligatorias
+required-tests:
+  - <required-tests>
+# Rutas que requieren revisión humana
+human-review-paths:
+  - <human-review-paths>
+# Cambios que detienen el trabajo
+blocking-changes:
+  - <blocking-changes>

@@ -3,7 +3,7 @@ name: characterise
 description: Write characterisation tests for a module without tests before changing it. Use when you have to touch legacy code whose current behaviour is not pinned down.
 ---
 
-Version: 1.1
+Version: 1.2
 
 Do not use when: the rule is already ratified in specs/ (that is write-tests, with the expected value from the specification).
 

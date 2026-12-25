@@ -11,12 +11,12 @@
   "descripcion": {
     "es": "Leer los ADR antes de cambiar el diseño y redactar uno nuevo cuando la propuesta contradiga alguno o añada una pieza al sistema. Usar al preparar el plan de un cambio o cuando se delegue una decisión de diseño."
   },
-  "version": "2.0",
-  "huella": "sha256:c5a9ecd4fa431197620f13219cb3414eafd3a57ba8ecfc7db616d76fbf103a0a",
+  "version": "2.2",
+  "huella": "sha256:c8f9e3bf0621a09e278a76c5510daa071b54a446653be720bf62d7a1ed8106bb",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:38b0ca2be4a52ef785809b29f7de5d6b3b018af8c6a8b45059777417d6988cd0"
+    "version": "2.1",
+    "huella": "sha256:1f43b7f9f02b8f55d2c83483fee886e394bee268031a2a2c202eff3e87c06308"
   },
   "capacidades": [
     "CAP-0016"

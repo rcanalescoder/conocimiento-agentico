@@ -29,8 +29,7 @@
   "recomendaciones": [
     {
       "titulo": "Prepara la entrega en cuanto el cambio esté integrado",
-      "texto": "Usa esta skill para saber qué se va a publicar, con qué paquete y cómo se volvería atrás. Deja los datos listos y espera tu decisión. El aviso a los usuarios y el seguimiento los tienes que organizar tú.",
-      "pieza": "S-entregar"
+      "texto": "La skill entregar 1.1 está en propuesta, pendiente de revisión, y se puede usar mientras tanto. Úsala para saber qué se va a publicar, con qué paquete y cómo se volvería atrás. Deja los datos listos y espera tu decisión. El aviso a los usuarios y el seguimiento los tienes que organizar tú."
     },
     {
       "titulo": "Avisa a quien lo pidió",

@@ -1,0 +1,40 @@
+{
+  "id": "EQ-S-incorporar-cambio",
+  "alias": [
+    "eq-incorporar-cambio"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "Incorporar un cambio con preparación y evidencia verificables"
+  },
+  "descripcion": {
+    "es": "Sincronizar specs/ y cases/ con los deltas ratificados y archivar el cambio tras el cierre. Usar al preparar la integración de un cambio ratificado. Se incorpora una vez comprobada y aprobada la versión final. Trae la plantilla del requisito por si el proyecto no la tiene."
+  },
+  "version": "1.4",
+  "huella": "sha256:5335904a7264d0a69c74a5769c91b5652cfe03c450c1046501837902dadae9c6",
+  "archivo": "SKILL.md",
+  "versionAnterior": {
+    "version": "1.3",
+    "huella": "sha256:a9986a1e6df0bff1f2cdb53b43bc479d0b67846c0fe6bb47de14c570aed3e718"
+  },
+  "capacidades": [
+    "CAP-0093"
+  ],
+  "capacidadesPropuestas": [],
+  "aplicabilidad": {
+    "es": "Sin restricciones conocidas",
+    "en": "No known restrictions"
+  },
+  "relaciones": [],
+  "procedencia": {
+    "fuente": "equipo",
+    "iteracion": "Peticiones y skills alineadas con el modelo 3.0"
+  },
+  "estado": "propuesta",
+  "adapta": "S-incorporar-cambio",
+  "adaptaBase": {
+    "version": "1.4",
+    "huella": "sha256:c6155393622e1d37a097403691fffe88460baac73de40a22a0d323bca1e3bb93"
+  }
+}

@@ -1,9 +1,0 @@
-# tests/teeth.yaml
-# Inventory of protected tests. One entry per ratified rule, with these five keys and in this order:
-# - requirement: FR-NNN          # the requirement it protects
-#   revision: N                  # the version of its entry in specs/ that was ratified
-#   test: tests/teeth/FR-NNN.test.js
-#   value: <ratified value the test checks and the entry quotes>
-#   owner: <person who ratifies the rule>
-# While there is none, the file contains only the empty list.
-[]

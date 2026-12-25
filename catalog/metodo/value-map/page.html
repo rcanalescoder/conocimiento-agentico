@@ -1,0 +1,380 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="generator" content="value-map">
+<title>Value map</title>
+<style>
+body{margin:0;background:#fff}
+#value-map{--ink:#25374a;--nav:#17365d;--muted:#52677b;--rule:#d8e1e9;--hint:#f4f7fa;--sea:#006b68;--blue:#27629c;--orange:#ad541c;--purple:#765399;--green:#227457;--focus:#bc4e18;color:var(--ink);font:15px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;background:#fff}
+#value-map *{box-sizing:border-box}
+#value-map button,#value-map input,#value-map select{font:inherit;color:inherit}
+#value-map button{border:0;background:none;padding:0;cursor:pointer;text-align:inherit}
+#value-map h1,#value-map h2,#value-map h3,#value-map p{margin:0}
+#value-map h1,#value-map h2,#value-map h3{color:var(--nav);line-height:1.18;letter-spacing:-.022em}
+#value-map a{color:var(--blue);text-underline-offset:3px}
+#value-map [hidden]{display:none!important}
+#value-map :focus-visible{outline:3px solid var(--focus);outline-offset:3px;z-index:3}
+#value-map .v-frame{max-width:1600px;margin:auto;padding:0 clamp(16px,3vw,54px) 25px}
+#value-map .v-head{display:flex;align-items:center;justify-content:space-between;gap:12px 20px;flex-wrap:wrap;padding:23px 0 16px}
+#value-map .v-brand{display:flex;align-items:center;gap:15px;min-width:0}
+#value-map .v-mark{width:37px;flex:none;display:grid;grid-template-columns:repeat(2,1fr);gap:3px;transform:rotate(-8deg)}
+#value-map .v-mark b{aspect-ratio:1;border-radius:3px;background:#126b33}
+#value-map .v-mark b:nth-child(2){background:#7a4fc0;border-radius:50%}
+#value-map .v-mark b:nth-child(3){background:#a64b17;border-radius:50%}
+#value-map .v-mark b:nth-child(4){background:#1f4f8a}
+#value-map .v-eyebrow{font-size:11px;font-weight:690;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;overflow-wrap:anywhere}
+#value-map h1{font-size:clamp(25px,2.1vw,34px);font-weight:690}
+#value-map .v-tools{display:flex;align-items:center;justify-content:space-between;gap:12px 16px;flex-wrap:wrap;border-block:1px solid var(--rule);padding:11px 0}
+#value-map .v-find{flex:1;min-width:220px;max-width:440px}
+#value-map .v-find input{width:100%;height:40px;padding:9px 14px;font-size:14px;border:1px solid #becbd7;border-radius:7px;background:#fff}
+#value-map .v-find input::placeholder{color:#5d7081}
+#value-map .v-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+#value-map .v-pill{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:550;color:var(--nav);border:1px solid var(--rule);padding:6px 11px;border-radius:22px;line-height:1.3}
+#value-map .v-pill:hover{border-color:var(--sea);color:var(--sea)}
+#value-map .v-pill[aria-pressed=true]{background:var(--sea);border-color:var(--sea);color:#fff}
+#value-map .v-sum{padding:17px 0 0}
+#value-map .v-big{font-size:clamp(17px,1.35vw,21px);line-height:1.35;color:var(--nav)}
+#value-map .v-big strong{font-size:1.75em;letter-spacing:-.03em;font-weight:700;margin:0 1px}
+#value-map .v-big strong.now{color:var(--green)}
+#value-map .v-key{display:flex;flex-wrap:wrap;gap:7px 16px;margin-top:11px;font-size:13px;color:var(--muted)}
+#value-map .v-key button,#value-map .v-key span{display:inline-flex;align-items:center;gap:7px;min-height:26px}
+#value-map .v-key button:hover,#value-map .v-key button[aria-pressed=true]{color:var(--sea);text-decoration:underline;text-underline-offset:4px}
+#value-map .v-key strong{color:var(--nav);font-variant-numeric:tabular-nums}
+#value-map .v-key .v-sq{width:20px;height:20px;font-size:12px}
+#value-map .v-said{margin-top:10px;font-size:13px}
+#value-map summary{cursor:pointer;color:var(--nav);font-weight:620;padding:6px 0}
+#value-map .v-said p{padding:3px 0 6px 14px;border-left:2px solid var(--rule);overflow-wrap:anywhere}
+#value-map .v-board{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.13fr) minmax(0,1fr);gap:clamp(18px,2.05vw,34px);padding:20px 0;align-items:start}
+#value-map .v-tit{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+#value-map .v-tit strong{font-size:26px;letter-spacing:-.03em;color:var(--nav)}
+#value-map .v-tit h2{font-size:20px}
+#value-map .v-side>p{margin:5px 0 14px;font-size:13px;color:var(--muted)}
+#value-map .v-side select{margin-left:4px;padding:3px 6px;border:1px solid #becbd7;border-radius:6px;background:#fff;max-width:100%}
+#value-map .v-floor{margin:0 0 15px;position:relative}
+#value-map .v-floor.on:before{content:"";position:absolute;left:-9px;top:1px;bottom:0;border-left:3px solid var(--sea);border-radius:4px}
+#value-map .v-name{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:14px;font-weight:600;line-height:1.28;color:#344d65;margin-bottom:6px;min-height:18px}
+#value-map .v-name span{white-space:nowrap;font-size:12px;font-weight:580;color:var(--muted);font-variant-numeric:tabular-nums}
+#value-map .v-floor.on .v-name{color:var(--sea)}
+#value-map .v-grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px}
+#value-map .v-cell{position:relative;display:block;width:100%;min-width:0}
+#value-map .v-sq{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1;max-height:32px;border-radius:4px;border:2px solid transparent;font-size:15px;line-height:1;font-weight:750;font-style:normal;overflow:hidden;background:#fff;flex:none}
+#value-map .v-sq[data-s=d]{background:var(--green);border-color:var(--green);color:#fff}
+#value-map .v-sq[data-s=n]{border-color:var(--orange);color:var(--orange)}
+#value-map .v-sq[data-s=a]{background:var(--purple);border-color:var(--purple);color:#fff}
+#value-map .v-sq[data-s=p]{border-color:var(--blue)}
+#value-map .v-sq[data-s=p]:after{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:var(--blue)}
+#value-map .v-sq[data-s=x]{border:1px solid var(--muted);color:var(--muted)}
+#value-map .v-out{outline:1px dashed var(--muted);outline-offset:1px}
+#value-map .v-was,#value-map .v-arrow,#value-map .v-num{display:none}
+#value-map .v-mk{position:absolute;right:-5px;top:-6px;z-index:1;min-width:13px;height:13px;border-radius:50%;background:#fff;border:1px solid currentColor;font-size:11px;font-weight:800;line-height:11px;text-align:center;color:var(--green);pointer-events:none}
+#value-map .v-mk[data-k="-"]{color:var(--orange)}
+#value-map .v-dim{opacity:.2}
+#value-map .v-cell:hover .v-sq{box-shadow:0 0 0 1px #fff,0 0 0 3px var(--nav)}
+#value-map .v-cell[aria-pressed=true] .v-sq{box-shadow:0 0 0 2px #fff,0 0 0 5px var(--sea)}
+#value-map .v-cell[aria-pressed=true]{opacity:1;z-index:2}
+#value-map .v-first{border-top:1px solid var(--rule)}
+#value-map .v-item{display:block;width:100%;padding:11px 0;border-bottom:1px solid #e3eaf0;text-align:left}
+#value-map .v-item b{display:block;font-size:12px;color:var(--state);margin-bottom:3px;font-weight:660}
+#value-map .v-item span{display:block;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+#value-map .v-item:hover span{color:var(--sea);text-decoration:underline;text-underline-offset:3px}
+#value-map [data-s=d]{--state:var(--green)}
+#value-map [data-s=n]{--state:var(--orange)}
+#value-map [data-s=a]{--state:var(--purple)}
+#value-map [data-s=p]{--state:var(--blue)}
+#value-map [data-s=x]{--state:var(--muted)}
+#value-map .v-mid{position:sticky;top:calc(var(--hm-envoltura-alto,0px) + 12px)}
+#value-map .v-gain{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+#value-map .v-card{border:1px solid #ccd9e2;border-radius:14px;background:#fff;overflow:hidden}
+#value-map .v-card:before{content:"";display:block;height:5px;background:var(--state)}
+#value-map .v-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:14px 19px 0}
+#value-map .v-cap{font-size:11px;font-weight:690;letter-spacing:.1em;text-transform:uppercase;color:var(--state)}
+#value-map .v-round{width:30px;height:30px;font-size:17px!important;line-height:1;text-align:center!important;border:1px solid var(--rule)!important;border-radius:6px;color:var(--nav)!important}
+#value-map .v-round:hover{background:var(--hint)}
+#value-map .v-body{padding:10px 20px 17px}
+#value-map .v-tag{display:inline-block;background:var(--hint);color:var(--state);font-size:12px;font-weight:650;padding:3px 7px;border-radius:5px}
+#value-map .v-body h2{font-size:clamp(19px,1.45vw,24px);font-weight:670;line-height:1.26;margin:9px 0 0;overflow-wrap:anywhere}
+#value-map .v-way{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:13px;font-size:13px;color:var(--muted)}
+#value-map .v-way>span{display:inline-flex;align-items:center;gap:7px}
+#value-map .v-way strong{color:var(--ink);font-weight:620}
+#value-map .v-way .v-sq{width:22px;height:22px;font-size:13px}
+#value-map .v-part{border-top:1px solid var(--rule);padding:14px 20px 13px}
+#value-map .v-part h3{font-size:15px;margin-bottom:5px}
+#value-map .v-part p{font-size:14.5px;line-height:1.5;overflow-wrap:anywhere}
+#value-map .v-part p+p{margin-top:7px}
+#value-map .v-part .v-small{font-size:13px;color:var(--muted)}
+#value-map .v-proof{border-left:2px solid var(--rule);padding-left:12px;margin:9px 0 0}
+#value-map .v-proof code{display:block;font:600 12px/1.4 ui-monospace,Menlo,Consolas,monospace;color:var(--blue);overflow-wrap:anywhere}
+#value-map .v-proof q{font-size:13px;quotes:none;overflow-wrap:anywhere}
+#value-map .v-risk{display:flex;gap:9px;align-items:flex-start;padding:8px 0;border-top:1px solid #e3eaf0;font-size:13.5px;line-height:1.4}
+#value-map .v-risk .v-sq{width:20px;height:20px;font-size:12px;margin-top:1px}
+#value-map .v-risk small{display:block;font-size:12px;color:var(--muted);margin-top:2px;overflow-wrap:anywhere}
+#value-map .v-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:7px 20px;border-top:1px solid var(--rule);padding:12px 0;font-size:12px;color:var(--muted)}
+#value-map .v-back{display:none}
+#value-map .v-none{font-size:14px;color:var(--muted);padding:12px 0 0}
+#value-map dialog{width:min(640px,95vw);max-height:87vh;overflow:auto;margin:auto;padding:22px clamp(17px,3vw,32px);border:1px solid var(--rule);border-radius:14px;background:#fff;color:var(--ink)}
+#value-map dialog::backdrop{background:rgb(18 43 63 / .35)}
+#value-map dialog h2{font-size:21px}
+#value-map dialog p{margin:10px 0;font-size:14.5px}
+#value-map .v-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#value-map .v-print{display:none}
+@media(max-width:1180px){#value-map .v-grid{gap:5px}#value-map .v-board{gap:18px}#value-map .v-sq{font-size:13px}}
+@media(max-width:1000px){
+#value-map .v-board{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#value-map .v-mid{grid-column:1/-1;grid-row:1;position:static}
+}
+@media(max-width:760px){
+#value-map .v-head{padding:16px 0 12px}
+#value-map .v-tools{align-items:stretch;flex-direction:column}
+#value-map .v-find{max-width:none;flex:none}
+#value-map .v-board{display:block;padding-top:16px}
+#value-map .v-mid{display:none}
+#value-map[data-pane=card] .v-mid{display:block}
+#value-map[data-pane=card] .v-side,#value-map[data-pane=card] .v-sum,#value-map[data-pane=card] .v-tools{display:none}
+#value-map .v-back{display:inline-flex;margin:0 0 12px}
+#value-map .v-before.v-map{display:none}
+#value-map .v-before{margin-bottom:24px}
+#value-map .v-grid{grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:7px}
+#value-map .v-now .v-cell{display:grid;grid-template-columns:24px 1fr 24px;align-items:center;justify-items:center;gap:2px 0;padding:6px 7px 4px;min-height:54px;border:1px solid var(--rule);border-radius:8px}
+#value-map .v-now .v-cell .v-sq{width:24px;height:24px}
+#value-map .v-now .v-was{display:flex}
+#value-map .v-now .v-arrow{display:block;color:var(--muted);font-size:12px}
+#value-map .v-now .v-num{display:block;grid-column:1/-1;font-size:11px;line-height:1.2;color:var(--muted)}
+#value-map .v-now .v-cell.v-solo{grid-template-columns:1fr}
+#value-map .v-now .v-solo .v-was,#value-map .v-now .v-solo .v-arrow{display:none}
+#value-map .v-now .v-cell[aria-pressed=true]{border-color:var(--sea);outline:2px solid var(--sea)}
+#value-map .v-now .v-cell[aria-pressed=true] .v-sq,#value-map .v-now .v-cell:hover .v-sq{box-shadow:none}
+#value-map .v-mk{right:-4px}
+}
+@media(pointer:coarse){#value-map .v-pill{min-height:44px;padding-inline:14px}#value-map .v-key button{min-height:40px}#value-map .v-round{width:44px;height:44px}}
+@media print{
+@page{size:landscape;margin:11mm}
+#value-map *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+#value-map .v-tools,#value-map .v-mid,#value-map .v-help,#value-map dialog{display:none!important}
+#value-map .v-board{display:grid;grid-template-columns:1fr 1fr;gap:26px}
+#value-map .v-before.v-map{display:block}
+#value-map .v-floor,#value-map .v-print div{break-inside:avoid}
+#value-map .v-print{display:block;break-before:page}
+#value-map .v-print h2{margin:16px 0 6px;font-size:16px}
+#value-map .v-print div{border-top:1px solid var(--rule);padding:6px 0;font-size:11.5px}
+#value-map .v-print b{color:var(--state)}
+}
+</style>
+</head>
+<body>
+<main id="value-map"></main>
+<noscript><p>Para ver el mapa hace falta JavaScript. No usa la red. / The map needs JavaScript. It does not use the network.</p></noscript>
+<script type="application/json" id="value-map-data">{{data}}</script>
+<script>
+// Dibuja el mapa de un proyecto. No pide nada a la red y no cambia nada: solo enseña los datos que lleva dentro.
+// Draws a project's map. It asks the network for nothing and changes nothing: it only shows the data it carries.
+globalThis.valueMap = function (root, data, options) {
+  'use strict';
+  const T = {
+    es: {
+      s: { d: 'Hecho y comprobado', n: 'Sin atender', a: 'Espera tu respuesta', p: 'A medias', x: 'Descartado' }, out: 'Fuera de lo que pediste',
+      eyebrow: 'Mapa de valor', title: 'Qué tienes y qué falta', help: 'Cómo se lee', print: 'Imprimir', search: 'Buscar por palabra o código',
+      all: 'Todo', won: 'Qué has ganado', lost: 'Qué se ha perdido', close: 'Cerrar', prev: 'Valor anterior', next: 'Valor siguiente', back: '← Volver al mapa',
+      sum: (n, h) => ['De los ', n, ' valores, tienes ', h, h === 1 ? ' comprobado.' : ' comprobados.'], sumWas: (h) => [' Al principio tenías ', h, '.'],
+      asked: 'Ver qué pediste', askedAll: 'Todas las plantas.', askedNone: 'Ninguna planta: preferiste dejarlo como está.', askedNot: 'Todavía no has dicho qué quieres que se arregle.',
+      before: 'Al principio', now: 'Ahora', of: (h, n) => `${h} de ${n}`, checked: (h) => (h === 1 ? 'comprobado' : 'comprobados'), compare: 'Comparar con',
+      start: 'Por dónde empezar', startP: 'Lo que espera tu respuesta o conviene mirar antes.', startFloor: (n) => `${n} sin atender`,
+      nowP: 'Cada cuadrado es algo que tiene una aplicación bien hecha. Elige uno para verlo.',
+      gained: (n) => (n === 1 ? '1 nuevo valor comprobado' : `${n} nuevos valores comprobados`), dropped: (n) => (n === 1 ? '1 ha dejado de estar comprobado' : `${n} han dejado de estar comprobados`),
+      was: 'Antes', is: 'Ahora', saw: 'Qué se comprobó', proof: 'Ver la prueba', risk: 'Qué significa en tu aplicación', todo: 'Cuándo estará hecho', rule: 'Cuándo se da por hecho',
+      need: 'Necesitamos que nos digas', answer: 'Puedes contestarle a tu agente con tus palabras.', missing: 'Qué falta', why: 'Por qué se descartó',
+      outP: 'Quedó fuera de lo que pediste. Si lo quieres, díselo a tu agente.', parts: 'Los diez riesgos de seguridad (OWASP)', see: 'Ver qué piezas del catálogo ayudan', none: 'Nada coincide con lo que buscas.',
+      found: (n) => (n === 1 ? '1 valor' : `${n} valores`), updated: 'Actualizado el', foot: 'Se genera desde docs/value-map.json. No lo edites a mano.',
+      helpP: ['Cada cuadrado es un valor: algo que tiene una aplicación bien hecha y que casi nunca se pide. Están agrupados en ocho plantas, y cada uno ocupa siempre el mismo sitio.', 'A la izquierda ves cómo estaba tu aplicación cuando se miró por primera vez. A la derecha, cómo está ahora. El signo + marca lo que has ganado y el signo −, lo que ha dejado de cumplirse.', 'Verde quiere decir que hay una prueba en el proyecto y que lo ha confirmado un revisor. Lo descartado no cuenta como conseguido.', 'La página no demuestra por sí sola que todo esté bien: enseña lo que se ha apuntado. Abre la prueba cuando algo te importe.']
+    },
+    en: {
+      s: { d: 'Done and checked', n: 'Unattended', a: 'Waiting for your answer', p: 'Half done', x: 'Discarded' }, out: 'Outside what you asked for',
+      eyebrow: 'Value map', title: 'What you have and what is missing', help: 'How to read it', print: 'Print', search: 'Search by word or code',
+      all: 'Everything', won: 'What you have gained', lost: 'What has been lost', close: 'Close', prev: 'Previous value', next: 'Next value', back: '← Back to the map',
+      sum: (n, h) => ['Of the ', n, ' values, you have ', h, ' checked.'], sumWas: (h) => [' At the start you had ', h, '.'],
+      asked: 'See what you asked for', askedAll: 'Every floor.', askedNone: 'No floor: you chose to leave it as it is.', askedNot: 'You have not said yet what you want fixed.',
+      before: 'At the start', now: 'Now', of: (h, n) => `${h} of ${n}`, checked: () => 'checked', compare: 'Compare with',
+      start: 'Where to start', startP: 'What is waiting for your answer or is worth looking at first.', startFloor: (n) => `${n} unattended`,
+      nowP: 'Each square is something a well-made application has. Choose one to see it.',
+      gained: (n) => (n === 1 ? '1 new value checked' : `${n} new values checked`), dropped: (n) => (n === 1 ? '1 is no longer checked' : `${n} are no longer checked`),
+      was: 'Before', is: 'Now', saw: 'What was checked', proof: 'See the evidence', risk: 'What it means in your application', todo: 'When it will be done', rule: 'When it counts as done',
+      need: 'We need you to tell us', answer: 'You can answer your agent in your own words.', missing: 'What is missing', why: 'Why it was discarded',
+      outP: 'It was left outside what you asked for. If you want it, tell your agent.', parts: 'The ten security risks (OWASP)', see: 'See which catalogue pieces help', none: 'Nothing matches your search.',
+      found: (n) => (n === 1 ? '1 value' : `${n} values`), updated: 'Updated on', foot: 'Generated from docs/value-map.json. Do not edit it by hand.',
+      helpP: ['Each square is a value: something a well-made application has and people hardly ever ask for. They are grouped into eight floors, and each one always keeps its place.', 'On the left you see how your application was when it was first looked at. On the right, how it is now. A + marks what you have gained and a −, what no longer holds.', 'Green means there is evidence in the project and a reviewer has confirmed it. What was discarded does not count as achieved.', 'The page alone does not prove that everything is right: it shows what has been noted down. Open the evidence when something matters to you.']
+    }
+  }[data.lang === 'en' ? 'en' : 'es'];
+  const opts = options || {}, SIGN = { d: '✓', n: '!', a: '?', p: '', x: '×' }, ORDER = ['d', 'p', 'a', 'n', 'x'];
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+  const add = (parent, ...kids) => { for (const k of kids) if (k) parent.append(k); return parent; };
+  const btn = (cls, text, fn) => { const b = el('button', cls, text); b.type = 'button'; if (fn) b.addEventListener('click', fn); return b; };
+  const sq = (s, cls) => { const e = el('i', 'v-sq' + (cls ? ' ' + cls : ''), SIGN[s]); e.dataset.s = s; e.setAttribute('aria-hidden', 'true'); return e; };
+  const day = (w) => { const d = new Date(w); return isNaN(d) ? String(w || '') : d.toLocaleDateString(data.lang === 'en' ? 'en-GB' : 'es-ES', { day: 'numeric', month: 'long', year: 'numeric' }); };
+
+  // El estado de un valor con partes sale de todas: hecho solo si no queda ninguna abierta.
+  const join = (v, get) => {
+    const all = [get(v.id), ...(v.parts || []).map((p) => get(p.id))];
+    if (all.length === 1) return all[0];
+    if (all.some((s) => s === 'n' || s === 'p')) return all.every((s) => s === 'n') ? 'n' : 'p';
+    return all.includes('a') ? 'a' : all.includes('d') ? 'd' : 'x';
+  };
+  const now = data.now || {}, floors = data.floors, values = floors.flatMap((f) => data.values.filter((v) => v.floor === f.id)), shots = data.shots || [];
+  const at = new Map(values.map((v, i) => [v.id, i])), nameOf = Object.fromEntries(floors.map((f) => [f.id, f.name]));
+  const isNow = Object.fromEntries(values.map((v) => [v.id, join(v, (id) => (now[id] || {}).s || 'n')]));
+  const asked = data.scope && Array.isArray(data.scope.floors) ? data.scope.floors : null;
+  const outside = (v) => Boolean(asked) && !asked.includes('all') && !asked.includes(v.floor);
+  const single = shots.length < 2;
+  let was = {}, chosen = '', filter = 'all', words = '', compared = 0;
+  const readShot = (i) => {
+    compared = i;
+    const by = {}; for (const [s, ids] of Object.entries((shots[i] || {}).states || {})) for (const id of ids) by[id] = s;
+    was = Object.fromEntries(values.map((v) => [v.id, join(v, (id) => by[id] || 'n')]));
+  };
+  readShot(0);
+  const done = (map, list) => list.filter((v) => map[v.id] === 'd').length;
+  const won = (v) => !single && isNow[v.id] === 'd' && was[v.id] !== 'd', lost = (v) => !single && isNow[v.id] !== 'd' && was[v.id] === 'd';
+  const text = (v) => [v.id, v.value, v.done, nameOf[v.floor], ...(v.parts || []).map((p) => p.value), Object.values(now[v.id] || {}).filter((x) => typeof x === 'string').join(' ')].join(' ').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const texts = new Map(values.map((v) => [v.id, text(v)]));
+  const passes = (v) => (filter === 'all' || (filter === 'won' ? won(v) : filter === 'lost' ? lost(v) : filter === 'out' ? outside(v) : isNow[v.id] === filter)) && words.split(/\s+/).every((w) => texts.get(v.id).includes(w));
+
+  root.textContent = ''; root.dataset.pane = 'map';
+  const frame = add(root, el('div', 'v-frame')).lastChild;
+  const dialog = el('dialog'), live = el('p', 'v-sr'); live.setAttribute('role', 'status');
+  const openHelp = () => dialog.showModal();
+  if (!opts.embedded) {
+    document.title = `${T.title} · ${data.app}`;
+    const mark = el('span', 'v-mark'); mark.setAttribute('aria-hidden', 'true'); add(mark, el('b'), el('b'), el('b'), el('b'));
+    add(frame, add(el('header', 'v-head'), add(el('div', 'v-brand'), mark, add(el('div'), el('p', 'v-eyebrow', `${T.eyebrow} · ${data.app}`), el('h1', '', T.title))),
+      add(el('div', 'v-row v-help'), btn('v-pill', T.help, openHelp), btn('v-pill', T.print, () => window.print()))));
+  }
+  const input = el('input'); input.type = 'search'; input.placeholder = T.search; input.setAttribute('aria-label', T.search);
+  const pills = el('div', 'v-row'), filters = [];
+  const filterBtn = (cls, key, label) => { const b = btn(cls, label, () => { filter = filter === key && key !== 'all' ? 'all' : key; paint(); const f = values.find(passes); if (f && filter !== 'all') choose(f.id, false); }); b.dataset.f = key; filters.push(b); return b; };
+  add(pills, filterBtn('v-pill', 'all', T.all), filterBtn('v-pill', 'n', T.s.n), filterBtn('v-pill', 'a', T.s.a), filterBtn('v-pill', 'p', T.s.p), single ? null : filterBtn('v-pill', 'won', T.won), opts.embedded ? btn('v-pill', T.help, openHelp) : null);
+  add(frame, add(el('div', 'v-tools'), add(el('div', 'v-find'), input), pills));
+
+  const sum = el('section', 'v-sum'), big = el('p', 'v-big'), key = el('div', 'v-key'), none = el('p', 'v-none', T.none);
+  add(frame, add(sum, big, key, asked || !opts.embedded ? scopeBox() : null, none));
+  function scopeBox() {
+    const d = el('details', 'v-said'); add(d, el('summary', '', T.asked));
+    if (!asked) return add(d, el('p', '', T.askedNot));
+    if (data.scope.said) add(d, el('p', '', `«${data.scope.said}» · ${day(data.scope.date)}`));
+    return add(d, el('p', '', !asked.length ? T.askedNone : asked.includes('all') ? T.askedAll : asked.map((f) => nameOf[f] || f).join(' · ')));
+  }
+  function paintSum() {
+    big.textContent = '';
+    const put = (parts, cls) => parts.forEach((p) => add(big, typeof p === 'number' ? el('strong', cls && p === parts[3] ? cls : '', String(p)) : document.createTextNode(p)));
+    put(T.sum(values.length, done(isNow, values)), 'now'); if (!single) put(T.sumWas(done(was, values)));
+  }
+  for (const s of ORDER) { const b = filterBtn('', s, ''); add(b, sq(s), el('span', '', T.s[s]), el('strong', '', String(values.filter((v) => isNow[v.id] === s).length))); add(key, b); }
+  if (values.some(outside)) { const b = filterBtn('', 'out', ''), i = sq('n', 'v-out'); i.textContent = ''; i.style.borderColor = 'transparent'; add(b, i, el('span', '', T.out), el('strong', '', String(values.filter(outside).length))); add(key, b); }
+
+  const board = add(frame, el('div', 'v-board')).lastChild, left = el('section', 'v-side v-before' + (single ? '' : ' v-map')), mid = el('section', 'v-mid'), right = el('section', 'v-side v-now v-map');
+  add(board, left, mid, right);
+  const cells = new Map(values.map((v) => [v.id, []])), names = [];
+  function side(box, title, map, current, intro) {
+    box.textContent = '';
+    const n = done(map, values); add(box, add(el('div', 'v-tit'), el('strong', '', String(n)), el('h2', '', `${T.checked(n)} · ${title.toLowerCase()}`)), intro);
+    const cols = [];
+    for (const f of floors) {
+      const list = values.filter((v) => v.floor === f.id), line = el('div', 'v-floor'), grid = el('div', 'v-grid'); line.dataset.floor = f.id;
+      add(line, add(el('div', 'v-name'), document.createTextNode(f.name), el('span', '', T.of(done(map, list), list.length))), grid); grid.setAttribute('role', 'group'); grid.setAttribute('aria-label', `${title}. ${f.name}`);
+      for (const v of list) {
+        const b = btn('v-cell' + (current && single ? ' v-solo' : ''), undefined, () => choose(v.id, true)); b.dataset.id = v.id; b.tabIndex = -1; b.title = `${v.id}. ${v.value}`;
+        b.setAttribute('aria-label', `${v.id}. ${v.value}. ${single ? '' : `${T.was}: ${T.s[was[v.id]]}. `}${T.is}: ${T.s[isNow[v.id]]}${outside(v) ? `. ${T.out}` : ''}`);
+        if (current) add(b, sq(was[v.id], 'v-was'), add(el('span', 'v-arrow', '→')));
+        add(b, sq(map[v.id], outside(v) ? 'v-out' : ''));
+        if (current) { add(b, el('span', 'v-num', v.id)); if (won(v) || lost(v)) { const m = el('span', 'v-mk', won(v) ? '+' : '−'); m.dataset.k = won(v) ? '+' : '-'; m.setAttribute('aria-hidden', 'true'); add(b, m); } }
+        cells.get(v.id).push(b); cols.push(b); add(grid, b);
+      }
+      names.push(line); add(box, line);
+    }
+    box.onkeydown = (e) => {
+      const i = cols.indexOf(document.activeElement); if (i < 0) return;
+      const wide = getComputedStyle(cols[i].parentElement).gridTemplateColumns.split(' ').length, step = { ArrowRight: 1, ArrowLeft: -1, ArrowDown: wide, ArrowUp: -wide }[e.key];
+      const j = e.key === 'Home' ? 0 : e.key === 'End' ? cols.length - 1 : step ? Math.max(0, Math.min(cols.length - 1, i + step)) : -1;
+      if (j >= 0) { e.preventDefault(); cols[i].tabIndex = -1; cols[j].tabIndex = 0; cols[j].focus(); }
+    };
+  }
+  function maps() {
+    for (const list of cells.values()) list.length = 0; names.length = 0;
+    if (single) start(); else {
+      const p = el('p', '', day(shots[compared].when));
+      if (shots.length > 2) { p.textContent = ''; const s = el('select'), l = el('label', '', T.compare + ' '); shots.slice(0, -1).forEach((x, i) => { const o = el('option', '', (i ? '' : T.before + ' · ') + day(x.when) + (x.when.length > 10 ? ' ' + x.when.slice(11, 16) : '')); o.value = i; s.append(o); }); s.value = compared; s.onchange = () => { readShot(+s.value); maps(); paintSum(); paint(); card(); }; add(p, add(l, s)); }
+      side(left, compared ? day(shots[compared].when) : T.before, was, false, p);
+    }
+    side(right, T.now, isNow, true, el('p', '', single ? T.nowP : day((shots[shots.length - 1] || {}).when || data.when)));
+  }
+  function start() {
+    left.textContent = ''; const box = el('div', 'v-first');
+    add(left, add(el('div', 'v-tit'), el('h2', '', T.start)), el('p', '', T.startP), box);
+    const item = (id, s, head, body) => { const b = btn('v-item', undefined, () => choose(id, true)); b.dataset.s = s; add(b, el('b', '', head), el('span', '', body)); add(box, b); };
+    const first = [...values.filter((v) => isNow[v.id] === 'a'), ...values.filter((v) => isNow[v.id] !== 'a' && isNow[v.id] !== 'd' && (now[v.id] || {}).note)].slice(0, 9);
+    for (const v of first) item(v.id, isNow[v.id], `${T.s[isNow[v.id]]} · ${nameOf[v.floor]}`, now[v.id].question || now[v.id].note);
+    if (!first.length) for (const f of floors) { const open = values.filter((v) => v.floor === f.id && isNow[v.id] === 'n'); if (open.length) item(open[0].id, 'n', T.startFloor(open.length), f.name); }
+  }
+
+  const gain = el('div', 'v-gain'), box = el('article', 'v-card'), back = btn('v-pill v-back', T.back, () => { root.dataset.pane = 'map'; const c = cells.get(chosen); if (c && c.length) c[c.length - 1].focus(); });
+  add(mid, back, gain, box); box.tabIndex = -1;
+  const block = (title, ...kids) => add(el('section', 'v-part'), el('h3', '', title), ...kids);
+  const proofs = (x) => {
+    if (!x.evidence || !x.evidence.length) return null;
+    const d = el('details'); add(d, el('summary', '', T.proof));
+    for (const e of x.evidence) add(d, add(el('div', 'v-proof'), el('code', '', e.file), el('q', '', `«${e.text}»`))); return d;
+  };
+  function card() {
+    const v = values[at.get(chosen)], x = now[v.id] || {}, s = isNow[v.id]; box.textContent = ''; box.dataset.s = s;
+    const go = (d) => { const list = values.filter(passes), from = list.length ? list : values, i = from.indexOf(v); choose(from[(i + d + from.length) % from.length].id, false); };
+    const prev = btn('v-round', '‹', () => go(-1)), next = btn('v-round', '›', () => go(1)); prev.setAttribute('aria-label', T.prev); next.setAttribute('aria-label', T.next);
+    const state = (label, k) => add(el('span'), document.createTextNode(label), sq(k), el('strong', '', T.s[k]));
+    add(box, add(el('div', 'v-nav'), el('span', 'v-cap', T.s[s]), add(el('span', 'v-row'), prev, next)),
+      add(el('div', 'v-body'), el('span', 'v-tag', `${v.id} · ${nameOf[v.floor]}`), el('h2', '', v.value), single ? null : add(el('div', 'v-way'), state(T.was, was[v.id]), el('span', '', '→'), state(T.is, s))));
+    if (outside(v) && s !== 'd') add(box, block(T.out, el('p', '', T.outP)));
+    if (x.note && s !== 'd') add(box, block(T.risk, el('p', '', x.note)));
+    if (s === 'd' && (x.saw || x.note || x.evidence)) add(box, block(T.saw, x.saw || x.note ? el('p', '', x.saw || x.note) : null, proofs(x)));
+    if (s === 'a' && x.question) add(box, block(T.need, el('p', '', x.question), el('p', 'v-small', T.answer)));
+    if (s === 'p' && x.missing) add(box, block(T.missing, el('p', '', x.missing), proofs(x)));
+    if (s === 'x' && x.reason) add(box, block(T.why, el('p', '', x.reason), x.saw ? el('p', 'v-small', x.saw) : null));
+    if (v.parts) add(box, block(T.parts, ...v.parts.map((p) => { const y = now[p.id] || {}, k = y.s || 'n', more = y.missing || y.question || y.reason || y.saw || y.note; return add(el('div', 'v-risk'), sq(k), add(el('div'), document.createTextNode(p.value), el('small', '', `${T.s[k]}${more ? '. ' + more : ''}`))); })));
+    const link = el('a', '', T.see + ' ↗'); link.href = `${opts.catalogue || `https://hardment.com/conocimiento-agentico/mapa-de-activos.html?lang=${data.lang}`}#${v.id}`;
+    if (!opts.embedded) { link.target = '_blank'; link.rel = 'noopener noreferrer'; }
+    add(box, block(s === 'd' ? T.rule : T.todo, el('p', '', v.done), add(el('p', 'v-small'), link)));
+  }
+  function choose(id, open) {
+    chosen = id;
+    for (const [k, list] of cells) for (const c of list) { c.setAttribute('aria-pressed', k === id); c.tabIndex = k === id ? 0 : -1; }
+    for (const n of names) n.classList.toggle('on', n.dataset.floor === values[at.get(id)].floor);
+    card();
+    if (open && getComputedStyle(back).display !== 'none' || open && matchMedia('(max-width:760px)').matches) { root.dataset.pane = 'card'; root.scrollIntoView(); box.focus({ preventScroll: true }); }
+  }
+  function paint() {
+    let n = 0; for (const v of values) { const ok = passes(v); n += ok; for (const c of cells.get(v.id)) c.classList.toggle('v-dim', !ok); }
+    for (const b of filters) b.setAttribute('aria-pressed', b.dataset.f === filter);
+    none.hidden = n > 0; live.textContent = filter === 'all' && !words ? '' : T.found(n);
+    gain.textContent = ''; const g = values.filter(won).length, l = values.filter(lost).length;
+    const chip = (k, t) => { const b = btn('v-pill', t, () => { filter = filter === k ? 'all' : k; paint(); const f = values.find(passes); if (f && filter !== 'all') choose(f.id, false); }); b.setAttribute('aria-pressed', filter === k); add(gain, b); };
+    if (g) chip('won', '+ ' + T.gained(g)); if (l) chip('lost', '− ' + T.dropped(l));
+  }
+  input.addEventListener('input', () => { words = input.value.trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, ''); paint(); });
+  input.addEventListener('keydown', (e) => { const f = e.key === 'Enter' && values.find(passes); if (f) choose(f.id, true); });
+  root.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root.dataset.pane === 'card' && !dialog.open) back.click(); });
+  add(dialog, el('h2', '', T.help), ...T.helpP.map((p) => el('p', '', p)), btn('v-pill', T.close, () => dialog.close())); add(frame, dialog, live);
+  if (!opts.embedded) add(frame, add(el('footer', 'v-foot'), el('span', '', `${T.updated} ${day(data.when)}. ${T.foot}`), el('span', '', T.of(done(isNow, values), values.length))));
+
+  // Al imprimir, detrás de los dos mapas va la lista entera con lo que se sabe de cada valor.
+  const paper = add(frame, el('div', 'v-print')).lastChild;
+  window.addEventListener('beforeprint', () => {
+    paper.textContent = '';
+    for (const f of floors) { add(paper, el('h2', '', f.name)); for (const v of values.filter((y) => y.floor === f.id)) { const x = now[v.id] || {}, d = el('div'); d.dataset.s = isNow[v.id]; add(paper, add(d, el('b', '', `${v.id} · ${T.s[isNow[v.id]]}. `), document.createTextNode(v.value + ' '), el('span', '', x.question || x.missing || x.reason || x.saw || x.note || ''))); } }
+  });
+  maps(); paintSum(); paint();
+  const wanted = decodeURIComponent((opts.start || (opts.embedded ? '' : location.hash.slice(1))) || '');
+  const first = at.has(wanted) ? values[at.get(wanted)] : values.find((v) => isNow[v.id] === 'a') || values.find((v) => isNow[v.id] === 'n' && (now[v.id] || {}).note) || values.find((v) => isNow[v.id] === 'n' && !outside(v)) || values.filter(won).pop() || values[0];
+  choose(first.id, false);
+};
+if (document.getElementById('value-map-data')) valueMap(document.getElementById('value-map'), JSON.parse(document.getElementById('value-map-data').textContent));
+</script>
+</body>
+</html>

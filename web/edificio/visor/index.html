@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'">
+  <title>El visor del proyecto · hardMent</title>
+  <link rel="icon" href="../recursos/favicon-hardment.svg">
+  <link rel="stylesheet" href="../recursos/fonts/fonts.css">
+  <link rel="stylesheet" href="../catalogo-base.css">
+  <link rel="stylesheet" href="visor.css">
+</head>
+<body class="pagina-visor">
+  <a class="salto" href="#contenido" data-t="salto">Saltar al contenido</a>
+
+  <!-- hardment:cabecera -->
+  <div class="catalogo-sdd">
+
+  <section class="local">
+    <div class="local__cab"><h1 data-t="titulo">El visor del proyecto</h1></div>
+    <p class="versiones" data-versiones></p>
+    <nav class="barra-local" aria-label="Catálogo de activos agénticos" data-t-label="barra">
+      <a href="../" data-t="explorar" data-idioma>Explorar</a>
+      <a href="../arranque/" data-t="arranque" data-idioma>Petición de inicio</a>
+      <a href="../modelo/" data-t="modelo" data-idioma>Modelo del proyecto</a>
+      <a href="./" aria-current="page" data-t="pestana" data-idioma>Visor</a>
+      <a href="../glosario/" data-t="glosario" data-idioma>Glosario</a>
+      <a href="../guia/" data-t="guia" data-idioma>Guía explicada</a>
+    </nav>
+    <p class="entradilla" data-t="entradilla">¿Qué pide este proyecto, con qué ejemplos se comprueba y qué parte del código lo cumple? Ábrelo como un mapa y sigue las relaciones, con un conversor de temperatura como ejemplo.</p>
+    <p class="en-obras"><a href="/conocimiento-agentico/modelo-3-en-obras.html" data-t="obras">Modelo 3.0 · en obras</a></p>
+  </section>
+
+  <div class="visor" id="contenido" data-visor>
+    <noscript><p class="sin-js">Esta página necesita JavaScript para enseñar la galería. This page needs JavaScript to show the gallery.</p></noscript>
+  </div>
+  <p class="aviso-copia" role="status" aria-live="polite" data-aviso></p>
+
+  </div>
+
+  <script src="../versiones-datos.js"></script>
+  <script src="../versiones.js"></script>
+  <script src="visor-datos.js"></script>
+  <script src="visor.js"></script>
+
+  <!-- hardment:pie -->
+</body>
+</html>

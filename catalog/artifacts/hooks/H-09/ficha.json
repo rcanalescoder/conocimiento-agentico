@@ -8,15 +8,15 @@
     "en": "Show what applies to a file"
   },
   "descripcion": {
-    "es": "Cuando el agente abre un fichero de código, o crea uno, le enseña los requisitos, las decisiones y los contratos que lo nombran, para que sepa qué tiene que respetar. De cada requisito dice si tiene prueba aprobada, y de cada decisión, qué se decidió y con qué se comprueba. Solo informa: no bloquea nada. Busca en specs/, adr/ y contracts/, así que depende de que esas fichas digan qué ficheros las cumplen. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. En Codex da el contexto al leer con cat y al editar con un parche; si la orden no nombra el fichero (un bucle, por ejemplo), no lo ve.",
+    "es": "Cuando el agente abre un fichero de código, o crea uno, le enseña los requisitos, las decisiones y los contratos que lo nombran, para que sepa qué tiene que respetar. De cada requisito dice si tiene prueba aprobada, y de cada decisión, qué se decidió y con qué se comprueba. Solo informa: no bloquea nada. Busca en specs/, adr/ y contracts/, así que depende de que esas fichas digan qué ficheros las cumplen. Lo que el proyecto tenga distinto se escribe en project.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. En Codex da el contexto al leer con cat y al editar con un parche; si la orden no nombra el fichero (un bucle, por ejemplo), no lo ve.",
     "en": "When the agent opens a code file, or creates one, shows it the requirements, decisions and contracts that name it, so that it knows what it has to respect. For each requirement it says whether it has an approved test, and for each decision, what was decided and what checks it. It only informs: it does not block anything. It looks in specs/, adr/ and contracts/, so it depends on those entries saying which files fulfil them. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. In Codex it gives the context on reading with cat and on editing with a patch; if the command does not name the file (a loop, for example), it does not see it."
   },
-  "version": "1.5",
-  "huella": "sha256:de2560c3305eb58a685d665099f33c07a89e6764639f0785f567228495c29b2f",
+  "version": "1.7",
+  "huella": "sha256:f3615b3f2119705e8e862bf8388f46f8a245f9c9d3e10fde0f4cae3e896fa654",
   "archivo": "configuracion.json",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:dd920aa39e4dd7257b44c5bcc795314b8524b7e4f7d5e857c7c3f71ce6d42404"
+    "version": "1.6",
+    "huella": "sha256:6ff56850e4d81951d0c10501f01c7ff5aceacce24bff5ca3d5b3ca7d4083eec3"
   },
   "hook": {
     "evento": "PreToolUse",
@@ -31,7 +31,7 @@
     },
     "programa": {
       "fichero": "que-afecta.mjs",
-      "huella": "sha256:e12c268c7a0a202dc88e97b55e63ca62e98903891fe80c305fb83b3c16d379c3"
+      "huella": "sha256:8200aba85e03c760f187002a951cb692fe1f87643e50b01aabc88553ccf294bc"
     }
   },
   "incompleto": false,

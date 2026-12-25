@@ -7,7 +7,7 @@
       "titulo": "Qué son las reglas de arranque",
       "parrafos": [
         "Al empezar un proyecto se fijan unas reglas de trabajo que el agente leerá en cada sesión: cómo se organiza el proyecto, qué tecnología se usa, qué debe preguntar antes de hacer algo y dónde se apuntan los cambios. Suelen guardarse en un fichero de instrucciones del repositorio, como CLAUDE.md.",
-        "Con el tiempo, una petición nueva puede chocar con una de esas reglas sin que nadie lo note. Si el agente la cumple al pie de la letra, no hace lo que pediste; si la ignora, las reglas dejan de ser lo que dicen ser. La petición de arranque incluye por eso una instrucción: si un cambio pedido altera las reglas dadas, el agente pregunta si se actualizan."
+        "Con el tiempo, una petición nueva puede chocar con una de esas reglas sin que nadie lo note. Si el agente la cumple al pie de la letra, no hace lo que pediste; si la ignora, las reglas dejan de ser lo que dicen ser. P-142 explica qué hacer en ese caso. Si un cambio pedido altera las reglas dadas, el agente pregunta si se actualizan."
       ]
     },
     {
@@ -30,8 +30,8 @@
   "recomendaciones": [
     {
       "titulo": "Incluye la pregunta en las instrucciones del proyecto",
-      "texto": "Añade a CLAUDE.md una línea que diga que, si un cambio pedido contradice las reglas generales, el agente debe preguntar antes de seguir. Después de pegar la petición de arranque, lee lo que el agente ha guardado, porque eso es lo que leerá en cada sesión.",
-      "aparte": "La [petición de arranque](#arranque) ya incluye esta instrucción."
+      "texto": "Añade a `AGENTS.md` (o a `CLAUDE.md` si solo usas Claude Code) una línea que diga que, si un cambio pedido contradice las reglas generales, el agente debe preguntar antes de seguir. Si usas las dos herramientas, deja solo `@AGENTS.md` en `CLAUDE.md`. Lee lo que el agente ha guardado, porque eso es lo que leerá en cada sesión.",
+      "aparte": "P-142 explica cuándo debe preguntar el agente. Para empezar o mejorar una aplicación, usa la [petición de inicio (P-150)](#arranque)."
     },
     {
       "titulo": "Protege lo que no debe cambiar sin tu permiso",

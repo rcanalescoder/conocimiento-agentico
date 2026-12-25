@@ -31,7 +31,7 @@
       "titulo": "Empieza con un cuaderno en la raíz",
       "texto": "Pide al agente que lleve un cuaderno con la fecha, tus palabras y lo que se decide en cada cambio, y que apunte aparte lo que decida por su cuenta como supuesto.",
       "pieza": "P-019",
-      "aparte": "Esta petición guarda el estado para retomar en otra sesión. El cuaderno de cambios con tus palabras forma parte de la [petición de arranque](#arranque)."
+      "aparte": "P-019 guarda el estado para retomar el trabajo en otra sesión. P-142 explica cómo llevar el cuaderno de cambios en `logbook.md`. Para empezar o mejorar una aplicación, usa la [petición de inicio (P-150)](#arranque)."
     },
     {
       "titulo": "Anota el intento antes de ejecutarlo",

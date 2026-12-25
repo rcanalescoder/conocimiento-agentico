@@ -8,12 +8,12 @@
   },
   "descripcion": null,
   "grupo": "Peticiones que añaden los estudios recientes",
-  "version": "2.0",
-  "huella": "sha256:e7d2c55f7b1ff9b3cefc949f770e0e335a126b2dfef262c83d0919722ccd223a",
+  "version": "2.1",
+  "huella": "sha256:25272fa93ddc645073bc29b61020f78e1075216353cf4de984e9e5f40171c6e5",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:60aa64f592b61bb52cef28f2f5831dc4e0e89236ec58f7d112532e270abfa06d"
+    "version": "2.0",
+    "huella": "sha256:e7d2c55f7b1ff9b3cefc949f770e0e335a126b2dfef262c83d0919722ccd223a"
   },
   "capacidades": [
     "CAP-0125"

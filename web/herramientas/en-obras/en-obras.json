@@ -1,0 +1,3686 @@
+{
+ "formato": "en-obras/1",
+ "nota": "Generado por piloto-fr-001/tools/en-obras.mjs desde la rama nombres-universales. No se edita a mano.",
+ "version": "3.0.0-pilot",
+ "rama": "nombres-universales",
+ "commit": "b25fbce8",
+ "oficial": "2.10.1",
+ "entidades": [
+  {
+   "id": "purpose",
+   "desde": "proposito",
+   "rotulo": {
+    "es": "Propósito",
+    "en": "Purpose"
+   },
+   "definicion": {
+    "es": "Documento único del proyecto que dice qué se quiere construir, para quién y con qué límites. Las intenciones parten de él.",
+    "en": "The project's single document saying what is to be built, for whom and within which limits. Intentions start from it."
+   },
+   "ruta": "intentions/purpose.md",
+   "rutaAnterior": {
+    "es": "intentions/proposito.md",
+    "en": "intentions/purpose.md"
+   },
+   "campos": [
+    {
+     "id": "schema-version",
+     "desde": "cabecera.schema_version",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Versión del esquema",
+      "en": "Schema version"
+     }
+    },
+    {
+     "id": "artifact-type",
+     "desde": "cabecera.artifact_type",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Tipo de documento",
+      "en": "Document type"
+     }
+    },
+    {
+     "id": "status",
+     "desde": "cabecera.status",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Estado",
+      "en": "Status"
+     }
+    },
+    {
+     "id": "owner",
+     "desde": "cabecera.owner",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Responsable",
+      "en": "Owner"
+     }
+    },
+    {
+     "id": "ratified-by",
+     "desde": "cabecera.ratified_by",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Ratificado por",
+      "en": "Ratified by"
+     }
+    },
+    {
+     "id": "ratified-at",
+     "desde": "cabecera.ratified_at",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Ratificado el",
+      "en": "Ratified at"
+     }
+    },
+    {
+     "id": "ratified-commit",
+     "desde": "cabecera.ratified_commit",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Commit de ratificación",
+      "en": "Ratification commit"
+     }
+    },
+    {
+     "id": "ratified-content",
+     "desde": null,
+     "grupo": "header",
+     "rotulo": {
+      "es": "Huella del contenido ratificado",
+      "en": "Ratified content fingerprint"
+     }
+    },
+    {
+     "id": "what",
+     "desde": "apartados.que",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Qué queremos",
+      "en": "What we want"
+     }
+    },
+    {
+     "id": "who",
+     "desde": "apartados.quien",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Para quién",
+      "en": "Who it is for"
+     }
+    },
+    {
+     "id": "limits",
+     "desde": "apartados.limites",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Límites",
+      "en": "Limits"
+     }
+    }
+   ]
+  },
+  {
+   "id": "intention",
+   "desde": "intencion",
+   "rotulo": {
+    "es": "Intención",
+    "en": "Intention"
+   },
+   "definicion": {
+    "es": "Lo que la persona pide, con sus palabras, antes de convertirse en requisito. Una intención puede originar varios requisitos.",
+    "en": "What the person asks for, in their own words, before it becomes a requirement. One intention can give rise to several requirements."
+   },
+   "ruta": "intentions/{id}.md",
+   "rutaAnterior": {
+    "es": "intentions/{id}.md",
+    "en": "intentions/{id}.md"
+   },
+   "campos": [
+    {
+     "id": "schema-version",
+     "desde": "cabecera.schema_version",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Versión del esquema",
+      "en": "Schema version"
+     }
+    },
+    {
+     "id": "artifact-type",
+     "desde": "cabecera.artifact_type",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Tipo de documento",
+      "en": "Document type"
+     }
+    },
+    {
+     "id": "id",
+     "desde": "cabecera.id",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Identificador",
+      "en": "Identifier"
+     }
+    },
+    {
+     "id": "status",
+     "desde": "cabecera.status",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Estado",
+      "en": "Status"
+     }
+    },
+    {
+     "id": "requested-by",
+     "desde": "cabecera.requested_by",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Pedida por",
+      "en": "Requested by"
+     }
+    },
+    {
+     "id": "received-at",
+     "desde": "cabecera.received_at",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Recibida el",
+      "en": "Received at"
+     }
+    },
+    {
+     "id": "ratified-by",
+     "desde": "cabecera.ratified_by",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Ratificado por",
+      "en": "Ratified by"
+     }
+    },
+    {
+     "id": "ratified-at",
+     "desde": "cabecera.ratified_at",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Ratificado el",
+      "en": "Ratified at"
+     }
+    },
+    {
+     "id": "ratified-commit",
+     "desde": "cabecera.ratified_commit",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Commit de ratificación",
+      "en": "Ratification commit"
+     }
+    },
+    {
+     "id": "ratified-content",
+     "desde": null,
+     "grupo": "header",
+     "rotulo": {
+      "es": "Huella del contenido ratificado",
+      "en": "Ratified content fingerprint"
+     }
+    },
+    {
+     "id": "ticket",
+     "desde": "cabecera.ticket",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Ticket",
+      "en": "Ticket"
+     }
+    },
+    {
+     "id": "request",
+     "desde": "apartados.peticion",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Petición",
+      "en": "Request"
+     }
+    },
+    {
+     "id": "clarifications",
+     "desde": "apartados.aclaraciones",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Aclaraciones",
+      "en": "Clarifications"
+     }
+    }
+   ]
+  },
+  {
+   "id": "capability",
+   "desde": "capacidad",
+   "rotulo": {
+    "es": "Capacidad",
+    "en": "Capability"
+   },
+   "definicion": {
+    "es": "Tema del proyecto. La carpeta `specs/{name}/` agrupa sus requisitos y aparece con el primero de ellos.",
+    "en": "A project topic. The `specs/{name}/` folder groups the requirements for that topic and appears with the first one."
+   },
+   "ruta": "specs/{name}/",
+   "rutaAnterior": {
+    "es": "specs/{nombre}/",
+    "en": "specs/{nombre}/"
+   },
+   "campos": []
+  },
+  {
+   "id": "requirement",
+   "desde": "requisito",
+   "rotulo": {
+    "es": "Requisito",
+    "en": "Requirement"
+   },
+   "definicion": {
+    "es": "Comportamiento observable que el sistema debe tener, con identificador FR-NNN, NFR-NNN o SEC-NNN según sea funcional, de calidad o de seguridad.",
+    "en": "Observable behaviour the system must have, with identifier FR-NNN, NFR-NNN or SEC-NNN depending on whether it is functional, quality or security."
+   },
+   "ruta": "specs/{capability}/{id}.md",
+   "rutaAnterior": {
+    "es": "specs/{capacidad}/{id}.md",
+    "en": "specs/{capacidad}/{id}.md"
+   },
+   "campos": [
+    {
+     "id": "schema-version",
+     "desde": "cabecera.schema_version",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Versión del esquema",
+      "en": "Schema version"
+     }
+    },
+    {
+     "id": "artifact-type",
+     "desde": "cabecera.artifact_type",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Tipo de documento",
+      "en": "Document type"
+     }
+    },
+    {
+     "id": "id",
+     "desde": "cabecera.id",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Identificador",
+      "en": "Identifier"
+     }
+    },
+    {
+     "id": "status",
+     "desde": "cabecera.status",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Estado",
+      "en": "Status"
+     }
+    },
+    {
+     "id": "version",
+     "desde": "cabecera.version",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Versión",
+      "en": "Version"
+     }
+    },
+    {
+     "id": "owner",
+     "desde": "cabecera.owner",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Responsable",
+      "en": "Owner"
+     }
+    },
+    {
+     "id": "capability",
+     "desde": "cabecera.capability",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Capacidad",
+      "en": "Capability"
+     }
+    },
+    {
+     "id": "uses-terms",
+     "desde": "cabecera.uses_terms",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Usa los términos",
+      "en": "Uses terms"
+     }
+    },
+    {
+     "id": "watched-values",
+     "desde": "cabecera.watched_values",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Valores vigilados",
+      "en": "Watched values"
+     }
+    },
+    {
+     "id": "relations",
+     "desde": "cabecera.relations",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Relaciones",
+      "en": "Relations"
+     }
+    },
+    {
+     "id": "test-exemption",
+     "desde": "cabecera.test_exemption",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Exención de prueba",
+      "en": "Test exemption"
+     }
+    },
+    {
+     "id": "ratified-by",
+     "desde": "cabecera.ratified_by",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Ratificado por",
+      "en": "Ratified by"
+     }
+    },
+    {
+     "id": "ratified-at",
+     "desde": "cabecera.ratified_at",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Ratificado el",
+      "en": "Ratified at"
+     }
+    },
+    {
+     "id": "ratified-commit",
+     "desde": "cabecera.ratified_commit",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Commit de ratificación",
+      "en": "Ratification commit"
+     }
+    },
+    {
+     "id": "ratified-content",
+     "desde": null,
+     "grupo": "header",
+     "rotulo": {
+      "es": "Huella del contenido ratificado",
+      "en": "Ratified content fingerprint"
+     }
+    },
+    {
+     "id": "deprecated-by",
+     "desde": "cabecera.deprecated_by",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Retirado por",
+      "en": "Deprecated by"
+     }
+    },
+    {
+     "id": "deprecated-at",
+     "desde": "cabecera.deprecated_at",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Retirado el",
+      "en": "Deprecated at"
+     }
+    },
+    {
+     "id": "replaced-by",
+     "desde": "cabecera.replaced_by",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Sustituido por",
+      "en": "Replaced by"
+     }
+    },
+    {
+     "id": "deprecation-reason",
+     "desde": "cabecera.deprecation_reason",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Motivo de la retirada",
+      "en": "Deprecation reason"
+     }
+    },
+    {
+     "id": "questions",
+     "desde": "apartados.preguntas",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Preguntas",
+      "en": "Questions"
+     }
+    }
+   ]
+  },
+  {
+   "id": "case-set",
+   "desde": "casos",
+   "rotulo": {
+    "es": "Conjunto de casos",
+    "en": "Case set"
+   },
+   "definicion": {
+    "es": "Fichero que reúne los casos de una versión concreta de un requisito.",
+    "en": "File that gathers the cases of one specific version of a requirement."
+   },
+   "ruta": "cases/{requirement}.md",
+   "rutaAnterior": {
+    "es": "cases/{requisito}.md",
+    "en": "cases/{requisito}.md"
+   },
+   "campos": [
+    {
+     "id": "schema-version",
+     "desde": "cabecera.schema_version",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Versión del esquema",
+      "en": "Schema version"
+     }
+    },
+    {
+     "id": "artifact-type",
+     "desde": "cabecera.artifact_type",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Tipo de documento",
+      "en": "Document type"
+     }
+    },
+    {
+     "id": "requirement",
+     "desde": "cabecera.requirement",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Requisito",
+      "en": "Requirement"
+     }
+    },
+    {
+     "id": "requirement-version",
+     "desde": "cabecera.requirement_version",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Versión del requisito",
+      "en": "Requirement version"
+     }
+    },
+    {
+     "id": "status",
+     "desde": "cabecera.status",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Estado",
+      "en": "Status"
+     }
+    },
+    {
+     "id": "ratified-by",
+     "desde": "cabecera.ratified_by",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Ratificado por",
+      "en": "Ratified by"
+     }
+    },
+    {
+     "id": "ratified-at",
+     "desde": "cabecera.ratified_at",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Ratificado el",
+      "en": "Ratified at"
+     }
+    },
+    {
+     "id": "ratified-commit",
+     "desde": "cabecera.ratified_commit",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Commit de ratificación",
+      "en": "Ratification commit"
+     }
+    },
+    {
+     "id": "ratified-content",
+     "desde": null,
+     "grupo": "header",
+     "rotulo": {
+      "es": "Huella del contenido ratificado",
+      "en": "Ratified content fingerprint"
+     }
+    },
+    {
+     "id": "id",
+     "desde": "tabla.id",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Identificador",
+      "en": "Identifier"
+     }
+    },
+    {
+     "id": "kind",
+     "desde": "tabla.kind",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Tipo",
+      "en": "Kind"
+     }
+    },
+    {
+     "id": "input",
+     "desde": "tabla.input",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Entrada",
+      "en": "Input"
+     }
+    },
+    {
+     "id": "expected",
+     "desde": "tabla.expected",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Resultado esperado",
+      "en": "Expected result"
+     }
+    },
+    {
+     "id": "settles",
+     "desde": "tabla.settles",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Decisión que fija",
+      "en": "What it settles"
+     }
+    }
+   ]
+  },
+  {
+   "id": "decision",
+   "desde": "decision",
+   "rotulo": {
+    "es": "Decisión",
+    "en": "Decision"
+   },
+   "definicion": {
+    "es": "Recoge la alternativa elegida, su motivo y sus consecuencias, con las opciones descartadas (ADR).",
+    "en": "Records the chosen alternative, the reason for it and its consequences, with the discarded options (ADR)."
+   },
+   "ruta": "adr/{id}.md",
+   "rutaAnterior": {
+    "es": "adr/{numero}-{nombre}.md",
+    "en": "adr/{numero}-{nombre}.md"
+   },
+   "campos": [
+    {
+     "id": "schema-version",
+     "desde": "cabecera.schema_version",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Versión del esquema",
+      "en": "Schema version"
+     }
+    },
+    {
+     "id": "artifact-type",
+     "desde": "cabecera.artifact_type",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Tipo de documento",
+      "en": "Document type"
+     }
+    },
+    {
+     "id": "id",
+     "desde": "cabecera.id",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Identificador",
+      "en": "Identifier"
+     }
+    },
+    {
+     "id": "status",
+     "desde": "cabecera.status",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Estado",
+      "en": "Status"
+     }
+    },
+    {
+     "id": "owner",
+     "desde": "cabecera.owner",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Responsable",
+      "en": "Owner"
+     }
+    },
+    {
+     "id": "ratified-by",
+     "desde": "cabecera.ratified_by",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Ratificado por",
+      "en": "Ratified by"
+     }
+    },
+    {
+     "id": "ratified-at",
+     "desde": "cabecera.ratified_at",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Ratificado el",
+      "en": "Ratified at"
+     }
+    },
+    {
+     "id": "ratified-commit",
+     "desde": "cabecera.ratified_commit",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Commit de ratificación",
+      "en": "Ratification commit"
+     }
+    },
+    {
+     "id": "ratified-content",
+     "desde": null,
+     "grupo": "header",
+     "rotulo": {
+      "es": "Huella del contenido ratificado",
+      "en": "Ratified content fingerprint"
+     }
+    },
+    {
+     "id": "deprecated-by",
+     "desde": "cabecera.deprecated_by",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Retirado por",
+      "en": "Deprecated by"
+     }
+    },
+    {
+     "id": "deprecated-at",
+     "desde": "cabecera.deprecated_at",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Retirado el",
+      "en": "Deprecated at"
+     }
+    },
+    {
+     "id": "replaced-by",
+     "desde": "cabecera.replaced_by",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Sustituido por",
+      "en": "Replaced by"
+     }
+    },
+    {
+     "id": "deprecation-reason",
+     "desde": "cabecera.deprecation_reason",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Motivo de la retirada",
+      "en": "Deprecation reason"
+     }
+    },
+    {
+     "id": "scope",
+     "desde": "cabecera.scope",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Ámbito",
+      "en": "Scope"
+     }
+    },
+    {
+     "id": "scope-id",
+     "desde": "cabecera.scope_id",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Identificador del ámbito",
+      "en": "Scope identifier"
+     }
+    },
+    {
+     "id": "applies-when",
+     "desde": "cabecera.applies_when",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Se aplica cuando",
+      "en": "Applies when"
+     }
+    },
+    {
+     "id": "authority",
+     "desde": "cabecera.authority",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Autoridad",
+      "en": "Authority"
+     }
+    },
+    {
+     "id": "obligation",
+     "desde": "cabecera.obligation",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Obligación",
+      "en": "Obligation"
+     }
+    },
+    {
+     "id": "refines",
+     "desde": "cabecera.refines",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Decisiones que concreta",
+      "en": "Decisions it refines"
+     }
+    },
+    {
+     "id": "depends-on",
+     "desde": "cabecera.depends_on",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Depende de",
+      "en": "Depends on"
+     }
+    },
+    {
+     "id": "deviates-from",
+     "desde": "cabecera.deviates_from",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Se aparta de",
+      "en": "Deviates from"
+     }
+    },
+    {
+     "id": "context",
+     "desde": "apartados.contexto",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Contexto",
+      "en": "Context"
+     }
+    },
+    {
+     "id": "options",
+     "desde": "apartados.opciones",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Opciones",
+      "en": "Options"
+     }
+    },
+    {
+     "id": "decision",
+     "desde": "apartados.decision",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Decisión",
+      "en": "Decision"
+     }
+    },
+    {
+     "id": "consequences",
+     "desde": "apartados.consecuencias",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Consecuencias",
+      "en": "Consequences"
+     }
+    },
+    {
+     "id": "verification",
+     "desde": "apartados.comprobacion",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Cómo se comprueba",
+      "en": "How it is checked"
+     }
+    }
+   ]
+  },
+  {
+   "id": "glossary",
+   "desde": "glosario",
+   "rotulo": {
+    "es": "Glosario",
+    "en": "Glossary"
+   },
+   "definicion": {
+    "es": "Fichero con las palabras del negocio y sus definiciones.",
+    "en": "File with the business words and their definitions."
+   },
+   "ruta": "docs/glossary.md",
+   "rutaAnterior": {
+    "es": "docs/glosario.md",
+    "en": "docs/glossary.md"
+   },
+   "campos": [
+    {
+     "id": "schema-version",
+     "desde": "cabecera.schema_version",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Versión del esquema",
+      "en": "Schema version"
+     }
+    },
+    {
+     "id": "artifact-type",
+     "desde": "cabecera.artifact_type",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Tipo de documento",
+      "en": "Document type"
+     }
+    },
+    {
+     "id": "owner",
+     "desde": "cabecera.owner",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Responsable",
+      "en": "Owner"
+     }
+    },
+    {
+     "id": "ratified-by",
+     "desde": "cabecera.ratified_by",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Ratificado por",
+      "en": "Ratified by"
+     }
+    },
+    {
+     "id": "ratified-at",
+     "desde": "cabecera.ratified_at",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Ratificado el",
+      "en": "Ratified at"
+     }
+    },
+    {
+     "id": "ratified-commit",
+     "desde": "cabecera.ratified_commit",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Commit de ratificación",
+      "en": "Ratification commit"
+     }
+    },
+    {
+     "id": "ratified-content",
+     "desde": null,
+     "grupo": "header",
+     "rotulo": {
+      "es": "Huella del contenido ratificado",
+      "en": "Ratified content fingerprint"
+     }
+    },
+    {
+     "id": "term",
+     "desde": "tabla.termino",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Término",
+      "en": "Term"
+     }
+    },
+    {
+     "id": "term-id",
+     "desde": "tabla.id",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Identificador",
+      "en": "Identifier"
+     }
+    },
+    {
+     "id": "meaning",
+     "desde": "tabla.significado",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Significado",
+      "en": "Meaning"
+     }
+    },
+    {
+     "id": "code-name",
+     "desde": "tabla.codigo",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Nombre en el código",
+      "en": "Name in code"
+     }
+    },
+    {
+     "id": "synonyms",
+     "desde": "tabla.sinonimos",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Sinónimos",
+      "en": "Synonyms"
+     }
+    },
+    {
+     "id": "avoid",
+     "desde": "tabla.noUsar",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "No usar",
+      "en": "Avoid"
+     }
+    },
+    {
+     "id": "status",
+     "desde": "tabla.estado",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Estado",
+      "en": "Status"
+     }
+    },
+    {
+     "id": "owner",
+     "desde": "tabla.responsable",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Responsable",
+      "en": "Owner"
+     }
+    },
+    {
+     "id": "broader-term",
+     "desde": "tabla3.masAmplio",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Más amplio",
+      "en": "Broader"
+     }
+    },
+    {
+     "id": "related",
+     "desde": null,
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Relacionado con",
+      "en": "Related"
+     }
+    },
+    {
+     "id": "calculation",
+     "desde": "tabla3.calculo",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Cálculo",
+      "en": "Calculation"
+     }
+    },
+    {
+     "id": "unit",
+     "desde": "tabla3.unidad",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Unidad",
+      "en": "Unit"
+     }
+    }
+   ]
+  },
+  {
+   "id": "change",
+   "desde": "cambio",
+   "rotulo": {
+    "es": "Cambio",
+    "en": "Change"
+   },
+   "definicion": {
+    "es": "Mientras se estudia un cambio, `changes/{name}/` puede contener solo `observed.md`, solicitudes `external-action-{action}.md` o ambos. En cuanto se inicia la propuesta, los deltas, el plan o las tareas, se exigen los cuatro documentos. Al archivar el cambio, la carpeta pasa a `changes/archive/{name}/` con su cierre y, cuando corresponda, el registro de ejecución.",
+    "en": "While a change is under consideration, `changes/{name}/` may contain just `observed.md`, requests named `external-action-{action}.md`, or both. Once you start the proposal, deltas, plan or tasks, all four documents are required. Archive the change in `changes/archive/{name}/` with its closing record and, where applicable, the execution record."
+   },
+   "ruta": "changes/{name}/",
+   "rutaAnterior": {
+    "es": "changes/{nombre}/",
+    "en": "changes/{nombre}/"
+   },
+   "campos": []
+  },
+  {
+   "id": "proposal",
+   "desde": "propuesta",
+   "rotulo": {
+    "es": "Propuesta de cambio",
+    "en": "Change proposal"
+   },
+   "definicion": {
+    "es": "Ficha que presenta un cambio: su motivo, su alcance y las intenciones de las que nace. La ratifica la persona antes de implementar.",
+    "en": "Card presenting a change: its reason, its scope and the intentions it comes from. The person ratifies it before implementation."
+   },
+   "ruta": "changes/{name}/proposal.md",
+   "rutaAnterior": null,
+   "campos": [
+    {
+     "id": "schema-version",
+     "desde": "cabecera.schema_version",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Versión del esquema",
+      "en": "Schema version"
+     }
+    },
+    {
+     "id": "artifact-type",
+     "desde": "cabecera.artifact_type",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Tipo de documento",
+      "en": "Document type"
+     }
+    },
+    {
+     "id": "id",
+     "desde": "cabecera.id",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Identificador",
+      "en": "Identifier"
+     }
+    },
+    {
+     "id": "status",
+     "desde": "cabecera.status",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Estado",
+      "en": "Status"
+     }
+    },
+    {
+     "id": "intention",
+     "desde": "cabecera.intention",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Intenciones",
+      "en": "Intentions"
+     }
+    },
+    {
+     "id": "origin",
+     "desde": "cabecera.origin",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Origen (revisiones)",
+      "en": "Origin (reviews)"
+     }
+    },
+    {
+     "id": "ratified-by",
+     "desde": "cabecera.ratified_by",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Ratificado por",
+      "en": "Ratified by"
+     }
+    },
+    {
+     "id": "ratified-at",
+     "desde": "cabecera.ratified_at",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Ratificado el",
+      "en": "Ratified at"
+     }
+    },
+    {
+     "id": "ratified-commit",
+     "desde": "cabecera.ratified_commit",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Commit de ratificación",
+      "en": "Ratification commit"
+     }
+    },
+    {
+     "id": "ratified-content",
+     "desde": null,
+     "grupo": "header",
+     "rotulo": {
+      "es": "Huella del contenido ratificado",
+      "en": "Ratified content fingerprint"
+     }
+    },
+    {
+     "id": "reason",
+     "desde": "apartados.motivo",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Motivo",
+      "en": "Reason"
+     }
+    },
+    {
+     "id": "scope",
+     "desde": "apartados.alcance",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Alcance",
+      "en": "Scope"
+     }
+    },
+    {
+     "id": "clarifications",
+     "desde": "apartados.aclaraciones",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Aclaraciones",
+      "en": "Clarifications"
+     }
+    }
+   ]
+  },
+  {
+   "id": "deltas",
+   "desde": "deltas",
+   "rotulo": {
+    "es": "Deltas del cambio",
+    "en": "Change deltas"
+   },
+   "definicion": {
+    "es": "Documento con lo que el cambio añade, modifica, elimina o renombra en los requisitos, un apartado por requisito. Una vez ratificada la propuesta, queda fijo.",
+    "en": "Document with what the change adds, modifies, removes or renames in the requirements, one section per requirement. Once the proposal is ratified, it stays fixed."
+   },
+   "ruta": "changes/{name}/deltas.md",
+   "rutaAnterior": null,
+   "campos": [
+    {
+     "id": "added",
+     "desde": "apartados.anadidos",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Añadidos",
+      "en": "Added"
+     }
+    },
+    {
+     "id": "modified",
+     "desde": "apartados.modificados",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Modificados",
+      "en": "Modified"
+     }
+    },
+    {
+     "id": "removed",
+     "desde": "apartados.eliminados",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Eliminados",
+      "en": "Removed"
+     }
+    },
+    {
+     "id": "renamed",
+     "desde": "apartados.renombrados",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Renombrados",
+      "en": "Renamed"
+     }
+    },
+    {
+     "id": "id",
+     "desde": null,
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Identificador",
+      "en": "Identifier"
+     }
+    },
+    {
+     "id": "kind",
+     "desde": null,
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Tipo",
+      "en": "Kind"
+     }
+    },
+    {
+     "id": "input",
+     "desde": null,
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Entrada",
+      "en": "Input"
+     }
+    },
+    {
+     "id": "expected",
+     "desde": null,
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Resultado esperado",
+      "en": "Expected result"
+     }
+    },
+    {
+     "id": "settles",
+     "desde": null,
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Decisión que fija",
+      "en": "What it settles"
+     }
+    }
+   ]
+  },
+  {
+   "id": "plan",
+   "desde": "plan",
+   "rotulo": {
+    "es": "Plan del cambio",
+    "en": "Change plan"
+   },
+   "definicion": {
+    "es": "Documento libre con el plan de implementación del cambio. Solo se comprueba que existe y empieza con su título.",
+    "en": "Free document with the change's implementation plan. Only its existence and its title are checked."
+   },
+   "ruta": "changes/{name}/plan.md",
+   "rutaAnterior": null,
+   "campos": []
+  },
+  {
+   "id": "tasks",
+   "desde": "tareas",
+   "rotulo": {
+    "es": "Tareas del cambio",
+    "en": "Change tasks"
+   },
+   "definicion": {
+    "es": "Lista de tareas del cambio: una línea con casilla `[ ]` o `[x]`, un número y, entre paréntesis y de forma opcional, los requisitos que cumple.",
+    "en": "The change's task list: one line with a `[ ]` or `[x]` checkbox, a number and, optionally in brackets, the requirements it fulfils."
+   },
+   "ruta": "changes/{name}/tasks.md",
+   "rutaAnterior": null,
+   "campos": []
+  },
+  {
+   "id": "closing",
+   "desde": "cierre",
+   "rotulo": {
+    "es": "Cierre y evidencia",
+    "en": "Closing and evidence"
+   },
+   "definicion": {
+    "es": "Ficha con la que se cierra un cambio: cómo terminó, en qué commit y con qué orden se ejecutaron las pruebas, el resultado por caso y lo que ninguna prueba comprueba.",
+    "en": "Card that closes a change: how it ended, in which commit and with which command the tests ran, the result per case and what no test checks."
+   },
+   "ruta": "changes/{name}/closing.md",
+   "rutaAnterior": null,
+   "campos": [
+    {
+     "id": "schema-version",
+     "desde": "cabecera.schema_version",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Versión del esquema",
+      "en": "Schema version"
+     }
+    },
+    {
+     "id": "artifact-type",
+     "desde": "cabecera.artifact_type",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Tipo de documento",
+      "en": "Document type"
+     }
+    },
+    {
+     "id": "id",
+     "desde": "cabecera.id",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Identificador",
+      "en": "Identifier"
+     }
+    },
+    {
+     "id": "closed-at",
+     "desde": "cabecera.closed_at",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Cerrado el",
+      "en": "Closed on"
+     }
+    },
+    {
+     "id": "outcome",
+     "desde": "cabecera.outcome",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Cómo terminó",
+      "en": "How it ended"
+     }
+    },
+    {
+     "id": "commit",
+     "desde": "cabecera.commit",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Commit de las pruebas",
+      "en": "Commit of the tests"
+     }
+    },
+    {
+     "id": "test-command",
+     "desde": "cabecera.test_command",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Orden de las pruebas",
+      "en": "Test command"
+     }
+    },
+    {
+     "id": "test-result",
+     "desde": "cabecera.test_result",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Resultado de las pruebas",
+      "en": "Test result"
+     }
+    },
+    {
+     "id": "environment",
+     "desde": "cabecera.environment",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Entorno de ejecución",
+      "en": "Execution environment"
+     }
+    },
+    {
+     "id": "test-log",
+     "desde": "apartados.registro",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Registro de las pruebas",
+      "en": "Test log"
+     }
+    },
+    {
+     "id": "results",
+     "desde": "apartados.resultados",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Resultados por caso",
+      "en": "Results by case"
+     }
+    },
+    {
+     "id": "unratified-decisions",
+     "desde": "apartados.sinRatificar",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Decisiones que tomé sin ratificar",
+      "en": "Decisions I took without ratification"
+     }
+    },
+    {
+     "id": "review-notes",
+     "desde": "apartados.revision",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Para quien revisa",
+      "en": "For the reviewer"
+     }
+    },
+    {
+     "id": "untested",
+     "desde": "apartados.sinPrueba",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Lo que ninguna prueba comprueba",
+      "en": "What no test checks"
+     }
+    },
+    {
+     "id": "lessons",
+     "desde": "apartados.aprendizajes",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Aprendizajes",
+      "en": "Lessons"
+     }
+    },
+    {
+     "id": "case",
+     "desde": null,
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Caso",
+      "en": "Case"
+     }
+    },
+    {
+     "id": "test",
+     "desde": null,
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Prueba",
+      "en": "Test"
+     }
+    },
+    {
+     "id": "result",
+     "desde": null,
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Resultado",
+      "en": "Result"
+     }
+    }
+   ]
+  },
+  {
+   "id": "test",
+   "desde": "prueba",
+   "rotulo": {
+    "es": "Prueba",
+    "en": "Test"
+   },
+   "definicion": {
+    "es": "El nombre de cada prueba activa empieza por el identificador completo de su caso, por ejemplo, `FR-001-C01`. El comprobador compara los valores que puede leer en la aserción con la entrada y el resultado del caso. Si algún valor se calcula, avisa de que falta comprobarlo. Las pruebas con `skip` o `todo` no cuentan. La ejecución dirá si la prueba pasa.",
+    "en": "Each active test name starts with the full case identifier, for example `FR-001-C01`. The checker compares the values it can read in the assertion with the case input and expected result. If a value is calculated, it warns that the value still needs checking. Tests marked `skip` or `todo` do not count. Run the test to see whether it passes."
+   },
+   "ruta": "tests/protected/{requirement}.mjs",
+   "rutaAnterior": {
+    "es": "tests/",
+    "en": "tests/"
+   },
+   "campos": []
+  },
+  {
+   "id": "protected-test-entry",
+   "desde": "pruebaProtegida",
+   "rotulo": {
+    "es": "Entrada del inventario de pruebas protegidas",
+    "en": "Protected test entry"
+   },
+   "definicion": {
+    "es": "Cada entrada de `tests/protected-tests.yaml` identifica un requisito, un caso, su versión, la prueba, el valor protegido y la persona responsable. Dos entradas pueden usar la misma prueba. Empieza el inventario con un comentario. Mientras no haya entradas, también se acepta el fichero vacío o `[]`.",
+    "en": "Each entry in `tests/protected-tests.yaml` identifies a requirement, a case, its version, the test, the protected value and the person responsible. Two entries can use the same test. Start the inventory with a comment. Until there are entries, an empty file or `[]` is also valid."
+   },
+   "ruta": "tests/protected-tests.yaml",
+   "rutaAnterior": {
+    "es": "tests/dientes.yaml",
+    "en": "tests/teeth.yaml"
+   },
+   "campos": [
+    {
+     "id": "requirement",
+     "desde": "claves.requisito",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Requisito",
+      "en": "Requirement"
+     }
+    },
+    {
+     "id": "case",
+     "desde": "claves.caso",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Caso",
+      "en": "Case"
+     }
+    },
+    {
+     "id": "version",
+     "desde": "claves.version",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Versión",
+      "en": "Version"
+     }
+    },
+    {
+     "id": "test",
+     "desde": "claves.prueba",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Prueba",
+      "en": "Test"
+     }
+    },
+    {
+     "id": "value",
+     "desde": "claves.valor",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Valor",
+      "en": "Value"
+     }
+    },
+    {
+     "id": "owner",
+     "desde": "claves.responsable",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Responsable",
+      "en": "Owner"
+     }
+    },
+    {
+     "id": "deliberate-failure",
+     "desde": null,
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Incumplimiento provocado",
+      "en": "Deliberate failure"
+     }
+    }
+   ]
+  },
+  {
+   "id": "contract",
+   "desde": "contrato",
+   "rotulo": {
+    "es": "Contrato",
+    "en": "Contract"
+   },
+   "definicion": {
+    "es": "Documentos JSON de `contracts/` con las reglas de cada contrato. Los contratos de las piezas se guardan en `contracts/pieces/`.",
+    "en": "JSON documents in `contracts/` that set out the rules of each contract. Piece contracts are stored separately in `contracts/pieces/`."
+   },
+   "ruta": "contracts/",
+   "rutaAnterior": {
+    "es": "contracts/",
+    "en": "contracts/"
+   },
+   "campos": []
+  },
+  {
+   "id": "handover",
+   "desde": "relevo",
+   "rotulo": {
+    "es": "Relevo",
+    "en": "Handover"
+   },
+   "definicion": {
+    "es": "Documento que deja el estado del trabajo para la sesión siguiente: lo aprobado, lo pendiente de ratificar, por dónde se iba y, opcionalmente, el encargo y su consumo.",
+    "en": "Document leaving the state of the work for the next session: what is approved, what awaits ratification, where things stood and, optionally, the assignment and its consumption."
+   },
+   "ruta": "docs/handover.md",
+   "rutaAnterior": {
+    "es": "docs/relevo.md",
+    "en": "docs/handover.md"
+   },
+   "campos": [
+    {
+     "id": "approved",
+     "desde": "apartados.aprobado",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Lo aprobado",
+      "en": "Approved"
+     }
+    },
+    {
+     "id": "pending",
+     "desde": "apartados.pendiente",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Lo pendiente",
+      "en": "Pending"
+     }
+    },
+    {
+     "id": "where-to-continue",
+     "desde": "apartados.porDonde",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Por dónde seguir",
+      "en": "Where to continue"
+     }
+    },
+    {
+     "id": "assignment",
+     "desde": "apartados.encargo",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Encargo",
+      "en": "Assignment"
+     }
+    }
+   ]
+  },
+  {
+   "id": "logbook",
+   "desde": "bitacora",
+   "rotulo": {
+    "es": "Bitácora",
+    "en": "Logbook"
+   },
+   "definicion": {
+    "es": "Diario del proyecto: una entrada por fecha con la petición que la originó, lo que se decidió y los supuestos. Las fechas van en orden no decreciente.",
+    "en": "Project diary: one entry per date with the request that originated it, what was decided and the assumptions. Dates are in non-decreasing order."
+   },
+   "ruta": "logbook.md",
+   "rutaAnterior": {
+    "es": "BITACORA.md",
+    "en": "LOGBOOK.md"
+   },
+   "campos": []
+  },
+  {
+   "id": "agent-knowledge",
+   "desde": "conocimientoAgentico",
+   "rotulo": {
+    "es": "Conocimiento agéntico del proyecto",
+    "en": "Project agentic knowledge"
+   },
+   "definicion": {
+    "es": "`agent-knowledge.json` de la raíz: declara el idioma y la versión del modelo del proyecto, la cuenta de identificadores y las piezas del catálogo instaladas, con su huella.",
+    "en": "`agent-knowledge.json` at the root: it declares the project's language and model version, the identifier count and the installed catalogue pieces, with their fingerprint."
+   },
+   "ruta": "agent-knowledge.json",
+   "rutaAnterior": "conocimiento-agentico.json",
+   "campos": [
+    {
+     "id": "language",
+     "desde": "claves.idioma",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Idioma",
+      "en": "Language"
+     }
+    },
+    {
+     "id": "model-version",
+     "desde": "claves.modelo",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Versión del modelo",
+      "en": "Model version"
+     }
+    },
+    {
+     "id": "sequences",
+     "desde": "claves.ultimos",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Últimos números usados",
+      "en": "Last numbers used"
+     }
+    },
+    {
+     "id": "catalog",
+     "desde": "claves.catalogo",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Catálogo",
+      "en": "Catalog"
+     }
+    },
+    {
+     "id": "version",
+     "desde": "claves.version",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Versión",
+      "en": "Version"
+     }
+    },
+    {
+     "id": "catalog-hash",
+     "desde": "claves.huellaCatalogo",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Huella del catálogo",
+      "en": "Catalog hash"
+     }
+    },
+    {
+     "id": "pieces",
+     "desde": "claves.piezas",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Piezas instaladas",
+      "en": "Installed pieces"
+     }
+    },
+    {
+     "id": "vocabularies",
+     "desde": "claves.vocabularios",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Vocabularios",
+      "en": "Vocabularies"
+     }
+    },
+    {
+     "id": "id",
+     "desde": "pieza.id",
+     "grupo": "piece",
+     "rotulo": {
+      "es": "Identificador de la pieza",
+      "en": "Piece identifier"
+     }
+    },
+    {
+     "id": "version",
+     "desde": "pieza.version",
+     "grupo": "piece",
+     "rotulo": {
+      "es": "Versión de la pieza",
+      "en": "Piece version"
+     }
+    },
+    {
+     "id": "hash",
+     "desde": "pieza.huella",
+     "grupo": "piece",
+     "rotulo": {
+      "es": "Huella de la pieza",
+      "en": "Piece hash"
+     }
+    },
+    {
+     "id": "path",
+     "desde": "pieza.ruta",
+     "grupo": "piece",
+     "rotulo": {
+      "es": "Ruta de la pieza",
+      "en": "Piece path"
+     }
+    },
+    {
+     "id": "adapted",
+     "desde": "pieza.adaptada",
+     "grupo": "piece",
+     "rotulo": {
+      "es": "Adaptada al proyecto",
+      "en": "Adapted to the project"
+     }
+    },
+    {
+     "id": "context",
+     "desde": "vocabulario.contexto",
+     "grupo": "vocabulary",
+     "rotulo": {
+      "es": "Contexto",
+      "en": "Context"
+     }
+    },
+    {
+     "id": "origin",
+     "desde": "vocabulario.origen",
+     "grupo": "vocabulary",
+     "rotulo": {
+      "es": "Origen",
+      "en": "Origin"
+     }
+    },
+    {
+     "id": "revision",
+     "desde": "vocabulario.revision",
+     "grupo": "vocabulary",
+     "rotulo": {
+      "es": "Revisión del vocabulario",
+      "en": "Vocabulary revision"
+     }
+    }
+   ]
+  },
+  {
+   "id": "folder-note",
+   "desde": "notaDeCarpeta",
+   "rotulo": {
+    "es": "Nota de carpeta",
+    "en": "Folder note"
+   },
+   "definicion": {
+    "es": "El fichero `README.md` indica qué guarda la carpeta. Escribe su ruta como título (por ejemplo, `# specs`), deja una línea en blanco y añade una línea descriptiva.",
+    "en": "The `README.md` file describes what the folder contains. Use the folder path as the heading (for example, `# specs`), leave a blank line and add one line of description."
+   },
+   "ruta": "{folder}/README.md",
+   "rutaAnterior": {
+    "es": "{carpeta}/LEEME.md",
+    "en": "{carpeta}/README.md"
+   },
+   "campos": []
+  },
+  {
+   "id": "execution",
+   "desde": "ejecucion",
+   "rotulo": {
+    "es": "Evidencia de ejecución",
+    "en": "Execution evidence"
+   },
+   "definicion": {
+    "es": "`execution.json` del cambio: las parejas previstas de caso y prueba, la huella de cada requisito integrado y cada pasada de pruebas con el árbol sobre el que se hizo. Lo escribe el programa de pruebas del proyecto, no el agente; sin él no se puede integrar.",
+    "en": "`execution.json` of the change: the planned case and test pairs, the fingerprint of each integrated requirement and each test round with the tree it was run on. The project's test program writes it, not the agent; without it the change cannot be integrated."
+   },
+   "ruta": "changes/{name}/execution.json",
+   "rutaAnterior": {
+    "es": "changes/{nombre}/ejecucion.json",
+    "en": "changes/{nombre}/execution.json"
+   },
+   "campos": [
+    {
+     "id": "format",
+     "desde": "claves.formato",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Formato",
+      "en": "Format"
+     }
+    },
+    {
+     "id": "commit",
+     "desde": "claves.commit",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Commit",
+      "en": "Commit"
+     }
+    },
+    {
+     "id": "integrated-tree",
+     "desde": "claves.arbol_integrado",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Árbol integrado",
+      "en": "Integrated tree"
+     }
+    },
+    {
+     "id": "plan",
+     "desde": "claves.plan",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Plan",
+      "en": "Plan"
+     }
+    },
+    {
+     "id": "integrated",
+     "desde": "claves.integrado",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Integrado",
+      "en": "Integrated"
+     }
+    },
+    {
+     "id": "runs",
+     "desde": "claves.ejecuciones",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Ejecuciones",
+      "en": "Runs"
+     }
+    },
+    {
+     "id": "number",
+     "desde": "ejecucion.n",
+     "grupo": "run",
+     "rotulo": {
+      "es": "Número de la ejecución",
+      "en": "Run number"
+     }
+    },
+    {
+     "id": "tree",
+     "desde": "ejecucion.arbol",
+     "grupo": "run",
+     "rotulo": {
+      "es": "Árbol del código",
+      "en": "Code tree"
+     }
+    },
+    {
+     "id": "command",
+     "desde": "ejecucion.orden",
+     "grupo": "run",
+     "rotulo": {
+      "es": "Orden ejecutada",
+      "en": "Command run"
+     }
+    },
+    {
+     "id": "environment",
+     "desde": "ejecucion.entorno",
+     "grupo": "run",
+     "rotulo": {
+      "es": "Entorno",
+      "en": "Environment"
+     }
+    },
+    {
+     "id": "selection",
+     "desde": "ejecucion.seleccion",
+     "grupo": "run",
+     "rotulo": {
+      "es": "Selección de pruebas",
+      "en": "Test selection"
+     }
+    },
+    {
+     "id": "tests",
+     "desde": "ejecucion.pruebas",
+     "grupo": "run",
+     "rotulo": {
+      "es": "Pruebas",
+      "en": "Tests"
+     }
+    },
+    {
+     "id": "case",
+     "desde": "prueba.caso",
+     "grupo": "run-test",
+     "rotulo": {
+      "es": "Caso",
+      "en": "Case"
+     }
+    },
+    {
+     "id": "test",
+     "desde": "prueba.prueba",
+     "grupo": "run-test",
+     "rotulo": {
+      "es": "Prueba",
+      "en": "Test"
+     }
+    },
+    {
+     "id": "result",
+     "desde": "prueba.resultado",
+     "grupo": "run-test",
+     "rotulo": {
+      "es": "Resultado",
+      "en": "Result"
+     }
+    },
+    {
+     "id": "executed",
+     "desde": "prueba.ejecutadas",
+     "grupo": "run-test",
+     "rotulo": {
+      "es": "Ejecutadas",
+      "en": "Executed"
+     }
+    },
+    {
+     "id": "total",
+     "desde": "prueba.total",
+     "grupo": "run-test",
+     "rotulo": {
+      "es": "Total",
+      "en": "Total"
+     }
+    }
+   ]
+  },
+  {
+   "id": "review",
+   "desde": "revision",
+   "rotulo": {
+    "es": "Revisión",
+    "en": "Review"
+   },
+   "definicion": {
+    "es": "Lo que un agente revisor encontró en una pieza: el alcance revisado, una tabla de hallazgos, parejas de términos opcionales, preguntas abiertas y las unidades sin hallazgos.",
+    "en": "What a reviewing agent found in a piece: the reviewed scope, a table of findings, optional term pairs, open questions and the units with no findings."
+   },
+   "ruta": "docs/reviews/REV-{n}.md",
+   "rutaAnterior": {
+    "es": "docs/revisiones/REV-{n}.md",
+    "en": "docs/reviews/REV-{n}.md"
+   },
+   "campos": [
+    {
+     "id": "schema-version",
+     "desde": "cabecera.schema_version",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Versión del esquema",
+      "en": "Schema version"
+     }
+    },
+    {
+     "id": "artifact-type",
+     "desde": "cabecera.artifact_type",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Tipo de documento",
+      "en": "Document type"
+     }
+    },
+    {
+     "id": "id",
+     "desde": "cabecera.id",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Identificador",
+      "en": "Identifier"
+     }
+    },
+    {
+     "id": "piece",
+     "desde": "cabecera.piece",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Pieza",
+      "en": "Piece"
+     }
+    },
+    {
+     "id": "piece-version",
+     "desde": "cabecera.piece_version",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Versión de la pieza",
+      "en": "Piece version"
+     }
+    },
+    {
+     "id": "pieces",
+     "desde": "cabecera.pieces",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Piezas",
+      "en": "Pieces"
+     }
+    },
+    {
+     "id": "base-commit",
+     "desde": "cabecera.base_commit",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Commit de partida",
+      "en": "Base commit"
+     }
+    },
+    {
+     "id": "change",
+     "desde": "cabecera.change",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Cambio",
+      "en": "Change"
+     }
+    },
+    {
+     "id": "scope",
+     "desde": "apartados.alcance",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Alcance",
+      "en": "Scope"
+     }
+    },
+    {
+     "id": "findings",
+     "desde": "apartados.hallazgos",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Hallazgos",
+      "en": "Findings"
+     }
+    },
+    {
+     "id": "pairs",
+     "desde": "apartados.parejas",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Parejas de términos",
+      "en": "Term pairs"
+     }
+    },
+    {
+     "id": "questions",
+     "desde": "apartados.preguntas",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Preguntas",
+      "en": "Questions"
+     }
+    },
+    {
+     "id": "no-findings",
+     "desde": "apartados.sinHallazgos",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Sin hallazgos",
+      "en": "No findings"
+     }
+    }
+   ]
+  },
+  {
+   "id": "observation",
+   "desde": "observacion",
+   "rotulo": {
+    "es": "Observación",
+    "en": "Observation"
+   },
+   "definicion": {
+    "es": "Comportamiento que el código ya tiene antes de especificarlo, dentro de un cambio (`observed.md`): cada fila declara los valores observados y dónde se ven. Siempre está en `proposed`.",
+    "en": "Behaviour the code already has before it is specified, inside a change (`observed.md`): each row declares the observed values and where they can be seen. It is always `proposed`."
+   },
+   "ruta": "changes/{name}/observed.md",
+   "rutaAnterior": {
+    "es": "changes/{nombre}/observado.md",
+    "en": "changes/{nombre}/observed.md"
+   },
+   "campos": [
+    {
+     "id": "schema-version",
+     "desde": "cabecera.schema_version",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Versión del esquema",
+      "en": "Schema version"
+     }
+    },
+    {
+     "id": "artifact-type",
+     "desde": "cabecera.artifact_type",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Tipo de documento",
+      "en": "Document type"
+     }
+    },
+    {
+     "id": "piece",
+     "desde": "cabecera.piece",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Pieza",
+      "en": "Piece"
+     }
+    },
+    {
+     "id": "piece-version",
+     "desde": "cabecera.piece_version",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Versión de la pieza",
+      "en": "Piece version"
+     }
+    },
+    {
+     "id": "base-commit",
+     "desde": "cabecera.base_commit",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Commit de partida",
+      "en": "Base commit"
+     }
+    },
+    {
+     "id": "change",
+     "desde": "cabecera.change",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Cambio",
+      "en": "Change"
+     }
+    },
+    {
+     "id": "status",
+     "desde": "cabecera.status",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Estado",
+      "en": "Status"
+     }
+    },
+    {
+     "id": "behaviors",
+     "desde": "apartados.comportamientos",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Comportamientos observados",
+      "en": "Observed behaviour"
+     }
+    },
+    {
+     "id": "questions",
+     "desde": "apartados.preguntas",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Preguntas",
+      "en": "Questions"
+     }
+    },
+    {
+     "id": "out-of-scope",
+     "desde": "apartados.fuera",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Fuera de alcance",
+      "en": "Out of scope"
+     }
+    }
+   ]
+  },
+  {
+   "id": "term-mappings",
+   "desde": "correspondencias",
+   "rotulo": {
+    "es": "Correspondencias entre términos",
+    "en": "Term correspondences"
+   },
+   "definicion": {
+    "es": "En `docs/term-mappings.md` se proponen correspondencias entre términos de dos vocabularios. Las acepta quien mantiene el vocabulario de destino.",
+    "en": "The file `docs/term-mappings.md` proposes matches between terms in two vocabularies. The person responsible for the target vocabulary decides whether to accept them."
+   },
+   "ruta": "docs/term-mappings.md",
+   "rutaAnterior": {
+    "es": "docs/correspondencias.md",
+    "en": "docs/correspondences.md"
+   },
+   "campos": [
+    {
+     "id": "pair-id",
+     "desde": "tabla.id",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Identificador de la pareja",
+      "en": "Pair ID"
+     }
+    },
+    {
+     "id": "finding",
+     "desde": "tabla.hallazgo",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Hallazgo",
+      "en": "Finding"
+     }
+    },
+    {
+     "id": "term-a",
+     "desde": "tabla.terminoA",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Término A",
+      "en": "Term A"
+     }
+    },
+    {
+     "id": "term-b",
+     "desde": "tabla.terminoB",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Término B",
+      "en": "Term B"
+     }
+    },
+    {
+     "id": "relation",
+     "desde": "tabla.relacion",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Relación",
+      "en": "Relation"
+     }
+    },
+    {
+     "id": "inputs",
+     "desde": "tabla.entradas",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Entradas",
+      "en": "Inputs"
+     }
+    },
+    {
+     "id": "value-a",
+     "desde": "tabla.valorA",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Valor de A",
+      "en": "Value of A"
+     }
+    },
+    {
+     "id": "value-b",
+     "desde": "tabla.valorB",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Valor de B",
+      "en": "Value of B"
+     }
+    },
+    {
+     "id": "margin",
+     "desde": "tabla.margen",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Margen",
+      "en": "Margin"
+     }
+    },
+    {
+     "id": "example",
+     "desde": "tabla.ejemplo",
+     "grupo": "columns",
+     "rotulo": {
+      "es": "Ejemplo",
+      "en": "Example"
+     }
+    }
+   ]
+  },
+  {
+   "id": "change-summary",
+   "desde": "resumenDeCambios",
+   "rotulo": {
+    "es": "Resumen de cambios",
+    "en": "Change summary"
+   },
+   "definicion": {
+    "es": "Respuesta que un agente da en la conversación con lo que dejó preparado, sin preparar, sin seguimiento y los riesgos. No es un fichero: se comprueba con `--respuesta` si hay un contrato de canal conversación.",
+    "en": "Answer an agent gives in the conversation with what it left staged, unstaged, untracked and the risks. It is not a file: it is checked with `--respuesta` if a conversation-channel contract exists."
+   },
+   "ruta": null,
+   "rutaAnterior": null,
+   "campos": [
+    {
+     "id": "staged",
+     "desde": "apartados.preparados",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Preparados en Git",
+      "en": "Staged"
+     }
+    },
+    {
+     "id": "unstaged",
+     "desde": "apartados.sinPreparar",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Sin preparar en Git",
+      "en": "Unstaged"
+     }
+    },
+    {
+     "id": "untracked",
+     "desde": "apartados.sinSeguimiento",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Sin seguimiento",
+      "en": "Not tracked"
+     }
+    },
+    {
+     "id": "risks",
+     "desde": "apartados.riesgos",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Riesgos",
+      "en": "Risks"
+     }
+    }
+   ]
+  },
+  {
+   "id": "piece-contract",
+   "desde": "contratoDePieza",
+   "rotulo": {
+    "es": "Contrato de pieza",
+    "en": "Piece contract"
+   },
+   "definicion": {
+    "es": "El contrato `contracts/pieces/{piece}.json` (`piece-contract/1`) define los hallazgos que puede comunicar la pieza, sus columnas y orden, los ficheros que debe respetar y la cobertura de la fuente. El comprobador aplica el contrato a las revisiones de esa pieza.",
+    "en": "The contract in `contracts/pieces/{piece}.json` (`piece-contract/1`) defines which findings the piece can report, their columns and order, which files must stay unchanged and how to cover the source. The checker applies the contract to reviews of that piece."
+   },
+   "ruta": "contracts/pieces/{piece}.json",
+   "rutaAnterior": {
+    "es": "contracts/piezas/{pieza}.json",
+    "en": "contracts/pieces/{pieza}.json"
+   },
+   "campos": [
+    {
+     "id": "format",
+     "desde": "claves.formato",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Formato",
+      "en": "Format"
+     }
+    },
+    {
+     "id": "piece",
+     "desde": "claves.pieza",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Pieza",
+      "en": "Piece"
+     }
+    },
+    {
+     "id": "piece-version",
+     "desde": "claves.versionPieza",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Versión de la pieza",
+      "en": "Piece version"
+     }
+    },
+    {
+     "id": "version",
+     "desde": "claves.version",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Versión",
+      "en": "Version"
+     }
+    },
+    {
+     "id": "extends",
+     "desde": "claves.amplia",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Amplía a",
+      "en": "Extends"
+     }
+    },
+    {
+     "id": "role",
+     "desde": "claves.papel",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Papel",
+      "en": "Role"
+     }
+    },
+    {
+     "id": "reads",
+     "desde": "claves.lee",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Lee",
+      "en": "Reads"
+     }
+    },
+    {
+     "id": "output",
+     "desde": "claves.salida",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Salida",
+      "en": "Output"
+     }
+    },
+    {
+     "id": "unchanged",
+     "desde": "claves.noCambia",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Lo que no cambia",
+      "en": "What does not change"
+     }
+    },
+    {
+     "id": "rules",
+     "desde": "claves.reglas",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Reglas",
+      "en": "Rules"
+     }
+    },
+    {
+     "id": "example",
+     "desde": "claves.ejemplo",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Ejemplo",
+      "en": "Example"
+     }
+    },
+    {
+     "id": "entity",
+     "desde": "salida.entidad",
+     "grupo": "output",
+     "rotulo": {
+      "es": "Entidad de salida",
+      "en": "Output entity"
+     }
+    },
+    {
+     "id": "channel",
+     "desde": "salida.canal",
+     "grupo": "output",
+     "rotulo": {
+      "es": "Canal",
+      "en": "Channel"
+     }
+    },
+    {
+     "id": "path",
+     "desde": "salida.ruta",
+     "grupo": "output",
+     "rotulo": {
+      "es": "Ruta",
+      "en": "Path"
+     }
+    },
+    {
+     "id": "finding-types",
+     "desde": "salida.tiposDeHallazgo",
+     "grupo": "output",
+     "rotulo": {
+      "es": "Tipos de hallazgo",
+      "en": "Finding types"
+     }
+    },
+    {
+     "id": "extra-columns",
+     "desde": "salida.columnasExtra",
+     "grupo": "output",
+     "rotulo": {
+      "es": "Columnas adicionales",
+      "en": "Extra columns"
+     }
+    },
+    {
+     "id": "extra-sections",
+     "desde": "salida.apartadosExtra",
+     "grupo": "output",
+     "rotulo": {
+      "es": "Apartados adicionales",
+      "en": "Extra sections"
+     }
+    },
+    {
+     "id": "unit",
+     "desde": "salida.unidad",
+     "grupo": "output",
+     "rotulo": {
+      "es": "Unidad",
+      "en": "Unit"
+     }
+    },
+    {
+     "id": "sort-by",
+     "desde": "salida.ordenPor",
+     "grupo": "output",
+     "rotulo": {
+      "es": "Ordenar por",
+      "en": "Sort by"
+     }
+    },
+    {
+     "id": "consistency-checks",
+     "desde": "salida.coherencias",
+     "grupo": "output",
+     "rotulo": {
+      "es": "Coherencias",
+      "en": "Consistency checks"
+     }
+    },
+    {
+     "id": "source",
+     "desde": "salida.fuente",
+     "grupo": "output",
+     "rotulo": {
+      "es": "Fuente",
+      "en": "Source"
+     }
+    },
+    {
+     "id": "coverage",
+     "desde": "salida.cobertura",
+     "grupo": "output",
+     "rotulo": {
+      "es": "Cobertura",
+      "en": "Coverage"
+     }
+    },
+    {
+     "id": "activation",
+     "desde": "salida.activacion",
+     "grupo": "output",
+     "rotulo": {
+      "es": "Activación",
+      "en": "Activation"
+     }
+    }
+   ]
+  },
+  {
+   "id": "experiment",
+   "desde": "experimento",
+   "rotulo": {
+    "es": "Experimento",
+    "en": "Experiment"
+   },
+   "definicion": {
+    "es": "Ficha de un experimento: qué hipótesis prueba, qué variantes, con qué banco y condiciones, cómo reproducirlo y qué resultó. Lleva la huella de su material cuando está hecho.",
+    "en": "Card of an experiment: which hypothesis it tests, which variants, with which bench and conditions, how to reproduce it and what came out. It carries the fingerprint of its material once done."
+   },
+   "ruta": "docs/experiments/EXP-{n}/sheet.md",
+   "rutaAnterior": {
+    "es": "docs/experimentos/EXP-{n}/ficha.md",
+    "en": "docs/experiments/EXP-{n}/sheet.md"
+   },
+   "campos": [
+    {
+     "id": "schema-version",
+     "desde": "cabecera.schema_version",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Versión del esquema",
+      "en": "Schema version"
+     }
+    },
+    {
+     "id": "artifact-type",
+     "desde": "cabecera.artifact_type",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Tipo de documento",
+      "en": "Document type"
+     }
+    },
+    {
+     "id": "id",
+     "desde": "cabecera.id",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Identificador",
+      "en": "Identifier"
+     }
+    },
+    {
+     "id": "status",
+     "desde": "cabecera.status",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Estado",
+      "en": "Status"
+     }
+    },
+    {
+     "id": "owner",
+     "desde": "cabecera.owner",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Responsable",
+      "en": "Owner"
+     }
+    },
+    {
+     "id": "reviewed-by",
+     "desde": "cabecera.reviewed_by",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Revisado por",
+      "en": "Reviewed by"
+     }
+    },
+    {
+     "id": "hypothesis-for",
+     "desde": "cabecera.hypothesis_for",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Hipótesis para",
+      "en": "Hypothesis for"
+     }
+    },
+    {
+     "id": "base-commit",
+     "desde": "cabecera.base_commit",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Commit de partida",
+      "en": "Base commit"
+     }
+    },
+    {
+     "id": "material",
+     "desde": "cabecera.material",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Material",
+      "en": "Material"
+     }
+    },
+    {
+     "id": "material-sha256",
+     "desde": "cabecera.material_sha256",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Huella SHA-256 del material",
+      "en": "Material SHA-256"
+     }
+    },
+    {
+     "id": "hypothesis",
+     "desde": "apartados.hipotesis",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Hipótesis",
+      "en": "Hypothesis"
+     }
+    },
+    {
+     "id": "variants",
+     "desde": "apartados.variantes",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Variantes",
+      "en": "Variants"
+     }
+    },
+    {
+     "id": "test-bench",
+     "desde": "apartados.banco",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Banco de pruebas",
+      "en": "Test bench"
+     }
+    },
+    {
+     "id": "conditions",
+     "desde": "apartados.condiciones",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Condiciones",
+      "en": "Conditions"
+     }
+    },
+    {
+     "id": "reproduction",
+     "desde": "apartados.reproduccion",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Cómo reproducirlo",
+      "en": "How to reproduce it"
+     }
+    },
+    {
+     "id": "results",
+     "desde": "apartados.resultados",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Resultados",
+      "en": "Results"
+     }
+    },
+    {
+     "id": "limits",
+     "desde": "apartados.limites",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Límites",
+      "en": "Limits"
+     }
+    },
+    {
+     "id": "fingerprint",
+     "desde": "apartados.huella",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Huella",
+      "en": "Fingerprint"
+     }
+    }
+   ]
+  },
+  {
+   "id": "decision-exception",
+   "desde": "excepcion",
+   "rotulo": {
+    "es": "Excepción a una decisión",
+    "en": "Decision exception"
+   },
+   "definicion": {
+    "es": "Ficha de `adr/exceptions/` que permite apartarse de una decisión durante un tiempo. Incluye la justificación y la fecha de vencimiento. Al caducar deja de ser válida (`expired`).",
+    "en": "A record in `adr/exceptions/` that allows a temporary departure from a decision. It gives the reason and the expiry date. Once it expires (`expired`), it is no longer valid."
+   },
+   "ruta": "adr/exceptions/EXC-{n}.md",
+   "rutaAnterior": {
+    "es": "adr/excepciones/EXC-{n}.md",
+    "en": "adr/exceptions/EXC-{n}.md"
+   },
+   "campos": [
+    {
+     "id": "schema-version",
+     "desde": "cabecera.schema_version",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Versión del esquema",
+      "en": "Schema version"
+     }
+    },
+    {
+     "id": "artifact-type",
+     "desde": "cabecera.artifact_type",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Tipo de documento",
+      "en": "Document type"
+     }
+    },
+    {
+     "id": "id",
+     "desde": "cabecera.id",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Identificador",
+      "en": "Identifier"
+     }
+    },
+    {
+     "id": "decision",
+     "desde": "cabecera.decision",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Decisión afectada",
+      "en": "Affected decision"
+     }
+    },
+    {
+     "id": "scope",
+     "desde": "cabecera.scope",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Ámbito",
+      "en": "Scope"
+     }
+    },
+    {
+     "id": "scope-id",
+     "desde": "cabecera.scope_id",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Identificador del ámbito",
+      "en": "Scope identifier"
+     }
+    },
+    {
+     "id": "status",
+     "desde": "cabecera.status",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Estado",
+      "en": "Status"
+     }
+    },
+    {
+     "id": "ratified-by",
+     "desde": "cabecera.ratified_by",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Ratificado por",
+      "en": "Ratified by"
+     }
+    },
+    {
+     "id": "ratified-at",
+     "desde": "cabecera.ratified_at",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Ratificado el",
+      "en": "Ratified at"
+     }
+    },
+    {
+     "id": "ratified-commit",
+     "desde": "cabecera.ratified_commit",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Commit de ratificación",
+      "en": "Ratification commit"
+     }
+    },
+    {
+     "id": "ratified-content",
+     "desde": null,
+     "grupo": "header",
+     "rotulo": {
+      "es": "Huella del contenido ratificado",
+      "en": "Ratified content fingerprint"
+     }
+    },
+    {
+     "id": "expires-at",
+     "desde": "cabecera.expires_at",
+     "grupo": "header",
+     "rotulo": {
+      "es": "Caduca el",
+      "en": "Expires on"
+     }
+    },
+    {
+     "id": "justification",
+     "desde": "apartados.justificacion",
+     "grupo": "sections",
+     "rotulo": {
+      "es": "Justificación",
+      "en": "Justification"
+     }
+    }
+   ]
+  },
+  {
+   "id": "delivery",
+   "desde": "entrega",
+   "rotulo": {
+    "es": "Entrega",
+    "en": "Delivery"
+   },
+   "definicion": {
+    "es": "Fichero `docs/deliveries/{id}.json` (`delivery-sdd/1`) con los commits, cambios y ficheros de una entrega, sus responsables, los controles y las aprobaciones.",
+    "en": "The file `docs/deliveries/{id}.json` (`delivery-sdd/1`) lists the commits, changes and files in a delivery, who owns them, the checks and the approvals."
+   },
+   "ruta": "docs/deliveries/{id}.json",
+   "rutaAnterior": {
+    "es": "docs/entregas/{id}.json",
+    "en": "docs/deliveries/{id}.json"
+   },
+   "campos": [
+    {
+     "id": "format",
+     "desde": "claves.formato",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Formato",
+      "en": "Format"
+     }
+    },
+    {
+     "id": "id",
+     "desde": "claves.id",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Identificador",
+      "en": "Identifier"
+     }
+    },
+    {
+     "id": "origin",
+     "desde": "claves.origen",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Origen",
+      "en": "Origin"
+     }
+    },
+    {
+     "id": "destination",
+     "desde": "claves.destino",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Destino",
+      "en": "Destination"
+     }
+    },
+    {
+     "id": "checked",
+     "desde": "claves.comprobado",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Comprobado",
+      "en": "Checked"
+     }
+    },
+    {
+     "id": "changes",
+     "desde": "claves.cambios",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Cambios",
+      "en": "Changes"
+     }
+    },
+    {
+     "id": "files",
+     "desde": "claves.ficheros",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Ficheros",
+      "en": "Files"
+     }
+    },
+    {
+     "id": "controls",
+     "desde": "claves.controles",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Controles",
+      "en": "Controls"
+     }
+    },
+    {
+     "id": "approvals",
+     "desde": "claves.aprobaciones",
+     "grupo": "keys",
+     "rotulo": {
+      "es": "Aprobaciones",
+      "en": "Approvals"
+     }
+    }
+   ]
+  }
+ ],
+ "contenidas": [
+  {
+   "id": "case",
+   "desde": null,
+   "rotulo": {
+    "es": "Caso",
+    "en": "Case"
+   },
+   "definicion": {
+    "es": "Concreta una situación y su resultado esperado, que puede expresarse con números o sin ellos.",
+    "en": "Makes a situation concrete together with its expected result, which can be expressed with numbers or without them."
+   }
+  },
+  {
+   "id": "term",
+   "desde": null,
+   "rotulo": {
+    "es": "Término",
+    "en": "Term"
+   },
+   "definicion": {
+    "es": "Concepto del negocio con identificador estable. Puede escribirse con varias palabras y tener varias denominaciones.",
+    "en": "Business concept with a stable identifier. It can be written with several words and have several names."
+   }
+  },
+  {
+   "id": "code-file",
+   "desde": null,
+   "rotulo": {
+    "es": "Código",
+    "en": "Code"
+   },
+   "definicion": {
+    "es": "Fichero de la aplicación que implementa un requisito.",
+    "en": "Application file that implements a requirement."
+   }
+  }
+ ],
+ "documentos": [
+  {
+   "id": "domain-model",
+   "ruta": "docs/domain-model.md",
+   "rotulo": {
+    "es": "Modelo del dominio",
+    "en": "Domain model"
+   },
+   "definicion": {
+    "es": "Explica con los términos del glosario qué representa cada concepto y qué regla obliga a cambiar varios datos a la vez.",
+    "en": "Use glossary terms to explain what each concept represents and which rules require several values to change together."
+   }
+  },
+  {
+   "id": "method",
+   "ruta": "docs/method.md",
+   "rotulo": {
+    "es": "Método de trabajo",
+    "en": "Working method"
+   },
+   "definicion": {
+    "es": "Define las palabras del método, el recorrido de un cambio y quién propone, comprueba y aprueba cada paso.",
+    "en": "Define the terms used in the method, how a change progresses and who proposes, checks and approves each step."
+   }
+  },
+  {
+   "id": "architecture",
+   "ruta": "docs/architecture.md",
+   "rotulo": {
+    "es": "Arquitectura",
+    "en": "Architecture"
+   },
+   "definicion": {
+    "es": "Sitúa las partes de la aplicación existente. Distingue lo que se observa en el código de las hipótesis y enlaza cada decisión con su comprobación.",
+    "en": "Map the parts of the existing application. Distinguish observations in the code from assumptions and link each decision to its check."
+   }
+  },
+  {
+   "id": "constitution",
+   "ruta": "docs/constitution.md",
+   "rotulo": {
+    "es": "Constitución",
+    "en": "Constitution"
+   },
+   "definicion": {
+    "es": "Empareja cada regla del proyecto con la comprobación que la vigila. Separa las propuestas que aún carecen de comprobación.",
+    "en": "Pair each project rule with the check that enforces it. List proposed rules that still lack a check separately."
+   }
+  },
+  {
+   "id": "structure",
+   "ruta": "contracts/structure.json",
+   "rotulo": {
+    "es": "Plano de carpetas",
+    "en": "Folder map"
+   },
+   "definicion": {
+    "es": "Indica qué carpetas pertenecen a cada parte y qué funciones utiliza una parte de otra.",
+    "en": "Identify the folders that belong to each part and the functions that one part calls in another."
+   }
+  },
+  {
+   "id": "lessons",
+   "ruta": "docs/lessons.md",
+   "rotulo": {
+    "es": "Lecciones",
+    "en": "Lessons learnt"
+   },
+   "definicion": {
+    "es": "Vincula lo observado al cerrar un cambio con la corrección que conviene hacer en una regla, una especificación o el código.",
+    "en": "Link the evidence gathered when closing a change to a proposed correction to a rule, specification or piece of code."
+   }
+  },
+  {
+   "id": "integration-policy",
+   "ruta": "docs/integration-policy.yaml",
+   "rotulo": {
+    "es": "Política de integración",
+    "en": "Integration policy"
+   },
+   "definicion": {
+    "es": "Define qué comprobar sobre el mismo commit que se va a integrar. Las tres claves contienen listas de rutas de prueba, rutas de fichero o carpeta y motivos de bloqueo, respectivamente.",
+    "en": "Define the checks for the exact commit to be integrated. The three keys hold lists of test paths, file or folder paths and reasons to stop work, respectively."
+   }
+  },
+  {
+   "id": "recovery",
+   "ruta": "docs/recovery.md",
+   "rotulo": {
+    "es": "Ensayo de recuperación",
+    "en": "Recovery drill"
+   },
+   "definicion": {
+    "es": "Contrasta lo que guarda la aplicación con lo que cubre la copia y registra el resultado de restaurarla en un entorno aislado.",
+    "en": "Compare the data the application stores with the contents of the backup and record the result of restoring it in isolation."
+   }
+  },
+  {
+   "id": "characterisation",
+   "ruta": "tests/characterisation/",
+   "rotulo": {
+    "es": "Pruebas de caracterización",
+    "en": "Characterisation tests"
+   },
+   "definicion": {
+    "es": "Registran lo que hace hoy el código con entradas fijas. El comportamiento sigue sin acordar y estas pruebas quedan fuera del inventario de protegidas.",
+    "en": "Record what the code does today with fixed inputs. This behaviour has yet to be agreed and these tests stay out of the protected test inventory."
+   }
+  },
+  {
+   "id": "external-action",
+   "ruta": "changes/{name}/external-action-{action}.md",
+   "rotulo": {
+    "es": "Petición de acción externa",
+    "en": "External action request"
+   },
+   "definicion": {
+    "es": "Guarda una petición por acción en la carpeta del cambio. La persona decide si la ejecuta. Anota los permisos que faltan sin incluir credenciales.",
+    "en": "Keep one request per action in the change folder. A person decides whether to carry it out. List missing permissions without including credentials."
+   }
+  },
+  {
+   "id": "commands",
+   "ruta": "./",
+   "rotulo": {
+    "es": "Órdenes de la raíz",
+    "en": "Root commands"
+   },
+   "definicion": {
+    "es": "Órdenes que se ejecutan desde la raíz. Cada proyecto tiene solo las que necesita. `integrate` se usa únicamente cuando el proyecto carece de remoto. Cada orden es un fichero ejecutable sin extensión con primera línea que empieza por `#!`.",
+    "en": "Commands you run from the project root. Each project has only the ones it needs. Use `integrate` only if the project has no remote. Each command is an executable file without an extension whose first line starts with `#!`."
+   },
+   "ordenes": [
+    "check",
+    "approve",
+    "check-model",
+    "start",
+    "stop",
+    "integrate"
+   ]
+  }
+ ],
+ "totales": {
+  "tipos": 32,
+  "entidades": 29,
+  "campos": 287
+ },
+ "carpetas": [
+  {
+   "desde": "cambios/",
+   "a": "changes/",
+   "idioma": null
+  },
+  {
+   "desde": "changes/archivo/",
+   "a": "changes/archive/",
+   "idioma": "es"
+  },
+  {
+   "desde": "tests/dientes/",
+   "a": "tests/protected/",
+   "idioma": "es"
+  },
+  {
+   "desde": "tests/teeth/",
+   "a": "tests/protected/",
+   "idioma": "en"
+  },
+  {
+   "desde": "tests/dientes.yaml",
+   "a": "tests/protected-tests.yaml",
+   "idioma": "es"
+  },
+  {
+   "desde": "tests/teeth.yaml",
+   "a": "tests/protected-tests.yaml",
+   "idioma": "en"
+  },
+  {
+   "desde": "docs/plantillas/",
+   "a": "docs/templates/",
+   "idioma": "es"
+  },
+  {
+   "desde": "docs/modelo/",
+   "a": "docs/model/",
+   "idioma": "es"
+  },
+  {
+   "desde": "docs/glosario.md",
+   "a": "docs/glossary.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "docs/metodo.md",
+   "a": "docs/method.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "docs/modelo-dominio.md",
+   "a": "docs/domain-model.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "docs/correspondencias.md",
+   "a": "docs/term-mappings.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "docs/relevo.md",
+   "a": "docs/handover.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "contracts/estructura.json",
+   "a": "contracts/structure.json",
+   "idioma": "es"
+  },
+  {
+   "desde": "contracts/piezas/",
+   "a": "contracts/pieces/",
+   "idioma": "es"
+  },
+  {
+   "desde": "intentions/proposito.md",
+   "a": "intentions/purpose.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "conocimiento-agentico.json",
+   "a": "agent-knowledge.json",
+   "idioma": "es"
+  },
+  {
+   "desde": "proyecto.json",
+   "a": "project.json",
+   "idioma": "es"
+  },
+  {
+   "desde": "BITACORA.md",
+   "a": "logbook.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "LOGBOOK.md",
+   "a": "logbook.md",
+   "idioma": "en"
+  },
+  {
+   "desde": "desechables/",
+   "a": "throwaway/",
+   "idioma": "es"
+  },
+  {
+   "desde": "propuesta.md",
+   "a": "proposal.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "tareas.md",
+   "a": "tasks.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "cierre.md",
+   "a": "closing.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "ejecucion.json",
+   "a": "execution.json",
+   "idioma": "es"
+  },
+  {
+   "desde": "observado.md",
+   "a": "observed.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "comprobar",
+   "a": "check",
+   "idioma": "es"
+  },
+  {
+   "desde": "comprobar-modelo",
+   "a": "check-model",
+   "idioma": "es"
+  },
+  {
+   "desde": "aprobar",
+   "a": "approve",
+   "idioma": "es"
+  },
+  {
+   "desde": "arrancar",
+   "a": "start",
+   "idioma": "es"
+  },
+  {
+   "desde": "parar",
+   "a": "stop",
+   "idioma": "es"
+  },
+  {
+   "desde": "LEEME.md",
+   "a": "README.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "docs/revisiones/",
+   "a": "docs/reviews/",
+   "idioma": "es"
+  },
+  {
+   "desde": "docs/experimentos/",
+   "a": "docs/experiments/",
+   "idioma": "es"
+  },
+  {
+   "desde": "docs/entregas/",
+   "a": "docs/deliveries/",
+   "idioma": "es"
+  },
+  {
+   "desde": "adr/excepciones/",
+   "a": "adr/exceptions/",
+   "idioma": "es"
+  },
+  {
+   "desde": "desechables/hooks",
+   "a": "throwaway/hooks",
+   "idioma": "es"
+  },
+  {
+   "desde": "desechables/punto-de-trabajo.md",
+   "a": "throwaway/workpoint.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "desechables/vista.json",
+   "a": "throwaway/view.json",
+   "idioma": "es"
+  },
+  {
+   "desde": "docs/aprendizajes.md",
+   "a": "docs/lessons.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "docs/architecture.md",
+   "a": "docs/architecture.md",
+   "idioma": null
+  },
+  {
+   "desde": "docs/arquitectura.md",
+   "a": "docs/architecture.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "docs/catalogo-proyectos.md",
+   "a": "docs/project-catalogue.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "docs/constitucion.md",
+   "a": "docs/constitution.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "docs/constitution.md",
+   "a": "docs/constitution.md",
+   "idioma": null
+  },
+  {
+   "desde": "docs/ensayos.md",
+   "a": "docs/trials.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "docs/guia-de-pruebas.md",
+   "a": "docs/testing-guide.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "docs/lessons.md",
+   "a": "docs/lessons.md",
+   "idioma": null
+  },
+  {
+   "desde": "docs/manual",
+   "a": "docs/manual",
+   "idioma": null
+  },
+  {
+   "desde": "docs/manual/guia-de-uso.md",
+   "a": "docs/manual/user-guide.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "docs/manual/maintenance.md",
+   "a": "docs/manual/maintenance.md",
+   "idioma": null
+  },
+  {
+   "desde": "docs/manual/mantenimiento.md",
+   "a": "docs/manual/maintenance.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "docs/manual/resumen.md",
+   "a": "docs/manual/summary.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "docs/manual/summary.md",
+   "a": "docs/manual/summary.md",
+   "idioma": null
+  },
+  {
+   "desde": "docs/manual/user-guide.md",
+   "a": "docs/manual/user-guide.md",
+   "idioma": null
+  },
+  {
+   "desde": "docs/project-catalogue.md",
+   "a": "docs/project-catalogue.md",
+   "idioma": null
+  },
+  {
+   "desde": "docs/security.md",
+   "a": "docs/security.md",
+   "idioma": null
+  },
+  {
+   "desde": "docs/seguridad.md",
+   "a": "docs/security.md",
+   "idioma": "es"
+  },
+  {
+   "desde": "docs/testing-guide.md",
+   "a": "docs/testing-guide.md",
+   "idioma": null
+  },
+  {
+   "desde": "docs/trials.md",
+   "a": "docs/trials.md",
+   "idioma": null
+  }
+ ],
+ "revisiones": [
+  {
+   "numero": 21,
+   "puntos": 24,
+   "sobre": 50,
+   "conforme": false,
+   "fecha": "2026-12-22",
+   "fichero": "piloto-fr-001/revision-codex-21.md"
+  },
+  {
+   "numero": 22,
+   "puntos": 25,
+   "sobre": 50,
+   "conforme": false,
+   "fecha": "2026-12-22",
+   "fichero": "piloto-fr-001/revision-codex-22.md"
+  },
+  {
+   "numero": 23,
+   "puntos": 27,
+   "sobre": 50,
+   "conforme": false,
+   "fecha": "2026-12-22",
+   "fichero": "piloto-fr-001/revision-codex-23.md"
+  },
+  {
+   "numero": 24,
+   "puntos": 27,
+   "sobre": 50,
+   "conforme": false,
+   "fecha": "2026-12-22",
+   "fichero": "piloto-fr-001/revision-codex-24.md"
+  },
+  {
+   "numero": 25,
+   "puntos": 28,
+   "sobre": 50,
+   "conforme": false,
+   "fecha": "2026-12-23",
+   "fichero": "piloto-fr-001/revision-codex-25.md"
+  },
+  {
+   "numero": 26,
+   "puntos": 31,
+   "sobre": 50,
+   "conforme": false,
+   "fecha": "2026-12-23",
+   "fichero": "piloto-fr-001/revision-codex-26.md"
+  },
+  {
+   "numero": 27,
+   "puntos": 36,
+   "sobre": 50,
+   "conforme": false,
+   "fecha": "2026-12-23",
+   "fichero": "piloto-fr-001/revision-codex-27.md"
+  }
+ ],
+ "vueltas": [
+  {
+   "vuelta": 27,
+   "fecha": "2026-12-23",
+   "estado": {
+    "es": "Revisada por Codex: 36 de 50 campos conformes, cinco más que en la vuelta anterior. Sigue en obras.",
+    "en": "Reviewed by Codex: 36 of 50 fields compliant, five more than in the previous round. Still under construction."
+   },
+   "que": {
+    "es": [
+     "El modelo generado y el comprobador dicen lo mismo sobre el nombre de cada término en el código.",
+     "Al leer un fichero ya no se pierde nada: las claves repetidas se detectan y una exención mal escrita no dispensa de nada.",
+     "La prueba que compara el 3.0 con el 2.10 exige el diagnóstico exacto y que cada cambio tenga efecto.",
+     "Cada secuencia de identificadores tiene una sola interpretación.",
+     "La historia de cada ratificación se lee de Git, y ratificar no firma nada si el comprobador falla."
+    ],
+    "en": [
+     "The generated model and the checker agree on each term's name in the code.",
+     "Reading a file no longer loses anything: repeated keys are detected and a badly written exemption exempts nothing.",
+     "The test comparing 3.0 with 2.10 demands the exact diagnosis and that every change has an effect.",
+     "Each identifier sequence has a single interpretation.",
+     "The history of each ratification is read from Git, and ratifying signs nothing if the checker fails."
+    ]
+   }
+  }
+ ]
+}

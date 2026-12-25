@@ -1,0 +1,94 @@
+/* Landing page only. The shared catalogue, documentation and example pages retain their own layouts. */
+main[data-pagina="index"]{background:#fff}
+main[data-pagina="index"]>.portada{background:#fff;color:var(--tinta);padding:30px 0 24px;border-bottom:1px solid var(--linea)}
+main[data-pagina="index"]>.portada::before,.portada .plantas-real::before{display:none}
+main[data-pagina="index"] .portada__rejilla{grid-template-columns:minmax(0,1.16fr) minmax(0,.84fr);align-items:start;gap:22px 48px}
+main[data-pagina="index"] .portada__rejilla>*{max-width:none;margin-inline:0}
+main[data-pagina="index"] .portada .kicker{color:#245bc1;margin-bottom:8px}
+main[data-pagina="index"] .portada h1{color:#17365d;font-size:clamp(30px,3vw,39px);line-height:1.13;letter-spacing:-.032em;text-wrap:pretty;margin:0 0 15px}
+.portada .cat__texto{font-size:17px;color:#425570;line-height:1.5;margin:0 0 17px}
+.portada__acciones{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 12px}
+.portada .cat__abrir{background:#245bc1;border:1px solid #245bc1;border-radius:6px;min-height:48px;display:inline-flex;align-items:center;gap:16px;justify-content:center;margin:0;padding:12px 20px;font-size:16px;white-space:normal}
+.portada .cat__abrir:hover{background:#17365d;border-color:#17365d;filter:none}
+.portada .portada__mas{margin:0 0 20px;line-height:1.7;color:#8292a7;font-size:14px}
+.portada .portada__mas a{color:#245bc1;text-underline-offset:3px}
+.portada .portada__mas a:hover{color:#17365d}
+.portada__edicion{padding:13px 15px 15px;border:1px solid #d5e0ed;border-left:4px solid #3768a4;background:#f8fafc;border-radius:6px;margin:0 0 17px}
+.portada__edicion .cat__tipo{font-size:13px;color:#526984;letter-spacing:.025em;margin:0 0 6px;font-weight:750}
+.portada__versiones{display:flex;align-items:baseline;gap:6px 15px;flex-wrap:wrap}
+.portada__versiones p{margin:0;font-size:13px;line-height:1.4;color:#52637d}
+.portada__versiones .cat__ficha{font-size:14px;font-weight:700;color:#17365d}
+.portada__versiones .cat__ficha strong{font-size:22px;letter-spacing:-.025em;font-variant-numeric:tabular-nums;color:#17365d}
+.portada__versiones .cat__huella{font-size:12px;order:3;flex-basis:100%}
+.portada__versiones .versiones{font-size:13px;font-weight:650;color:#52637d;order:1}
+.portada__versiones .cat__fecha{order:2}
+.portada .entradilla{color:#425570;font-size:15px;line-height:1.62;margin:0}
+.portada .plantas-real{margin:0;min-width:0;align-self:start;max-width:none}
+.portada .plantas-real__marco{box-shadow:none;border:1px solid #dce5ef;border-radius:8px;background:#f1f4f8;max-width:465px;margin-inline:0 auto}
+.portada .plantas-real__marco:hover,.portada .plantas-real__marco:focus-visible{transform:none;border-color:#3768a4}
+.portada .plantas-real figcaption{max-width:465px;color:#596b82;margin-top:8px;font-size:13px;line-height:1.5}
+.portada .plantas-real figcaption strong{color:#17365d}
+.portada__avisos{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding-top:16px;border-top:1px solid #dfe5ed}
+.portada .portada__experimental,.portada .portada__garantia{margin:0;padding:2px 0 2px 12px;border-left:3px solid #c5783e;border-radius:0;color:#52637d;background:none;font-size:12.5px;line-height:1.55}
+.portada .portada__experimental strong,.portada .portada__garantia strong{color:#253d5a}
+.portada .portada__experimental a,.portada .portada__garantia a{color:#245bc1;text-decoration:underline}
+
+/* A shared left edge. Wide layouts are intentional; prose keeps a readable measure. */
+main[data-pagina="index"]>.seccion{padding:30px 0 32px;margin:0;border-bottom:1px solid #dfe5ed;background:#fff}
+main[data-pagina="index"]>.seccion>.envoltorio{display:block;max-width:var(--ancho-pagina);padding:0 20px}
+main[data-pagina="index"]>.seccion>.envoltorio>*{max-width:none;margin-inline:0;width:auto}
+main[data-pagina="index"]>.seccion>.envoltorio>:is(h2,h3){max-width:none;grid-column:auto;text-wrap:pretty}
+main[data-pagina="index"]>.seccion>.envoltorio>:is(p,.nota,ol.pasos,ul:not([class]),.bloque,.glosario){max-width:75ch;width:100%;margin-inline:0}
+main[data-pagina="index"]>.seccion>.envoltorio>figure{max-width:760px;margin:16px 0 22px}
+main[data-pagina="index"]>.seccion>.envoltorio>h2{font-size:clamp(24px,2.4vw,30px);color:#17365d;margin-bottom:15px}
+main[data-pagina="index"]>.seccion:nth-of-type(even){background:#f8fafc}
+main[data-pagina="index"] #entradas .tarjetas{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:14px 0}
+main[data-pagina="index"] #entradas .tarjeta{border-top-width:3px;border-radius:7px}
+.inicio-glosario,.inicio-explicacion{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start}
+.inicio-glosario>.glosario{margin:0;grid-template-columns:minmax(100px,140px) minmax(0,1fr)}
+.inicio-ejemplo{min-width:0}
+.inicio-ejemplo h3{margin-top:0}
+.inicio-explicacion>div,.inicio-explicacion>p{min-width:0;margin:0}
+.inicio-explicacion .captura{margin:0;min-width:0}
+.inicio-explicacion .captura img{box-shadow:none}
+main[data-pagina="index"] #solucion .cifras{margin:22px 0 12px}
+main[data-pagina="index"] #empieza .dos{grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+main[data-pagina="index"] #repositorios .inicio-explicacion{margin-bottom:20px}
+main[data-pagina="index"] #repositorios h3{margin-top:25px}
+main[data-pagina="index"] #repositorios .captura--diagrama img{box-shadow:none}
+main[data-pagina="index"] #video>.video__rejilla{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;align-items:start}
+main[data-pagina="index"] #video .video__texto{max-width:none;margin:0;display:block}
+main[data-pagina="index"] #video .video__marco{max-width:none;margin:0;grid-column:auto}
+main[data-pagina="index"] #video .video__pantalla{box-shadow:none;border:1px solid #dfe5ed;border-radius:8px}
+main[data-pagina="index"] #video h2{text-wrap:pretty;font-size:clamp(24px,2.4vw,30px);color:#17365d}
+@media (max-width:980px){
+  main[data-pagina="index"] .portada__rejilla{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px 24px}
+  main[data-pagina="index"] .portada__texto{display:block}
+  main[data-pagina="index"] #entradas .tarjetas{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .inicio-glosario,.inicio-explicacion{gap:20px}
+}
+@media (max-width:720px){
+  main[data-pagina="index"]>.portada{padding:22px 0 20px}
+  main[data-pagina="index"] .portada__rejilla{grid-template-columns:minmax(0,1fr);gap:18px}
+  .portada .cat__texto{font-size:15px;margin-bottom:12px}.portada .cat__abrir{width:100%;font-size:15px}.portada__acciones{margin-bottom:10px}
+  .portada .portada__mas{margin-bottom:16px;font-size:13px}.portada__edicion{margin-bottom:13px}.portada .entradilla{font-size:14px}
+  .portada .plantas-real__marco{max-width:450px;margin-inline:auto}.portada .plantas-real figcaption{margin-inline:auto}
+  .portada__avisos{grid-template-columns:1fr;gap:12px}
+  main[data-pagina="index"]>.seccion{padding:24px 0}
+  .inicio-glosario,.inicio-explicacion,main[data-pagina="index"] #video>.video__rejilla,main[data-pagina="index"] #empieza .dos{grid-template-columns:1fr;gap:20px}
+  .inicio-glosario>.glosario{grid-template-columns:minmax(95px,125px) minmax(0,1fr)}
+  main[data-pagina="index"] #video .video__marco{order:0}
+}
+@media (max-width:520px){main[data-pagina="index"] #entradas .tarjetas{grid-template-columns:1fr}.inicio-glosario>.glosario{grid-template-columns:1fr}}
+
+/* Repository overview stays readable beside the diagram; the technical walkthroughs open on demand. */
+.inicio-repos-resumen{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+.inicio-repo-resumen{border-top:1px solid #dfe5ed;margin-top:16px;padding-top:10px}
+main[data-pagina="index"] #repositorios .inicio-repo-resumen h3{margin:0 0 8px}
+.inicio-repo-resumen p:last-child{margin-bottom:0}
+.inicio-repo-detalles{display:grid;gap:10px;margin-top:18px}
+.inicio-repo-detalle{border:1px solid #d6e0ed;background:#fff;border-radius:7px;min-width:0}
+.inicio-repo-detalle summary{cursor:pointer;padding:13px 16px;font-weight:750;color:#17365d}
+.inicio-repo-detalle__contenido{padding:10px 16px 16px;border-top:1px solid #e4e9ef;max-width:860px}
+.inicio-repo-detalle__contenido .captura img{max-width:100%;height:auto}
+@media (max-width:720px){.inicio-repos-resumen{grid-template-columns:1fr}.inicio-repo-detalle__contenido{padding:10px 12px 12px}}

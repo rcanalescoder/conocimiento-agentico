@@ -3,7 +3,7 @@ name: detect-vulnerabilities
 description: Query an internet service that records known vulnerabilities, sending it only the name and version of each library, and say which ones affect the project. Use before a delivery, after adding or updating a dependency, and when a security advisory is published that may affect the project.
 ---
 
-Version: 1.0
+Version: 1.1
 
 Do not use when: the project uses no third-party libraries, or it has neither a lock file nor an SBOM with the exact versions; in that case pin them first, with check-dependencies.
 

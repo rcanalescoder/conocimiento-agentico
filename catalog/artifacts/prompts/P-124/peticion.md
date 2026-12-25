@@ -1,1 +1,1 @@
-Convierte nuestro procedimiento de trabajo con especificaciones en una skill del proyecto, con un número de versión, y anota en cada cambio qué versión has seguido.
+Convierte nuestro procedimiento de trabajo con especificaciones en una skill del proyecto, con un número de versión. Usa `.agents/skills/` en Codex, `.claude/skills/` en Claude Code o la carpeta que corresponda a tu herramienta. Anota qué versión has seguido en `changes/<cambio>/plan.md` o donde el proyecto guarde el plan de cada cambio.

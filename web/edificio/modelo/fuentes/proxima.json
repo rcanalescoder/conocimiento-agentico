@@ -1,0 +1,9 @@
+{
+  "decidido": [],
+  "pendiente": [
+    { "es": "Una revisión independiente que dé el 3.0 por conforme. Hasta entonces está en obras y algún nombre puede cambiar.", "en": "An independent review that accepts 3.0 as compliant. Until then it is work in progress and some names may change." },
+    { "es": "Publicar los casos de conformidad del 3.0, con los que cualquiera pueda comprobar que su comprobador da el mismo resultado.", "en": "Publishing the 3.0 conformance cases, so that anyone can verify that their checker gives the same result." },
+    { "es": "Hacer las rondas de comprobadores escritos por separado, sin verse, y medir cuánto coinciden.", "en": "Running the rounds of checkers written separately, without seeing each other, and measuring how far they agree." }
+  ],
+  "propuesto": []
+}

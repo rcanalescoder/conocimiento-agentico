@@ -54,6 +54,7 @@
     // ---------- datos ----------
     const CAPS = new Map(C.capacidades.map(c => [c.id, c]));
     const PZ = new Map(C.piezas.map(p => [p.id, p]));
+    const piezaInicio = PZ.get('P-150');
     const ITER_EN = new Map((C.cambios || []).filter(x => x.iteracionEn).map(x => [x.iteracion, x.iteracionEn]));
     const GRUPOS_EN = new Map(C.piezas.filter(p => p.grupoEn).map(p => [p.grupo, p.grupoEn]));
     // Las frases de la petición de arranque: en inglés, su traducción si la hay.
@@ -67,7 +68,7 @@
     const oficio = C.dimensiones.filter(d => d.grupo === 'oficio');
     const LETRA = { peticion: 'P', skill: 'S', hook: 'H', adr: 'ADR' };
     const RUTA_TIPO = { P: 'p', S: 's', H: 'h', ADR: 'p' };
-    const esArranque = p => ['arranque', 'inicial', 'inicial-existente'].includes(p.papel) || p.id === C.arranque.pieza;
+    const esArranque = p => /^(arranque|inicial)/.test(p.papel || '') || p.id === C.arranque.pieza;
     const piezasDe = ids => (ids || []).map(id => PZ.get(id)).filter(Boolean);
     const capsDe = ids => (ids || []).map(id => CAPS.get(id)).filter(Boolean);
     const conf = c => piezasDe(c.piezas);
@@ -81,7 +82,7 @@
       const id = (p.capacidades || [])[0] || (p.capacidadesPropuestas || [])[0];
       return id && CAPS.get(id) ? CAPS.get(id).dimension : null;
     };
-    const textoPieza = p => tx(p.titulo) || p.id;
+    const textoPieza = p => p.id === 'P-142' ? T('guideNew') : p.id === 'P-143' ? T('existingTitle') : p.id === 'P-000' ? T('bookPrompt') : tx(p.titulo) || p.id;
     const propuesta = p => p.estado === 'propuesta';
     let soloPropio = false;
     // Las capacidades de una planta, en el orden en que se dibujan: con pieza, con propuesta y huecos.
@@ -91,6 +92,7 @@
     };
     // Lo que cuentan las cifras de la portada: peticiones, skills y hooks, sin la petición de arranque.
     const TRES = ['P', 'S', 'H'];
+    const CON_COLOR = [...TRES, 'ADR'];   // las cifras que dejan en color solo su tipo de pieza
     const sueltas = C.piezas.filter(p => !esArranque(p) && TRES.includes(LETRA[p.tipo]));
     // Lo que se dibuja: lo anterior y los ADR. Un ADR es una decisión registrada: no entra en las cifras de piezas
     // que se copian, pero cubre capacidades y ocupa su sitio en el edificio.
@@ -98,7 +100,7 @@
     const dibujadas = C.piezas.filter(p => !esArranque(p) && DIBUJADOS.includes(LETRA[p.tipo]));
     const esADR = p => p.tipo === 'adr';
     const capsDePieza = p => [...(p.capacidades || []), ...(p.capacidadesPropuestas || [])].filter(id => CAPS.has(id));
-    const capsDeTipo = t => new Set(sueltas.filter(p => LETRA[p.tipo] === t).flatMap(capsDePieza));
+    const capsDeTipo = t => new Set(dibujadas.filter(p => LETRA[p.tipo] === t).flatMap(capsDePieza));
     const capsArranque = () => new Set(C.capacidades.filter(enArranque).map(c => c.id));
     const valladas = () => VERJAS ? Object.keys(VERJAS.valla).filter(id => CAPS.has(id)) : [];
     // Sin pieza propia, pero la trae la petición de arranque: cuenta como hueco (las cifras no cambian), pero la ficha
@@ -120,6 +122,7 @@
       { k: 'P', t: 'statP', n: CIFRAS.peticiones, color: COL.P, lee: 'readP', eco: 'ecoP' },
       { k: 'S', t: 'statS', n: CIFRAS.skills, color: COL.S, lee: 'readS', eco: 'ecoS' },
       { k: 'H', t: 'statH', n: CIFRAS.hooks, color: COL.H, lee: 'readH', eco: 'ecoH' },
+      { k: 'ADR', t: 'statADR', n: CIFRAS.adr || 0, color: COL.ADR, lee: 'readADR', eco: CIFRAS.adr ? 'ecoADR' : 'ecoADR0' },
       { k: 'R', t: 'statR', n: CIFRAS.enElArranque, color: COL.R, lee: 'readR', eco: 'ecoR' }
     ];
     if (VERJAS) CLAVES.push({ k: 'V', t: 'statV', n: valladas().length, color: 'var(--cat-prueba)', lee: 'readV', eco: 'ecoV' });
@@ -137,6 +140,10 @@
       if (k === 'dim') return [['bandeja', 'dProy', proyecto.length], ['fondo', 'dOfi', oficio.length]];
       if (k === 'P') return [...piezas('P', 'p', true), [null, 'dMulti', de('P').filter(p => capsDePieza(p).length > 1).length]];
       if (k === 'S') return piezas('S', 's', false);
+      if (k === 'ADR') {
+        const a = dibujadas.filter(esADR), d = p => p.decision || {};
+        return [[null, 'dAdrVig', a.filter(p => d(p).estado === 'vigente' && !d(p).excepcionDe).length], [null, 'dAdrExc', a.filter(p => d(p).estado === 'vigente' && d(p).excepcionDe).length], [null, 'dAdrSus', a.filter(p => d(p).estado === 'sustituida').length]];
+      }
       if (k === 'V') { const v = Object.values(VERJAS.valla); return [['valla', 'dVLocal', v.filter(x => x === 'local').length], ['valla-abierta', 'dVRemota', v.filter(x => x === 'remota').length]]; }
       if (k === 'H') return [...piezas('H', 'h', false), [null, 'dCapsH', capsDeTipo('H').size], [null, 'dDimsH', dims(capsDeTipo('H'))]];
       const arr = C.capacidades.filter(enArranque);
@@ -353,7 +360,7 @@
       else {
         const k = enPortada() ? activa() : null;
         let res = resRuta, soloTipo = null;
-        if (TRES.includes(k)) { soloTipo = k; res = capsDeTipo(k); }
+        if (CON_COLOR.includes(k)) { soloTipo = k; res = capsDeTipo(k); }
         else if (k === 'R') res = capsArranque();
         else if (k === 'V') res = new Set(valladas());
         else if (k === 'dim') quiere = Math.max(sep, 3.6);
@@ -408,7 +415,7 @@
       const k = activa(), d = enDespiece();
       botones.forEach((b, clave) => { b.setAttribute('aria-pressed', String(d && fijada === clave)); b.className = 'cifra' + (k === clave ? ' es-activa' : ''); });
       $('[data-eco]').textContent = d
-        ? (enVuelo ? T('ecoCounting', cuentaViva || { cap: 0, dim: 0, P: 0, S: 0, H: 0, R: 0, V: 0 }) : '')
+        ? (enVuelo ? T('ecoCounting', cuentaViva || { cap: 0, dim: 0, P: 0, S: 0, H: 0, R: 0, V: 0 }) : k === 'ADR' && !CIFRAS.adr ? T('ecoADR0') : '')
         : k && enPortada() ? T(CLAVE.get(k).eco, { n: num(CLAVE.get(k).n) }) : '';
       ponDespiece();
       pintaPortada();
@@ -435,13 +442,19 @@
             : h('span', { class: 'carril__datos' }, num(caps.length), ' · ', num(con), ' ', T('withPiece'), pr ? [' · ', num(pr), ' ', T('withProposed')] : null),
           tipo === 'base' ? null : h('span', { class: 'barra' }, h('span', { class: 'barra__con', 'data-ancho': caps.length ? con / caps.length : 0 }))));
     }
+    // La portada y el panel comparten el mismo texto. Solo se muestra una acción de copia.
+    function botonInicio() {
+      return h('button', { type: 'button', class: 'copiar-breve', onclick: () => copia(cont(piezaInicio), T('copiedAll')) }, T('shortCopy'));
+    }
+    function pintaPrimerPaso() {
+      const hueco = $('[data-primer-copiar]');
+      if (hueco) hueco.replaceChildren(...(piezaInicio && !ES_EQUIPO && ruta.tipo !== 'arranque' ? [botonInicio()] : []));
+    }
     function pintaCarril() {
       const c = $('[data-carril]');
       const plantaActual = ruta.dim === BASE.id ? BASE : DIM.get(ruta.dim);
       c.replaceChildren(
         h('h2', { id: 'carril-titulo', class: 'carril__titulo' }, T('railTitle')),
-        h('a', { href: '#/arranque', class: 'carril__arranque' + (ruta.tipo === 'arranque' ? ' es-activa' : '') }, h('span', { class: 'mu mu--arranque' }), T('railStart')),
-        deExiste.length ? h('a', { href: '#/ya-existe', class: 'carril__existe' + (ruta.tipo === 'existe' ? ' es-activa' : '') }, T('railExisting')) : null,
         h('button', { type: 'button', class: 'carril__selector', 'aria-controls': 'plantas', 'aria-expanded': 'false',
           onclick: e => {
             const boton = e.currentTarget;
@@ -668,11 +681,11 @@
     function fichaInicio() {
       return [
         h('p', { class: 'ficha__kicker' }, T('selectHint')),
+        ES_EQUIPO && piezaInicio ? h('p', {},
+          enlace('arranque', T('railStart')), ' · ', enlacePaquete()) : null,
         h('h2', {}, T('introTitle')),
         notaSinPropio(),
         h('ol', { class: 'pasos' }, h('li', {}, T('intro1')), h('li', {}, T('intro2')), h('li', {}, T('intro3'))),
-        h('a', { href: '#/arranque', class: 'boton-arranque' }, h('span', { class: 'mu mu--arranque' }), T('railStart')),
-        entradaExiste(),
         h('h3', {}, T('introWhy')),
         h('p', {}, T('introWhyText')),
         h('div', { class: 'tipos' },
@@ -684,28 +697,19 @@
             .map(([e, n]) => h('div', { class: 'tipo tipo--estado tipo--' + e }, h('b', {}, num(n)), h('span', {}, T('capStates')[e]))))
       ];
     }
-    // La otra puerta de entrada, junto a la petición de arranque: las peticiones del libro para proyectos que ya existen.
     // Una línea en llano de cuándo usar cada petición del grupo; si el catálogo trae otra, no se inventa nada.
     const cuandoExiste = p => (T('existingWhen') || {})[p.id] || null;
-    function entradaExiste() {
-      if (!deExiste.length) return null;
-      return h('div', { class: 'existe' },
-        h('a', { href: '#/ya-existe', class: 'existe__titulo' }, T('railExisting')),
-        h('ul', { class: 'existe__lista' }, deExiste.map(p => h('li', {}, enlace('p/' + p.id, h('span', { class: 'chip chip--p' }, p.id), ' ', textoPieza(p)),
-          cuandoExiste(p) ? h('small', { class: 'existe__cuando' }, cuandoExiste(p)) : null))));
-    }
-    // El texto de la petición de arranque: para qué sirve y, si la aplicación ya existe, adónde ir.
     function textoArranque() {
-      const [antes, despues] = String(T('startExisting')).split('{enlace}');
       return [
         h('p', {}, T('startText', { n: CIFRAS.enElArranque, t: CIFRAS.capacidades })),
-        deExiste.length ? h('p', { class: 'arranque-existe' }, antes, h('a', { href: '#/ya-existe' }, T('startExistingLink')), despues || '') : null
+        deExiste.length ? h('p', { class: 'arranque-existe' }, enlace('p/P-143', T('existingTitle'))) : null
       ];
     }
     function fichaExiste() {
       return [
         migas({ t: T('existingTitle') }),
         h('h2', {}, T('existingTitle')),
+        h('p', {}, enlace('arranque', T('railStart'))),
         EXISTE ? peticionExiste() : null,
         h('p', {}, T(EXISTE ? 'existingLooseText' : 'existingText', { g: GRUPO_EXISTE })),
         h('p', { class: 'nota' }, T('existingNote')),
@@ -720,9 +724,7 @@
         h('h2', {}, T('introTitleD')),
         notaSinPropio(),
         h('p', {}, T('introTextD')),
-        h('ol', { class: 'pasos' }, T('introStepsD').map(t => h('li', {}, t))),
-        h('a', { href: '#/arranque', class: 'boton-arranque' }, h('span', { class: 'mu mu--arranque' }), T('railStart')),
-        entradaExiste()
+        h('ol', { class: 'pasos' }, T('introStepsD').map(t => h('li', {}, t)))
       ];
     }
     // Con una cifra señalada o fijada, la portada la explica: su ejemplar, qué se dibuja por cada unidad y su desglose.
@@ -735,8 +737,23 @@
           h('h2', {}, num(c.n), h('small', {}, T(c.t)))),
         h('p', { class: 'lectura' }, conNegritas(T(c.lee))),
         h('ul', { class: 'desglose' }, desgloseDe(k).filter(f => f[2]).map(([m, t, n]) =>
-          h('li', { class: m ? null : 'desglose__dato' }, m ? h('span', { class: 'mu mu--' + m }) : null, T(t), h('b', {}, num(n)))))
+          h('li', { class: m ? null : 'desglose__dato' }, m ? h('span', { class: 'mu mu--' + m }) : null, T(t), h('b', {}, num(n))))),
+        k === 'ADR' ? fichaADR() : null
       ];
+    }
+    // Texto con unas pocas marcas: <strong>, <em>, <code> y [texto](enlace).
+    function marcasADR(t) {
+      return String(t).split(/(<strong>.*?<\/strong>|<em>.*?<\/em>|<code>.*?<\/code>|\[[^\]]+\]\([^)]+\))/).filter(Boolean).map(x => {
+        const m = /^<(strong|em|code)>(.*)<\/\1>$/.exec(x), v = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(x);
+        return m ? h(m[1], {}, m[2]) : v ? h('a', { href: v[2] }, v[1]) : x;
+      });
+    }
+    const bloqueADR = c => (Array.isArray(c) ? h('ul', {}, c.map(t => h("li", {}, marcasADR(t)))) : c.ol ? h('ol', {}, c.ol.map(t => h("li", {}, marcasADR(t)))) : h("p", {}, marcasADR(c)));
+    // La cifra de los ADR explica qué es una decisión de arquitectura. Con cero, además, por qué esta edición no trae ninguna.
+    function fichaADR() {
+      return h('div', { class: 'adr-panel' },
+        CIFRAS.adr ? null : [T('adrCero').map(bloqueADR), h('p', { class: 'adr-panel__ver' }, h('a', { href: '/conocimiento-agentico/equipo/#/piezas' }, T('adrVerEquipo')), h('a', { href: '/conocimiento-agentico/arquitectura.html' }, T('adrVerArquitectura')))],
+        T('adrSecs').map(sec => h('details', { class: 'adr-panel__sec' }, h('summary', {}, sec.t), sec.c.map(bloqueADR))));
     }
     const fichaPortada = () => activa() ? fichaCifra(activa()) : enDespiece() ? fichaInicioDespiece() : fichaInicio();
     let firmaPortada = null;
@@ -889,29 +906,78 @@
     // ---------- la petición completa para una aplicación que ya existe ----------
     // Reutiliza párrafos de la petición inicial (verde) y añade lo propio de esta situación (negro).
     const EXISTE = VERJAS && window.PETICION_EXISTENTE || null;
+    // Lo que pedía el libro (0) y lo añadido (1), carácter a carácter, de la petición inicial en el idioma de la página.
+    const marcadoInicial = () => {
+      let t = '', m = [];
+      (L === 'en' ? VERJAS.partesEn : VERJAS.partes).forEach((p, i) => {
+        if (i) { t += ' '; m.push(0); }
+        p.segs.forEach(([de, x]) => { t += x; for (let k = 0; k < x.length; k++) m.push(de); });
+      });
+      return { t, m };
+    };
+    // Un trozo que la petición de una aplicación que ya existe toma de la inicial hereda sus marcas: se busca en ella.
+    function trozosInicial(frag, ini) {
+      const sitio = f => { const i = ini.t.indexOf(f); return i < 0 ? null : ini.m.slice(i, i + f.length); };
+      let marcas = sitio(frag);
+      if (!marcas) {
+        marcas = [];
+        for (const f of frag.split(/(?<=\. )/)) {
+          const r = f.trimEnd(), mk = sitio(r) || r.split('').map(() => 0);
+          marcas.push(...mk, ...f.slice(r.length).split('').map(() => mk.at(-1) || 0));
+        }
+      }
+      const trozos = [];
+      marcas.forEach((de, k) => { if (trozos.length && trozos.at(-1)[0] === de) trozos.at(-1)[1] += frag[k]; else trozos.push([de, frag[k]]); });
+      return trozos;
+    }
     const partesExiste = () => EXISTE.map(p => {
-      const en = L === 'en', base = p.comun === undefined ? null : (en ? VERJAS.partesEn : VERJAS.partes)[p.comun];
-      const propios = lista => (lista || []).map(x => Array.isArray(x) ? [0, x[0]] : [1, x]);
+      const en = L === 'en', base = p.comun === undefined ? null : (en ? VERJAS.partesEn : VERJAS.partes)[p.comun], ini = marcadoInicial();
+      // un trozo suelto es texto propio de esta petición (negro, el libro no lo pedía); [texto] sale de la petición inicial
+      const propios = lista => (lista || []).flatMap(x => Array.isArray(x) ? trozosInicial(x[0], ini) : [[1, x]]);
       return {
-        titulo: (en ? p.tituloEn : p.titulo) || base.titulo, nota: (en ? p.notaEn : p.nota) || base.nota,
-        segs: [...propios(en ? p.antesEn : p.antes), ...(base ? [[0, base.segs.map(s => s[1]).join('')]] : []), ...propios(en ? p.en : p.es)],
+        titulo: (en ? p.tituloEn : p.titulo) || base.titulo, nota: (en ? p.notaEn : p.nota) || base.nota, propia: !base,
+        segs: [...propios(en ? p.antesEn : p.antes), ...(base ? base.segs.map(x => [x[0], x[1]]) : []), ...propios(en ? p.en : p.es)],
         piezas: [...new Set([...(p.piezas || []), ...((base && base.piezas) || [])])].map(id => PZ.get(id)).filter(Boolean)
       };
     });
+    // El texto de una fila, seguido y en dos colores, con un salto de línea tras cada frase (solo de presentación: no se copia).
+    function pintaMarcado(segs) {
+      const t = segs.map(s => s[1]).join(''), cortes = new Set([...t.matchAll(/[.?!]\s+(?=[A-ZÁÉÍÓÚÑ¿«(])/g)].map(m => m.index + m[0].length));
+      const lineas = [[]]; let pos = 0;
+      for (const [de, x] of segs) {
+        let ini = 0;
+        for (let i = 0; i < x.length; i++) if (cortes.has(pos + i + 1)) { lineas.at(-1).push([de, x.slice(ini, i + 1)]); lineas.push([]); ini = i + 1; }
+        if (ini < x.length) lineas.at(-1).push([de, x.slice(ini)]);
+        pos += x.length;
+      }
+      return lineas.filter(l => l.length).map(l => h('span', { class: 'linea' }, l.map(([de, x]) => h('span', { class: de ? 'es-verja' : 'es-base' }, x))));
+    }
+    // P-150 es la única petición de inicio. P-142 y P-143 se leen por pasos.
+    const enlacePaquete = () => h('a', { href: '/conocimiento-agentico/descargas.html?lang=' + L + '#mapa' }, T('mapKit'));
+    function peticionInicio() {
+      const p = piezaInicio;
+      if (!p) return null;
+      const texto = cont(p);
+      return h('section', { class: 'breve' },
+        h('h3', { class: 'breve__titulo' }, T('shortTitle'), ' · ', p.id),
+        ruta.aviso ? h('p', { class: 'nota' }, T('oldStart')) : null,
+        h('p', {}, T('shortText')),
+        h('p', { class: 'inicial__pie' }, botonInicio()),
+        h('p', {}, T('review')),
+        h('p', {}, h('a', { href: '/conocimiento-agentico/mapa-de-activos.html?lang=' + L + (L === 'es' ? '#en-un-proyecto' : '#in-a-project') }, T('projectMap')), ' · ', enlacePaquete()),
+        h('div', { class: 'caja-peticion' }, texto));
+    }
     function peticionExiste() {
-      const partes = partesExiste(), todo = partes.map(p => p.segs.map(s => s[1]).join('')).join('\n\n');
-      const copiar = () => h('p', { class: 'inicial__pie' }, h('button', { type: 'button', class: 'copiar-todo', onclick: () => copia(todo, T('copiedAll')) }, T('copyAll')));
+      const partes = partesExiste();
       return [
-        copiar(),
         h('p', {}, T('existingFull')),
-        h('p', { class: 'clave-colores' }, h('span', { class: 'es-base' }, T('inkSame')), h('span', { class: 'es-verja' }, T('inkExisting'))),
+        h('p', { class: 'clave-colores' }, h('span', { class: 'es-base' }, T('inkBase')), h('span', { class: 'es-verja' }, T('inkFence')), h('span', { class: 'es-propia' }, T('inkOwn'))),
         h('article', { class: 'inicial' },
           L === 'en' ? h('p', { class: 'nota-traduccion' }, T('initialTranslated')) : null,
-          partes.map(p => h('section', { class: 'inicial__fila' },
-            h('p', { class: 'inicial__texto' }, p.segs.map(s => h('span', { class: s[0] ? 'es-verja' : 'es-base' }, s[1]))),
+          partes.map(p => h('section', { class: 'inicial__fila' + (p.propia ? ' inicial__fila--propia' : '') },
+            h('p', { class: 'inicial__texto' }, pintaMarcado(p.segs)),
             h('div', { class: 'inicial__nota' }, h('h3', {}, p.titulo), h('p', {}, p.nota),
-              p.piezas.length ? h('p', { class: 'cubre' }, h('span', {}, T('existingPieces'), ': '), p.piezas.map((x, j) => [j ? ', ' : '', enlace(LETRA[x.tipo].toLowerCase() + '/' + x.id, textoPieza(x))])) : null))),
-          copiar()),
+              p.piezas.length ? h('p', { class: 'cubre' }, h('span', {}, T('existingPieces'), ': '), p.piezas.map((x, j) => [j ? ', ' : '', enlace(LETRA[x.tipo].toLowerCase() + '/' + x.id, textoPieza(x))])) : null)))),
         h('h2', { class: 'sueltas' }, T('existingLoose'))
       ];
     }
@@ -921,9 +987,6 @@
     function fichaInicial() {
       const texto = p => p.segs.map(s => s[1]).join('');
       const partes = L === 'en' ? VERJAS.partesEn : VERJAS.partes;
-      const todo = partes.map(texto).join('\n\n');
-      const copiarTodo = () => h('button', { type: 'button', class: 'copiar-todo', onclick: () => copia(todo, T('copiedAll')) }, T('copyAll'));
-      // la página dedicada explica la petición bloque a bloque; el panel conserva el botón de copiar
       const aLaPagina = () => h('a', { class: 'ir-arranque', href: window.conIdioma(casa.arranque, L) }, T('startPage'));
       const lista = (ids, m) => h('ul', { class: 'lista-verjas' }, ids.map(id => h('li', {}, h('span', { class: 'mu mu--' + m }), enlace('c/' + id, tx(CAPS.get(id).nombre)))));
       const de = t => valladas().filter(id => VERJAS.valla[id] === t);
@@ -931,7 +994,9 @@
       return [
         migas({ t: T('startTitle') }),
         h('h2', {}, T('startTitle')),
-        h('p', { class: 'inicial__pie' }, copiarTodo(), aLaPagina()),
+        peticionInicio(),
+        h('h2', {}, T('longTitle')),
+        h('p', { class: 'inicial__pie' }, aLaPagina()),
         h('p', { class: 'ir-arranque__pista' }, T('startPageHint')),
         textoArranque(),
         h('p', {}, T('startExtended', { v: valladas().length })),
@@ -943,12 +1008,11 @@
             const cs = cubre(VERJAS.partes[n]);      // se busca siempre por la frase castellana
             const pzs = piezasDe(p.piezas);
             return h('section', { class: 'inicial__fila' },
-              h('p', { class: 'inicial__texto' }, p.segs.map(s => h('span', { class: s[0] ? 'es-verja' : 'es-base' }, s[1]))),
+              h('p', { class: 'inicial__texto' }, pintaMarcado(p.segs)),
               h('div', { class: 'inicial__nota' }, h('h3', {}, p.titulo), h('p', {}, p.nota),
                 cs.length ? h('p', { class: 'cubre' }, h('span', {}, T('startCovers'), ': '), cs.map((c, j) => [j ? ', ' : '', enlace('c/' + c.id, tx(c.nombre))])) : null,
                 pzs.length ? h('p', { class: 'cubre' }, h('span', {}, T('existingPieces'), ': '), pzs.map((x, j) => [j ? ', ' : '', enlace(LETRA[x.tipo].toLowerCase() + '/' + x.id, textoPieza(x))])) : null));
-          }),
-          h('p', { class: 'inicial__pie' }, copiarTodo(), aLaPagina())),
+          })),
         h('div', { class: 'inicial__vallas' },
           h('div', {}, h('h3', { class: 'titulo-verjas' }, T('fenceLocal', { n: de('local').length })), lista(de('local'), 'valla')),
           h('div', {}, h('h3', { class: 'titulo-verjas' }, T('fenceRemote', { n: de('remota').length })), lista(de('remota'), 'valla-abierta')))
@@ -960,9 +1024,11 @@
       return [
         migas({ t: T('startTitle') }),
         h('h2', {}, T('startTitle')),
+        peticionInicio(),
+        h('h2', {}, T('longTitle')),
         textoArranque(),
         h('article', { class: 'pieza pieza--p' },
-          h('header', { class: 'pieza__cab' }, h('span', { class: 'pieza__tipo' }, T('prompt')), h('span', { class: 'pieza__meta' }, `${T('page')} ${C.arranque.pagina}`), botonCopiar(todo)),
+          h('header', { class: 'pieza__cab' }, h('span', { class: 'pieza__tipo' }, 'P-000'), h('span', { class: 'pieza__meta' }, `${T('page')} ${C.arranque.pagina}`)),
           h('div', { class: 'caja-peticion' }, todo),
           L === 'en' ? h('p', { class: 'nota-traduccion' }, T(C.arranque.frasesEn ? 'translatedFrom' : 'notTranslated')) : null),
         h('ol', { class: 'frases' }, frases.map((f, i) => {
@@ -1026,6 +1092,7 @@
     }
     function busca(q) {
       if (!String(q || '').trim()) return null;
+      if (piezaInicio && /^p-151$/i.test(q.trim())) return { caps: [], piezas: [piezaInicio.id], aviso: true };
       const r = globalThis.buscarEnCatalogo(C_BUSCA, q, { limite: 60 });
       return { caps: r.capacidades.map(x => x.id), piezas: r.piezas.map(x => x.id) };
     }
@@ -1042,6 +1109,7 @@
       return [
         h('p', { class: 'ficha__kicker' }, T('results', { n: num(total) })),
         h('h2', {}, '«' + q + '»'),
+        r.aviso ? h('p', { class: 'nota' }, T('oldStart')) : null,
         // Una sola lista, en el orden de relevancia que devuelve la búsqueda compartida: el mismo que ve un agente por MCP.
         ps.length ? h('ul', { class: 'indice' }, ps.map(p => h('li', {}, chipPieza(p), ' ', p.tipo === 'skill' ? primeraFrase(p) : textoPieza(p)))) : null,
         r.caps.length ? h('ul', { class: 'caps' }, r.caps.map(id => filaCapacidad(CAPS.get(id)))) : null
@@ -1063,10 +1131,14 @@
         const real = resuelve(CAPS, ALIAS_CAP, id);
         if (real) { if (real !== id) normaliza('c/' + real); return { tipo: 'cap', id: real, dim: CAPS.get(real).dimension }; }
       }
+      if (t === 'ya-existe' || /^p-151$/i.test(t) || /^p-151$/i.test(id)) {
+        normaliza('arranque');
+        return { tipo: 'arranque', aviso: true };
+      }
       if (t === 'p' || t === 's' || t === 'h') {
         const real = resuelve(PZ, ALIAS_PZ, id);
         const pz = real && PZ.get(real);
-        if (pz && pz.papel === 'inicial-existente' && deExiste.length) { normaliza('ya-existe'); return { tipo: 'existe' }; }
+        if (pz && pz.id === 'P-143') return { tipo: 'existe' };
         if (pz && esArranque(pz)) { normaliza('arranque'); return { tipo: 'arranque' }; }
         const l = pz && LETRA[pz.tipo];
         if (l) {
@@ -1076,7 +1148,6 @@
       }
       if (t === 'arranque') return { tipo: 'arranque' };
       if (t === 'verjas') return { tipo: 'arranque' };
-      if (t === 'ya-existe' && deExiste.length) return { tipo: 'existe' };
       if (t === 'piezas') return { tipo: 'piezas' };
       if (t === 'cambios' && ES_EQUIPO) return { tipo: 'cambios' };
       return { tipo: 'inicio' };
@@ -1084,6 +1155,7 @@
 
     function aplica(desplaza) {
       ruta = leeRuta();
+      pintaPrimerPaso();
       let contenido;
       const r = busca(busqueda);
       firmaPortada = null;

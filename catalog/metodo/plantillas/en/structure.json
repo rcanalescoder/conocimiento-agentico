@@ -1,0 +1,20 @@
+{
+  "parts": [
+    {
+      "part": "<part>",
+      "folders": [
+        "<folders>"
+      ]
+    }
+  ],
+  "calls": [
+    {
+      "from": "<from>",
+      "to": "<to>",
+      "function": "<function>",
+      "parameters": [
+        "<parameters>"
+      ]
+    }
+  ]
+}

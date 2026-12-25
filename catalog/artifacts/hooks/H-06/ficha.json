@@ -8,15 +8,15 @@
     "en": "Write the handover before compaction"
   },
   "descripcion": {
-    "es": "Antes de que se resuma la conversación, anota la rama, el último commit, los ficheros sin guardar y las tareas abiertas. H-01 lo lee al abrir la sesión siguiente. Lo que el proyecto tenga distinto se escribe en proyecto.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. No se ha podido provocar en Codex una compactación para verlo actuar.",
+    "es": "Antes de que se resuma la conversación, anota la rama, el último commit, los ficheros sin guardar y las tareas abiertas. H-01 lo lee al abrir la sesión siguiente. Lo que el proyecto tenga distinto se escribe en project.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. No se ha podido provocar en Codex una compactación para verlo actuar.",
     "en": "Before the conversation is summarised, notes down the branch, the last commit, the uncommitted files and the open tasks. H-01 reads it when the next session opens. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. It has not been possible to trigger a compaction in Codex to see it act."
   },
-  "version": "2.3",
-  "huella": "sha256:a66ae4f6b557e8fa7b0ef7dbd02b42586d9ecbe27feccc35401c840f26ddeb58",
+  "version": "2.4",
+  "huella": "sha256:fb74b4e575c3441d985946f3edfdc544cc5906f2b6fedbf800eb87b083d8bdd4",
   "archivo": "configuracion.json",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:d56a1ab1237d86d5510f3bebae19c379ba3ca7f0cf8282e48180283d935e2371"
+    "version": "2.3",
+    "huella": "sha256:a66ae4f6b557e8fa7b0ef7dbd02b42586d9ecbe27feccc35401c840f26ddeb58"
   },
   "hook": {
     "evento": "PreCompact",
@@ -31,7 +31,7 @@
     },
     "programa": {
       "fichero": "anotar-relevo.mjs",
-      "huella": "sha256:04e3a15ba5565d86a8393b2579394c99cf3e7e6cee9f42638210b962798ed9ed"
+      "huella": "sha256:20984bd871403cbf02823290bb840a6bab59712737eb42d927ccbad811485c82"
     }
   },
   "incompleto": false,

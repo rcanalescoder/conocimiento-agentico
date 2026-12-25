@@ -1,1 +1,1 @@
-Por defecto, un monolito modular. No separes lo que tiene que cambiar a la vez; propón un servicio nuevo solo si hay otro equipo, otro ritmo de entrega o una necesidad de escalado, y hazlo con un ADR.
+Por defecto, un monolito modular. No separes lo que tiene que cambiar a la vez; propón un servicio nuevo solo si hay otro equipo, otro ritmo de entrega o una necesidad de escalado. Haz la propuesta en `adr/ADR-NNN.md` o donde el proyecto guarde los ADR, con `status: proposed` y el apartado «Cómo se comprueba».

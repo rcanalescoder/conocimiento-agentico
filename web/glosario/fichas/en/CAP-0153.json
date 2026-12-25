@@ -16,7 +16,7 @@
       "parrafos": [
         "A company makes an application used by seventy hairdressers. In each new session, the agent started the wrong program. They solve it with half a page:"
       ],
-      "codigo": "Diary for small hairdressers. Used by\n70 shops; almost all of them from a tablet.\n\nsrc/diary/     appointments and opening hours\nsrc/till/      payments. Delicate: ask for review\nspecs/         requirements, one per file\n==src/old/       not used. Do not read it.==\n\nstart.sh       leaves the application at localhost:4000\nstop.sh        can be run even if it is already stopped\nnpm test       needs the database running",
+      "codigo": "Diary for small hairdressers. Used by\n70 shops; almost all of them from a tablet.\n\nsrc/diary/     appointments and opening hours\nsrc/till/      payments. Delicate: ask for review\nspecs/         requirements, one per file\n==src/old/       not used. Do not read it.==\n\nstart          leaves the application at localhost:4000\nstop           can be run even if it is already stopped\nnpm test       needs the database running",
       "despues": [
         "The line about the tablet looks like a sales detail and changes the work: the agent starts making the buttons bigger without anyone asking it to."
       ]
@@ -45,5 +45,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 4 and appendix A, pages 119 and 366 (Spanish edition).",
-  "huella": "3f84ca8a6f7bb489"
+  "huella": "7610fe3e9d75b425"
 }

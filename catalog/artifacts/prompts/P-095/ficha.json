@@ -8,12 +8,12 @@
   },
   "descripcion": null,
   "grupo": "Peticiones para el entorno del agente",
-  "version": "2.0",
-  "huella": "sha256:4cbd6e532e9e45deaac72dd2a1a70795fa4795090872c7221e025f236a8aeab1",
+  "version": "2.1",
+  "huella": "sha256:b58e37625543d32fd3160031abf0879e0642816bb722f1841cb8bf78a0a5c21d",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:f4af8d83ad89662d5a7225565c2432838fb31ae217f4b0c5d93d51d5ccef2d3b"
+    "version": "2.0",
+    "huella": "sha256:4cbd6e532e9e45deaac72dd2a1a70795fa4795090872c7221e025f236a8aeab1"
   },
   "capacidades": [
     "CAP-0201"
@@ -28,5 +28,6 @@
     "fuente": "libro",
     "pagina": "379"
   },
-  "estado": "publicado-en-el-libro"
+  "estado": "publicado-en-el-libro",
+  "huellaCatalogoLibro": "sha256:4cbd6e532e9e45deaac72dd2a1a70795fa4795090872c7221e025f236a8aeab1"
 }

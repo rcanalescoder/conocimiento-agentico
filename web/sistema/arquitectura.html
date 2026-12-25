@@ -1,0 +1,574 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'">
+<title data-t="arquitectura.titulo">Arquitectura de hardMent | Conocimiento agéntico</title>
+<link rel="canonical" href="https://hardment.com/conocimiento-agentico/arquitectura.html">
+<link rel="icon" href="recursos/favicon-hardment.svg">
+<link rel="stylesheet" href="recursos/fonts/fonts.css">
+<link rel="stylesheet" href="sistema.css">
+</head>
+<body>
+<a class="salto" href="#contenido" data-t="common.skip">Saltar al contenido</a>
+<!-- hardment:cabecera -->
+<main id="contenido" data-pagina="arquitectura" tabindex="-1">
+
+<section class="hero">
+<div class="envoltorio">
+<div class="hero__rejilla">
+<div>
+<p class="kicker" data-t="arquitectura.1">Arquitectura de hardMent</p>
+<h1 data-t="arquitectura.2">Qué hereda tu proyecto y qué decides tú</h1>
+<p class="entradilla" data-t="arquitectura.3">Imagina que tu equipo adapta una petición del catálogo. ¿La usa solo en este proyecto? ¿Puede compartirla? ¿Y qué ocurre si contradice una regla de la empresa?</p>
+<p data-t="arquitectura.4">El <strong>libro</strong> aporta un catálogo de partida. La <strong>empresa</strong> añade sus reglas y el <strong>equipo</strong> incorpora las mejoras que ha aprobado. En el <strong>proyecto</strong> eliges qué usar y lo adaptas a tu caso. Si funciona, puedes proponer la mejora al equipo.</p>
+<ul class="indice">
+<li><a href="#niveles" data-t="arquitectura.5">Quién decide</a></li>
+<li><a href="#ejemplo" data-t="arquitectura.6">Ejemplo de gastos</a></li>
+<li><a href="#decisiones" data-t="arquitectura.7">Consultar los 13 ADR</a></li>
+</ul>
+</div>
+<figure class="captura captura--video"><img src="recursos/video-capas-es.webp" data-src-en="recursos/video-capas-en.webp" width="1600" height="900" loading="lazy" decoding="async" alt="Las capas del catálogo. Desde abajo, libro, empresa, equipo y proyecto." aria-label="Las capas del catálogo. Desde abajo, libro, empresa, equipo y proyecto." title="Las capas del catálogo. Desde abajo, libro, empresa, equipo y proyecto." data-t-label="arquitectura.8"><figcaption data-t="arquitectura.9">Cada equipo puede añadir sus propias piezas sin modificar el catálogo del libro.</figcaption></figure>
+</div>
+<dl class="tipos-activo">
+<div class="tipo-p"><dt><span data-t="arquitectura.10">Petición · prompt</span></dt><dd><span data-t="arquitectura.11">Lo que le pides al agente. Puedes leerlo, adaptarlo y copiarlo.</span></dd></div>
+<div class="tipo-s"><dt>Skill</dt><dd><span data-t="arquitectura.12">Un procedimiento que el agente puede seguir para realizar una tarea.</span></dd></div>
+<div class="tipo-h"><dt>Hook</dt><dd><span data-t="arquitectura.13">Una acción automática que se ejecuta en un momento concreto si la has configurado.</span></dd></div>
+<div class="tipo-adr"><dt><span data-t="arquitectura.14">Decisión · ADR</span></dt><dd><span data-t="arquitectura.15">La ficha que explica qué se ha decidido, por qué y cómo comprobarlo.</span></dd></div>
+</dl>
+</div>
+</section>
+<section class="seccion" id="niveles" aria-labelledby="niveles-t">
+<div class="envoltorio">
+<h2 id="niveles-t" data-t="arquitectura.16">Quién puede aprobar una decisión</h2>
+<p data-t="arquitectura.17">Las capas indican de dónde viene una pieza. Para saber quién puede cambiar una regla, mira el alcance de la decisión de arquitectura (ADR). Un agente puede proponerla. Solo puede aprobarla una persona con autoridad en ese nivel.</p>
+<ol class="decision-niveles">
+<li>
+<h3 data-t="arquitectura.18">Organización</h3>
+<p data-t="arquitectura.19">Fija las reglas para los proyectos a los que afectan. Las ratifica quien tiene autoridad en la empresa.</p>
+<p data-t="arquitectura.20"><strong>En la empresa de Ana</strong> todos entran con su cuenta corporativa. El servicio de identidad indica qué permisos tienen.</p>
+</li>
+<li>
+<h3 data-t="arquitectura.21">Perfil <small>Opcional</small></h3>
+<p data-t="arquitectura.22">Concreta la regla para un tipo de proyecto. Lo ratifica la persona autorizada para ese perfil.</p>
+<p data-t="arquitectura.23"><strong>En una aplicación web</strong>, si Ana abre un ticket sin identificarse, la aplicación la lleva a la pantalla de acceso de la empresa.</p>
+</li>
+<li>
+<h3 data-t="arquitectura.24">Proyecto</h3>
+<p data-t="arquitectura.25">Aplica las reglas heredadas y decide lo propio. Ratifica quien tiene autoridad en el proyecto.</p>
+<p data-t="arquitectura.26"><strong>En la aplicación de gastos</strong>, después de identificarse, Ana vuelve al ticket solo si tiene permiso para verlo.</p>
+</li>
+</ol>
+<p data-t="arquitectura.27">Si no hay perfil, el proyecto hereda directamente las decisiones de la organización. En este ejemplo, el perfil web es ilustrativo.</p>
+<h3 data-t="arquitectura.28">¿Hay que cumplirla siempre?</h3>
+<dl class="obligacion">
+<div><dt><span data-t="arquitectura.29">Obligatoria</span></dt><dd><span data-t="arquitectura.30">El proyecto tiene que cumplirla cuando le afecta. Solo puede apartarse si la decisión admite excepciones y quien tiene autoridad para concederlas aprueba una.</span></dd></div>
+<div><dt><span data-t="arquitectura.31">Recomendada</span></dt><dd><span data-t="arquitectura.32">El proyecto puede elegir otra solución sin pedir una excepción.</span></dd></div>
+</dl>
+<p data-t="arquitectura.33">La ficha también indica si la decisión está propuesta o ratificada. Una propuesta puede describir una futura obligación. Para que entre en vigor tiene que aprobarla la persona autorizada.</p>
+</div>
+</section>
+
+<section class="seccion seccion--banda" id="ejemplo" aria-labelledby="ejemplo-t">
+<div class="envoltorio">
+<h2 id="ejemplo-t" data-t="arquitectura.34">¿Puede Ana aprobar los gastos de Luis?</h2>
+<p data-t="arquitectura.35">Luis depende directamente de Ana. La aplicación necesita saberlo para dejarle aprobar sus tickets. El servicio de identidad aún no facilita ese dato. El equipo quiere guardar una lista propia de responsables.</p>
+<p data-t="arquitectura.36">La obligación 3.4 de <a href="equipo/#/p/EQ-ADR-003">EQ-ADR-003</a> exige que los permisos salgan de los roles que envía el servicio de identidad en el token de acceso. La lista local exige una excepción. Estas fichas con prefijo EQ pertenecen al equipo de ejemplo. Más abajo encontrarás las <a href="#decisiones">decisiones de hardMent</a>.</p>
+<div class="tabla-marco"><table class="ejemplo-tabla">
+<thead><tr><th scope="col"><span data-t="arquitectura.37">Relación</span></th><th scope="col"><span data-t="arquitectura.38">Qué significa en este ejemplo</span></th></tr></thead>
+<tbody>
+<tr><th scope="row"><span data-t="arquitectura.39"><span class="marca marca--concreta"></span>Concreta</span></th><td><span data-t="arquitectura.40">El proyecto decide cómo recuperar el ticket que Ana estaba mirando después de identificarse.</span></td></tr>
+<tr><th scope="row"><span data-t="arquitectura.41"><span class="marca marca--presupone"></span>Presupone</span></th><td><span data-t="arquitectura.42">Para saber qué gastos puede ver Ana, la aplicación cuenta con que la empresa le comunique sus permisos.</span></td></tr>
+<tr><th scope="row"><span data-t="arquitectura.43"><span class="marca marca--aparta"></span>Se aparta</span></th><td><span data-t="arquitectura.44">El servicio de identidad todavía no sabe que Luis depende de Ana, y poder ver un gasto no basta para aprobarlo. La aplicación necesita guardar por su cuenta, de forma temporal, quién aprueba los gastos de quién, y eso choca con la obligación 3.4.</span></td></tr>
+</tbody></table></div>
+<div class="ejemplo-excepcion">
+<aside class="excepcion" aria-labelledby="excepcion-t">
+<h3 id="excepcion-t" data-t="arquitectura.45">Excepción temporal: aprobación de gastos</h3>
+<dl>
+<div><dt><span data-t="arquitectura.46">Decisión afectada</span></dt><dd><span data-t="arquitectura.47">EQ-ADR-003, obligación 3.4 (los permisos salen de los roles del token).</span></dd></div>
+<div><dt><span data-t="arquitectura.48">Motivo</span></dt><dd><span data-t="arquitectura.49">El servicio corporativo todavía no da la relación entre responsables y empleados.</span></dd></div>
+<div><dt><span data-t="arquitectura.50">Alcance</span></dt><dd><span data-t="arquitectura.51">Solo la aplicación de gastos, y solo para aprobar o rechazar los tickets de las personas asignadas directamente.</span></dd></div>
+<div><dt><span data-t="arquitectura.52">Aprobada por</span></dt><dd><span data-t="arquitectura.53">Roberto Canales Mora, con autoridad para aprobar excepciones a las decisiones de empresa.</span></dd></div>
+<div><dt><span data-t="arquitectura.54">Caduca</span></dt><dd><span data-t="arquitectura.55">El 30 de junio de 2027. Ampliarla sería otra excepción.</span></dd></div>
+</dl>
+<p data-t="arquitectura.56">Ana puede aprobar los gastos de Luis. Roberto es responsable de Ana, pero eso no le deja aprobar los de Luis. Cuando caduque la excepción, la aplicación dejará de conceder permisos por esa lista propia.</p>
+<p><a href="equipo/#/p/EQ-ADR-009"><span data-t="arquitectura.57">Ver la excepción completa (EQ-ADR-009)</span></a></p>
+</aside>
+<figure class="captura captura--video"><img src="recursos/video-excepcion-candado-es.webp" data-src-en="recursos/video-excepcion-candado-en.webp" width="1600" height="900" loading="lazy" decoding="async" alt="La regla de empresa junto a la ficha de excepción EQ-ADR-009 con el motivo, la caducidad y la aprobación." aria-label="La regla de empresa junto a la ficha de excepción EQ-ADR-009 con el motivo, la caducidad y la aprobación." title="La regla de empresa junto a la ficha de excepción EQ-ADR-009 con el motivo, la caducidad y la aprobación." data-t-label="arquitectura.58"><figcaption data-t="arquitectura.59">La excepción permite un cambio limitado y mantiene la regla para todos los demás casos.</figcaption></figure>
+</div>
+<p data-t="arquitectura.60">En el modelo 3.0 una excepción tiene su propia ficha. Dice qué decisión afecta, por qué hace falta apartarse, quién la aprobó y cuándo vence. Una excepción sin aprobar, o ya vencida, no permite nada.</p>
+</div>
+</section>
+
+<section class="seccion" id="mapa" aria-labelledby="mapa-t">
+<div class="envoltorio">
+<h2 id="mapa-t" data-t="arquitectura.61">Cómo se relacionan las 13 decisiones de hardMent</h2>
+<p data-t="arquitectura.62">Las trece decisiones de esta página son de la organización: se proponen para todos sus proyectos. Algunas fijan una regla general y otras la concretan o necesitan que se cumpla otra antes. Pulsa una para abrir su ficha.</p>
+<p class="leyenda"><span data-t="arquitectura.63"><span class="marca marca--concreta"></span>Concreta</span> <span data-t="arquitectura.64"><span class="marca marca--presupone"></span>Presupone</span> <span data-t="arquitectura.65"><span class="marca marca--recomendada"></span>Recomendada</span></p>
+<div class="mapa-marco"><svg class="dibujo dibujo--mapa" viewBox="0 0 1026 445" role="group" aria-label="Mapa de las 13 decisiones: las flechas continuas van de una decisión a la que concreta y las discontinuas a la que presupone." title="Mapa de las 13 decisiones: las flechas continuas van de una decisión a la que concreta y las discontinuas a la que presupone." data-t-label="arquitectura.69"><defs><marker id="punta-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0 L10 5 L0 10 z"/></marker></defs><line class="rel rel--depends-on" x1="155.1" y1="92.0" x2="252.9" y2="144.4" marker-end="url(#punta-m)"/><line class="rel rel--depends-on" x1="194.0" y1="173.4" x2="214.0" y2="173.4" marker-end="url(#punta-m)"/><line class="rel rel--depends-on" x1="155.1" y1="254.8" x2="252.9" y2="202.4" marker-end="url(#punta-m)"/><line class="rel rel--refines" x1="812.0" y1="173.4" x2="832.0" y2="173.4" marker-end="url(#punta-m)"/><line class="rel rel--depends-on" x1="773.1" y1="254.8" x2="870.9" y2="202.4" marker-end="url(#punta-m)"/><line class="rel rel--refines" x1="773.1" y1="92.0" x2="870.9" y2="144.4" marker-end="url(#punta-m)"/><line class="rel rel--refines" x1="606.0" y1="158.3" x2="626.0" y2="160.9" marker-end="url(#punta-m)"/><line class="rel rel--depends-on" x1="420.0" y1="158.3" x2="400.0" y2="160.9" marker-end="url(#punta-m)"/><line class="rel rel--depends-on" x1="420.0" y1="127.1" x2="194.0" y2="81.7" marker-end="url(#punta-m)"/><text class="t-peq" x="8" y="365" data-t="arquitectura.66">Sin relaciones declaradas con otras decisiones</text><a href="#adr-001" class="nodo" data-adr-nodo="ADR-001"><rect x="8" y="379" width="186" height="58" rx="8"/>
+<text x="20" y="400">ADR-001</text><text class="t-peq" x="20" y="417" data-t="arquitectura.mapa.001.0">Estructura común</text></a><a href="#adr-002" class="nodo" data-adr-nodo="ADR-002"><rect x="214" y="144.39999999999998" width="186" height="58" rx="8"/>
+<text x="226" y="165.39999999999998">ADR-002</text><text class="t-peq" x="226" y="182.39999999999998" data-t="arquitectura.mapa.002.0">Comprobación del modelo</text></a><a href="#adr-003" class="nodo" data-adr-nodo="ADR-003"><rect x="8" y="34" width="186" height="58" rx="8"/>
+<text x="20" y="55">ADR-003</text><text class="t-peq" x="20" y="72" data-t="arquitectura.mapa.003.0">Lectura de los proyectos</text></a><a href="#adr-004" class="nodo" data-adr-nodo="ADR-004"><rect x="8" y="144.39999999999998" width="186" height="58" rx="8"/>
+<text x="20" y="165.39999999999998">ADR-004</text><text class="t-peq" x="20" y="182.39999999999998" data-t="arquitectura.mapa.004.0">Resultados exigidos</text><text class="t-peq" x="20" y="196.39999999999998" data-t="arquitectura.mapa.004.1">a cada pieza</text></a><a href="#adr-005" class="nodo" data-adr-nodo="ADR-005"><rect x="8" y="254.79999999999998" width="186" height="58" rx="8"/>
+<text x="20" y="275.79999999999995">ADR-005</text><text class="t-peq" x="20" y="292.79999999999995" data-t="arquitectura.mapa.005.0">Margen de comparación</text></a><a href="#adr-006" class="nodo" data-adr-nodo="ADR-006"><rect x="832" y="144.39999999999998" width="186" height="58" rx="8"/>
+<text x="844" y="165.39999999999998">ADR-006</text><text class="t-peq" x="844" y="182.39999999999998" data-t="arquitectura.mapa.006.0">Glosarios de proyecto</text></a><a href="#adr-007" class="nodo" data-adr-nodo="ADR-007"><rect x="626" y="144.39999999999998" width="186" height="58" rx="8"/>
+<text x="638" y="165.39999999999998">ADR-007</text><text class="t-peq" x="638" y="182.39999999999998" data-t="arquitectura.mapa.007.0">Identidad de</text><text class="t-peq" x="638" y="196.39999999999998" data-t="arquitectura.mapa.007.1">los términos</text></a><a href="#adr-008" class="nodo nodo--recomendada" data-adr-nodo="ADR-008"><rect x="626" y="254.79999999999998" width="186" height="58" rx="8"/>
+<text x="638" y="275.79999999999995">ADR-008</text><text class="t-peq" x="638" y="292.79999999999995" data-t="arquitectura.mapa.008.0">Vocabulario compartido</text></a><a href="#adr-009" class="nodo" data-adr-nodo="ADR-009"><rect x="626" y="34" width="186" height="58" rx="8"/>
+<text x="638" y="55">ADR-009</text><text class="t-peq" x="638" y="72" data-t="arquitectura.mapa.009.0">Equivalencia</text><text class="t-peq" x="638" y="86" data-t="arquitectura.mapa.009.1">entre conceptos</text></a><a href="#adr-010" class="nodo" data-adr-nodo="ADR-010"><rect x="214" y="379" width="186" height="58" rx="8"/>
+<text x="226" y="400">ADR-010</text><text class="t-peq" x="226" y="417" data-t="arquitectura.mapa.010.0">Identidad de</text><text class="t-peq" x="226" y="431" data-t="arquitectura.mapa.010.1">los requisitos</text></a><a href="#adr-011" class="nodo" data-adr-nodo="ADR-011"><rect x="420" y="379" width="186" height="58" rx="8"/>
+<text x="432" y="400">ADR-011</text><text class="t-peq" x="432" y="417" data-t="arquitectura.mapa.011.0">Identidad de</text><text class="t-peq" x="432" y="431" data-t="arquitectura.mapa.011.1">las peticiones</text></a><a href="#adr-012" class="nodo" data-adr-nodo="ADR-012"><rect x="420" y="116.8" width="186" height="58" rx="8"/>
+<text x="432" y="137.8">ADR-012</text><text class="t-peq" x="432" y="154.8" data-t="arquitectura.mapa.012.0">Nombres universales</text></a><a href="#adr-013" class="nodo" data-adr-nodo="ADR-013"><rect x="626" y="379" width="186" height="58" rx="8"/>
+<text x="638" y="400">ADR-013</text><text class="t-peq" x="638" y="417" data-t="arquitectura.mapa.013.0">Ediciones publicadas</text></a><text class="rotulo-grupo" x="8" y="18" data-t="arquitectura.67">Modelo del proyecto</text><text class="rotulo-grupo" x="626" y="18" data-t="arquitectura.68">Glosario</text></svg></div>
+<ul class="mapa-lista">
+<li><a href="#adr-003">ADR-003</a> <span data-t="arquitectura.mapa.verbo.depends-on">presupone</span> <a href="#adr-002">ADR-002</a></li>
+<li><a href="#adr-004">ADR-004</a> <span data-t="arquitectura.mapa.verbo.depends-on">presupone</span> <a href="#adr-002">ADR-002</a></li>
+<li><a href="#adr-005">ADR-005</a> <span data-t="arquitectura.mapa.verbo.depends-on">presupone</span> <a href="#adr-002">ADR-002</a></li>
+<li><a href="#adr-007">ADR-007</a> <span data-t="arquitectura.mapa.verbo.refines">concreta</span> <a href="#adr-006">ADR-006</a></li>
+<li><a href="#adr-008">ADR-008</a> <span data-t="arquitectura.mapa.verbo.depends-on">presupone</span> <a href="#adr-006">ADR-006</a></li>
+<li><a href="#adr-009">ADR-009</a> <span data-t="arquitectura.mapa.verbo.refines">concreta</span> <a href="#adr-006">ADR-006</a></li>
+<li><a href="#adr-012">ADR-012</a> <span data-t="arquitectura.mapa.verbo.refines">concreta</span> <a href="#adr-007">ADR-007</a></li>
+<li><a href="#adr-012">ADR-012</a> <span data-t="arquitectura.mapa.verbo.depends-on">presupone</span> <a href="#adr-002">ADR-002</a></li>
+<li><a href="#adr-012">ADR-012</a> <span data-t="arquitectura.mapa.verbo.depends-on">presupone</span> <a href="#adr-003">ADR-003</a></li>
+<li><a href="#adr-001">ADR-001</a> <span data-t="arquitectura.mapa.suelto.001">Estructura común: sin relaciones declaradas</span></li>
+<li><a href="#adr-010">ADR-010</a> <span data-t="arquitectura.mapa.suelto.010">Identidad de los requisitos: sin relaciones declaradas</span></li>
+<li><a href="#adr-011">ADR-011</a> <span data-t="arquitectura.mapa.suelto.011">Identidad de las peticiones: sin relaciones declaradas</span></li>
+<li><a href="#adr-013">ADR-013</a> <span data-t="arquitectura.mapa.suelto.013">Ediciones publicadas: sin relaciones declaradas</span></li>
+</ul>
+</div>
+</section>
+
+<section class="seccion" id="decisiones" aria-labelledby="decisiones-t">
+<div class="envoltorio">
+<h2 id="decisiones-t" data-t="arquitectura.70">Las 13 decisiones</h2>
+<p data-t="arquitectura.sinExcepciones">Ninguna de estas decisiones admite excepciones por ahora: no nombran a nadie con autoridad para concederlas. La norma de empresa del ejemplo sí las admite, y por eso el equipo pudo pedir la suya.</p>
+<p data-t="arquitectura.estadoGeneral">Las trece están escritas con los nombres del modelo 3.0 y pendientes de que su responsable las ratifique; cada ficha dice su estado. Cada ficha se abre en el mismo orden: contexto, opciones consideradas, decisión, consecuencias y cómo se comprueba.</p>
+<p data-t="arquitectura.71">Son decisiones de hardMent, no piezas que se instalen. Para ver decisiones de un equipo, con normas de empresa y una excepción, abre los <a href="equipo/#/piezas">ADR del equipo de ejemplo</a>.</p>
+<div class="adr-grupo" id="grupo-proyecto">
+<h3 data-t="arquitectura.grupo.proyecto">Cómo se organiza y se comprueba un proyecto</h3>
+<article class="adr-ficha" id="adr-001" data-adr="ADR-001">
+<div class="adr-ficha__cabeza"><span class="adr-ficha__etiquetas"><span class="etiqueta etiqueta--ok" data-t="arquitectura.dato.etq.mandatory" data-obligacion="mandatory">obligatoria</span> <span class="etiqueta etiqueta--info" data-t="arquitectura.dato.etq.propuesta">propuesta</span></span>
+<h4 data-t="arquitectura.adr001.titulo">ADR-001 · Todos los proyectos comparten una estructura común</h4></div>
+<p class="adr-ficha__resumen" data-t="arquitectura.adr001.resumen">Todos los proyectos siguen el mismo modelo de carpetas y ficheros, y las ampliaciones se proponen como cambios de ese modelo común.</p>
+
+<details class="adr-detalle">
+<summary data-t="arquitectura.verFicha">Contexto, opciones y cómo se comprueba</summary>
+<div class="adr-apartado" data-seccion="contexto">
+<h5 data-t="arquitectura.sec.contexto">Contexto</h5>
+<div data-t="arquitectura.adr001.contexto"><p>Cada herramienta esperaba carpetas y ficheros distintos y ampliaba la estructura del proyecto por su cuenta. Por eso una herramienta que funcionaba con un proyecto no servía con otro.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="opciones">
+<h5 data-t="arquitectura.sec.opciones">Opciones consideradas</h5>
+<div data-t="arquitectura.adr001.opciones"><ol><li>Partir del andamiaje de una aplicación concreta. Se descarta, porque ata la estructura de todos los proyectos a esa aplicación.</li><li>Crear esquemas independientes, uno por herramienta. Se descarta, porque cada herramienta seguiría con su estructura y los proyectos no se podrían intercambiar entre ellas.</li><li>Tomar como estructura el modelo común ya publicado. Es la opción propuesta.</li></ol></div>
+</div>
+<div class="adr-apartado" data-seccion="decision">
+<h5 data-t="arquitectura.sec.decision">Decisión</h5>
+<div data-t="arquitectura.adr001.decision"><p>Manda el modelo común ya publicado. Cuando una herramienta necesita algo que el modelo no prevé, lo propone como un cambio del propio modelo y no como una estructura aparte.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="consecuencias">
+<h5 data-t="arquitectura.sec.consecuencias">Consecuencias</h5>
+<div data-t="arquitectura.adr001.consecuencias"><ul><li>Las herramientas pueden trabajar sobre los mismos proyectos.</li><li>Las ampliaciones pasan por el modelo y por su número de versión, no por ficheros que solo entiende una herramienta.</li><li>Las herramientas que ya ampliaban la estructura por su lado tienen que adaptarse al modelo.</li></ul></div>
+</div>
+<div class="adr-apartado" data-seccion="comprobacion">
+<h5 data-t="arquitectura.sec.comprobacion">Cómo se comprueba</h5>
+<div data-t="arquitectura.adr001.comprobacion"><p>El comprobador del modelo (<code>check-names</code>) detecta un proyecto que no sigue la estructura común: revisa rutas, cabeceras, apartados y nombres.</p></div>
+</div>
+<p class="adr-estado" data-t="arquitectura.adr001.estado">Propuesta, pendiente de ratificar.</p>
+</details>
+</article>
+<article class="adr-ficha" id="adr-002" data-adr="ADR-002">
+<div class="adr-ficha__cabeza"><span class="adr-ficha__etiquetas"><span class="etiqueta etiqueta--ok" data-t="arquitectura.dato.etq.mandatory" data-obligacion="mandatory">obligatoria</span> <span class="etiqueta etiqueta--info" data-t="arquitectura.dato.etq.propuesta">propuesta</span></span>
+<h4 data-t="arquitectura.adr002.titulo">ADR-002 · El modelo es formal y cada proyecto comprueba que lo cumple</h4></div>
+<p class="adr-ficha__resumen" data-t="arquitectura.adr002.resumen">El modelo es formal y el catálogo reparte un comprobador de referencia; cada proyecto puede usarlo o escribir el suyo.</p>
+<ul class="adr-rel"><li><span data-t="arquitectura.rel.presupuestas">La presuponen</span> <a href="#adr-003">ADR-003</a>, <a href="#adr-004">ADR-004</a>, <a href="#adr-005">ADR-005</a>, <a href="#adr-012">ADR-012</a></li></ul>
+<details class="adr-detalle">
+<summary data-t="arquitectura.verFicha">Contexto, opciones y cómo se comprueba</summary>
+<div class="adr-apartado" data-seccion="contexto">
+<h5 data-t="arquitectura.sec.contexto">Contexto</h5>
+<div data-t="arquitectura.adr002.contexto"><p>La misma petición inicial, dada a un agente en momentos distintos, producía proyectos con estructuras diferentes. Las instrucciones escritas en prosa se interpretaban de una manera cada vez, y no había forma de comprobar el resultado.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="opciones">
+<h5 data-t="arquitectura.sec.opciones">Opciones consideradas</h5>
+<div data-t="arquitectura.adr002.opciones"><ol><li>Confiar en instrucciones en prosa. Se descarta, porque dos lectores las entienden de dos maneras y el resultado no se puede comprobar.</li><li>Imponer un único comprobador obligatorio. Se descarta, porque ataría todos los proyectos a un mismo programa y a un mismo lenguaje.</li><li>Distribuir un modelo formal con plantillas, el comportamiento esperado del comprobador, casos de conformidad y un comprobador de referencia que no es obligatorio. Es la opción propuesta.</li></ol></div>
+</div>
+<div class="adr-apartado" data-seccion="decision">
+<h5 data-t="arquitectura.sec.decision">Decisión</h5>
+<div data-t="arquitectura.adr002.decision"><p>El catálogo distribuye el modelo formal, con sus reglas, sus plantillas, unos proyectos de ejemplo y un comprobador de referencia. Un proyecto puede usar ese comprobador o escribir el suyo en el lenguaje que tenga a mano.</p>
+<p>Está previsto distribuir también la descripción del comportamiento del comprobador y los casos de conformidad del modelo 3.0, que todavía no se han publicado. Cuando lo estén, un comprobador propio demostrará que cumple pasando esos casos.</p>
+<p>El modelo se contrasta paso a paso con una revisión independiente. Mientras esa revisión no lo dé por conforme, se publica marcado «en obras» (ADR-012).</p></div>
+</div>
+<div class="adr-apartado" data-seccion="consecuencias">
+<h5 data-t="arquitectura.sec.consecuencias">Consecuencias</h5>
+<div data-t="arquitectura.adr002.consecuencias"><ul><li>Todos los proyectos responden al mismo contrato, usen el comprobador de referencia o uno propio.</li><li>Cambiar el modelo obliga a publicar una versión nueva y a mantener al día el comprobador de referencia y los casos de conformidad.</li><li>Quien escribe su propio comprobador responde de mantenerlo.</li></ul></div>
+</div>
+<div class="adr-apartado" data-seccion="comprobacion">
+<h5 data-t="arquitectura.sec.comprobacion">Cómo se comprueba</h5>
+<div data-t="arquitectura.adr002.comprobacion"><p>Hoy, con el comprobador de referencia (<code>check-names</code>) y sus pruebas automáticas. Comprobar un comprobador propio contra los casos de conformidad del 3.0 queda pendiente de que se publiquen.</p></div>
+</div>
+<p class="adr-estado" data-t="arquitectura.adr002.estado">Propuesta, pendiente de ratificar.</p>
+</details>
+</article>
+<article class="adr-ficha" id="adr-003" data-adr="ADR-003">
+<div class="adr-ficha__cabeza"><span class="adr-ficha__etiquetas"><span class="etiqueta etiqueta--ok" data-t="arquitectura.dato.etq.mandatory" data-obligacion="mandatory">obligatoria</span> <span class="etiqueta etiqueta--info" data-t="arquitectura.dato.etq.propuesta">propuesta</span></span>
+<h4 data-t="arquitectura.adr003.titulo">ADR-003 · Una sola fuente para interpretar un proyecto: el lector de referencia</h4></div>
+<p class="adr-ficha__resumen" data-t="arquitectura.adr003.resumen">Se propone que todas las herramientas usen un lector común para interpretar de la misma manera los ficheros de cada proyecto.</p>
+<ul class="adr-rel"><li><span data-t="arquitectura.rel.depends-on">Presupone</span> <a href="#adr-002">ADR-002</a></li><li><span data-t="arquitectura.rel.presupuesta">La presupone</span> <a href="#adr-012">ADR-012</a></li></ul>
+<details class="adr-detalle">
+<summary data-t="arquitectura.verFicha">Contexto, opciones y cómo se comprueba</summary>
+<div class="adr-apartado" data-seccion="contexto">
+<h5 data-t="arquitectura.sec.contexto">Contexto</h5>
+<div data-t="arquitectura.adr003.contexto"><p>El visor y otras herramientas extraían cada una a su manera la información de un proyecto, con un extractor y un esquema propios. Podían interpretar de forma distinta los mismos ficheros, y además había dos fuentes que describían la estructura de un proyecto: el modelo formal y un esquema aparte para los nombres.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="opciones">
+<h5 data-t="arquitectura.sec.opciones">Opciones consideradas</h5>
+<div data-t="arquitectura.adr003.opciones"><ol><li>Mantener un extractor y un esquema propios para cada herramienta. Se descarta, porque los resultados dejarían de coincidir.</li><li>Que el modelo de datos sea la única fuente de la estructura y que todas las herramientas lean con el mismo lector. Es la opción propuesta.</li></ol></div>
+</div>
+<div class="adr-apartado" data-seccion="decision">
+<h5 data-t="arquitectura.sec.decision">Decisión</h5>
+<div data-t="arquitectura.adr003.decision"><p>El modelo de datos es la única fuente de la estructura de un proyecto y absorbe lo que describía ese esquema aparte. El visor lee los proyectos con el lector de referencia, que tiene descrito su formato de grafo, y no con un extractor propio. La página «El modelo del proyecto» se genera desde <code>model.json</code>. Los vídeos y las herramientas que generan proyectos usan sus nombres y rutas. Las demás herramientas proponen cambios al modelo y no mantienen esquemas paralelos.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="consecuencias">
+<h5 data-t="arquitectura.sec.consecuencias">Consecuencias</h5>
+<div data-t="arquitectura.adr003.consecuencias"><ul><li>Un cambio del modelo exige comprobar todos los consumidores del lector.</li><li>La página del modelo se genera desde <code>model.json</code>, lo que reduce el riesgo de que la documentación se quede desfasada.</li><li>Todavía hay herramientas que interpretan una parte del modelo por su cuenta, como la página del modelo con las relaciones entre fichas; pasarlas al lector común está pendiente.</li><li>La decisión describe cómo trabajan las herramientas de hardMent. Una organización que adopte el modelo de datos puede usar otro visor distinto sin contradecirla.</li></ul></div>
+</div>
+<div class="adr-apartado" data-seccion="comprobacion">
+<h5 data-t="arquitectura.sec.comprobacion">Cómo se comprueba</h5>
+<div data-t="arquitectura.adr003.comprobacion"><p>Las pruebas del lector, unitarias y de integración, y la prueba de la página «El modelo del proyecto», que compara lo generado con <code>model.json</code>.</p></div>
+</div>
+<p class="adr-estado" data-t="arquitectura.adr003.estado">Propuesta, pendiente de ratificar.</p>
+</details>
+</article>
+<article class="adr-ficha" id="adr-004" data-adr="ADR-004">
+<div class="adr-ficha__cabeza"><span class="adr-ficha__etiquetas"><span class="etiqueta etiqueta--ok" data-t="arquitectura.dato.etq.mandatory" data-obligacion="mandatory">obligatoria</span> <span class="etiqueta etiqueta--info" data-t="arquitectura.dato.etq.propuesta">propuesta</span></span>
+<h4 data-t="arquitectura.adr004.titulo">ADR-004 · Un contrato de pieza se activa por su fuente o por su pieza</h4></div>
+<p class="adr-ficha__resumen" data-t="arquitectura.adr004.resumen">En las salidas en fichero o mixtas, el contrato de cada pieza dice si su resultado se exige en cuanto aparece el documento de entrada (por defecto, <code>source</code>) o solo cuando alguien elige esa pieza.</p>
+<ul class="adr-rel"><li><span data-t="arquitectura.rel.depends-on">Presupone</span> <a href="#adr-002">ADR-002</a></li></ul>
+<details class="adr-detalle">
+<summary data-t="arquitectura.verFicha">Contexto, opciones y cómo se comprueba</summary>
+<div class="adr-apartado" data-seccion="contexto">
+<h5 data-t="arquitectura.sec.contexto">Contexto</h5>
+<div data-t="arquitectura.adr004.contexto"><p>Un contrato de pieza dice qué salida tiene que dar una pieza del catálogo. Varias piezas pueden usar el mismo documento de entrada, así que hay que precisar cuándo se activa cada contrato para no exigir a una pieza el contrato de otra.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="opciones">
+<h5 data-t="arquitectura.sec.opciones">Opciones consideradas</h5>
+<div data-t="arquitectura.adr004.opciones"><ol><li>Deducir siempre el contrato a partir del fichero o de la respuesta. Se descarta, porque con varias piezas sobre el mismo documento la deducción puede elegir el contrato equivocado.</li><li>Identificar la pieza y distinguir los contratos activados por fuente de los activados por pieza. Es la opción propuesta.</li></ol></div>
+</div>
+<div class="adr-apartado" data-seccion="decision">
+<h5 data-t="arquitectura.sec.decision">Decisión</h5>
+<div data-t="arquitectura.adr004.decision"><p>La activación solo afecta a las salidas que se escriben en un fichero o en ambos sitios (fichero y conversación), no a las que van solo en la conversación. <code>output.activation</code> es opcional y admite dos valores:</p>
+<ul><li><code>source</code>, el valor por defecto: la salida se exige cuando existe el documento de entrada que declara el contrato.</li><li><code>piece</code>: la salida se exige solo cuando se pide comprobar esa pieza con <code>--piece ID</code>, que vale aunque no se entregue una respuesta.</li></ul>
+<p>Una respuesta entregada sin <code>--piece</code> no elige contrato. El hallazgo que avisa de que falta una salida identifica la pieza, con un mensaje como «falta la salida que exige el contrato de P-001».</p></div>
+</div>
+<div class="adr-apartado" data-seccion="consecuencias">
+<h5 data-t="arquitectura.sec.consecuencias">Consecuencias</h5>
+<div data-t="arquitectura.adr004.consecuencias"><ul><li>Se puede exigir la salida correcta de una pieza sin activar contratos ajenos.</li><li>La regla solo rige desde la versión del modelo que la introdujo; un proyecto anterior no la aplica.</li><li>El mensaje de error nombra la pieza concreta, así que se sabe qué contrato falla.</li></ul></div>
+</div>
+<div class="adr-apartado" data-seccion="comprobacion">
+<h5 data-t="arquitectura.sec.comprobacion">Cómo se comprueba</h5>
+<div data-t="arquitectura.adr004.comprobacion"><p>El comprobador del modelo (<code>check-names</code>) aplica la activación al comprobar un proyecto, y sus pruebas automáticas cubren la activación por fuente y por pieza.</p></div>
+</div>
+<p class="adr-estado" data-t="arquitectura.adr004.estado">Propuesta, pendiente de ratificar.</p>
+</details>
+</article>
+</div>
+<div class="adr-grupo" id="grupo-terminos">
+<h3 data-t="arquitectura.grupo.terminos">Qué significan los términos y cómo se comparan</h3>
+<article class="adr-ficha" id="adr-006" data-adr="ADR-006">
+<div class="adr-ficha__cabeza"><span class="adr-ficha__etiquetas"><span class="etiqueta etiqueta--ok" data-t="arquitectura.dato.etq.mandatory" data-obligacion="mandatory">obligatoria</span> <span class="etiqueta etiqueta--info" data-t="arquitectura.dato.etq.propuesta">propuesta</span></span>
+<h4 data-t="arquitectura.adr006.titulo">ADR-006 · Cada proyecto tiene su glosario; los conceptos compartidos son de la organización</h4></div>
+<p class="adr-ficha__resumen" data-t="arquitectura.adr006.resumen">Cada proyecto define sus términos en un glosario propio, y la organización mantiene los conceptos que comparten varios proyectos.</p>
+<ul class="adr-rel"><li><span data-t="arquitectura.rel.refinadas">La concretan</span> <a href="#adr-007">ADR-007</a>, <a href="#adr-009">ADR-009</a></li><li><span data-t="arquitectura.rel.presupuesta">La presupone</span> <a href="#adr-008">ADR-008</a></li></ul>
+<details class="adr-detalle">
+<summary data-t="arquitectura.verFicha">Contexto, opciones y cómo se comprueba</summary>
+<div class="adr-apartado" data-seccion="contexto">
+<h5 data-t="arquitectura.sec.contexto">Contexto</h5>
+<div data-t="arquitectura.adr006.contexto"><p>Dos proyectos pueden usar la misma palabra con significados diferentes. Un vocabulario único para todos obligaría a uno de ellos a renunciar al sentido que le sirve.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="opciones">
+<h5 data-t="arquitectura.sec.opciones">Opciones consideradas</h5>
+<div data-t="arquitectura.adr006.opciones"><ol><li>Imponer un único vocabulario corporativo a todos los proyectos. Se descarta, porque cada proyecto perdería su contexto.</li><li>Un glosario enriquecido en cada proyecto y un catálogo de conceptos reservado a la organización. Es la opción propuesta.</li></ol></div>
+</div>
+<div class="adr-apartado" data-seccion="decision">
+<h5 data-t="arquitectura.sec.decision">Decisión</h5>
+<div data-t="arquitectura.adr006.decision"><p>Cada proyecto mantiene un glosario con una ficha por término, y el catálogo de conceptos compartidos se reserva para la organización. La ficha sigue una plantilla literal del catálogo, es decir, se copia tal cual y se rellena sin cambiar sus campos.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="consecuencias">
+<h5 data-t="arquitectura.sec.consecuencias">Consecuencias</h5>
+<div data-t="arquitectura.adr006.consecuencias"><ul><li>Cada proyecto conserva su contexto y puede declarar correspondencias con otros vocabularios.</li><li>Los conceptos que la organización comparte tienen un lugar propio, separado de los glosarios de proyecto.</li><li>Las equivalencias entre vocabularios necesitan a alguien que las acepte (ADR-009).</li></ul></div>
+</div>
+<div class="adr-apartado" data-seccion="comprobacion">
+<h5 data-t="arquitectura.sec.comprobacion">Cómo se comprueba</h5>
+<div data-t="arquitectura.adr006.comprobacion"><p>El comprobador del modelo (<code>check-names</code>) revisa que no se repitan los identificadores ni los nombres de los términos, que los identificadores tengan la forma correcta y que las referencias a términos existan. Que un término no coincida con un sinónimo de otro todavía no se comprueba.</p></div>
+</div>
+<p class="adr-estado" data-t="arquitectura.adr006.estado">Propuesta, pendiente de ratificar.</p>
+</details>
+</article>
+<article class="adr-ficha" id="adr-007" data-adr="ADR-007">
+<div class="adr-ficha__cabeza"><span class="adr-ficha__etiquetas"><span class="etiqueta etiqueta--ok" data-t="arquitectura.dato.etq.mandatory" data-obligacion="mandatory">obligatoria</span> <span class="etiqueta etiqueta--info" data-t="arquitectura.dato.etq.propuesta">propuesta</span></span>
+<h4 data-t="arquitectura.adr007.titulo">ADR-007 · Un término tiene una identidad propia, distinta de su nombre en el código</h4></div>
+<p class="adr-ficha__resumen" data-t="arquitectura.adr007.resumen">Cada término conserva su identificador aunque cambie el nombre de la variable que lo representa en el código.</p>
+<ul class="adr-rel"><li><span data-t="arquitectura.rel.refines">Concreta</span> <a href="#adr-006">ADR-006</a></li><li><span data-t="arquitectura.rel.refinada">La concreta</span> <a href="#adr-012">ADR-012</a></li></ul>
+<details class="adr-detalle">
+<summary data-t="arquitectura.verFicha">Contexto, opciones y cómo se comprueba</summary>
+<div class="adr-apartado" data-seccion="contexto">
+<h5 data-t="arquitectura.sec.contexto">Contexto</h5>
+<div data-t="arquitectura.adr007.contexto"><p>El nombre de una variable puede cambiar en una refactorización sin que cambie el concepto que representa. Si el concepto se identifica por ese nombre, los enlaces entre el glosario, los requisitos y el código se rompen cada vez.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="opciones">
+<h5 data-t="arquitectura.sec.opciones">Opciones consideradas</h5>
+<div data-t="arquitectura.adr007.opciones"><ol><li>Identificar el término exclusivamente por el nombre que tenga en el código. Se descarta, porque un cambio de nombre rompería sus enlaces.</li><li>Darle un identificador propio, fijo, y cualificarlo con el contexto cuando se cite desde fuera. Es la opción propuesta.</li></ol></div>
+</div>
+<div class="adr-apartado" data-seccion="decision">
+<h5 data-t="arquitectura.sec.decision">Decisión</h5>
+<div data-t="arquitectura.adr007.decision"><p>El término tiene un identificador fijo, en inglés, en minúsculas y con guiones (ADR-012), como <code>available-balance</code>. El identificador no lleva el contexto. Para citar el término desde otro contexto se antepone el nombre de ese contexto, como en <code>pagos:available-balance</code>: es una forma de cita, no otro identificador.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="consecuencias">
+<h5 data-t="arquitectura.sec.consecuencias">Consecuencias</h5>
+<div data-t="arquitectura.adr007.consecuencias"><ul><li>Una refactorización del código puede conservar los enlaces semánticos.</li><li>Al pasar un proyecto anterior al modelo 3.0, sus identificadores de término también cambian a esta forma, según la tabla de correspondencias del modelo. El migrador no inventa los que no están en la tabla: los señala para que decida la persona.</li><li>Al citar desde fuera de un proyecto hay que escribir su contexto.</li></ul></div>
+</div>
+<div class="adr-apartado" data-seccion="comprobacion">
+<h5 data-t="arquitectura.sec.comprobacion">Cómo se comprueba</h5>
+<div data-t="arquitectura.adr007.comprobacion"><p>El comprobador del modelo (<code>check-names</code>) revisa la forma de los identificadores de término, que no se repitan y que las referencias dentro del proyecto existan. La cita con contexto desde otro proyecto todavía no se comprueba.</p></div>
+</div>
+<p class="adr-estado" data-t="arquitectura.adr007.estado">Propuesta, pendiente de ratificar.</p>
+</details>
+</article>
+<article class="adr-ficha" id="adr-005" data-adr="ADR-005">
+<div class="adr-ficha__cabeza"><span class="adr-ficha__etiquetas"><span class="etiqueta etiqueta--ok" data-t="arquitectura.dato.etq.mandatory" data-obligacion="mandatory">obligatoria</span> <span class="etiqueta etiqueta--info" data-t="arquitectura.dato.etq.propuesta">propuesta</span></span>
+<h4 data-t="arquitectura.adr005.titulo">ADR-005 · El margen de una comparación lo declara el término, junto a su unidad</h4></div>
+<p class="adr-ficha__resumen" data-t="arquitectura.adr005.resumen">El margen admitido se indica junto a la unidad de cada término; si no se indica, los valores tienen que coincidir exactamente.</p>
+<ul class="adr-rel"><li><span data-t="arquitectura.rel.depends-on">Presupone</span> <a href="#adr-002">ADR-002</a></li></ul>
+<details class="adr-detalle">
+<summary data-t="arquitectura.verFicha">Contexto, opciones y cómo se comprueba</summary>
+<div class="adr-apartado" data-seccion="contexto">
+<h5 data-t="arquitectura.sec.contexto">Contexto</h5>
+<div data-t="arquitectura.adr005.contexto"><p>Una misma cantidad podía compararse con márgenes distintos según la pareja de términos en la que aparecía. Dos personas podían concluir cosas diferentes al comparar los mismos valores.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="opciones">
+<h5 data-t="arquitectura.sec.opciones">Opciones consideradas</h5>
+<div data-t="arquitectura.adr005.opciones"><ol><li>Declarar el margen en cada pareja de términos. Se descarta, porque la misma cantidad tendría tantos márgenes como parejas.</li><li>Declarar el margen en el término, en su celda Unidad (por ejemplo <code>g ±0,5</code>). Es la opción propuesta.</li></ol></div>
+</div>
+<div class="adr-apartado" data-seccion="decision">
+<h5 data-t="arquitectura.sec.decision">Decisión</h5>
+<div data-t="arquitectura.adr005.decision"><p>El margen lo declara el término, en su celda Unidad. Si no declara margen, la comparación es exacta. La columna Margen de la pareja va siempre vacía.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="consecuencias">
+<h5 data-t="arquitectura.sec.consecuencias">Consecuencias</h5>
+<div data-t="arquitectura.adr005.consecuencias"><ul><li>Todas las comparaciones de un término comparten el mismo criterio de precisión.</li><li>Al definir un término hay que decidir su margen, aunque sea ninguno.</li><li>Los proyectos de una versión anterior del modelo conservan su columna Margen; desde la versión que introduce esta regla debe quedar vacía.</li></ul></div>
+</div>
+<div class="adr-apartado" data-seccion="comprobacion">
+<h5 data-t="arquitectura.sec.comprobacion">Cómo se comprueba</h5>
+<div data-t="arquitectura.adr005.comprobacion"><p>Hoy el comprobador del modelo (<code>check-names</code>) solo comprueba que la columna Margen está vacía en las tablas de parejas de una revisión. Todavía no interpreta el margen escrito en la celda Unidad, no compara valores con él ni revisa la columna Margen del documento de correspondencias: todo eso queda pendiente.</p></div>
+</div>
+<p class="adr-estado" data-t="arquitectura.adr005.estado">Propuesta, pendiente de ratificar.</p>
+</details>
+</article>
+<article class="adr-ficha" id="adr-009" data-adr="ADR-009">
+<div class="adr-ficha__cabeza"><span class="adr-ficha__etiquetas"><span class="etiqueta etiqueta--ok" data-t="arquitectura.dato.etq.mandatory" data-obligacion="mandatory">obligatoria</span> <span class="etiqueta etiqueta--info" data-t="arquitectura.dato.etq.propuesta">propuesta</span></span>
+<h4 data-t="arquitectura.adr009.titulo">ADR-009 · Quien ratifica una equivalencia entre vocabularios es el titular del vocabulario de destino</h4></div>
+<p class="adr-ficha__resumen" data-t="arquitectura.adr009.resumen">Dos términos de vocabularios distintos son equivalentes cuando lo acepta la persona responsable del vocabulario de destino.</p>
+<ul class="adr-rel"><li><span data-t="arquitectura.rel.refines">Concreta</span> <a href="#adr-006">ADR-006</a></li></ul>
+<details class="adr-detalle">
+<summary data-t="arquitectura.verFicha">Contexto, opciones y cómo se comprueba</summary>
+<div class="adr-apartado" data-seccion="contexto">
+<h5 data-t="arquitectura.sec.contexto">Contexto</h5>
+<div data-t="arquitectura.adr009.contexto"><p>Dos vocabularios pueden discrepar sobre el significado de un término. Cuando alguien propone que dos términos son equivalentes, hay que saber quién puede darlo por bueno.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="opciones">
+<h5 data-t="arquitectura.sec.opciones">Opciones consideradas</h5>
+<div data-t="arquitectura.adr009.opciones"><ol><li>Que quien propone la correspondencia la dé por aceptada. Se descarta, porque nadie más respondería de la equivalencia.</li><li>Que la ratifique el titular del vocabulario de destino. Es la opción propuesta.</li></ol></div>
+</div>
+<div class="adr-apartado" data-seccion="decision">
+<h5 data-t="arquitectura.sec.decision">Decisión</h5>
+<div data-t="arquitectura.adr009.decision"><p>Las equivalencias entre vocabularios las ratifica el titular del vocabulario de destino, es decir, la persona responsable de ese vocabulario. Una pareja de términos es solo una propuesta hasta que esa persona la acepta.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="consecuencias">
+<h5 data-t="arquitectura.sec.consecuencias">Consecuencias</h5>
+<div data-t="arquitectura.adr009.consecuencias"><ul><li>Queda identificado quién responde de cada equivalencia.</li><li>Cada vocabulario necesita un titular conocido.</li><li>Proponer una correspondencia no basta para que valga.</li></ul></div>
+</div>
+<div class="adr-apartado" data-seccion="comprobacion">
+<h5 data-t="arquitectura.sec.comprobacion">Cómo se comprueba</h5>
+<div data-t="arquitectura.adr009.comprobacion"><p>En el modelo, el documento de correspondencias recoge las parejas como propuestas, sin estado propio, y aceptarlas corresponde a la persona responsable del vocabulario de destino; el comprobador del modelo (<code>check-names</code>) revisa las columnas de cada pareja, su relación y los valores decimales, pero todavía no exige que los dos términos estén rellenos.</p></div>
+</div>
+<p class="adr-estado" data-t="arquitectura.adr009.estado">Propuesta, pendiente de ratificar.</p>
+</details>
+</article>
+<article class="adr-ficha adr-ficha--recomendada" id="adr-008" data-adr="ADR-008">
+<div class="adr-ficha__cabeza"><span class="adr-ficha__etiquetas"><span class="etiqueta etiqueta--camino" data-t="arquitectura.dato.etq.recommended" data-obligacion="recommended">recomendada</span> <span class="etiqueta etiqueta--info" data-t="arquitectura.dato.etq.propuesta">propuesta</span></span>
+<h4 data-t="arquitectura.adr008.titulo">ADR-008 · El vocabulario corporativo compartido se aplaza hasta completar sus ensayos</h4></div>
+<p class="adr-ficha__resumen" data-t="arquitectura.adr008.resumen">Se recomienda esperar a que el vocabulario común supere las pruebas previstas y una revisión independiente antes de adoptarlo.</p>
+<ul class="adr-rel"><li><span data-t="arquitectura.rel.depends-on">Presupone</span> <a href="#adr-006">ADR-006</a></li></ul>
+<details class="adr-detalle">
+<summary data-t="arquitectura.verFicha">Contexto, opciones y cómo se comprueba</summary>
+<div class="adr-apartado" data-seccion="contexto">
+<h5 data-t="arquitectura.sec.contexto">Contexto</h5>
+<div data-t="arquitectura.adr008.contexto"><p>Hay una propuesta de modelo para un vocabulario compartido de la organización, con su comprobador de referencia. Todavía le faltan un segundo comprobador, desarrollado de forma independiente, sin consultar el original; una prueba con un agente, y el visto bueno de una revisión independiente.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="opciones">
+<h5 data-t="arquitectura.sec.opciones">Opciones consideradas</h5>
+<div data-t="arquitectura.adr008.opciones"><ol><li>Adoptar enseguida todo el esquema corporativo. Se descarta, porque habría que exigir algo que aún no se ha comprobado a fondo.</li><li>Aplazar la adopción y dejar que cada proyecto declare sus vocabularios. Es la opción propuesta.</li></ol></div>
+</div>
+<div class="adr-apartado" data-seccion="decision">
+<h5 data-t="arquitectura.sec.decision">Decisión</h5>
+<div data-t="arquitectura.adr008.decision"><p>Se aplaza la adopción del vocabulario compartido. Antes de adoptarlo hacen falta un comprobador desarrollado de forma independiente, sin consultar el original, una prueba con un agente y el visto bueno de una revisión independiente. Entretanto, el modelo vigente incluye solo la clave <code>vocabularies</code> del proyecto, con la que cada proyecto declara los suyos.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="consecuencias">
+<h5 data-t="arquitectura.sec.consecuencias">Consecuencias</h5>
+<div data-t="arquitectura.adr008.consecuencias"><ul><li>Cada proyecto declara sus vocabularios sin depender de un esquema corporativo.</li><li>La organización debe completar los ensayos pendientes antes de exigir el vocabulario compartido.</li><li>Es una recomendación, no una obligación: nada la hace cumplir hasta que se adopte.</li></ul></div>
+</div>
+<div class="adr-apartado" data-seccion="comprobacion">
+<h5 data-t="arquitectura.sec.comprobacion">Cómo se comprueba</h5>
+<div data-t="arquitectura.adr008.comprobacion"><p>Hoy solo se comprueba la clave <code>vocabularies</code> de cada proyecto, con el comprobador del modelo (<code>check-names</code>). La adopción del vocabulario compartido sigue pendiente de las tres pruebas descritas arriba.</p></div>
+</div>
+<p class="adr-estado" data-t="arquitectura.adr008.estado">Propuesta, pendiente de ratificar.</p>
+</details>
+</article>
+</div>
+<div class="adr-grupo" id="grupo-cambios">
+<h3 data-t="arquitectura.grupo.cambios">Qué se conserva cuando algo cambia</h3>
+<article class="adr-ficha" id="adr-010" data-adr="ADR-010">
+<div class="adr-ficha__cabeza"><span class="adr-ficha__etiquetas"><span class="etiqueta etiqueta--ok" data-t="arquitectura.dato.etq.mandatory" data-obligacion="mandatory">obligatoria</span> <span class="etiqueta etiqueta--info" data-t="arquitectura.dato.etq.propuesta">propuesta</span></span>
+<h4 data-t="arquitectura.adr010.titulo">ADR-010 · Los requisitos conservan su identificador local y se citan con su contexto desde fuera</h4></div>
+<p class="adr-ficha__resumen" data-t="arquitectura.adr010.resumen">Cada requisito conserva su identificador local y, cuando se cita desde otro proyecto, se añade su contexto de origen, como en pagos:FR-018.</p>
+
+<details class="adr-detalle">
+<summary data-t="arquitectura.verFicha">Contexto, opciones y cómo se comprueba</summary>
+<div class="adr-apartado" data-seccion="contexto">
+<h5 data-t="arquitectura.sec.contexto">Contexto</h5>
+<div data-t="arquitectura.adr010.contexto"><p>Proyectos distintos pueden tener cada uno un requisito <code>FR-018</code>. Dentro de un proyecto no hay duda, pero una organización que los reúne necesita distinguirlos.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="opciones">
+<h5 data-t="arquitectura.sec.opciones">Opciones consideradas</h5>
+<div data-t="arquitectura.adr010.opciones"><ol><li>Renumerar todos los requisitos para que sean únicos en la organización. Se descarta, porque rompería el histórico.</li><li>Quitar a los identificadores el prefijo que indica su clase. Se descarta, porque el prefijo dice si es funcional, no funcional o de seguridad.</li><li>Conservar el identificador local y añadir el contexto al citarlo desde fuera. Es la opción propuesta.</li></ol></div>
+</div>
+<div class="adr-apartado" data-seccion="decision">
+<h5 data-t="arquitectura.sec.decision">Decisión</h5>
+<div data-t="arquitectura.adr010.decision"><p>Se mantienen los identificadores <code>FR-NNN</code>, <code>NFR-NNN</code> y <code>SEC-NNN</code>. En una organización se citan con el contexto delante, como <code>pagos:FR-018</code>. No se renumera nada: los identificadores ya publicados se conservan.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="consecuencias">
+<h5 data-t="arquitectura.sec.consecuencias">Consecuencias</h5>
+<div data-t="arquitectura.adr010.consecuencias"><ul><li>Se conserva el histórico de cada proyecto.</li><li>Se evitan las colisiones entre proyectos sin tocar sus ficheros.</li><li>Quien cita un requisito desde fuera tiene que escribir su contexto.</li></ul></div>
+</div>
+<div class="adr-apartado" data-seccion="comprobacion">
+<h5 data-t="arquitectura.sec.comprobacion">Cómo se comprueba</h5>
+<div data-t="arquitectura.adr010.comprobacion"><p>El comprobador del modelo (<code>check-names</code>) revisa hoy la forma de los identificadores y las referencias dentro de un mismo proyecto. Todavía no valida las citas con contexto: una referencia escrita como <code>pagos:FR-018</code> la señala como no resuelta. Esa comprobación queda pendiente.</p></div>
+</div>
+<p class="adr-estado" data-t="arquitectura.adr010.estado">Propuesta, pendiente de ratificar.</p>
+</details>
+</article>
+<article class="adr-ficha" id="adr-011" data-adr="ADR-011">
+<div class="adr-ficha__cabeza"><span class="adr-ficha__etiquetas"><span class="etiqueta etiqueta--ok" data-t="arquitectura.dato.etq.mandatory" data-obligacion="mandatory">obligatoria</span> <span class="etiqueta etiqueta--info" data-t="arquitectura.dato.etq.propuesta">propuesta</span></span>
+<h4 data-t="arquitectura.adr011.titulo">ADR-011 · La identidad de una petición no depende del gestor de tickets</h4></div>
+<p class="adr-ficha__resumen" data-t="arquitectura.adr011.resumen">Las peticiones conservan su identificador aunque cambie el gestor de tickets, porque la clave externa se guarda aparte.</p>
+
+<details class="adr-detalle">
+<summary data-t="arquitectura.verFicha">Contexto, opciones y cómo se comprueba</summary>
+<div class="adr-apartado" data-seccion="contexto">
+<h5 data-t="arquitectura.sec.contexto">Contexto</h5>
+<div data-t="arquitectura.adr011.contexto"><p>Una petición puede llegar por canales y herramientas distintos. En el proyecto se registra como una intención, un documento que recoge qué se pide y quién lo pide, con su propio identificador. Además, una organización puede cambiar de gestor de tickets. Si la clave del ticket fuera la identidad de la petición, un cambio de herramienta rompería la trazabilidad.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="opciones">
+<h5 data-t="arquitectura.sec.opciones">Opciones consideradas</h5>
+<div data-t="arquitectura.adr011.opciones"><ol><li>Usar la clave del gestor de tickets como identidad de la intención. Se descarta, porque la identidad dependería de una herramienta externa.</li><li>Mantener <code>INT-NNNN</code> como identidad y guardar la clave externa aparte. Es la opción propuesta.</li></ol></div>
+</div>
+<div class="adr-apartado" data-seccion="decision">
+<h5 data-t="arquitectura.sec.decision">Decisión</h5>
+<div data-t="arquitectura.adr011.decision"><p><code>INT-NNNN</code> sigue identificando la intención. La clave del ticket va en un campo <code>ticket</code>, que queda vacío si no hay ticket.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="consecuencias">
+<h5 data-t="arquitectura.sec.consecuencias">Consecuencias</h5>
+<div data-t="arquitectura.adr011.consecuencias"><ul><li>Cambiar de gestor de tickets conserva la trazabilidad.</li><li>La clave del gestor es un dato más de la intención, no su identidad.</li><li>Quien quiera buscar por clave externa debe usar el campo <code>ticket</code>.</li></ul></div>
+</div>
+<div class="adr-apartado" data-seccion="comprobacion">
+<h5 data-t="arquitectura.sec.comprobacion">Cómo se comprueba</h5>
+<div data-t="arquitectura.adr011.comprobacion"><p>La cabecera de la intención en <code>model.json</code> define el campo <code>ticket</code> (vacío si no hay ticket) y fija la forma del identificador <code>INT-NNNN</code>; el comprobador del modelo (<code>check-names</code>) las aplica.</p></div>
+</div>
+<p class="adr-estado" data-t="arquitectura.adr011.estado">Propuesta, pendiente de ratificar.</p>
+</details>
+</article>
+<article class="adr-ficha" id="adr-012" data-adr="ADR-012">
+<div class="adr-ficha__cabeza"><span class="adr-ficha__etiquetas"><span class="etiqueta etiqueta--ok" data-t="arquitectura.dato.etq.mandatory" data-obligacion="mandatory">obligatoria</span> <span class="etiqueta etiqueta--info" data-t="arquitectura.dato.etq.propuesta">propuesta</span></span>
+<h4 data-t="arquitectura.adr012.titulo">ADR-012 · Los identificadores son universales y el modelo tiene una sola fuente</h4></div>
+<p class="adr-ficha__resumen" data-t="arquitectura.adr012.resumen">Una única definición del modelo fija los nombres técnicos en inglés y con guiones, y los rótulos se muestran en el idioma de quien lee.</p>
+<ul class="adr-rel"><li><span data-t="arquitectura.rel.refines">Concreta</span> <a href="#adr-007">ADR-007</a></li><li><span data-t="arquitectura.rel.depends-on">Presupone</span> <a href="#adr-002">ADR-002</a>, <a href="#adr-003">ADR-003</a></li></ul>
+<details class="adr-detalle">
+<summary data-t="arquitectura.verFicha">Contexto, opciones y cómo se comprueba</summary>
+<div class="adr-apartado" data-seccion="contexto">
+<h5 data-t="arquitectura.sec.contexto">Contexto</h5>
+<div data-t="arquitectura.adr012.contexto"><p>Si cada idioma y cada herramienta usan sus propios nombres para las mismas cosas, las herramientas y los proyectos no se entienden entre sí. Además, el nombre que sirve para identificar algo no tiene por qué ser el mismo que el rótulo que lee una persona.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="opciones">
+<h5 data-t="arquitectura.sec.opciones">Opciones consideradas</h5>
+<div data-t="arquitectura.adr012.opciones"><ol><li>Mantener estructuras traducidas y varias convenciones técnicas. Se descarta, porque cada idioma y cada herramienta seguirían con sus propios nombres.</li><li>Adoptar identificadores en inglés y en <code>kebab-case</code>, y separar la presentación de la identidad. Es la opción propuesta.</li></ol></div>
+</div>
+<div class="adr-apartado" data-seccion="decision">
+<h5 data-t="arquitectura.sec.decision">Decisión</h5>
+<div data-t="arquitectura.adr012.decision"><ul><li>Los identificadores van en inglés y en <code>kebab-case</code> (palabras en minúsculas separadas por guiones), también en las claves de JSON y YAML. Los identificadores numerados, como <code>ADR-003</code>, conservan su forma.</li><li>La presentación se separa de la identidad: hay una vista traducida, que es la que se ofrece por defecto, y una vista técnica. Los rótulos van en el idioma de quien lee.</li><li>Las pruebas protegidas se llaman <code>protected-tests.yaml</code> y <code>tests/protected/</code>. La explicación conserva las palabras «diente» y «trinquete».</li><li>Los identificadores de los términos del glosario se escriben en inglés y con guiones (esto ajusta el ADR-007).</li><li>Las skills tendrán un identificador en inglés y conservarán el anterior como histórico. Las del catálogo todavía usan su identificador en castellano, como <code>S-documentar</code>.</li><li>El perfil de sistema, subsistema y componente es opcional.</li><li>La fuente única del modelo distribuido es <code>method/model.json</code>.</li><li>Los nombres solo cambian con una versión mayor del modelo.</li><li>El modelo 3.0 se publica marcado «en obras» y es la única versión que se ofrece. Deja de estarlo solo cuando lo den por conforme la validación en los dos sentidos, los ensayos reales y una revisión independiente.</li><li>Está previsto que los proyectos de la versión anterior se puedan seguir leyendo mientras esté vigente el modelo 3 y, como mínimo, durante doce meses. Hoy hay que migrarlos para abrirlos en el visor.</li></ul></div>
+</div>
+<div class="adr-apartado" data-seccion="consecuencias">
+<h5 data-t="arquitectura.sec.consecuencias">Consecuencias</h5>
+<div data-t="arquitectura.adr012.consecuencias"><ul><li>Herramientas y proyectos comparten los mismos nombres, sea cual sea el idioma en el que se lean.</li><li>Cada rótulo necesita su traducción en cada idioma que se ofrezca.</li><li>Pasar un proyecto anterior al 3.0 deja pendiente de volver a ratificar lo que estaba firmado.</li><li>Las piezas del catálogo adoptan estos nombres como cualquier otra parte del proyecto.</li></ul></div>
+</div>
+<div class="adr-apartado" data-seccion="comprobacion">
+<h5 data-t="arquitectura.sec.comprobacion">Cómo se comprueba</h5>
+<div data-t="arquitectura.adr012.comprobacion"><p>El comprobador del modelo (<code>check-names</code>) revisa los nombres de cada proyecto. La validación en los dos sentidos (del formato anterior al nuevo y de vuelta), los ensayos reales y la conformidad de una revisión independiente deciden cuándo el 3.0 deja de estar «en obras».</p></div>
+</div>
+<p class="adr-estado" data-t="arquitectura.adr012.estado">Propuesta, pendiente de ratificar.</p>
+</details>
+</article>
+<article class="adr-ficha" id="adr-013" data-adr="ADR-013">
+<div class="adr-ficha__cabeza"><span class="adr-ficha__etiquetas"><span class="etiqueta etiqueta--ok" data-t="arquitectura.dato.etq.mandatory" data-obligacion="mandatory">obligatoria</span> <span class="etiqueta etiqueta--info" data-t="arquitectura.dato.etq.propuesta">propuesta</span></span>
+<h4 data-t="arquitectura.adr013.titulo">ADR-013 · Una edición publicada no cambia: un cambio de contenido es una edición nueva</h4></div>
+<p class="adr-ficha__resumen" data-t="arquitectura.adr013.resumen">Cada edición del catálogo conserva su contenido, su versión y su huella; cualquier cambio exige publicar una edición nueva.</p>
+
+<details class="adr-detalle">
+<summary data-t="arquitectura.verFicha">Contexto, opciones y cómo se comprueba</summary>
+<div class="adr-apartado" data-seccion="contexto">
+<h5 data-t="arquitectura.sec.contexto">Contexto</h5>
+<div data-t="arquitectura.adr013.contexto"><p>Un proyecto tiene que poder recuperar exactamente el catálogo con el que tomó una decisión o pasó una comprobación. Si una edición pudiera cambiar sin avisar, no habría forma de reproducir aquel momento ni de auditar qué cambió.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="opciones">
+<h5 data-t="arquitectura.sec.opciones">Opciones consideradas</h5>
+<div data-t="arquitectura.adr013.opciones"><ol><li>Sobrescribir la última edición. Se descarta, porque se perdería el contenido anterior.</li><li>Usar una versión sin huella. Se descarta, porque no se podría comprobar que el contenido es el mismo.</li><li>Publicar solo el contenido más reciente. Se descarta, porque no se podrían reproducir instalaciones antiguas.</li><li>Identificar cada edición por versión y huella, conservar sus ficheros y exigir una versión nueva si cambia el contenido. Es la opción propuesta.</li></ol></div>
+</div>
+<div class="adr-apartado" data-seccion="decision">
+<h5 data-t="arquitectura.sec.decision">Decisión</h5>
+<div data-t="arquitectura.adr013.decision"><p>Cada edición se identifica con una versión y una huella (un código calculado a partir de su contenido, que cambia si el contenido cambia) y se conservan sus ficheros. Si el contenido cambia, se publica una edición con otra versión; nunca se modifica una ya sellada.</p></div>
+</div>
+<div class="adr-apartado" data-seccion="consecuencias">
+<h5 data-t="arquitectura.sec.consecuencias">Consecuencias</h5>
+<div data-t="arquitectura.adr013.consecuencias"><ul><li>Se pueden reproducir instalaciones y auditar los cambios entre ediciones.</li><li>Hay que conservar las ediciones anteriores.</li><li>Las versiones del catálogo general y del catálogo del equipo se coordinan: cuando sube la del general, cambia la base del equipo.</li></ul></div>
+</div>
+<div class="adr-apartado" data-seccion="comprobacion">
+<h5 data-t="arquitectura.sec.comprobacion">Cómo se comprueba</h5>
+<div data-t="arquitectura.adr013.comprobacion"><p>Cada edición lleva su fichero de huellas y un registro de ediciones guarda la huella y la fecha de sellado de cada una. El programa que construye el catálogo no deja reutilizar una versión ya publicada con otro contenido, y una prueba automática lo verifica.</p></div>
+</div>
+<p class="adr-estado" data-t="arquitectura.adr013.estado">Propuesta, pendiente de ratificar.</p>
+</details>
+</article>
+</div>
+<p class="experimental" data-t="comun.noProduccion"><strong>Esto es un estudio y una propuesta experimental, no un producto para producción.</strong> Puedes usarlo como base para construir tu propio sistema. Si buscas una propuesta comercial a partir de él, <a href="https://hardment.com/#contacto" rel="noopener">escríbenos</a>.</p>
+</div>
+</section>
+</main>
+<footer class="pie">
+<div class="envoltorio">
+<p data-t="pie.origen">El conocimiento de este sistema sale del libro <em>Desarrollo agéntico de software basado en especificaciones</em>, de Roberto Canales Mora.</p>
+<ul>
+<li><span data-t="pie.pagina"><a href="https://hardment.com/sdd.html" rel="noopener">Página del libro</a></span></li>
+<li><span data-t="pie.leanpub"><a href="https://leanpub.com/desarrollo-agentico-de-software-basado-en-especificaciones" rel="noopener">PDF en Leanpub</a></span></li>
+<li><span data-t="pie.papel"><a href="https://www.amazon.es/dp/B0HSTFV5LC" rel="noopener">Tapa blanda en Amazon</a></span></li>
+<li><span data-t="pie.kindle"><a href="https://www.amazon.es/dp/B0HP67JBVX" rel="noopener">Kindle en Amazon</a></span></li>
+</ul>
+<p id="aviso-legal" data-t="pie.garantia"><strong>Aviso legal.</strong> Material gratuito, educativo y experimental, sin garantía. Lo usas bajo tu responsabilidad y respondes de lo que tu agente haga con él: revisa cada pieza antes de usarla y haz copias de seguridad. Lee el <a href="aviso-legal.html">aviso legal</a>.</p>
+<p data-t="pie.repo">Todo el sistema está en <a href="https://github.com/rcanalescoder/conocimiento-agentico" rel="noopener">GitHub</a>, con <a href="https://github.com/rcanalescoder/conocimiento-agentico/blob/main/LICENCIA.md" rel="noopener">licencia MIT</a>.</p>
+<p class="pie__aviso" data-t="pie.aviso">Conocimiento agéntico de hardMent.</p>
+</div>
+</footer>
+<p class="oculto" role="status" data-estado></p>
+<script src="textos.js"></script>
+<script src="sistema.js"></script>
+<!-- hardment:pie -->
+</body>
+</html>

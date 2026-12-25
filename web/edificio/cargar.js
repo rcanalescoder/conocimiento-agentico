@@ -14,10 +14,10 @@
   // con el idioma actual, nada más empezar y sin esperar a los datos, para que se pueda salir aunque falle la carga.
   // app.js vuelve a ponerlos al arrancar.
   window.CASA_CATALOGO = {
-    general: { explorar: './', libroCat: './', otro: '../conocimiento-agentico/equipo/', equipoCat: '../conocimiento-agentico/equipo/',
-      guia: 'guia/', arranque: 'arranque/', modelo: 'modelo/', glosario: 'glosario/', agentes: '../conocimiento-agentico/agentes.html' },
-    equipo: { explorar: './', libroCat: '../../catalogosdd/', otro: '../../catalogosdd/', equipoCat: './',
-      guia: '../../catalogosdd/guia/', arranque: '../../catalogosdd/arranque/', modelo: '../../catalogosdd/modelo/', glosario: '../../catalogosdd/glosario/', agentes: '../agentes.html' }
+    general: { explorar: './', libroCat: './', otro: '../conocimiento-agentico/caso.html#equipo-ejemplo',
+      guia: 'guia/', arranque: 'arranque/', modelo: 'modelo/', visor: 'visor/', glosario: 'glosario/', agentes: '../conocimiento-agentico/agentes.html' },
+    equipo: { explorar: './', libroCat: '../../catalogosdd/', otro: '../../catalogosdd/',
+      guia: '../../catalogosdd/guia/', arranque: '../../catalogosdd/arranque/', modelo: '../../catalogosdd/modelo/', visor: '../../catalogosdd/visor/', glosario: '../../catalogosdd/glosario/', agentes: '../agentes.html' }
   };
   window.ponEnlaces = function (esEquipo) {
     if (esEquipo === undefined) esEquipo = /\/equipo\//.test(location.pathname);

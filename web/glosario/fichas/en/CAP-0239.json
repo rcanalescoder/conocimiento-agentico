@@ -29,8 +29,7 @@
   "recomendaciones": [
     {
       "titulo": "Test that the context helps",
-      "texto": "Solve the same task with the skill loaded and without it, using the same tests, and compare how many pass and how many tokens are spent in each case. Repeat the test if the version changes.",
-      "pieza": "P-127"
+      "texto": "Solve the same task with the skill loaded and without it, using the same tests, and compare how many pass and how many tokens are spent in each case. Repeat the test if the version changes. The prompt “Test that the context helps” (P-127 1.1) is a proposal awaiting review and can be used in the meantime: as well as the balance, it lists what the skill fixes and what it breaks, and it gives no headline figure if more than 5 % of the cases ended with no result."
     },
     {
       "titulo": "Approve each version of a third-party skill",
@@ -62,5 +61,5 @@
     }
   ],
   "libro": "Chapter 14, page 297 (Spanish edition).",
-  "huella": "57c0404071d8b10c"
+  "huella": "5cd85871d55456db"
 }

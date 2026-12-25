@@ -1,4 +1,4 @@
-Para cada operación de la lista de operaciones críticas, propón un interruptor de emergencia y deja la propuesta en un documento aparte para su revisión.
+Para cada operación de la lista de operaciones críticas, propón un interruptor de emergencia y deja la propuesta para revisión en `changes/<cambio>/proposal.md` o donde el proyecto guarde sus propuestas.
 
 Indica qué parte de la operación suspende (por ejemplo, solo las transferencias a beneficiarios nuevos).
 

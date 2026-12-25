@@ -11,6 +11,7 @@ import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { construye as traduceAlIngles } from './traduccion-en/unir.mjs';
 import { zipIngles } from './traduccion-en/zip-en.mjs';
+import { VIGENTE } from '../build/modelo-vigente.mjs';
 
 const RAIZ = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const DESTINO = path.resolve(process.argv[2] || path.join(RAIZ, 'sitio'));
@@ -56,6 +57,18 @@ function copiar(desde, hasta) {
     if (e.isDirectory()) copiar(a, b); else fs.copyFileSync(a, b);
   }
 }
+// Las versiones de la línea que lleva cada portada se leen aquí, de lo que se publica, y no se escriben en ningún HTML:
+// el catálogo (su versión y su fecha) y el modelo del proyecto. versiones.js es el código; versiones-datos.js, los datos.
+function escribirVersiones(carpeta) {
+  const cat = JSON.parse(fs.readFileSync(path.join(DIST, 'general/catalogo.json'), 'utf8'));
+  // La portada enseña la versión corta del modelo vigente (3.0.0-pilot → 3.0).
+  const completo = JSON.parse(fs.readFileSync(path.join(RAIZ, VIGENTE.modelo), 'utf8'));
+  const modelo = { version: String(completo['model-version'] || '').split('.').slice(0, 2).join('.') };
+  if (!cat.version || !cat.fecha || !modelo.version) { console.error('Faltan la versión o la fecha del catálogo, o la versión del modelo.'); process.exit(1); }
+  const datos = { catalogo: cat.version, modelo: modelo.version, fecha: cat.fecha };
+  fs.writeFileSync(path.join(carpeta, 'versiones-datos.js'), '// Generado por web/publicar.mjs desde el catálogo y el modelo. No se edita a mano.\nwindow.VERSIONES = ' + JSON.stringify(datos) + ';\n');
+  fs.copyFileSync(path.join(EDIFICIO, 'versiones.js'), path.join(carpeta, 'versiones.js'));
+}
 const huella = f => createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 
 // Cada página lleva su dirección canónica, y cada script u hoja de estilo propia, la huella de su contenido
@@ -82,10 +95,10 @@ function prepararPaginas(carpeta, ruta) {
 // destinos relativos del libro. En el catálogo del equipo se enseña la otra variante y los destinos se escriben desde su
 // carpeta, para que se pueda salir aunque falle el JavaScript (cargar.js solo les añade ?lang=).
 function adaptarParaEquipo(fichero) {
-  const DESTINOS = { explorar: './', libroCat: '../../catalogosdd/', otro: '../../catalogosdd/', equipoCat: './', guia: '../../catalogosdd/guia/', arranque: '../../catalogosdd/arranque/', modelo: '../../catalogosdd/modelo/', glosario: '../../catalogosdd/glosario/', agentes: '../agentes.html' };
+  const DESTINOS = { explorar: './', libroCat: '../../catalogosdd/', otro: '../../catalogosdd/', guia: '../../catalogosdd/guia/', arranque: '../../catalogosdd/arranque/', modelo: '../../catalogosdd/modelo/', visor: '../../catalogosdd/visor/', glosario: '../../catalogosdd/glosario/', agentes: '../agentes.html' };
   let h = fs.readFileSync(fichero, 'utf8');
   const cambia = (re, f, minimo) => { let n = 0; h = h.replace(re, (...a) => { n++; return f(...a); }); if (n < minimo) throw new Error(`equipo/index.html: no encuentro ${re} (${n})`); };
-  cambia(/<title>[^<]*<\/title>/, () => '<title>Catálogo del equipo · hardMent</title>', 1);
+  cambia(/<title>[^<]*<\/title>/, () => '<title>Catálogo del equipo de ejemplo · hardMent</title>', 1);
   cambia(/<[a-z0-9]+\b[^>]*\bdata-solo="(libro|equipo)"[^>]*>/g, (tag, v) => {
     const sin = tag.replace(/\s+hidden(?=[\s>])/, '');
     return v === 'libro' ? sin.replace(/>$/, ' hidden>') : sin;
@@ -110,26 +123,34 @@ copiar(EDIFICIO, catalogoSdd);
 fs.copyFileSync(path.join(MCP, 'buscar.js'), path.join(catalogoSdd, 'buscar.js'));
 fs.copyFileSync(path.join(DIST, 'general/catalogo.json'), path.join(catalogoSdd, 'catalogo.json'));
 ponIngles('general', catalogoSdd);
+escribirVersiones(catalogoSdd);
 prepararPaginas(catalogoSdd, 'catalogosdd');
 prepararPaginas(path.join(catalogoSdd, 'glosario'), 'catalogosdd/glosario');
 prepararPaginas(path.join(catalogoSdd, 'modelo'), 'catalogosdd/modelo');
 prepararPaginas(path.join(catalogoSdd, 'arranque'), 'catalogosdd/arranque');
+prepararPaginas(path.join(catalogoSdd, 'visor'), 'catalogosdd/visor');
+prepararPaginas(path.join(catalogoSdd, 'visor', 'app'), 'catalogosdd/visor/app');
 if (guiaApartada) { fs.renameSync(path.join(guiaApartada, 'guia'), guia); fs.rmSync(guiaApartada, { recursive: true, force: true }); }
 
 // 2. Páginas del sistema
 copiar(SISTEMA, sistema);
+escribirVersiones(sistema);
 copiar(path.join(EDIFICIO, 'recursos'), path.join(sistema, 'recursos'));
 prepararPaginas(sistema, 'conocimiento-agentico');
+// El modelo fija la dirección del catálogo en /conocimiento-agentico/catalogo.json (conocimiento-agentico.json, clave catalogo): se publica allí el mismo índice general.
+fs.copyFileSync(path.join(DIST, 'general/catalogo.json'), path.join(sistema, 'catalogo.json'));
 
 // 3. Catálogo del equipo (local): el mismo edificio con otro índice
 const equipo = path.join(sistema, 'equipo');
 copiar(EDIFICIO, equipo);
 fs.rmSync(path.join(equipo, 'modelo'), { recursive: true, force: true });
+fs.rmSync(path.join(equipo, 'visor'), { recursive: true, force: true });     // el visor vive en el catálogo del libro
 fs.rmSync(path.join(equipo, 'arranque'), { recursive: true, force: true });   // la petición de inicio vive en el catálogo del libro
 fs.rmSync(path.join(equipo, 'glosario'), { recursive: true, force: true });   // el glosario es uno: vive en el catálogo del libro
 fs.copyFileSync(path.join(MCP, 'buscar.js'), path.join(equipo, 'buscar.js'));
 fs.copyFileSync(path.join(DIST, 'equipo/catalogo.json'), path.join(equipo, 'catalogo.json'));
 ponIngles('equipo', equipo);
+escribirVersiones(equipo);
 adaptarParaEquipo(path.join(equipo, 'index.html'));
 prepararPaginas(equipo, 'conocimiento-agentico/equipo');
 
@@ -159,6 +180,13 @@ for (const id of ['general', 'equipo']) {
     const d = path.join(sistema, 'descargas', id, 'ediciones', version);
     fs.mkdirSync(d, { recursive: true });
     for (const n of ['catalogo.json', 'catalogo.zip', 'huellas.json']) fs.copyFileSync(path.join(origen, n), path.join(d, n));
+    // El kit de la edición (el modelo y el extractor del visor, tal como los fijó su índice) se publica junto a ella.
+    for (const [kid, k] of Object.entries(indice.kit || {})) {
+      const zip = path.join(origen, 'kit', path.basename(k.ruta));
+      if (!fs.existsSync(zip) || 'sha256:' + createHash('sha256').update(fs.readFileSync(zip)).digest('hex') !== k.huella) { console.error(`ediciones/${id}/${version}/kit/${path.basename(k.ruta)} falta o no es el ${kid} que fija el índice de la edición.`); process.exit(1); }
+      fs.mkdirSync(path.join(d, 'kit'), { recursive: true });
+      fs.copyFileSync(zip, path.join(d, 'kit', path.basename(k.ruta)));
+    }
     archivadas++;
   }
 }

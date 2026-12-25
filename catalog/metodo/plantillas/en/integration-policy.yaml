@@ -1,0 +1,9 @@
+# Mandatory tests
+required-tests:
+  - <required-tests>
+# Paths requiring human review
+human-review-paths:
+  - <human-review-paths>
+# Changes that stop work
+blocking-changes:
+  - <blocking-changes>

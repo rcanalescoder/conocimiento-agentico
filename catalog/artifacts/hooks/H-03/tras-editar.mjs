@@ -2,18 +2,18 @@
 // Después de editar código, le da formato, lo revisa y pasa las pruebas. Si algo falla, el agente lo ve en el momento.
 // Funciona en Claude Code y en Codex. Ve las ediciones con file_path (Claude Code), con parche (apply_patch, en Codex) y las órdenes de terminal:
 // tras una orden de terminal no sabe qué fichero cambió, así que mira con git qué código ha cambiado desde la última vez que pasaron las pruebas.
-// Lee de .claude/hooks/proyecto.json: codigo, pruebas, minutos.
+// Lee de .claude/hooks/project.json: code, tests, minutes.
 import { existsSync, readFileSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
 import { dirname, join, resolve } from 'node:path';
 
-// Valores por defecto. No los cambies aquí: lo que tu proyecto tenga distinto va en .claude/hooks/proyecto.json.
+// Valores por defecto. No los cambies aquí: lo que tu proyecto tenga distinto va en .claude/hooks/project.json.
 // Qué ficheros son código y con qué orden se pasan las pruebas.
 const CODIGO = /\.(js|mjs|cjs|ts|tsx|jsx)$/;
 const PRUEBAS = 'npm test --silent';
 const MINUTOS = 5;
 
-// Lee proyecto.json de .claude/hooks/ (o de .codex/hooks/). Devuelve los valores (los de por defecto donde falte la clave) y los fallos que haya encontrado.
+// Lee project.json de .claude/hooks/ (o de .codex/hooks/). Devuelve los valores (los de por defecto donde falte la clave) y los fallos que haya encontrado.
 const TIPOS = {
   texto: [(v) => typeof v === 'string' && v.trim() !== '', 'un texto que no esté vacío'],
   expresion: [(v) => { try { return typeof v === 'string' && v !== '' && Boolean(new RegExp(v)); } catch { return false; } }, 'una expresión regular válida'],
@@ -24,12 +24,12 @@ function leerConfiguracion(raiz, esperado) {
   const fallos = [];
   let datos = {};
   // El fichero va en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/. Si están los dos, no se sabe cuál manda.
-  const rutaClaude = join(raiz, '.claude', 'hooks', 'proyecto.json');
-  const rutaCodex = join(raiz, '.codex', 'hooks', 'proyecto.json');
+  const rutaClaude = join(raiz, '.claude', 'hooks', 'project.json');
+  const rutaCodex = join(raiz, '.codex', 'hooks', 'project.json');
   const ambos = existsSync(rutaClaude) && existsSync(rutaCodex);
   const ruta = existsSync(rutaClaude) ? rutaClaude : rutaCodex;
-  const nombre = ruta === rutaCodex ? '.codex/hooks/proyecto.json' : '.claude/hooks/proyecto.json';
-  if (ambos) fallos.push('Existen .claude/hooks/proyecto.json y .codex/hooks/proyecto.json a la vez: deja solo uno.');
+  const nombre = ruta === rutaCodex ? '.codex/hooks/project.json' : '.claude/hooks/project.json';
+  if (ambos) fallos.push('Existen .claude/hooks/project.json y .codex/hooks/project.json a la vez: deja solo uno.');
   else if (existsSync(ruta)) {
     try {
       datos = JSON.parse(readFileSync(ruta, 'utf8'));
@@ -95,10 +95,10 @@ else if (typeof datos.command === 'string') {
   if (!ficheros.length) process.exit(0);
 } else avisar('No se sabe qué fichero se ha editado, así que no se ha comprobado nada.');
 raiz = raizDe(ficheros.length ? dirname(ficheros[0]) : undefined);
-const { valores, fallos } = leerConfiguracion(raiz, { codigo: ['expresion', CODIGO.source], pruebas: ['texto', PRUEBAS], minutos: ['numero', MINUTOS] });
+const { valores, fallos } = leerConfiguracion(raiz, { code: ['expresion', CODIGO.source], tests: ['texto', PRUEBAS], minutes: ['numero', MINUTOS] });
 if (fallos.length) console.error(`${fallos.join(' ')} Para lo que falla se usan los valores por defecto.`);
-const esCodigo = new RegExp(valores.codigo);
-minutos = valores.minutos;
+const esCodigo = new RegExp(valores.code);
+minutos = valores.minutes;
 
 // La marca de la última vez que pasaron las pruebas: un fichero vacío cuya fecha de modificación es esa. Va en .claude/ o, si solo se usa Codex, en .codex/.
 const carpetaMarca = ['.claude', '.codex'].map((c) => join(raiz, c)).find((c) => existsSync(c));
@@ -129,5 +129,5 @@ if (porTerminal) {
   }
 }
 const que = porTerminal ? `la orden de terminal (ha cambiado ${codigo.slice(0, 3).join(', ')})` : codigo.slice(0, 3).join(', ');
-ejecutar(`Después de ${porTerminal ? '' : 'editar '}${que}, falla «${valores.pruebas}»:`, valores.pruebas, [], { shell: true });
+ejecutar(`Después de ${porTerminal ? '' : 'editar '}${que}, falla «${valores.tests}»:`, valores.tests, [], { shell: true });
 if (marca) { try { writeFileSync(marca, ''); const ahora = new Date(); utimesSync(marca, ahora, ahora); } catch { /* sin marca, la próxima vez se vuelve a comprobar */ } }

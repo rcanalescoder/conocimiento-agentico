@@ -4,14 +4,18 @@
   "tipo": "peticion",
   "papel": "arranque",
   "titulo": {
-    "es": "Petición de arranque"
+    "es": "Texto original del libro",
+    "en": "Original book prompt"
   },
   "descripcion": null,
   "grupo": null,
-  "version": "1.0.0",
-  "huella": "sha256:d0ff7317283f64ec1f98184df85997355a4833c26457eaf24b4d3aa9526de18c",
+  "version": "1.0.1",
+  "huella": "sha256:e521fba93087e1acd9f4d49a5409957fa7026d85b29e42f9ea1d5942ff4a9394",
   "archivo": "peticion.md",
-  "versionAnterior": null,
+  "versionAnterior": {
+    "version": "1.0.0",
+    "huella": "sha256:d0ff7317283f64ec1f98184df85997355a4833c26457eaf24b4d3aa9526de18c"
+  },
   "capacidades": [
     "CAP-0002",
     "CAP-0006",
@@ -41,8 +45,8 @@
   ],
   "capacidadesPropuestas": [],
   "aplicabilidad": {
-    "es": "Sin restricciones conocidas",
-    "en": "No known restrictions"
+    "es": "Es la petición del libro tal como se publicó. En el modelo, el cuaderno es logbook.md, el documento de la raíz es README.md y el vocabulario se guarda en docs/glossary.md. Para empezar, usa P-150.",
+    "en": "This is the prompt as published in the book. In the model, logbook.md is the logbook, README.md describes the project at its root and docs/glossary.md holds the vocabulary. To get started, use P-150."
   },
   "relaciones": [],
   "procedencia": {
@@ -65,10 +69,10 @@
       "Puedes ir fijando ya un vocabulario: guárdalo en un fichero y usa siempre la misma palabra para la misma cosa.",
       "Quiero una estructura de carpetas que tenga en la raíz un documento con lo que hace el proyecto y un cuaderno de bitácora donde vayas apuntando los cambios que te pido, con la fecha, mis palabras y lo que decidimos.",
       "Apunta ahí también, como supuesto, lo que decidas tú sin que yo lo haya pedido, para que pueda revisarlo.",
-      "Si tienes que crear ficheros auxiliares o hacer pruebas de usar y tirar, no me contamines la raíz y mételo todo en una carpeta llamada desechables, que se tiene que poder borrar entera en cualquier momento sin perder nada.",
-      "Asegúrate de que nada de las carpetas de trabajo enlaza o usa algo que esté en desechables.",
+      "Si tienes que crear ficheros auxiliares o hacer pruebas de usar y tirar, no me contamines la raíz y mételo todo en una carpeta llamada throwaway, que se tiene que poder borrar entera en cualquier momento sin perder nada.",
+      "Asegúrate de que nada de las carpetas de trabajo enlaza o usa algo que esté en throwaway.",
       "Si algo de ahí pasa a hacer falta, muévelo antes a su sitio.",
-      "Si hay que arrancar algo, quiero dos scripts que se llamen arrancar y parar y que lo hagan de un modo seguro: que no fallen si ya estaba arrancado o parado, que no dejen procesos colgados y que al arrancar me digan dónde queda la aplicación.",
+      "Si hay que arrancar algo, quiero dos scripts que se llamen start y stop y que lo hagan de un modo seguro: que no fallen si ya estaba arrancado o parado, que no dejen procesos colgados y que al arrancar me digan dónde queda la aplicación.",
       "Quiero tres skills en el proyecto.",
       "La primera se llama comprobar-dependencias: revisa qué versión tenemos de cada biblioteca, si sigue teniendo soporte y qué actualizaciones compatibles hay, separando las de seguridad de las que rompen algo, y me enseña qué cambiaría antes de actualizar nada.",
       "La segunda, detectar-vulnerabilidades, consulta un servicio de internet que registre vulnerabilidades conocidas, enviándole solo el nombre y la versión de cada biblioteca, y me dice cuáles nos afectan.",
@@ -83,5 +87,6 @@
       "Pregúntame antes de borrar algo, de instalar programas en mi ordenador o de publicar nada fuera de la carpeta del proyecto.",
       "No escribas claves ni contraseñas en el código ni en la bitácora."
     ]
-  }
+  },
+  "huellaCatalogoLibro": "sha256:d0ff7317283f64ec1f98184df85997355a4833c26457eaf24b4d3aa9526de18c"
 }

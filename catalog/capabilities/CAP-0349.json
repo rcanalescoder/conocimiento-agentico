@@ -1,0 +1,30 @@
+{
+  "id": "CAP-0349",
+  "alias": [
+    "recuperacion-ensayada"
+  ],
+  "dimension": "integrar-y-entregar",
+  "orden": 13,
+  "nombre": {
+    "es": "Recuperación ensayada",
+    "en": "Rehearsed recovery"
+  },
+  "tipo": "práctica",
+  "que": {
+    "es": "La copia de seguridad se da por buena cuando se ha restaurado aparte, se ha comparado con el original y la aplicación ha trabajado sobre lo restaurado.",
+    "en": "A backup counts as good once it has been restored separately, compared with the original and the application has worked on the restored data."
+  },
+  "queEstado": "sin-revisar",
+  "paginas": [],
+  "arranque": [],
+  "marcos": {
+    "swebok": [
+      "OPE"
+    ],
+    "iso25010": [
+      "FIA"
+    ],
+    "agentico": 0
+  },
+  "estado": "propuesta"
+}

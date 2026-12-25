@@ -31,7 +31,7 @@
   "recomendaciones": [
     {
       "titulo": "Pide que cada valor del modelo lleve su unidad",
-      "texto": "Cuando el agente proponga el modelo del dominio, pide que indique las unidades de cada objeto valor que represente una cantidad y que explique por qué lo considera un valor y no una entidad. La petición menciona docs/glosario.md y docs/modelo-dominio.md: si no los tienes, créalos o quita esas referencias.",
+      "texto": "Cuando el agente proponga el modelo del dominio, pide que indique las unidades de cada objeto valor que represente una cantidad y que explique por qué lo considera un valor y no una entidad. La petición menciona docs/glossary.md y docs/domain-model.md: si no los tienes, créalos o quita esas referencias.",
       "pieza": "P-010"
     },
     {

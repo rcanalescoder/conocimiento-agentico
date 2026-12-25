@@ -1,10 +1,14 @@
 import fs from 'node:fs';
 import { createHash } from 'node:crypto';
 import { zipIngles } from '../traduccion-en/zip-en.mjs';
+import { leerTodos, htmlBloques, enLinea, resumenDe, ANCLAS, TITULOS } from './arquitectura-adr.mjs';
 const OUT = new URL('../sistema/', import.meta.url).pathname;
 const TX = { es: {}, en: {} };
 // Las cifras de las páginas salen del catálogo generado: el del libro (CG) y el del equipo (CE).
 const [CG, CE] = ['general', 'equipo'].map(k => JSON.parse(fs.readFileSync(new URL(`../../dist/${k}/catalogo.json`, import.meta.url), 'utf8')));
+// El total de piezas y su desglose salen de las mismas piezas: peticiones (con las de arranque), skills y hooks suman el total.
+const TOTALES = { peticiones: CG.piezas.filter(p => p.tipo === 'peticion').length };
+if (TOTALES.peticiones + CG.cifras.skills + CG.cifras.hooks + (CG.cifras.adr || 0) !== CG.piezas.length || CG.cifras.adr) throw new Error('El desglose de piezas del catálogo del libro no suma su total: revisa la frase de la portada.');
 let page = '', n = 0;
 const reg = (es, en, key) => { const k = key || `${page}.${++n}`; if (TX.es[k] !== undefined && TX.es[k] !== es && key) throw new Error('clave repetida distinta ' + k); TX.es[k] = es; TX.en[k] = en; return k; };
 const el = (tag, es, en, attrs = '', key) => { const k = reg(es, en, key); return `<${tag}${attrs ? ' ' + attrs : ''} data-t="${k}">${es}</${tag}>`; };
@@ -144,18 +148,33 @@ const OK = () => etq('ok', 'Disponible', 'Available');
 const CAMINO = () => etq('camino', 'En camino', 'On the way');
 const PARTE = () => etq('camino', 'En parte', 'Partly');
 
-function bloqueCodigo(titulo, cod, tituloEn) {
+function bloqueCodigo(titulo, cod, tituloEn, clave) {
   return `<div class="bloque">
-<div class="bloque__cab">${el('span', titulo, tituloEn, '', undefined)}${el('button', 'Copiar', 'Copy', 'class="copiar" type="button" data-copiar', 'common.copy')}</div>
+<div class="bloque__cab">${el('span', titulo, tituloEn, '', clave)}${el('button', 'Copiar', 'Copy', 'class="copiar" type="button" data-copiar', 'common.copy')}</div>
 <pre data-copiable tabindex="0"><code>${cod}</code></pre>
 </div>`;
 }
+// Los tipos indican para qué sirve la pieza. Su procedencia y su autoridad se explican aparte.
+function tiposDeActivo() {
+  return `<dl class="tipos-activo">
+<div class="tipo-p"><dt>${el('span','Petición · prompt','Prompt')}</dt><dd>${el('span','Lo que le pides al agente. Puedes leerlo, adaptarlo y copiarlo.','What you ask the agent to do. Read, adapt and copy it.')}</dd></div>
+<div class="tipo-s"><dt>Skill</dt><dd>${el('span','Un procedimiento que el agente puede seguir para realizar una tarea.','A procedure the agent can follow to complete a task.')}</dd></div>
+<div class="tipo-h"><dt>Hook</dt><dd>${el('span','Una acción automática que se ejecuta en un momento concreto si la has configurado.','An action that runs automatically at a specific point once configured.')}</dd></div>
+<div class="tipo-adr"><dt>${el('span','Decisión · ADR','Decision · ADR')}</dt><dd>${el('span','La ficha que explica qué se ha decidido, por qué y cómo comprobarlo.','A record of what was decided, why and how to verify it.')}</dd></div>
+</dl>`;
+}
+
 function bloquePeticion(titulo, tituloEn, es, en) {
   return `<div class="bloque bloque--peticion">
 <div class="bloque__cab">${el('span', titulo, tituloEn)}${el('button', 'Copiar', 'Copy', 'class="copiar" type="button" data-copiar', 'common.copy')}</div>
 ${el('div', es, en, 'class="caja-peticion" data-copiable' + (es === en ? ' data-original lang="es"' : ''))}
 </div>`;
 }
+
+// La norma de ejemplo se lee de la pieza vigente: así no se queda atrás cuando sube de versión.
+const leerP105 = r => fs.readFileSync(new URL('../../' + r, import.meta.url), 'utf8').trim();
+const enHtml = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+const P105 = { es: enHtml(leerP105('catalog/artifacts/prompts/P-105/peticion.md')), en: enHtml(leerP105('web/traduccion-en/piezas/P-105.md')), version: JSON.parse(leerP105('catalog/artifacts/prompts/P-105/ficha.json')).version };
 
 const INSTR_ES = 'Antes de dar por terminada una funcionalidad, consulta el catálogo de conocimiento agéntico con el MCP conocimiento-agentico y dime qué le falta a lo que acabas de construir. Usa las piezas que encuentres tal como vienen, sin reescribirlas. Si para algo no hay pieza, dímelo: es un hueco del catálogo y no quiero que lo rellenes inventando. Explícamelo en lenguaje llano, sin dar por hecho que conozco los términos técnicos: de cada cosa, dime qué problema me evita, y termina diciéndome por cuál empezarías. No instales ni actives ninguna skill, hook o dependencia sin pedirme permiso antes.';
 const INSTR_EN = 'Before you consider a feature finished, consult the agentic knowledge catalogue through the conocimiento-agentico MCP and tell me what is missing from what you have just built. Use the pieces you find exactly as they come, without rewriting them. If there is no piece for something, tell me: it is a gap in the catalogue and I do not want you to fill it by making things up. Explain it in plain language, without assuming I know the technical terms: for each item, tell me what problem it saves me from, and finish by telling me which one you would start with. Do not install or activate any skill, hook or dependency without asking me first.';
@@ -209,6 +228,39 @@ function svgFlujo() {
 }
 
 
+
+// ---------- ejemplos y vídeos: los datos están en ejemplos-y-videos.json ----------
+const EYV = JSON.parse(fs.readFileSync(new URL('./ejemplos-y-videos.json', import.meta.url), 'utf8'));
+const URL_PROY = 'https://hardment.com/proyectos/', URL_PROY_EN = 'https://hardment.com/en/proyectos/';
+// Una tarjeta de vídeo con su propia miniatura: YouTube solo se carga si la persona lo autoriza en el diálogo compartido.
+function tarjetaVideo(v) {
+  const t = v.titulo;
+  return `<li class="video-tarjeta" data-video data-video-es="${v.es}" data-video-en="${v.en}" data-video-titulo="${t[0]}" data-video-titulo-en="${t[1]}">
+<div class="video__pantalla">
+<img src="recursos/${v.imagen}-es.webp" data-src-en="recursos/${v.imagen}-en.webp" width="1280" height="720" decoding="async" loading="lazy" alt="${t[0]}" ${lab(t[0], t[1])}>
+<button type="button" class="video__play" data-video-play hidden aria-label="${t[0]}" ${lab('Ver el vídeo: ' + t[0], 'Watch the video: ' + t[1])}><span class="video__boton"><span class="video__icono" aria-hidden="true">▶</span>${el('span', `${v.minutos[0]} min`, `${v.minutos[1]} min`, 'class="video__rotulo"')}</span></button>
+</div>
+${el('h3', t[0], t[1])}
+<p class="video-tarjeta__pie"><a href="https://www.youtube.com/watch?v=${v.es}" rel="noopener" target="_blank" data-video-enlace>${el('span', 'Ver en YouTube', 'Watch on YouTube')}<span aria-hidden="true"> ↗</span></a>
+<button type="button" class="video__quitar" data-video-quitar hidden>${el('span', 'Desactivar YouTube', 'Disable YouTube')}</button></p>
+<span class="oculto" data-video-estado role="status" aria-live="polite"></span>
+</li>`;
+}
+// Una tarjeta de ejercicio de la página de ejemplos.
+function tarjetaEjemplo(id) {
+  const x = EYV.ejemplos[id], es = URL_PROY + x.ruta + '.html', en = URL_PROY_EN + x.ruta + '.html';
+  const img = (u, a) => `<a href="${u}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="recursos/ejemplos/${x.imagen}.webp" width="${x.ancho}" height="${x.alto}" loading="lazy" decoding="async" alt=""></a>`;
+  const rondasHtml = x.rondas.length ? `<p class="tarjeta__rondas">${el('span', 'Rondas:', 'Rounds:')} ${x.rondas.map(r => { const k = reg(`<a href="${URL_PROY}${x.ruta}.html#${r[0]}" rel="noopener">${r[1]}</a>`, `<a href="${URL_PROY_EN}${x.ruta}.html#${r[0]}" rel="noopener">${r[2]}</a>`); return `<span data-t="${k}"><a href="${URL_PROY}${x.ruta}.html#${r[0]}" rel="noopener">${r[1]}</a></span>`; }).join(' ')}</p>` : '';
+  return `<li class="tarjeta tarjeta--ejercicio">
+${x.etiqueta ? el('span', x.etiqueta[0], x.etiqueta[1], 'class="etiqueta etiqueta--ok"') : ''}
+${el('div', img(es), `<a href="${en}" rel="noopener" tabindex="-1" aria-hidden="true"><img src="recursos/ejemplos/${x.imagen}.webp" width="${x.ancho}" height="${x.alto}" loading="lazy" decoding="async" alt=""></a>`, 'class="tarjeta__miniatura"')}
+${el('h3', `<a href="${es}" rel="noopener">${x.titulo[0]}</a>`, `<a href="${en}" rel="noopener">${x.titulo[1]}</a>`)}
+${el('p', x.frase[0], x.frase[1])}
+<p class="tarjeta__ensena">${el('strong', 'Qué enseña: ', 'What it teaches: ')}${el('span', x.ensena[0], x.ensena[1])}</p>
+${rondasHtml}
+</li>`;
+}
+
 // ---------- vídeo ----------
 // «Gobierno corporativo de activos…», en castellano y en inglés. Miniatura propia; YouTube (youtube-nocookie) solo se carga
 // si la persona lo autoriza en el diálogo, y la página que lo lleva añade frame-src a su política de seguridad.
@@ -217,21 +269,21 @@ const CSP_VIDEO = '; frame-src https://www.youtube-nocookie.com';
 reg('YouTube activado para este vídeo.', 'YouTube is enabled for this video.', 'video.activado');
 reg('YouTube desactivado. No se volverá a cargar sin tu autorización.', 'YouTube is disabled. It will not load again without your permission.', 'video.desactivado');
 // texto: lo que va a la izquierda del vídeo (kicker, título con id="video-t" y lo que haga falta)
-function bloqueVideo(texto) {
-  return `<section class="seccion video" id="video" aria-labelledby="video-t" data-video data-video-es="${VID.es}" data-video-en="${VID.en}">
+function bloqueVideo(texto, v = { es: VID.es, en: VID.en, img: 'video-gobierno', min: 18, alt: ['Portada del vídeo «Gobierno corporativo de activos en la construcción agéntica de software verificable»', 'Title card of the video “Corporate Governance of Assets in the Agentic Construction of Verifiable Software”'] }) {
+  return `<section class="seccion video" id="video" aria-labelledby="video-t" data-video data-video-es="${v.es}" data-video-en="${v.en}">
 <div class="envoltorio video__rejilla">
 <div class="video__texto">
 ${texto}
 </div>
 <figure class="video__marco">
 <div class="video__pantalla">
-<img src="recursos/video-gobierno-es.webp" data-src-en="recursos/video-gobierno-en.webp" width="1280" height="720" decoding="async" loading="lazy" alt="Portada del vídeo «Gobierno corporativo de activos en la construcción agéntica de software verificable»" ${lab('Portada del vídeo «Gobierno corporativo de activos en la construcción agéntica de software verificable»', 'Title card of the video “Corporate Governance of Assets in the Agentic Construction of Verifiable Software”')}>
-<button type="button" class="video__play" data-video-play aria-describedby="video-privacidad" hidden><span class="video__boton"><span class="video__icono" aria-hidden="true">▶</span>${el('span', 'Ver el vídeo · 18 min', 'Watch the video · 18 min', 'class="video__rotulo"')}</span></button>
+<img src="recursos/${v.img}-es.webp" data-src-en="recursos/${v.img}-en.webp" width="1280" height="720" decoding="async" loading="lazy" alt="${v.alt[0]}" ${lab(v.alt[0], v.alt[1])}>
+<button type="button" class="video__play" data-video-play aria-describedby="video-privacidad" hidden><span class="video__boton"><span class="video__icono" aria-hidden="true">▶</span>${el('span', `Ver el vídeo · ${v.min} min`, `Watch the video · ${v.min} min`, 'class="video__rotulo"')}</span></button>
 </div>
 <figcaption>
 ${el('span', 'Locución sintética a partir de la voz autorizada de Roberto Canales Mora.', 'Synthetic narration using Roberto Canales Mora\'s voice, with his permission.')}
 ${el('span', 'YouTube solo se carga si lo autorizas.', 'YouTube only loads if you allow it.', 'id="video-privacidad"')}
-<a href="https://www.youtube.com/watch?v=${VID.es}" rel="noopener" target="_blank" data-video-enlace>${el('span', 'Ver en YouTube', 'Watch on YouTube')}<span aria-hidden="true"> ↗</span></a>
+<a href="https://www.youtube.com/watch?v=${v.es}" rel="noopener" target="_blank" data-video-enlace>${el('span', 'Ver en YouTube', 'Watch on YouTube')}<span aria-hidden="true"> ↗</span></a>
 <button type="button" class="video__quitar" data-video-quitar hidden>${el('span', 'Desactivar YouTube', 'Disable YouTube')}</button>
 <span class="oculto" data-video-estado role="status" aria-live="polite"></span>
 </figcaption>
@@ -251,27 +303,9 @@ ${el('p', '<a href="https://hardment.com/cookies.html#youtube" rel="noopener" ta
 
 // ---------- común ----------
 // La cabecera global, la barra de sección y el pie corporativo los pone la web (hardMent) al construir, en el lugar de los
-// marcadores <!-- hardment:cabecera --> y <!-- hardment:pie -->. Aquí solo queda la zona local: en las cuatro páginas de
-// recursos (descargas, documentación, vídeos y el caso), una barra con las cuatro. La portada y «Para tu agente» no llevan.
-const LOCAL = [
-  ['descargas', 'descargas.html', 'Descargas', 'Downloads'],
-  ['documentacion', 'documentacion.html', 'Documentación', 'Documentation'],
-  ['videos', 'videos.html', 'Vídeos del proyecto', 'Project videos'],
-  ['caso', 'caso.html', 'El caso', 'The case'],
-  ['aviso', 'aviso-legal.html', 'Aviso legal', 'Legal notice'],
-];
-const FICHERO = { index: 'index.html', agentes: 'agentes.html', descargas: 'descargas.html', documentacion: 'documentacion.html', videos: 'videos.html', caso: 'caso.html', aviso: 'aviso-legal.html' };
-function barraLocal(actual) {
-  if (!LOCAL.some(([id]) => id === actual)) return '';
-  const enlace = ([id, href, es, en]) => `<a href="${href}"${id === actual ? ' aria-current="page"' : ''}>${el('span', es, en, '', 'local.' + id)}</a>`;
-  const k = reg('Recursos del proyecto', 'Project resources', 'local.etiqueta');
-  return `<nav class="barra-local" aria-label="Recursos del proyecto" data-t-label="${k}">
-<div class="envoltorio barra-local__dentro">
-${LOCAL.map(enlace).join('\n')}
-</div>
-</nav>
-`;
-}
+// marcadores <!-- hardment:cabecera --> y <!-- hardment:pie -->. Ya no hay barra local: la de sección de la web lleva Inicio del
+// sistema, Catálogo, Ejemplos, Documentación y Vídeos; la documentación enlaza además al agente, las descargas y el aviso legal.
+const FICHERO = { index: 'index.html', agentes: 'agentes.html', descargas: 'descargas.html', documentacion: 'documentacion.html', videos: 'videos.html', caso: 'caso.html', aviso: 'aviso-legal.html', arquitectura: 'arquitectura.html', enobras: 'modelo-3-en-obras.html' };
 reg('Copiado', 'Copied', 'common.copied');
 reg('No se ha podido copiar. Selecciona el texto y cópialo a mano.', 'Could not copy. Select the text and copy it by hand.', 'common.copyFail');
 reg('Saltar al contenido', 'Skip to content', 'common.skip');
@@ -307,16 +341,16 @@ function documento(id, titulo, tituloEn, cuerpo, actual, cspExtra = '') {
 <link rel="icon" href="recursos/favicon-hardment.svg">
 <link rel="stylesheet" href="recursos/fonts/fonts.css">
 <link rel="stylesheet" href="sistema.css">
-</head>
+${id === 'index' ? '<link rel="stylesheet" href="portada.css">\n' : ''}</head>
 <body>
 <a class="salto" href="#contenido" data-t="common.skip">Saltar al contenido</a>
 <!-- hardment:cabecera -->
-${barraLocal(actual)}<main id="contenido" data-pagina="${id}" tabindex="-1">
+<main id="contenido" data-pagina="${id}" tabindex="-1">
 ${cuerpo}
 </main>
 ${pie()}
 <p class="oculto" role="status" data-estado></p>
-<script src="textos.js"></script>
+${id === 'index' ? '<script src="versiones-datos.js"></script>\n<script src="versiones.js"></script>\n' : ''}<script src="textos.js"></script>
 <script src="sistema.js"></script>
 <!-- hardment:pie -->
 </body>
@@ -326,28 +360,30 @@ ${pie()}
 function empieza(id, t, te) { page = id; n = 0; reg(t, te, id + '.titulo'); }
 const pages = {};
 
-// ================= PORTADA =================
-{
-  empieza('index', 'Conocimiento agéntico de hardMent: el catálogo de lo que tu aplicación necesita además de funcionar', 'Agentic knowledge by hardMent: the catalogue of everything your application needs once it works');
-  const c = (cl, n, name, es, en) => `<div class="cifra${cl ? ' cifra--' + cl : ''}">${el('dt', es, en)}<dd data-cifra="${name}">${n}</dd></div>`;
-  const tarjeta = (cl, titulo, tEn, estado, texto, textoEn, href, cta, ctaEn) => `<li class="tarjeta tarjeta--${cl}">
+// Tarjetas y entradas a los catálogos: las usan la portada y el caso.
+const tarjeta = (cl, titulo, tEn, estado, texto, textoEn, href, cta, ctaEn) => `<li class="tarjeta tarjeta--${cl}">
 ${estado}
 ${el('h3', titulo, tEn)}
 ${el('p', texto, textoEn)}
 <a class="tarjeta__enlace" href="${href}">${el('span', cta, ctaEn)}</a>
 </li>`;
-  const camino = (t, te, x, xe, etiqueta = CAMINO()) => `<li>${etiqueta}${el('h3', t, te)}${el('p', x, xe)}</li>`;
-  // Versión, fecha y huella de cada catálogo: salen de dist/ al generar y sistema.js las refresca con lo publicado.
-  const HU = Object.fromEntries(['general', 'equipo'].map(id => [id, JSON.parse(fs.readFileSync(new URL(`../../dist/${id}/huellas.json`, import.meta.url), 'utf8'))]));
-  const fechaLarga = f => { const [a, m, d] = f.split('-'); return `${+d} de ${['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][m - 1]} de ${a}`; };
-  const hu = (id, campo) => `<span data-huella="${id}" data-campo="${campo}">${{ version: HU[id].version, fecha: fechaLarga(HU[id].fecha), 'json-sha-corta': HU[id]['catalogo.json'].sha256.slice(0, 12) }[campo]}</span>`;
-  // Las dos entradas al catálogo, lo primero de la portada.
-  const entrada = (id, cl, tipo, tipoEn, texto, textoEn, href, cta, ctaEn) => `<li class="cat cat--${cl}">
+// Versión, fecha y huella de cada catálogo: salen de dist/ al generar y sistema.js las refresca con lo publicado.
+const HU = Object.fromEntries(['general', 'equipo'].map(id => [id, JSON.parse(fs.readFileSync(new URL(`../../dist/${id}/huellas.json`, import.meta.url), 'utf8'))]));
+const fechaLarga = f => { const [a, m, d] = f.split('-'); return `${+d} de ${['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][m - 1]} de ${a}`; };
+const hu = (id, campo) => `<span data-huella="${id}" data-campo="${campo}">${{ version: HU[id].version, fecha: fechaLarga(HU[id].fecha), 'json-sha-corta': HU[id]['catalogo.json'].sha256.slice(0, 12) }[campo]}</span>`;
+// Las dos entradas al catálogo, lo primero de la portada.
+const entrada = (id, cl, tipo, tipoEn, texto, textoEn, href, cta, ctaEn) => `<li class="cat cat--${cl}">
 ${el('h2', tipo, tipoEn, 'class="cat__tipo"')}
 <p class="cat__ficha">${el('span', 'Versión', 'Version')} <strong>${hu(id, 'version')}</strong> · ${el('span', 'huella', 'checksum')} <code>${hu(id, 'json-sha-corta')}</code><br>${hu(id, 'fecha')}</p>
 ${el('p', texto, textoEn, 'class="cat__texto"')}
 <a class="cat__abrir" href="${href}">${el('span', cta, ctaEn)}<span aria-hidden="true"> →</span></a>
 </li>`;
+
+// ================= PORTADA =================
+{
+  empieza('index', 'Activos agénticos de hardMent: el catálogo de lo que tu aplicación necesita además de funcionar', 'Agentic assets by hardMent: the catalogue of everything your application needs once it works');
+  const c = (cl, n, name, es, en) => `<div class="cifra${cl ? ' cifra--' + cl : ''}">${el('dt', es, en)}<dd data-cifra="${name}">${n}</dd></div>`;
+  const camino = (t, te, x, xe, etiqueta = CAMINO()) => `<li>${etiqueta}${el('h3', t, te)}${el('p', x, xe)}</li>`;
   const VIDEO_PORTADA = () => `${el('p', 'Vídeo · 18 min', 'Video · 18 min', 'class="kicker"')}
 ${el('h2', 'Cómo una empresa comparte y mejora lo que saben sus equipos', 'How a company shares and improves what its teams know', 'id="video-t"')}
 ${el('p', 'Cómo llegan al catálogo las mejoras de cada proyecto, quién las revisa y cómo sale una versión nueva que cualquier equipo puede comprobar. Peticiones, skills, hooks y decisiones de arquitectura, compartidos entre equipos y aprobados por una persona.', 'How improvements from each project reach the catalogue, who reviews them and how a new version comes out that any team can verify. Prompts, skills, hooks and architecture decisions, shared across teams and approved by a person.')}
@@ -364,28 +400,50 @@ ${el('p', 'Cómo llegan al catálogo las mejoras de cada proyecto, quién las re
   const ROTULOS = ['coste-y-aprendizaje', 'como-trabaja-el-agente', 'usarla-y-mantenerla', 'integrar-y-entregar', 'como-se-cambia', 'seguridad', 'como-se-protege', 'como-se-comprueba', 'como-se-organiza', 'que-se-pide'].map(rotulo).join('')
     + `<li class="dim-base plantas-real__baja">${el('span', 'Tu aplicación', 'Your application')}</li>`
     + ['conocimiento-entre-proyectos', 'espectro-y-variantes-del-metodo', 'herramientas-del-oficio', 'fundamentos-y-vocabulario'].map(rotulo).join('');
+  // Piezas de la portada, registradas en este orden para que las claves index.N no cambien al recolocarlas en la página.
+  // guarda() registra textos en el orden de la fuente y los devuelve en G, para colocarlos donde toque sin cambiar sus claves.
+  const G = {}, guarda = o => (Object.assign(G, o), '');
+  const P_KICKER = el('p', 'Activos agénticos de hardMent', 'Agentic assets by hardMent', 'class="kicker"');
+  const P_H1 = el('h1', 'Catálogo de activos agénticos', 'Agentic assets catalogue', 'id="portada-t"');
+  const P_ENTRADILLA = el('p', `El edificio reúne <span data-cifra="capacidades">${CG.cifras.capacidades}</span> capacidades en <span data-cifra="dimensiones">14</span> plantas. Si sabes qué necesitas, puedes buscar una tarea concreta. Para revisar tu aplicación, el <a href="mapa-de-activos.html">Mapa de valor</a> agrupa 236 valores en 11 temas. De ellos, 118 se pueden comprobar dentro del proyecto y se reparten en ocho plantas.`, `The building groups <span data-cifra="capacidades">${CG.cifras.capacidades}</span> capabilities across <span data-cifra="dimensiones">14</span> floors. If you know what you need, you can look up a specific task. To review your application, use the <a href="mapa-de-activos.html">value map</a>. It groups 236 values under 11 headings. Of these, 118 can be checked in a project and are grouped into eight floors.`, 'class="entradilla"');
+  const P_NOPROD = el('p', NOPROD_ES, NOPROD_EN, 'class="portada__experimental"', 'comun.noProduccion');
+  // La edición (versión, huella y fecha) va en tres líneas y, debajo, el modelo del proyecto; sistema.js y versiones.js las refrescan con lo publicado.
+  const P_TIPO = el('h2', 'Edición general', 'General edition', 'class="cat__tipo"');
+  const P_FICHA = `<p class="cat__ficha">${el('span', 'Versión', 'Version')} <strong>${hu('general', 'version')}</strong></p><p class="cat__huella">${el('span', 'huella', 'checksum')} <code>${hu('general', 'json-sha-corta')}</code></p><p class="cat__fecha">${hu('general', 'fecha')}</p>`;
+  const P_TEXTO = el('p', 'Copia P-150 en tu agente. Si la carpeta está vacía, describe qué quieres construir. Si ya hay una aplicación, el agente la probará en una copia. Cuando tu aplicación funcione, el agente te enseñará con ejemplos tuyos qué falta y qué puede pasar si lo dejas así. Tú decides si quieres completar todo, una parte o nada.', 'Paste P-150 into your agent. If the folder is empty, describe what you want to build. If it contains an application, the agent will test a copy. Once your application works, the agent uses examples from it to show what is missing and what could go wrong. You decide whether to address all, some or none of it.', 'class="cat__texto"');
+  const P_ABRIR = `<div class="portada__acciones"><a class="cat__abrir" href="../catalogosdd/arranque/">${el('span', 'Empezar o mejorar una aplicación', 'Start or improve an application')}<span aria-hidden="true"> →</span></a></div>`;
+  const P_MAS = `<p class="portada__mas"><a href="../catalogosdd/">${el('span', 'Explorar el edificio', 'Explore the building', '', 'index.explorar')}</a> · <a href="agentes.html">${el('span', 'Conecta tu agente', 'Connect your agent')}</a> · <a href="../catalogosdd/guia/">${el('span', 'Guía explicada', 'Step-by-step guide')}</a> · <a href="descargas.html#comprobar">${el('span', 'Cómo comprobar la huella', 'How to verify the checksum')}</a></p>`;
+  const P_GARANTIA = el('p', SG_T + SG_ES, SG_TEN + SG_EN, 'class="portada__garantia"');
   const body = `
 <section class="portada" aria-labelledby="portada-t">
 <div class="envoltorio portada__rejilla">
 <div class="portada__texto">
-${el('p', 'Conocimiento agéntico de hardMent', 'Agentic knowledge by hardMent', 'class="kicker"')}
-${el('h1', 'Un catálogo de lo que tu aplicación necesita además de funcionar', 'A catalogue of everything your application needs once it works', 'id="portada-t"')}
-${el('p', 'Le pides una aplicación a un agente y funciona, pero es solo la planta baja. El catálogo ordena lo que falta en <span data-cifra="dimensiones">14</span> plantas y <span data-cifra="capacidades">348</span> capacidades, con piezas que tu agente puede usar. Todo el sistema gira a su alrededor, y cada edición sale con versión y huella: sabes qué estás leyendo, y tu agente también.', 'You ask an agent for an application and it works, but that is only the ground floor. The catalogue sorts what is missing into <span data-cifra="dimensiones">14</span> floors and <span data-cifra="capacidades">348</span> capabilities, with pieces your agent can use. The whole system is built around it, and every edition comes with a version and a checksum, so you know exactly what you are reading, and so does your agent.', 'class="entradilla"')}
-${el('p', NOPROD_ES, NOPROD_EN, 'class="portada__experimental"', 'comun.noProduccion')}
-<ul class="cats">
-${entrada('general', 'libro', 'Catálogo del libro', 'Book catalogue', 'El edificio en 3D: recorre las plantas, busca por problema y copia la petición que necesitas.', 'The 3D building: explore each floor, search by problem and copy the prompt you need.', '../catalogosdd/', 'Abrir el edificio 3D', 'Open the 3D building')}
-${entrada('equipo', 'equipo', 'Catálogo del equipo', 'Team catalogue', 'Todo el catálogo del libro, más lo que ha aprobado el equipo de ejemplo. Es el que consulta tu agente.', 'Everything in the book catalogue, plus what the example team has approved. It is the one your agent reads.', 'equipo/', 'Abrir el catálogo del equipo', 'Open the team catalogue')}
-</ul>
-<p class="portada__mas"><a href="agentes.html">${el('span', 'Conecta tu agente', 'Connect your agent')}</a> · <a href="../catalogosdd/guia/">${el('span', 'Guía explicada', 'Step-by-step guide')}</a> · <a href="descargas.html#comprobar">${el('span', 'Cómo comprobar la huella', 'How to verify the checksum')}</a></p>
-${el('p', SG_T + SG_ES, SG_TEN + SG_EN, 'class="portada__garantia"')}
+${P_KICKER}
+${P_H1}
+${P_TEXTO}
+${P_ABRIR}
+${P_MAS}
+<div class="portada__edicion">${P_TIPO}
+<div class="portada__versiones">${P_FICHA}
+<p class="versiones" data-versiones="modelo"></p></div>
+</div>
+${P_ENTRADILLA}
 </div>
 <figure class="plantas-real">
-<a class="plantas-real__marco" href="../catalogosdd/"><picture><source media="(max-width: 620px)" srcset="recursos/portada-plantas-es.webp" data-srcset-en="recursos/portada-plantas-en.webp" width="1110" height="1210"><img src="recursos/portada-edificio-es.webp" data-src-en="recursos/portada-edificio-en.webp" width="758" height="1210" decoding="async" fetchpriority="high" alt="Captura del edificio 3D del catálogo: catorce plantas apiladas, diez encima de tu aplicación y cuatro de cimientos debajo, con sus bloques de colores" ${lab('Captura del edificio 3D del catálogo: catorce plantas apiladas, diez encima de tu aplicación y cuatro de cimientos debajo, con sus bloques de colores', 'Screenshot of the catalogue\'s 3D building: fourteen stacked floors, ten above your application and four foundation floors below, with their coloured blocks')}></picture>
+<a class="plantas-real__marco" href="../catalogosdd/"><picture><source media="(max-width: 620px)" srcset="recursos/portada-plantas-es.webp" data-srcset-en="recursos/portada-plantas-en.webp" width="1110" height="1268"><img src="recursos/portada-edificio-es.webp" data-src-en="recursos/portada-edificio-en.webp" width="758" height="1210" decoding="async" fetchpriority="high" alt="Captura del edificio 3D del catálogo: catorce plantas apiladas, diez encima de tu aplicación y cuatro de cimientos debajo, con sus bloques de colores" ${lab('Captura del edificio 3D del catálogo: catorce plantas apiladas, diez encima de tu aplicación y cuatro de cimientos debajo, con sus bloques de colores', 'Screenshot of the catalogue\'s 3D building: fourteen stacked floors, ten above your application and four foundation floors below, with their coloured blocks')}></picture>
 <ol class="plantas-real__rotulos" aria-hidden="true">${ROTULOS}</ol></a>
 ${el('figcaption', 'Así se ve el edificio al abrirlo: encima de <strong>tu aplicación</strong>, diez plantas con lo que no ves; debajo, cuatro de cimientos del oficio. Cada bloque es una capacidad, y los verdes ya tienen petición.', 'This is how the building looks when you open it: above <strong>your application</strong>, ten floors of what you do not see; below, four with the foundations of the craft. Each block is a capability, and the green ones already have a prompt.')}
 </figure>
+<div class="portada__avisos">
+${P_NOPROD}
+${P_GARANTIA}
+</div>
 </div>
 </section>
+
+${insistirEnPortada()}
+
+@@ENTRADAS@@
 
 ${bloqueVideo(VIDEO_PORTADA())}
 
@@ -393,79 +451,83 @@ ${bloqueVideo(VIDEO_PORTADA())}
 <div class="envoltorio">
 ${el('h2', 'Lo que no sabes que te falta', 'What you do not know you are missing', 'id="problema-t"')}
 ${el('p', 'Imagina que le pides a tu agente «guárdame los tickets de gastos». Te devuelve pantallas, datos y un repositorio, y funciona. Pero nadie ha preguntado quién puede ver los tickets de otra persona, qué pasa con los datos personales que llevan, cómo sabrás mañana que lo de ayer sigue funcionando o quién lo mantendrá dentro de seis meses.', 'Imagine you ask your agent: «store my expense receipts». It gives you screens, data and a repository, and it works. But nobody has asked who can see someone else\'s receipts, what happens with the personal data they carry, how you will know tomorrow that yesterday\'s work still runs, or who will maintain it in six months.', 'class="texto"')}
-${el('p', 'Un agente no hace esas preguntas si no se las haces. Y para hacerlas hay que saber que existen. Esa es la distancia entre una aplicación que funciona y una aplicación que se puede dejar en manos de otros.', 'An agent does not ask those questions unless you do. And to ask them you have to know they exist. That is the distance between an app that works and an app you can hand over to other people.', 'class="texto"')}
+${el('p', `El agente puede revisar esas cuestiones contigo. Por ejemplo, si guardas copias de los tickets, conviene comprobar que puedes recuperar los datos y seguir registrando gastos.`, `The agent can review these questions with you. If you back up your receipts, for instance, it is worth checking that you can restore them and carry on recording expenses.`)}
 </div>
 </section>
 
 <section class="seccion" id="palabras" aria-labelledby="palabras-t">
 <div class="envoltorio">
 ${el('h2', 'Cinco palabras para entenderlo todo', 'Five words that explain the rest', 'id="palabras-t"')}
-<dl class="glosario">
+<div class="inicio-glosario"><dl class="glosario">
 <dt>${el('span', 'El edificio', 'The building')}</dt><dd>${el('span', 'Es el dibujo del catálogo. La planta gris es tu aplicación tal como sale de un encargo: funciona, y nada más. Encima está lo que le falta; debajo, los cimientos del oficio.', 'It is the drawing of the catalogue. The grey floor is your application as it comes out of a single request: it works, and nothing more. Above it is what it is missing; below it, the foundations of the craft.')}</dd>
 <dt>${el('span', 'Una planta', 'A floor')}</dt><dd>${el('span', 'Cada planta de colores es un tipo de preocupación, con su pregunta. Por ejemplo, Seguridad: «¿Qué lleva dentro tu aplicación y de qué te fías?». Hay 14. En el catálogo también se llaman dimensiones.', 'Each coloured floor is a kind of concern, with its question. For example, Security: “What is inside your application, and what do you trust?” There are 14. The catalogue also calls them dimensions.')}</dd>
-<dt>${el('span', 'Una capacidad', 'A capability')}</dt><dd>${el('span', 'Cada bloque de una planta. Es algo concreto que una aplicación de verdad necesita. Por ejemplo, en Seguridad: «Claves fuera del código». Hay 348.', 'Each block on a floor. It is something specific a real application needs. For example, under Security: “Keys outside the code”. There are 348.')}</dd>
+<dt>${el('span', 'Una capacidad', 'A capability')}</dt><dd>${el('span', `Cada bloque de una planta. Es algo concreto que una aplicación de verdad necesita. Por ejemplo, en Seguridad: «Claves fuera del código». Hay <span data-cifra="capacidades">${CG.cifras.capacidades}</span>.`, `Each block on a floor. It is something specific a real application needs. For example, under Security: “Keys outside the code”. There are <span data-cifra="capacidades">${CG.cifras.capacidades}</span>.`)}</dd>
 <dt>${el('span', 'Una pieza', 'A piece')}</dt><dd>${el('span', 'El texto ya escrito que resuelve una capacidad. Casi siempre es una <strong>petición</strong>: un párrafo que copias y pegas en tu agente. También puede ser una <strong>skill</strong> (instrucciones que el agente carga cuando la tarea lo pide) o un <strong>hook</strong> (una acción que se ejecuta sola cuando pasa algo).', 'The ready-written text that covers a capability. It is nearly always a <strong>prompt</strong>: a paragraph you copy and paste into your agent. It can also be a <strong>skill</strong> (instructions the agent loads when the task calls for them) or a <strong>hook</strong> (an action that runs by itself when something happens).')}</dd>
 <dt>${el('span', 'Un hueco', 'A gap')}</dt><dd>${el('span', 'Una capacidad que todavía no tiene pieza. El catálogo sabe que hace falta y te lo dice, en vez de callárselo.', 'A capability that has no piece yet. The catalogue knows it is needed and tells you so, instead of keeping quiet.')}</dd>
-</dl>
+</dl><div class="inicio-ejemplo">
 ${el('h3', 'Un ejemplo de principio a fin', 'One example, start to finish')}
 ${el('p', 'Tu aplicación guarda una clave de acceso en un fichero. Abres la planta <a href="../catalogosdd/#/d/seguridad">Seguridad</a>, tocas el bloque «Claves fuera del código» y encuentras esta petición del libro:', 'Your application keeps an access key in a file. You open the <a href="../catalogosdd/#/d/seguridad">Security</a> floor, tap the “Keys outside the code” block and find this prompt from the book:')}
 ${bloquePeticion('P-038 · Secretos · versión 2.0 · página 122 del libro', 'P-038 · Secrets · version 2.0 · page 122 of the book', 'No leas ficheros de credenciales ni repitas claves, tokens o enlaces con clave en tus respuestas ni en el repositorio. Comprueba también qué ficheros están preparados para el commit y pasa el escaneo de secretos antes de guardarlo.', 'Do not read credential files or repeat keys, tokens or links containing keys in your replies or in the repository. Also check which files are staged for the commit and run the secret scan before making it.')}
-${el('p', 'La copias y la pegas en tu agente, en el proyecto que ya tienes. Con eso le pides dos cosas: que no lea ni repita tus claves, y que antes de guardar el trabajo revise que ninguna se ha colado. Un «escaneo de secretos» es eso: una revisión automática que busca claves en lo que se va a guardar. No hace falta que sepas con qué se hace; si quieres saberlo, pregúntaselo: «¿Con qué vas a pasar el escaneo de secretos? No instales nada sin preguntarme». Las otras 136 peticiones funcionan igual: tú pegas el texto y el agente hace el trabajo.', 'You copy it and paste it into your agent, in the project you already have. With it you ask for two things: that it neither reads nor repeats your keys, and that before saving the work it checks that none has slipped in. A “secret scan” is just that: an automatic check that looks for keys in what is about to be saved. You do not need to know what it is done with; if you want to, ask: «What will you run the secret scan with? Do not install anything without asking me». The other 136 prompts work the same way: you paste the text and the agent does the work.')}
+${el('p', 'La copias y la pegas en tu agente, en el proyecto que ya tienes. Con eso le pides dos cosas: que no lea ni repita tus claves, y que antes de guardar el trabajo revise que ninguna se ha colado. Un «escaneo de secretos» es eso: una revisión automática que busca claves en lo que se va a guardar. No hace falta que sepas con qué se hace; si quieres saberlo, pregúntaselo: «¿Con qué vas a pasar el escaneo de secretos? No instales nada sin preguntarme». Las demás peticiones funcionan igual: tú pegas el texto y el agente hace el trabajo.', 'You copy it and paste it into your agent, in the project you already have. With it you ask for two things: that it neither reads nor repeats your keys, and that before saving the work it checks that none has slipped in. A “secret scan” is just that: an automatic check that looks for keys in what is about to be saved. You do not need to know what it is done with; if you want to, ask: «What will you run the secret scan with? Do not install anything without asking me». The other prompts work the same way: you paste the text and the agent does the work.')}
 ${el('p', 'Las peticiones están en castellano, como el libro. Las descargas traen además un paquete en inglés (<code>catalogo-en.zip</code>), y el servidor MCP las da en inglés si añades <code>--idioma en</code> a la orden con la que lo conectas (<a href="agentes.html#instalar-t">cómo</a>). No hace falta que entiendas cada palabra: están escritas para el agente. Si quieres saber qué va a hacer antes de que lo haga, pregúntaselo: «Explícame qué harías con esta petición, sin hacer nada todavía».', 'The web catalogue shows every prompt, skill and ADR in English, translated from the Spanish original. The downloads include an English package (<code>catalogo-en.zip</code>), and the MCP server gives them in English if you add <code>--idioma en</code> to the command that connects it (<a href="agentes.html#instalar-t">how</a>). You do not need to understand every word: they are written for the agent. If you want to know what it will do before it does it, ask: «Explain what you would do with this prompt, without doing anything yet».', 'class="nota"')}
+</div></div>
 </div>
 </section>
 
 <section class="seccion" id="solucion" aria-labelledby="solucion-t">
 <div class="envoltorio">
 ${el('h2', 'Un repositorio de conocimiento para tu equipo', 'A knowledge repository for your team', 'id="solucion-t"')}
-${el('p', 'Un repositorio de conocimiento es un sitio único donde un equipo guarda lo que ya sabe hacer bien, para no descubrirlo otra vez en cada proyecto. Este guarda lo que hace falta para desarrollar con agentes. Cada <strong>capacidad</strong> es algo que una aplicación de verdad necesita además de funcionar; cada <strong>pieza</strong> (una petición que copias, una skill, un hook) la cubre. Y lo consultan igual las personas, en la web, y los agentes, por MCP.', 'A knowledge repository is a single place where a team keeps what it already knows how to do well, so it does not have to rediscover it in every project. This one keeps what you need to build with agents. Each <strong>capability</strong> is something a real application needs besides working; each <strong>piece</strong> (a prompt you copy, a skill, a hook) covers it. Both people and agents consult it: people through the website and agents through MCP.', 'class="texto"')}
-${fotograma('esquema-completo', 'Esquema completo del sistema, del vídeo: dos programadores con sus agentes, las tres formas de entrar al catálogo (consultar, descargar y usarlo por MCP), lo que guarda y cómo cambia, de la propuesta a la versión nueva.', 'Full diagram of the system, from the video: two developers with their agents, the three ways into the catalogue (browse, download and use it over MCP), what it holds and how it changes, from proposal to new version.', 'El sistema entero en un plano del vídeo. Arriba, por dónde se entra y qué guarda el catálogo; abajo, cómo cambia: una mejora local se propone, el administrador la revisa y sale una versión nueva.', 'The whole system in one frame from the video. At the top, the ways in and what the catalogue holds; at the bottom, how it changes: a local improvement is proposed, the administrator reviews it and a new version comes out.')}
-${el('p', 'El conocimiento sale del libro <em>Desarrollo agéntico de software basado en especificaciones</em>. Hoy el catálogo del libro trae:', 'The knowledge comes from the book <em>Agentic Specification-Driven Software Development</em>. Today the book\'s catalogue holds:', 'class="texto"')}
+<div class="inicio-explicacion"><div>${el('p', 'Un repositorio de conocimiento es un sitio único donde un equipo guarda lo que ya sabe hacer bien, para no descubrirlo otra vez en cada proyecto. Este guarda lo que hace falta para desarrollar con agentes. Cada <strong>capacidad</strong> es algo que una aplicación de verdad necesita además de funcionar; cada <strong>pieza</strong> (una petición que copias, una skill, un hook) la cubre. Y lo consultan igual las personas, en la web, y los agentes, por MCP.', 'A knowledge repository is a single place where a team keeps what it already knows how to do well, so it does not have to rediscover it in every project. This one keeps what you need to build with agents. Each <strong>capability</strong> is something a real application needs besides working; each <strong>piece</strong> (a prompt you copy, a skill, a hook) covers it. Both people and agents consult it: people through the website and agents through MCP.', 'class="texto"')}
+${guarda({ esquema: fotograma('esquema-completo', 'Esquema completo del sistema, del vídeo: dos programadores con sus agentes, las tres formas de entrar al catálogo (consultar, descargar y usarlo por MCP), lo que guarda y cómo cambia, de la propuesta a la versión nueva.', 'Full diagram of the system, from the video: two developers with their agents, the three ways into the catalogue (browse, download and use it over MCP), what it holds and how it changes, from proposal to new version.', 'El sistema entero en un plano del vídeo. Arriba, por dónde se entra y qué guarda el catálogo; abajo, cómo cambia: una mejora local se propone, el administrador la revisa y sale una versión nueva.', 'The whole system in one frame from the video. At the top, the ways in and what the catalogue holds; at the bottom, how it changes: a local improvement is proposed, the administrator reviews it and a new version comes out.') })}
+${el('p', `La edición general reúne ${CG.piezas.length} piezas. Hay ${TOTALES.peticiones} peticiones (incluidas la de inicio y las de consulta), ${CG.cifras.skills} skills y ${CG.cifras.hooks} hooks. Las 13 decisiones de arquitectura se consultan aparte. El edificio cuenta por separado las peticiones para tareas concretas.`, `The general edition contains ${CG.piezas.length} pieces. There are ${TOTALES.peticiones} prompts (including the starter prompt and reference material), ${CG.cifras.skills} skills and ${CG.cifras.hooks} hooks. The 13 architecture decisions are listed separately. The building counts prompts for individual tasks separately.`)}
+</div>
+${G.esquema}
+</div>
 <dl class="cifras">
-${c('', 348, 'capacidades', 'capacidades', 'capabilities')}
+${c('', CG.cifras.capacidades, 'capacidades', 'capacidades', 'capabilities')}
 ${c('', 14, 'dimensiones', 'dimensiones', 'dimensions')}
-${c('p', CG.cifras.peticiones, 'peticiones', 'peticiones', 'prompts')}
+${c('p', CG.cifras.peticiones, 'peticiones', 'peticiones para tareas', 'task prompts')}
 ${c('s', CG.cifras.skills, 'skills', 'skills', 'skills')}
 ${c('h', CG.cifras.hooks, 'hooks', 'hooks', 'hooks')}
 ${c('hueco', CG.cifras.sinPieza, 'sinPieza', 'huecos: capacidades sin pieza', 'gaps: capabilities without a piece')}
 </dl>
-${el('p', `Los <strong data-cifra="sinPieza">${CG.cifras.sinPieza}</strong> huecos también son información: te dicen dónde el libro explica algo pero todavía no trae nada listo para usar, y dónde tu agente tendrá que apañarse sin ayuda. Otras <strong data-cifra="conPiezaPropuesta">${CG.cifras.conPiezaPropuesta}</strong> capacidades solo tienen piezas cuyo sitio hemos propuesto nosotros y está pendiente de revisar; el catálogo lo indica en cada una. A las ${CG.cifras.peticiones} peticiones se suma la petición de arranque, que es la primera del libro. En total son ${CG.piezas.length} piezas: ${CG.cifras.peticiones + 1} peticiones, ${CG.cifras.skills} skills y ${CG.cifras.hooks} hooks. El catálogo del equipo añade lo suyo: dos peticiones, dos skills que adaptan dos del libro y nueve decisiones (ADR), cuatro de empresa y cinco de proyecto, una de ellas una excepción con fecha de caducidad. En él son ${CE.piezas.length} piezas y ${CE.cifras.sinPieza} huecos.`, `The <strong data-cifra="sinPieza">${CG.cifras.sinPieza}</strong> gaps are information too: they tell you where the book explains something but does not yet bring anything ready to use, and where your agent will have to manage without help. Another <strong data-cifra="conPiezaPropuesta">${CG.cifras.conPiezaPropuesta}</strong> capabilities only have pieces whose place we proposed ourselves, pending review; the catalogue says so on each one. On top of the ${CG.cifras.peticiones} prompts there is the starter prompt, the first one in the book. That makes ${CG.piezas.length} pieces in all: ${CG.cifras.peticiones + 1} prompts, ${CG.cifras.skills} skills and ${CG.cifras.hooks} hooks. The team catalogue adds its own: two prompts, two skills that adapt two from the book and nine decisions (ADRs), four of the company and five of the project, one of them an exception with an expiry date. That catalogue contains ${CE.piezas.length} pieces and ${CE.cifras.sinPieza} gaps.`, 'class="nota"')}
+${el('p', `Un hueco indica que una capacidad aún no tiene pieza propia en el catálogo. Para saber si tu aplicación la cubre hay que probarla. En otras <strong data-cifra="conPiezaPropuesta">${CG.cifras.conPiezaPropuesta}</strong> capacidades, la relación con sus piezas sigue en revisión. El equipo de ejemplo añade dos peticiones, dos skills adaptadas y nueve decisiones (cuatro de empresa y cinco de proyecto).`, `A gap means that a capability has no dedicated piece in the catalogue yet. To find out whether your application covers it, you need to test it. For another <strong data-cifra="conPiezaPropuesta">${CG.cifras.conPiezaPropuesta}</strong> capabilities, the links to their pieces are still under review. The example team adds two prompts, two adapted skills and nine decisions (four company and five project decisions).`, 'class="nota"')}
 </div>
 </section>
 
-<section class="seccion" id="entradas" aria-labelledby="entradas-t">
+${guarda({ entradas: `<section class="seccion" id="entradas" aria-labelledby="entradas-t">
 <div class="envoltorio">
 ${el('h2', 'Por dónde entrar, y qué hay de verdad en cada sitio', 'Where to start, and what is really there', 'id="entradas-t"')}
 <ul class="tarjetas">
-${tarjeta('libro', 'Catálogo del libro', 'Book catalogue', OK(), 'El edificio con las 14 dimensiones. Recorre las plantas, busca por problema y copia la petición que necesitas. Es el punto de partida.', 'The building with its 14 dimensions. Walk the floors, search by problem and copy the prompt you need. This is the starting point.', '../catalogosdd/', 'Abrir el edificio', 'Open the building')}
-${tarjeta('equipo', 'Catálogo del equipo', 'Team catalogue', OK(), 'Es el catálogo que crece: el de un equipo que hace suyo el del libro, y el que consulta tu agente. Tiene todo lo del libro y lo que ha aprobado el equipo del ejemplo: dos peticiones, dos skills adaptadas y nueve decisiones de arquitectura (ADR), una de ellas una excepción con fecha de caducidad. Nada entra sin que lo apruebe una persona.', 'This is the catalogue that grows: the one a team builds from the book\'s, and the one your agent consults. It holds everything in the book catalogue plus what the example team has approved: two prompts, two adapted skills and nine architecture decisions (ADRs), one of them an exception with an expiry date. Nothing goes in until a person approves it.', 'equipo/', 'Abrir el catálogo del equipo', 'Open the team catalogue')}
+${tarjeta('libro', 'Catálogo de activos agénticos', 'Agentic assets catalogue', OK(), 'El edificio con las 14 dimensiones. Recorre las plantas, busca por problema y copia la petición que necesitas. Es el punto de partida.', 'The building with its 14 dimensions. Walk the floors, search by problem and copy the prompt you need. This is the starting point.', '../catalogosdd/', 'Abrir el edificio', 'Open the building')}
 ${tarjeta('agente', 'Para tu agente', 'For your agent', OK(), 'Un servidor MCP (una forma estándar de darle herramientas a un agente): se ejecuta en tu máquina, no cambia el catálogo y cabe en un único fichero; el catálogo lo lee de esta web o de una copia tuya. Tu agente busca en el catálogo y te dice qué le falta a tu aplicación. Se instala en dos órdenes.', 'An MCP server (a standard way of giving tools to an agent): it runs on your machine, never changes the catalogue and fits in a single file; it reads the catalogue from this site or from a copy of yours. Your agent searches the catalogue and tells you what your app is missing. It installs in two commands.', 'agentes.html', 'Conectar mi agente', 'Connect my agent')}
-${tarjeta('descargas', 'Descargas', 'Downloads', OK(), 'Los dos catálogos enteros, en un índice <code>catalogo.json</code> y un zip con las piezas, con su versión, su fecha y su huella para comprobar que no han cambiado.', 'Both catalogues in full: a <code>catalogo.json</code> index and a zip containing the pieces, with their version, date and checksum so you can check that they have not changed.', 'descargas.html', 'Ir a las descargas', 'Go to downloads')}
-${tarjeta('doc', 'Documentación', 'Documentation', OK(), 'Tres recorridos paso a paso: consulto el catálogo, lo usa mi agente y lo administro. Y un glosario con las palabras de la casa.', 'Three walkthroughs: browsing the catalogue, letting your agent use it, and running it for your team. Plus a glossary of the terms used here.', 'documentacion.html', 'Leer la documentación', 'Read the documentation')}
+${tarjeta('descargas', 'Descargas', 'Downloads', OK(), 'Descarga el paquete del Mapa de valor, el catálogo general o el del equipo de ejemplo. Comprueba la huella de cada fichero antes de usarlo.', 'Download the value map package, the general catalogue or the example team catalogue. Check the checksum of each file before using it.', 'descargas.html', 'Ir a las descargas', 'Go to downloads')}
+${tarjeta('doc', 'Documentación', 'Documentation', OK(), 'Prueba una petición, conecta tu agente o aprende a gestionar el catálogo de tu equipo.', 'Try a prompt, connect your agent or learn to manage your team’s catalogue.', 'documentacion.html', 'Leer la documentación', 'Read the documentation')}
 </ul>
 <div class="secundarias">
-<div class="secundaria">${etq('ok', 'El primero, publicado', 'First one out')}<p>${el('a', 'Vídeos', 'Videos', 'href="videos.html"')}: ${el('span', 'el primero, el que explica el sistema entero, está <a href="#video">arriba</a>. La serie que lo cuenta etapa a etapa está en preparación.', 'the first one, which explains the whole system, is <a href="#video">above</a>. The series that tells it stage by stage is in preparation.')}</p></div>
+<div class="secundaria">${etq('ok', 'En abierto', 'Free to watch')}<p>${el('a', 'Vídeos de activos agénticos', 'Agentic asset videos', 'href="videos.html"')} · ${el('span', 'Mira cómo se usa el catálogo y qué cambia al preparar un proyecto para el agente.', 'See how to use the catalogue and what changes when you prepare a project for your agent.')}</p></div>
 <div class="secundaria">${etq('info', 'Resumen', 'Summary')}<p>${el('a', 'El caso', 'The case', 'href="caso.html"')}: ${el('span', 'la historia de una aplicación de tickets de gastos que crece, y qué parte del sistema hace falta en cada etapa.', 'the story of an expense-receipts app that grows, and which part of the system each stage needs.')}</p></div>
 </div>
 </div>
-</section>
+</section>` })}
 
 <section class="seccion" id="empieza" aria-labelledby="empieza-t">
 <div class="envoltorio">
 ${el('h2', 'Empieza por aquí', 'Start here', 'id="empieza-t"')}
-${el('p', 'No tienes que elegir entre los dos. Para mirar, empieza por el catálogo del libro, que es el que explican estas páginas. Tu agente lee el del equipo, que tiene todo lo del libro y lo que el equipo ha aprobado después: existe para que se vea cómo crece un catálogo cuando un equipo lo hace suyo.', 'You do not have to choose between the two. To look around, start with the book catalogue, which is the one these pages explain. Your agent reads the team catalogue, which holds everything in the book catalogue plus what the team has approved since: it exists to show how a catalogue grows once a team makes it its own.', 'class="texto"')}
+${el('p', `Con P-150 puedes crear una aplicación o revisar la que ya tienes. Debajo de la petición encontrarás <a href="../catalogosdd/arranque/#antes">cómo trabaja el método, paso a paso</a>.`, `Use P-150 to build an application or review an existing one. Below the prompt you can see <a href="../catalogosdd/arranque/#antes">how the method works, step by step</a>.`)}
 <div class="dos">
 <div class="panel">
-${el('h3', 'Si eres una persona', 'If you are a person')}
+${el('h3', `Con la petición de inicio`, `With the starter prompt`)}
 <ol>
-<li>${el('span', 'Abre el <a href="../catalogosdd/">catálogo del libro</a> y mira las plantas de colores.', 'Open the <a href="../catalogosdd/">book catalogue</a> and look at the coloured floors.')}</li>
-<li>${el('span', 'Elige la planta donde sientas que te falta algo, o prueba la <a href="../catalogosdd/#/arranque">petición de arranque</a>, pensada para empezar bien un proyecto.', 'Pick the floor where you feel something is missing, or try the <a href="../catalogosdd/#/arranque">starter prompt</a>, made for beginning a project properly.')}</li>
-<li>${el('span', 'Copia la petición, que aparece en una caja verde, y pégala en tu agente.', 'Copy the prompt, which appears in a green box, and paste it into your agent.')}</li>
+<li>${el('span', `Pega la <a href="../catalogosdd/arranque/">Petición de inicio (P-150)</a> en tu agente. En una carpeta vacía, describe al final la aplicación que quieres. Si ya hay una, el agente prueba una copia antes de proponer cambios.`, `Paste the <a href="../catalogosdd/arranque/">starter prompt (P-150)</a> into your agent. In an empty folder, describe the application you want at the end of the prompt. If you already have one, the agent tests a copy before suggesting changes.`)}</li>
+<li>${el('span', `Revisa los ejemplos y elige qué quieres mejorar. Si aceptas, <a href="../catalogosdd/#/s/S-mapa-valor">S-mapa-valor</a> guía al agente planta por planta. Con <a href="../catalogosdd/#/h/H-10">H-10</a> instalado, sigue mientras avance; si se atasca cinco veces seguidas, termina y te dice qué queda abierto.`, `Review the examples and choose what to improve. If you agree, <a href="../catalogosdd/#/s/S-mapa-valor">S-mapa-valor</a> guides the agent through each floor. With <a href="../catalogosdd/#/h/H-10">H-10</a> installed, it carries on while it makes progress; if it gets stuck five times in a row, it stops and tells you what is still open.`)}</li>
+<li>${el('span', `En <code>docs/value-map.html</code> verás las pruebas, los descartes con su motivo y las preguntas que esperan tu respuesta. Mira <a href="mapa-de-activos.html?lang=es#en-un-proyecto">el antes y el ahora de un proyecto</a>.`, `Open <code>docs/value-map.html</code> to see the evidence, reasons for exclusions and questions awaiting your reply. Compare <a href="mapa-de-activos.html?lang=en#in-a-project">a project before and after the review</a>.`)}</li>
 </ol>
 <a class="boton boton--principal" href="../catalogosdd/">${el('span', 'Abrir el catálogo', 'Open the catalogue')}</a>
 </div>
 <div class="panel">
-${el('h3', 'Si traes un agente', 'If you bring an agent')}
+${el('h3', `Si quieres conectar al agente`, `Connecting your agent`)}
+${el('p', `El servidor MCP permite consultar el catálogo. Para activar H-10 hay que instalarlo con tu permiso desde el <a href="descargas.html#mapa">paquete del mapa</a>.`, `The MCP server lets the agent search the catalogue. Activating H-10 requires your permission to install it from the <a href="descargas.html#mapa">value map package</a>.`, '', 'index.paquete')}
 ${el('p', 'Con Claude Code, son dos órdenes (necesitas Node 20 o posterior). Antes, lee el <a href="aviso-legal.html">aviso legal</a>: la segunda orden termina con <code>--acepto-aviso=1</code>, y al escribirla lo aceptas.', 'With Claude Code it takes two commands (you need Node 20 or later). First read the <a href="aviso-legal.html">legal notice</a>: the second command ends with <code>--acepto-aviso=1</code>, and by typing it you accept the notice.', 'class="aviso-aceptar"', 'inicio.agenteAviso')}
 ${bloqueCodigo('1. Descarga el servidor', CMD1, '1. Download the server')}
 ${bloqueCodigo('2. Añádelo a Claude Code', CMD2, '2. Add it to Claude Code')}
@@ -478,15 +540,18 @@ ${el('p', 'La segunda se escribe dentro de la carpeta de tu proyecto. Si no has 
 
 <section class="seccion" id="repositorios" aria-labelledby="repositorios-t">
 <div class="envoltorio">
-${el('h2', 'Los dos repositorios públicos', 'The two public repositories', 'id="repositorios-t"')}
-${el('p', 'Todo esto está en GitHub, en dos repositorios públicos con licencia MIT: el del sistema y el del ejemplo. Un repositorio es una carpeta de código con todo su historial de cambios, y para tener una copia en tu ordenador se <em>clona</em> con git. Para usar el catálogo no necesitas clonar ninguno de los dos: la web y el servidor MCP funcionan sin descargar nada. Te sirven si quieres montar el catálogo de tu empresa, ver cómo está hecho por dentro o comprobar lo que hizo el agente en cada etapa del ejemplo.', 'All of this is on GitHub, in two public repositories under the MIT licence: the system one and the example one. A repository is a folder of code together with its full history of changes, and to get a copy on your computer you <em>clone</em> it with git. You do not need to clone either of them to use the catalogue: the website and the MCP server work without downloading anything. They are useful if you want to set up your company\'s catalogue, see how it is built inside or check what the agent did at each stage of the example.', 'class="texto"')}
-${diagrama('mapa', 'Esquema de los dos repositorios. El del sistema, conocimiento-agentico, con sus carpetas: admin/propuestas/ (el buzón), ediciones/, catalog/, equipo/, build/, dist/, mcp/ y web/. De mcp/ sale el servidor que consulta tu agente, de web/ sale la web, y tu agente puede dejar mejoras en el buzón con propose. Debajo, el del ejemplo, tickets-por-etapas, con las etapas 0 y 1, 2, 3 y 5 (la 4 está por hacer); al buzón llegan las mejoras que propone tu agente, y las que hay ahora salieron de las etapas del ejemplo.', 'Diagram of the two repositories. The system one, conocimiento-agentico, with its folders: admin/propuestas/ (the mailbox), ediciones/, catalog/, equipo/, build/, dist/, mcp/ and web/. From mcp/ comes the server your agent consults, from web/ comes the website, and your agent can leave improvements in the mailbox with propose. Below, the example one, tickets-por-etapas, with stages 0 and 1, 2, 3 and 5 (stage 4 is still to do); improvements your agent proposes arrive in the mailbox, and the ones there now came out of the example’s stages.', 'Qué hay en cada uno. El del sistema tiene una carpeta para cada parte, y de ahí salen la web y el servidor MCP. El del ejemplo guarda las etapas de la aplicación de tickets, y de ellas salieron las propuestas que hay en el buzón.', 'What each one holds. The system repository has a folder for each part, and the website and the MCP server come out of it. The example repository keeps the stages of the receipts app, and the proposals in the mailbox came out of them.')}
-
-${el('h3', `<a href="${REPO}" ${EXT}>conocimiento-agentico</a>: el sistema`, `<a href="${REPO}" ${EXT}>conocimiento-agentico</a>: the system`, 'id="repo-sistema"')}
-${el('p', '<strong>Qué es.</strong> El catálogo del libro y el del equipo de ejemplo, el generador que los comprueba y los publica, el servidor MCP, el buzón de propuestas con su control de aprobación, las versiones selladas y el código de estas páginas.', '<strong>What it is.</strong> The book catalogue and the example team\'s catalogue, the generator that checks and publishes them, the MCP server, the proposals mailbox with its approval control, the sealed editions and the code of these pages.')}
-${el('p', '<strong>Para quién es.</strong> Para quien quiere montar el catálogo de su equipo o de su empresa, o entender cómo funciona por dentro. Si solo quieres que tu agente consulte el catálogo, no te hace falta: basta con <a href="agentes.html">conectar el MCP</a>.', '<strong>Who it is for.</strong> For anyone who wants to set up a catalogue for their team or company, or understand how it works inside. If you only want your agent to consult the catalogue, you do not need it: <a href="agentes.html">connecting the MCP</a> is enough.')}
-${el('p', '<strong>Qué carpeta es qué.</strong>', '<strong>Which folder is which.</strong>')}
-<dl class="glosario carpetas">
+${el('h2', 'Los dos repositorios públicos', 'The two public repositories', 'id="repositorios-t"')}${guarda({
+  // Se registran en el orden de siempre, para que las claves index.N no cambien; abajo se colocan en la página.
+  r122: el('p', 'Todo esto está en GitHub, en dos repositorios públicos con licencia MIT: el del sistema y el del ejemplo. Un repositorio es una carpeta de código con todo su historial de cambios, y para tener una copia en tu ordenador se <em>clona</em> con git. Para usar el catálogo no necesitas clonar ninguno de los dos: la web se consulta sin instalar nada y el servidor MCP es un solo fichero que se descarga aparte. Te sirven si quieres montar el catálogo de tu empresa, ver cómo está hecho por dentro o comprobar lo que hizo el agente en cada etapa del ejemplo.', 'All of this is on GitHub, in two public repositories under the MIT licence: the system one and the example one. A repository is a folder of code together with its full history of changes, and to get a copy on your computer you <em>clone</em> it with git. You do not need to clone either of them to use the catalogue: you can browse the website without installing anything, and the MCP server is a single file you download separately. They are useful if you want to set up your company\'s catalogue, see how it is built inside or check what the agent did at each stage of the example.', 'class="texto"'),
+  mapa: diagrama('mapa', 'Esquema de los dos repositorios. El del sistema, conocimiento-agentico, con sus carpetas: admin/propuestas/ (el buzón), ediciones/, catalog/, equipo/, build/, dist/, mcp/ y web/. De mcp/ sale el servidor que consulta tu agente, de web/ sale la web, y tu agente puede dejar mejoras en el buzón con propose. Debajo, el del ejemplo, tickets-por-etapas, con las etapas 0 y 1, 2, 3 y 5 (la 4 está por hacer); al buzón llegan las mejoras que propone tu agente, y las que hay ahora salieron de las etapas del ejemplo.', 'Diagram of the two repositories. The system one, conocimiento-agentico, with its folders: admin/propuestas/ (the mailbox), ediciones/, catalog/, equipo/, build/, dist/, mcp/ and web/. From mcp/ comes the server your agent consults, from web/ comes the website, and your agent can leave improvements in the mailbox with propose. Below, the example one, tickets-por-etapas, with stages 0 and 1, 2, 3 and 5 (stage 4 is still to do); improvements your agent proposes arrive in the mailbox, and the ones there now came out of the example’s stages.', 'Qué hay en cada uno. El del sistema tiene una carpeta para cada parte, y de ahí salen la web y el servidor MCP. El del ejemplo guarda las etapas de la aplicación de tickets, y de ellas salieron las propuestas que hay en el buzón.', 'What each one holds. The system repository has a folder for each part, and the website and the MCP server come out of it. The example repository keeps the stages of the receipts app, and the proposals in the mailbox came out of them.'),
+  sCarpetas: el('summary', 'Estructura del repositorio del sistema', 'System repository structure', '', 'index.detalle.carpetas'),
+  sPasos: el('summary', 'Cinco pasos para montar el sistema', 'Five steps to set up the system', '', 'index.detalle.pasos'),
+  sEjemplo: el('summary', 'Leer las etapas y repetir el ejemplo', 'Read the stages and rerun the example', '', 'index.detalle.ejemplo'),
+  h3s: el('h3', `<a href="${REPO}" ${EXT}>conocimiento-agentico</a>: el sistema`, `<a href="${REPO}" ${EXT}>conocimiento-agentico</a>: the system`, 'id="repo-sistema"'),
+  p126: el('p', '<strong>Qué es.</strong> El catálogo del libro y el del equipo de ejemplo, el generador que los comprueba y los publica, el servidor MCP, el buzón de propuestas con su control de aprobación, las versiones selladas y el código de estas páginas.', '<strong>What it is.</strong> The book catalogue and the example team\'s catalogue, the generator that checks and publishes them, the MCP server, the proposals mailbox with its approval control, the sealed editions and the code of these pages.'),
+  p127: el('p', '<strong>Para quién es.</strong> Para quien quiere montar el catálogo de su equipo o de su empresa, o entender cómo funciona por dentro. Si solo quieres que tu agente consulte el catálogo, no te hace falta: basta con <a href="agentes.html">conectar el MCP</a>.', '<strong>Who it is for.</strong> For anyone who wants to set up a catalogue for their team or company, or understand how it works inside. If you only want your agent to consult the catalogue, you do not need it: <a href="agentes.html">connecting the MCP</a> is enough.'),
+  p128: el('p', '<strong>Qué carpeta es qué.</strong>', '<strong>Which folder is which.</strong>'),
+  dl: `<dl class="glosario carpetas">
 ${[
     ['catalog/', 'El catálogo del libro, pieza a pieza: las peticiones, las skills, los hooks y las capacidades que cubren. No cambia por lo que haga un equipo.', 'The book catalogue, piece by piece: the prompts, the skills, the hooks and the capabilities they cover. Nothing a team does changes it.'],
     ['equipo/', 'Lo propio de tu equipo: sus piezas y sus decisiones de arquitectura (ADR), ya aprobadas. En <code>base.json</code> está quién puede aprobar y de qué versión del libro partes.', 'Your team\'s own content: its pieces and its architecture decisions (ADRs), already approved. <code>base.json</code> says who may approve and which version of the book catalogue you start from.'],
@@ -498,10 +563,10 @@ ${[
     ['web/', 'Estas páginas y el edificio 3D. <code>publicar.mjs</code> las monta en una carpeta para verlas en local.', 'These pages and the 3D building. <code>publicar.mjs</code> assembles them in a folder so you can view them locally.'],
     ['docs/', 'El formato del catálogo, explicado campo a campo.', 'The catalogue format, explained field by field.'],
   ].map(([c, es, en]) => `<dt><code>${c}</code></dt><dd>${el('span', es, en)}</dd>`).join('\n')}
-</dl>
-${el('p', '<strong>Qué hacer con él.</strong> Cinco pasos, y los tres primeros funcionan hoy con el catálogo de ejemplo:', '<strong>What to do with it.</strong> Five steps, and the first three work today with the example catalogue:')}
-${diagrama('camino', 'Escalera de cinco pasos que acaba en el edificio del catálogo: 1, clónalo (git clone); 2, pruébalo con el ejemplo (node --test); 3, conecta tu agente (claude mcp add); 4, propón y aprueba (propose y propuestas.mjs); 5, hazlo tuyo (equipo/base.json). Arriba, el catálogo de tu empresa, con cada versión sellada y con su huella en ediciones/. Solo hace falta git y Node 20 o posterior.', 'A five-step staircase that ends at the catalogue building: 1, clone it (git clone); 2, try it with the example (node --test); 3, connect your agent (claude mcp add); 4, propose and approve (propose and propuestas.mjs); 5, make it yours (equipo/base.json). At the top, your company\'s catalogue, with every version sealed and checksummed in ediciones/. All you need is git and Node 20 or later.', 'Los tres primeros los puedes hacer hoy con el catálogo de ejemplo tal cual. El cuarto necesita que tu nombre esté entre quienes aprueban, y el quinto lo convierte en el catálogo de tu empresa.', 'You can do the first three today with the example catalogue as it is. The fourth needs your name among the approvers, and the fifth turns it into your company\'s catalogue.')}
-<ol class="pasos">
+</dl>`,
+  p138: el('p', '<strong>Qué hacer con él.</strong> Cinco pasos, y los tres primeros funcionan hoy con el catálogo de ejemplo:', '<strong>What to do with it.</strong> Five steps, and the first three work today with the example catalogue:'),
+  cam: diagrama('camino', 'Escalera de cinco pasos que acaba en el edificio del catálogo: 1, clónalo (git clone); 2, pruébalo con el ejemplo (node --test); 3, conecta tu agente (claude mcp add); 4, propón y aprueba (propose y propuestas.mjs); 5, hazlo tuyo (equipo/base.json). Arriba, el catálogo de tu empresa, con cada versión sellada y con su huella en ediciones/. Solo hace falta git y Node 20 o posterior.', 'A five-step staircase that ends at the catalogue building: 1, clone it (git clone); 2, try it with the example (node --test); 3, connect your agent (claude mcp add); 4, propose and approve (propose and propuestas.mjs); 5, make it yours (equipo/base.json). At the top, your company\'s catalogue, with every version sealed and checksummed in ediciones/. All you need is git and Node 20 or later.', 'Los tres primeros los puedes hacer hoy con el catálogo de ejemplo tal cual. El cuarto necesita que tu nombre esté entre quienes aprueban, y el quinto lo convierte en el catálogo de tu empresa.', 'You can do the first three today with the example catalogue as it is. The fourth needs your name among the approvers, and the fifth turns it into your company\'s catalogue.'),
+  ol: `<ol class="pasos">
 <li>${el('span', '<strong>Clónalo.</strong> Necesitas git y Node 20 o posterior (<code>node --version</code> te dice cuál tienes), y nada más: no hay que instalar dependencias, ni crear cuentas, ni montar una base de datos.', '<strong>Clone it.</strong> You need git and Node 20 or later (<code>node --version</code> tells you which one you have), and nothing else: no dependencies to install, no accounts, no database.')}
 ${bloqueCodigo('Terminal', `git clone ${REPO}.git\ncd conocimiento-agentico`, 'Terminal')}</li>
 <li>${el('span', '<strong>Pruébalo con el catálogo de ejemplo.</strong> La primera orden pasa las pruebas, y deben pasar todas. La segunda vuelve a generar los catálogos en <code>dist/</code>; si encuentra un error, no escribe nada y te dice por qué.', '<strong>Try it with the example catalogue.</strong> The first command runs the tests, and they should all pass. The second rebuilds the catalogues in <code>dist/</code>; if it finds an error, it writes nothing and tells you why.')}
@@ -513,12 +578,11 @@ ${bloqueCodigo('Terminal', 'claude mcp add conocimiento-agentico -- \\\n  node /
 <li>${el('span', `<strong>Hazlo el catálogo de tu empresa.</strong> Partes del ejemplo y quitas lo suyo: sus piezas <code>EQ-…</code> de <code>equipo/artifacts/</code>, sus propuestas de <code>admin/propuestas/</code> y sus ediciones selladas. Después pones en <code>equipo/base.json</code> el nombre de tu catálogo y quién puede aprobar, generas, y tu primera aprobación es tu primera versión. La receta completa, fichero a fichero, está en el <a href="${REPO}/blob/main/LEEME.md#crear-el-cat%C3%A1logo-de-tu-equipo" ${EXT}>LEEME del repositorio</a>.`, `<strong>Make it your company's catalogue.</strong> You start from the example and remove its content: its <code>EQ-…</code> pieces from <code>equipo/artifacts/</code>, its proposals from <code>admin/propuestas/</code> and its sealed editions. Then you put your catalogue's name and who may approve in <code>equipo/base.json</code>, build, and your first approval becomes your first version. The full recipe, file by file, is in the <a href="${REPO}/blob/main/LEEME.md#crear-el-cat%C3%A1logo-de-tu-equipo" ${EXT}>repository's LEEME</a> (in Spanish).`)}
 ${bloqueCodigo('equipo/base.json, el bloque «equipo»', '"equipo": {\n  "nombre": { "es": "Catálogo de Mi Equipo" },\n  "version": "0.1.0",\n  "fecha": "2026-12-07",\n  "aprobadores": ["Ana Prueba"],\n  "aprobadoresEmpresa": ["Ana Prueba"]\n}', 'equipo/base.json, the “equipo” block')}
 ${el('p', 'Cuando salga una versión nueva del catálogo del libro, eres tú quien la fija en <code>equipo/base.json</code>. Recibir lo nuevo del libro sin perder lo tuyo aún no está hecho: está <a href="#en-camino">en camino</a>.', 'When a new version of the book catalogue comes out, you pin it yourself in <code>equipo/base.json</code>. Taking in what is new in the book without losing your own content is not done yet: it is <a href="#en-camino">on the way</a>.', 'class="nota"')}</li>
-</ol>
-
-${el('h3', `<a href="${EJEMPLO}" ${EXT}>tickets-por-etapas</a>: el ejemplo`, `<a href="${EJEMPLO}" ${EXT}>tickets-por-etapas</a>: the example`, 'id="repo-ejemplo"')}
-${el('p', '<strong>Qué es.</strong> Los registros de la aplicación de tickets de gastos que cuenta <a href="caso.html">el caso</a>, que un agente construye y rehace por etapas. Hay una carpeta para las etapas 0 y 1 (una persona), otra para la 2 (sus compañeros), otra para la 3 (la empresa y sus normas) y otra para la 5 (dos programadores, cada uno con su agente). La 4, quién aprueba el gasto, está por hacer. En cada una están las peticiones, lo que respondió el agente, cómo se midió y la aplicación tal como quedó en cada ronda.', '<strong>What it is.</strong> The records of the expense-receipts app described in <a href="caso.html">the case study</a>, which an agent builds and rebuilds stage by stage. There is one folder for stages 0 and 1 (one person), one for stage 2 (their colleagues), one for stage 3 (the company and its rules) and one for stage 5 (two developers, each with their own agent). Stage 4, who approves the expense, is still to do. Each one holds the requests, what the agent replied, how it was measured and the app as it was left after each round.')}
-${el('p', '<strong>Para quién es.</strong> Para quien quiere comprobar con sus propios ojos lo que contamos en estas páginas, o ver cómo trabaja un agente con el catálogo y sin él. Es material de ejemplo, no un producto.', '<strong>Who it is for.</strong> For anyone who wants to check for themselves what these pages say, or see how an agent works with the catalogue and without it. It is example material, not a product.')}
-${el('p', '<strong>Qué hacer con él.</strong> Lo más fácil es leer el resumen de la etapa que te interese:', '<strong>What to do with it.</strong> The easiest thing is to read the summary of the stage you are interested in:')}
+</ol>`,
+  h3e: el('h3', `<a href="${EJEMPLO}" ${EXT}>tickets-por-etapas</a>: el ejemplo`, `<a href="${EJEMPLO}" ${EXT}>tickets-por-etapas</a>: the example`, 'id="repo-ejemplo"'),
+  p153: el('p', '<strong>Qué es.</strong> Los registros de la aplicación de tickets de gastos que cuenta <a href="caso.html">el caso</a>, que un agente construye y rehace por etapas. Hay una carpeta para las etapas 0 y 1 (una persona), otra para la 2 (sus compañeros), otra para la 3 (la empresa y sus normas) y otra para la 5 (dos programadores, cada uno con su agente). La 4, quién aprueba el gasto, está por hacer. En cada una están las peticiones, lo que respondió el agente, cómo se midió y la aplicación tal como quedó en cada ronda.', '<strong>What it is.</strong> The records of the expense-receipts app described in <a href="caso.html">the case study</a>, which an agent builds and rebuilds stage by stage. There is one folder for stages 0 and 1 (one person), one for stage 2 (their colleagues), one for stage 3 (the company and its rules) and one for stage 5 (two developers, each with their own agent). Stage 4, who approves the expense, is still to do. Each one holds the requests, what the agent replied, how it was measured and the app as it was left after each round.'),
+  p154: el('p', '<strong>Para quién es.</strong> Para quien quiere comprobar con sus propios ojos lo que contamos en estas páginas, o ver cómo trabaja un agente con el catálogo y sin él. Es material de ejemplo, no un producto.', '<strong>Who it is for.</strong> For anyone who wants to check for themselves what these pages say, or see how an agent works with the catalogue and without it. It is example material, not a product.'),
+  ej: `${el('p', '<strong>Qué hacer con él.</strong> Lo más fácil es leer el resumen de la etapa que te interese:', '<strong>What to do with it.</strong> The easiest thing is to read the summary of the stage you are interested in:')}
 <ul>
 <li>${el('span', `<a href="${EJEMPLO}/blob/main/etapa-2-companeros/RESUMEN.md" ${EXT}>Etapa 2</a>: la aplicación pasa a tener cuentas, en seis rondas con y sin catálogo. Es el ejercicio mejor contado, con tablas y los errores de quien lo hizo.`, `<a href="${EJEMPLO}/blob/main/etapa-2-companeros/RESUMEN.md" ${EXT}>Stage 2</a>: the app gets user accounts, over six rounds with and without the catalogue. It is the best documented exercise, with tables and the mistakes made by the person who ran it.`)}</li>
 <li>${el('span', `<a href="${RESUMEN3}" ${EXT}>Etapa 3</a>: rehacerla según la norma de la empresa sin perder funciones ni tickets, en tres rondas.`, `<a href="${RESUMEN3}" ${EXT}>Stage 3</a>: rebuilding it to the company standard without losing features or receipts, over three rounds.`)}</li>
@@ -526,7 +590,28 @@ ${el('p', '<strong>Qué hacer con él.</strong> Lo más fácil es leer el resume
 </ul>
 ${el('p', 'También puedes repetir una comprobación. En las etapas 2 y 3, cada ronda guarda la aplicación tal como quedó en un fichero <code>fotos.bundle</code>, que se clona con git. Con git y Node 22.13 o posterior, esto saca la aplicación de la ronda D de la etapa 2 y le pasa las comprobaciones por HTTP, como un usuario:', 'You can also repeat a check. In stages 2 and 3, each round keeps the app as it was left in a <code>fotos.bundle</code> file, which you clone with git. With git and Node 22.13 or later, this checks out the round D app from stage 2 and runs the checks against it over HTTP, as a user would:')}
 ${bloqueCodigo('Terminal', `git clone ${EJEMPLO}.git\ncd tickets-por-etapas\ngit clone etapa-2-companeros/registro/ronda-d/fotos.bundle /tmp/ronda-d\nnode etapa-2-companeros/comprobaciones/acceso.mjs --ronda d \\\n  --app /tmp/ronda-d --salida /tmp/d.json`, 'Terminal')}
-${el('p', `La última línea debe decir <code>Ronda D: 45 bien · 0 mal · 9 datos</code>. Para repetir una ronda entera con el agente hacen falta Codex y, en las rondas con catálogo, el servidor MCP del sistema. El <a href="${EJEMPLO}/blob/main/LEEME.md" ${EXT}>LEEME del ejemplo</a> explica qué necesitas en cada etapa.`, `The last line should read <code>Ronda D: 45 bien · 0 mal · 9 datos</code> (45 passed, 0 failed, 9 data). To repeat a whole round with the agent you need Codex and, for the rounds with the catalogue, the system's MCP server. The <a href="${EJEMPLO}/blob/main/LEEME.md" ${EXT}>example's LEEME</a> (in Spanish) explains what you need for each stage.`, 'class="nota"')}
+${el('p', `La última línea debe decir <code>Ronda D: 45 bien · 0 mal · 9 datos</code>. Para repetir una ronda entera con el agente hacen falta Codex y, en las rondas con catálogo, el servidor MCP del sistema. El <a href="${EJEMPLO}/blob/main/LEEME.md" ${EXT}>LEEME del ejemplo</a> explica qué necesitas en cada etapa.`, `The last line should read <code>Ronda D: 45 bien · 0 mal · 9 datos</code> (45 passed, 0 failed, 9 data). To repeat a whole round with the agent you need Codex and, for the rounds with the catalogue, the system's MCP server. The <a href="${EJEMPLO}/blob/main/LEEME.md" ${EXT}>example's LEEME</a> (in Spanish) explains what you need for each stage.`, 'class="nota"')}`,
+})}
+<div class="inicio-explicacion inicio-repos-resumen"><div>${G.r122}<div class="inicio-repo-resumen">${G.h3s}
+${G.p126}
+${G.p127}</div><div class="inicio-repo-resumen">${G.h3e}
+${G.p153}
+${G.p154}</div></div>
+${G.mapa}</div>
+<div class="inicio-repo-detalles">
+<details class="inicio-repo-detalle">${G.sCarpetas}<div class="inicio-repo-detalle__contenido">
+${G.p128}
+${G.dl}
+</div></details>
+<details class="inicio-repo-detalle">${G.sPasos}<div class="inicio-repo-detalle__contenido">
+${G.p138}
+${G.cam}
+${G.ol}
+</div></details>
+<details class="inicio-repo-detalle">${G.sEjemplo}<div class="inicio-repo-detalle__contenido">
+${G.ej}
+</div></details>
+</div>
 </div>
 </section>
 
@@ -548,16 +633,16 @@ ${camino('Observatorio', 'Observatory', 'Ver qué piezas se usan, cuáles no y d
 <section class="seccion" id="origen" aria-labelledby="origen-t">
 <div class="envoltorio">
 ${el('h2', 'De dónde sale el conocimiento', 'Where the knowledge comes from', 'id="origen-t"')}
-${el('p', 'Las piezas del catálogo salen del libro <em>Desarrollo agéntico de software basado en especificaciones</em>, de Roberto Canales Mora: las peticiones, las skills y los hooks. La mayoría lleva la página del libro donde se explica; 52 todavía no (30 skills y 22 peticiones). Nuestras son tres cosas: el sitio de 34 piezas en el edificio, es decir, qué capacidad cubren, que aparecen como «propuesta» hasta que el autor las revise; la frase que describe 243 capacidades, que redactamos nosotros y está revisada contra el texto del libro; y cuatro skills escritas para el catálogo, que el libro todavía no trae y que están entre esas 34 piezas. Dos son las que la petición de arranque pide al agente que cree, <code>comprobar-dependencias</code> y <code>detectar-vulnerabilidades</code>. Las otras dos, <code>datos-sensibles</code> y <code>auditar-agente</code>, desarrollan lo que el libro explica sobre esos riesgos y se inspiran en piezas que un lector hizo para su equipo: cuando la idea de una pieza es de otra persona, su ficha lo dice en «Reconocimiento». De los 7 hooks está la configuración, no el código, y por eso figuran como incompletos: se pueden leer, pero no instalar tal cual. Si quieres entender el porqué de una pieza, el libro es el sitio.', 'The pieces in the catalogue come from the book <em>Agentic Specification-Driven Software Development</em>, by Roberto Canales Mora: the prompts, the skills and the hooks. Most carry the page of the book where they are explained; 52 do not yet (30 skills and 22 prompts). Three things are ours: where 34 pieces sit in the building, that is, which capability they cover, shown as «propuesta» (proposed) until the author reviews them; the descriptions of 243 capabilities, which we wrote ourselves and have checked against the text of the book; and four skills written for the catalogue, which the book does not include yet and which are among those 34 pieces. Two are the ones the starter prompt asks the agent to create, <code>check-dependencies</code> and <code>detect-vulnerabilities</code>. The other two, <code>sensitive-data</code> and <code>audit-agent</code>, develop what the book explains about those risks and are inspired by pieces a reader made for his team: when the idea behind a piece is someone else\'s, its record says so under “Credit”. For the 7 hooks there is the configuration but not the code, which is why they show as incomplete: you can read them, but not install them as they are. If you want to understand why a piece exists, the book is the place.', 'class="texto"')}
+${el('p', `La base del catálogo es el libro <em>Desarrollo agéntico de software basado en especificaciones</em>, de Roberto Canales Mora. Las fichas indican la procedencia de cada pieza y la página cuando está disponible. Algunas, como P-150, se han escrito para el catálogo. Si la idea procede de otra persona, se indica en «Reconocimiento». Es el caso de las skills <code>datos-sensibles</code> y <code>auditar-agente</code>.`, `The catalogue is based on <em>Agentic Specification-Driven Software Development</em> by Roberto Canales Mora. Each entry gives the source of the piece and a page number where available. Some pieces, including P-150, were written for the catalogue. The “Credit” section acknowledges ideas from others, as in the <code>sensitive-data</code> and <code>audit-agent</code> skills.`, 'class="texto"')}
 <p>${LIBROPAG()} · ${el('span', `<a href="${LEAN}" ${EXT}>PDF en Leanpub</a>`, `<a href="${LEAN_EN}" ${EXT}>PDF on Leanpub</a>`, '', 'pie.leanpub')} · ${el('span', `<a href="${AMZ}" ${EXT}>Tapa blanda en Amazon</a>`, `<a href="${AMZ_EN}" ${EXT}>Paperback on Amazon</a>`, '', 'pie.papel')} · ${el('span', `<a href="${KIN}" ${EXT}>Kindle en Amazon</a>`, `<a href="${KIN_EN}" ${EXT}>Kindle on Amazon</a>`, '', 'pie.kindle')}</p>
 </div>
 </section>`;
-  pages.index = documento('index', TX.es['index.titulo'], TX.en['index.titulo'], body, null, CSP_VIDEO);
+  pages.index = documento('index', TX.es['index.titulo'], TX.en['index.titulo'], body.replace('@@ENTRADAS@@', G.entradas), null, CSP_VIDEO);
 }
 
 // ================= AGENTES =================
 {
-  empieza('agentes', 'Conecta tu agente al catálogo (MCP) | Conocimiento agéntico', 'Connect your agent to the catalogue (MCP) | Agentic knowledge');
+  empieza('agentes', 'Conecta tu agente al catálogo (MCP) | Activos agénticos', 'Connect your agent to the catalogue (MCP) | Agentic assets');
   const herr = (nom, es, en, preg, pregEn) => `<div class="herramienta"><h3>${nom}</h3>${el('p', es, en)}${el('p', preg, pregEn, 'class="pregunta"')}</div>`;
   const body = `
 <section class="hero">
@@ -565,7 +650,7 @@ ${el('p', 'Las piezas del catálogo salen del libro <em>Desarrollo agéntico de 
 <div>
 ${el('p', 'Para tu agente', 'For your agent', 'class="kicker"')}
 ${el('h1', 'Que tu agente consulte el catálogo antes de dar algo por terminado', 'Let your agent consult the catalogue before it calls something finished')}
-${el('p', 'Con un servidor MCP, Claude Code, Codex u otro cliente pueden buscar en el mismo catálogo que ves en la web. Necesitas tener Node instalado; después son dos órdenes y una instrucción.', 'With an MCP server, Claude Code, Codex or another client can search the same catalogue you see on the web. You need Node installed; after that it is two commands and one instruction.', 'class="entradilla"')}
+${el('p', `Con un servidor MCP, Claude Code o Codex pueden consultar el catálogo. La conexión por sí sola no activa el control del Mapa de valor. Para usarlo, <a href="#revision">instala H-10 en el proyecto</a>.`, `An MCP server lets Claude Code or Codex search the catalogue. Connecting the server does not activate the value map check. To use it, <a href="#revision">install H-10 in your project</a>.`, 'class="entradilla"')}
 <ul class="indice">
 <li>${el('a', 'Qué es un MCP', 'What an MCP is', 'href="#que-es"')}</li>
 <li>${el('a', 'Antes de empezar', 'Before you start', 'href="#antes"')}</li>
@@ -589,6 +674,15 @@ ${el('h2', 'Qué es un MCP, en dos frases', 'What an MCP is, in two sentences', 
 ${el('p', 'MCP (Model Context Protocol) es una forma estándar de darle herramientas nuevas a un agente, que puede llamarlas igual que lee un fichero. Aquí, esas herramientas sirven para buscar en el catálogo, traer el contenido de una pieza, comprobar si hay una versión nueva cuando se lo pides y dejar una propuesta de mejora en el buzón de tu equipo, si se lo has indicado con <code>--buzon</code>.', 'MCP (Model Context Protocol) is a standard way of giving an agent new tools, which it can call much as it reads a file. Here, those tools search the catalogue, bring back the content of a piece, check whether there is a new version when you ask, and leave an improvement proposal in your team\'s mailbox, if you have given it one with <code>--buzon</code>.', 'class="texto"')}
 ${fotograma('servidor-mcp', 'Plano del vídeo: en tu máquina, el agente pregunta qué le falta a la aplicación; el servidor MCP, dibujado como una puerta de solo lectura, le da paso al catálogo publicado en hardment.com.', 'Frame from the video: on your machine, the agent asks what the application is missing; the MCP server, drawn as a read-only door, lets it through to the catalogue published on hardment.com.', 'El servidor MCP corre en tu máquina y consulta el catálogo publicado o la copia que hayas descargado. No toca el catálogo ni tu proyecto; solo si le indicas un buzón con <code>--buzon</code> deja allí propuestas de mejora.', 'The MCP server runs on your machine and queries the published catalogue or the copy you downloaded. It never changes the catalogue or your project; only if you give it a mailbox with <code>--buzon</code> does it leave improvement proposals there.')}
 ${el('p', 'El servidor se ejecuta en tu máquina, es un único fichero sin dependencias y necesita Node 20 o posterior. Node es el programa que ejecuta ese fichero: para saber si lo tienes, escribe <code>node --version</code> en la terminal; si no aparece un número, instálalo desde nodejs.org. Por defecto lee el catálogo del equipo publicado en hardment.com, así que necesita conexión a internet; también puede leer <a href="#sin-conexion">una copia descargada</a>.', 'The server runs on your machine, consists of a single file with no dependencies and requires Node 20 or later. Node is the program that runs that file: to see whether you have it, type <code>node --version</code> in the terminal; if no number appears, install it from nodejs.org. By default it reads the team catalogue published on hardment.com, so it needs an internet connection; it can also read <a href="#sin-conexion">a downloaded copy</a>.', 'class="texto"')}
+</div>
+</section>
+
+<section class="seccion" id="revision" aria-labelledby="revision-t">
+<div class="envoltorio">
+${el('h2', `Cómo revisar la aplicación`, `How to review your application`, 'id="revision-t"', 'agentes.revision')}
+${el('p', `Copia la <a href="../catalogosdd/arranque/">Petición de inicio (P-150)</a> o pídela al agente con <code>get</code> y el identificador <code>arranque</code>. En una carpeta vacía, el agente construye y prueba una primera versión. Si ya hay una aplicación, prueba una copia. Después compara la aplicación con el mapa y te explica con ejemplos qué queda por atender.`, `Copy the <a href="../catalogosdd/arranque/">starter prompt (P-150)</a> or ask the agent to fetch it with <code>get</code> and the identifier <code>arranque</code>. In an empty folder, the agent builds and tests a first version. If there is an application, it tests a copy. It then compares the application with the map and uses examples to explain what still needs attention.`, 'class="texto"', 'agentes.peticiones')}
+${el('p', `Pide al agente el <a href="descargas.html#mapa">paquete del mapa</a> con la herramienta <code>kit</code> (<code>que: valor</code>). Revisa el contenido y autoriza la instalación si estás de acuerdo. En Codex, revisa y aprueba el control con <code>/hooks</code> en un proyecto de confianza. Puede hacer falta una sesión nueva para que se active.`, `Ask the agent for the <a href="descargas.html#mapa">value map package</a> using <code>kit</code> (<code>que: valor</code>). Review the contents and approve the installation if you agree. In Codex, review and approve the hook with <code>/hooks</code> in a trusted project. It may take a new session to become active.`, 'class="texto"', 'agentes.instalaMapa')}
+${el('p', `Tú eliges si quieres completar todo, una parte o nada. Si aceptas, la skill <a href="../catalogosdd/#/s/S-mapa-valor">S-mapa-valor</a> guía al agente por las ocho plantas. El hook <a href="../catalogosdd/#/h/H-10">H-10</a> le pide seguir si quiere terminar y todavía queda algo que puede hacer. Antes de dar algo por hecho ejecuta las pruebas del proyecto; si fallan, no lo acepta. Si el agente no cierra nada nuevo en cinco intentos seguidos, H-10 le deja terminar y te avisa de lo que queda sin cerrar. Los demás valores quedan comprobados con su prueba, descartados con motivo o pendientes de tu respuesta. H-10 no puede saber si el agente ha revisado a fondo: por eso conviene que leas el resultado. En <code>docs/value-map.html</code> puedes comparar <a href="mapa-de-activos.html?lang=es#en-un-proyecto">el antes y el ahora de un proyecto</a>.`, `You choose whether to address all, some or none of the findings. If you agree, the <a href="../catalogosdd/#/s/S-mapa-valor">S-mapa-valor</a> skill guides the agent through eight floors. The <a href="../catalogosdd/#/h/H-10">H-10</a> hook asks the agent to carry on if it wants to finish while there is still something it can do. Before accepting anything as done, it runs the project’s tests; if they fail, it does not accept it. If the agent closes nothing new in five attempts in a row, H-10 lets it finish and tells you what is still open. Every other value has supporting evidence, a reason for excluding it or a question for you. H-10 cannot tell how thorough the agent’s review was, so read the result yourself. Open <code>docs/value-map.html</code> to compare the results. See <a href="mapa-de-activos.html?lang=en#in-a-project">a project before and after the review</a>.`, 'class="texto"', 'agentes.cierreMapa')}
 </div>
 </section>
 
@@ -643,9 +737,9 @@ ${el('p', 'Le pide cinco cosas: que consulte antes de terminar, que use las piez
 <div class="envoltorio">
 ${el('h2', 'Normas que quieres que se cumplan siempre', 'Rules you want followed every time', 'id="normas-t"')}
 ${el('p', 'La instrucción anterior hace que el agente consulte el catálogo antes de terminar. Para algunas piezas eso puede llegar tarde: las que dicen lo que no se debe hacer. La pieza <code>P-105</code>, por ejemplo, pide no cambiar el valor esperado de una prueba para que pase. Si el agente la encuentra cuando ya ha cambiado la prueba, el daño está hecho.', 'The instruction above makes the agent consult the catalogue before it finishes. For some pieces that can be too late: the ones that say what must not be done. Piece <code>P-105</code>, for example, asks the agent not to change the expected value of a test to make it pass. If the agent finds it after it has already changed the test, it has come too late to help.', 'class="texto"')}
-${el('p', 'Si quieres que tu agente respete siempre una de esas normas, cópiala en el mismo fichero de instrucciones, tal como viene y con su identificador, y añade debajo una frase tuya que diga a qué ficheros de tu proyecto afecta y qué puede seguir haciendo sin preguntarte. Este es un ejemplo. En él, «ratificada» quiere decir aprobada por una persona, y la constitución es el fichero con los principios del proyecto, si tienes uno.', 'If you want your agent to always respect one of those rules, copy it into the same instructions file, exactly as it comes and with its identifier, and add below it a sentence of your own saying which files in your project it covers and what the agent may still do without asking you. Here is an example. In it, «ratified» means approved by a person, and the constitution is the file with the project\'s principles, if you have one.', 'class="texto"')}
-${bloquePeticion('Norma para tu fichero de instrucciones', 'Rule for your instructions file', 'Si un cambio toca la constitución o una prueba ratificada, para y enséñame qué cambia antes de seguir. No cambies el valor esperado de una prueba para que pase. (P-105, versión 2.0, del catálogo Conocimiento agéntico de hardMent) En este proyecto están ratificadas las pruebas que ya existen en tests/: no cambies ni quites ninguna sin enseñármelo antes. Añadir pruebas nuevas no necesita permiso.', 'If a change touches the constitution or a ratified test, stop and show me what changes before going on. Do not change a test\'s expected value to make it pass. (P-105, version 2.0, from the Agentic knowledge by hardMent catalogue) In this project the tests that already exist in tests/ are ratified: do not change or remove any of them without showing me first. Adding new tests needs no permission.')}
-${el('p', 'La parte que añades tú, la última, es la que más importa. Si escribes solo «las pruebas de tests/ están ratificadas», el agente puede pararse también cuando le pidas añadir una prueba nueva, como si no pudiera tocar esa carpeta. Di qué proteges y qué sigue permitido. Ten en cuenta además que, con esta norma, el agente da por buena la prueba y corrige el código para que la cumpla: si la equivocada es la prueba, díselo tú.', 'The part you add yourself, the last one, matters most. If you only write «the tests in tests/ are ratified», the agent may also stop when you ask it to add a new test, as if it were not allowed to touch that folder. Say what you are protecting and what is still allowed. Bear in mind too that, with this rule, the agent takes the test to be right and fixes the code to match it: if the test is the one that is wrong, tell it so.', 'class="texto"')}
+${el('p', 'Si quieres que tu agente respete siempre una de esas normas, cópiala en el mismo fichero de instrucciones, tal como viene y con su identificador, y añade debajo una frase tuya que diga a qué ficheros de tu proyecto afecta y qué puede seguir haciendo sin preguntarte. Este es un ejemplo. En él, un caso «ratificado» es el que ha aprobado una persona, y la constitución es el fichero con los principios del proyecto, si tienes uno.', 'If you want your agent to always respect one of those rules, copy it into the same instructions file, exactly as it comes and with its identifier, and add below it a sentence of your own saying which files in your project it covers and what the agent may still do without asking you. Here is an example. In it, a «ratified» case is one a person has approved, and the constitution is the file with the project\'s principles, if you have one.', 'class="texto"')}
+${bloquePeticion('Norma para tu fichero de instrucciones', 'Rule for your instructions file', `${P105.es} (P-105, versión ${P105.version}, del catálogo Conocimiento agéntico de hardMent) En este proyecto están protegidas también las pruebas que ya existen en tests/: no cambies ni quites ninguna sin enseñármelo antes.`, `${P105.en} (P-105, version ${P105.version}, from the Agentic knowledge by hardMent catalogue) In this project the tests that already exist in tests/ are protected too: do not change or remove any of them without showing me first.`)}
+${el('p', 'La parte que añades tú, la última, es la que más importa. Si escribes solo «no toques tests/», el agente puede pararse también cuando le pidas añadir una prueba nueva. Di qué proteges y comprueba que queda claro lo que sigue permitido. Ten en cuenta además que, con esta norma, el agente da por buena la prueba y corrige el código para que la cumpla: si la equivocada es la prueba, díselo tú.', 'The part you add yourself, the last one, matters most. If you only write «do not touch tests/», the agent may also stop when you ask it to add a new test. Say what you are protecting and check that it is clear what is still allowed. Bear in mind too that, with this rule, the agent takes the test to be right and fixes the code to match it: if the test is the one that is wrong, tell it so.', 'class="texto"')}
 ${el('p', 'Funciona en Claude Code y en Codex, porque los dos leen ese fichero. En Claude Code puedes ponerla también en un fichero de la carpeta <code>.claude/rules/</code>, indicando las rutas a las que afecta; entonces el agente la recibe solo cuando toca esos ficheros.', 'It works in both Claude Code and Codex, because both read that file. In Claude Code you can also put it in a file inside the <code>.claude/rules/</code> folder, stating the paths it covers; the agent then receives it only when it touches those files.', 'class="texto"')}
 ${el('p', 'Hazlo con las normas que el agente no puede deducir mirando el proyecto, como qué pruebas están aprobadas. No hace falta copiar el catálogo entero. Una norma escrita es una indicación, no una garantía: lo que no puede ocurrir nunca necesita además un control automático, como una comprobación al unir los cambios al proyecto.', 'Do this with the rules the agent cannot work out by looking at the project, such as which tests have been approved. There is no need to copy the whole catalogue. A written rule is guidance, not a guarantee: anything that must never happen also needs an automatic check, such as one that runs when changes are merged into the project.', 'class="nota"')}
 </div>
@@ -658,7 +752,8 @@ ${el('h2', 'Qué herramientas ofrece', 'What tools it offers', 'id="herramientas
 ${herr('search', 'Busca por problema, no por nombre. Admite filtros por tipo de pieza y por dimensión, y avisa cuando la capacidad que encuentra es un hueco.', 'Searches by problem, not by name. It accepts filters by piece type and dimension, and warns you when the capability it finds is a gap.', 'Pregunta de ejemplo: «¿Qué piezas hay para proteger los datos personales de los tickets?»', 'Example question: «Which pieces exist to protect the personal data in the receipts?»')}
 ${herr('get', 'Devuelve la ficha y el contenido de una pieza o de una capacidad a partir de su identificador.', 'Returns the record and content of a piece or a capability from its identifier.', 'Pregunta de ejemplo: «Enséñame la pieza P-052 entera.»', 'Example question: «Show me piece P-052 in full.»')}
 ${herr('download', 'Devuelve el contenido de una pieza junto con su huella, para que puedas comprobar que es el que publica el catálogo.', 'Returns the content of a piece together with its checksum, so you can verify it is what the catalogue publishes.', 'Pregunta de ejemplo: «Trae el contenido de P-052 con su huella.»', 'Example question: «Fetch the content of P-052 with its checksum.»')}
-${herr('novedades', 'Compara lo que tiene tu proyecto (el fichero <code>conocimiento-agentico.json</code>, con la versión del catálogo y la de cada pieza) con lo publicado: qué ha entrado desde tu versión, quién lo aprobó y de dónde sale, y qué piezas tuyas tienen versión nueva o una adaptación del equipo. También funciona sin agente, al empezar cada sesión: <code>node ~/conocimiento-agentico-mcp.mjs --acepto-aviso=1 --novedades</code> no dice nada si estás al día.', 'Compares what your project has (the <code>conocimiento-agentico.json</code> file, with the catalogue version and each piece\'s) against what is published: what has gone in since your version, who approved it and where it comes from, and which of your pieces have a new version or a team adaptation. It also works without the agent, at the start of every session: <code>node ~/conocimiento-agentico-mcp.mjs --acepto-aviso=1 --novedades</code> says nothing if you are up to date.', 'Pregunta de ejemplo: «¿Hay algo nuevo en el catálogo para este proyecto?»', 'Example question: «Is there anything new in the catalogue for this project?»')}
+${herr('kit', 'Entrega el modelo del proyecto, el extractor del visor o el mapa de valor, las descargas del catálogo, con la misma huella que ofrece la web: la dirección del zip, su huella y la lista de ficheros, o el contenido de uno.', 'Delivers the project model, the viewer extractor or the value map, the catalogue downloads, with the same checksum the web offers: the zip address, its checksum and the list of files, or the content of one.', 'Pregunta de ejemplo: «Dame el modelo del proyecto con su huella.»', 'Example question: «Give me the project model with its checksum.»')}
+${herr('novedades', 'Compara lo que tiene tu proyecto (el fichero <code>agent-knowledge.json</code>, con la versión del catálogo y la de cada pieza) con lo publicado: qué ha entrado desde tu versión, quién lo aprobó y de dónde sale, y qué piezas tuyas tienen versión nueva o una adaptación del equipo. También funciona sin agente, al empezar cada sesión: <code>node ~/conocimiento-agentico-mcp.mjs --acepto-aviso=1 --novedades</code> avisa si los catálogos no coinciden.', 'Compares what your project has (the <code>agent-knowledge.json</code> file, with the catalogue version and each piece\'s) against what is published: what has gone in since your version, who approved it and where it comes from, and which of your pieces have a new version or a team adaptation. It also works without the agent, at the start of every session: <code>node ~/conocimiento-agentico-mcp.mjs --acepto-aviso=1 --novedades</code> warns if the catalogues differ.', 'Pregunta de ejemplo: «¿Hay algo nuevo en el catálogo para este proyecto?»', 'Example question: «Is there anything new in the catalogue for this project?»')}
 ${herr('propose', 'Manda al equipo una pieza que has adaptado en tu proyecto, cuando ya ha funcionado en trabajo real: la original, tu versión, qué cambia, por qué y de qué sesión sale. Solo funciona si le das la carpeta del buzón de tu equipo (<code>--buzon</code>); allí queda <strong>sin consolidar</strong>. No cambia el catálogo ni publica nada: el administrador la ve al lado de la original, su agente la consolida y una persona decide si entra en una versión nueva.', 'Sends the team a piece you have adapted in your project, once you have successfully used it in practice: the original, your version, what changes, why and which session it comes from. It only works if you give it your team\'s mailbox folder (<code>--buzon</code>); there it stays <strong>unconsolidated</strong>. It neither changes the catalogue nor publishes anything: the administrator sees it next to the original, their agent consolidates it and a person decides whether it goes into a new version.', 'Pregunta de ejemplo: «La skill que adaptamos ya nos ha servido en este cambio: mándala al equipo. Soy Elena Prieto.»', 'Example question: «The skill we adapted has already worked for us in this change: send it to the team. I am Elena Prieto.»')}
 </div>
 </div>
@@ -739,16 +834,16 @@ ${el('p', 'Sesión del 6 de diciembre de 2026, hecha con Codex, con el servidor 
 <section class="seccion" id="despues" aria-labelledby="despues-t">
 <div class="envoltorio">
 ${el('h2', 'Qué hacer con la respuesta', 'What to do with the answer', 'id="despues-t"')}
-${el('p', 'La respuesta es una lista, no una orden. Tú decides qué se hace y en qué orden; el agente no ha tocado nada todavía.', 'The answer is a list, not an order. You decide what gets done and in which order; the agent has not touched anything yet.', 'class="texto"')}
+${el('p', `La consulta del ejemplo deja la aplicación intacta. Tú decides qué recomendaciones aceptar y en qué orden.`, `The example query leaves the application unchanged. You decide which recommendations to accept and in what order.`, 'class="texto"')}
 <ol class="pasos texto">
-<li>${el('span', '<strong>Elige una cosa, no todas.</strong> Empieza por la que el agente te recomienda al final, o por la que más te preocupe.', '<strong>Pick one thing, not all of them.</strong> Start with the one the agent recommends at the end, or the one that worries you most.')}</li>
+<li>${el('span', `<strong>Elige el alcance.</strong> Puedes pedir todas las mejoras, empezar por una o dejarlo aquí. Pide una estimación del trabajo antes de decidir.`, `<strong>Choose the scope.</strong> You can ask for all the improvements, start with one or stop here. Ask how much work is involved before deciding.`)}</li>
 <li>${el('span', '<strong>Si tiene pieza, pídele que la aplique.</strong> Los códigos son solo nombres cortos: P-029 es una petición del catálogo y CAP-0108, una capacidad. Puedes abrirlos en el <a href="../catalogosdd/">catálogo</a> escribiéndolos en el buscador, pero no hace falta.', '<strong>If it has a piece, ask the agent to apply it.</strong> The codes are just short names: P-029 is a prompt in the catalogue and CAP-0108 a capability. You can open them in the <a href="../catalogosdd/">catalogue</a> by typing them into the search box, but you do not have to.')}
 ${bloquePeticion('Para aplicar una pieza', 'To apply a piece', 'Aplica la pieza P-029 a esta aplicación. Antes de cambiar nada, enséñame lo que vas a hacer y espera a que te diga que sí.', 'Apply piece P-029 to this application. Before changing anything, show me what you are going to do and wait until I say yes.')}</li>
 <li>${el('span', '<strong>Si es un hueco, pídele una propuesta.</strong> Ahí el catálogo no tiene nada escrito, así que lo que haga el agente es cosa suya y tuya. Que lo diga claro.', '<strong>If it is a gap, ask for a proposal.</strong> The catalogue has nothing written for that capability, so it is up to you and the agent to decide what to do. Ask the agent to make that clear.')}
 ${bloquePeticion('Para un hueco', 'For a gap', 'Para CAP-0109 el catálogo no tiene pieza. Propónme cómo resolverlo en esta aplicación, dime qué opciones hay y espera a que elija. Deja claro que es una propuesta tuya y no del catálogo.', 'The catalogue has no piece for CAP-0109. Propose how to solve it in this application, tell me what options there are and wait for me to choose. Make it clear that it is your proposal and not the catalogue\'s.')}</li>
 <li>${el('span', '<strong>Guarda antes el estado del proyecto.</strong> Si usas Git, pídeselo al agente antes de aplicar nada: «Haz un commit antes de empezar». Si el resultado no te convence, pídele que vuelva a ese punto.', '<strong>Save the state of the project first.</strong> If you use Git, ask the agent before applying anything: «Make a commit before you start». If you do not like the result, ask it to go back to that point.')}</li>
 <li>${el('span', '<strong>Si no entiendes algo, pregúntalo.</strong> No hay palabra de la respuesta que el agente no pueda explicarte con un ejemplo de tu propia aplicación. Las que más salen están en el <a href="documentacion.html#glosario">glosario</a>.', '<strong>If you do not understand something, ask.</strong> There is no word in the answer that the agent cannot explain with an example from your own application. The most common ones are in the <a href="documentacion.html#glosario">glossary</a>.')}</li>
-<li>${el('span', '<strong>Cuando termine, vuelve a preguntar.</strong> «¿Qué le falta ahora?» La lista será más corta.', '<strong>When it finishes, ask again.</strong> «What is it missing now?» The list will be shorter.')}</li>
+<li>${el('span', `<strong>Comprueba el resultado.</strong> Pide al agente que te enseñe qué prueba ha hecho y cómo repetirla.`, `<strong>Check the result.</strong> Ask the agent to show you what it tested and how to repeat the test.`)}</li>
 </ol>
 </div>
 </section>
@@ -757,7 +852,7 @@ ${bloquePeticion('Para un hueco', 'For a gap', 'Para CAP-0109 el catálogo no ti
 <div class="envoltorio">
 <div class="siguiente">
 ${el('h2', 'Siguiente paso', 'Next step')}
-${el('p', 'Con el MCP instalado y la instrucción pegada, pídele a tu agente: «¿qué le falta a esta aplicación?». Si prefieres mirarlo tú primero, abre el <a href="../catalogosdd/">catálogo del libro</a>; y si te pierdes, la <a href="documentacion.html#agente">documentación</a> lo cuenta paso a paso.', 'With the MCP installed and the instruction pasted, ask your agent: «What is this application missing?» If you would rather look first yourself, open the <a href="../catalogosdd/">book catalogue</a>; and if you get lost, the <a href="documentacion.html#agente">documentation</a> goes through it step by step.')}
+${el('p', `Para revisar una aplicación, copia <a href="../catalogosdd/arranque/">P-150</a>. Para una tarea concreta, busca la pieza en el <a href="../catalogosdd/">Catálogo de activos agénticos</a>.`, `To review an application, copy <a href="../catalogosdd/arranque/">P-150</a>. For a specific task, look up the piece in the <a href="../catalogosdd/">agentic assets catalogue</a>.`)}
 </div>
 </div>
 </section>`;
@@ -766,10 +861,14 @@ ${el('p', 'Con el MCP instalado y la instrucción pegada, pídele a tu agente: �
 
 // ================= DESCARGAS =================
 {
-  empieza('descargas', 'Descargas: los dos catálogos y el MCP | Conocimiento agéntico', 'Downloads: both catalogues and the MCP | Agentic knowledge');
+  empieza('descargas', 'Descargas del Mapa de valor, los catálogos y el MCP | Activos agénticos', 'Value map, catalogue and MCP downloads | Agentic assets');
   // Los valores salen de dist/ al generar, para que la página diga lo mismo aunque no se ejecute JavaScript.
   const HU = Object.fromEntries(['general', 'equipo'].map(id => [id, JSON.parse(fs.readFileSync(new URL(`../../dist/${id}/huellas.json`, import.meta.url), 'utf8'))]));
   const kb = n => (n / 1024).toFixed(1).replace('.', ',').replace(/,0$/, '') + ' KB';
+  const mapa = CG.kit.valor;
+  const paquete = fs.readFileSync(new URL('../edificio/' + mapa.ruta, import.meta.url));
+  const shaMapa = createHash('sha256').update(paquete).digest('hex');
+  if (mapa.huella !== 'sha256:' + shaMapa || mapa.bytes !== paquete.length) throw new Error('El paquete del mapa no coincide con la edición del catálogo.');
   const fechaLarga = f => { const [a, m, d] = f.split('-'); return `${+d} de ${['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'][m - 1]} de ${a}`; };
   const porDefecto = (id, campo) => ({ version: HU[id].version, fecha: fechaLarga(HU[id].fecha), 'json-bytes': kb(HU[id]['catalogo.json'].bytes), 'zip-bytes': kb(HU[id]['catalogo.zip'].bytes), 'json-sha': HU[id]['catalogo.json'].sha256, 'zip-sha': HU[id]['catalogo.zip'].sha256 })[campo];
   // El zip inglés no está en dist/: se construye aquí (es reproducible) para decir su tamaño y su huella.
@@ -805,8 +904,8 @@ ${ediciones(id)}
 <section class="hero">
 <div class="envoltorio">
 ${el('p', 'Descargas', 'Downloads', 'class="kicker"')}
-${el('h1', 'Llévate el catálogo entero y comprueba que no ha cambiado', 'Take the whole catalogue and check it has not changed')}
-${el('p', 'Hay dos catálogos y los dos se descargan igual: un índice en JSON y un zip con todas las piezas. Si solo quieres leer, no hace falta: usa la web. Descarga para trabajar sin conexión, para guardar una versión concreta o para que tu agente lea una copia.', 'There are two catalogues and both download the same way: a JSON index and a zip with all the pieces. If you only want to read, you do not need to: use the web. Download to work offline, to keep a specific version, or to let your agent read a copy.', 'class="entradilla"')}
+${el('h1', `Descarga el Mapa de valor o el catálogo completo`, `Download the value map or the full catalogue`)}
+${el('p', `Para revisar una aplicación basta con el <a href="#mapa">paquete del mapa</a>. Para consultar todas las piezas sin conexión, elige uno de los <a href="#catalogos">dos catálogos</a>. También puedes descargar el <a href="#mcp">servidor MCP</a>.`, `To review an application, start with the <a href="#mapa">value map package</a>. To browse all the pieces offline, choose one of the <a href="#catalogos">two catalogues</a>. You can also download the <a href="#mcp">MCP server</a>.`, 'class="entradilla"')}
 </div>
 </section>
 
@@ -820,12 +919,27 @@ ${el('p', 'Las descargas de esta página se activan al marcar la casilla.', 'The
 </div>
 </section>
 
+<section class="seccion" id="mapa" aria-labelledby="mapa-t">
+<div class="envoltorio">
+${el('h2', `Mapa de valor para tu proyecto`, `Value map for your project`, 'id="mapa-t"', 'descargas.mapa')}
+${el('p', `El paquete incluye los 118 valores que se pueden comprobar en el proyecto, la skill <a href="../catalogosdd/#/s/S-mapa-valor">S-mapa-valor</a> para revisarlos por plantas, el control <a href="../catalogosdd/#/h/H-10">H-10</a> y la plantilla de <code>docs/value-map.html</code>. Mira <a href="mapa-de-activos.html?lang=es#en-un-proyecto">el antes y el ahora de un proyecto</a>.`, `The package includes the 118 values you can check in a project, the <a href="../catalogosdd/#/s/S-mapa-valor">S-mapa-valor</a> skill for reviewing each floor, the <a href="../catalogosdd/#/h/H-10">H-10</a> hook and the template for <code>docs/value-map.html</code>. See <a href="mapa-de-activos.html?lang=en#in-a-project">a project before and after the review</a>.`, 'class="texto"', 'descargas.contenidoMapa')}
+<p><a class="boton" href="../catalogosdd/${mapa.ruta}" download data-descarga>mapa-valor.zip</a> · v${mapa.version} · ${el('span', kb(mapa.bytes), kb(mapa.bytes).replace(',', '.'), '', 'descargas.tamanoMapa')} · ES / EN</p>
+<p>SHA-256 · <code class="hash">${shaMapa}</code></p>
+${el('p', `Marca la <a href="#aceptar">casilla del aviso legal</a> para descargar. Ejecuta la orden correspondiente en la carpeta de descarga. Si el resultado difiere de la huella de arriba, no uses el fichero.`, `Tick the <a href="#aceptar">legal notice checkbox</a> to download. Run the appropriate command in your downloads folder. If the result differs from the checksum above, do not use the file.`, 'class="texto"', 'descargas.verificaMapa')}
+<div class="dos">
+${bloqueCodigo('macOS y Linux', 'shasum -a 256 mapa-valor.zip', 'macOS and Linux', 'descargas.mapaUnix')}
+${bloqueCodigo('Windows (PowerShell)', 'Get-FileHash mapa-valor.zip -Algorithm SHA256', 'Windows (PowerShell)', 'descargas.mapaWindows')}
+</div>
+${el('p', `Descomprime el paquete fuera del proyecto y lee <code>LEEME.md</code>. Las carpetas <code>es/</code> y <code>en/</code> contienen el procedimiento, los valores y la configuración para Claude Code y Codex. Hace falta Node 18 o posterior. El agente debe pedirte permiso para <a href="agentes.html#revision">instalar el control</a>, aunque ya esté conectado por MCP.`, `Unzip the package outside your project and read <code>LEEME.md</code>. The <code>es/</code> and <code>en/</code> folders contain the procedure, values and settings for Claude Code and Codex. You need Node 18 or later. The agent must ask permission to <a href="agentes.html#revision">install the hook</a>, even if it is already connected via MCP.`, 'class="texto"', 'descargas.usoMapa')}
+</div>
+</section>
+
 <section class="seccion" id="catalogos" aria-labelledby="catalogos-t">
 <div class="envoltorio">
-${el('h2', 'Los dos catálogos', 'The two catalogues', 'id="catalogos-t"')}
+${el('h2', 'Descargar el catálogo y el material del caso', 'Download the catalogue and case materials', 'id="catalogos-t"')}
 <div class="dos">
-${catalogo('general', 'Catálogo del libro (general)', 'Book catalogue (general)', 'Lo que trae el libro, igual para todo el mundo. Solo cambia cuando cambia el libro.', 'What the book offers, the same for everyone. It only changes when the book changes.')}
-${catalogo('equipo', 'Catálogo del equipo', 'Team catalogue', 'El que consulta el agente y el que crece. Tiene todo lo del libro y lo que ha aprobado el equipo del ejemplo: dos peticiones, dos skills adaptadas y nueve decisiones (ADR), cuatro de empresa y cinco de proyecto. Son de una empresa de ejemplo: sirven para ver cómo funciona, no para copiarlas. Dentro del fichero, el apartado <code>cambios</code> dice qué entró, cuándo y quién lo aprobó, con la huella de lo aprobado: cubre la pieza y su ficha, por eso no coincide con la huella de la pieza sola.', 'The one your agent consults and the one that grows. It holds everything in the book catalogue plus what the example team has approved: two prompts, two adapted skills and nine decisions (ADRs), four of the company and five of the project. They belong to an example company: they show how it works, they are not for copying. Inside the file, the <code>cambios</code> section says what went in, when and who approved it, with the checksum of what was approved: it covers the piece and its record, so it does not match the checksum of the piece alone.')}
+${catalogo('general', 'Catálogo de activos agénticos', 'Agentic assets catalogue', `La edición general contiene ${CG.piezas.length} piezas. P-150 es la petición de inicio. P-142 y P-143 explican el método paso a paso.`, `The general edition contains ${CG.piezas.length} pieces. P-150 is the starter prompt. P-142 and P-143 explain the method step by step.`)}
+${catalogo('equipo', 'Material del equipo de ejemplo', 'Example team materials', 'El que consulta el agente y el que crece. Tiene todo lo del libro y lo que ha aprobado el equipo del ejemplo: dos peticiones, dos skills adaptadas y nueve decisiones (ADR), cuatro de empresa y cinco de proyecto. Son de una empresa de ejemplo: sirven para ver cómo funciona, no para copiarlas. Dentro del fichero, el apartado <code>cambios</code> dice qué entró, cuándo y quién lo aprobó, con la huella de lo aprobado: cubre la pieza y su ficha, por eso no coincide con la huella de la pieza sola.', 'The one your agent consults and the one that grows. It holds everything in the book catalogue plus what the example team has approved: two prompts, two adapted skills and nine decisions (ADRs), four of the company and five of the project. They belong to an example company: they show how it works, they are not for copying. Inside the file, the <code>cambios</code> section says what went in, when and who approved it, with the checksum of what was approved: it covers the piece and its record, so it does not match the checksum of the piece alone.')}
 </div>
 </div>
 </section>
@@ -849,8 +963,9 @@ ${bloqueCodigo('Windows (PowerShell)', 'Get-FileHash catalogo.zip -Algorithm SHA
 
 <section class="seccion" id="dentro" aria-labelledby="dentro-t">
 <div class="envoltorio">
-${el('h2', 'Qué hay dentro del zip', 'What is inside the zip', 'id="dentro-t"')}
+${el('h2', `Qué hay en el zip del catálogo`, `Inside the catalogue zip`, 'id="dentro-t"')}
 ${fotograma('que-trae-el-zip', 'Plano del vídeo: el zip del catálogo abierto, con el LEEME, el índice catalogo.json, la petición de arranque y las carpetas de peticiones, skills y hooks; el del equipo trae además sus ADR.', 'Frame from the video: the catalogue zip opened, with the LEEME, the catalogo.json index, the starter prompt and the folders of prompts, skills and hooks; the team one also brings its ADRs.', 'Lo que trae el zip, en un plano del vídeo. Las versiones y las cifras son las del día de la grabación; las de hoy están arriba.', 'What the zip contains, in a frame from the video. The versions and figures are those of the day it was recorded; today\'s are above.')}
+${el('p', `En la edición general, <code>starter/</code> contiene la petición de inicio (P-150), las explicaciones del método (P-142 y P-143) y el texto del libro (P-000). En <code>artifacts/</code> encontrarás ${CG.cifras.peticiones} peticiones para tareas, ${CG.cifras.skills} skills y ${CG.cifras.hooks} hooks. Para instalar el mapa con sus datos y la plantilla de la página, usa <a href="#mapa">mapa-valor.zip</a>.`, `In the general edition, <code>starter/</code> contains the starter prompt (P-150), the guides to the method (P-142 and P-143) and the text from the book (P-000). In <code>artifacts/</code> you will find ${CG.cifras.peticiones} task prompts, ${CG.cifras.skills} skills and ${CG.cifras.hooks} hooks. To install the map with its data and page template, use <a href="#mapa">mapa-valor.zip</a>.`, 'class="texto"', 'descargas.carpetas')}
 <ul class="limites texto">
 <li>${el('span', 'Las piezas en su formato nativo: cada petición como texto, cada skill como su <code>SKILL.md</code> entero y cada hook con su configuración y el programa que ejecuta. La ruta de cada una está en el campo <code>fichero</code> del índice.', 'The pieces in their native format: each prompt as text, each skill as its complete <code>SKILL.md</code> and each hook with its configuration and the program it runs. The path of each one is in the <code>fichero</code> field of the index.')}</li>
 <li>${el('span', 'El <code>catalogo.json</code> del catálogo.', 'The catalogue\'s <code>catalogo.json</code>.')}</li>
@@ -888,7 +1003,7 @@ ${el('p', 'Con el catálogo descargado, <a href="agentes.html#sin-conexion">cuen
 
 // ================= DOCUMENTACION =================
 {
-  empieza('documentacion', 'Documentación: tres recorridos y un glosario | Conocimiento agéntico', 'Documentation: three routes and a glossary | Agentic knowledge');
+  empieza('documentacion', 'Cómo usar los activos agénticos | Conocimiento agéntico', 'How to use agentic assets | Agentic knowledge');
   const g = (t, te, d, de) => `<dt>${el('span', t, te)}</dt><dd>${el('span', d, de)}</dd>`;
   // Captura con su texto alternativo y su pie en los dos idiomas. Las imágenes están en web/sistema/recursos/.
   const captura = (src, w, h, alt, altEn, pie, pieEn, cl = '') => `<figure class="captura${cl ? ' ' + cl : ''}"><a href="recursos/${src}" target="_blank" rel="noopener"><img src="recursos/${src}" width="${w}" height="${h}" decoding="async" alt="${alt}" ${lab(alt, altEn)}></a>${el('figcaption', pie, pieEn)}</figure>`;
@@ -903,35 +1018,46 @@ ${el('p', 'Con el catálogo descargado, <a href="agentes.html#sin-conexion">cuen
 <section class="hero">
 <div class="envoltorio">
 ${el('p', 'Documentación', 'Documentation', 'class="kicker"')}
-${el('h1', 'Cómo se usa, paso a paso', 'How to use it, step by step')}
-${el('p', 'Hay tres formas de usar el sistema según quién seas. Elige la tuya.', 'There are three ways of using the system depending on who you are. Pick yours.', 'class="entradilla"')}
+${el('h1', 'Cómo empezar con los activos agénticos', 'Getting started with agentic assets')}
+${el('p', 'Un activo agéntico es una ayuda que puedes reutilizar al trabajar con un agente de IA. Para probar el catálogo basta con copiar una petición y ver qué cambia en la respuesta.', 'An agentic asset is something you can reuse when working with an AI agent. To try the catalogue, copy a prompt and see how it changes the response.', 'class="entradilla"')}
 <ul class="indice">
-<li>${el('a', 'Consulto el catálogo', 'I browse the catalogue', 'href="#persona"')}</li>
-<li>${el('a', 'Lo usa mi agente', 'My agent uses it', 'href="#agente"')}</li>
-<li>${el('a', 'Lo administro', 'I manage it', 'href="#administro"')}</li>
-<li>${el('a', 'Glosario', 'Glossary', 'href="#glosario"')}</li>
+<li>${el('a', 'Probar una petición', 'Try a prompt', 'href="#persona"')}</li>
+<li>${el('a', 'Conectar mi agente', 'Connect my agent', 'href="#agente"')}</li>
+<li>${el('a', 'Gestionar el catálogo del equipo', 'Manage the team catalogue', 'href="#administro"')}</li>
+<li>${el('a', 'Consultar el glosario', 'Look up a term', 'href="#glosario"')}</li>
 </ul>
 </div>
 </section>
-
 <section class="seccion" id="persona" aria-labelledby="persona-t">
 <div class="envoltorio">
-${el('h2', 'Recorrido 1: consulto el catálogo (una persona)', 'Route 1: I browse the catalogue (a person)', 'id="persona-t"')}
+${el('h2', 'Prueba una petición sin instalar nada', 'Try a prompt without installing anything', 'id="persona-t"')}
+<div class="prueba-guiada">
+<div>
+${el('p', 'Imagina que has pedido «Quiero que los socios puedan reservar una pista de pádel». Dos personas eligen la misma pista a la misma hora. ¿Qué debería pasar?', 'Suppose you asked for a way for members to book a padel court. Two people pick the same court at the same time. What should happen?')}
+${el('p', 'Copia este ejemplo en tu agente. Puedes cambiar la pista por una cita médica o una sala de reuniones.', 'Copy this example into your agent. You can swap the court for a medical appointment or a meeting room.')}
+${bloquePeticion('Petición de ejemplo', 'Sample prompt', 'Quiero que los socios puedan reservar una pista de pádel. Antes de programar, dime qué hay que decidir si dos socios piden la misma pista a la misma hora. Propón una regla y una prueba que demuestre que se cumple. Espera mi confirmación.', 'I want members to be able to book a padel court. Before writing any code, tell me what we need to decide if two members request the same court at the same time. Propose a rule and a test to verify it. Wait for my confirmation.')}
+</div>
+<aside class="prueba-resultado">
+${el('h3', 'Cómo saber si te ha servido', 'How to tell if it helped')}
 <ol class="pasos">
-<li>${el('span', '<strong>Abre el edificio.</strong> Entra en el <a href="../catalogosdd/">catálogo del libro</a>. La planta gris es tu aplicación; las de colores son lo que le falta.', '<strong>Open the building.</strong> Go to the <a href="../catalogosdd/">book catalogue</a>. The grey floor is your application; the coloured ones are what it is missing.')}</li>
-<li>${el('span', '<strong>Elige una planta.</strong> Cada planta es una dimensión: un tipo de preocupación, como la seguridad o las pruebas. Puedes elegirla en la lista de la izquierda o escribir un problema en el buscador de arriba.', '<strong>Pick a floor.</strong> Each floor is a dimension: a kind of concern, such as security or testing. You can choose it from the list on the left or type a problem into the search box at the top.')}</li>
-<li>${el('span', '<strong>Abre una capacidad.</strong> Cada bloque de la planta es una capacidad: algo concreto que una aplicación de verdad necesita además de funcionar. Si tiene piezas, verás sus chips de colores; si no, es un hueco y el libro la explica en la página que se indica.', '<strong>Open a capability.</strong> Each block on a floor is a capability: something specific a real application needs besides working. If it has pieces you will see their coloured chips; if not, it is a gap and the book explains it on the page indicated.')}</li>
-<li>${el('span', '<strong>Lee la petición.</strong> Las peticiones aparecen en una caja verde. Léela entera antes de usarla: es lo que le vas a pedir a tu agente.', '<strong>Read the prompt.</strong> Prompts appear in a green box. Read it all before using it: it is what you are about to ask your agent.')}</li>
-<li>${el('span', '<strong>Cópiala y pégala.</strong> Pulsa «Copiar» y pégala en tu agente (Claude Code, Codex…).', '<strong>Copy it and paste it.</strong> Press «Copy» and paste it into your agent (Claude Code, Codex…).')}</li>
-<li>${el('span', '<strong>Comprueba el resultado.</strong> Mira qué ha cambiado y pruébalo antes de seguir con la siguiente planta.', '<strong>Check the result.</strong> Look at what changed and try it out before moving on to the next floor.')}</li>
+<li>${el('span', '<strong>Decides la regla.</strong> Por ejemplo, quien confirme primero se queda con la pista.', '<strong>You decide the rule.</strong> For instance, the first person to confirm gets the court.')}</li>
+<li>${el('span', '<strong>Compruebas el resultado.</strong> Al intentar las dos reservas a la vez, una persona recibe la confirmación y la otra ve que la pista está ocupada. En el calendario queda una sola reserva.', '<strong>Check the result.</strong> Try both bookings at once. One person gets a confirmation, the other sees the court is taken and only one booking appears on the calendar.')}</li>
+<li>${el('span', '<strong>Pides la prueba.</strong> Cuando el agente programe la solución, pídele que ejecute ese caso y te enseñe el resultado.', '<strong>Ask for evidence.</strong> Once the agent builds the solution, ask it to run that test and show you the result.')}</li>
 </ol>
-${el('p', 'Si empiezas un proyecto desde cero, salta al paso 5 con la <a href="../catalogosdd/#/arranque">petición de arranque</a>.', 'If you are starting a project from scratch, jump to step 5 with the <a href="../catalogosdd/#/arranque">starter prompt</a>.', 'class="nota"')}
+${el('a','Seguir el ejemplo en el glosario →','Follow the example in the glossary →','href="../catalogosdd/glosario/#reservas"')}
+</aside>
+</div>
+${el('h3','Qué puedes usar en tu proyecto','What you can use in your project')}
+${tiposDeActivo()}
+${el('p', `Para crear o mejorar una aplicación, copia la <a href="../catalogosdd/arranque/">Petición de inicio (P-150)</a>. En una carpeta vacía, describe qué quieres construir. Si la aplicación ya existe, el agente prueba una copia. También puedes buscar una sola tarea en el <a href="../catalogosdd/">catálogo</a>.`, `To build or improve an application, copy the <a href="../catalogosdd/arranque/">starter prompt (P-150)</a>. In an empty folder, describe what you want to build. If the application already exists, the agent tests a copy. You can also look up a single task in the <a href="../catalogosdd/">catalogue</a>.`)}
 </div>
 </section>
 
 <section class="seccion" id="agente" aria-labelledby="agente-t">
 <div class="envoltorio">
-${el('h2', 'Recorrido 2: lo usa mi agente (MCP)', 'Route 2: my agent uses it (MCP)', 'id="agente-t"')}
+${el('h2', 'Conecta tu agente al catálogo', 'Connect your agent to the catalogue', 'id="agente-t"')}
+${el('p', 'Si vas a usar el catálogo a menudo, tu agente puede consultarlo desde el proyecto. El servidor MCP es el programa que le permite buscar y leer fichas. Tú decides cuáles aplicar y revisas los cambios.', 'If you use the catalogue regularly, your agent can consult it from your project. The MCP server is the program that lets the agent find and read records. You decide which ones to apply and review the changes.')}
+<details class="manual"><summary>${el('span','Instalación y primera consulta','Set up and run your first query')}</summary>
 <ol class="pasos">
 <li>${el('span', '<strong>Comprueba que tienes Node 20 o posterior.</strong>', '<strong>Check that you have Node 20 or later.</strong>')}
 ${bloqueCodigo('Terminal', 'node --version', 'Terminal')}</li>
@@ -940,14 +1066,16 @@ ${bloqueCodigo('Terminal', 'node --version', 'Terminal')}</li>
 <li>${el('span', '<strong>Pregunta.</strong> Por ejemplo: «¿qué le falta a esta aplicación?». El agente buscará en el catálogo y te dirá qué piezas hay.', '<strong>Ask.</strong> For example: «What is this application missing?» The agent will search the catalogue and tell you which pieces exist.')}</li>
 <li>${el('span', '<strong>Presta atención a los huecos.</strong> Si el agente dice que para algo no hay pieza, es información, no un fallo: ahí tendrás que decidir tú.', '<strong>Pay attention to gaps.</strong> If the agent says there is no piece for something, that is information, not a failure: that is where you will have to decide.')}</li>
 </ol>
+</details>
 </div>
 </section>
 
 <section class="seccion" id="administro" aria-labelledby="administro-t">
 <div class="envoltorio">
-${el('h2', 'Recorrido 3: lo administro', 'Route 3: I manage it', 'id="administro-t"')}
+${el('h2', 'Gestiona las mejoras de tu equipo', 'Manage your team’s improvements', 'id="administro-t"')}
+${el('p', 'Cuando alguien adapta una pieza y comprueba que funciona en su proyecto, puede proponerla al equipo. Si gestionas el catálogo, revisas la propuesta y decides si conviene compartirla. El agente puede preparar la nueva versión.', 'When someone adapts an asset and verifies that it works in a project, they can propose it to the team. As the catalogue manager you review it and decide whether to share it. The agent can prepare the new version.')}
+<details class="manual"><summary>${el('span','Cómo recibir, revisar y publicar una mejora','How to receive, review and publish an improvement')}</summary>
 ${PARTE()}
-${el('p', 'Este recorrido es para la persona que decide qué entra en el catálogo de su equipo. Lo que te llega son mejoras: piezas del catálogo que un programador ha adaptado en su proyecto y que le han funcionado. Tú las miras, le pides a tu agente que las junte en una versión para todo el equipo, decides si entran y publicas una versión nueva del catálogo. Lo que no aprueba una persona no se publica: el generador se niega.', 'This route is for the person who decides what goes into their team\'s catalogue. What reaches you are improvements: catalogue pieces that a developer has adapted in their project and that have worked for them. You look at them, ask your agent to merge them into one version for the whole team, decide whether they go in and publish a new version of the catalogue. Nothing is published until a person approves it: the generator refuses.', 'class="texto"')}
 ${fotograma('lo-aprendido-vuelve', 'Plano del vídeo: un proyecto en el que el agente aprende algo, una persona que lo revisa y lo aprueba, y la organización, que lo incorpora a lo que usan todos.', 'Frame from the video: a project where the agent learns something, a person who reviews and approves it, and the organisation, which adds it to what everyone uses.', 'El ciclo en una imagen: lo que aprende un proyecto pasa por una persona que lo revisa y, si lo aprueba, llega a todos.', 'The cycle in one picture: what a project learns goes through a person who reviews it and, if they approve it, reaches everyone.')}
 ${el('p', `Todo lo que sigue funciona hoy en una copia del <a href="${REPO}" ${EXT}>repositorio público</a>, con el catálogo de ejemplo. Los ejemplos salen de una prueba completa que hicimos el 7 de diciembre de 2026: tres propuestas, de <code>PR-0004</code> a <code>PR-0006</code>, que acabaron en las versiones 0.5.0, 0.6.0 y 0.7.0 del catálogo del equipo. Los dos programadores del equipo, Elena y Jorge, son simulados; al final te contamos qué no demuestra esta prueba.`, `Everything below works today in a copy of the <a href="${REPO}" ${EXT}>public repository</a>, with the example catalogue. The examples come from a full trial we ran on 7 December 2026: three proposals, <code>PR-0004</code> to <code>PR-0006</code>, which ended up as versions 0.5.0, 0.6.0 and 0.7.0 of the team catalogue. The team's two developers, Elena and Jorge, are simulated; at the end we tell you what this trial does not prove.`, 'class="texto"')}
 <ol class="pasos">
@@ -956,7 +1084,7 @@ ${bloqueCodigo('Terminal', `git clone ${REPO}\ncd conocimiento-agentico`, 'Termi
 ${el('p', 'El catálogo del equipo vive en <code>equipo/</code> y solo tiene lo aprobado. Lo que llega espera antes en <code>admin/propuestas/</code>, el buzón, y mientras está ahí no sale ni en la web, ni en las descargas, ni en el MCP. Para probar el recorrido, usa el catálogo de ejemplo tal cual. Para montar el de tu equipo, antes quita lo del ejemplo y pon tu nombre en la lista de quién puede aprobar, en <code>equipo/base.json</code>. Qué es cada carpeta del repositorio, y el camino entero de clonarlo a tener el catálogo de tu empresa, está en <a href="index.html#repo-sistema">Los dos repositorios públicos</a>.', 'The team catalogue lives in <code>equipo/</code> and holds only what has been approved. Whatever arrives waits first in <code>admin/propuestas/</code>, the mailbox, and while it is there it does not appear on the web, in the downloads or in the MCP. To try the route, use the example catalogue as it is. To set up your team\'s, first remove the example content and put your name on the list of who may approve, in <code>equipo/base.json</code>. What each folder of the repository is, and the whole path from cloning it to your company\'s catalogue, is in <a href="index.html#repo-sistema">The two public repositories</a>.')}</li>
 ${fotograma('capas', 'Plano del vídeo: las capas del catálogo apiladas, con el libro abajo sin cambios, encima la empresa, el equipo con sus piezas propias y su huella, y el proyecto arriba.', 'Frame from the video: the catalogue layers stacked, with the unchanged book at the bottom, then the company, the team with its own pieces and checksum, and the project on top.', 'Las capas: el libro no cambia; encima, lo de la empresa y lo del equipo, con su versión y su huella; arriba, cada proyecto.', 'The layers: the book does not change; on top of it, the company\'s and the team\'s pieces, with their version and checksum; at the top, each project.')}
 <li>${el('span', '<strong>Abre el buzón a tu equipo.</strong> El buzón es una carpeta, y lo que dejen en ella los programadores tiene que acabar en tu copia: o es una carpeta que compartís todos, o cada uno la tiene en su copia del repositorio, sube la propuesta con un commit y tú la recibes al actualizar la tuya.', '<strong>Give your team access to the mailbox.</strong> The mailbox is a folder, and whatever developers leave in it has to end up in your copy: either it is a folder you all share, or each developer has it in their own copy of the repository, pushes the proposal as a commit and you get it when you update yours.')}
-${el('p', 'Cada programador conecta el MCP (el fichero que se descarga en el <a href="#agente">recorrido 2</a>) con la opción <code>--buzon</code>, que apunta a esa carpeta <code>admin/propuestas/</code>. Sin esa opción, el MCP no escribe nada. Para que su agente sepa cuándo proponer, copia en su proyecto las instrucciones de <code>mcp/instrucciones/</code>.', 'Each developer connects the MCP (the file downloaded in <a href="#agente">route 2</a>) with the <code>--buzon</code> option, pointing at that <code>admin/propuestas/</code> folder. Without that option, the MCP writes nothing. So that their agent knows when to propose, copy the instructions in <code>mcp/instrucciones/</code> into their project.')}
+${el('p', 'Cada programador conecta el MCP (el fichero que se descarga en el <a href="#agente">apartado de conexión</a>) con la opción <code>--buzon</code>, que apunta a esa carpeta <code>admin/propuestas/</code>. Sin esa opción, el MCP no escribe nada. Para que su agente sepa cuándo proponer, copia en su proyecto las instrucciones de <code>mcp/instrucciones/</code>.', 'Each developer connects the MCP (the file downloaded in <a href="#agente">connection instructions</a>) with the <code>--buzon</code> option, pointing at that <code>admin/propuestas/</code> folder. Without that option, the MCP writes nothing. So that their agent knows when to propose, copy the instructions in <code>mcp/instrucciones/</code> into their project.')}
 ${bloqueCodigo('Terminal', 'claude mcp add conocimiento-agentico -- \\\n  node ~/conocimiento-agentico-mcp.mjs --acepto-aviso=1 \\\n  --buzon ~/conocimiento-agentico/admin/propuestas', 'Terminal')}
 ${el('p', 'Cuando un programador adapta una pieza y la adaptación le funciona en trabajo real, su agente le pregunta si la manda al equipo. Si dice que sí, el agente llama a <code>propose</code> y en el buzón aparece una carpeta, como <code>PR-0004</code>, con la pieza tal como estaba (la <em>base</em>), la del proyecto (el <em>derivado</em>), qué cambia, por qué y de qué sesión de trabajo sale. Llega <strong>sin consolidar</strong>.', 'When a developer adapts a piece and the adaptation works for them in real work, their agent asks whether to send it to the team. If the developer agrees, the agent calls <code>propose</code>. That creates a folder such as <code>PR-0004</code> in the mailbox, holding the original piece (the <em>base</em>), the adapted project version (the <em>derived</em> version), what changes, why, and the work session it comes from. It arrives <strong>unconsolidated</strong>.')}
 ${caso('El agente de Elena no lo ofreció solo: lo hizo cuando Elena preguntó qué hacía con la skill adaptada. Lo corregimos después: desde la versión 0.10.0 del catálogo del equipo, la skill que se usa para cerrar un cambio pregunta al final si se manda la pieza adaptada.', 'Elena\'s agent did not offer it on its own: it did so when Elena asked what to do with the adapted skill. We fixed that afterwards: since version 0.10.0 of the team catalogue, the skill used to close a change asks at the end whether to send the adapted piece.')}</li>
@@ -984,7 +1112,7 @@ ${el('p', 'La aprueba alguien de <code>aprobadoresEmpresa</code>, en <code>equip
 ${caso('El agente de Jorge vio, sin que nadie se lo dijera, que el cambio chocaba con la obligación 3.4 de <code>EQ-ADR-003</code>. Escribió la excepción y no integró el código hasta que estuviera aprobada. El administrador la convirtió en propuesta y entró como <code>EQ-ADR-009</code>, con caducidad el 30 de junio de 2027.', 'Jorge\'s agent noticed, without being told, that the change clashed with obligation 3.4 of <code>EQ-ADR-003</code>. It wrote the exception and did not merge the code until it was approved. The administrator turned it into a proposal and it went in as <code>EQ-ADR-009</code>, expiring on 30 June 2027.')}</li>
 ${fotograma('excepcion-candado', 'Plano del vídeo: el ADR de empresa, con candado, y al lado la excepción de Jorge, EQ-ADR-009, con su motivo, su fecha de caducidad y quién la aprobó.', 'Frame from the video: the company ADR, locked, and next to it Jorge\'s exception, EQ-ADR-009, with its reason, its expiry date and who approved it.', 'La norma de empresa lleva candado. El proyecto no la cambia: declara una excepción con motivo y fecha de caducidad, y alguien de la empresa la aprueba.', 'The company standard is locked. The project does not change it: it declares an exception with a reason and an expiry date, and someone in the company approves it.')}
 <li>${el('span', '<strong>Comprueba que tu equipo se entera.</strong> Los programadores no tienen que vigilar la web: al abrir una sesión, su agente ve qué ha cambiado.', '<strong>Make sure developers hear about it.</strong> They do not have to keep an eye on the web: when a session opens, their agent sees what has changed.')}
-${el('p', 'En Claude Code lo hace el hook de inicio (<code>mcp/instrucciones/hook-novedades.json</code>, que se añade a <code>.claude/settings.json</code> del proyecto): ejecuta <code>--novedades</code> y compara las piezas que usa el proyecto, apuntadas en <code>conocimiento-agentico.json</code>, con el catálogo publicado. Si hay algo nuevo, el agente lo ve antes de empezar: qué entró en cada versión, quién lo propuso, quién lo aprobó y qué piezas suyas tienen versión nueva. No actualiza nada sin permiso. El hook no trae la aceptación del <a href="aviso-legal.html">aviso legal</a>: funciona después de que añadas tú <code>--acepto-aviso=1</code> a su orden, si lo aceptas; hasta entonces, solo recuerda que falta aceptarlo. Codex no tiene ese hook: el agente tiene que llamar a <code>novedades</code> él mismo.', 'In Claude Code the start hook does it (<code>mcp/instrucciones/hook-novedades.json</code>, merged into the project\'s <code>.claude/settings.json</code>): it runs <code>--novedades</code> and compares the pieces the project uses, listed in <code>conocimiento-agentico.json</code>, with the published catalogue. If there is anything new, the agent sees it before starting: what went into each version, who proposed it, who approved it and which of its pieces have a new version. It updates nothing without permission. The hook does not come with the <a href="aviso-legal.html">legal notice</a> accepted: it works once you add <code>--acepto-aviso=1</code> to its command yourself, if you accept it; until then, it only reminds you that it is still to be accepted. Codex has no such hook: the agent has to call <code>novedades</code> itself.')}
+${el('p', 'En Claude Code lo hace el hook de inicio (<code>mcp/instrucciones/hook-novedades.json</code>, que se añade a <code>.claude/settings.json</code> del proyecto): ejecuta <code>--novedades</code> y compara las piezas que usa el proyecto, apuntadas en <code>agent-knowledge.json</code>, con el catálogo indicado en <code>catalog</code>. Si hay algo nuevo, el agente lo ve antes de empezar: qué entró en cada versión, quién lo propuso, quién lo aprobó y qué piezas suyas tienen versión nueva. No actualiza nada sin permiso. El hook no trae la aceptación del <a href="aviso-legal.html">aviso legal</a>: funciona después de que añadas tú <code>--acepto-aviso=1</code> a su orden, si lo aceptas; hasta entonces, solo recuerda que falta aceptarlo. Codex no tiene ese hook: el agente tiene que llamar a <code>novedades</code> él mismo.', 'In Claude Code the start hook does it (<code>mcp/instrucciones/hook-novedades.json</code>, merged into the project\'s <code>.claude/settings.json</code>): it runs <code>--novedades</code> and compares the pieces the project uses, listed in <code>agent-knowledge.json</code>, with the catalogue specified in <code>catalog</code>. If there is anything new, the agent sees it before starting: what went into each version, who proposed it, who approved it and which of its pieces have a new version. It updates nothing without permission. The hook does not come with the <a href="aviso-legal.html">legal notice</a> accepted: it works once you add <code>--acepto-aviso=1</code> to its command yourself, if you accept it; until then, it only reminds you that it is still to be accepted. Codex has no such hook: the agent has to call <code>novedades</code> itself.')}
 ${caso('En mitad de una sesión, el agente de Jorge no miró las novedades; en una sesión nueva, sí. Avisó a Jorge, pidió permiso y pasó el proyecto a la 0.7.0 después de comprobar 12 huellas.', 'In the middle of a session, Jorge\'s agent did not check for news; in a new session, it did. It told Jorge, asked for permission and moved the project to 0.7.0 after checking 12 checksums.')}
 ${captura('administro-novedades.webp', 1358, 824, 'Salida de la orden de novedades en el proyecto de Jorge: tres versiones nuevas del catálogo del equipo, quién las aprobó y, pieza a pieza, qué versión tiene el proyecto.', 'Output of the novedades command in Jorge\'s project: three new versions of the team catalogue, who approved them and, piece by piece, which version the project has.', 'Lo que ve el agente de Jorge al empezar: las tres versiones nuevas y, pieza a pieza, qué tiene el proyecto y qué hay en el catálogo.', 'What Jorge\'s agent sees at the start: the three new versions and, piece by piece, what the project has and what the catalogue holds. The output is in Spanish.', 'captura--terminal')}</li>
 </ol>
@@ -998,20 +1126,23 @@ ${el('h3', 'Lo que todavía no hace', 'What it does not do yet', 'class="limites
 <li>${el('span', '<strong>Tu catálogo propio se monta a mano.</strong> Partes del ejemplo y quitas lo suyo, y cuando sale una versión nueva del catálogo del libro la fijas tú en <code>equipo/base.json</code>. Que una empresa tenga su repositorio y reciba lo nuevo del libro sin perder lo suyo está <a href="index.html#en-camino">en camino</a>.', '<strong>Your own catalogue is set up by hand.</strong> You start from the example and remove its content, and when a new version of the book catalogue comes out you pin it yourself in <code>equipo/base.json</code>. A company repository that receives updates to the book catalogue while keeping its own pieces is <a href="index.html#en-camino">on the way</a>.')}</li>
 </ul>
 ${el('p', `Cada orden y cada error del generador están explicados en <a href="${REPO}/blob/main/admin/LEEME.md" ${EXT}>admin/LEEME.md</a>; el MCP, en <a href="${REPO}/blob/main/mcp/LEEME.md" ${EXT}>mcp/LEEME.md</a>.`, `Every command and every generator error is explained in <a href="${REPO}/blob/main/admin/LEEME.md" ${EXT}>admin/LEEME.md</a>; the MCP, in <a href="${REPO}/blob/main/mcp/LEEME.md" ${EXT}>mcp/LEEME.md</a>. Both are in Spanish.`, 'class="nota"')}
+</details>
 </div>
 </section>
 
 <section class="seccion" id="glosario" aria-labelledby="glosario-t">
 <div class="envoltorio">
 ${el('h2', 'Glosario', 'Glossary', 'id="glosario-t"')}
+${el('p', 'Busca una palabra en el <a href="../catalogosdd/glosario/">glosario por categorías y de la A a la Z</a> o consulta aquí los términos de esta página.', 'Look up a word in the <a href="../catalogosdd/glosario/">glossary by category or A–Z</a>, or browse the terms used on this page.')}
+<details class="manual"><summary>${el('span','Términos de la documentación','Documentation terms')}</summary>
 <dl class="glosario">
 ${g('Edificio', 'Building', 'El dibujo del catálogo. La planta gris es tu aplicación tal como sale de un encargo; cada planta de colores es una dimensión y cada bloque, una capacidad.', 'The drawing of the catalogue. The grey floor is your application as it comes out of one request; each coloured floor is a dimension and each block is a capability.')}
 ${g('Planta', 'Floor', 'Lo mismo que dimensión: un tipo de preocupación, con su pregunta. Por ejemplo, Seguridad.', 'The same as a dimension: a kind of concern, with its question. For example, Security.')}
 ${g('Pieza', 'Piece', 'El texto ya escrito que resuelve una capacidad: una petición, una skill o un hook. Cada pieza tiene identificador (P-038) y versión, y la mayoría, la página del libro donde se explican. Están escritas para tu agente: se la pegas y es él quien mira en tu proyecto qué hay y cómo aplicarla. No necesitas entender cada palabra para usarla; sí conviene para revisar lo que te devuelve, y para eso está este glosario.', 'The ready-written text that covers a capability: a prompt, a skill or a hook. Each piece has an identifier (P-038) and a version, and most carry the page of the book where they are explained. They are written for your agent: you paste one and the agent looks at what your project has and how to apply it. You need not understand every word to use it; it helps when you review what comes back, and that is what this glossary is for.')}
-${g('Petición de arranque', 'Starter prompt', 'La primera petición del libro, pensada para empezar un proyecto nuevo. Ella sola le pide al agente 25 capacidades: son instrucciones escritas, no comprobaciones que se ejecuten.', 'The first prompt in the book, written to start a new project. On its own it asks the agent for 25 capabilities: they are written instructions, not checks that run.')}
-${g('Capacidad', 'Capability', 'Algo concreto que una aplicación de verdad necesita además de funcionar. En el edificio es un bloque. El catálogo del libro tiene 348.', 'Something specific a real application needs besides working. In the building it is a block. The book catalogue has 348.')}
+${g('Petición de inicio', 'Starter prompt', 'Con P-150 el agente mira la carpeta. Si está vacía, construye y prueba una primera versión. Si ya hay una aplicación, la prueba en una copia. P-142 y P-143 explican el método paso a paso.', 'With P-150, the agent checks the folder. If it is empty, the agent builds and tests a first version. If it contains an application, the agent tests a copy. P-142 and P-143 explain the method step by step.')}
+${g('Capacidad', 'Capability', `Algo que necesitas para construir o mantener una aplicación, como impedir que dos personas reserven la misma pista a la misma hora. Cada bloque del edificio representa una de las ${CG.cifras.capacidades} capacidades del catálogo.`, `Something you need to build or maintain an application, such as preventing two people from booking the same court at the same time. Each block in the building represents one of the catalogue’s ${CG.cifras.capacidades} capabilities.`)}
 ${g('Dimensión', 'Dimension', 'Un grupo de capacidades que responden a la misma preocupación. En el edificio es una planta. Hay 14: diez sobre tu proyecto y cuatro de cimientos del oficio (Fundamentos y vocabulario, Herramientas del oficio, Espectro y variantes del método y Conocimiento entre proyectos), que no son de un proyecto concreto sino del oficio de desarrollar con agentes.', 'A group of capabilities that answer the same concern. In the building it is a floor. There are 14: ten about your project and four foundations of the craft (Foundations and vocabulary, Tools of the trade, Spectrum and variants of the method, and Knowledge across projects), which belong to no single project but to the craft of building with agents.')}
-${g('Petición', 'Prompt', 'Un texto que copias y pegas a tu agente para que haga algo concreto. Aparece en una caja verde. La petición de arranque es la que sirve para empezar un proyecto.', 'A text you copy and paste to your agent so it does something specific. It appears in a green box. The starter prompt is the one for beginning a project.')}
+${g('Petición', 'Prompt', 'Un texto que copias y pegas a tu agente para que haga algo concreto. Aparece en una caja verde.', 'A text you copy and paste to your agent so it does something specific. It appears in a green box.')}
 ${g('Skill', 'Skill', 'Paquete de instrucciones, y a veces de scripts y recursos, que un agente carga cuando la tarea lo requiere. Es la definición del glosario del libro (pág. 501).', 'A package of instructions, and sometimes scripts and resources, that an agent loads when the task calls for it. This is the definition in the book\'s glossary (p. 501, our translation).')}
 ${g('Hook', 'Hook', 'Acción que el entorno del agente ejecuta automáticamente cuando ocurre un evento, por ejemplo antes de usar una herramienta o al terminar una tarea. Es la definición del glosario del libro (pág. 494).', 'An action the agent\'s environment runs automatically when an event happens, for example before using a tool or when a task finishes. This is the definition in the book\'s glossary (p. 494, our translation).')}
 ${g('ADR', 'ADR', 'Registro de una decisión de arquitectura: qué se decidió, por qué y qué se descartó. En el catálogo del equipo hay cuatro, de ámbito empresa: valen para todos los proyectos y tienen candado (un proyecto no puede sustituirlas; solo declarar una excepción con motivo y fecha de caducidad). Los de ámbito proyecto valen solo para el suyo. El catálogo del libro no trae ninguno.', 'A record of an architecture decision: what was decided, why, and what was discarded. The team catalogue holds four, with company scope: they apply to every project and are locked (a project cannot replace them; it can only declare an exception with a reason and an expiry date). Project-scope ones apply only to their own project. The book catalogue has none.')}
@@ -1055,10 +1186,18 @@ ${g('Dirección de red', 'Network address', 'El número que identifica desde dó
 ${g('Registro de consultas', 'Access log', 'La lista que apunta quién miró qué y cuándo. Sirve para poder responder después a «¿quién vio estos datos?».', 'The list that notes who looked at what and when. It lets you answer later «who saw this data?».')}
 ${g('Escaneo de secretos', 'Secret scan', 'Una revisión automática que busca claves y contraseñas en lo que se va a guardar.', 'An automatic check that looks for keys and passwords in what is about to be saved.')}
 </dl>
-<div class="siguiente">
-${el('h2', 'Siguiente paso', 'Next step')}
-${el('p', 'Elige un recorrido y hazlo ahora: abre el <a href="../catalogosdd/">catálogo del libro</a> y copia una petición, o <a href="agentes.html">conecta tu agente</a>.', 'Pick a route and do it now: open the <a href="../catalogosdd/">book catalogue</a> and copy a prompt, or <a href="agentes.html">connect your agent</a>.')}
+</details>
 </div>
+</section>
+<section class="seccion seccion--accesos" id="accesos-documentacion">
+<div class="envoltorio">
+<ul class="accesos">
+<li><a href="agentes.html">${el('span', 'Conecta tu agente', 'Connect your agent')}</a></li>
+<li><a href="descargas.html">${el('span', 'Descargas', 'Downloads')}</a></li>
+<li><a href="arquitectura.html">${el('span', 'Arquitectura de hardMent', 'hardMent architecture')}</a></li>
+<li><a href="modelo-3-en-obras.html">${el('span', 'Modelo 3.0 en obras', 'Model 3.0 under construction')}</a></li>
+<li><a href="aviso-legal.html">${el('span', 'Aviso legal', 'Legal notice')}</a></li>
+</ul>
 </div>
 </section>`;
   pages.documentacion = documento('documentacion', TX.es['documentacion.titulo'], TX.en['documentacion.titulo'], body, 'documentacion');
@@ -1068,16 +1207,32 @@ ${el('p', 'Elige un recorrido y hazlo ahora: abre el <a href="../catalogosdd/">c
 {
   empieza('videos', 'Vídeos del proyecto | Conocimiento agéntico', 'Project videos | Agentic knowledge');
   const fila = (v, vEn, et, etEn, pasa, pasaEn, estrena, estrenaEn) => `<tr><td>${el('span', v, vEn)}</td><td>${el('span', et, etEn)}</td><td>${el('span', pasa, pasaEn)}</td><td>${el('span', estrena, estrenaEn)}</td></tr>`;
+  const V = Object.fromEntries(EYV.videos.map(v => [v.id, v]));
+  const g = V.gastos;
   const body = `
-${bloqueVideo(`${el('p', 'Vídeos · 18 min', 'Videos · 18 min', 'class="kicker"')}
-${el('h1', 'Cómo una empresa comparte y mejora lo que saben sus equipos', 'How a company shares and improves what its teams know', 'id="video-t"')}
-${el('p', 'El primer vídeo explica el sistema entero: el catálogo con versión y huella, el servidor MCP que consultan los agentes, las mejoras que llegan de los proyectos y la persona que aprueba cada edición. Está en castellano y en inglés.', 'The first video explains the whole system: the catalogue with its version and checksum, the MCP server agents consult, the improvements that come in from projects and the person who approves each edition. It is available in Spanish and in English.', 'class="entradilla"')}`)}
+${bloqueVideo(`${el('p', 'Vídeos del sistema', 'System videos', 'class="kicker"')}
+${el('h1', g.titulo[0], g.titulo[1], 'id="video-t"')}
+${el('p', g.texto[0], g.texto[1])}
+<p><a class="boton boton--principal" href="${URL_PROY}${g.enlace[0]}.html" rel="noopener">${el('span', g.enlace[1], g.enlace[2])}</a></p>`, { es: g.es, en: g.en, img: g.imagen, min: g.minutos[0], alt: [g.titulo[0], g.titulo[1]] })}
+
+<section class="seccion" id="publicados" aria-labelledby="publicados-t">
+<div class="envoltorio">
+${el('h2', 'Más vídeos para entender el sistema', 'More videos to understand the system', 'id="publicados-t"')}
+<ul class="videos-publicados">
+${['gobierno', 'claude-code', 'preparado'].map(k => tarjetaVideo(V[k])).join('\n')}
+</ul>
+${el('p', 'Los vídeos del libro son otra serie, y esa sí está publicada. Cada uno tiene detrás un ejercicio real publicado, y el tercero es la aplicación de gastos pedida «a pelo» y pedida con método: el antecedente directo de esta historia.', 'The book\'s videos are a different series, and that one is published. Each has a real published exercise behind it, and the third compares asking for the expenses app with a bare prompt and asking for it with a method: the direct precursor to this story.', 'class="texto"')}
+<p><a class="boton boton--principal" href="https://hardment.com/sdd-videos.html" ${EXT}>${el('span', 'Ver los nueve vídeos del libro', 'Watch all nine book videos')}</a></p>
+</div>
+</section>
 
 <section class="seccion" id="capitulos" aria-labelledby="capitulos-t">
 <div class="envoltorio">
-${el('h2', 'La serie: seis capítulos, una idea nueva en cada uno', 'The series: six chapters, one new idea in each', 'id="capitulos-t"')}
-${el('p', 'Después vendrá una serie más corta que cuenta lo mismo capítulo a capítulo. Estos son los capítulos previstos.', 'A shorter series will follow, telling the same story chapter by chapter. These are the planned chapters.', 'class="nota"')}
-${el('p', 'La serie sigue una aplicación de tickets de gastos que crece. En cada capítulo la aplicación crece una etapa, aparece un problema que el equipo no veía y entra la parte del sistema que lo resuelve. Con cada uno se publicará el ejercicio real, con todas las peticiones al agente y sus respuestas.', 'The series follows an expense-receipts app as it grows. In each chapter the app grows by one stage, a problem shows up that the team had not seen, and the part of the system that fixes it comes in. Each one will ship with the real exercise: every prompt to the agent and every answer.', 'class="texto"')}
+${el('p', 'Serie prevista', 'Planned series', 'class="kicker"')}
+${el('h2', 'Los tickets de gastos en seis capítulos', 'Expense receipts in six episodes', 'id="capitulos-t"')}
+${el('p', 'Estamos preparando una serie que sigue la aplicación desde el primer encargo hasta que una empresa comparte su propio catálogo. Ya puedes consultar las etapas y los resultados publicados del ejercicio en <a href="caso.html">Ejemplos</a>.', 'We are preparing a series that follows the application from the first request to a company sharing its own catalogue. You can already read the stages and the published results of the exercise in <a href="caso.html">Examples</a>.')}
+<details class="respuesta-entera serie-prevista">
+<summary>${el('span', 'Consultar el programa de la serie', 'View the planned episodes')}</summary>
 <div class="tabla-marco"><table class="video-tabla">
 <thead><tr><th scope="col">${el('span', 'Vídeo', 'Video')}</th><th scope="col">${el('span', 'Etapa', 'Stage')}</th><th scope="col">${el('span', 'Qué le pasa a la aplicación', 'What happens to the app')}</th><th scope="col">${el('span', 'Qué parte del sistema estrena', 'What part of the system it introduces')}</th></tr></thead>
 <tbody>
@@ -1089,14 +1244,7 @@ ${fila('Vídeo 5', 'Video 5', 'Etapa 5: dos personas desarrollando con agentes',
 ${fila('Vídeo 6', 'Video 6', 'Etapa 6: la empresa tiene su repositorio', 'Stage 6: the company has its own repository', 'Quiere separar su conocimiento propio del común del libro y ver qué se usa.', 'It wants to keep its own knowledge apart from the book\'s common knowledge and see what gets used.', 'Instancia propia, sincronizar con el catálogo general sin perder lo local, y observatorio.', 'Its own instance, syncing with the general catalogue without losing local work, and an observatory.')}
 </tbody></table></div>
 ${el('p', 'Puedes seguir la historia sin vídeos en la página de <a href="caso.html">El caso</a>. Las palabras nuevas de la tabla (ADR, procedimiento editorial, instancia propia, observatorio) están en el <a href="documentacion.html#glosario">glosario</a>.', 'You can follow the story without videos on the page <a href="caso.html">The case</a>. The new terms in the table (ADR, editorial procedure, own instance, observatory) are in the <a href="documentacion.html#glosario">glossary</a>.', 'class="nota"')}
-</div>
-</section>
-
-<section class="seccion" id="libro" aria-labelledby="libro-t">
-<div class="envoltorio">
-${el('h2', 'Mientras tanto: los vídeos del libro', 'Meanwhile: the book\'s videos', 'id="libro-t"')}
-${el('p', 'Los vídeos del libro son otra serie, y esa sí está publicada. Cada uno tiene detrás un ejercicio real publicado, y el tercero es la aplicación de gastos pedida «a pelo» y pedida con método: el antecedente directo de esta historia.', 'The book\'s videos are a different series, and that one is published. Each has a real published exercise behind it, and the third compares asking for the expenses app with a bare prompt and asking for it with a method: the direct precursor to this story.', 'class="texto"')}
-<p><a class="boton boton--principal" href="https://hardment.com/sdd-videos.html" ${EXT}>${el('span', 'Ver los vídeos del libro', 'Watch the book\'s videos')}</a></p>
+</details>
 <div class="siguiente">
 ${el('h2', 'Siguiente paso', 'Next step')}
 ${el('p', 'No hace falta esperar a la serie: abre el <a href="../catalogosdd/">catálogo del libro</a> o <a href="agentes.html">conecta tu agente</a>.', 'You do not need to wait for the series: open the <a href="../catalogosdd/">book catalogue</a> or <a href="agentes.html">connect your agent</a>.')}
@@ -1106,9 +1254,91 @@ ${el('p', 'No hace falta esperar a la serie: abre el <a href="../catalogosdd/">c
   pages.videos = documento('videos', TX.es['videos.titulo'], TX.en['videos.titulo'], body, 'videos', CSP_VIDEO);
 }
 
+// El ejemplo medido de la aplicación de gastos de casa: las cifras viven en ejemplo-valor.json.
+// medidaDeValor() devuelve el resumen en tres pasos, que comparten la portada y la página Ejemplos.
+function medidaDeValor() {
+  const v = JSON.parse(fs.readFileSync(new URL('./ejemplo-valor.json', import.meta.url), 'utf8'));
+  for (const a of ['claude', 'codex']) {
+    v.agentes[a].forEach((n, i) => { if (v.plantas.reduce((s, p) => s + p[a][i], 0) !== n) throw new Error(`ejemplo-valor.json: las plantas de ${a} no suman ${n}`); });
+    if (v.faltan.reduce((s, f) => s + f[a], 0) !== v.total - v.agentes[a][2]) throw new Error(`ejemplo-valor.json: lo que falta en ${a} no suma`);
+  }
+  if (v.plantas.reduce((s, p) => s + p.total, 0) !== v.total) throw new Error('ejemplo-valor.json: las plantas no suman el total');
+  const barra = (a, n, total) => `<span class="medida medida--${a}"><span class="medida__quien">${a === 'claude' ? 'Claude' : 'Codex'}</span><svg class="medida__via" aria-hidden="true"><rect width="${(100 * n / total).toFixed(1)}%" height="100%"/></svg><b>${n}</b></span>`;
+  const dos = (o, i, total) => barra('claude', o.claude[i], total) + barra('codex', o.codex[i], total);
+  const paso = (i, t, te, d, de) => `<li>${el('h3', t, te)}${el('p', d, de)}<div class="medidas">${dos(v.agentes, i, v.total)}</div></li>`;
+  const pasos = `<ol class="valor-pasos">
+${paso(0, 'Con una petición ingenua', 'With a naive request', 'Pides la aplicación y confías en que el agente acierte. Funciona, pero casi nada de lo que no pediste está resuelto.', 'You ask for the app and trust the agent to get it right. It works, but almost nothing you left unmentioned has been dealt with.')}
+${paso(1, 'Con el catálogo', 'With the catalogue', 'El agente te enseña el mapa de valor, te pregunta si quieres completarlo y trabaja sobre lo que falta.', 'The agent shows you the value map, asks whether you want to complete it and works on what is missing.')}
+${paso(2, 'Al insistir', 'When you keep asking', 'Un revisor vuelve a mirar el resultado, señala lo que sigue pendiente y el agente continúa.', 'A reviewer looks at the result again, points out what is still outstanding and the agent carries on.')}
+</ol>
+${el('p', `Valores conseguidos, de ${v.total}. Un valor cuenta solo si dos revisiones independientes lo dan por conseguido.`, `Values achieved, out of ${v.total}. A value counts only if two independent reviews agree that it has been achieved.`, 'class="valor-nota"')}`;
+  return { v, barra, dos, pasos };
+}
+
+// El resumen de la portada: lo que se consigue al insistir, con enlace al ejemplo completo.
+function insistirEnPortada() {
+  const { v, pasos } = medidaDeValor();
+  return `<section class="seccion" id="insistir" aria-labelledby="insistir-t">
+<div class="envoltorio">
+${el('p', 'El valor que recibes', 'The value you get', 'class="kicker"')}
+${el('h2', 'Cuando insistes, la aplicación mejora', 'Keep asking and the app gets better', 'id="insistir-t"')}
+${el('p', `Pedimos a Claude y a Codex la misma aplicación de gastos de casa. Después comprobamos ${v.total} cosas que conviene que tenga además de funcionar, como avisar si dos personas corrigen a la vez el mismo gasto.`, `We asked Claude and Codex for the same household expenses app. Then we checked ${v.total} things it should have beyond working, such as warning you when two people correct the same expense at once.`, 'class="texto"')}
+${pasos}
+${el('p', `Es una sola prueba por agente, hecha con la edición ${v.edicion}. En el último paso los revisores tenían más información, así que no toda la subida se debe a insistir.`, `This is a single trial per agent, run with edition ${v.edicion}. In the last step the reviewers had more information, so not all of the increase comes from asking again.`, 'class="valor-nota"')}
+<p class="caso-destacado__acciones"><a class="boton boton--principal" href="caso.html#valor-medido">${el('span', 'Ver el ejemplo completo', 'See the full example')}</a></p>
+</div>
+</section>`;
+}
+
+function ejemploDeValor() {
+  const { v, barra, dos, pasos } = medidaDeValor();
+  const MOMENTOS = [['Petición ingenua', 'Naive request'], ['Con el catálogo', 'With the catalogue'], ['Al insistir', 'When you keep asking']];
+  return `<section class="seccion" id="valor-medido" aria-labelledby="valor-medido-t">
+<div class="envoltorio">
+${el('p', 'Un ejemplo medido', 'A measured example', 'class="kicker"')}
+${el('h2', 'La aplicación de gastos de casa: cuanto más insistes, más valor consigues', 'The household expenses app: the more you ask, the more value you get', 'id="valor-medido-t"')}
+<div class="valor-parrafos">
+${el('p', `Quien pide una aplicación suele contar lo que quiere ver en pantalla. Casi nunca menciona las copias de seguridad, los permisos o lo que ocurre si dos personas corrigen el mismo dato, porque nadie le ha dicho que tenga que decidirlo. El <a href="mapa-de-activos.html">mapa de valor</a> reúne ${v.total} puntos de este tipo que se pueden comprobar dentro de un proyecto.`, `People asking for an app usually describe what they want to see on screen. They rarely mention backups, permissions or what happens when two people correct the same entry, because nobody has told them there is a decision to make. The <a href="mapa-de-activos.html">value map</a> gathers ${v.total} points of this kind that can be checked within a project.`, 'class="texto"')}
+${el('p', 'Para ver cuánto cambia el resultado, Claude y Codex recibieron el mismo encargo: una aplicación para que una pareja apunte los gastos de casa, vea en qué se va el dinero y reciba un aviso al pasarse del presupuesto. Después cargamos el catálogo en la misma carpeta y pedimos que lo usaran.', 'To see how much the result changes, Claude and Codex were given the same request: an app for a couple to record household expenses, see where the money goes and be warned when they go over budget. We then loaded the catalogue into the same folder and asked the agents to use it.', 'class="texto"')}
+</div>
+${pasos}
+
+${el('h3', 'Un cambio que notas al usarla', 'A change you notice when using it')}
+<div class="valor-antes">
+<div>${el('p', '<b>Antes.</b> Dos personas corrigen el mismo gasto a la vez. En la aplicación de Claude, el primer cambio se pierde sin que nadie se entere. La de Codex ni siquiera permite corregir un gasto.', '<b>Before.</b> Two people correct the same expense at once. In Claude’s app, the first change is lost and nobody finds out. Codex’s app does not even let you correct an expense.')}</div>
+<div>${el('p', '<b>Al terminar.</b> Las dos aplicaciones conservan el primer cambio y avisan a la segunda persona, que puede revisar el dato antes de volver a guardarlo.', '<b>At the end.</b> Both apps keep the first change and warn the second person, who can check the entry before saving again.')}</div>
+</div>
+
+${el('h3', 'En qué plantas del mapa mejora', 'Which floors of the map improve', 'id="valor-plantas-t"')}
+<div class="valor-plantas" role="region" tabindex="0" aria-labelledby="valor-plantas-t">
+<table>
+<thead><tr><th scope="col">${el('span', 'Planta', 'Floor')}</th><th scope="col">${el('span', 'Petición ingenua', 'Naive request')}</th><th scope="col">${el('span', 'Con el catálogo', 'With the catalogue')}</th><th scope="col">${el('span', 'Al insistir', 'When you keep asking')}</th></tr></thead>
+<tbody>
+${v.plantas.map(p => `<tr><th scope="row">${el('span', `${p.es} <small>(${p.total})</small>`, `${p.en} <small>(${p.total})</small>`)}</th>${[0, 1, 2].map(i => `<td>${el('span', MOMENTOS[i][0], MOMENTOS[i][1], 'class="valor-momento" aria-hidden="true"')}${dos(p, i, p.total)}</td>`).join('')}</tr>`).join('\n')}
+</tbody>
+</table>
+</div>
+${el('p', 'No todo sube siempre: en las decisiones, los dos agentes acabaron con menos valores que en el paso anterior. Por eso conviene volver a comprobar lo que ya estaba bien después de cada ronda.', 'The figures do not always rise: both agents ended with fewer values under decisions than at the previous step. That is why it is worth rechecking what was already right after each round.', 'class="texto"')}
+
+${el('h3', 'Por qué no se consiguen todos', 'Why not every value is achieved')}
+${el('p', `A Claude le faltaron ${v.total - v.agentes.claude[2]} valores y a Codex, ${v.total - v.agentes.codex[2]}. La causa más frecuente no es técnica. En la prueba, el papel de quien encarga la aplicación lo hacía un programa que solo sabía pedir que se completara todo, así que las decisiones que dependían de una persona quedaron abiertas. En tu proyecto puedes contestarlas.`, `Claude fell ${v.total - v.agentes.claude[2]} values short and Codex ${v.total - v.agentes.codex[2]}. The most common cause is not technical. In the trial, the person commissioning the app was played by a program that could only ask for everything to be completed, so the decisions that needed a person stayed open. In your project, you can answer them.`, 'class="texto"')}
+<ul class="valor-faltan">
+${v.faltan.map(f => `<li>${el('span', f.es, f.en)}<span class="medidas">${barra('claude', f.claude, 24)}${barra('codex', f.codex, 24)}</span></li>`).join('\n')}
+</ul>
+
+${el('h3', 'Lo que cuesta y hasta dónde llega la prueba', 'What it costs and how far the trial goes')}
+<div class="valor-parrafos">
+${el('p', 'La mejora lleva tiempo. Claude tardó 4 minutos y gastó 0,85 dólares en la versión de la petición ingenua. Con el catálogo trabajó 31 minutos y gastó 3,64 dólares; la revisión siguiente llevó 79 minutos y 5,92 dólares. Codex tardó 2, 16 y 45 minutos, y no informa del coste.', 'The improvement takes time. Claude took 4 minutes and spent 0.85 dollars on the version from the naive request. With the catalogue it worked for 31 minutes and spent 3.64 dollars; the next review took 79 minutes and 5.92 dollars. Codex took 2, 16 and 45 minutes, and does not report the cost.', 'class="texto"')}
+${el('p', `Es una prueba de diciembre de 2026 con la edición ${v.edicion} del catálogo y una sola ejecución por agente. Las ediciones posteriores no se han medido. En la última comprobación, los revisores disponían de más información que en la anterior, así que no toda esa subida se debe a la revisión. Tómala como una señal de lo que puede pasar, no como una garantía para tu proyecto.`, `This is a trial from December 2026 with edition ${v.edicion} of the catalogue and a single run per agent. Later editions have not been measured. In the final check, the reviewers had more information than in the previous one, so the review does not account for all of that rise. Take it as a sign of what can happen, not as a guarantee for your project.`, 'class="texto"')}
+</div>
+<p class="caso-destacado__acciones">${el('span', '<a class="boton boton--principal" href="mapa-de-activos.html?lang=es#en-un-proyecto">Ver el mapa de esta aplicación</a>', '<a class="boton boton--principal" href="mapa-de-activos.html?lang=en#in-a-project">View this app’s map</a>')} ${el('a', 'Probarlo con la tuya', 'Try it with yours', 'class="boton" href="#probar"')}</p>
+</div>
+</section>`;
+}
+
 // ================= CASO =================
 {
-  empieza('caso', 'El caso: una aplicación de tickets de gastos | Conocimiento agéntico', 'The case: an expense-receipts app | Agentic knowledge');
+  empieza('caso', 'Ejemplos resueltos | Activos agénticos', 'Worked examples | Agentic assets');
   const etapa = (num, t, te, pasa, pasaEn, plantas, sistema, sistemaEn, estado, figura = '') => `<li class="etapa">
 <div class="etapa__num" aria-hidden="true">${num}</div>
 <div class="etapa__cuerpo">
@@ -1126,11 +1356,36 @@ ${figura}
   const body = `
 <section class="hero">
 <div class="envoltorio">
-${el('p', 'El caso', 'The case', 'class="kicker"')}
-${el('h1', 'Una aplicación de tickets de gastos, de una tarde a una empresa', 'An expense-receipts app, from one afternoon to a whole company')}
-${el('p', 'El sistema se cuenta con un ejemplo que sigue creciendo: una aplicación para guardar tickets de gastos. Empieza haciéndola una persona en una tarde y acaba siendo una aplicación de empresa. La aplicación no es lo importante; es la excusa para ver cuándo hace falta cada parte del sistema.', 'The system is explained with an example that keeps growing: an app for storing expense receipts. It starts as something one person builds in an afternoon and ends up as a company application. The app is not the point; it is the excuse to see when each part of the system becomes necessary.', 'class="entradilla"')}
+${el('p', 'Ejemplos', 'Examples', 'class="kicker"')}
+${el('h1', 'Ejemplos resueltos', 'Worked examples')}
+${el('p', '¿Por dónde empezar? Si es tu primera vez, mira cómo cambia una aplicación de gastos cuando le pides al agente que trabaje con método. Después puedes comparar herramientas o seguir un proyecto que crece hasta convertirse en una aplicación de empresa.', 'Where to start? If this is your first time, see how an expenses application changes when you ask the agent to work with a method. Then you can compare tools or follow a project that grows into a company application.', 'class="entradilla"')}
 </div>
 </section>
+
+<section class="seccion" id="caso-destacado" aria-labelledby="caso-destacado-t">
+<div class="envoltorio">
+<div class="caso-destacado">
+${el('div', `<img src="recursos/${EYV.destacado.imagen}-es.webp" width="${EYV.destacado.ancho}" height="${EYV.destacado.alto}" loading="lazy" decoding="async" alt="${EYV.destacado.alt[0]}">`, `<img src="recursos/${EYV.destacado.imagen}-en.webp" width="${EYV.destacado.ancho}" height="${EYV.destacado.alto}" loading="lazy" decoding="async" alt="${EYV.destacado.alt[1]}">`, 'class="caso-destacado__imagen"')}
+<div class="caso-destacado__texto">
+${el('p', 'El caso de los tickets de gastos', 'The expense-receipts case', 'class="kicker"')}
+${el('h2', EYV.destacado.titulo[0], EYV.destacado.titulo[1], 'id="caso-destacado-t"')}
+${el('p', 'El sistema se cuenta con un ejemplo que sigue creciendo: una aplicación para guardar tickets de gastos. Empieza haciéndola una persona en una tarde y acaba siendo una aplicación de empresa. La aplicación no es lo importante; es la excusa para ver cuándo hace falta cada parte del sistema.', 'The system is explained with an example that keeps growing: an app for storing expense receipts. It starts as something one person builds in an afternoon and ends up as a company application. The app is not the point; it is the excuse to see when each part of the system becomes necessary.')}
+<p class="caso-destacado__acciones"><a class="boton boton--principal" href="#etapas">${el('span', 'Ver las siete etapas', 'Explore the seven stages')}</a> ${el('a', 'Ver el ejercicio y los resultados', 'View the exercise and results', `class="boton" href="${URL_PROY}${EYV.destacado.ruta}.html" rel="noopener"`)}</p>
+</div>
+</div>
+</div>
+</section>
+
+${ejemploDeValor()}
+
+${EYV.grupos.map(g => `<section class="seccion" id="ejemplos-${g.id}" aria-labelledby="ejemplos-${g.id}-t">
+<div class="envoltorio">
+${el('h2', g.titulo[0], g.titulo[1], `id="ejemplos-${g.id}-t"`)}
+<ul class="tarjetas tarjetas--ejemplos">
+${g.ejemplos.map(tarjetaEjemplo).join('\n')}
+</ul>
+</div>
+</section>`).join('\n\n')}
 
 <section class="seccion" id="etapas" aria-labelledby="etapas-t">
 <div class="envoltorio">
@@ -1138,7 +1393,7 @@ ${el('h2', 'Siete etapas', 'Seven stages', 'id="etapas-t"')}
 ${el('p', 'Cada etapa dice qué problema aparece, qué plantas del edificio se encienden (cada una enlaza a esa planta) y qué parte del sistema hace falta. La etapa 0 no necesita nada del sistema. En cada una, una marca dice si esa parte del sistema ya está disponible, lo está en parte o está en camino.', 'Each stage says what problem appears, which floors of the building light up (each links to that floor) and which part of the system is needed. Stage 0 needs nothing from the system. On each one, a label says whether that part of the system is available, partly available or on the way.', 'class="texto"')}
 <ol class="etapas">
 ${etapa(0, 'un encargo', 'one request', 'Una persona pide «guárdame los tickets de gastos». En una tarde, funciona.', 'Someone asks «store my expense receipts». In one afternoon, it works.', baja, 'Ninguna todavía. Este es el problema que el sistema quiere hacer visible: la persona no sabe lo que le falta.', 'None yet. This is the problem the system wants to make visible: the person does not know what is missing.', etq('info', 'El problema', 'The problem'), fotograma('seta-tecnologica', 'Plano del vídeo: una seta tecnológica. Arriba, la aplicación que funciona; bajo tierra, raíces que nadie ve: piezas fuera del catálogo, sin directrices y con riesgos técnicos.', 'Frame from the video: a technological mushroom. Above ground, the application that works; underground, roots nobody sees: pieces outside the catalogue, no guidelines and technical risks.', 'Una seta tecnológica: lo que asoma funciona, y por debajo crece lo que nadie ha mirado.', 'A technological mushroom: what shows above ground works, and underneath grows what nobody has looked at.'))}
-${etapa(1, 'una persona que quiere hacerlo bien', 'a person who wants to do it properly', 'La aplicación tiene un solo actor y poca funcionalidad. La persona empieza con la petición de arranque y le pregunta al catálogo qué más necesita.', 'The app has a single actor and little functionality. The person starts with the starter prompt and asks the catalogue what else it needs.', pl('que-se-pide', 'como-se-comprueba'), 'El catálogo del libro para la persona y el catálogo del equipo para su agente, por MCP. El del equipo nace igual al del libro.', 'The book catalogue for the person and the team catalogue for their agent, through MCP. The team catalogue starts out identical to the book catalogue.', OK())}
+${etapa(1, 'una persona que quiere hacerlo bien', 'a person who wants to do it properly', 'En esta etapa del ejercicio, una sola persona usaba la aplicación. Empezó con la petición de arranque y consultó el catálogo para averiguar qué le faltaba. Hoy empezaría con la <a href="#probar">petición de inicio</a>, que hace las dos cosas.', 'At this stage of the exercise, one person used the application. They began with a starter prompt and consulted the catalogue to find out what was missing. Today they would begin with the <a href="#probar">start prompt</a>, which does both.', pl('que-se-pide', 'como-se-comprueba'), 'El catálogo del libro para la persona y el catálogo del equipo para su agente, por MCP. El del equipo nace igual al del libro.', 'The book catalogue for the person and the team catalogue for their agent, through MCP. The team catalogue starts out identical to the book catalogue.', OK())}
 ${etapa(2, 'la usan más compañeros', 'more colleagues use it', 'Pasa a ser multiusuario, con cuentas y permisos. Los tickets llevan datos personales, así que entra la protección de datos.', 'It becomes multi-user, with accounts and permissions. The receipts carry personal data, so data protection comes in.', pl('seguridad', 'como-se-protege'), 'Buscar por problema y encontrar huecos, que ya se puede hacer con el <a href="agentes.html">servidor MCP</a>; y ampliar el catálogo en su forma mínima, que hoy solo existe en el nuestro: el agente propone una pieza y una persona la aprueba. La primera pieza propia del equipo ya está en su catálogo: los casos de abuso del acceso con cuentas. La protección de datos sigue pendiente.', 'Searching by problem and finding gaps, which you can already do with the <a href="agentes.html">MCP server</a>; and extending the catalogue in its simplest form, which today exists only in ours: the agent proposes a piece and a person approves it. The first piece of the team\'s own is already in its catalogue: abuse cases of access with accounts. Data protection is still pending.', PARTE())}
 ${etapa(3, 'la empresa la adopta', 'the company adopts it', 'Arquitectura fija la norma: Java con Spring Boot, PostgreSQL, entrada con la cuenta corporativa y código por capas. La aplicación que se hizo sin especificar nada no la cumple, y hay que rehacerla sin perder lo que hace ni los tickets guardados.', 'The architecture team sets the standard: Java with Spring Boot, PostgreSQL, sign-in with the corporate account and layered code. The application that was built without specifying anything does not meet it, and it has to be rebuilt without losing what it does or the stored receipts.', pl('como-se-organiza', 'como-se-comprueba', 'seguridad', 'integrar-y-entregar'), `Decisiones por ámbitos (ADR): lo corporativo se hereda y el proyecto no lo anula en silencio. El ejercicio de rehacerla ya está hecho, en tres rondas. Pidiéndolo sin más, el agente conservó los 14 tickets, pero cambió 9 de los 60 comportamientos comprobados sin que nadie lo decidiera. Con método en el mensaje (escribir qué hace hoy, probarla desde fuera, rehacerla hasta que esas pruebas pasen y migrar) y una revisión de quien la usa, cambió 2. Después, el método entró en el catálogo como pieza. Con el mismo mensaje que la primera vez, el agente la encontró por su cuenta, la siguió y también cambió solo 2. Se hizo una ejecución por ronda: es una señal, no una prueba. <a href="${RESUMEN3}" ${EXT}>El resumen, sus límites y todo el registro</a> están publicados.`, `Decisions by scope (ADR): corporate rules are inherited and the project does not override them silently. The rebuilding exercise is done, in three rounds. When simply asked to rebuild it, the agent kept all 14 receipts but changed 9 of the 60 behaviours checked without anyone deciding to make those changes. With a method in the message (write down what it does today, test it from outside, rebuild until those tests pass, then migrate) and a review by someone who uses it, it changed 2. Then the method went into the catalogue as a piece. With the same message as the first time, the agent found it on its own, followed it and also changed only 2. There was one run per round: it is a signal, not proof. <a href="${RESUMEN3}" ${EXT}>The summary, its limits and the full log</a> are published.`, PARTE(), fotograma('setas-departamentos', 'Plano del vídeo: la planta de una empresa dividida en departamentos (comercial, administración, compras, finanzas, recursos humanos y logística), cada uno con su propia seta.', 'Frame from the video: a company floor plan divided into departments (sales, administration, purchasing, finance, human resources and logistics), each with its own mushroom.', 'Cuando la empresa adopta la aplicación, ya no hay una seta sino una por departamento, cada una a su manera. Por eso hacen falta normas comunes.', 'Once the company adopts the application, there is no longer one mushroom but one per department, each done its own way. That is why shared standards are needed.'))}
 ${etapa(4, 'alguien aprueba', 'someone approves', 'Aparece un actor nuevo, quien autoriza el gasto, con su flujo de aprobación y su trazabilidad.', 'A new actor appears, the person who authorises the expense, with an approval flow and traceability.', pl('que-se-pide', 'como-se-cambia'), 'Conocimiento de fuera: buscar, obtener sin ejecutar, analizar, comparar e incorporar solo lo que aporta.', 'Outside knowledge: search, fetch without running, analyse, compare and take in only what adds value.', CAMINO())}
@@ -1148,9 +1403,21 @@ ${etapa(6, 'la empresa tiene su repositorio', 'the company has its own repositor
 ${el('p', 'El catálogo del equipo ya tiene su primera pieza propia, que salió de la etapa 2, y las cuatro decisiones de empresa de la etapa 3. La etapa 3 deja además la petición para rehacer una aplicación sin perder lo que hace y cuatro ADR de proyecto. En cada etapa irá ganando algo más, y se verá en <a href="equipo/">su página</a>.', 'The team catalogue already has the first piece of its own, which came out of stage 2, and the four company decisions of stage 3. Stage 3 also leaves the prompt for rebuilding an application without losing what it does and four project ADRs. At each stage it will gain something more, and you will see it on <a href="equipo/">its page</a>.', 'class="nota"')}
 ${el('p', 'Los registros de cada etapa (lo que se pidió, lo que respondió el agente, cómo se midió y la aplicación tal como quedó) están en un repositorio público. Qué hay en él y cómo repetir una comprobación, en <a href="index.html#repo-ejemplo">Los dos repositorios públicos</a>.', 'The records of every stage (what was asked, what the agent replied, how it was measured and the app as it was left) are in a public repository. What it holds and how to repeat a check are in <a href="index.html#repo-ejemplo">The two public repositories</a>.', 'class="nota"')}
 <div class="siguiente">
-${el('h2', 'Siguiente paso', 'Next step')}
-${el('p', 'La etapa 1 ya se puede hacer: abre <a href="../catalogosdd/#/arranque">la petición de arranque</a> y pégala en tu agente, o mira el <a href="equipo/">catálogo del equipo</a>, que es el que crecerá.', 'Stage 1 can be done today: open <a href="../catalogosdd/#/arranque">the starter prompt</a> and paste it into your agent, or look at the <a href="equipo/">team catalogue</a>, the one that will grow.')}
+${el('h2', `Cómo probarlo con tu aplicación`, `Try it with your own application`, 'id="probar"')}
+${el('p', `Abre la carpeta en tu agente y pega la <a href="../catalogosdd/arranque/">Petición de inicio (P-150)</a>. Si está vacía, describe qué gastos quieres registrar. Si ya puedes guardar tickets, el agente prueba una copia y te propone mejoras. Puedes elegir todas, algunas o ninguna.`, `Open the folder in your agent and paste the <a href="../catalogosdd/arranque/">starter prompt (P-150)</a>. If it is empty, describe which expenses you want to record. If you can already save receipts, the agent tests a copy and suggests improvements. You can choose all, some or none of them.`)}
+${el('p', `Por ejemplo, si eliges <a href="mapa-de-activos.html#V-095">comprobar las copias (V-095)</a>, pide que restaure los tickets en una carpeta aparte, compruebe los importes y registre otro gasto. Así sabrás si puedes seguir trabajando después de una restauración. En <code>docs/value-map.html</code> podrás consultar la prueba. Mira <a href="mapa-de-activos.html?lang=es#en-un-proyecto">el antes y el ahora de un proyecto</a> o explora el <a href="equipo/">catálogo del equipo de ejemplo</a>.`, `For example, if you choose to <a href="mapa-de-activos.html#V-095">check your backups (V-095)</a>, ask the agent to restore the receipts in a separate folder, check the amounts and record another expense. That tells you whether you can carry on working after a restore. Look up the evidence in <code>docs/value-map.html</code>. See <a href="mapa-de-activos.html?lang=en#in-a-project">a project before and after the review</a> or explore the <a href="equipo/">example team catalogue</a>.`, '', 'caso.copia')}
 </div>
+</div>
+</section>
+<section class="seccion" id="equipo-ejemplo" aria-labelledby="equipo-ejemplo-t">
+<div class="envoltorio">
+${el('h2', 'Cómo evoluciona el catálogo en el equipo de ejemplo', 'How the catalogue evolves in the example team', 'id="equipo-ejemplo-t"')}
+<ul class="tarjetas">
+${tarjeta('equipo', 'Evolución del catálogo en el equipo de ejemplo', 'How the catalogue evolves in the example team', OK(), 'Es el catálogo que crece: el de un equipo que hace suyo el del libro, y el que consulta tu agente. Tiene todo lo del libro y lo que ha aprobado el equipo del ejemplo: dos peticiones, dos skills adaptadas y nueve decisiones de arquitectura (ADR), una de ellas una excepción con fecha de caducidad. Nada entra sin que lo apruebe una persona.', 'This is the catalogue that grows: the one a team builds from the book\'s, and the one your agent consults. It holds everything in the book catalogue plus what the example team has approved: two prompts, two adapted skills and nine architecture decisions (ADRs), one of them an exception with an expiry date. Nothing goes in until a person approves it.', 'equipo/', 'Abrir el catálogo del ejemplo', 'Open the example catalogue')}
+</ul>
+<ul class="cats">
+${entrada('equipo', 'equipo', 'Equipo de ejemplo · versión y huella', 'Example team · version and checksum', 'Todo el catálogo del libro, más lo que ha aprobado el equipo de ejemplo. Es el que consulta tu agente.', 'Everything in the book catalogue, plus what the example team has approved. It is the one your agent reads.', 'equipo/', 'Abrir el catálogo del ejemplo', 'Open the example catalogue')}
+</ul>
 </div>
 </section>`;
   pages.caso = documento('caso', TX.es['caso.titulo'], TX.en['caso.titulo'], body, 'caso');
@@ -1176,6 +1443,358 @@ ${el('p', 'El mismo texto, en Markdown, está en los repositorios (<a href="http
 </div>
 </section>`;
   pages.aviso = documento('aviso', TX.es['aviso.titulo'], TX.en['aviso.titulo'], body, 'aviso');
+}
+
+
+// ================= ARQUITECTURA DE HARDMENT =================
+// Los trece ADR de organización salen de docs/arquitectura/adr/ (castellano) y docs/arquitectura/adr/en/ (inglés): aquí no se escribe
+// ninguno a mano. Los grupos, el nombre corto, el resumen llano y la posición en el mapa salen de web/herramientas/arquitectura/pagina.json
+// (propuesta de Codex del 23/12/2026, docs/propuestas/pagina-arquitectura/). web/sistema/comprobar.mjs vuelve a leer los mismos ficheros
+// y falla si la página no coincide.
+{
+  const { adrs, errores } = leerTodos();
+  if (errores.length) throw new Error('[arquitectura] los ADR fuente no cumplen:\n  ' + errores.join('\n  '));
+  const PAG = JSON.parse(fs.readFileSync(new URL('./arquitectura/pagina.json', import.meta.url), 'utf8'));
+  const porId = Object.fromEntries(adrs.map(a => [a.id, a]));
+  {
+    const agrupados = PAG.grupos.flatMap(g => g.adrs);
+    const faltan = adrs.map(a => a.id).filter(id => !agrupados.includes(id) || !PAG.adrs[id]);
+    const sobran = agrupados.filter(id => !porId[id]);
+    if (faltan.length || sobran.length || new Set(agrupados).size !== agrupados.length) throw new Error(`[arquitectura] pagina.json no cubre los ADR fuente una sola vez (faltan: ${faltan.join(', ') || '—'}; sobran: ${sobran.join(', ') || '—'})`);
+  }
+  empieza('arquitectura', 'Arquitectura de hardMent | Conocimiento agéntico', 'hardMent architecture | Agentic knowledge');
+  const OBLIG = { mandatory: ['obligatoria', 'mandatory'], recommended: ['recomendada', 'recommended'] };
+  const n = adrs.length;
+  const numeroEs = { 13: 'trece' }[n] || String(n);
+  for (const a of ANCLAS) reg(TITULOS.es[a], TITULOS.en[a], `arquitectura.sec.${a}`);
+  const clave = (a, parte) => `arquitectura.adr${a.numero}.${parte}`;
+  const idDe = (cita) => cita.replace(/^[a-z/-]+:/, '');
+  const enlaceAdr = (id) => `<a href="#adr-${id.slice(-3)}">${id}</a>`;
+  // Relaciones declaradas en la cabecera: [desde, hasta, tipo], con la cita resuelta al identificador.
+  const relaciones = adrs.flatMap(a => [...a.es.cab.refines.map(c => [a.id, idDe(c), 'refines']), ...a.es.cab['depends-on'].map(c => [a.id, idDe(c), 'depends-on'])]);
+  const ratificadas = adrs.filter(a => a.es.cab.status === 'ratified');
+  const sinExcepciones = adrs.every(a => !a.es.cab.authority.length);
+  const estadoDe = (c) => c.status === 'ratified'
+    ? ['Ratificada por ' + c['ratified-by'] + ' el ' + c['ratified-at'].split('-').reverse().join('/') + '.', 'Ratified by ' + c['ratified-by'] + ' on ' + c['ratified-at'] + '.']
+    : ['Propuesta, pendiente de ratificar.', 'Proposed, awaiting ratification.'];
+
+  // ---- Dibujo 2: el mapa de las decisiones (posiciones en pagina.json; las relaciones, de las cabeceras) ----
+  const svgMapa = () => {
+    const W = 186, H = 58, PASO_X = 206, PASO_Y = 92, X0 = 8, Y0 = 34;
+    const conRelacion = new Set(relaciones.flatMap(([d, h]) => [d, h]));
+    const sueltos = adrs.map(a => a.id).filter(id => !conRelacion.has(id));
+    const pos = {};
+    for (const [id, [col, fila]] of Object.entries(PAG.mapa)) pos[id] = [X0 + col * PASO_X, Y0 + fila * PASO_Y];
+    const filaSueltos = Math.max(...Object.values(PAG.mapa).map(([, f]) => f)) + 1.35;
+    sueltos.forEach((id, i) => { pos[id] = [X0 + i * PASO_X, Y0 + filaSueltos * PASO_Y]; });
+    for (const id of conRelacion) if (!pos[id]) throw new Error(`[arquitectura] ${id} tiene relaciones y no tiene sitio en el mapa (pagina.json, «mapa»)`);
+    const centro = (id) => [pos[id][0] + W / 2, pos[id][1] + H / 2];
+    // punto del borde del rectángulo de `id` en la dirección del otro centro
+    const borde = (id, [ox, oy]) => { const [cx, cy] = centro(id); const dx = ox - cx, dy = oy - cy; const k = 1 / Math.max(Math.abs(dx) / (W / 2), Math.abs(dy) / (H / 2)); return [cx + dx * k, cy + dy * k]; };
+    const partir = (t) => { if (t.length <= 24) return [t]; const ps = t.split(' '); let mejor = 1, dif = 1e9; for (let i = 1; i < ps.length; i++) { const d = Math.abs(ps.slice(0, i).join(' ').length - ps.slice(i).join(' ').length); if (d < dif) { dif = d; mejor = i; } } return [ps.slice(0, mejor).join(' '), ps.slice(mejor).join(' ')]; };
+    let s = '<defs><marker id="punta-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="punta" d="M0 0 L10 5 L0 10 z"/></marker></defs>';
+    for (const [d, h, tipo] of relaciones) {
+      const [x1, y1] = borde(d, centro(h)), [x2, y2] = borde(h, centro(d));
+      s += `<line class="rel rel--${tipo}" x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" marker-end="url(#punta-m)"/>`;
+    }
+    const ySueltos = Y0 + filaSueltos * PASO_Y - 14;
+    s += `<text class="t-peq" x="${X0}" y="${ySueltos}" data-t="${reg('Sin relaciones declaradas con otras decisiones', 'No declared links to other decisions')}">Sin relaciones declaradas con otras decisiones</text>`;
+    for (const a of adrs) {
+      const [x, y] = pos[a.id], c = PAG.adrs[a.id].corto;
+      const lineasEs = partir(c[0]), lineasEn = partir(c[1]);
+      const cls = a.es.cab.obligation === 'mandatory' ? 'nodo' : 'nodo nodo--recomendada';
+      s += `<a href="#adr-${a.numero}" class="${cls}" data-adr-nodo="${a.id}"><rect x="${x}" y="${y}" width="${W}" height="${H}" rx="8"/>
+<text x="${x + 12}" y="${y + 21}">${a.id}</text>`;
+      // el nombre corto: una o dos líneas, cada idioma partido donde le toca (una línea que solo existe en un idioma queda vacía en el otro)
+      for (let i = 0; i < Math.max(lineasEs.length, lineasEn.length); i++) s += `<text class="t-peq" x="${x + 12}" y="${y + 38 + i * 14}" data-t="${reg(lineasEs[i] || '', lineasEn[i] || '', `arquitectura.mapa.${a.numero}.${i}`)}">${lineasEs[i] || ''}</text>`;
+      s += '</a>';
+    }
+    const ancho = X0 * 2 + 4 * PASO_X + W, alto = Y0 + filaSueltos * PASO_Y + H + 8;
+    for (const r of PAG.rotulosMapa) s += `<text class="rotulo-grupo" x="${X0 + r.columna * PASO_X}" y="18" data-t="${reg(r.texto[0], r.texto[1])}">${r.texto[0]}</text>`;
+    return `<svg class="dibujo dibujo--mapa" viewBox="0 0 ${ancho} ${alto.toFixed(0)}" role="group" ${lab(`Mapa de las ${n} decisiones: las flechas continuas van de una decisión a la que concreta y las discontinuas a la que presupone.`, `Map of the ${n} decisions: solid arrows go from a decision to the one it refines, dashed arrows to the one it relies on.`)}>${s}</svg>`;
+  };
+
+  // ---- Las fichas ----
+  const relLinea = (a) => {
+    const salen = relaciones.filter(([d]) => d === a.id), entran = relaciones.filter(([, h]) => h === a.id);
+    const partes = [];
+    const lista = (ids) => ids.map(enlaceAdr).join(', ');
+    const tr = (tipo, es, en, ids) => ids.length ? `<li>${el('span', es, en, '', `arquitectura.rel.${tipo}`)} ${lista(ids)}</li>` : '';
+    partes.push(tr('refines', 'Concreta', 'Refines', salen.filter(r => r[2] === 'refines').map(r => r[1])));
+    partes.push(tr('depends-on', 'Presupone', 'Relies on', salen.filter(r => r[2] === 'depends-on').map(r => r[1])));
+    const ref = entran.filter(r => r[2] === 'refines').map(r => r[0]), pre = entran.filter(r => r[2] === 'depends-on').map(r => r[0]);
+    partes.push(ref.length > 1 ? tr('refinadas', 'La concretan', 'Refined by', ref) : tr('refinada', 'La concreta', 'Refined by', ref));
+    partes.push(pre.length > 1 ? tr('presupuestas', 'La presuponen', 'Relied on by', pre) : tr('presupuesta', 'La presupone', 'Relied on by', pre));
+    const t = partes.join('');
+    return t ? `<ul class="adr-rel">${t}</ul>` : '';
+  };
+  reg('Contexto, opciones y cómo se comprueba', 'Context, options and how it is checked', 'arquitectura.verFicha');
+  reg('obligatoria', 'mandatory', 'arquitectura.dato.etq.mandatory');
+  reg('recomendada', 'recommended', 'arquitectura.dato.etq.recommended');
+  reg('propuesta', 'proposed', 'arquitectura.dato.etq.propuesta');
+  const fichaHtml = (a) => {
+    const c = a.es.cab, k = p => clave(a, p), P = PAG.adrs[a.id];
+    reg(`${a.id} · ${a.es.titulo}`, `${a.id} · ${a.en.titulo}`, k('titulo'));
+    reg(enLinea(P.resumen[0]), enLinea(P.resumen[1]), k('resumen'));
+    const est = estadoDe(c);
+    const secs = ANCLAS.map(an => `<div class="adr-apartado" data-seccion="${an}">
+<h5 data-t="arquitectura.sec.${an}">${TITULOS.es[an]}</h5>
+${el('div', htmlBloques(a.es.secciones[an]), htmlBloques(a.en.secciones[an]), '', k(an))}
+</div>`).join('\n');
+    return `<article class="adr-ficha${c.obligation === 'mandatory' ? '' : ' adr-ficha--recomendada'}" id="adr-${a.numero}" data-adr="${a.id}">
+<div class="adr-ficha__cabeza"><span class="adr-ficha__etiquetas"><span class="etiqueta ${c.obligation === 'mandatory' ? 'etiqueta--ok' : 'etiqueta--camino'}" data-t="arquitectura.dato.etq.${c.obligation}" data-obligacion="${c.obligation}">${OBLIG[c.obligation][0]}</span>${c.status === 'ratified' ? '' : ' <span class="etiqueta etiqueta--info" data-t="arquitectura.dato.etq.propuesta">propuesta</span>'}</span>
+<h4 data-t="${k('titulo')}">${a.id} · ${a.es.titulo}</h4></div>
+<p class="adr-ficha__resumen" data-t="${k('resumen')}">${enLinea(P.resumen[0])}</p>
+${relLinea(a)}
+<details class="adr-detalle">
+<summary data-t="arquitectura.verFicha">Contexto, opciones y cómo se comprueba</summary>
+${secs}
+${el('p', est[0], est[1], 'class="adr-estado"', k('estado'))}
+</details>
+</article>`;
+  };
+  const grupoHtml = (g) => `<div class="adr-grupo" id="grupo-${g.id}">
+${el('h3', g.titulo[0], g.titulo[1], '', `arquitectura.grupo.${g.id}`)}
+${g.adrs.map(id => fichaHtml(porId[id])).join('\n')}
+</div>`;
+
+  const estadoGeneral = ratificadas.length === n
+    ? [`Las ${numeroEs} están ratificadas por ${ratificadas[0].es.cab['ratified-by']}.`, `All ${n} are ratified by ${ratificadas[0].es.cab['ratified-by']}.`]
+    : ratificadas.length === 0
+      ? [`Las ${numeroEs} están escritas con los nombres del modelo 3.0 y pendientes de que su responsable las ratifique; cada ficha dice su estado.`, `All ${n} are written with the names of model 3.0 and are waiting for their owner to ratify them; each record shows its status.`]
+      : [`${ratificadas.length} de las ${numeroEs} están ratificadas y el resto está pendiente; cada ficha dice su estado.`, `${ratificadas.length} of the ${n} are ratified and the rest are pending; each record shows its status.`];
+
+  const body = `
+<section class="hero">
+<div class="envoltorio">
+<div class="hero__rejilla">
+<div>
+${el('p', 'Arquitectura de hardMent', 'hardMent architecture', 'class="kicker"')}
+${el('h1', 'Qué hereda tu proyecto y qué decides tú', 'What your project inherits and what you decide')}
+${el('p', 'Imagina que tu equipo adapta una petición del catálogo. ¿La usa solo en este proyecto? ¿Puede compartirla? ¿Y qué ocurre si contradice una regla de la empresa?', 'Imagine your team adapts a prompt from the catalogue. Is it just for this project? Can you share it? What if it conflicts with a company rule?', 'class="entradilla"')}
+${el('p', 'El <strong>libro</strong> aporta un catálogo de partida. La <strong>empresa</strong> añade sus reglas y el <strong>equipo</strong> incorpora las mejoras que ha aprobado. En el <strong>proyecto</strong> eliges qué usar y lo adaptas a tu caso. Si funciona, puedes proponer la mejora al equipo.', 'The <strong>book</strong> provides a starting catalogue. The <strong>company</strong> adds its rules and the <strong>team</strong> includes improvements it has approved. In the <strong>project</strong> you select and adapt what you need. If it works, you can propose the improvement to your team.')}
+<ul class="indice">
+<li>${el('a','Quién decide','Who decides','href="#niveles"')}</li>
+<li>${el('a','Ejemplo de gastos','Expense example','href="#ejemplo"')}</li>
+<li>${el('a',`Consultar los ${n} ADR`,`Browse all ${n} ADRs`,'href="#decisiones"')}</li>
+</ul>
+</div>
+${fotograma('capas', 'Las capas del catálogo. Desde abajo, libro, empresa, equipo y proyecto.', 'Catalogue layers. From the bottom up, book, company, team and project.', 'Cada equipo puede añadir sus propias piezas sin modificar el catálogo del libro.', 'Teams can add their own assets without changing the book catalogue.')}
+</div>
+${tiposDeActivo()}
+</div>
+</section>
+<section class="seccion" id="niveles" aria-labelledby="niveles-t">
+<div class="envoltorio">
+${el('h2','Quién puede aprobar una decisión','Who can approve a decision','id="niveles-t"')}
+${el('p', 'Las capas indican de dónde viene una pieza. Para saber quién puede cambiar una regla, mira el alcance de la decisión de arquitectura (ADR). Un agente puede proponerla. Solo puede aprobarla una persona con autoridad en ese nivel.', 'The layers show where an asset comes from. To find out who can change a rule, look at the scope of its architecture decision record (ADR). An agent can propose it. A person with authority at that level must approve it.')}
+<ol class="decision-niveles">
+<li>
+${el('h3','Organización','Organisation')}
+${el('p','Fija las reglas para los proyectos a los que afectan. Las ratifica quien tiene autoridad en la empresa.','Sets rules for the projects they apply to. Someone with company authority ratifies them.')}
+${el('p','<strong>En la empresa de Ana</strong> todos entran con su cuenta corporativa. El servicio de identidad indica qué permisos tienen.','<strong>At Ana’s company</strong> everyone signs in with a company account. The identity service provides permissions.')}
+</li>
+<li>
+${el('h3','Perfil <small>Opcional</small>','Profile <small>Optional</small>')}
+${el('p','Concreta la regla para un tipo de proyecto. Lo ratifica la persona autorizada para ese perfil.','Refines the rule for a type of project. The person responsible for that profile ratifies it.')}
+${el('p','<strong>En una aplicación web</strong>, si Ana abre un ticket sin identificarse, la aplicación la lleva a la pantalla de acceso de la empresa.','<strong>In a web application</strong>, if Ana opens a receipt before signing in, the app takes her to the company sign-in page.')}
+</li>
+<li>
+${el('h3','Proyecto','Project')}
+${el('p','Aplica las reglas heredadas y decide lo propio. Ratifica quien tiene autoridad en el proyecto.','Applies the inherited rules and makes local decisions. Someone with project authority ratifies them.')}
+${el('p','<strong>En la aplicación de gastos</strong>, después de identificarse, Ana vuelve al ticket solo si tiene permiso para verlo.','<strong>In the expenses app</strong>, Ana returns to the receipt after signing in only if she has permission to view it.')}
+</li>
+</ol>
+${el('p','Si no hay perfil, el proyecto hereda directamente las decisiones de la organización. En este ejemplo, el perfil web es ilustrativo.','Without a profile, the project inherits the organisation’s decisions directly. The web profile here is illustrative.')}
+${el('h3','¿Hay que cumplirla siempre?', 'Must you always follow it?')}
+<dl class="obligacion">
+<div><dt>${el('span', 'Obligatoria', 'Mandatory')}</dt><dd>${el('span', 'El proyecto tiene que cumplirla cuando le afecta. Solo puede apartarse si la decisión admite excepciones y quien tiene autoridad para concederlas aprueba una.', 'The project must follow it when it applies. It can only depart from it if the decision allows exceptions and someone with the authority to grant them approves one.')}</dd></div>
+<div><dt>${el('span', 'Recomendada', 'Recommended')}</dt><dd>${el('span', 'El proyecto puede elegir otra solución sin pedir una excepción.', 'The project may choose another solution without asking for an exception.')}</dd></div>
+</dl>
+${el('p', 'La ficha también indica si la decisión está propuesta o ratificada. Una propuesta puede describir una futura obligación. Para que entre en vigor tiene que aprobarla la persona autorizada.', 'The record also tells you whether a decision is proposed or ratified. A proposal may describe a future obligation. It takes effect once the authorised person approves it.')}
+</div>
+</section>
+
+<section class="seccion seccion--banda" id="ejemplo" aria-labelledby="ejemplo-t">
+<div class="envoltorio">
+${el('h2', '¿Puede Ana aprobar los gastos de Luis?', 'Can Ana approve Luis’s expenses?', 'id="ejemplo-t"')}
+${el('p', 'Luis depende directamente de Ana. La aplicación necesita saberlo para dejarle aprobar sus tickets. El servicio de identidad aún no facilita ese dato. El equipo quiere guardar una lista propia de responsables.', 'Luis reports directly to Ana. The app needs that information to let her approve his receipts. The identity service does not yet supply it. The team wants to keep its own list of managers.')}
+${el('p', 'La obligación 3.4 de <a href="equipo/#/p/EQ-ADR-003">EQ-ADR-003</a> exige que los permisos salgan de los roles que envía el servicio de identidad en el token de acceso. La lista local exige una excepción. Estas fichas con prefijo EQ pertenecen al equipo de ejemplo. Más abajo encontrarás las <a href="#decisiones">decisiones de hardMent</a>.', 'Obligation 3.4 of <a href="equipo/#/p/EQ-ADR-003">EQ-ADR-003</a> requires permissions to come from the roles in the access token issued by the identity service. A local list requires an exception. The EQ records belong to the example team. The <a href="#decisiones">hardMent decisions</a> appear below.')}
+<div class="tabla-marco"><table class="ejemplo-tabla">
+<thead><tr><th scope="col">${el('span', 'Relación', 'Link')}</th><th scope="col">${el('span', 'Qué significa en este ejemplo', 'What it means in this example')}</th></tr></thead>
+<tbody>
+<tr><th scope="row">${el('span', '<span class="marca marca--concreta"></span>Concreta', '<span class="marca marca--concreta"></span>Refines')}</th><td>${el('span', 'El proyecto decide cómo recuperar el ticket que Ana estaba mirando después de identificarse.', 'The project decides how to bring back the receipt Ana was looking at after she signs in.')}</td></tr>
+<tr><th scope="row">${el('span', '<span class="marca marca--presupone"></span>Presupone', '<span class="marca marca--presupone"></span>Relies on')}</th><td>${el('span', 'Para saber qué gastos puede ver Ana, la aplicación cuenta con que la empresa le comunique sus permisos.', 'To know which expenses Ana may see, the application counts on the company telling it her permissions.')}</td></tr>
+<tr><th scope="row">${el('span', '<span class="marca marca--aparta"></span>Se aparta', '<span class="marca marca--aparta"></span>Departs from')}</th><td>${el('span', 'El servicio de identidad todavía no sabe que Luis depende de Ana, y poder ver un gasto no basta para aprobarlo. La aplicación necesita guardar por su cuenta, de forma temporal, quién aprueba los gastos de quién, y eso choca con la obligación 3.4.', 'The identity service does not yet know that Luis reports to Ana, and being able to see an expense is not enough to approve it. The application needs to keep, for a while and on its own, who approves whose expenses, and that clashes with obligation 3.4.')}</td></tr>
+</tbody></table></div>
+<div class="ejemplo-excepcion">
+<aside class="excepcion" aria-labelledby="excepcion-t">
+${el('h3', 'Excepción temporal: aprobación de gastos', 'Temporary exception: approving expenses', 'id="excepcion-t"')}
+<dl>
+<div><dt>${el('span', 'Decisión afectada', 'Decision affected')}</dt><dd>${el('span', 'EQ-ADR-003, obligación 3.4 (los permisos salen de los roles del token).', 'EQ-ADR-003, obligation 3.4 (permissions come from the roles in the token).')}</dd></div>
+<div><dt>${el('span', 'Motivo', 'Reason')}</dt><dd>${el('span', 'El servicio corporativo todavía no da la relación entre responsables y empleados.', 'The corporate service does not yet provide who reports to whom.')}</dd></div>
+<div><dt>${el('span', 'Alcance', 'Scope')}</dt><dd>${el('span', 'Solo la aplicación de gastos, y solo para aprobar o rechazar los tickets de las personas asignadas directamente.', 'Only the expenses application, and only to approve or reject the receipts of the people directly assigned.')}</dd></div>
+<div><dt>${el('span', 'Aprobada por', 'Approved by')}</dt><dd>${el('span', 'Roberto Canales Mora, con autoridad para aprobar excepciones a las decisiones de empresa.', 'Roberto Canales Mora, who has authority to approve exceptions to company decisions.')}</dd></div>
+<div><dt>${el('span', 'Caduca', 'Expires')}</dt><dd>${el('span', 'El 30 de junio de 2027. Ampliarla sería otra excepción.', '30 June 2027. Extending it would take another exception.')}</dd></div>
+</dl>
+${el('p', 'Ana puede aprobar los gastos de Luis. Roberto es responsable de Ana, pero eso no le deja aprobar los de Luis. Cuando caduque la excepción, la aplicación dejará de conceder permisos por esa lista propia.', 'Ana can approve Luis’s expenses. Roberto is Ana’s manager, but that does not let him approve Luis’s. When the exception expires, the application will stop granting permissions from its own list.')}
+<p><a href="equipo/#/p/EQ-ADR-009">${el('span', 'Ver la excepción completa (EQ-ADR-009)', 'See the full exception (EQ-ADR-009)')}</a></p>
+</aside>
+${fotograma('excepcion-candado', 'La regla de empresa junto a la ficha de excepción EQ-ADR-009 con el motivo, la caducidad y la aprobación.', 'The company rule and exception EQ-ADR-009 with reason, expiry and approval.', 'La excepción permite un cambio limitado y mantiene la regla para todos los demás casos.', 'The exception allows a limited change and keeps the rule in place for other cases.')}
+</div>
+${el('p', 'En el modelo 3.0 una excepción tiene su propia ficha. Dice qué decisión afecta, por qué hace falta apartarse, quién la aprobó y cuándo vence. Una excepción sin aprobar, o ya vencida, no permite nada.', 'In model 3.0 an exception has its own record. It says which decision it affects, why the departure is needed, who approved it and when it expires. An exception that has not been approved, or has expired, allows nothing.')}
+</div>
+</section>
+
+<section class="seccion" id="mapa" aria-labelledby="mapa-t">
+<div class="envoltorio">
+${el('h2', `Cómo se relacionan las ${n} decisiones de hardMent`, `How hardMent’s ${n} decisions are linked`, 'id="mapa-t"')}
+${el('p', `Las ${numeroEs} decisiones de esta página son de la organización: ${ratificadas.length === n ? 'valen' : 'se proponen'} para todos sus proyectos. Algunas fijan una regla general y otras la concretan o necesitan que se cumpla otra antes. Pulsa una para abrir su ficha.`, `The ${n} decisions on this page belong to the organisation: they ${ratificadas.length === n ? 'apply' : 'are proposed'} to all its projects. Some set a general rule and others refine it or need another one to hold first. Select one to open its record.`)}
+<p class="leyenda">${el('span', '<span class="marca marca--concreta"></span>Concreta', '<span class="marca marca--concreta"></span>Refines')} ${el('span', '<span class="marca marca--presupone"></span>Presupone', '<span class="marca marca--presupone"></span>Relies on')} ${el('span', '<span class="marca marca--recomendada"></span>Recomendada', '<span class="marca marca--recomendada"></span>Recommended')}</p>
+<div class="mapa-marco">${svgMapa()}</div>
+<ul class="mapa-lista">
+${relaciones.map(([d, h, t]) => `<li>${enlaceAdr(d)} ${el('span', t === 'refines' ? 'concreta' : 'presupone', t === 'refines' ? 'refines' : 'relies on', '', `arquitectura.mapa.verbo.${t}`)} ${enlaceAdr(h)}</li>`).join('\n')}
+${adrs.filter(a => !relaciones.some(([d, h]) => d === a.id || h === a.id)).map(a => `<li>${enlaceAdr(a.id)} ${el('span', PAG.adrs[a.id].corto[0] + ': sin relaciones declaradas', PAG.adrs[a.id].corto[1] + ': no declared links', '', `arquitectura.mapa.suelto.${a.numero}`)}</li>`).join('\n')}
+</ul>
+</div>
+</section>
+
+<section class="seccion" id="decisiones" aria-labelledby="decisiones-t">
+<div class="envoltorio">
+${el('h2', `Las ${n} decisiones`, `The ${n} decisions`, 'id="decisiones-t"')}
+${sinExcepciones ? el('p', `Ninguna de estas decisiones admite excepciones por ahora: no nombran a nadie con autoridad para concederlas. La norma de empresa del ejemplo sí las admite, y por eso el equipo pudo pedir la suya.`, `None of these decisions allows exceptions for now: they name no one with authority to grant them. The company rule in the example does allow them, which is why the team could ask for one.`, '', 'arquitectura.sinExcepciones') : ''}
+${el('p', estadoGeneral[0] + ' Cada ficha se abre en el mismo orden: contexto, opciones consideradas, decisión, consecuencias y cómo se comprueba.', estadoGeneral[1] + ' Each record opens in the same order: context, options considered, decision, consequences and how it is checked.', '', 'arquitectura.estadoGeneral')}
+${el('p', 'Son decisiones de hardMent, no piezas que se instalen. Para ver decisiones de un equipo, con normas de empresa y una excepción, abre los <a href="equipo/#/piezas">ADR del equipo de ejemplo</a>.', 'These are hardMent’s decisions, not pieces you install. To see a team’s decisions, with company rules and an exception, open the <a href="equipo/#/piezas">example team’s ADRs</a>.')}
+${PAG.grupos.map(grupoHtml).join('\n')}
+${el('p', NOPROD_ES, NOPROD_EN, 'class="experimental"', 'comun.noProduccion')}
+</div>
+</section>`;
+  pages.arquitectura = documento('arquitectura', TX.es['arquitectura.titulo'], TX.en['arquitectura.titulo'], body, 'arquitectura');
+}
+
+// ---------- Modelo 3.0 en obras ----------
+// Roberto, 23/12/2026: «en obras me vale». El modelo 3.0 se construye en la rama nombres-universales y no se publica como
+// modelo vigente hasta que la revisión independiente lo dé por conforme (D-48). Esta página enseña cómo va mientras tanto.
+// Sus datos salen de web/herramientas/en-obras/en-obras.json, que se copia de la rama tras cada vuelta (allí lo escribe
+// piloto-fr-001/tools/en-obras.mjs a partir de la tabla de renombrado, los diccionarios y las revisiones). Aquí no se inventa nada.
+{
+  const O = JSON.parse(fs.readFileSync(new URL('./en-obras/en-obras.json', import.meta.url), 'utf8'));
+  if (O.formato !== 'en-obras/1') throw new Error('[en obras] en-obras.json no tiene el formato en-obras/1');
+  empieza('enobras', 'Modelo 3.0 en obras | Activos agénticos', 'Model 3.0 under construction | Agentic assets');
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const code = (s) => `<code>${esc(s)}</code>`;
+  const GRUPO = {
+    header: ['cabecera', 'header'], sections: ['apartado', 'section'], columns: ['columna', 'column'], keys: ['clave', 'key'],
+    output: ['salida', 'output'], run: ['ejecución', 'run'], 'run-test': ['prueba ejecutada', 'test run'], piece: ['pieza', 'piece'], vocabulary: ['vocabulario', 'vocabulary'],
+  };
+  for (const [g, [es, en]] of Object.entries(GRUPO)) reg(es, en, `enobras.grupo.${g}`);
+  const grupo = (g) => GRUPO[g] ? `<span data-t="enobras.grupo.${g}">${GRUPO[g][0]}</span>` : esc(g || '');
+  const ult = O.revisiones[O.revisiones.length - 1];
+  const filasRev = O.revisiones.map((r) => `<tr><td>${r.numero}</td><td>${r.fecha || ''}</td><td><strong>${r.puntos}/${r.sobre}</strong></td><td>${Math.round(100 * r.puntos / r.sobre)} %</td><td>${r.conforme ? el('span', 'conforme', 'compliant', 'class="etiqueta etiqueta--ok"', 'enobras.conforme') : el('span', 'no conforme', 'not compliant', 'class="etiqueta etiqueta--camino"', 'enobras.noConforme')}</td></tr>`).join('\n');
+  const vueltas = O.vueltas.slice().sort((a, b) => b.vuelta - a.vuelta).map((v) => `
+${el('h3', `Vuelta ${v.vuelta} · ${v.fecha}`, `Round ${v.vuelta} · ${v.fecha}`, '', `enobras.vuelta${v.vuelta}.titulo`)}
+${el('p', v.estado.es, v.estado.en, '', `enobras.vuelta${v.vuelta}.estado`)}
+<ul>
+${v.que.es.map((t, i) => `<li>${el('span', enLinea(t), enLinea(v.que.en[i]), '', `enobras.vuelta${v.vuelta}.que${i}`)}</li>`).join('\n')}
+</ul>`).join('\n');
+  const vistos = new Set();
+  const carpetas = O.carpetas.filter((c) => c.desde !== c.a && c.idioma !== 'en' && !vistos.has(c.desde) && vistos.add(c.desde));
+  const fichaEnt = (e) => {
+    const k = `enobras.ent.${e.id}`;
+    reg(e.rotulo.es, e.rotulo.en, k);
+    const def = e.definicion.es ? el('p', enLinea(e.definicion.es), enLinea(e.definicion.en || e.definicion.es), '', `${k}.def`) : '';
+    const antes = e.desde && e.desde !== e.id ? el('span', ` · antes ${code(e.desde)}`, ` · formerly ${code(e.desde)}`, '', `${k}.antes`) : '';
+    const filas = e.campos.map((c) => {
+      const kc = `enobras.campo.${e.id}.${c.grupo}.${c.id}`;
+      reg(esc(c.rotulo.es), esc(c.rotulo.en), kc);
+      return `<tr><td data-t="${kc}">${esc(c.rotulo.es)}</td><td>${code(c.id)}</td><td>${grupo(c.grupo)}</td><td>${c.desde ? code(c.desde.split('.').pop()) : el('span', 'nuevo', 'new', '', 'enobras.nuevo')}</td></tr>`;
+    }).join('\n');
+    const tabla = e.campos.length ? `<div class="tabla-marco"><table>
+<thead><tr>${el('th', 'Rótulo', 'Label', 'scope="col"', 'enobras.col.rotulo')}${el('th', 'Identificador 3.0', '3.0 identifier', 'scope="col"', 'enobras.col.id')}${el('th', 'Dónde va', 'Where it goes', 'scope="col"', 'enobras.col.grupo')}${el('th', 'Nombre en 2.10.1', 'Name in 2.10.1', 'scope="col"', 'enobras.col.antes')}</tr></thead>
+<tbody>
+${filas}
+</tbody></table></div>` : el('p', 'No tiene campos propios: es una carpeta que agrupa otras fichas.', 'It has no fields of its own: it is a folder that groups other records.', '', 'enobras.sinCampos');
+    return `<details class="respuesta-entera" id="ent-${e.id}">
+<summary><span data-t="${k}">${esc(e.rotulo.es)}</span> · ${code(e.id)} · ${e.ruta ? code(e.ruta) : el('span', 'en la conversación, sin fichero', 'in the conversation, no file', '', 'enobras.sinFichero')}${antes}</summary>
+${def}
+${tabla}
+</details>`;
+  };
+  const body = `
+<section class="hero">
+<div class="envoltorio">
+${el('p', 'Modelo 3.0 · en obras', 'Model 3.0 · under construction', 'class="kicker"')}
+${el('h1', 'El modelo de datos 3.0, en obras', 'Data model 3.0, under construction')}
+${el('p', `El modelo de datos dice qué ficheros tiene un proyecto, qué campos lleva cada uno y cómo se relacionan. Desde el 23 de diciembre de 2026 la web reparte el <strong>3.0</strong>, que sustituye al ${O.oficial} aunque todavía está en obras. Esta página cuenta cómo va, qué cambia y qué falta. Se actualiza al terminar cada vuelta de trabajo.`, `The data model says which files a project has, which fields each one carries and how they relate. Since 23 December 2026 the site has provided <strong>3.0</strong>, which replaces ${O.oficial} even though it is still under construction. This page explains how it is going, what changes and what is missing. It is updated at the end of each round of work.`, 'class="entradilla"')}
+${el('p', `<strong>Está en obras.</strong> Puede cambiar en cualquier vuelta y todavía no ha pasado la revisión independiente. Si arrancas un proyecto con él, vuelve a esta página antes de actualizarlo.`, `<strong>It is under construction.</strong> It may change in any round and it has not yet passed the independent review. If you start a project with it, come back to this page before updating it.`, 'class="experimental"')}
+</div>
+</section>
+
+<section class="seccion" id="que-cambia" aria-labelledby="que-cambia-t">
+<div class="envoltorio">
+${el('h2', 'Qué cambia', 'What changes', 'id="que-cambia-t"')}
+${el('p', `En el ${O.oficial} convivían nombres en castellano y en inglés. Las carpetas de los cambios ya se llaman <code>changes/</code>, pero las pruebas protegidas se guardaban en <code>tests/dientes/</code>, y dentro de su inventario las claves eran <code>requisito</code>, <code>caso</code> y <code>prueba</code>. Quien leía un proyecto tenía que saber qué palabra estaba en qué idioma, y un proyecto escrito en castellano no se leía igual que uno escrito en inglés.`, `In ${O.oficial}, Spanish and English names lived side by side. The change folders are already called <code>changes/</code>, but protected tests were stored in <code>tests/dientes/</code>, and inside their inventory the keys were <code>requisito</code>, <code>caso</code> and <code>prueba</code>. Anyone reading a project had to know which word was in which language, and a project written in Spanish did not read the same as one written in English.`)}
+${el('p', 'En el 3.0 todos los identificadores (carpetas, ficheros, claves y valores fijos) van en inglés y con guiones: <code>tests/protected/</code>, <code>requirement</code>, <code>case</code>, <code>test</code>. Son los mismos en cualquier proyecto, esté escrito en el idioma que esté. Lo que lee una persona, el texto de las fichas y los rótulos de las pantallas, sigue en su idioma: el visor y las páginas traducen cada identificador con un diccionario, y quien quiera ver el nombre exacto tiene la vista técnica.', 'In 3.0 every identifier (folders, files, keys and fixed values) is in English and hyphenated: <code>tests/protected/</code>, <code>requirement</code>, <code>case</code>, <code>test</code>. They are the same in every project, whatever language it is written in. What a person reads, the text of the records and the labels on screen, stays in their language: the viewer and the pages translate each identifier with a dictionary, and anyone who wants to see the exact name has the technical view.')}
+${el('p', `El modelo tiene ${O.totales.tipos} tipos de elemento. De ellos, ${O.totales.entidades} tienen fichero, carpeta o respuesta propios y suman ${O.totales.campos} campos; los otros ${O.contenidas.length} van dentro de esos: el caso, el término y el fichero de código. Un programa lo genera a partir del ${O.oficial} y de una tabla de renombrado. Ningún nombre se escribe a mano en lo generado, y el comprobador de los proyectos lee sus reglas del propio modelo.`, `The model has ${O.totales.tipos} types of element. Of these, ${O.totales.entidades} have their own file, folder or answer and add up to ${O.totales.campos} fields; the other ${O.contenidas.length} sit inside them: the case, the term and the code file. A program generates it from ${O.oficial} and a renaming table. No name is written by hand in what is generated, and the project checker reads its rules from the model itself.`)}
+</div>
+</section>
+
+<section class="seccion" id="estado" aria-labelledby="estado-t">
+<div class="envoltorio">
+${el('h2', 'Cómo va la revisión', 'How the review is going', 'id="estado-t"')}
+${el('p', `Al final de cada vuelta, un revisor independiente (Codex, de OpenAI) examina una muestra de 50 campos: cada uno tiene que estar declarado en el modelo, el comprobador tiene que aplicarlo y una prueba aislada tiene que demostrar que distingue lo válido de lo que no lo es. El 3.0 dejará de estar en obras cuando el revisor lo dé por conforme. La última revisión, la ${ult.numero}, da <strong>${ult.puntos} de ${ult.sobre}</strong>.`, `At the end of each round, an independent reviewer (Codex, from OpenAI) examines a sample of 50 fields: each must be declared in the model, the checker must apply it and an isolated test must show that it tells valid from invalid. 3.0 will stop being under construction when the reviewer finds it compliant. The latest review, number ${ult.numero}, scores <strong>${ult.puntos} out of ${ult.sobre}</strong>.`)}
+<div class="tabla-marco"><table>
+<thead><tr>${el('th', 'Revisión', 'Review', 'scope="col"')}${el('th', 'Fecha', 'Date', 'scope="col"')}${el('th', 'Campos conformes', 'Compliant fields', 'scope="col"')}${el('th', 'Porcentaje', 'Percentage', 'scope="col"')}${el('th', 'Veredicto', 'Verdict', 'scope="col"')}</tr></thead>
+<tbody>
+${filasRev}
+</tbody></table></div>
+</div>
+</section>
+
+<section class="seccion" id="vueltas" aria-labelledby="vueltas-t">
+<div class="envoltorio">
+${el('h2', 'La última vuelta', 'The latest round', 'id="vueltas-t"')}
+${vueltas}
+</div>
+</section>
+
+<section class="seccion" id="entidades" aria-labelledby="entidades-t">
+<div class="envoltorio">
+${el('h2', `Los ${O.totales.entidades} tipos de ficha`, `The ${O.totales.entidades} record types`, 'id="entidades-t"')}
+${el('p', `Cada tipo de ficha lleva su rótulo, su identificador, el fichero donde vive y, si cambia, el nombre que tenía en el ${O.oficial}. Al abrir uno se ven sus campos: el rótulo que lee la persona, el identificador que se escribe en el fichero y su nombre anterior.`, `Each record type shows its label, its identifier, the file where it lives and, if it changes, the name it had in ${O.oficial}. Opening one shows its fields: the label a person reads, the identifier written in the file and its previous name.`)}
+${el('p', `Si revisas la aplicación con el Mapa de valor, el agente registra las pruebas y tus decisiones en <code>docs/value-map.json</code>. H-10 actualiza la página <code>docs/value-map.html</code> a partir de ese registro. Estos ficheros acompañan a la revisión y quedan fuera del inventario de tipos de ficha del modelo. Mira <a href="mapa-de-activos.html?lang=es#en-un-proyecto">el antes y el ahora de un proyecto</a>.`, `When you review the application with the value map, the agent records evidence and your decisions in <code>docs/value-map.json</code>. H-10 uses that record to update <code>docs/value-map.html</code>. These review files sit outside the list of record types in the model. See <a href="mapa-de-activos.html?lang=en#in-a-project">a project before and after the review</a>.`, 'class="texto"', 'enobras.mapa')}
+${O.entidades.map(fichaEnt).join('\n')}
+${el('p', `Los otros ${O.contenidas.length} tipos no tienen fichero propio en el método:`, `The other ${O.contenidas.length} types have no method file of their own:`, '', 'enobras.contenidas')}
+<ul>
+${O.contenidas.map((c) => `<li><strong>${el('span', esc(c.rotulo.es), esc(c.rotulo.en), '', `enobras.cont.${c.id}`)}</strong> · ${code(c.id)}. ${el('span', enLinea(c.definicion.es), enLinea(c.definicion.en), '', `enobras.cont.${c.id}.def`)}</li>`).join('\n')}
+</ul>
+</div>
+</section>
+
+<section class="seccion" id="opcionales" aria-labelledby="opcionales-t">
+<div class="envoltorio">
+${el('h2', 'Documentos que se añaden cuando hacen falta', 'Documents added when they are needed', 'id="opcionales-t"')}
+${el('p', `Algunas peticiones del catálogo dejan documentos que no todos los proyectos necesitan. El modelo reserva un sitio para cada uno, de modo que el agente sabe dónde guardarlo. Si no existe, el comprobador no lo reclama. Se añadieron después de la revisión ${ult.numero}, que por tanto no los examinó.`, `Some prompts in the catalogue leave documents that not every project needs. The model reserves a place for each one, so the agent knows where to store it. If it does not exist, the checker does not ask for it. They were added after review ${ult.numero}, which therefore did not examine them.`, '', 'enobras.opcionales')}
+<div class="tabla-marco"><table>
+<thead><tr>${el('th', 'Documento', 'Document', 'scope="col"', 'enobras.opc.col1')}${el('th', 'Dónde se guarda', 'Where it is stored', 'scope="col"', 'enobras.opc.col2')}${el('th', 'Para qué sirve', 'What it is for', 'scope="col"', 'enobras.opc.col3')}</tr></thead>
+<tbody>
+${O.documentos.map((x) => `<tr><td>${el('span', esc(x.rotulo.es), esc(x.rotulo.en), '', `enobras.opc.${x.id}`)}</td><td>${x.ordenes ? x.ordenes.map((n) => code(`./${n}`)).join(', ') : code(x.ruta)}</td><td>${el('span', enLinea(x.definicion.es), enLinea(x.definicion.en), '', `enobras.opc.${x.id}.def`)}</td></tr>`).join('\n')}
+</tbody></table></div>
+</div>
+</section>
+
+<section class="seccion" id="carpetas" aria-labelledby="carpetas-t">
+<div class="envoltorio">
+${el('h2', 'Carpetas y ficheros que cambian de nombre', 'Folders and files that are renamed', 'id="carpetas-t"')}
+${el('p', `Un proyecto escrito con el ${O.oficial} se migra al 3.0 con un programa que solo cambia nombres de ficheros y de campos, y copia el texto libre tal cual. Estos son los nombres que cambian en un proyecto escrito en castellano.`, `A project written with ${O.oficial} is migrated to 3.0 by a program that only changes file and field names and copies free text as it is. These are the names that change in a project written in Spanish.`)}
+<div class="tabla-marco"><table>
+<thead><tr>${el('th', `En el ${O.oficial}`, `In ${O.oficial}`, 'scope="col"')}${el('th', 'En el 3.0', 'In 3.0', 'scope="col"')}</tr></thead>
+<tbody>
+${carpetas.map((c) => `<tr><td>${code(c.desde)}</td><td>${code(c.a)}</td></tr>`).join('\n')}
+</tbody></table></div>
+</div>
+</section>`;
+  pages.enobras = documento('enobras', TX.es['enobras.titulo'], TX.en['enobras.titulo'], body, 'documentacion');
 }
 
 for (const k of Object.keys(TX.en)) TX.en[k] = TX.en[k].replace(/«/g, '“').replace(/»/g, '”');

@@ -3,7 +3,7 @@ name: document
 description: Bring the project documentation up to date for three readers (whoever uses the program, whoever maintains it and whoever makes decisions without going into the technical detail) based on what the change has actually done. Use when the cross-check skill finds no gaps and before writing the closing note.
 ---
 
-Version: 1.0
+Version: 1.1
 
 Do not use when: there are open tasks or failing tests, or the change alters nothing a user sees and nothing that whoever maintains the system needs to know; in that case the reason goes in a No-documentation line in the commit.
 

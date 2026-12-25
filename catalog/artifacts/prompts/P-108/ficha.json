@@ -20,8 +20,8 @@
   ],
   "capacidadesPropuestas": [],
   "aplicabilidad": {
-    "es": "Sin restricciones conocidas",
-    "en": "No known restrictions"
+    "es": "En Kiro se usan `design.md` y `requirements.md`. En `changes/<cambio>/` del modelo común, el diseño va en `plan.md` y los requisitos propuestos en `deltas.md`.",
+    "en": "Kiro uses `design.md` and `requirements.md`. In the common model's `changes/<change>/` folder, the design goes in `plan.md` and the proposed requirements in `deltas.md`."
   },
   "relaciones": [],
   "procedencia": {

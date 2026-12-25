@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Visor SDD · recorrido y mapa de un proyecto</title>
+<link rel="stylesheet" href="visor.css">
+</head>
+<body>
+<div id="app">
+  <header>
+    <div><h1>Visor SDD</h1><span class="sub" id="subtitulo"></span></div>
+    <label class="caso">Proyecto <select id="caso"></select></label>
+    <label class="suelto abrir">Abrir vista.json…<input type="file" id="abrir" accept=".json,application/json" hidden></label>
+    <nav class="seg" id="vista"><button data-v="recorrido">Recorrido</button><button data-v="mapa">Mapa</button></nav>
+    <div id="cobertura"></div>
+    <div id="migas"></div>
+  </header>
+  <section id="linea"></section>
+  <main>
+    <div id="vistaRecorrido"><div id="zoomRec" class="zoomCtl" title="Tamaño del recorrido (también Ctrl + rueda)"><button data-zr="-1">−</button><span id="zoomRecPct">100 %</span><button data-zr="1">+</button><button data-zr="0">100 %</button></div><div id="recorrido"></div></div>
+    <div id="vistaMapa" hidden>
+      <div class="mapaCtl">
+        <div class="seg" id="densidad"><button data-d="compacto">Compacto</button><button data-d="detalle">Detalle</button></div>
+        <label class="nota"><input type="checkbox" id="todas"> Todas las relaciones</label>
+        <button id="lamina" class="suelto">Ver como lámina</button>
+        <span class="nota ayuda">Pellizca o usa Ctrl + rueda para acercar · arrastra el fondo para moverte · teclas + − 0</span>
+      </div>
+      <div id="mapaTitulo"></div>
+      <div id="marco">
+        <svg id="lienzo" xmlns="http://www.w3.org/2000/svg"></svg>
+        <div id="zoomCtl"><button data-z="menos" title="Alejar (−)">−</button><span id="zoomPct">100 %</span><button data-z="mas" title="Acercar (+)">+</button><button data-z="todo" title="Ver el mapa entero (0)">Todo</button><button data-z="uno" title="Tamaño real (1)">1:1</button></div>
+      </div>
+    </div>
+  </main>
+  <section id="diff"><div id="tirador" title="Arrastra para cambiar la altura del diff"><i></i></div><div id="diffCuerpo"></div></section>
+  <aside id="panel"><div id="miniCaja" hidden><h3>Vista de conjunto <span class="nota">· pulsa o arrastra para moverte</span></h3><svg id="mini" xmlns="http://www.w3.org/2000/svg"></svg></div><div id="panelCuerpo"></div></aside>
+  <footer id="pie"></footer>
+</div>
+<script src="visor.js"></script>
+</body>
+</html>
