@@ -24,7 +24,7 @@ Cuando pides una aplicación, el agente resuelve lo que has pedido, pero no siem
 
 Lo medimos con una aplicación para llevar los gastos de casa. Estos son los valores conseguidos, de 118 que se pueden comprobar en un proyecto:
 
-| | Petición ingenua | Con el catálogo | Al insistir |
+| | Petición ingenua | Con el catálogo | Si además insiste un revisor |
 | --- | ---: | ---: | ---: |
 | Claude | 2 | 47 | 68 |
 | Codex | 5 | 31 | 60 |

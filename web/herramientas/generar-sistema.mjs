@@ -1269,7 +1269,7 @@ function medidaDeValor() {
   const pasos = `<ol class="valor-pasos">
 ${paso(0, 'Con una petición ingenua', 'With a naive request', 'Pides la aplicación y confías en que el agente acierte. Funciona, pero casi nada de lo que no pediste está resuelto.', 'You ask for the app and trust the agent to get it right. It works, but almost nothing you left unmentioned has been dealt with.')}
 ${paso(1, 'Con el catálogo', 'With the catalogue', 'El agente te enseña el mapa de valor, te pregunta si quieres completarlo y trabaja sobre lo que falta.', 'The agent shows you the value map, asks whether you want to complete it and works on what is missing.')}
-${paso(2, 'Al insistir', 'When you keep asking', 'Un revisor vuelve a mirar el resultado, señala lo que sigue pendiente y el agente continúa.', 'A reviewer looks at the result again, points out what is still outstanding and the agent carries on.')}
+${paso(2, 'Si además insiste un revisor', 'When a reviewer insists too', 'El revisor vuelve a mirar el resultado, señala lo que sigue pendiente y el agente continúa.', 'The reviewer looks at the result again, points out what is still outstanding and the agent carries on.')}
 </ol>
 ${el('p', `Valores conseguidos, de ${v.total}. Un valor cuenta solo si dos revisiones independientes lo dan por conseguido.`, `Values achieved, out of ${v.total}. A value counts only if two independent reviews agree that it has been achieved.`, 'class="valor-nota"')}`;
   return { v, barra, dos, pasos };
@@ -1292,7 +1292,7 @@ ${el('p', `Es una sola prueba por agente, hecha con la edición ${v.edicion}. En
 
 function ejemploDeValor() {
   const { v, barra, dos, pasos } = medidaDeValor();
-  const MOMENTOS = [['Petición ingenua', 'Naive request'], ['Con el catálogo', 'With the catalogue'], ['Al insistir', 'When you keep asking']];
+  const MOMENTOS = [['Petición ingenua', 'Naive request'], ['Con el catálogo', 'With the catalogue'], ['Si insiste un revisor', 'When a reviewer insists']];
   return `<section class="seccion" id="valor-medido" aria-labelledby="valor-medido-t">
 <div class="envoltorio">
 ${el('p', 'Un ejemplo medido', 'A measured example', 'class="kicker"')}
@@ -1312,7 +1312,7 @@ ${el('h3', 'Un cambio que notas al usarla', 'A change you notice when using it')
 ${el('h3', 'En qué plantas del mapa mejora', 'Which floors of the map improve', 'id="valor-plantas-t"')}
 <div class="valor-plantas" role="region" tabindex="0" aria-labelledby="valor-plantas-t">
 <table>
-<thead><tr><th scope="col">${el('span', 'Planta', 'Floor')}</th><th scope="col">${el('span', 'Petición ingenua', 'Naive request')}</th><th scope="col">${el('span', 'Con el catálogo', 'With the catalogue')}</th><th scope="col">${el('span', 'Al insistir', 'When you keep asking')}</th></tr></thead>
+<thead><tr><th scope="col">${el('span', 'Planta', 'Floor')}</th><th scope="col">${el('span', 'Petición ingenua', 'Naive request')}</th><th scope="col">${el('span', 'Con el catálogo', 'With the catalogue')}</th><th scope="col">${el('span', 'Si insiste un revisor', 'When a reviewer insists')}</th></tr></thead>
 <tbody>
 ${v.plantas.map(p => `<tr><th scope="row">${el('span', `${p.es} <small>(${p.total})</small>`, `${p.en} <small>(${p.total})</small>`)}</th>${[0, 1, 2].map(i => `<td>${el('span', MOMENTOS[i][0], MOMENTOS[i][1], 'class="valor-momento" aria-hidden="true"')}${dos(p, i, p.total)}</td>`).join('')}</tr>`).join('\n')}
 </tbody>

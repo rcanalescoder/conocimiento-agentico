@@ -24,7 +24,7 @@ When you ask for an app, the agent deals with what you asked for, but it does no
 
 We measured this with an app for household expenses. These are the values achieved, out of 118 that can be checked in a project:
 
-| | Naive request | With the catalogue | When you keep asking |
+| | Naive request | With the catalogue | When a reviewer insists too |
 | --- | ---: | ---: | ---: |
 | Claude | 2 | 47 | 68 |
 | Codex | 5 | 31 | 60 |

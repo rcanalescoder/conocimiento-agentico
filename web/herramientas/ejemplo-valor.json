@@ -1,5 +1,5 @@
 {
- "_nota": "Medida del ejemplo «gastos de casa» de la página Ejemplos. Valores conseguidos por Claude y Codex en tres momentos: petición ingenua, con el catálogo, al insistir. Un valor cuenta si dos revisiones independientes lo dan por conseguido.",
+ "_nota": "Medida del ejemplo «gastos de casa» de la página Ejemplos. Valores conseguidos por Claude y Codex en tres momentos: petición ingenua, con el catálogo y cuando además insiste un revisor. Un valor cuenta si dos revisiones independientes lo dan por conseguido.",
  "edicion": "1.0.29",
  "total": 118,
  "agentes": { "claude": [2, 47, 68], "codex": [5, 31, 60] },
