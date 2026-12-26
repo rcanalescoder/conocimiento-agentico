@@ -1,0 +1,42 @@
+{
+ "id": "S-casos-limite",
+ "version": "1.2",
+ "modelo": {
+  "crea": [
+   "case-set"
+  ],
+  "cambia": [],
+  "lee": [
+   "requirement",
+   "deltas"
+  ]
+ },
+ "relaciones": [
+  "is-case-of"
+ ],
+ "negocio": [
+  "budget",
+  "monthly-total",
+  "category"
+ ],
+ "es": {
+  "valor": "Revisas en una tabla qué debe pasar justo antes de un límite, al tocarlo y al pasarlo, y decides los casos dudosos antes de que exista ninguna prueba.",
+  "antes": "La regla dice avisar al llegar al 80 % de un presupuesto de 400 €. El agente programa «más del 80 %», y con 320,00 € exactos Marta no recibe ningún aviso.",
+  "despues": "Antes de las pruebas, el agente propone 319,99 €, 320,00 € y 320,01 € con su resultado esperado, y pregunta por lo que no esté claro. Marta confirma que con 320,00 € ya se avisa.",
+  "queda": "Una tabla en `cases/` con el nombre de la regla, por ejemplo `cases/FR-002.md`: entrada, resultado esperado y la decisión que fija cada caso.",
+  "comprobar": "Abre la tabla y busca los tres valores alrededor de 320 €. Cada uno debe tener un resultado que alguien de la casa haya aceptado.",
+  "noUsar": "Cuando la regla aún no está escrita, o cuando los casos ya están aprobados y solo falta programar su prueba. Un texto de pantalla no tiene fronteras que explorar.",
+  "modelo": "Lee el requisito o su cambio propuesto y crea su tabla de casos. El resultado de cada fila lo decide el equipo.",
+  "negocio": "Fija desde qué total del mes de una categoría se avisa respecto a su presupuesto."
+ },
+ "en": {
+  "valor": "You review in a table what should happen just before a limit, on reaching it and on passing it, and settle the doubtful cases before any test exists.",
+  "antes": "The rule says to warn on reaching 80% of a €400 budget. The agent programs “over 80%”, and at exactly €320.00 Marta gets no warning.",
+  "despues": "Before writing tests, the agent proposes €319.99, €320.00 and €320.01 with their expected results, and asks about anything unclear. Marta confirms that €320.00 already warns.",
+  "queda": "A table in `cases/` named after the rule, for example `cases/FR-002.md`: input, expected result and the decision each case settles.",
+  "comprobar": "Open the table and look for the three values around €320. Each should have a result that someone in the home has accepted.",
+  "noUsar": "When the rule is not yet written, or when the cases are already approved and only their test is left to program. Screen wording has no boundaries to explore.",
+  "modelo": "It reads the requirement or its proposed change and creates its case table. The team decides the result of each row.",
+  "negocio": "It settles from which monthly total in a category the warning against its budget appears."
+ }
+}

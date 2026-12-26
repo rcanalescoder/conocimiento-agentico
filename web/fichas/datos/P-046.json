@@ -1,0 +1,34 @@
+{
+ "id": "P-046",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "refund",
+  "expense"
+ ],
+ "es": {
+  "valor": "El número de versión te dice si puedes actualizar sin cuidado: el último número sube al corregir, el del medio al añadir algo compatible y el primero cuando lo anterior deja de funcionar igual.",
+  "antes": "La aplicación cambia el formato en que envía las devoluciones y sigue llamándose 1.2.0. El móvil de Luis, sin actualizar, deja de entenderlas y Marta no sabe desde qué cambio.",
+  "despues": "El agente compara con la versión anterior, ve que el formato antiguo ya no sirve y sube el primer número a 2.0.0. La aplicación lo muestra al arrancar y el commit explica por qué.",
+  "queda": "El número dentro del mismo commit, una etiqueta de Git con esa versión, el número visible al arrancar y en los registros, y un mensaje que explica qué cambió y por qué ese número.",
+  "comprobar": "Corrige un error pequeño y mira: debe subir solo el último número y existir la etiqueta. Arranca la aplicación y comprueba que muestra la misma versión.",
+  "noUsar": "En un prototipo que nadie más usa y del que nadie va a instalar ni conservar versiones anteriores.",
+  "modelo": "No crea ni cambia documentos del modelo. Actúa sobre el número de versión del código, la etiqueta de Git y el mensaje del commit.",
+  "negocio": "Protege que un cambio en cómo se guardan o envían los gastos y las devoluciones se anuncie con un número que avise de la ruptura."
+ },
+ "en": {
+  "valor": "The version number tells you whether you can update without worry: the last figure rises for a fix, the middle one for a compatible addition and the first when what came before no longer works the same.",
+  "antes": "The app changes the format in which it sends refunds and is still called 1.2.0. Luis's phone, not yet updated, stops understanding them and Marta cannot tell which change did it.",
+  "despues": "The agent compares with the previous version, sees the old format no longer works and raises the first figure to 2.0.0. The app shows it at startup and the commit explains why.",
+  "queda": "The number in the same commit, a Git tag with that version, the number shown at startup and in the logs, and a message explaining what changed and why that number.",
+  "comprobar": "Fix a small bug and look: only the last figure should rise and the tag should exist. Start the app and check that it shows the same version.",
+  "noUsar": "In a prototype that nobody else uses and of which nobody will install or keep earlier versions.",
+  "modelo": "It creates and changes no model documents. It acts on the version number in the code, the Git tag and the commit message.",
+  "negocio": "It makes sure a change to how expenses and refunds are saved or sent is announced with a number that warns of the break."
+ }
+}

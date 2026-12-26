@@ -1,0 +1,41 @@
+{
+ "id": "P-001",
+ "version": "1.1",
+ "modelo": {
+  "crea": [
+   "observation"
+  ],
+  "cambia": [],
+  "lee": [
+   "test"
+  ]
+ },
+ "relaciones": [
+  "is-observation-of"
+ ],
+ "negocio": [
+  "bank-statement",
+  "expense",
+  "spending-date"
+ ],
+ "es": {
+  "valor": "Obtienes por escrito lo que hace hoy tu aplicación, separando lo que el agente ha comprobado de lo que solo supone, con sus dudas en forma de preguntas.",
+  "antes": "Noa llega al proyecto y pregunta qué pasa si se importa dos veces el mismo extracto del banco. Nadie lo dejó escrito y solo puede fiarse de lo que recuerde Marta.",
+  "despues": "El agente lee el código y las pruebas y escribe que la importación repetida duplica los gastos, marcado como comprobado, con el fichero de donde sale. Lo que no sabe, por ejemplo si eso se quería así, queda como pregunta.",
+  "queda": "Un documento changes/<cambio>/observed.md marcado como propuesta (status: proposed), o en el sitio donde el proyecto guarde estas observaciones. El código queda igual.",
+  "comprobar": "Elige una frase marcada como verified, abre la fuente que cita y compruébala. Después mira con Git, el historial del proyecto, que no se ha cambiado ningún fichero de código.",
+  "noUsar": "En una aplicación que todavía no existe, o si las reglas de esa parte ya están escritas y aprobadas. En una pantalla que vas a tirar la semana que viene tampoco compensa.",
+  "modelo": "Crea una observación con lo que el código hace hoy, apoyándose en las pruebas existentes, sin convertirlo en requisito aprobado.",
+  "negocio": "Aclara qué pasa hoy con los gastos que llegan del extracto del banco y con su fecha, sin decidir todavía si está bien."
+ },
+ "en": {
+  "valor": "You get a written account of what your application does today, separating what the agent has verified from what it only assumes, with its doubts set out as questions.",
+  "antes": "Noa joins the project and asks what happens if the same bank statement is imported twice. Nobody wrote it down and they can only rely on what Marta remembers.",
+  "despues": "The agent reads the code and tests and writes that a repeated import duplicates the expenses, marked as verified, naming the source file. What it does not know, such as whether that was intended, remains a question.",
+  "queda": "A changes/<change>/observed.md document marked as a proposal (status: proposed), or wherever the project keeps these observations. The code stays as it was.",
+  "comprobar": "Pick a statement marked as verified, open the source it cites and check it. Then use Git, the project history, to see that no code file has been changed.",
+  "noUsar": "For an application that does not exist yet, or where the rules for that part are already written and approved. Nor is it worth it for a screen you will throw away next week.",
+  "modelo": "It creates an observation of what the code does today, drawing on the existing tests, without turning it into an approved requirement.",
+  "negocio": "It clarifies what happens today to expenses coming from the bank statement and to their spending date, without yet deciding whether that is right."
+ }
+}

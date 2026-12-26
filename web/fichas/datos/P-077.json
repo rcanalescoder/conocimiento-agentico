@@ -1,0 +1,38 @@
+{
+ "id": "P-077",
+ "version": "2.0",
+ "modelo": {
+  "crea": [
+   "test"
+  ],
+  "cambia": [],
+  "lee": [
+   "requirement"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "monthly-total",
+  "expense"
+ ],
+ "es": {
+  "valor": "«Que vaya rápido» se convierte en algo comprobable: con cuántos datos y usuarios, en qué máquina, qué tiempo se mide y cuál es el máximo aceptado. Una prueba falla si se supera.",
+  "antes": "Se pide que el total del mes cargue rápido. El agente lo prueba con tres gastos en su máquina, va bien, y Luis espera en el móvil cuando hay meses de apuntes.",
+  "despues": "El agente fija con Marta la carga, el entorno, la medida y el máximo, y escribe la prueba. Si la máquina de integración continua no sirve de referencia, lo dice antes de usarla.",
+  "queda": "Para cada requisito de rendimiento, sus cuatro condiciones escritas y una prueba que falla cuando se supera el máximo acordado.",
+  "comprobar": "Baja por un momento el máximo de la prueba a un valor imposible de cumplir y ejecútala. Tiene que fallar e indicar el tiempo medido.",
+  "noUsar": "Cuando no hay ningún requisito de tiempo o de capacidad que alguien haya pedido. En un prototipo sin usuarios, fijar umbrales es adivinar y las pruebas estorban.",
+  "modelo": "Lee cada requisito de rendimiento y crea la prueba que lo mide en las condiciones fijadas.",
+  "negocio": "Protege que consultar el total del mes siga respondiendo a tiempo aunque se acumulen gastos."
+ },
+ "en": {
+  "valor": "“Make it fast” becomes something checkable: how much data and how many users, on which machine, what time is measured and the highest accepted value. A test fails if it is exceeded.",
+  "antes": "The monthly total is meant to load quickly. The agent tries it with three expenses on its machine, all is well, and Luis waits on his phone once months of entries pile up.",
+  "despues": "The agent settles load, environment, measure and limit with Marta, and writes the test. If the continuous integration machine is no good as a reference, it says so before using it.",
+  "queda": "For each performance requirement, its four conditions written down and a test that fails when the agreed limit is exceeded.",
+  "comprobar": "Temporarily lower the test's limit to an impossible value and run it. It has to fail and report the time it measured.",
+  "noUsar": "When nobody has asked for any requirement about time or capacity. For a prototype with no users, setting thresholds is guesswork and the tests get in the way.",
+  "modelo": "It reads each performance requirement and creates the test that measures it under the set conditions.",
+  "negocio": "It protects the monthly total continuing to respond in time as expenses pile up."
+ }
+}

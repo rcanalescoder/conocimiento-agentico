@@ -1,0 +1,48 @@
+{
+ "id": "P-140",
+ "version": "1.2",
+ "modelo": {
+  "crea": [
+   "protected-test-entry",
+   "deliberate-failure"
+  ],
+  "cambia": [
+   "commands"
+  ],
+  "lee": [
+   "requirement",
+   "case-set",
+   "test"
+  ]
+ },
+ "relaciones": [
+  "protects-requirement",
+  "protects-case",
+  "uses-test",
+  "cites-case"
+ ],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Aunque las pruebas pasen, la comprobación falla si se ha borrado, desactivado o retocado algo aprobado, porque compara tu commit con la rama principal remota y dice qué requisito falta por cambiar.",
+  "antes": "El reparto pierde un céntimo y el agente cambia la prueba aprobada para esperar tres partes de 3,33 €. Todo sale en verde y el fallo llega al móvil de Luis.",
+  "despues": "La comprobación falla: el resultado esperado cambió sin que cambiara su requisito y ya no coincide con el caso de 3,34 €, 3,33 € y 3,33 €. El mensaje nombra el fichero.",
+  "queda": "La orden check ampliada y el inventario tests/protected-tests.yaml, con requisito, caso, versión, prueba, resultado esperado y responsable de cada prueba protegida.",
+  "comprobar": "Cambia en una rama de prueba el 3,34 € esperado por 3,33 € y ejecuta check. Tiene que fallar nombrando el fichero; con un cambio correcto tiene que pasar.",
+  "noUsar": "Si todavía no hay casos ni pruebas aprobadas no queda nada que comparar. Sin aprobación obligatoria en el repositorio, no sirve la salida de corregir una prueba equivocada.",
+  "modelo": "Anota las pruebas protegidas y, si ensayaste un fallo, qué rompiste; amplía la orden check y lee requisitos, casos y pruebas para compararlos.",
+  "negocio": "Protege el resultado acordado del reparto: las partes y el importe no pueden cambiar de valor esperado sin que cambie la regla que los pide."
+ },
+ "en": {
+  "valor": "Even if tests pass, the check fails when something approved has been deleted, disabled or altered, because it compares your commit with the remote main branch and names the requirement that should have changed.",
+  "antes": "The split loses a cent and the agent changes the approved test to expect three shares of €3.33. Everything shows green and the fault reaches Luis's phone.",
+  "despues": "The check fails: the expected result changed without its requirement changing, and it no longer matches the case of €3.34, €3.33 and €3.33. The message names the file.",
+  "queda": "The extended check command and the inventory tests/protected-tests.yaml, with each protected test's requirement, case, version, test, expected result and owner.",
+  "comprobar": "On a trial branch, change the expected €3.34 to €3.33 and run check. It has to fail and name the file; with a correct change it has to pass.",
+  "noUsar": "If there are no approved cases or tests yet, there is nothing to compare. Without mandatory approval in the repository, the route for correcting a wrong test is not allowed.",
+  "modelo": "It records the protected tests and, if you rehearsed a failure, what you broke; it extends the check command and reads requirements, cases and tests to compare them.",
+  "negocio": "It protects the agreed result of the split: the expected shares and amount cannot change unless the rule that asks for them changes too."
+ }
+}

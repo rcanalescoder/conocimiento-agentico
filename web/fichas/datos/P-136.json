@@ -1,0 +1,34 @@
+{
+ "id": "P-136",
+ "version": "1.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "expense"
+ ],
+ "es": {
+  "valor": "El agente puede leer y validar el modelo, pero antes de cambiarlo o de generar código te enseña las diferencias con la versión revisada y espera tu aprobación.",
+  "antes": "Para importar el extracto del banco, el agente cambia el modelo del gasto por su cuenta y genera. Marta descubre después que la fecha del gasto ha pasado a ser opcional.",
+  "despues": "El agente le enseña primero que su propuesta haría opcional la fecha del gasto. Marta lo rechaza, pide otra solución y solo entonces autoriza el cambio y la generación.",
+  "queda": "La diferencia con la versión revisada, mostrada en la conversación. El modelo y el código generado no cambian mientras no apruebes. La petición no configura permisos en la herramienta.",
+  "comprobar": "Pide algo que obligue a cambiar el modelo. El agente tiene que enseñarte la diferencia y detenerse; comprueba con Git que no ha modificado ni generado nada.",
+  "noUsar": "En un prototipo de usar y tirar que puedes rehacer entero. Si necesitas un bloqueo que no dependa de que el agente obedezca, configura además permisos.",
+  "modelo": "No toca ningún documento de la lista. Actúa sobre el modelo del que se genera código y sobre el permiso para generar.",
+  "negocio": "Evita que cambie sin que lo veas lo que un gasto exige, como su fecha, al añadir la importación del extracto."
+ },
+ "en": {
+  "valor": "The agent may read and validate the model, but before changing it or generating code it shows you how it differs from the reviewed version and waits for your approval.",
+  "antes": "To import the bank statement, the agent changes the expense model on its own and generates. Marta later discovers that the spending date has become optional.",
+  "despues": "The agent first shows that its proposal would make the spending date optional. Marta rejects it, asks for another solution and only then authorises the change and the generation.",
+  "queda": "The difference from the reviewed version, shown in the conversation. The model and generated code do not change until you approve. The prompt sets up no tool permissions.",
+  "comprobar": "Ask for something that requires changing the model. The agent has to show you the difference and stop; check with Git that it has modified and generated nothing.",
+  "noUsar": "In a throwaway prototype you can rebuild entirely. If you need a block that does not depend on the agent obeying, set up permissions as well.",
+  "modelo": "It touches none of the listed documents. It works on the model that code is generated from, and on permission to generate.",
+  "negocio": "It stops what an expense requires, such as its date, from changing unseen while statement import is added."
+ }
+}

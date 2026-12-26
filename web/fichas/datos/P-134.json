@@ -1,0 +1,34 @@
+{
+ "id": "P-134",
+ "version": "1.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "category",
+  "expense"
+ ],
+ "es": {
+  "valor": "Sabes qué ficheros del repositorio ya no coinciden con lo que sale hoy del modelo y del generador, sin que el agente arregle nada mientras mira.",
+  "antes": "Alguien añadió a mano la categoría «mascotas» en un fichero generado. Noa mira el modelo, no la encuentra y no entiende por qué la aplicación la ofrece.",
+  "despues": "El agente vuelve a generar, compara y dice qué fichero difiere: el que contiene las categorías. No lo corrige. Marta decide si «mascotas» entra en el modelo o se retira.",
+  "queda": "Una lista, en la conversación, de los ficheros que difieren. El código del repositorio queda como estaba, porque la petición pide no corregir.",
+  "comprobar": "Cambia una línea de un fichero generado en una copia de prueba y pide la comparación. El agente tiene que nombrar ese fichero y dejarlo sin tocar.",
+  "noUsar": "Si no hay código generado, o si el modelo o el generador no tienen una versión fijada, porque la diferencia podría venir de generar con otra cosa.",
+  "modelo": "No toca ningún documento de la lista. Compara el código entregado con el que producen el modelo y el generador versionados.",
+  "negocio": "Saca a la luz categorías o campos del gasto que existen en el código pero no en la fuente que todos creen que manda."
+ },
+ "en": {
+  "valor": "You learn which files in the repository no longer match what the model and generator produce today, without the agent fixing anything while it looks.",
+  "antes": "Someone added a \"pets\" category by hand in a generated file. Noa looks at the model, cannot find it and does not understand why the app offers it.",
+  "despues": "The agent generates again, compares and says which file differs: the one holding the categories. It does not fix it. Marta decides whether \"pets\" goes into the model or is removed.",
+  "queda": "A list, in the conversation, of the files that differ. The code in the repository stays as it was, because the prompt says not to fix anything.",
+  "comprobar": "Change one line of a generated file in a trial copy and ask for the comparison. The agent has to name that file and leave it untouched.",
+  "noUsar": "If there is no generated code, or the model or generator has no pinned version, because a difference could come from generating with something else.",
+  "modelo": "It touches none of the listed documents. It compares the delivered code with what the versioned model and generator produce.",
+  "negocio": "It brings to light expense categories or fields that exist in the code but not in the source everyone believes is in charge."
+ }
+}

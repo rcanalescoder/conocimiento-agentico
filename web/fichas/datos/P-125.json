@@ -1,0 +1,41 @@
+{
+ "id": "P-125",
+ "version": "1.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "requirement"
+  ],
+  "lee": [
+   "test"
+  ]
+ },
+ "relaciones": [
+  "is-implemented-by"
+ ],
+ "negocio": [
+  "refund",
+  "expense",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Cada especificación dice qué ficheros describe y qué prueba comprueba cada requisito, así que recibes un aviso cuando señala un fichero desaparecido o una regla se queda sin prueba.",
+  "antes": "El código de las devoluciones se muda a otro fichero. La especificación sigue nombrando el antiguo y la regla de restar del total nunca tuvo prueba. Nadie lo nota hasta que falla.",
+  "despues": "El agente lista en targets (la relación de ficheros descritos) los de las devoluciones, marca cada prueba con [@test] y avisa de que un fichero ya no existe y falta una prueba.",
+  "queda": "En la cabecera de la especificación, la lista targets; junto a cada requisito, la marca [@test]. Son formatos de la herramienta Tessl; el modelo común usa el campo relations para los ficheros.",
+  "comprobar": "Cambia en una copia el nombre de un fichero listado y pide la revisión: el agente debe avisarte de que ese fichero no existe.",
+  "noUsar": "En un proyecto que ya enlaza requisitos, código y pruebas con otro formato y lo comprueba: mantener dos listas iguales da trabajo y acaban discrepando.",
+  "modelo": "Modifica los requisitos para enlazar sus ficheros y pruebas, y lee las pruebas para saber cuál comprueba cada uno.",
+  "negocio": "Vigila que la regla de la devolución en el total del mes siga unida a su código y a su prueba."
+ },
+ "en": {
+  "valor": "Each specification says which files it describes and which test checks each requirement, so you are warned when it points at a vanished file or a rule has no test.",
+  "antes": "The refund code moves to another file. The specification still names the old one and the rule for subtracting from the total never had a test. Nobody notices until it breaks.",
+  "despues": "The agent lists the refund files in targets (the list of files described), marks each test with [@test] and warns that one file no longer exists and a test is missing.",
+  "queda": "In the specification header, the targets list; next to each requirement, the [@test] mark. These are Tessl tool formats; the common model uses the relations field for files.",
+  "comprobar": "In a copy, rename a listed file and ask for the check: the agent should warn you that the file does not exist.",
+  "noUsar": "In a project that already links requirements, code and tests in another format and checks them: keeping two matching lists takes work and they drift apart.",
+  "modelo": "It modifies requirements to link their files and tests, and reads the tests to learn which one checks each requirement.",
+  "negocio": "It watches that the rule on refunds in the monthly total stays tied to its code and its test."
+ }
+}

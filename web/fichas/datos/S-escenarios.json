@@ -1,0 +1,42 @@
+{
+ "id": "S-escenarios",
+ "version": "1.4",
+ "modelo": {
+  "crea": [
+   "test"
+  ],
+  "cambia": [],
+  "lee": [
+   "deltas",
+   "glossary",
+   "case-set"
+  ]
+ },
+ "relaciones": [
+  "cites-case"
+ ],
+ "negocio": [
+  "refund",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Puedes leer cada regla como un ejemplo con su punto de partida, lo que ocurre y lo que se ve después, y aparecen las preguntas que nadie había contestado.",
+  "antes": "La regla dice que las devoluciones se restan del total. Nadie ha dicho qué pasa si la devolución del 20 de mayo llega en junio. El agente elige por su cuenta y Marta lo descubre usando la aplicación.",
+  "despues": "El agente escribe el ejemplo de la devolución de 12,50 € con el total antes y después, y deja al lado la pregunta sobre junio. Marta responde y aprueba los ejemplos antes de programar.",
+  "queda": "En tests/, un fichero de ejemplos por cada grupo de reglas, con la extensión .feature. Cada uno empieza por el identificador del caso y lleva anotadas las dudas pendientes.",
+  "comprobar": "Lee un ejemplo sin saber programar. Tienes que poder decir qué datos había, qué se hizo y qué resultado se ve, sin nombres del código ni de botones.",
+  "noUsar": "Si la regla todavía no tiene identificador, primero hay que redactarla. Si solo necesitas la tabla de valores al borde de un límite, es otro procedimiento.",
+  "modelo": "Lee las diferencias propuestas, el glosario y los casos, y escribe los ejemplos entre las pruebas, nombrando cada caso que ilustran.",
+  "negocio": "Aclara cómo afecta una devolución al total del mes, usando las mismas palabras que el glosario del proyecto."
+ },
+ "en": {
+  "valor": "You can read each rule as an example with its starting point, what happens and what you see afterwards, and the questions nobody had answered come to light.",
+  "antes": "The rule says refunds are subtracted from the total. Nobody has said what happens if the 20 May refund arrives in June. The agent decides alone and Marta finds out while using the app.",
+  "despues": "The agent writes the €12.50 refund as an example with the total before and after, and notes the June question beside it. Marta answers and approves the examples before any programming.",
+  "queda": "In tests/, one file of examples for each group of rules, ending in .feature. Each example starts with its case identifier and has any open questions noted.",
+  "comprobar": "Read an example without knowing how to program. You should be able to say what data there was, what was done and what result appears, with no code or button names.",
+  "noUsar": "If the rule has no identifier yet, it needs writing first. If all you need is the table of values at the edge of a limit, that is a different procedure.",
+  "modelo": "It reads the proposed differences, the glossary and the cases, and writes the examples among the tests, naming each case they illustrate.",
+  "negocio": "It makes clear how a refund affects the monthly total, using the same words as the project's glossary."
+ }
+}

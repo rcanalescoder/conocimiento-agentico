@@ -1,0 +1,40 @@
+{
+ "id": "P-035",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "test"
+  ],
+  "cambia": [],
+  "lee": [
+   "case-set"
+  ]
+ },
+ "relaciones": [
+  "cites-case"
+ ],
+ "negocio": [
+  "budget",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Antes de programar, ves una prueba fallar porque todavía falta lo que pediste. Así sabes que mira lo correcto, y la apruebas tal como se va a ejecutar.",
+  "antes": "El agente programa el aviso del 80 % y después escribe una prueba que pasa a la primera. Solo comprueba 100 € sobre 400 €, sin aviso, y nadie sabe si fallaría con el aviso roto.",
+  "despues": "El agente escribe la prueba con los 326,40 € de 400 €, se la enseña a Marta y falla porque el aviso no existe. Marta la aprueba, él programa el aviso y la prueba pasa.",
+  "queda": "Una prueba cuyo nombre empieza por el identificador del caso, por ejemplo FR-001-C01, junto al cambio programado. La integración continua, un servidor que repite las comprobaciones, la ejecuta otra vez antes de integrar.",
+  "comprobar": "Pide que te enseñe el fallo de la prueba con el código anterior. El motivo tiene que ser que falta el aviso, no un error de escritura o un fichero que no se encuentra.",
+  "noUsar": "En cambios que no alteran lo que hace la aplicación, como un color o un texto, donde no hay un resultado nuevo que ver fallar.",
+  "modelo": "Lee los casos acordados, con su entrada y su resultado esperado, y crea la prueba que cita cada uno por su identificador.",
+  "negocio": "Protege el aviso del presupuesto: con un total de comida de 326,40 € sobre 400 € tiene que saltar, porque se ha pasado el 80 %."
+ },
+ "en": {
+  "valor": "Before anything is programmed, you watch a test fail because what you asked for is still missing. That tells you it is looking at the right thing, and you approve it exactly as it will run.",
+  "antes": "The agent programs the 80% warning and then writes a test that passes first time. It only checks €100 out of €400, with no warning, and nobody knows whether it would fail if the warning broke.",
+  "despues": "The agent writes the test with €326.40 out of €400, shows it to Marta and it fails because there is no warning yet. Marta approves it, the agent programs the warning and the test passes.",
+  "queda": "A test whose name starts with the case ID, for example FR-001-C01, alongside the programmed change. Continuous integration, a server that repeats the checks, runs it again before the work is merged.",
+  "comprobar": "Ask to see the test failing against the previous code. The reason has to be that the warning is missing, not a typing mistake or a file that cannot be found.",
+  "noUsar": "For changes that do not alter what the app does, such as a colour or a piece of text, where there is no new result to watch fail.",
+  "modelo": "It reads the agreed cases, each with its input and expected result, and creates the test that names each one by its ID.",
+  "negocio": "It protects the budget warning: with a food total of €326.40 out of €400 it has to appear, because 80% has been passed."
+ }
+}

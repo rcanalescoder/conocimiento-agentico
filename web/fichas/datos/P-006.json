@@ -1,0 +1,37 @@
+{
+ "id": "P-006",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "review"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "receipt",
+  "expense",
+  "bank-statement"
+ ],
+ "es": {
+  "valor": "Sabes qué historia de tu lista de pendientes está mal planteada y por qué condición, y recibes formas de partir las grandes en trozos que se pueden enseñar al usuario.",
+  "antes": "En la lista pone «gestionar justificantes e importar el banco». El agente empieza por todo a la vez y, dos semanas después, Luis todavía no tiene nada que probar en el móvil.",
+  "despues": "El agente revisa la historia con INVEST, seis condiciones como que sea pequeña y comprobable, y propone separarla: adjuntar la foto a un gasto, ver las fotos e importar el extracto, cada una con sus criterios de aceptación.",
+  "queda": "Un fichero de revisión, docs/reviews/REV-NNNN.md o el que use el equipo, con las condiciones que fallan y las propuestas de división. La lista de pendientes queda como estaba.",
+  "comprobar": "Abre el fichero y elige una historia grande: debe haber dos o tres maneras de partirla, y cada trozo tiene que poder enseñarse a Luis por separado.",
+  "noUsar": "Cuando las tareas pendientes ya son pequeñas y claras, o en un arreglo concreto de un fallo, donde redactar y puntuar historias cuesta más que hacerlo.",
+  "modelo": "Crea una revisión con los hallazgos y las propuestas para que decidas; la lista de pendientes solo la examina.",
+  "negocio": "Aclara qué se pide sobre justificantes, gastos y extracto del banco antes de ponerse a construirlo."
+ },
+ "en": {
+  "valor": "You learn which story on your backlog is badly framed and which condition it fails, and you get ways of splitting big ones into pieces that can be shown to the user.",
+  "antes": "The list says “manage receipts and import the bank data”. The agent starts on everything at once and, two weeks later, Luis still has nothing to try on the phone.",
+  "despues": "The agent checks the story against INVEST, six conditions such as being small and testable, and proposes splitting it: attach a photo to an expense, view photos and import the statement, each with its acceptance criteria.",
+  "queda": "A review file, docs/reviews/REV-NNNN.md or the one the team uses, with the failed conditions and the proposed splits. The backlog stays as it was.",
+  "comprobar": "Open the file and pick a big story: there should be two or three ways of splitting it, and each piece has to be something you can show Luis on its own.",
+  "noUsar": "When the pending tasks are already small and clear, or for a specific bug fix, where writing and scoring stories costs more than doing it.",
+  "modelo": "It creates a review with the findings and proposals for you to decide on; it only examines the backlog.",
+  "negocio": "It clarifies what is being asked about receipts, expenses and the bank statement before anything is built."
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "P-110",
+ "version": "2.0",
+ "modelo": {
+  "crea": [
+   "test"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "budget",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Antes de tocar el fallo tienes escrito qué hace hoy el programa, qué debería hacer y qué no debe cambiar, además de una prueba que falla justo por ese motivo.",
+  "antes": "Con 326,40 € de 400 € en comida, el 81,6 %, el aviso del 80 % no salta. El agente retoca el cálculo, sale el aviso, pero ahora los totales de otras categorías han cambiado sin que nadie mirase.",
+  "despues": "El agente anota que el aviso debe saltar al 80 % y que los totales no cambian, escribe una prueba con 326,40 € que falla, corrige y comprueba que las demás pruebas siguen en verde.",
+  "queda": "La descripción de las tres cosas y una prueba nueva en el proyecto. La petición no dice en qué fichero escribir la descripción ni la prueba, así que indícalo si quieres un sitio concreto.",
+  "comprobar": "Pide que te enseñe la prueba fallando antes de la corrección y pasando después, y el resultado del resto de pruebas. Si la nueva ya pasaba antes de corregir, no está comprobando el fallo.",
+  "noUsar": "Si lo que quieres es cambiar la regla, porque el programa hace lo acordado, o si es una errata visible que se arregla sin tocar ningún cálculo.",
+  "modelo": "Crea una prueba que reproduce el fallo y describe qué debe cambiar y qué no.",
+  "negocio": "Protege el aviso del presupuesto y el total del mes: arreglar uno no puede alterar el otro."
+ },
+ "en": {
+  "valor": "Before the fault is touched you have in writing what the program does today, what it should do and what must not change, plus a test that fails for exactly that reason.",
+  "antes": "With €326.40 of €400 spent on food, or 81.6%, the 80% warning does not appear. The agent tweaks the calculation, the warning shows, but other categories' totals have now changed unnoticed.",
+  "despues": "The agent notes that the warning must appear at 80% and totals must not change, writes a failing test with €326.40, fixes it and checks that the other tests still pass.",
+  "queda": "The three-part description and a new test in the project. The prompt does not say which file the description or the test goes in, so say so if you want a particular place.",
+  "comprobar": "Ask to see the test failing before the fix and passing afterwards, and the results of the other tests. If the new one already passed beforehand, it is not checking the fault.",
+  "noUsar": "If what you want is to change the rule, since the program does what was agreed, or for a visible typo that is fixed without touching any calculation.",
+  "modelo": "It creates a test that reproduces the fault and describes what must change and what must not.",
+  "negocio": "It protects the budget warning and the monthly total: mending one must not alter the other."
+ }
+}

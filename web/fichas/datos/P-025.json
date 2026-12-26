@@ -1,0 +1,36 @@
+{
+ "id": "P-025",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "requirement"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "receipt",
+  "expense"
+ ],
+ "es": {
+  "valor": "Las palabras vagas como «rápido» o «adecuado» se convierten en una cifra que puedes discutir, y los límites que cambian el comportamiento tienen nombre en la regla.",
+  "antes": "Marta pide que las fotos del justificante «no pesen demasiado». El agente pone en el código un máximo que nadie ha visto, y Luis no sabe por qué se rechaza su foto.",
+  "despues": "El agente propone un máximo en megas, lo nombra en el requisito y lo recoge como valor vigilado. Marta ve la cifra, la cambia si quiere y Luis recibe un motivo claro.",
+  "queda": "El requisito con la cifra y el nombre del límite. Si usa la plantilla requirement.md, ese valor figura además en watched-values, la lista de valores que conviene vigilar.",
+  "comprobar": "Pide un requisito diciendo «la pantalla del total debe cargar rápido». Tienes que recibir una propuesta con segundos concretos en lugar de la palabra «rápido».",
+  "noUsar": "En una prueba de ideas donde todavía no sabes qué quieres. Poner cifras demasiado pronto obliga a discutir números de algo que quizá descartes.",
+  "modelo": "Redacta requisitos, cada uno una regla comprobable, con las cifras y los límites nombrados dentro del texto.",
+  "negocio": "Pone nombre y medida a lo que se le exige al justificante de un gasto, para que no dependa de un número escondido en el código."
+ },
+ "en": {
+  "valor": "Vague words such as “fast” or “suitable” turn into a figure you can argue about, and limits that change how things behave get a name in the rule.",
+  "antes": "Marta asks that receipt photos be “not too big”. The agent puts a maximum in the code that nobody has seen, and Luis cannot tell why a photo is rejected.",
+  "despues": "The agent proposes a maximum in megabytes, names it in the requirement and records it as a watched value. Marta sees the figure, changes it if need be and Luis gets a clear reason.",
+  "queda": "The requirement with the figure and the name of the limit. With the requirement.md template, that value also appears in watched-values, the list of values worth keeping an eye on.",
+  "comprobar": "Ask for a requirement saying “the totals screen must load fast”. You should get a proposal with a definite number of seconds in place of the word “fast”.",
+  "noUsar": "When you are still trying out ideas and do not know what you want. Fixing figures too early makes you argue over numbers for something you may drop.",
+  "modelo": "It writes requirements, each one a rule that can be checked, with figures and limits named inside the text.",
+  "negocio": "It gives a name and a measure to what is asked of an expense's receipt, so it does not depend on a number hidden in the code."
+ }
+}

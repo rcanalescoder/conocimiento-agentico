@@ -1,0 +1,42 @@
+{
+ "id": "P-028",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "case-set"
+  ],
+  "cambia": [],
+  "lee": [
+   "requirement",
+   "test"
+  ]
+ },
+ "relaciones": [
+  "is-case-of",
+  "cites-case"
+ ],
+ "negocio": [
+  "refund",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Discutes una regla con situaciones concretas (dado un estado, cuando pasa algo, entonces este resultado) y salen a la luz las preguntas que nadie había contestado.",
+  "antes": "La regla dice «las devoluciones se restan del total». Marta y el agente creen entenderla, pero nadie ha dicho qué pasa si la devolución es de un gasto de abril.",
+  "despues": "El agente escribe: dado un gasto de abril, cuando se devuelven 12,50 € en mayo, entonces… y apunta que la regla no dice de qué mes se restan. Marta decide.",
+  "queda": "Los escenarios con su identificador, como FR-001-C01, en cases/<requisito>.md o donde el proyecto guarde los casos, y las preguntas sin respuesta. Las pruebas llevarán ese identificador.",
+  "comprobar": "Lee un escenario sin mirar el código: tienes que entender la situación, la acción y el resultado. Busca también la lista de preguntas pendientes.",
+  "noUsar": "En reglas que son puro cálculo en el borde de un número: una tabla de entradas y resultados se lee mejor. Tampoco en cambios sin ninguna regla.",
+  "modelo": "Lee el requisito, crea sus casos en forma de escenarios y hace que el nombre de cada prueba empiece por el identificador del caso.",
+  "negocio": "Aclara cuándo una devolución baja el total del mes, con un ejemplo que Marta puede confirmar o corregir."
+ },
+ "en": {
+  "valor": "You discuss a rule through concrete situations (given a state, when something happens, then this result), and questions nobody had answered come to light.",
+  "antes": "The rule says “refunds are subtracted from the total”. Marta and the agent think they understand it, but nobody has said what happens when the refunded expense dates from April.",
+  "despues": "The agent writes: given an April expense, when €12.50 is refunded in May, then… and notes that the rule does not say which month it comes off. Marta decides.",
+  "queda": "The scenarios with their identifier, such as FR-001-C01, in cases/<requisito>.md or wherever the project keeps cases, and the unanswered questions. Tests will carry that identifier.",
+  "comprobar": "Read a scenario without looking at the code: you should understand the situation, the action and the result. Look for the list of open questions too.",
+  "noUsar": "For rules that are pure calculation at the edge of a number, where a table of inputs and results reads better. Nor for changes with no rule at all.",
+  "modelo": "It reads the requirement, creates its cases as scenarios and makes each test name begin with the case identifier.",
+  "negocio": "It clarifies when a refund lowers the monthly total, with an example Marta can confirm or correct."
+ }
+}

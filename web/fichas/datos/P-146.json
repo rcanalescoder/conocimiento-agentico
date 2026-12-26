@@ -1,0 +1,34 @@
+{
+ "id": "P-146",
+ "version": "1.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "amount",
+  "expense"
+ ],
+ "es": {
+  "valor": "Antes de imponer normas a un proyecto ya empezado, ves las costumbres que su código sigue de verdad, con ficheros, frecuencia y excepciones, y decides una a una cuáles se quedan.",
+  "antes": "Noa pide reglas al agente y él escribe unas genéricas. Dicen que los importes van con decimales, cuando Gastos de casa los guarda en céntimos, y los cambios nuevos mezclan las dos formas.",
+  "despues": "El agente muestra dónde se guardan los importes en céntimos, en cuántos casos revisados se cumple y dónde no. Marta decide que sea norma y que las excepciones se corrijan.",
+  "queda": "Una lista en la conversación, separando costumbres, descuidos repetidos y cosas que trajo una biblioteca. No cambia ningún fichero ni propone normas nuevas.",
+  "comprobar": "Abre dos de los ficheros citados para una costumbre y un caso que incumpla: tienen que hacer lo que dice la lista. Comprueba con Git que nada ha cambiado.",
+  "noUsar": "En un proyecto recién creado, sin código suficiente para que haya costumbres, o cuando ya tienes normas escritas que el código cumple.",
+  "modelo": "No crea ni cambia documentos de la lista. Lee el código existente y te entrega la relación de costumbres para que decidas.",
+  "negocio": "Aclara cómo se guardan hoy el importe y los gastos, para que una norma nueva no contradiga sin querer lo que la aplicación ya hace."
+ },
+ "en": {
+  "valor": "Before imposing rules on a project already under way, you see the conventions its code really follows, with files, frequency and exceptions, and decide one by one which stay.",
+  "antes": "Noa asks the agent for rules and it writes generic ones. They say amounts use decimals, when Household expenses stores them in cents, and new changes mix both ways.",
+  "despues": "The agent shows where amounts are stored in cents, in how many reviewed cases that holds and where it does not. Marta makes it a rule and has the exceptions fixed.",
+  "queda": "A list in the conversation, separating conventions, repeated slips and things a library brought in. It changes no file and proposes no new rules.",
+  "comprobar": "Open two of the files cited for a convention and one case that breaks it: they have to do what the list says. Check with Git that nothing has changed.",
+  "noUsar": "In a newly created project, without enough code for conventions to exist, or when you already have written rules that the code follows.",
+  "modelo": "It neither creates nor changes listed documents. It reads the existing code and hands you the list of conventions so you can decide.",
+  "negocio": "It clarifies how amounts and expenses are stored today, so a new rule does not accidentally contradict what the app already does."
+ }
+}

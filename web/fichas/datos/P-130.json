@@ -1,0 +1,38 @@
+{
+ "id": "P-130",
+ "version": "1.1",
+ "modelo": {
+  "crea": [
+   "domain-model"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "expense",
+  "refund",
+  "share",
+  "household-member"
+ ],
+ "es": {
+  "valor": "Discutes qué cosas maneja tu aplicación, qué datos tiene cada una y cómo se relacionan cuando cambiarlo cuesta una frase, antes de que haya código y base de datos.",
+  "antes": "El agente programa las devoluciones como un solo campo dentro del gasto. Luis devuelve dos productos de la misma compra en días distintos y la segunda devolución borra la primera.",
+  "despues": "El agente propone antes Gasto y Devolución por separado, con la cardinalidad (cuántos de uno puede haber por cada otro): un gasto admite varias devoluciones. Marta lo confirma y luego se programa.",
+  "queda": "El fichero docs/domain-model.md, o el que use el proyecto, con las entidades (las cosas, como Gasto), sus atributos con su tipo y sus asociaciones. El código espera tu revisión.",
+  "comprobar": "Abre el documento y pregunta por un caso real: dos devoluciones de una compra. El modelo debe decir si caben, y no debe haber código nuevo todavía.",
+  "noUsar": "En un cambio que no introduce conceptos ni datos nuevos, como mover un botón o cambiar el formato en que se enseña una fecha.",
+  "modelo": "Crea el modelo del dominio con la propuesta de conceptos, datos y relaciones, y espera a que lo revises.",
+  "negocio": "Aclara cómo se unen gasto, devolución, parte y persona de la casa antes de que la base de datos lo fije."
+ },
+ "en": {
+  "valor": "You discuss which things your application handles, what data each has and how they relate while changing it costs a sentence, before there is any code or database.",
+  "antes": "The agent codes refunds as a single field on the expense. Luis returns two items from the same shop on different days and the second refund overwrites the first.",
+  "despues": "The agent first proposes Expense and Refund separately, with cardinality (how many of one there can be per other): an expense allows several refunds. Marta confirms, then it is coded.",
+  "queda": "The docs/domain-model.md file, or the project's own, with the entities (the things, such as Expense), their typed attributes and their associations. Code waits for your review.",
+  "comprobar": "Open the document and ask about a real case: two refunds on one purchase. The model should say whether that fits, and there should be no new code yet.",
+  "noUsar": "For a change that brings no new concepts or data, such as moving a button or changing how a date is displayed.",
+  "modelo": "It creates the domain model with the proposed concepts, data and relationships, and waits for you to review it.",
+  "negocio": "It clarifies how expense, refund, share and household member connect before the database fixes it in place."
+ }
+}

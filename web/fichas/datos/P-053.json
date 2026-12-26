@@ -1,0 +1,37 @@
+{
+ "id": "P-053",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "architecture",
+   "contract"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Cuando los documentos, los dibujos y las interfaces de tu aplicación dicen cosas distintas, te enteras antes de que se programe. El agente no se queda con la versión que le resulta más fácil de leer.",
+  "antes": "El documento de arquitectura dice que el servidor calcula las partes de un gasto, pero un contrato (la descripción formal de cómo se hablan móvil y servidor) deja que el móvil las envíe ya calculadas. El agente sigue el contrato y nadie lo sabe.",
+  "despues": "Antes de tocar el reparto, el agente ve que el documento y el contrato se contradicen sobre quién calcula las partes. Anota la diferencia y espera. Marta decide que calcule el servidor y solo entonces empieza el cambio.",
+  "queda": "La diferencia queda apuntada y a la espera de que Marta decida. La petición no dice en qué fichero anotarla, así que conviene indicárselo al agente si quieres encontrarla después.",
+  "comprobar": "Cambia a propósito un diagrama para que contradiga a docs/architecture.md y pide un cambio que toque esa parte. El agente tiene que señalar la diferencia y preguntarte antes de programar.",
+  "noUsar": "En un proyecto que solo tiene una descripción de su estructura, o en un cambio de textos o de aspecto que no toca cómo se comunican las partes. No habrá versiones que comparar.",
+  "modelo": "Lee el documento de arquitectura y los contratos que afectan al cambio, además de los diagramas aprobados. No cambia ninguno por su cuenta.",
+  "negocio": "Evita que la parte de cada persona se calcule de una manera en un sitio y de otra en otro, con resultados distintos para el mismo importe."
+ },
+ "en": {
+  "valor": "When your application's documents, diagrams and interfaces say different things, you find out before anything is programmed. The agent does not simply go with whichever version is easiest for it to read.",
+  "antes": "The architecture document says the server works out each share of an expense, but a contract (the formal description of how phone and server talk) lets the phone send them already worked out. The agent follows the contract and nobody knows.",
+  "despues": "Before touching the split, the agent sees that the document and the contract disagree about who works out the shares. It records the difference and waits. Marta decides the server does it, and only then does the change begin.",
+  "queda": "The difference is recorded and waits for Marta to decide. The prompt does not say which file to record it in, so tell the agent if you want to be able to find it later.",
+  "comprobar": "Deliberately alter a diagram so that it contradicts docs/architecture.md and ask for a change in that area. The agent has to point out the difference and ask you before programming.",
+  "noUsar": "In a project with only one description of its structure, or for a change of wording or appearance that does not affect how the parts communicate. There are no versions to compare.",
+  "modelo": "It reads the architecture document and the contracts affected by the change, along with the approved diagrams. It changes none of them on its own.",
+  "negocio": "It stops each person's share being worked out one way in one place and another way elsewhere, giving different results for the same amount."
+ }
+}

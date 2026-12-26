@@ -1,0 +1,34 @@
+{
+ "id": "P-131",
+ "version": "1.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Antes de programar sabes qué parte de una funcionalidad se puede declarar en el modelo (la descripción de los datos de la que se genera código) y qué parte habrá que escribir y probar a mano.",
+  "antes": "Marta pide repartir gastos y el agente añade las partes al modelo. Todos dan por hecho que el reparto está resuelto, pero nadie ha escrito quién recibe el céntimo que sobra al dividir 10,00 € entre tres.",
+  "despues": "El agente explica que el modelo puede declarar el importe y las tres partes, pero que dividir, decidir a quién va el céntimo y probar que sale 3,34 €, 3,33 € y 3,33 € es código aparte.",
+  "queda": "Una respuesta en la conversación que separa los datos y sus restricciones de los cálculos y el orden de las reglas. La petición no pide guardar ningún fichero.",
+  "comprobar": "Pregunta por el reparto de un gasto. En la respuesta, el cálculo del céntimo sobrante y sus casos límite tienen que aparecer como comportamiento que habrá que programar y probar.",
+  "noUsar": "En un proyecto que no genera código a partir de un modelo, o en un cambio que solo toca textos o la colocación de una pantalla y no tiene datos ni reglas que separar.",
+  "modelo": "No toca ningún documento de la lista. Actúa sobre el modelo del que se genera código y sobre la explicación previa de qué quedará fuera de él.",
+  "negocio": "Aclara que el importe y la parte de cada persona son datos que se pueden declarar, y que la regla para calcular cada parte hay que programarla y probarla."
+ },
+ "en": {
+  "valor": "Before any programming, you know which part of a feature can be declared in the model (the description of the data that code is generated from) and which part must be written and tested by hand.",
+  "antes": "Marta asks for expense splitting and the agent adds shares to the model. Everyone assumes the split is solved, but nobody has written who gets the spare cent when €10.00 is divided by three.",
+  "despues": "The agent explains that the model can declare the amount and the three shares, but that dividing, deciding who gets the cent and testing for €3.34, €3.33 and €3.33 is separate code.",
+  "queda": "An answer in the conversation separating the data and its constraints from the calculations and the order of the rules. The prompt does not ask for any file to be saved.",
+  "comprobar": "Ask about splitting an expense. In the answer, handling the spare cent and its edge cases has to appear as behaviour that will need to be programmed and tested.",
+  "noUsar": "In a project that does not generate code from a model, or for a change that only touches wording or screen layout and has no data or rules to separate.",
+  "modelo": "It touches none of the listed documents. It works on the model that code is generated from, and on explaining beforehand what will stay outside it.",
+  "negocio": "It makes clear that the amount and each person's share are data that can be declared, while the rule for working out each share has to be programmed and tested."
+ }
+}

@@ -1,0 +1,3102 @@
+{
+ "edicion": "1.0.32",
+ "temas": [
+  {
+   "es": "Petición y acuerdos",
+   "en": "Request and agreements"
+  },
+  {
+   "es": "Diseño y decisiones",
+   "en": "Design and decisions"
+  },
+  {
+   "es": "Modelo y generación",
+   "en": "Model and generation"
+  },
+  {
+   "es": "Cambios y revisiones",
+   "en": "Changes and reviews"
+  },
+  {
+   "es": "Pruebas y fallos",
+   "en": "Testing and defects"
+  },
+  {
+   "es": "Protección y permisos",
+   "en": "Protection and permissions"
+  },
+  {
+   "es": "Integración y entrega",
+   "en": "Integration and delivery"
+  },
+  {
+   "es": "Uso, datos y recuperación",
+   "en": "Usage, data and recovery"
+  },
+  {
+   "es": "Sesiones y relevo",
+   "en": "Sessions and handover"
+  },
+  {
+   "es": "Aprendizaje y coste",
+   "en": "Learning and cost"
+  },
+  {
+   "es": "Catálogo y adopción",
+   "en": "Catalogue and adoption"
+  }
+ ],
+ "valores": {
+  "V-001": {
+   "tema": 0,
+   "es": "El agente expone las dudas antes de construir y mantiene visibles las que siguen abiertas.",
+   "en": "The agent raises doubts before building and keeps the ones still open visible."
+  },
+  "V-002": {
+   "tema": 0,
+   "es": "Tu petición queda conservada con tus palabras, autor, fecha y procedencia.",
+   "en": "Your request is kept with your words, author, date and origin."
+  },
+  "V-003": {
+   "tema": 0,
+   "es": "Queda explícito qué problema quieres resolver y cómo reconocerías que está resuelto, incluso si nace de soporte o datos de uso.",
+   "en": "It is made explicit which problem you want to solve and how you would recognise that it is solved, even if it comes from support or usage data."
+  },
+  "V-004": {
+   "tema": 0,
+   "es": "Cada requisito tiene identidad y una condición comprobable, incluidos errores y límites relevantes.",
+   "en": "Each requirement has an identity and a checkable condition, including relevant errors and limits."
+  },
+  "V-005": {
+   "tema": 0,
+   "es": "Se comprueba que las necesidades de los distintos usuarios, administradores y sistemas relacionados tengan representación.",
+   "en": "It is checked that the needs of the different users, administrators and related systems are represented."
+  },
+  "V-006": {
+   "tema": 0,
+   "es": "Hay un vocabulario compartido y se señalan los sinónimos que pueden provocar interpretaciones distintas.",
+   "en": "There is a shared vocabulary, and synonyms that can lead to different interpretations are pointed out."
+  },
+  "V-007": {
+   "tema": 0,
+   "es": "Puedes acordar qué necesitas antes de elegir lenguaje, bibliotecas o arquitectura, conservando las restricciones tecnológicas que sí formen parte del acuerdo.",
+   "en": "You can agree on what you need before choosing a language, libraries or architecture, while keeping the technology constraints that are part of the agreement."
+  },
+  "V-008": {
+   "tema": 3,
+   "es": "Conoces las decisiones pendientes al combinar una función nueva con reglas existentes, y qué ocurriría si nadie las resolviera.",
+   "en": "You know the pending decisions when a new feature is combined with existing rules, and what would happen if nobody settled them."
+  },
+  "V-009": {
+   "tema": 1,
+   "es": "Cuando te piden decidir, entiendes las opciones y sus consecuencias mediante explicaciones y ejemplos.",
+   "en": "When you are asked to decide, you understand the options and their consequences through explanations and examples."
+  },
+  "V-010": {
+   "tema": 1,
+   "es": "Una elección delegada al agente queda distinguida de tu aprobación y no se presenta como acuerdo ratificado.",
+   "en": "A choice delegated to the agent is kept distinct from your approval and is not presented as a ratified agreement."
+  },
+  "V-011": {
+   "tema": 0,
+   "es": "Los requisitos de calidad se revisan expresamente y los descartes quedan justificados.",
+   "en": "Quality requirements are explicitly reviewed, and the ones discarded are justified."
+  },
+  "V-012": {
+   "tema": 0,
+   "es": "Las historias demasiado grandes se convierten en propuestas de entregas que puedes valorar por separado.",
+   "en": "Stories that are too large are turned into proposed deliveries that you can assess separately."
+  },
+  "V-013": {
+   "tema": 0,
+   "es": "Hay tareas pequeñas con resultado visible, requisito cubierto y forma de comprobarlo.",
+   "en": "There are small tasks with a visible result, the requirement covered and a way to check it."
+  },
+  "V-014": {
+   "tema": 0,
+   "es": "Una tarea no empieza sin información suficiente, pero una duda aplazada expresamente no paraliza el trabajo independiente autorizado.",
+   "en": "A task does not start without enough information, but a doubt that has been expressly postponed does not stall the independent work that is authorised."
+  },
+  "V-015": {
+   "tema": 3,
+   "es": "El agente no añade funciones por iniciativa propia ni convierte tus ejemplos en excepciones fijas sin justificar la regla general.",
+   "en": "The agent does not add features on its own initiative or turn your examples into fixed exceptions without justifying the general rule."
+  },
+  "V-016": {
+   "tema": 1,
+   "es": "Hay un mapa de módulos, dependencias, despliegue y datos que salen del sistema, distinguiendo lo observado de lo deducido.",
+   "en": "There is a map of modules, dependencies, deployment and data leaving the system, telling apart what has been observed from what has been deduced."
+  },
+  "V-017": {
+   "tema": 1,
+   "es": "Las decisiones de diseño conservan sus motivos, alternativas y consecuencias, y se consultan antes de contradecirlas.",
+   "en": "Design decisions keep their reasons, alternatives and consequences, and are consulted before being contradicted."
+  },
+  "V-018": {
+   "tema": 1,
+   "es": "Sabes qué decisiones técnicas tienen una comprobación que las vigila y cuáles dependen todavía de que alguien las recuerde.",
+   "en": "You know which technical decisions have a check that watches over them and which still depend on someone remembering them."
+  },
+  "V-019": {
+   "tema": 1,
+   "es": "La aplicación no se divide en servicios sin una necesidad justificada de equipo, entrega o escalado.",
+   "en": "The application is not split into services without a justified need of team, delivery or scaling."
+  },
+  "V-020": {
+   "tema": 1,
+   "es": "Las dependencias prohibidas entre módulos pueden impedir la integración cuando se incumplen.",
+   "en": "Forbidden dependencies between modules can prevent merging when they are breached."
+  },
+  "V-021": {
+   "tema": 1,
+   "es": "Los ficheros nuevos y los cambios de interfaces entre módulos no quedan fuera del plano aprobado sin que se detecte.",
+   "en": "New files and changes to interfaces between modules do not stay outside the approved map without being detected."
+  },
+  "V-022": {
+   "tema": 1,
+   "es": "Queda acordado qué partes pueden usar red, disco, reloj, estado compartido u otros efectos externos, con los límites de su comprobación.",
+   "en": "It is agreed which parts may use network, disk, clock, shared state or other external effects, with the limits of how that is checked."
+  },
+  "V-023": {
+   "tema": 0,
+   "es": "Puedes revisar las entidades, sus identidades, unidades y relaciones antes de que queden incorporadas al código.",
+   "en": "You can review the entities, their identities, units and relationships before they are built into the code."
+  },
+  "V-024": {
+   "tema": 0,
+   "es": "Sabes qué restricciones puede expresar el modelo y qué comportamiento necesita código y pruebas aparte.",
+   "en": "You know which constraints the model can express and which behaviour needs separate code and tests."
+  },
+  "V-025": {
+   "tema": 2,
+   "es": "Los cambios de código generado se hacen desde su fuente y se detecta si la salida versionada deja de corresponder al modelo y al generador.",
+   "en": "Changes to generated code are made from its source, and it is detected if the versioned output no longer matches the model and the generator."
+  },
+  "V-026": {
+   "tema": 2,
+   "es": "Las convenciones repetidas pueden quedar incorporadas al generador para aplicarse igual en todos los módulos.",
+   "en": "Repeated conventions can be built into the generator so that they apply the same way in every module."
+  },
+  "V-027": {
+   "tema": 2,
+   "es": "Puedes sustituir un módulo regenerándolo desde su especificación y conocer diferencias de comportamiento aunque las pruebas sigan pasando.",
+   "en": "You can replace a module by regenerating it from its specification and find out differences in behaviour even if the tests still pass."
+  },
+  "V-028": {
+   "tema": 0,
+   "es": "Hay casos normales y de frontera con entradas y resultados esperados que puedes revisar antes de implementar.",
+   "en": "There are normal and boundary cases with inputs and expected results that you can review before implementing."
+  },
+  "V-029": {
+   "tema": 0,
+   "es": "Los escenarios explican estados iniciales y resultados observables sin depender de detalles internos ni de botones concretos.",
+   "en": "The scenarios explain initial states and observable results without depending on internal details or specific buttons."
+  },
+  "V-030": {
+   "tema": 4,
+   "es": "Los resultados esperados salen del acuerdo, no de copiar lo que devuelve el programa que se intenta comprobar.",
+   "en": "The expected results come from the agreement, not from copying what the program being checked returns."
+  },
+  "V-031": {
+   "tema": 4,
+   "es": "Puedes revisar las pruebas tal como se ejecutarán y ver que detectan la ausencia del comportamiento antes de programarlo.",
+   "en": "You can review the tests exactly as they will be run and see that they detect the missing behaviour before it is programmed."
+  },
+  "V-032": {
+   "tema": 4,
+   "es": "Se demuestra que las pruebas detectan incumplimientos concretos de las reglas que dicen proteger.",
+   "en": "It is shown that the tests detect specific breaches of the rules they claim to protect."
+  },
+  "V-033": {
+   "tema": 4,
+   "es": "Sabes qué errores sobreviven a las pruebas y qué comprobaciones faltan, sin descartar mutantes por conveniencia.",
+   "en": "You know which errors survive the tests and which checks are missing, without discarding mutants for convenience."
+  },
+  "V-034": {
+   "tema": 4,
+   "es": "Las pruebas vacías, las comparaciones consigo mismas y las comprobaciones que prometen más de lo que observan quedan señaladas.",
+   "en": "Empty tests, comparisons of something with itself and checks that promise more than they observe are flagged."
+  },
+  "V-035": {
+   "tema": 4,
+   "es": "Las reglas pueden probarse con propiedades y muchas entradas, conservando semillas y contraejemplos reproducibles.",
+   "en": "Rules can be tested with properties and many inputs, keeping reproducible seeds and counterexamples."
+  },
+  "V-036": {
+   "tema": 4,
+   "es": "Los cálculos críticos pueden tener contratos verificables cuya suficiencia se contrasta con implementaciones equivocadas.",
+   "en": "Critical calculations can have verifiable contracts whose sufficiency is tested against wrong implementations."
+  },
+  "V-037": {
+   "tema": 4,
+   "es": "Las comprobaciones con dobles se complementan con componentes reales; si el producto usa un modelo, P-036 exige probar ese comportamiento con el modelo real.",
+   "en": "Checks with test doubles are complemented with real components; if the product uses a model, P-036 requires testing that behaviour with the real model."
+  },
+  "V-038": {
+   "tema": 4,
+   "es": "Las pruebas inestables se hacen visibles y no se ocultan repitiéndolas hasta obtener un resultado favorable.",
+   "en": "Unstable tests are made visible and are not hidden by repeating them until they give a favourable result."
+  },
+  "V-039": {
+   "tema": 4,
+   "es": "Se comprueba qué sucede cuando dos operaciones actúan simultáneamente sobre los mismos datos, cuando aplica.",
+   "en": "It is checked what happens when two operations act on the same data at the same time, where applicable."
+  },
+  "V-040": {
+   "tema": 4,
+   "es": "Se comprueba qué sucede si una operación queda a medias o se repite, incluido averiguar si ya ocurrió antes de repetir su efecto.",
+   "en": "It is checked what happens if an operation is left half done or is repeated, including finding out whether it already happened before repeating its effect."
+  },
+  "V-041": {
+   "tema": 4,
+   "es": "Se comprueba que otra persona con permisos distintos no pueda acceder o modificar lo que no le corresponde.",
+   "en": "It is checked that another person with different permissions cannot access or modify what does not belong to them."
+  },
+  "V-042": {
+   "tema": 4,
+   "es": "Se comprueban vencimientos, cambios de fecha y datos antiguos cuando el paso del tiempo afecta al comportamiento.",
+   "en": "Expiry, date changes and old data are checked when the passing of time affects behaviour."
+  },
+  "V-043": {
+   "tema": 2,
+   "es": "Los fallos de las comprobaciones configuradas aparecen después de editar, sin esperar al cierre.",
+   "en": "Failures of the configured checks show up after editing, without waiting for the closing."
+  },
+  "V-044": {
+   "tema": 6,
+   "es": "Antes de cerrar o integrar se ejecuta la comprobación completa exigida, incluidas otras plataformas cuando corresponda.",
+   "en": "Before closing or merging, the full required check is run, including other platforms where appropriate."
+  },
+  "V-045": {
+   "tema": 4,
+   "es": "El rendimiento se acepta contra una carga, un entorno, una métrica y un umbral acordados.",
+   "en": "Performance is accepted against an agreed load, environment, metric and threshold."
+  },
+  "V-046": {
+   "tema": 4,
+   "es": "Los cambios pueden rechazarse si añaden líneas o condiciones sin ejercitar, declarando cuándo la herramienta no puede medirlo.",
+   "en": "Changes can be rejected if they add unexercised lines or conditions, stating when the tool cannot measure it."
+  },
+  "V-047": {
+   "tema": 8,
+   "es": "Lo que las pruebas no observan se presenta para revisión humana con capturas, grabaciones u otra evidencia adecuada.",
+   "en": "What the tests do not observe is presented for human review with screenshots, recordings or other suitable evidence."
+  },
+  "V-048": {
+   "tema": 4,
+   "es": "Cada defecto corregido deja una prueba de regresión y una declaración de lo que debía cambiar y lo que debía mantenerse.",
+   "en": "Each fixed defect leaves a regression test and a statement of what had to change and what had to stay the same."
+  },
+  "V-049": {
+   "tema": 5,
+   "es": "Las ediciones reconocidas sobre material protegido preguntan o se bloquean antes de ejecutarse.",
+   "en": "Recognised edits to protected material ask first or are blocked before they are carried out."
+  },
+  "V-050": {
+   "tema": 6,
+   "es": "Los cambios protegidos pueden quedar detenidos al integrar, aunque sus pruebas pasen, mediante comparación con la base remota y revisión humana obligatoria.",
+   "en": "Protected changes can be stopped at merge time, even if their tests pass, through comparison with the remote base and mandatory human review."
+  },
+  "V-051": {
+   "tema": 5,
+   "es": "Cada zona protegida tiene un responsable elegido por una persona, incluida la configuración que protege el proyecto.",
+   "en": "Each protected area has an owner chosen by a person, including the configuration that protects the project."
+  },
+  "V-052": {
+   "tema": 1,
+   "es": "Cambiar una regla exige una propuesta y una aprobación de la revisión exacta; una modificación posterior invalida esa aprobación.",
+   "en": "Changing a rule requires a proposal and an approval of the exact revision; a later modification invalidates that approval."
+  },
+  "V-053": {
+   "tema": 5,
+   "es": "Se detecta la desaparición, desactivación o alteración indebida de pruebas aprobadas y su desacuerdo con los casos que deben comprobar.",
+   "en": "The disappearance, disabling or improper alteration of approved tests is detected, as is their disagreement with the cases they must check."
+  },
+  "V-054": {
+   "tema": 3,
+   "es": "Las excepciones que dejan requisitos sin prueba son explícitas, tienen responsable y motivo, y el modelo permite comprobar su versión y vigencia.",
+   "en": "Exceptions that leave requirements without a test are explicit, have an owner and a reason, and the model makes it possible to check their version and whether they are still in force."
+  },
+  "V-055": {
+   "tema": 5,
+   "es": "Las propias protecciones se ensayan con casos que deben pasar y fallar antes de considerarlas activas.",
+   "en": "The protections themselves are tried out with cases that must pass and fail before they are considered active."
+  },
+  "V-056": {
+   "tema": 5,
+   "es": "Sabes qué está protegido por comprobaciones ejecutables, qué depende de instrucciones y qué sigue sin proteger.",
+   "en": "You know what is protected by executable checks, what depends on instructions and what is still unprotected."
+  },
+  "V-057": {
+   "tema": 5,
+   "es": "El agente pide autorización para las acciones sensibles que delimita el proyecto, como borrar, instalar, publicar o gastar por API.",
+   "en": "The agent asks for authorisation for the sensitive actions the project sets out, such as deleting, installing, publishing or spending through an API."
+  },
+  "V-058": {
+   "tema": 5,
+   "es": "Puedes exigir que las acciones externas queden como peticiones exactas para que las ejecute una persona o un programa con permiso limitado.",
+   "en": "You can require that external actions remain as exact requests to be carried out by a person or a program with limited permission."
+  },
+  "V-059": {
+   "tema": 5,
+   "es": "La aprobación humana queda separada de las acciones del agente, y se declara cuándo compartir cuenta impide distinguirlas.",
+   "en": "Human approval is kept separate from the agent's actions, and it is stated when sharing an account prevents telling them apart."
+  },
+  "V-060": {
+   "tema": 1,
+   "es": "Sabes cuándo la política de riesgo exige revisión humana y por qué, sin aplicar el mismo procedimiento a cualquier cambio pequeño.",
+   "en": "You know when the risk policy requires human review and why, without applying the same procedure to every small change."
+  },
+  "V-061": {
+   "tema": 5,
+   "es": "Los riesgos aplicables del catálogo OWASP elegido se convierten en requisitos y casos comprobables.",
+   "en": "The applicable risks from the chosen OWASP catalogue are turned into requirements and checkable cases."
+  },
+  "V-062": {
+   "tema": 6,
+   "es": "Los análisis de seguridad y dependencias forman parte de la integración y sus hallazgos bloqueantes se tratan como fallos.",
+   "en": "Security and dependency analyses are part of integration, and their blocking findings are treated as failures."
+  },
+  "V-063": {
+   "tema": 7,
+   "es": "No se copian secretos en código, conversación o diario, y se pide comprobar lo preparado para el commit.",
+   "en": "Secrets are not copied into code, conversation or journal, and there is a request to check what is staged for the commit."
+  },
+  "V-064": {
+   "tema": 5,
+   "es": "El acceso a credenciales se restringe en las vías disponibles, comprobando también terminal y MCP.",
+   "en": "Access to credentials is restricted through the available routes, checking the terminal and MCP as well."
+  },
+  "V-065": {
+   "tema": 7,
+   "es": "Los datos sensibles se identifican y se sigue su recorrido para comprobar dónde pueden mostrarse, guardarse o enviarse.",
+   "en": "Sensitive data is identified and its path is followed to check where it can be shown, stored or sent."
+  },
+  "V-066": {
+   "tema": 6,
+   "es": "Hay un inventario de dependencias directas e indirectas y de sus versiones y soporte conocido.",
+   "en": "There is an inventory of direct and indirect dependencies and of their versions and known support."
+  },
+  "V-067": {
+   "tema": 6,
+   "es": "Las actualizaciones se presentan con sus consecuencias, se autorizan antes de aplicarlas y se comprueban después.",
+   "en": "Updates are presented with their consequences, are authorised before being applied and are checked afterwards."
+  },
+  "V-068": {
+   "tema": 6,
+   "es": "Conoces las vulnerabilidades conocidas que afectan a las versiones utilizadas y qué quedó sin consultar.",
+   "en": "You know the known vulnerabilities affecting the versions in use and what was left unqueried."
+  },
+  "V-069": {
+   "tema": 6,
+   "es": "Las consultas de vulnerabilidades limitan los datos enviados y excluyen las bibliotecas privadas de consultas públicas.",
+   "en": "Vulnerability queries limit the data sent and exclude private libraries from public queries."
+  },
+  "V-070": {
+   "tema": 6,
+   "es": "Antes de añadir una dependencia se revisan su necesidad, existencia, mantenimiento y licencia.",
+   "en": "Before a dependency is added, the need for it, its existence, maintenance and licence are reviewed."
+  },
+  "V-071": {
+   "tema": 6,
+   "es": "La instalación puede exigir el fichero de bloqueo y evitar que scripts de paquetes se ejecuten sin aprobación.",
+   "en": "Installation can require the lock file and prevent package scripts from running without approval."
+  },
+  "V-072": {
+   "tema": 6,
+   "es": "La CI puede quedar limitada en permisos, aislada del código no confiable y ligada a versiones exactas de acciones e imágenes.",
+   "en": "CI can be limited in permissions, isolated from untrusted code and tied to exact versions of actions and images."
+  },
+  "V-073": {
+   "tema": 6,
+   "es": "Puedes relacionar el paquete entregado con sus componentes y con la construcción de la CI que lo produjo.",
+   "en": "You can relate the delivered package to its components and to the CI build that produced it."
+  },
+  "V-074": {
+   "tema": 5,
+   "es": "Los contenidos externos se tratan como datos y se revisa que no concedan autoridad al agente.",
+   "en": "External content is treated as data, and it is reviewed that it does not grant authority to the agent."
+  },
+  "V-075": {
+   "tema": 5,
+   "es": "Las skills, plugins y herramientas MCP se revisan antes de activarlos, y los cambios de sus definiciones o versiones requieren nueva revisión.",
+   "en": "Skills, plugins and MCP tools are reviewed before being activated, and changes to their definitions or versions require a new review."
+  },
+  "V-076": {
+   "tema": 7,
+   "es": "Se revisa que respuestas, enlaces, imágenes y vistas previas no expongan datos del proyecto de forma inadvertida.",
+   "en": "It is reviewed that responses, links, images and previews do not expose project data inadvertently."
+  },
+  "V-077": {
+   "tema": 5,
+   "es": "Se revisa que puedas reconstruir la actividad del agente y detener su acceso revocando credenciales o desconectando fuentes.",
+   "en": "It is reviewed that you can reconstruct the agent's activity and stop its access by revoking credentials or disconnecting sources."
+  },
+  "V-078": {
+   "tema": 3,
+   "es": "Las excepciones de seguridad tienen decisión humana, motivo y vigencia cuando corresponde; el agente no acepta el riesgo por ti.",
+   "en": "Security exceptions have a human decision, a reason and a period of validity where appropriate; the agent does not accept the risk for you."
+  },
+  "V-079": {
+   "tema": 3,
+   "es": "Cada cambio tiene un expediente separado con motivo, alcance, exclusiones y deltas sobre lo vigente.",
+   "en": "Each change has a separate record with its reason, scope, exclusions and deltas against what is in force."
+  },
+  "V-080": {
+   "tema": 3,
+   "es": "Las respuestas que aclaran una obligación pasan a la especificación y al expediente, sin quedarse únicamente en el chat.",
+   "en": "Answers that clarify an obligation go into the specification and the change record, rather than staying only in the chat."
+  },
+  "V-081": {
+   "tema": 3,
+   "es": "Puedes conocer los ficheros tocados fuera del plan y exigir justificación antes de integrar.",
+   "en": "You can know which files were touched outside the plan and require justification before merging."
+  },
+  "V-082": {
+   "tema": 3,
+   "es": "Se detecta si una propuesta depende de decisiones o cambios que han variado desde su revisión.",
+   "en": "It is detected if a proposal depends on decisions or changes that have varied since it was reviewed."
+  },
+  "V-083": {
+   "tema": 3,
+   "es": "Las contradicciones entre documentos, diagramas, contratos y constitución se elevan a decisión en lugar de resolverse por comodidad del agente.",
+   "en": "Contradictions between documents, diagrams, contracts and constitution are raised for a decision instead of being settled to suit the agent."
+  },
+  "V-084": {
+   "tema": 8,
+   "es": "Se contrasta lo construido con requisitos y tareas para señalar tanto lo que falta como el comportamiento que nadie pidió.",
+   "en": "What has been built is compared with requirements and tasks to point out both what is missing and behaviour that nobody asked for."
+  },
+  "V-085": {
+   "tema": 6,
+   "es": "La especificación y el código que cambian el acuerdo se entregan juntos, sin modificaciones documentales vacías para satisfacer un control.",
+   "en": "The specification and the code that change the agreement are delivered together, without empty documentation edits made to satisfy a check."
+  },
+  "V-086": {
+   "tema": 8,
+   "es": "Los pendientes quedan registrados, con responsable, aplazamiento justificado o decisión que falta.",
+   "en": "Pending items are recorded, with an owner, a justified postponement or the decision that is missing."
+  },
+  "V-087": {
+   "tema": 8,
+   "es": "Al terminar aparecen avisos de tareas sin marcar y, con la variante estricta, se devuelve el trabajo mientras pueda continuar.",
+   "en": "On finishing, warnings about unticked tasks appear and, with the strict variant, the work is sent back while it can continue."
+  },
+  "V-088": {
+   "tema": 6,
+   "es": "El expediente se considera archivado cuando el candidato comprobado y autorizado llega a la rama principal.",
+   "en": "The change record is considered archived when the checked and authorised candidate reaches the main branch."
+  },
+  "V-089": {
+   "tema": 0,
+   "es": "Ante una crítica, el agente explica qué entendió y por qué lo hizo antes de rehacerlo, y puede señalar un desacuerdo razonado.",
+   "en": "Faced with criticism, the agent explains what it understood and why it did it before redoing it, and can point out a reasoned disagreement."
+  },
+  "V-090": {
+   "tema": 6,
+   "es": "La versión comunica si el cambio corrige, amplía o rompe compatibilidad y queda vinculada al código entregado.",
+   "en": "The version tells whether the change fixes, extends or breaks compatibility, and is linked to the delivered code."
+  },
+  "V-091": {
+   "tema": 7,
+   "es": "El programa detecta un esquema de datos incompatible y se detiene con una explicación de las versiones implicadas.",
+   "en": "The program detects an incompatible data schema and stops with an explanation of the versions involved."
+  },
+  "V-092": {
+   "tema": 7,
+   "es": "Las migraciones quedan versionadas y permiten una transición compatible antes de retirar lo antiguo.",
+   "en": "Migrations are versioned and allow a compatible transition before the old is removed."
+  },
+  "V-093": {
+   "tema": 1,
+   "es": "Los consumidores de servicios disponen de transición entre versiones y no se retira la anterior sin conocer su uso y autorizarlo.",
+   "en": "Service consumers have a transition between versions, and the previous one is not removed without knowing its use and authorising it."
+  },
+  "V-094": {
+   "tema": 6,
+   "es": "La vuelta a una versión anterior se ensaya con los datos ya migrados antes del despliegue.",
+   "en": "Going back to a previous version is rehearsed with the already migrated data before deployment."
+  },
+  "V-095": {
+   "tema": 7,
+   "es": "La recuperación de una copia se prueba en un entorno separado, comprobando datos y una operación nueva de la aplicación.",
+   "en": "Recovery from a backup is tested in a separate environment, checking data and a new operation of the application."
+  },
+  "V-096": {
+   "tema": 7,
+   "es": "Sabes qué información cubre la copia de seguridad, cuánto tarda en restaurarse y qué se perdería al recuperarla.",
+   "en": "You know what information the backup covers, how long it takes to restore and what would be lost when recovering it."
+  },
+  "V-097": {
+   "tema": 6,
+   "es": "Una entrega se reconstruye y prueba en una copia limpia para descubrir dependencias ocultas del entorno de trabajo.",
+   "en": "A delivery is rebuilt and tested in a clean copy to discover hidden dependencies on the working environment."
+  },
+  "V-098": {
+   "tema": 6,
+   "es": "Cada entrega conserva el commit, los cambios y la identidad del artefacto comprobado; un resultado de CI de otra revisión no basta.",
+   "en": "Each delivery keeps the commit, the changes and the identity of the checked artefact; a CI result from another revision is not enough."
+  },
+  "V-099": {
+   "tema": 6,
+   "es": "Puedes disponer de integración y entornos de entrega locales, con paso a producción sujeto a tu aprobación.",
+   "en": "You can have local integration and delivery environments, with the step to production subject to your approval."
+  },
+  "V-100": {
+   "tema": 7,
+   "es": "Puedes arrancar y parar la aplicación de forma repetible, sin procesos abandonados y sabiendo dónde acceder.",
+   "en": "You can start and stop the application in a repeatable way, with no abandoned processes and knowing where to access it."
+  },
+  "V-101": {
+   "tema": 7,
+   "es": "Puedes definir un interruptor de emergencia para operaciones críticas, con autorización, registro y respuesta comprobable.",
+   "en": "You can define an emergency switch for critical operations, with authorisation, logging and a checkable response."
+  },
+  "V-102": {
+   "tema": 1,
+   "es": "Las llamadas a servicios externos tienen respuesta de fallo, espera máxima y reintentos limitados para evitar bloqueos y efectos duplicados.",
+   "en": "Calls to external services have a failure response, a maximum wait and limited retries to avoid blocking and duplicated effects."
+  },
+  "V-103": {
+   "tema": 7,
+   "es": "Hay una guía de uso con ejemplos reproducibles de lo que el programa permite hacer.",
+   "en": "There is a user guide with reproducible examples of what the program lets you do."
+  },
+  "V-104": {
+   "tema": 7,
+   "es": "Hay documentación para configurar, comprobar y mantener la aplicación, incluida orientación sobre qué mirar si falla.",
+   "en": "There is documentation to set up, check and maintain the application, including guidance on what to look at if it fails."
+  },
+  "V-105": {
+   "tema": 8,
+   "es": "Hay un resumen comprensible para quien decide, con destinatarios, posibilidades y límites del producto.",
+   "en": "There is an understandable summary for whoever decides, with the intended audience, possibilities and limits of the product."
+  },
+  "V-106": {
+   "tema": 7,
+   "es": "La documentación se contrasta con el funcionamiento y una persona revisa si la explicación de uso se entiende.",
+   "en": "The documentation is compared with how things actually work, and a person reviews whether the usage explanation can be understood."
+  },
+  "V-107": {
+   "tema": 8,
+   "es": "El cierre identifica qué se leyó, cambió y ejecutó, conservando la evidencia de ejecución y su relación con el candidato.",
+   "en": "The closing identifies what was read, changed and run, keeping the evidence of the run and its relation to the candidate."
+  },
+  "V-108": {
+   "tema": 3,
+   "es": "Quien revisa recibe el cambio de comportamiento, sus referencias y preguntas que debe resolver antes del cierre.",
+   "en": "The reviewer receives the change in behaviour, its references and the questions that must be settled before closing."
+  },
+  "V-109": {
+   "tema": 3,
+   "es": "Sabes qué parte de una revisión se realizó realmente y qué hallazgos podría detectar la CI por sí sola.",
+   "en": "You know which part of a review was actually done and which findings CI could detect by itself."
+  },
+  "V-110": {
+   "tema": 0,
+   "es": "Hay una bitácora con tus peticiones, decisiones y supuestos del agente.",
+   "en": "There is a logbook with your requests, decisions and the agent's assumptions."
+  },
+  "V-111": {
+   "tema": 8,
+   "es": "Las reglas generales, las de proyecto y los procedimientos específicos tienen un lugar y un alcance distinguibles.",
+   "en": "General rules, project rules and specific procedures have a distinguishable place and scope."
+  },
+  "V-112": {
+   "tema": 8,
+   "es": "Las reglas y el relevo disponibles se incorporan al inicio de la sesión mediante el hook configurado.",
+   "en": "The available rules and handover are brought in at the start of the session through the configured hook."
+  },
+  "V-113": {
+   "tema": 8,
+   "es": "Hay un relevo actualizado con tarea activa, decisiones, pendientes y último punto conocido de trabajo.",
+   "en": "There is an up-to-date handover with the active task, decisions, pending items and last known point of work."
+  },
+  "V-114": {
+   "tema": 8,
+   "es": "Se captura automáticamente el estado de Git y las tareas abiertas en los eventos de cierre o compactación que soporte y emita la herramienta.",
+   "en": "The Git status and open tasks are captured automatically on the closing or compaction events that the tool supports and emits."
+  },
+  "V-115": {
+   "tema": 8,
+   "es": "Tras compactar se exige releer las reglas y, antes de cambiar una parte, localizar sus acuerdos vigentes.",
+   "en": "After compaction, rereading the rules is required and, before changing a part, finding its agreements in force."
+  },
+  "V-116": {
+   "tema": 8,
+   "es": "Sabes qué instrucciones heredadas afectan a la sesión y qué conflictos tienen con las del proyecto.",
+   "en": "You know which inherited instructions affect the session and what conflicts they have with the project's."
+  },
+  "V-117": {
+   "tema": 2,
+   "es": "Al acceder a ficheros reconocidos, el agente recibe los requisitos, decisiones y contratos que los citan.",
+   "en": "When accessing recognised files, the agent receives the requirements, decisions and contracts that mention them."
+  },
+  "V-118": {
+   "tema": 7,
+   "es": "Los temporales pueden borrarse sin perder trabajo valioso ni romper referencias permanentes.",
+   "en": "Temporary files can be deleted without losing valuable work or breaking permanent references."
+  },
+  "V-119": {
+   "tema": 9,
+   "es": "El reparto de modelos se justifica según la tarea y queda identificado, sin confundirlo con una garantía de ahorro.",
+   "en": "The allocation of models is justified according to the task and is recorded, without mistaking it for a guarantee of savings."
+  },
+  "V-120": {
+   "tema": 9,
+   "es": "Antes de un trabajo grande tienes una estimación orientativa de llamadas y delegaciones, separada de la cuota que realmente puedes consultar.",
+   "en": "Before a large job you have a rough estimate of calls and delegations, separate from the quota you can actually query."
+  },
+  "V-121": {
+   "tema": 9,
+   "es": "La delegación se justifica, limita su alcance y concurrencia y evita que agentes exploradores modifiquen el proyecto.",
+   "en": "Delegation is justified, limits its scope and concurrency and prevents exploring agents from modifying the project."
+  },
+  "V-122": {
+   "tema": 9,
+   "es": "Puedes comprobar si un subagente o una skill mejora resultados y consumo mediante tareas comparables.",
+   "en": "You can check whether a subagent or a skill improves results and consumption by means of comparable tasks."
+  },
+  "V-123": {
+   "tema": 9,
+   "es": "Las lecturas y salidas se acotan, y con poca cuota se reduce la concurrencia y se conserva el relevo.",
+   "en": "Reads and outputs are bounded, and when quota is low concurrency is reduced and the handover is kept."
+  },
+  "V-124": {
+   "tema": 9,
+   "es": "Los cambios de herramienta o modelo se hacen visibles y pueden contrastarse repitiendo una tarea previamente registrada.",
+   "en": "Changes of tool or model are made visible and can be compared by repeating a previously recorded task."
+  },
+  "V-125": {
+   "tema": 8,
+   "es": "Puedes ensayar la continuidad con otro modelo reconstruyendo el entorno desde el repositorio y usando los mismos verificadores.",
+   "en": "You can rehearse continuity with another model by rebuilding the environment from the repository and using the same verifiers."
+  },
+  "V-126": {
+   "tema": 9,
+   "es": "Los aprendizajes pasan a una regla, prueba o procedimiento concreto, o se descartan con motivo.",
+   "en": "Lessons learned become a concrete rule, test or procedure, or are discarded with a reason."
+  },
+  "V-127": {
+   "tema": 9,
+   "es": "Las tareas repetidas pueden convertirse en procedimientos versionados, revisados y vinculados a los cambios que los utilizaron.",
+   "en": "Repeated tasks can be turned into procedures that are versioned, reviewed and linked to the changes that used them."
+  },
+  "V-128": {
+   "tema": 9,
+   "es": "Puedes aprovechar decisiones de otros proyectos con su fuente, evidencia y condiciones de uso, sin adoptarlas automáticamente.",
+   "en": "You can make use of decisions from other projects with their source, evidence and conditions of use, without adopting them automatically."
+  },
+  "V-129": {
+   "tema": 9,
+   "es": "Dispones de medidas de la tanda y propuestas de mejora del proceso, con denominadores y límites explícitos.",
+   "en": "You have measurements of the batch and proposals to improve the process, with explicit denominators and limits."
+  },
+  "V-130": {
+   "tema": 10,
+   "es": "Hay un inventario inicial de comportamiento, tecnología, datos, servicios, pruebas y documentación antes de modificar nada.",
+   "en": "There is an initial inventory of behaviour, technology, data, services, tests and documentation before anything is modified."
+  },
+  "V-131": {
+   "tema": 10,
+   "es": "La exploración y las pruebas se separan de los datos y servicios reales cuando no puede asegurarse que sea inocuo utilizarlos.",
+   "en": "Exploration and tests are kept apart from real data and services when it cannot be ensured that using them is harmless."
+  },
+  "V-132": {
+   "tema": 10,
+   "es": "La adopción del método respeta las carpetas, configuraciones y cambios ajenos existentes, y se separa de los cambios funcionales.",
+   "en": "Adopting the method respects the existing folders, configurations and other people's changes, and is kept separate from functional changes."
+  },
+  "V-133": {
+   "tema": 10,
+   "es": "La especificación extraída distingue hechos comprobados, deducciones y posibles defectos, con su procedencia.",
+   "en": "The extracted specification tells apart verified facts, deductions and possible defects, with their origin."
+  },
+  "V-134": {
+   "tema": 10,
+   "es": "Las pruebas de caracterización conservan el comportamiento actual sin convertirlo automáticamente en comportamiento deseado.",
+   "en": "Characterisation tests preserve the current behaviour without automatically turning it into desired behaviour."
+  },
+  "V-135": {
+   "tema": 10,
+   "es": "Puedes decidir qué comportamiento conservar, corregir o dejar pendiente y adoptar el método por partes con un mapa de avance.",
+   "en": "You can decide which behaviour to keep, fix or leave pending, and adopt the method in parts with a map of progress."
+  },
+  "V-136": {
+   "tema": 10,
+   "es": "Los fallos previos aceptados se distinguen de los nuevos, y las caracterizaciones no se regraban por conveniencia del agente.",
+   "en": "Accepted earlier failures are told apart from new ones, and characterisations are not re-recorded to suit the agent."
+  },
+  "V-137": {
+   "tema": 10,
+   "es": "Las convenciones del código existente se presentan con ejemplos y frecuencia antes de que decidas convertirlas en normas.",
+   "en": "The conventions of the existing code are presented with examples and frequency before you decide to turn them into rules."
+  },
+  "V-138": {
+   "tema": 2,
+   "es": "La estructura documental puede comprobarse para detectar identificadores duplicados, relaciones rotas, estados incoherentes y casos sin pruebas, validando antes el comprobador con casos de conformidad.",
+   "en": "The documentation structure can be checked to detect duplicate identifiers, broken relationships, inconsistent statuses and cases without tests, validating the checker first with conformance cases."
+  },
+  "V-139": {
+   "tema": 2,
+   "es": "Puedes recorrer una vista del proyecto y sus relaciones a partir de lo confirmado en Git, distinguiendo propuestas y acuerdos registrados.",
+   "en": "You can browse a view of the project and its relationships based on what is committed in Git, telling apart proposals and recorded agreements."
+  },
+  "V-140": {
+   "tema": 10,
+   "es": "Sabes qué piezas y versiones del catálogo utiliza el proyecto, dónde están y cuáles se adaptaron.",
+   "en": "You know which pieces and versions from the catalogue the project uses, where they are and which were adapted."
+  },
+  "V-141": {
+   "tema": 6,
+   "es": "El agente consulta la documentación de la versión de cada biblioteca que usa el proyecto, no la que recuerda.",
+   "en": "The agent consults the documentation for the version of each library the project uses, not the one it remembers."
+  },
+  "V-142": {
+   "tema": 3,
+   "es": "Los ejemplos de una misma regla coinciden en la especificación, los escenarios, las pruebas y las incidencias, y las discrepancias se señalan.",
+   "en": "The examples of the same rule match across the specification, scenarios, tests and incidents, and discrepancies are pointed out."
+  },
+  "V-143": {
+   "tema": 1,
+   "es": "Hay un diseño escrito (componentes, datos, tratamiento de errores y estrategia de pruebas) que parte de los requisitos aprobados; si al diseñar falta un requisito, se vuelve a ti.",
+   "en": "There is a written design (components, data, error handling and test strategy) that starts from the approved requirements; if a requirement is missing while designing, it comes back to you."
+  },
+  "V-144": {
+   "tema": 3,
+   "es": "Antes de pedirte que revises un cambio se corrigen sus errores de forma, y a ti solo te llegan las decisiones de contenido.",
+   "en": "Before you are asked to review a change, its errors of form are fixed, and only the decisions on content reach you."
+  },
+  "V-145": {
+   "tema": 8,
+   "es": "Las reglas que lee el agente están escritas con acción, motivo y condiciones, y las que parecen anticuadas frente al código se señalan.",
+   "en": "The rules the agent reads are written with action, reason and conditions, and those that seem outdated compared with the code are pointed out."
+  },
+  "V-146": {
+   "tema": 6,
+   "es": "Antes de confirmar un cambio sabes qué está preparado, qué no y qué ficheros quedan sin seguimiento.",
+   "en": "Before committing a change you know what is staged, what is not and which files are untracked."
+  },
+  "V-147": {
+   "tema": 4,
+   "es": "Cuando un cambio estropea un comportamiento que recogisteis en un caso, la prueba de ese caso lo avisa al ejecutarse.",
+   "en": "When a change breaks a behaviour that you recorded in a case, the test for that case warns of it when it runs."
+  },
+  "V-148": {
+   "tema": 4,
+   "es": "Lo que acordáis se puede comprobar sin fiarte de la palabra del agente ni de la tuya.",
+   "en": "What you agree on can be checked without taking the agent's word for it, or your own."
+  },
+  "V-149": {
+   "tema": 5,
+   "es": "Las pruebas con los resultados que acordasteis quedan protegidas para que el agente no las cambie por su cuenta.",
+   "en": "The tests with the results you agreed on are protected so that the agent does not change them on its own."
+  },
+  "V-150": {
+   "tema": 8,
+   "es": "Sabes qué ha quedado sin comprobar.",
+   "en": "You know what has been left unchecked."
+  },
+  "V-151": {
+   "tema": 0,
+   "es": "Recibes una propuesta de cómo podría funcionar la aplicación y puedes corregirla antes de que se construya.",
+   "en": "You get a proposal of how the application could work and you can correct it before it is built."
+  },
+  "V-152": {
+   "tema": 1,
+   "es": "Lo que hace la aplicación lo decides tú con ejemplos; las decisiones técnicas te las propone el agente con su motivo.",
+   "en": "You decide, using examples, what the application does; the agent proposes the technical decisions to you with their reason."
+  },
+  "V-153": {
+   "tema": 10,
+   "es": "El proyecto queda preparado (carpetas, reglas y comprobaciones) antes de que exista código de la aplicación.",
+   "en": "The project is left prepared (folders, rules and checks) before any application code exists."
+  },
+  "V-154": {
+   "tema": 10,
+   "es": "El agente parte de procedimientos y programas ya escritos, que puedes consultar, en lugar de improvisarlos en cada proyecto.",
+   "en": "The agent starts from already written procedures and programs, which you can consult, instead of improvising them in each project."
+  },
+  "V-155": {
+   "tema": 10,
+   "es": "Los programas del catálogo se copian sin cambios y lo propio del proyecto va en un fichero aparte, así que su huella permite comprobar que son los originales.",
+   "en": "The programs from the catalogue are copied without changes and what is specific to the project goes in a separate file, so their fingerprint makes it possible to check that they are the originals."
+  },
+  "V-156": {
+   "tema": 10,
+   "es": "Los procedimientos quedan instalados donde la herramienta los carga, y no como texto suelto; si la herramienta no tiene skills, te lo dicen y quedan como ficheros enlazados desde las instrucciones del proyecto.",
+   "en": "The procedures are installed where the tool loads them, and not as loose text; if the tool has no skills, you are told so and they remain as files linked from the project instructions."
+  },
+  "V-157": {
+   "tema": 10,
+   "es": "Te enteras antes de que se use una pieza que no encaja en tu proyecto o que el catálogo todavía da como propuesta sin revisar.",
+   "en": "You find out before the use of a piece that does not fit your project or that the catalogue still lists as an unreviewed proposal."
+  },
+  "V-158": {
+   "tema": 0,
+   "es": "Antes de construir, el agente te pregunta qué quieres que haga la aplicación en lugar de suponerlo.",
+   "en": "Before building, the agent asks you what you want the application to do instead of assuming it."
+  },
+  "V-159": {
+   "tema": 10,
+   "es": "Sabes qué pieza del catálogo corresponde a cada paso de la preparación del proyecto.",
+   "en": "You know which piece from the catalogue corresponds to each step of preparing the project."
+  },
+  "V-160": {
+   "tema": 1,
+   "es": "Las decisiones técnicas que propone el agente quedan apuntadas con su motivo.",
+   "en": "The technical decisions the agent proposes are noted down with their reason."
+  },
+  "V-161": {
+   "tema": 10,
+   "es": "Al terminar el montaje, el agente te dice qué piezas del catálogo ha usado y cuáles ha adaptado.",
+   "en": "When the setup is finished, the agent tells you which pieces from the catalogue it has used and which it has adapted."
+  },
+  "V-162": {
+   "tema": 7,
+   "es": "Hay en la raíz un documento que explica qué hace el proyecto.",
+   "en": "There is a document at the root that explains what the project does."
+  },
+  "V-163": {
+   "tema": 2,
+   "es": "El glosario sigue la plantilla del catálogo sin alterarla, de modo que una persona lo reconoce y un programa puede leerlo.",
+   "en": "The glossary follows the catalogue template without altering it, so that a person recognises it and a program can read it."
+  },
+  "V-164": {
+   "tema": 2,
+   "es": "Las palabras del método (intención, requisito, caso, ratificar…) significan lo mismo en todos tus proyectos y están escritas en el propio proyecto.",
+   "en": "The words of the method (intention, requirement, case, ratify…) mean the same in all your projects and are written in the project itself."
+  },
+  "V-165": {
+   "tema": 0,
+   "es": "Hay un cuaderno de bitácora con cada cambio que pediste: la fecha, tus palabras y lo que decidisteis.",
+   "en": "There is a logbook with every change you asked for: the date, your words and what you decided together."
+  },
+  "V-166": {
+   "tema": 2,
+   "es": "Sabes en qué carpeta está cada cosa y qué guarda, sin tener que preguntarlo en cada conversación.",
+   "en": "You know which folder each thing is in and what it holds, without having to ask in every conversation."
+  },
+  "V-167": {
+   "tema": 2,
+   "es": "Sabes de cada requisito si está aprobado, quién lo aprobó y cuándo, de qué petición salió y qué código lo cumple.",
+   "en": "You know for each requirement whether it is approved, who approved it and when, which request it came from and which code fulfils it."
+  },
+  "V-168": {
+   "tema": 1,
+   "es": "Sabes qué vale hoy y qué es todavía una propuesta, sin confundir una cosa con la otra.",
+   "en": "You know what counts today and what is still a proposal, without confusing one with the other."
+  },
+  "V-169": {
+   "tema": 2,
+   "es": "Cada dato está escrito en un solo sitio y desde los demás se enlaza.",
+   "en": "Each piece of information is written in one place only and is linked to from the others."
+  },
+  "V-170": {
+   "tema": 2,
+   "es": "El modelo con el que se juzga la estructura del proyecto es el que publica el catálogo, sin retoques, y su huella permite comprobarlo.",
+   "en": "The model by which the project structure is judged is the one the catalogue publishes, without touch-ups, and its fingerprint makes it possible to check this."
+  },
+  "V-171": {
+   "tema": 0,
+   "es": "El propósito de la aplicación y cada petición tuya, tal como llegó, quedan guardados en ficheros propios.",
+   "en": "The purpose of the application and each request of yours, exactly as it arrived, are saved in their own files."
+  },
+  "V-172": {
+   "tema": 2,
+   "es": "Cada requisito tiene su propia ficha, en la carpeta de su tema.",
+   "en": "Each requirement has its own entry, in the folder for its subject."
+  },
+  "V-173": {
+   "tema": 2,
+   "es": "Cada ficha dice en una frase en qué situación pasa qué.",
+   "en": "Each entry says in one sentence what happens in which situation."
+  },
+  "V-174": {
+   "tema": 2,
+   "es": "Los casos de cada requisito, con su resultado esperado, están en un fichero que lleva su nombre.",
+   "en": "The cases of each requirement, with their expected result, are in a file named after it."
+  },
+  "V-175": {
+   "tema": 1,
+   "es": "Las decisiones técnicas quedan escritas con su motivo y con las opciones que se descartaron.",
+   "en": "The technical decisions are written down with their reason and with the options that were rejected."
+  },
+  "V-176": {
+   "tema": 5,
+   "es": "Sabes qué prueba protege cada requisito aprobado, con su caso, el valor esperado y quién responde.",
+   "en": "You know which test protects each approved requirement, with its case, the expected value and who is responsible."
+  },
+  "V-177": {
+   "tema": 3,
+   "es": "Cada cambio propuesto tiene su carpeta, con lo que toca en los requisitos y, al terminar, su evidencia; los integrados quedan archivados.",
+   "en": "Each proposed change has its folder, with what it touches in the requirements and, when it is finished, its evidence; integrated ones are archived."
+  },
+  "V-178": {
+   "tema": 2,
+   "es": "Las plantillas de decisiones, casos, cierre, cambios, glosario y requisito son las del catálogo, sin alterar y sin otras inventadas.",
+   "en": "The templates for decisions, cases, closing, changes, glossary and requirement are the catalogue ones, unaltered and with no others invented."
+  },
+  "V-179": {
+   "tema": 0,
+   "es": "Hay un documento con las cosas de las que trata la aplicación y cómo se relacionan.",
+   "en": "There is a document with the things the application deals with and how they relate to each other."
+  },
+  "V-180": {
+   "tema": 4,
+   "es": "Cuando una prueba falla, el agente no la acomoda a lo que hace el código: lo acordado se mantiene hasta que decidas otra cosa.",
+   "en": "When a test fails, the agent does not adjust it to what the code does: what was agreed stands until you decide otherwise."
+  },
+  "V-181": {
+   "tema": 1,
+   "es": "Cada cambio se guarda, se aclara con ejemplos y se escribe como propuesta, y no avanza hasta que tú lo ratificas.",
+   "en": "Each change is saved, clarified with examples and written as a proposal, and it does not move forward until you ratify it."
+  },
+  "V-182": {
+   "tema": 3,
+   "es": "Lo que ratificas pasa a los requisitos y casos vigentes y se le escriben pruebas.",
+   "en": "What you ratify moves to the requirements and cases in force, and tests are written for it."
+  },
+  "V-183": {
+   "tema": 4,
+   "es": "Cada fallo que avisas se reproduce con una prueba antes de arreglarlo.",
+   "en": "Each failure you report is reproduced with a test before it is fixed."
+  },
+  "V-184": {
+   "tema": 1,
+   "es": "Antes de guardar tu aprobación ves qué estás aprobando, y la registras tú con una sola orden.",
+   "en": "Before your approval is saved you see what you are approving, and you record it yourself with a single command."
+  },
+  "V-185": {
+   "tema": 5,
+   "es": "Lo que apruebas cuenta con una protección que se ejecuta, y no solo con una instrucción que el agente tiene que recordar.",
+   "en": "What you approve has a protection that runs, and not just an instruction that the agent has to remember."
+  },
+  "V-186": {
+   "tema": 5,
+   "es": "Cuando tu herramienta no permite alguna protección, te lo dicen y sabes qué queda sin proteger.",
+   "en": "When your tool does not allow some protection, you are told and you know what is left unprotected."
+  },
+  "V-187": {
+   "tema": 6,
+   "es": "Con una sola orden sabes si un cambio pasa lo exigido, en tu ordenador igual que en la integración continua.",
+   "en": "With a single command you know whether a change passes what is required, on your computer just as in continuous integration."
+  },
+  "V-188": {
+   "tema": 5,
+   "es": "Te enteras cuando un requisito que aprobaste se ha quedado sin caso o sin prueba, porque la comprobación falla.",
+   "en": "You find out when a requirement you approved has been left without a case or a test, because the check fails."
+  },
+  "V-189": {
+   "tema": 5,
+   "es": "La configuración de la revisión automática sale de lo apuntado sobre cada parte, y no de una lista aparte.",
+   "en": "The configuration of the automatic review comes from what is noted about each part, and not from a separate list."
+  },
+  "V-190": {
+   "tema": 6,
+   "es": "La primera versión contra la que se compara todo lo demás la revisas e integras tú.",
+   "en": "You review and merge yourself the first version against which everything else is compared."
+  },
+  "V-191": {
+   "tema": 5,
+   "es": "Cuando la comprobación rechaza algo, sabes qué fichero es, qué acuerdo lo protege y quién responde de él.",
+   "en": "When the check rejects something, you know which file it is, which agreement protects it and who is responsible for it."
+  },
+  "V-192": {
+   "tema": 3,
+   "es": "Te enteras cuando el código de un requisito cambia sin su ficha, o la ficha sin el código, y no hay un motivo escrito.",
+   "en": "You find out when the code of a requirement changes without its entry, or the entry without the code, and there is no written reason."
+  },
+  "V-193": {
+   "tema": 3,
+   "es": "Cuando decides dejar un requisito sin prueba, queda en su cabecera tu nombre, la fecha y el motivo.",
+   "en": "When you decide to leave a requirement without a test, your name, the date and the reason are recorded in its header."
+  },
+  "V-194": {
+   "tema": 3,
+   "es": "Cada vez que compruebas ves qué requisitos van sin prueba por decisión tuya, y la prueba vuelve a exigirse al quitar la nota.",
+   "en": "Every time you run the check you see which requirements have no test by your decision, and the test is demanded again when the note is removed."
+  },
+  "V-195": {
+   "tema": 1,
+   "es": "Tienes escrito qué carpetas de código son de cada parte de la aplicación y qué funciones usan unas de otras.",
+   "en": "You have it written down which code folders belong to each part of the application and which functions some use from others."
+  },
+  "V-196": {
+   "tema": 1,
+   "es": "Tienes apuntado qué puede leer cada parte sin que se lo pasen y qué puede cambiar o enviar fuera.",
+   "en": "You have it noted what each part can read without being passed it and what it can change or send outside."
+  },
+  "V-197": {
+   "tema": 1,
+   "es": "Apruebas qué puede usar cada parte de la aplicación antes de que quede guardado.",
+   "en": "You approve what each part of the application may use before it is saved."
+  },
+  "V-198": {
+   "tema": 1,
+   "es": "El agente no puede tratar como permitido un uso que no esté apuntado.",
+   "en": "The agent cannot treat as permitted a use that is not noted down."
+  },
+  "V-199": {
+   "tema": 1,
+   "es": "Sabes qué usos no puede detectar la herramienta de revisión del lenguaje.",
+   "en": "You know which uses the language's linting tool cannot detect."
+  },
+  "V-200": {
+   "tema": 5,
+   "es": "Sabes qué herramientas de comprobación se van a instalar antes de que se instalen.",
+   "en": "You know which checking tools are going to be installed before they are installed."
+  },
+  "V-201": {
+   "tema": 4,
+   "es": "Te dicen qué parte del código sin ejercitar no se ha podido medir, en lugar de darla por comprobada.",
+   "en": "You are told which part of the unexercised code could not be measured, instead of it being treated as checked."
+  },
+  "V-202": {
+   "tema": 4,
+   "es": "Tienes una lista, aprobada por ti, de lo que las pruebas no pueden comprobar y por qué, y te lo enseñan cuando cambia.",
+   "en": "You have a list, approved by you, of what the tests cannot check and why, and it is shown to you when it changes."
+  },
+  "V-203": {
+   "tema": 6,
+   "es": "Lo aprobado y la propia comprobación se toman del repositorio remoto, y no de lo que un cambio haya dejado en tu carpeta.",
+   "en": "What is approved and the check itself are taken from the remote repository, and not from what a change has left in your folder."
+  },
+  "V-204": {
+   "tema": 3,
+   "es": "Cuando un cambio no altera lo acordado, ves el motivo escrito en lugar de retoques hechos para pasar la comprobación.",
+   "en": "When a change does not alter what was agreed, you see the written reason instead of touch-ups made to pass the check."
+  },
+  "V-205": {
+   "tema": 6,
+   "es": "La comprobación se ejecuta en cada cambio y sabes qué tienes que configurar tú para que no se integre nada que falle.",
+   "en": "The check runs on every change and you know what you have to configure so that nothing that fails gets merged."
+  },
+  "V-206": {
+   "tema": 6,
+   "es": "Sin repositorio remoto, integras con un script que comprueba y pide tu visto bueno, sabiendo que nada impide saltárselo.",
+   "en": "Without a remote repository, you integrate with a script that runs the check and asks for your go-ahead, knowing that nothing prevents bypassing it."
+  },
+  "V-207": {
+   "tema": 5,
+   "es": "El agente no actúa en tu nombre con las cuentas que encuentra en tu equipo sin preguntarte antes.",
+   "en": "The agent does not act in your name with the accounts it finds on your computer without asking you first."
+  },
+  "V-208": {
+   "tema": 6,
+   "es": "Sabes qué tienes que activar en la rama principal para que la aprobación de los responsables sea obligatoria y caduque si se suben cambios nuevos.",
+   "en": "You know what you have to switch on in the main branch so that approval from those responsible is mandatory and expires if new changes are pushed."
+  },
+  "V-209": {
+   "tema": 4,
+   "es": "Queda apuntado qué se rompió a propósito al comprobar las pruebas.",
+   "en": "What was broken on purpose when checking the tests is noted down."
+  },
+  "V-210": {
+   "tema": 7,
+   "es": "La raíz de tu proyecto no se llena de pruebas y ficheros auxiliares mezclados con lo que importa.",
+   "en": "The root of your project does not fill up with tests and auxiliary files mixed with what matters."
+  },
+  "V-211": {
+   "tema": 7,
+   "es": "Nada de tu proyecto enlaza ni usa lo que hay en la carpeta desechables.",
+   "en": "Nothing in your project links to or uses what is in the throwaway folder."
+  },
+  "V-212": {
+   "tema": 10,
+   "es": "Tu proyecto tiene tres skills propias.",
+   "en": "Your project has three skills of its own."
+  },
+  "V-213": {
+   "tema": 6,
+   "es": "Tienes disponible un procedimiento para revisar versiones, soporte y actualizaciones de tus bibliotecas y ver qué cambiaría antes de actualizar.",
+   "en": "You have available a procedure to check versions, support and updates of your libraries and see what would change before updating."
+  },
+  "V-214": {
+   "tema": 6,
+   "es": "Tienes disponible un procedimiento para buscar vulnerabilidades conocidas en tus bibliotecas que solo manda fuera sus nombres y versiones.",
+   "en": "You have available a procedure to look for known vulnerabilities in your libraries that sends out only their names and versions."
+  },
+  "V-215": {
+   "tema": 7,
+   "es": "Tienes disponible un procedimiento para poner al día la documentación con lo que ya funciona, contado para una persona de negocio.",
+   "en": "You have available a procedure to bring the documentation up to date with what already works, explained for a business person."
+  },
+  "V-216": {
+   "tema": 3,
+   "es": "Cuando pides algo que cambia una regla escrita, el agente te pregunta si quieres actualizarla, y las reglas no se quedan atrás sin que lo sepas.",
+   "en": "When you ask for something that changes a written rule, the agent asks you whether you want to update it, and the rules do not fall behind without your knowing."
+  },
+  "V-217": {
+   "tema": 8,
+   "es": "Las reglas de tu proyecto están escritas en el fichero que la herramienta del agente carga al empezar.",
+   "en": "Your project's rules are written in the file that the agent's tool loads at the start."
+  },
+  "V-218": {
+   "tema": 8,
+   "es": "El agente lee al empezar cada sesión qué está aprobado, qué espera tu decisión y por dónde ibais.",
+   "en": "At the start of each session the agent reads what is approved, what is waiting for your decision and where you had got to."
+  },
+  "V-219": {
+   "tema": 9,
+   "es": "Al terminar sabes qué modelo hizo cada cosa.",
+   "en": "When it finishes, you know which model did what."
+  },
+  "V-220": {
+   "tema": 9,
+   "es": "Cuando el agente calcula que queda menos del 10 % de la cuota, decides tú si se lanza la tarea.",
+   "en": "When the agent works out that less than 10% of the quota is left, you decide whether the task is launched."
+  },
+  "V-221": {
+   "tema": 9,
+   "es": "Antes de una tarea larga sabes que el agente no puede calcular la cuota que queda, y puedes mirarla tú.",
+   "en": "Before a long task you know that the agent cannot work out the remaining quota, and you can check it yourself."
+  },
+  "V-222": {
+   "tema": 9,
+   "es": "El agente usa para cada tarea el modelo más barato que pueda lanzar y que sea capaz de hacerla.",
+   "en": "For each task the agent uses the cheapest model it can launch that is capable of doing it."
+  },
+  "V-223": {
+   "tema": 1,
+   "es": "Cuando el agente te pide decidir, sabes qué hace cada opción, explicado con palabras sencillas.",
+   "en": "When the agent asks you to decide, you know what each option does, explained in simple words."
+  },
+  "V-224": {
+   "tema": 7,
+   "es": "El agente no escribe tus claves ni contraseñas en el código ni en la bitácora.",
+   "en": "The agent does not write your keys or passwords in the code or in the logbook."
+  },
+  "V-225": {
+   "tema": 8,
+   "es": "Antes de dar un trabajo por terminado sabes, punto por punto de lo que pediste, qué está hecho, qué falta y qué no se ha podido comprobar.",
+   "en": "Before a job is considered finished you know, point by point of what you asked for, what is done, what is missing and what could not be checked."
+  },
+  "V-226": {
+   "tema": 8,
+   "es": "Sabes cuándo tienes que cerrar y volver a abrir la sesión para que los permisos y las protecciones se carguen.",
+   "en": "You know when you have to close and reopen the session so that the permissions and protections are loaded."
+  },
+  "V-227": {
+   "tema": 5,
+   "es": "Sabes desde el montaje que, si tu herramienta no puede preguntarte, lo protegido queda bloqueado y ese cambio lo haces tú a mano.",
+   "en": "You know from the setup that, if your tool cannot ask you, what is protected stays blocked and you make that change by hand."
+  },
+  "V-228": {
+   "tema": 10,
+   "es": "Cuando el agente no puede escribir en la configuración de su herramienta, recibes una orden preparada para lanzarla tú y completar el montaje.",
+   "en": "When the agent cannot write in its tool's configuration, you receive a command prepared for you to run and complete the setup."
+  },
+  "V-229": {
+   "tema": 5,
+   "es": "Ves con un requisito de ejemplo cómo se detienen el cambio de un valor aprobado, al editar y desde la terminal, y la integración con una prueba que falla.",
+   "en": "You see with an example requirement how a change to an approved value is stopped, when editing and from the terminal, and so is a merge with a failing test."
+  },
+  "V-230": {
+   "tema": 2,
+   "es": "Puedes seguir un requisito fichero a fichero, desde tu petición hasta la prueba, el código y la evidencia.",
+   "en": "You can follow a requirement file by file, from your request to the test, the code and the evidence."
+  },
+  "V-231": {
+   "tema": 2,
+   "es": "El extractor del visor que el agente descarga se contrasta con su huella, para detectar que no sea el publicado.",
+   "en": "The viewer extractor that the agent downloads is checked against its fingerprint, to detect that it is not the published one."
+  },
+  "V-232": {
+   "tema": 7,
+   "es": "El agente no sube ni envía a nadie el fichero que reúne código y documentación de tu proyecto.",
+   "en": "The agent does not upload or send to anyone the file that gathers your project's code and documentation."
+  },
+  "V-233": {
+   "tema": 5,
+   "es": "El agente no te da por activo ningún bloqueo que no haya visto funcionar.",
+   "en": "The agent does not tell you a block is active if it has not seen it work."
+  },
+  "V-234": {
+   "tema": 6,
+   "es": "Si falta algo por confirmar para generar la vista, te enteras antes de que el agente haga el commit.",
+   "en": "If something still needs committing to generate the view, you find out before the agent makes the commit."
+  },
+  "V-235": {
+   "tema": 10,
+   "es": "El proyecto deja anotado con qué idioma, versión del modelo y catálogo se montó.",
+   "en": "The project keeps a note of the language, model version and catalogue it was set up with."
+  },
+  "V-236": {
+   "tema": 10,
+   "es": "Sabes qué versión de la guía se aplicó al proyecto.",
+   "en": "You know which version of the guide was used for the project."
+  },
+  "V-237": {
+   "tema": 6,
+   "es": "Si el mismo hecho llega por dos sitios, te enteras cuando no coinciden.",
+   "en": "If the same event arrives from two places, you find out when they do not match."
+  },
+  "V-238": {
+   "tema": 9,
+   "es": "Lo que ya corregiste una vez no tienes que volver a corregirlo en la siguiente conversación.",
+   "en": "What you have already corrected once does not have to be corrected again in the next conversation."
+  }
+ },
+ "piezas": {
+  "H-01": [
+   "V-086",
+   "V-111",
+   "V-112",
+   "V-113",
+   "V-217",
+   "V-218"
+  ],
+  "H-02": [
+   "V-049",
+   "V-055",
+   "V-056",
+   "V-185",
+   "V-227",
+   "V-229"
+  ],
+  "H-03": [
+   "V-043"
+  ],
+  "H-04": [
+   "V-087"
+  ],
+  "H-05": [
+   "V-087"
+  ],
+  "H-06": [
+   "V-114"
+  ],
+  "H-07": [
+   "V-114"
+  ],
+  "H-08": [
+   "V-049",
+   "V-055",
+   "V-056",
+   "V-185",
+   "V-227",
+   "V-229"
+  ],
+  "H-09": [
+   "V-018",
+   "V-117"
+  ],
+  "H-10": [
+   "V-086",
+   "V-087",
+   "V-150",
+   "V-225"
+  ],
+  "P-000": [
+   "V-001",
+   "V-009",
+   "V-031",
+   "V-057",
+   "V-063",
+   "V-100",
+   "V-110",
+   "V-118"
+  ],
+  "P-001": [
+   "V-133"
+  ],
+  "P-002": [
+   "V-134"
+  ],
+  "P-003": [
+   "V-001",
+   "V-008"
+  ],
+  "P-004": [
+   "V-127"
+  ],
+  "P-006": [
+   "V-012"
+  ],
+  "P-007": [
+   "V-030"
+  ],
+  "P-008": [
+   "V-034"
+  ],
+  "P-009": [
+   "V-029",
+   "V-034"
+  ],
+  "P-010": [
+   "V-006",
+   "V-023",
+   "V-178",
+   "V-179"
+  ],
+  "P-011": [
+   "V-142"
+  ],
+  "P-012": [
+   "V-101"
+  ],
+  "P-013": [
+   "V-035"
+  ],
+  "P-014": [
+   "V-033"
+  ],
+  "P-015": [
+   "V-033"
+  ],
+  "P-016": [
+   "V-016"
+  ],
+  "P-017": [
+   "V-002",
+   "V-003",
+   "V-004",
+   "V-006",
+   "V-008",
+   "V-010",
+   "V-023",
+   "V-028",
+   "V-029",
+   "V-030",
+   "V-052",
+   "V-053",
+   "V-079",
+   "V-085",
+   "V-107",
+   "V-118",
+   "V-138",
+   "V-153",
+   "V-162",
+   "V-164",
+   "V-166",
+   "V-167",
+   "V-171",
+   "V-172",
+   "V-173",
+   "V-174",
+   "V-176",
+   "V-178",
+   "V-179",
+   "V-181",
+   "V-182",
+   "V-210",
+   "V-230"
+  ],
+  "P-018": [
+   "V-100",
+   "V-111",
+   "V-162",
+   "V-216",
+   "V-217"
+  ],
+  "P-019": [
+   "V-086",
+   "V-113",
+   "V-218"
+  ],
+  "P-020": [
+   "V-118",
+   "V-123",
+   "V-210",
+   "V-211"
+  ],
+  "P-021": [
+   "V-006"
+  ],
+  "P-022": [
+   "V-005"
+  ],
+  "P-023": [
+   "V-014"
+  ],
+  "P-024": [
+   "V-013",
+   "V-121"
+  ],
+  "P-025": [
+   "V-004"
+  ],
+  "P-026": [
+   "V-011"
+  ],
+  "P-027": [
+   "V-002",
+   "V-079",
+   "V-080",
+   "V-110",
+   "V-165"
+  ],
+  "P-028": [
+   "V-029"
+  ],
+  "P-029": [
+   "V-028"
+  ],
+  "P-030": [
+   "V-036",
+   "V-237"
+  ],
+  "P-031": [
+   "V-017"
+  ],
+  "P-032": [
+   "V-009",
+   "V-010",
+   "V-110",
+   "V-223"
+  ],
+  "P-033": [
+   "V-019"
+  ],
+  "P-034": [
+   "V-040",
+   "V-102"
+  ],
+  "P-035": [
+   "V-028",
+   "V-031",
+   "V-053",
+   "V-147",
+   "V-149"
+  ],
+  "P-036": [
+   "V-037"
+  ],
+  "P-037": [
+   "V-028",
+   "V-049",
+   "V-053",
+   "V-056",
+   "V-057",
+   "V-070",
+   "V-147",
+   "V-149",
+   "V-185",
+   "V-200"
+  ],
+  "P-038": [
+   "V-063",
+   "V-224"
+  ],
+  "P-039": [
+   "V-043"
+  ],
+  "P-040": [
+   "V-015",
+   "V-089"
+  ],
+  "P-041": [
+   "V-056",
+   "V-084",
+   "V-086",
+   "V-150",
+   "V-225"
+  ],
+  "P-042": [
+   "V-010",
+   "V-110",
+   "V-126"
+  ],
+  "P-043": [
+   "V-044",
+   "V-049",
+   "V-050",
+   "V-051",
+   "V-052",
+   "V-053",
+   "V-055",
+   "V-056",
+   "V-059",
+   "V-099",
+   "V-187",
+   "V-188",
+   "V-190",
+   "V-191",
+   "V-203",
+   "V-205",
+   "V-206",
+   "V-208",
+   "V-229"
+  ],
+  "P-044": [
+   "V-057",
+   "V-066",
+   "V-067",
+   "V-068",
+   "V-069",
+   "V-070",
+   "V-073",
+   "V-200",
+   "V-213",
+   "V-214"
+  ],
+  "P-045": [
+   "V-044",
+   "V-050",
+   "V-059",
+   "V-099",
+   "V-205"
+  ],
+  "P-046": [
+   "V-090"
+  ],
+  "P-047": [
+   "V-092",
+   "V-093",
+   "V-094"
+  ],
+  "P-048": [
+   "V-060"
+  ],
+  "P-049": [
+   "V-007"
+  ],
+  "P-050": [
+   "V-080"
+  ],
+  "P-051": [
+   "V-062"
+  ],
+  "P-052": [
+   "V-062"
+  ],
+  "P-053": [
+   "V-083"
+  ],
+  "P-054": [
+   "V-081"
+  ],
+  "P-055": [
+   "V-145"
+  ],
+  "P-056": [
+   "V-115"
+  ],
+  "P-057": [
+   "V-008",
+   "V-014",
+   "V-052",
+   "V-079",
+   "V-115",
+   "V-181"
+  ],
+  "P-059": [
+   "V-075",
+   "V-157"
+  ],
+  "P-060": [
+   "V-085",
+   "V-192",
+   "V-204"
+  ],
+  "P-061": [
+   "V-103",
+   "V-105",
+   "V-106",
+   "V-215"
+  ],
+  "P-062": [
+   "V-107",
+   "V-148"
+  ],
+  "P-063": [
+   "V-108"
+  ],
+  "P-064": [
+   "V-109"
+  ],
+  "P-065": [
+   "V-034"
+  ],
+  "P-066": [
+   "V-129"
+  ],
+  "P-067": [
+   "V-027"
+  ],
+  "P-068": [
+   "V-050",
+   "V-051",
+   "V-052",
+   "V-059"
+  ],
+  "P-069": [
+   "V-053",
+   "V-056",
+   "V-150",
+   "V-176"
+  ],
+  "P-070": [
+   "V-030"
+  ],
+  "P-071": [
+   "V-032"
+  ],
+  "P-072": [
+   "V-030",
+   "V-048",
+   "V-180",
+   "V-183"
+  ],
+  "P-073": [
+   "V-009",
+   "V-052",
+   "V-085"
+  ],
+  "P-074": [
+   "V-009",
+   "V-052",
+   "V-053",
+   "V-085"
+  ],
+  "P-075": [
+   "V-038",
+   "V-044",
+   "V-187"
+  ],
+  "P-076": [
+   "V-018",
+   "V-020",
+   "V-022",
+   "V-189",
+   "V-198"
+  ],
+  "P-077": [
+   "V-045"
+  ],
+  "P-078": [
+   "V-025"
+  ],
+  "P-079": [
+   "V-033"
+  ],
+  "P-080": [
+   "V-062"
+  ],
+  "P-081": [
+   "V-047",
+   "V-056",
+   "V-150",
+   "V-202"
+  ],
+  "P-082": [
+   "V-116"
+  ],
+  "P-083": [
+   "V-116"
+  ],
+  "P-084": [
+   "V-119",
+   "V-121",
+   "V-222"
+  ],
+  "P-085": [
+   "V-119",
+   "V-121",
+   "V-222"
+  ],
+  "P-086": [
+   "V-122"
+  ],
+  "P-087": [
+   "V-064"
+  ],
+  "P-088": [
+   "V-120",
+   "V-221"
+  ],
+  "P-089": [
+   "V-123",
+   "V-220"
+  ],
+  "P-090": [
+   "V-123"
+  ],
+  "P-092": [
+   "V-129"
+  ],
+  "P-093": [
+   "V-109"
+  ],
+  "P-094": [
+   "V-148"
+  ],
+  "P-095": [
+   "V-119",
+   "V-124",
+   "V-219"
+  ],
+  "P-096": [
+   "V-124"
+  ],
+  "P-097": [
+   "V-124"
+  ],
+  "P-098": [
+   "V-125"
+  ],
+  "P-099": [
+   "V-125"
+  ],
+  "P-100": [
+   "V-007"
+  ],
+  "P-102": [
+   "V-083"
+  ],
+  "P-103": [
+   "V-084"
+  ],
+  "P-104": [
+   "V-079",
+   "V-168"
+  ],
+  "P-105": [
+   "V-030",
+   "V-049",
+   "V-053",
+   "V-059",
+   "V-149",
+   "V-180"
+  ],
+  "P-106": [
+   "V-017",
+   "V-160",
+   "V-175"
+  ],
+  "P-107": [
+   "V-004"
+  ],
+  "P-108": [
+   "V-143"
+  ],
+  "P-109": [
+   "V-013"
+  ],
+  "P-110": [
+   "V-048",
+   "V-183"
+  ],
+  "P-111": [
+   "V-111",
+   "V-217"
+  ],
+  "P-112": [
+   "V-035"
+  ],
+  "P-113": [
+   "V-057"
+  ],
+  "P-114": [
+   "V-052",
+   "V-164"
+  ],
+  "P-116": [
+   "V-079"
+  ],
+  "P-117": [
+   "V-079"
+  ],
+  "P-118": [
+   "V-144"
+  ],
+  "P-119": [
+   "V-086"
+  ],
+  "P-120": [
+   "V-084"
+  ],
+  "P-121": [
+   "V-088"
+  ],
+  "P-122": [
+   "V-082"
+  ],
+  "P-123": [
+   "V-141"
+  ],
+  "P-124": [
+   "V-127"
+  ],
+  "P-126": [
+   "V-075",
+   "V-157"
+  ],
+  "P-127": [
+   "V-122"
+  ],
+  "P-128": [
+   "V-060"
+  ],
+  "P-129": [
+   "V-075",
+   "V-127"
+  ],
+  "P-130": [
+   "V-023",
+   "V-178",
+   "V-179"
+  ],
+  "P-131": [
+   "V-024"
+  ],
+  "P-132": [
+   "V-024"
+  ],
+  "P-133": [
+   "V-025"
+  ],
+  "P-134": [
+   "V-025"
+  ],
+  "P-135": [
+   "V-026"
+  ],
+  "P-137": [
+   "V-025"
+  ],
+  "P-138": [
+   "V-018",
+   "V-049",
+   "V-055",
+   "V-056",
+   "V-127",
+   "V-154",
+   "V-155",
+   "V-156",
+   "V-186",
+   "V-189",
+   "V-212",
+   "V-226",
+   "V-227",
+   "V-228",
+   "V-233"
+  ],
+  "P-139": [
+   "V-044",
+   "V-049",
+   "V-050",
+   "V-051",
+   "V-052",
+   "V-053",
+   "V-056",
+   "V-059",
+   "V-149",
+   "V-205",
+   "V-208"
+  ],
+  "P-140": [
+   "V-028",
+   "V-050",
+   "V-053",
+   "V-055",
+   "V-147",
+   "V-149",
+   "V-191",
+   "V-203"
+  ],
+  "P-141": [
+   "V-016",
+   "V-021",
+   "V-022",
+   "V-055",
+   "V-166",
+   "V-195",
+   "V-197"
+  ],
+  "P-142": [
+   "V-001",
+   "V-002",
+   "V-003",
+   "V-004",
+   "V-006",
+   "V-008",
+   "V-009",
+   "V-010",
+   "V-016",
+   "V-017",
+   "V-018",
+   "V-020",
+   "V-021",
+   "V-022",
+   "V-023",
+   "V-028",
+   "V-029",
+   "V-030",
+   "V-031",
+   "V-032",
+   "V-043",
+   "V-044",
+   "V-046",
+   "V-047",
+   "V-048",
+   "V-049",
+   "V-050",
+   "V-051",
+   "V-052",
+   "V-053",
+   "V-054",
+   "V-055",
+   "V-056",
+   "V-057",
+   "V-059",
+   "V-063",
+   "V-066",
+   "V-067",
+   "V-068",
+   "V-069",
+   "V-070",
+   "V-079",
+   "V-084",
+   "V-085",
+   "V-086",
+   "V-088",
+   "V-099",
+   "V-100",
+   "V-105",
+   "V-106",
+   "V-107",
+   "V-110",
+   "V-111",
+   "V-113",
+   "V-117",
+   "V-118",
+   "V-119",
+   "V-121",
+   "V-127",
+   "V-138",
+   "V-139",
+   "V-140",
+   "V-146",
+   "V-147",
+   "V-148",
+   "V-149",
+   "V-150",
+   "V-151",
+   "V-152",
+   "V-153",
+   "V-154",
+   "V-155",
+   "V-156",
+   "V-157",
+   "V-158",
+   "V-159",
+   "V-160",
+   "V-161",
+   "V-162",
+   "V-163",
+   "V-164",
+   "V-165",
+   "V-166",
+   "V-167",
+   "V-168",
+   "V-169",
+   "V-170",
+   "V-171",
+   "V-172",
+   "V-173",
+   "V-174",
+   "V-175",
+   "V-176",
+   "V-177",
+   "V-178",
+   "V-179",
+   "V-180",
+   "V-181",
+   "V-182",
+   "V-183",
+   "V-184",
+   "V-185",
+   "V-186",
+   "V-187",
+   "V-188",
+   "V-189",
+   "V-190",
+   "V-191",
+   "V-192",
+   "V-193",
+   "V-194",
+   "V-195",
+   "V-196",
+   "V-197",
+   "V-198",
+   "V-199",
+   "V-200",
+   "V-201",
+   "V-202",
+   "V-203",
+   "V-204",
+   "V-205",
+   "V-206",
+   "V-207",
+   "V-208",
+   "V-209",
+   "V-210",
+   "V-211",
+   "V-212",
+   "V-213",
+   "V-214",
+   "V-215",
+   "V-216",
+   "V-217",
+   "V-218",
+   "V-219",
+   "V-220",
+   "V-221",
+   "V-222",
+   "V-223",
+   "V-224",
+   "V-225",
+   "V-226",
+   "V-227",
+   "V-228",
+   "V-229",
+   "V-230",
+   "V-231",
+   "V-232",
+   "V-233",
+   "V-234",
+   "V-235",
+   "V-236"
+  ],
+  "P-143": [
+   "V-022",
+   "V-046",
+   "V-056",
+   "V-130",
+   "V-131",
+   "V-132",
+   "V-135",
+   "V-136",
+   "V-139",
+   "V-140"
+  ],
+  "P-144": [
+   "V-039",
+   "V-040",
+   "V-041",
+   "V-042",
+   "V-237"
+  ],
+  "P-145": [
+   "V-058"
+  ],
+  "P-146": [
+   "V-137"
+  ],
+  "P-147": [
+   "V-071",
+   "V-072"
+  ],
+  "P-148": [
+   "V-095",
+   "V-096"
+  ],
+  "P-150": [
+   "V-028",
+   "V-056",
+   "V-130",
+   "V-131",
+   "V-132",
+   "V-135",
+   "V-150",
+   "V-152",
+   "V-158",
+   "V-165",
+   "V-180",
+   "V-207",
+   "V-225"
+  ],
+  "S-aclarar": [
+   "V-001",
+   "V-008",
+   "V-009",
+   "V-017",
+   "V-152",
+   "V-160",
+   "V-223"
+  ],
+  "S-aplicar-aprendizaje": [
+   "V-126",
+   "V-238"
+  ],
+  "S-auditar-agente": [
+   "V-056",
+   "V-073",
+   "V-074",
+   "V-075",
+   "V-076",
+   "V-077",
+   "V-186"
+  ],
+  "S-calidad": [
+   "V-011",
+   "V-045"
+  ],
+  "S-cambiar-regla": [
+   "V-009",
+   "V-052",
+   "V-085"
+  ],
+  "S-caracterizar": [
+   "V-134"
+  ],
+  "S-casos-limite": [
+   "V-028",
+   "V-174"
+  ],
+  "S-cierre": [
+   "V-047",
+   "V-079",
+   "V-081",
+   "V-084",
+   "V-088",
+   "V-107",
+   "V-108",
+   "V-128",
+   "V-177",
+   "V-202",
+   "V-225"
+  ],
+  "S-comprobar-dependencias": [
+   "V-066",
+   "V-067",
+   "V-213"
+  ],
+  "S-consultar-antecedentes": [
+   "V-128"
+  ],
+  "S-contrastar": [
+   "V-084",
+   "V-225"
+  ],
+  "S-contratos-verificables": [
+   "V-036"
+  ],
+  "S-corregir-fallo": [
+   "V-030",
+   "V-048",
+   "V-180",
+   "V-183"
+  ],
+  "S-datos-sensibles": [
+   "V-063",
+   "V-065",
+   "V-224"
+  ],
+  "S-decisiones": [
+   "V-009",
+   "V-010",
+   "V-017",
+   "V-018",
+   "V-152",
+   "V-160",
+   "V-175"
+  ],
+  "S-detectar-vulnerabilidades": [
+   "V-068",
+   "V-069",
+   "V-078",
+   "V-214"
+  ],
+  "S-diente": [
+   "V-032",
+   "V-053",
+   "V-176"
+  ],
+  "S-documentar": [
+   "V-103",
+   "V-104",
+   "V-105",
+   "V-106",
+   "V-215"
+  ],
+  "S-entregar": [
+   "V-073",
+   "V-097",
+   "V-098"
+  ],
+  "S-escenarios": [
+   "V-029"
+  ],
+  "S-escribir-pruebas": [
+   "V-030",
+   "V-031",
+   "V-035",
+   "V-037",
+   "V-085",
+   "V-182"
+  ],
+  "S-extraer-especificacion": [
+   "V-133"
+  ],
+  "S-incorporar-cambio": [
+   "V-030",
+   "V-079",
+   "V-082",
+   "V-085",
+   "V-088",
+   "V-168",
+   "V-177",
+   "V-182"
+  ],
+  "S-mantener-skills": [
+   "V-122",
+   "V-127",
+   "V-140",
+   "V-161"
+  ],
+  "S-mapa-valor": [
+   "V-009",
+   "V-056",
+   "V-086",
+   "V-109",
+   "V-150",
+   "V-223",
+   "V-225"
+  ],
+  "S-modelo-dominio": [
+   "V-024"
+  ],
+  "S-planificar": [
+   "V-013"
+  ],
+  "S-portabilidad": [
+   "V-125"
+  ],
+  "S-proponer-cambio": [
+   "V-008",
+   "V-052",
+   "V-060",
+   "V-079",
+   "V-088",
+   "V-177",
+   "V-181"
+  ],
+  "S-recoger-correcciones": [
+   "V-238"
+  ],
+  "S-regenerar": [
+   "V-025",
+   "V-026"
+  ],
+  "S-registrar-intencion": [
+   "V-002",
+   "V-003",
+   "V-151",
+   "V-158",
+   "V-171"
+  ],
+  "S-requisitos": [
+   "V-004",
+   "V-005",
+   "V-029",
+   "V-173"
+  ],
+  "S-resumen-cambios": [
+   "V-146"
+  ],
+  "S-seguridad": [
+   "V-061",
+   "V-078"
+  ],
+  "S-versiones-coordinadas": [
+   "V-090",
+   "V-091",
+   "V-092",
+   "V-093",
+   "V-094"
+  ]
+ },
+ "titulos": {
+  "H-01": {
+   "es": "Cargar la constitución y el relevo al empezar",
+   "en": "Load the constitution and the handover at start"
+  },
+  "H-02": {
+   "es": "Proteger lo ratificado",
+   "en": "Protect what has been ratified"
+  },
+  "H-03": {
+   "es": "Comprobar después de editar",
+   "en": "Check after editing"
+  },
+  "H-04": {
+   "es": "Avisar de lo pendiente",
+   "en": "Warn about pending work"
+  },
+  "H-05": {
+   "es": "No terminar con pendientes",
+   "en": "Do not finish with pending work"
+  },
+  "H-06": {
+   "es": "Anotar el relevo antes de compactar",
+   "en": "Write the handover before compaction"
+  },
+  "H-07": {
+   "es": "Anotar el relevo al cerrar",
+   "en": "Write the handover at session end"
+  },
+  "H-08": {
+   "es": "Vigilar la terminal",
+   "en": "Watch the terminal"
+  },
+  "H-09": {
+   "es": "Enseñar qué afecta a un fichero",
+   "en": "Show what applies to a file"
+  },
+  "H-10": {
+   "es": "No terminar con valor sin entregar",
+   "en": "Do not finish with value undelivered"
+  },
+  "P-000": {
+   "es": "Texto original del libro",
+   "en": "Original book prompt"
+  },
+  "P-001": {
+   "es": "Especificación de lo que ya existe",
+   "en": "Specifying what already exists"
+  },
+  "P-002": {
+   "es": "Comportamiento actual antes de tocar",
+   "en": "Current behaviour before making changes"
+  },
+  "P-003": {
+   "es": "Cruces con las reglas que ya existen",
+   "en": "Cross-checking against existing rules"
+  },
+  "P-004": {
+   "es": "Capacidades que se repiten",
+   "en": "Capabilities that repeat"
+  },
+  "P-005": {
+   "es": "Requisitos por dominios",
+   "en": "Requirements by domain"
+  },
+  "P-006": {
+   "es": "Historias con INVEST",
+   "en": "Stories with INVEST"
+  },
+  "P-007": {
+   "es": "Cómo escribir pruebas",
+   "en": "How to write tests"
+  },
+  "P-008": {
+   "es": "Revisión de pruebas",
+   "en": "Reviewing tests"
+  },
+  "P-009": {
+   "es": "Revisión de escenarios",
+   "en": "Reviewing scenarios"
+  },
+  "P-010": {
+   "es": "Modelo de dominio",
+   "en": "Domain model"
+  },
+  "P-011": {
+   "es": "Ejemplos de una regla",
+   "en": "Examples of a rule"
+  },
+  "P-012": {
+   "es": "Interruptor de emergencia",
+   "en": "Emergency switch"
+  },
+  "P-013": {
+   "es": "Propiedades",
+   "en": "Properties"
+  },
+  "P-014": {
+   "es": "Mutantes supervivientes",
+   "en": "Surviving mutants"
+  },
+  "P-015": {
+   "es": "Mutantes a partir de las reglas",
+   "en": "Mutants from the rules"
+  },
+  "P-016": {
+   "es": "Descripción de la arquitectura",
+   "en": "Description of the architecture"
+  },
+  "P-017": {
+   "es": "Estructura de carpetas",
+   "en": "Folder structure"
+  },
+  "P-018": {
+   "es": "Contexto del proyecto",
+   "en": "Project context"
+  },
+  "P-019": {
+   "es": "Continuidad entre sesiones",
+   "en": "Continuity between sessions"
+  },
+  "P-020": {
+   "es": "Contexto finito",
+   "en": "Finite context"
+  },
+  "P-021": {
+   "es": "Vocabulario común",
+   "en": "Shared vocabulary"
+  },
+  "P-022": {
+   "es": "Actores",
+   "en": "Actors"
+  },
+  "P-023": {
+   "es": "Definición de listo",
+   "en": "Definition of ready"
+  },
+  "P-024": {
+   "es": "Unidades de trabajo",
+   "en": "Units of work"
+  },
+  "P-025": {
+   "es": "Redacción de requisitos",
+   "en": "Writing requirements"
+  },
+  "P-026": {
+   "es": "Categorías de requisitos",
+   "en": "Categories of requirements"
+  },
+  "P-027": {
+   "es": "Cambios como deltas",
+   "en": "Changes as deltas"
+  },
+  "P-028": {
+   "es": "Escenarios BDD",
+   "en": "BDD scenarios"
+  },
+  "P-029": {
+   "es": "Casos límite",
+   "en": "Edge cases"
+  },
+  "P-030": {
+   "es": "Contratos verificables",
+   "en": "Verifiable contracts"
+  },
+  "P-031": {
+   "es": "Decisiones de arquitectura",
+   "en": "Architecture decisions"
+  },
+  "P-032": {
+   "es": "Decisiones por ratificar",
+   "en": "Decisions awaiting ratification"
+  },
+  "P-033": {
+   "es": "Frontera de los servicios",
+   "en": "Boundary of the services"
+  },
+  "P-034": {
+   "es": "Dependencias externas",
+   "en": "External dependencies"
+  },
+  "P-035": {
+   "es": "Ciclo de TDD",
+   "en": "TDD cycle"
+  },
+  "P-036": {
+   "es": "Dobles de prueba",
+   "en": "Test doubles"
+  },
+  "P-037": {
+   "es": "Acciones protegidas",
+   "en": "Protected actions"
+  },
+  "P-038": {
+   "es": "Secretos",
+   "en": "Secrets"
+  },
+  "P-039": {
+   "es": "Comprobación tras editar",
+   "en": "Check after editing"
+  },
+  "P-040": {
+   "es": "Mejoras y críticas",
+   "en": "Improvements and criticisms"
+  },
+  "P-041": {
+   "es": "Tareas pendientes",
+   "en": "Pending tasks"
+  },
+  "P-042": {
+   "es": "Aprendizajes",
+   "en": "Lessons learned"
+  },
+  "P-043": {
+   "es": "Verja de integración",
+   "en": "Integration gate"
+  },
+  "P-044": {
+   "es": "Dependencias e inventario de componentes",
+   "en": "Dependencies and component inventory"
+  },
+  "P-045": {
+   "es": "Integración y entrega en local",
+   "en": "Integration and delivery locally"
+  },
+  "P-046": {
+   "es": "Criterios de versionado",
+   "en": "Versioning criteria"
+  },
+  "P-047": {
+   "es": "Compatibilidad y vuelta atrás",
+   "en": "Compatibility and rollback"
+  },
+  "P-048": {
+   "es": "Tamaño del cambio (Piskala; Farrag)",
+   "en": "Size of the change (Piskala; Farrag)"
+  },
+  "P-049": {
+   "es": "Qué va en la especificación (Agarwal et al.; Alenezi) (amplía P-025 y P-026)",
+   "en": "What goes in the specification (Agarwal et al.; Alenezi) (extends P-025 and P-026)"
+  },
+  "P-050": {
+   "es": "Dónde van las respuestas (Edwards y Schuster; Hassan et al.)",
+   "en": "Where the answers go (Edwards and Schuster; Hassan et al.)"
+  },
+  "P-051": {
+   "es": "Constitución de seguridad (Marri)",
+   "en": "Security constitution (Marri)"
+  },
+  "P-052": {
+   "es": "Seguridad por defecto (Pearce; Wu et al.; Deng, Fan y Meng)",
+   "en": "Secure by default (Pearce; Wu et al.; Deng, Fan and Meng)"
+  },
+  "P-053": {
+   "es": "Arquitectura legible por el modelo (Canedo)",
+   "en": "Architecture the model can read (Canedo)"
+  },
+  "P-054": {
+   "es": "Plan guardado (Abubakar et al.; Abdo y Brom)",
+   "en": "Saved plan (Abubakar et al.; Abdo and Brom)"
+  },
+  "P-055": {
+   "es": "Higiene del fichero de contexto (Tsuchida et al.; Xu y Wu; Chakrabarti) (amplía P-018 y P-020)",
+   "en": "Context file hygiene (Tsuchida et al.; Xu and Wu; Chakrabarti) (extends P-018 and P-020)"
+  },
+  "P-056": {
+   "es": "Reglas tras compactar (Chen) (amplía P-019)",
+   "en": "Rules after compacting (Chen) (extends P-019)"
+  },
+  "P-057": {
+   "es": "Prueba de memoria (Wu et al., LongMemEval)",
+   "en": "Memory test (Wu et al., LongMemEval)"
+  },
+  "P-058": {
+   "es": "Contexto por dominio (Sam-Bodden; Grabowski) (amplía P-018 y P-020)",
+   "en": "Context by domain (Sam-Bodden; Grabowski) (extends P-018 and P-020)"
+  },
+  "P-059": {
+   "es": "Lo que viene de fuera (Wang et al.; Churilov) (amplía P-037 y P-044)",
+   "en": "What comes from outside (Wang et al.; Churilov) (extends P-037 and P-044)"
+  },
+  "P-060": {
+   "es": "Especificación y código en el mismo commit (Gao y Chen) (amplía P-027)",
+   "en": "Specification and code in the same commit (Gao and Chen) (extends P-027)"
+  },
+  "P-061": {
+   "es": "Documentación para personas (Gao y Chen; Balepur et al.)",
+   "en": "Documentation for people (Gao and Chen; Balepur et al.)"
+  },
+  "P-062": {
+   "es": "Informe de cierre (Casserini et al.; Tang et al.) (amplía P-041)",
+   "en": "Closing report (Casserini et al.; Tang et al.) (extends P-041)"
+  },
+  "P-063": {
+   "es": "Nota para quien revisa (Shen y Tamkin; Balepur et al.) (amplía P-041)",
+   "en": "Note for the reviewer (Shen and Tamkin; Balepur et al.) (extends P-041)"
+  },
+  "P-064": {
+   "es": "Revisor con lista (Chowdhury et al.)",
+   "en": "Reviewer with a checklist (Chowdhury et al.)"
+  },
+  "P-065": {
+   "es": "Aserciones obligatorias (Banik et al.)",
+   "en": "Mandatory assertions (Banik et al.)"
+  },
+  "P-066": {
+   "es": "Medidas del repositorio (Agarwal et al.; He et al.; Borg et al.)",
+   "en": "Repository measures (Agarwal et al.; He et al.; Borg et al.)"
+  },
+  "P-067": {
+   "es": "Regeneración de un módulo",
+   "en": "Regenerating a module"
+  },
+  "P-068": {
+   "es": "Política de integración",
+   "en": "Integration policy"
+  },
+  "P-069": {
+   "es": "Inventario de pruebas protegidas",
+   "en": "Protected test inventory"
+  },
+  "P-070": {
+   "es": "Prueba desde la regla",
+   "en": "Test from the rule"
+  },
+  "P-071": {
+   "es": "Prueba que muerde",
+   "en": "Test that bites"
+  },
+  "P-072": {
+   "es": "Fallo corregido",
+   "en": "Fixed failure"
+  },
+  "P-073": {
+   "es": "Cambio de una regla",
+   "en": "Changing a rule"
+  },
+  "P-074": {
+   "es": "Vigilancia del inventario",
+   "en": "Watching the inventory"
+  },
+  "P-075": {
+   "es": "Veredicto repetible",
+   "en": "Repeatable verdict"
+  },
+  "P-076": {
+   "es": "Fronteras entre módulos",
+   "en": "Boundaries between modules"
+  },
+  "P-077": {
+   "es": "Rendimiento",
+   "en": "Performance"
+  },
+  "P-078": {
+   "es": "Código generado",
+   "en": "Generated code"
+  },
+  "P-079": {
+   "es": "Pruebas que no protegen",
+   "en": "Tests that do not protect"
+  },
+  "P-080": {
+   "es": "Seguridad",
+   "en": "Security"
+  },
+  "P-081": {
+   "es": "Lo que la verja no ve",
+   "en": "What the gate does not see"
+  },
+  "P-082": {
+   "es": "Instrucciones heredadas",
+   "en": "Inherited instructions"
+  },
+  "P-083": {
+   "es": "Fuentes desactivadas",
+   "en": "Disabled sources"
+  },
+  "P-084": {
+   "es": "Modelo según la tarea",
+   "en": "Model by task"
+  },
+  "P-085": {
+   "es": "Delegación medida",
+   "en": "Measured delegation"
+  },
+  "P-086": {
+   "es": "Subagente a prueba",
+   "en": "Subagent on trial"
+  },
+  "P-087": {
+   "es": "Secretos fuera de alcance",
+   "en": "Secrets out of reach"
+  },
+  "P-088": {
+   "es": "Estimación del gasto",
+   "en": "Estimating the spend"
+  },
+  "P-089": {
+   "es": "Modo ahorro",
+   "en": "Saving mode"
+  },
+  "P-090": {
+   "es": "Salidas recortadas",
+   "en": "Trimmed outputs"
+  },
+  "P-091": {
+   "es": "Caché intacta",
+   "en": "Cache intact"
+  },
+  "P-092": {
+   "es": "Retro de la tanda",
+   "en": "Batch retrospective"
+  },
+  "P-093": {
+   "es": "Cobertura declarada",
+   "en": "Declared coverage"
+  },
+  "P-094": {
+   "es": "Condición comprobable",
+   "en": "Verifiable condition"
+  },
+  "P-095": {
+   "es": "Registro del entorno",
+   "en": "Environment record"
+  },
+  "P-096": {
+   "es": "Cambio de versión",
+   "en": "Version change"
+  },
+  "P-097": {
+   "es": "Modelos asignados",
+   "en": "Assigned models"
+  },
+  "P-098": {
+   "es": "Instrucciones derivadas del repositorio",
+   "en": "Instructions derived from the repository"
+  },
+  "P-099": {
+   "es": "Prueba de portabilidad",
+   "en": "Portability test"
+  },
+  "P-100": {
+   "es": "Especificar sin decidir la tecnología",
+   "en": "Specifying without deciding the technology"
+  },
+  "P-101": {
+   "es": "Aclarar antes de planificar",
+   "en": "Clarify before planning"
+  },
+  "P-102": {
+   "es": "Contrastar el plan con la constitución",
+   "en": "Checking the plan against the constitution"
+  },
+  "P-103": {
+   "es": "Revisar sin tocar",
+   "en": "Review without making changes"
+  },
+  "P-104": {
+   "es": "Separar lo ratificado de lo propuesto",
+   "en": "Separating the ratified from the proposed"
+  },
+  "P-105": {
+   "es": "Proteger la constitución y las pruebas",
+   "en": "Protecting the constitution and the tests"
+  },
+  "P-106": {
+   "es": "Enlazar la razón",
+   "en": "Linking the reason"
+  },
+  "P-107": {
+   "es": "Requisitos en EARS con aprobación",
+   "en": "Requirements in EARS with approval"
+  },
+  "P-108": {
+   "es": "Diseño que respeta los requisitos",
+   "en": "Design that respects the requirements"
+  },
+  "P-109": {
+   "es": "Tareas trazables",
+   "en": "Traceable tasks"
+  },
+  "P-110": {
+   "es": "Corregir un fallo sin romper lo demás",
+   "en": "Fixing a failure without breaking the rest"
+  },
+  "P-111": {
+   "es": "Contexto con alcance",
+   "en": "Context with a scope"
+  },
+  "P-112": {
+   "es": "Propiedades a partir de los requisitos",
+   "en": "Properties from the requirements"
+  },
+  "P-113": {
+   "es": "Autonomía según el riesgo",
+   "en": "Autonomy according to risk"
+  },
+  "P-114": {
+   "es": "Aprobación ligada a una versión",
+   "en": "Approval tied to a version"
+  },
+  "P-115": {
+   "es": "Explorar antes de proponer",
+   "en": "Explore before proposing"
+  },
+  "P-116": {
+   "es": "Proponer un cambio aislado",
+   "en": "Propose an isolated change"
+  },
+  "P-117": {
+   "es": "Escribir deltas",
+   "en": "Writing deltas"
+  },
+  "P-118": {
+   "es": "Validar la forma antes de revisar el fondo",
+   "en": "Validate the form before reviewing the substance"
+  },
+  "P-119": {
+   "es": "Aplicar marcando tareas",
+   "en": "Apply while ticking off tasks"
+  },
+  "P-120": {
+   "es": "Contrastar implementación y artefactos",
+   "en": "Checking implementation against artefacts"
+  },
+  "P-121": {
+   "es": "Cruzar la frontera con autoridad",
+   "en": "Crossing the boundary with authority"
+  },
+  "P-122": {
+   "es": "Enlazar decisiones y dependencias",
+   "en": "Linking decisions and dependencies"
+  },
+  "P-123": {
+   "es": "Documentación de la versión instalada",
+   "en": "Documentation for the installed version"
+  },
+  "P-124": {
+   "es": "Procedimiento como skill versionada",
+   "en": "Procedure as a versioned skill"
+  },
+  "P-125": {
+   "es": "Especificación enlazada al código",
+   "en": "Specification linked to the code"
+  },
+  "P-126": {
+   "es": "Revisar un paquete antes de instalarlo",
+   "en": "Reviewing a package before installing it"
+  },
+  "P-127": {
+   "es": "Probar que el contexto ayuda",
+   "en": "Proving that the context helps"
+  },
+  "P-128": {
+   "es": "Decidir si hace falta revisión humana",
+   "en": "Deciding whether human review is needed"
+  },
+  "P-129": {
+   "es": "Aprobar cada versión de la skill",
+   "en": "Approving each version of the skill"
+  },
+  "P-130": {
+   "es": "Modelo antes que código",
+   "en": "Model before code"
+  },
+  "P-131": {
+   "es": "Separar estructura y comportamiento",
+   "en": "Separating structure and behaviour"
+  },
+  "P-132": {
+   "es": "Validar el modelo antes de generar",
+   "en": "Validating the model before generating"
+  },
+  "P-133": {
+   "es": "No tocar lo generado",
+   "en": "Do not touch what is generated"
+  },
+  "P-134": {
+   "es": "Comprobar que lo generado coincide",
+   "en": "Checking that what is generated matches"
+  },
+  "P-135": {
+   "es": "Convenciones dentro del generador",
+   "en": "Conventions inside the generator"
+  },
+  "P-136": {
+   "es": "Permisos del agente sobre el modelo",
+   "en": "Agent permissions over the model"
+  },
+  "P-137": {
+   "es": "La comparación como verja",
+   "en": "Comparison as a gate"
+  },
+  "P-138": {
+   "es": "Colocar los hooks en el proyecto",
+   "en": "Set up the hooks in the project"
+  },
+  "P-139": {
+   "es": "Responsables de lo aprobado",
+   "en": "Owners of what is approved"
+  },
+  "P-140": {
+   "es": "Que no se aflojen las pruebas",
+   "en": "Keep the tests from being loosened"
+  },
+  "P-141": {
+   "es": "Que ningún fichero quede fuera del plano",
+   "en": "No file outside the plan"
+  },
+  "P-142": {
+   "es": "El método para una aplicación nueva",
+   "en": "The method for a new application"
+  },
+  "P-143": {
+   "es": "El método para una aplicación existente",
+   "en": "The method for an existing application"
+  },
+  "P-144": {
+   "es": "Cinco situaciones antes de dar un cambio por terminado",
+   "en": "Five situations to check before a change is done"
+  },
+  "P-145": {
+   "es": "Lo que sale de tu copia, por escrito",
+   "en": "Anything outside your copy, as a written request"
+  },
+  "P-146": {
+   "es": "Las costumbres que el proyecto ya sigue",
+   "en": "Existing conventions in the project"
+  },
+  "P-147": {
+   "es": "Instalar dependencias y proteger la integración continua",
+   "en": "Installing dependencies and protecting continuous integration"
+  },
+  "P-148": {
+   "es": "Ensayar la recuperación del servicio y sus datos",
+   "en": "Rehearsing the recovery of the service and its data"
+  },
+  "P-149": {
+   "es": "Varios diseños medidos con la misma orden",
+   "en": "Several designs measured with the same command"
+  },
+  "P-150": {
+   "es": "Empezar o mejorar una aplicación",
+   "en": "Start or improve an application"
+  },
+  "S-aclarar": {
+   "es": "Aclarar la petición",
+   "en": "Clarify the request"
+  },
+  "S-aplicar-aprendizaje": {
+   "es": "Aplicar lo aprendido",
+   "en": "Apply lessons learnt"
+  },
+  "S-auditar-agente": {
+   "es": "Auditar al agente",
+   "en": "Audit the agent"
+  },
+  "S-calidad": {
+   "es": "Revisar la calidad",
+   "en": "Review quality"
+  },
+  "S-cambiar-regla": {
+   "es": "Cambiar una regla",
+   "en": "Change a rule"
+  },
+  "S-caracterizar": {
+   "es": "Caracterizar el comportamiento actual",
+   "en": "Characterise current behaviour"
+  },
+  "S-casos-limite": {
+   "es": "Explorar los casos límite",
+   "en": "Explore edge cases"
+  },
+  "S-cierre": {
+   "es": "Cerrar el trabajo",
+   "en": "Wrap up the work"
+  },
+  "S-comprobar-dependencias": {
+   "es": "Comprobar dependencias",
+   "en": "Check dependencies"
+  },
+  "S-consultar-antecedentes": {
+   "es": "Consultar antecedentes",
+   "en": "Review precedents"
+  },
+  "S-contrastar": {
+   "es": "Contrastar la petición con la entrega",
+   "en": "Compare the request with the delivery"
+  },
+  "S-contratos-verificables": {
+   "es": "Definir contratos verificables",
+   "en": "Define verifiable contracts"
+  },
+  "S-corregir-fallo": {
+   "es": "Corregir un fallo",
+   "en": "Fix a defect"
+  },
+  "S-datos-sensibles": {
+   "es": "Identificar datos sensibles",
+   "en": "Identify sensitive data"
+  },
+  "S-decisiones": {
+   "es": "Revisar decisiones de arquitectura",
+   "en": "Review architecture decisions"
+  },
+  "S-detectar-vulnerabilidades": {
+   "es": "Detectar vulnerabilidades",
+   "en": "Identify vulnerabilities"
+  },
+  "S-diente": {
+   "es": "Comprobar que la prueba detecta el incumplimiento",
+   "en": "Make sure the test detects a broken rule"
+  },
+  "S-documentar": {
+   "es": "Documentar el cambio",
+   "en": "Document the change"
+  },
+  "S-entregar": {
+   "es": "Preparar la entrega",
+   "en": "Prepare a release"
+  },
+  "S-escenarios": {
+   "es": "Describir escenarios",
+   "en": "Describe scenarios"
+  },
+  "S-escribir-pruebas": {
+   "es": "Escribir pruebas",
+   "en": "Write tests"
+  },
+  "S-extraer-especificacion": {
+   "es": "Extraer la especificación",
+   "en": "Extract the specification"
+  },
+  "S-incorporar-cambio": {
+   "es": "Incorporar el cambio aprobado",
+   "en": "Integrate an approved change"
+  },
+  "S-mantener-skills": {
+   "es": "Mantener las skills",
+   "en": "Maintain skills"
+  },
+  "S-mapa-valor": {
+   "es": "Completar el mapa de valor",
+   "en": "Complete the value map"
+  },
+  "S-modelo-dominio": {
+   "es": "Modelar el dominio",
+   "en": "Model the domain"
+  },
+  "S-planificar": {
+   "es": "Planificar el trabajo",
+   "en": "Plan the work"
+  },
+  "S-portabilidad": {
+   "es": "Revisar la portabilidad",
+   "en": "Check portability"
+  },
+  "S-proponer-cambio": {
+   "es": "Proponer un cambio",
+   "en": "Propose a change"
+  },
+  "S-recoger-correcciones": {
+   "es": "Recoger lo que has corregido",
+   "en": "Gather what you corrected"
+  },
+  "S-regenerar": {
+   "es": "Regenerar la aplicación",
+   "en": "Regenerate the application"
+  },
+  "S-registrar-intencion": {
+   "es": "Registrar la intención",
+   "en": "Record the intent"
+  },
+  "S-requisitos": {
+   "es": "Definir requisitos",
+   "en": "Define requirements"
+  },
+  "S-resumen-cambios": {
+   "es": "Resumir los cambios",
+   "en": "Summarise the changes"
+  },
+  "S-seguridad": {
+   "es": "Revisar la seguridad",
+   "en": "Review security"
+  },
+  "S-versiones-coordinadas": {
+   "es": "Coordinar versiones",
+   "en": "Coordinate versions"
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "id": "P-138",
+ "version": "1.6",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Quedan colocados en tu proyecto los hooks (programas que la herramienta lanza sola al editar o actuar), cada uno demostrado con un ejemplo, y sabes qué no vigila ninguno.",
+  "antes": "Marta cree que las pruebas del reparto están protegidas, pero solo se lo ha pedido al agente con palabras. Un día él edita el resultado esperado de 3,34 € y nada lo detiene.",
+  "despues": "El agente prepara los hooks y demuestra con un fichero de ejemplo que editar lo ratificado se frena y que las pruebas se pasan tras cambiar código. Explica qué queda sin vigilar.",
+  "queda": "Programas en .claude/hooks/ o .codex/hooks/, su declaración en .claude/settings.json o .codex/hooks.json y los ajustes propios en project.json. Si el agente no puede escribir, una orden para lanzarla tú.",
+  "comprobar": "Abre una sesión nueva e intenta editar un valor ratificado: tiene que preguntarte o bloquearlo. Edita código y comprueba que las pruebas se ejecutan solas.",
+  "noUsar": "En una prueba de usar y tirar sin nada ratificado ni pruebas. Tampoco sustituye a las protecciones del repositorio: los hooks avisan pronto, pero no impiden integrar un cambio.",
+  "modelo": "No crea ni cambia documentos de la lista. Instala programas y configuración que vigilan lo ya ratificado y ejecutan las pruebas.",
+  "negocio": "Protege los resultados acordados del reparto y del importe, y avisa o bloquea cuando alguien intenta editarlos desde la herramienta."
+ },
+ "en": {
+  "valor": "The hooks (programs the tool runs by itself when it edits or acts) end up in your project, each demonstrated with an example, and you learn what none of them watches.",
+  "antes": "Marta believes the split tests are protected, but she has only asked the agent in words. One day it edits the expected €3.34 result and nothing stops it.",
+  "despues": "The agent sets up the hooks and uses an example file to show that editing ratified material is held back and tests run after code changes. It explains what stays unwatched.",
+  "queda": "Programs in .claude/hooks/ or .codex/hooks/, their declaration in .claude/settings.json or .codex/hooks.json and local adjustments in project.json. If the agent cannot write there, a command for you to run.",
+  "comprobar": "Open a new session and try to edit a ratified value: it has to ask you or block it. Edit code and check that the tests run on their own.",
+  "noUsar": "In a throwaway trial with nothing ratified and no tests. Nor does it replace repository protections: hooks warn early but do not stop a change being merged.",
+  "modelo": "It neither creates nor changes listed documents. It installs programs and configuration that watch ratified material and run the tests.",
+  "negocio": "It protects the agreed results for splits and amounts, and warns or blocks when someone tries to edit them from the tool."
+ }
+}

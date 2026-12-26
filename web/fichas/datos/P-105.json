@@ -1,0 +1,42 @@
+{
+ "id": "P-105",
+ "version": "2.2",
+ "modelo": {
+  "crea": [
+   "test"
+  ],
+  "cambia": [],
+  "lee": [
+   "constitution",
+   "case-set",
+   "protected-test-entry"
+  ]
+ },
+ "relaciones": [
+  "cites-case"
+ ],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "El agente tiene que parar y enseñarte el cambio antes de tocar las reglas, los casos o las pruebas que aprobaste, así que no puede acomodar el resultado esperado a lo que hace el código.",
+  "antes": "La prueba aprobada espera 3,34 €, 3,33 € y 3,33 €. Tras un cambio, el código da tres veces 3,33 €. El agente modifica el valor esperado, todo sale en verde y falta un céntimo.",
+  "despues": "El agente ve que la prueba protegida falla, se detiene y enseña a Marta qué querría cambiar. Ella responde que el reparto sigue igual, y lo que se corrige es el código.",
+  "queda": "Las pruebas y reglas aprobadas, sin cambios salvo permiso tuyo. Si añade pruebas de un caso ratificado, su nombre empieza por el identificador completo, por ejemplo `FR-001-C01`. Es una petición: nada lo bloquea por sí solo.",
+  "comprobar": "Pide un cambio que obligue a modificar un resultado aprobado. Antes de editar `cases/`, `tests/protected/`, `tests/protected-tests.yaml` o `docs/constitution.md`, el agente tiene que enseñarte la diferencia y esperar.",
+  "noUsar": "Mientras exploras una idea y todavía no has aprobado ningún caso ni prueba, porque no hay referencia que proteger y las paradas solo estorban.",
+  "modelo": "Lee la constitución, los casos ratificados y el inventario de pruebas protegidas, y puede añadir pruebas nuevas que citen esos casos.",
+  "negocio": "Protege que las partes de un gasto sumen exactamente el importe, según el ejemplo que se aprobó."
+ },
+ "en": {
+  "valor": "The agent has to stop and show you the change before touching the rules, cases or tests you approved, so it cannot bend the expected result to fit what the code does.",
+  "antes": "The approved test expects €3.34, €3.33 and €3.33. After a change, the code returns €3.33 three times. The agent edits the expected value, everything turns green and a cent is missing.",
+  "despues": "The agent sees the protected test fail, stops and shows Marta what it would change. She answers that the split stays as it is, so it is the code that gets fixed.",
+  "queda": "The approved tests and rules, unchanged unless you allow it. New tests for a ratified case start their name with the full identifier, such as `FR-001-C01`. It is a request: nothing blocks edits by itself.",
+  "comprobar": "Ask for a change that forces an approved result to move. Before editing `cases/`, `tests/protected/`, `tests/protected-tests.yaml` or `docs/constitution.md`, the agent has to show you the difference and wait.",
+  "noUsar": "While you are exploring an idea and have not yet approved any case or test, because there is nothing to protect and the stops only get in the way.",
+  "modelo": "It reads the constitution, the ratified cases and the protected test inventory, and may add new tests that cite those cases.",
+  "negocio": "It protects the rule that the shares of an expense add up to exactly the amount, as in the approved example."
+ }
+}

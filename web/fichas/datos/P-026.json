@@ -1,0 +1,36 @@
+{
+ "id": "P-026",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "requirement"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "household-member"
+ ],
+ "es": {
+  "valor": "Cada funcionalidad se repasa también por rendimiento, seguridad, accesibilidad y facilidad de mantenimiento, y lo que no toca queda marcado en vez de olvidado.",
+  "antes": "Se especifica la importación del extracto pensando solo en que lea los gastos. Nadie se pregunta quién puede ver esos movimientos ni cuánto tarda con un fichero grande.",
+  "despues": "Al repasar las categorías, aparecen quién de la casa puede ver el extracto y cuánto puede tardar la importación. Lo que no aplica queda marcado y Marta lo ve.",
+  "queda": "La marca de lo que no aplica junto al repaso de la funcionalidad. La petición no dice en qué fichero escribirlo, así que indícalo si quieres encontrarlo luego.",
+  "comprobar": "Pide revisar la foto del justificante. Tienes que ver las cuatro categorías, cada una con un requisito o marcada expresamente como que no aplica.",
+  "noUsar": "En un ajuste menor de texto o aspecto dentro de algo ya revisado. Volver a recorrer todas las categorías produciría una lista casi vacía.",
+  "modelo": "Lee los requisitos de cada funcionalidad y los contrasta con las categorías de calidad de la norma ISO/IEC 25010, una clasificación internacional.",
+  "negocio": "Protege el extracto del banco y lo que cada persona de la casa puede ver, aspectos que se escapan al pensar solo en apuntar gastos."
+ },
+ "en": {
+  "valor": "Each feature is also checked for performance, security, accessibility and ease of maintenance, and whatever does not apply is marked instead of forgotten.",
+  "antes": "The bank statement import is specified with only reading expenses in mind. Nobody asks who can see those transactions or how long a large file takes.",
+  "despues": "Going through the categories raises who in the home can see the statement and how long importing may take. What does not apply is marked and Marta sees it.",
+  "queda": "A mark on what does not apply, alongside the review of the feature. The prompt does not say which file to write it in, so say so if you want it later.",
+  "comprobar": "Ask for a review of the receipt photo feature. You should see all four categories, each with a requirement or expressly marked as not applying.",
+  "noUsar": "For a minor change of wording or appearance in something already reviewed. Going through every category again would give an almost empty list.",
+  "modelo": "It reads each feature's requirements and sets them against the quality categories of ISO/IEC 25010, an international classification.",
+  "negocio": "It protects the bank statement and what each household member can see, matters that slip away when you only think about noting expenses."
+ }
+}

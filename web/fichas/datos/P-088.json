@@ -1,0 +1,34 @@
+{
+ "id": "P-088",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "refund",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Antes de un trabajo grande recibes una previsión de cuántas llamadas y ayudantes hará falta, y eres tú quien decide si empieza.",
+  "antes": "Marta pide rehacer el total del mes para que reste las devoluciones en todas las pantallas. El agente empieza sin decir nada y la cuota se acaba con la mitad cambiada.",
+  "despues": "El agente calcula las llamadas y ayudantes, Marta le dice qué marca /usage (la orden que muestra el consumo) y él avisa de que es orientativo. Marta recorta el alcance y da permiso.",
+  "queda": "No deja ningún fichero. La estimación y la comparación con lo que marca /usage quedan en la conversación, junto a la pregunta de si puede empezar.",
+  "comprobar": "Pide un cambio grande. Antes de editar nada tienes que ver un número estimado de llamadas y ayudantes, el aviso de que no conoce tu cuota exacta y la espera.",
+  "noUsar": "En tareas cortas, como añadir una categoría. Estimar y esperar tu permiso tarda casi lo mismo que hacerlo.",
+  "modelo": "No toca documentos ni tipos del proyecto: actúa sobre el momento anterior a empezar una tarea grande.",
+  "negocio": "Evita que el total del mes quede restando las devoluciones en unas pantallas y en otras no, por haberse cortado el trabajo a medias."
+ },
+ "en": {
+  "valor": "Before a large job you get a forecast of how many calls and helpers it will need, and you decide whether it starts.",
+  "antes": "Marta asks for the monthly total to be reworked so that every screen subtracts refunds. The agent starts without a word and the quota runs out with half of it changed.",
+  "despues": "The agent estimates calls and helpers, Marta tells it what /usage (the command that shows consumption) says, and it warns this is only a guide. Marta then narrows the scope and approves.",
+  "queda": "It leaves no file. The estimate and the comparison with what /usage shows stay in the conversation, together with the question of whether it may start.",
+  "comprobar": "Ask for a large change. Before anything is edited you should see an estimated number of calls and helpers, a note that it does not know your exact quota, and a pause.",
+  "noUsar": "For short tasks, such as adding a category. Estimating and waiting for your approval takes nearly as long as doing it.",
+  "modelo": "It touches no project documents or types: it acts on the moment before a large task begins.",
+  "negocio": "It avoids the monthly total subtracting refunds on some screens and not others because the work was cut off halfway."
+ }
+}

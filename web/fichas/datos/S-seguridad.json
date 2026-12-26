@@ -1,0 +1,43 @@
+{
+ "id": "S-seguridad",
+ "version": "1.2",
+ "modelo": {
+  "crea": [
+   "case-set"
+  ],
+  "cambia": [
+   "deltas"
+  ],
+  "lee": [
+   "constitution"
+  ]
+ },
+ "relaciones": [
+  "is-case-of"
+ ],
+ "negocio": [
+  "receipt",
+  "household-member",
+  "expense"
+ ],
+ "es": {
+  "valor": "Los riesgos de seguridad de la lista que sigue tu proyecto (OWASP, un catálogo público de fallos habituales) se repasan uno a uno sobre el cambio y los que aplican acaban como requisitos con su prueba.",
+  "antes": "El agente añade la subida del justificante. Funciona con las fotos de Luis, pero admite cualquier fichero y cualquiera que adivine la dirección puede ver la foto. Nadie lo había pensado.",
+  "despues": "El agente recorre el catálogo, describe qué intentaría un atacante y añade dos requisitos: rechazar lo que no sea una imagen y enseñar el justificante solo a las personas de la casa. Cada uno lleva su caso.",
+  "queda": "Los requisitos de seguridad en deltas.md, sus ejemplos con el resultado esperado en cases/ y una fila del cambio en docs/security.md, con lo descartado y por qué.",
+  "comprobar": "Abre docs/security.md después del repaso. Cada categoría descartada tiene que tener un motivo concreto, cada una que aplica un requisito y un caso, y ninguna excepción puede estar aceptada sin tu nombre.",
+  "noUsar": "Antes de haber elegido catálogo, que se anota en docs/security.md, o en un cambio que no toca comportamiento ni dependencias. Tampoco sustituye a una auditoría ni a una prueba de intrusión.",
+  "modelo": "Lee la constitución, que son las reglas del proyecto, añade requisitos de seguridad a los deltas del cambio y crea sus casos de ejemplo.",
+  "negocio": "Protege que el justificante de un gasto solo lo vea una persona de la casa y que no entre nada distinto de una foto."
+ },
+ "en": {
+  "valor": "The security risks on the list your project follows (OWASP, a public catalogue of common flaws) are checked one by one against the change, and those that apply end up as requirements with tests.",
+  "antes": "The agent adds receipt uploads. It works with Luis’s photos, but it accepts any file and anyone who guesses the address can see the picture. Nobody had thought about it.",
+  "despues": "The agent goes through the catalogue, describes what an attacker would try and adds two requirements: reject anything that is not an image, and show receipts only to household members. Each has its case.",
+  "queda": "The security requirements in deltas.md, their examples with expected results in cases/ and a row for the change in docs/security.md, listing what was ruled out and why.",
+  "comprobar": "Open docs/security.md after the pass. Every dismissed category needs a specific reason, every one that applies needs a requirement and a case, and no exception may be accepted without your name.",
+  "noUsar": "Before a catalogue has been chosen, which is noted in docs/security.md, or for a change that affects neither behaviour nor dependencies. It does not replace an audit or a penetration test.",
+  "modelo": "It reads the constitution, meaning the project’s rules, adds security requirements to the change’s deltas and creates their example cases.",
+  "negocio": "It protects that an expense’s receipt is seen only by a household member and that nothing other than a photo gets in."
+ }
+}

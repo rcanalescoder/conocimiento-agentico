@@ -1,0 +1,39 @@
+{
+ "id": "P-079",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "test",
+   "protected-test-entry",
+   "deliberate-failure"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "refund",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Descubres pruebas que están en verde pero no vigilan nada: copian lo que devuelve el código, miran el dato equivocado o no llegan a los límites.",
+  "antes": "La prueba del reparto solo cuenta que salgan tres partes. Pasa con 3,33 € tres veces, y Marta cree que el céntimo está vigilado porque todo sale en verde.",
+  "despues": "El agente revisa las pruebas y dice qué error dejaría pasar cada una: en el reparto, perder un céntimo, porque no comprueba que las partes sumen 10,00 €.",
+  "queda": "Los hallazgos en la respuesta del agente, con el error que cada prueba protegida dejaría pasar. La petición no le pide cambiar pruebas ni guardar un informe.",
+  "comprobar": "Elige un hallazgo, introduce en el código el error que describe y ejecuta las pruebas. Si siguen en verde, el hallazgo era cierto.",
+  "noUsar": "Si aún no hay pruebas nuevas que revisar. Tampoco sustituye al ensayo de romper el código: esto es una lectura crítica y lo dudoso conviene confirmarlo ejecutándolo.",
+  "modelo": "Lee las pruebas, el inventario de pruebas protegidas y los incumplimientos provocados que haya anotados, sin cambiarlos.",
+  "negocio": "Señala si la parte de cada persona, la devolución o el total del mes podrían calcularse mal sin que ninguna prueba lo notara."
+ },
+ "en": {
+  "valor": "You uncover tests that are green but watch nothing: they copy what the code returns, look at the wrong value or never reach the limits.",
+  "antes": "The splitting test only counts that there are three shares. It passes with €3.33 three times, and Marta thinks the cent is watched because everything is green.",
+  "despues": "The agent reviews the tests and says which error each would let through: in the split, losing a cent, because it never checks that the shares add up to €10.00.",
+  "queda": "The findings in the agent's reply, with the error each protected test would let through. The prompt does not ask it to change tests or save a report.",
+  "comprobar": "Pick a finding, put the error it describes into the code and run the tests. If they stay green, the finding was right.",
+  "noUsar": "If there are no new tests to review yet. Nor does it replace breaking the code to try them: this is a critical reading, and doubtful points are worth confirming by running them.",
+  "modelo": "It reads the tests, the protected test inventory and any deliberate failures recorded, without changing them.",
+  "negocio": "It points out whether each person's share, the refund or the monthly total could be worked out wrongly without any test noticing."
+ }
+}

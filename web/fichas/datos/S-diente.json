@@ -1,0 +1,46 @@
+{
+ "id": "S-diente",
+ "version": "1.4",
+ "modelo": {
+  "crea": [
+   "test",
+   "protected-test-entry"
+  ],
+  "cambia": [],
+  "lee": [
+   "requirement",
+   "case-set",
+   "deltas",
+   "proposal"
+  ]
+ },
+ "relaciones": [
+  "protects-requirement",
+  "protects-case",
+  "uses-test"
+ ],
+ "negocio": [
+  "budget",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Sabes que cada regla aprobada tiene una prueba que de verdad falla cuando se incumple, porque se ha roto la regla a propósito en una copia del proyecto para verlo.",
+  "antes": "La regla dice que la aplicación avisa al llegar al 80 % del presupuesto. Su prueba solo mira que exista el aviso. Alguien cambia el límite al 90 %, la prueba pasa y Luis se entera tarde.",
+  "despues": "El agente copia el proyecto a una carpeta temporal, cambia allí el 80 % por 81 % y ejecuta la prueba. Si no falla por ese cambio, se detiene y lo dice antes de dar la regla por vigilada.",
+  "queda": "En tests/protected-tests.yaml, una entrada por cada caso aprobado con su regla, versión, prueba, valor esperado y responsable. Las pruebas que faltaban quedan en tests/, y la copia temporal se borra.",
+  "comprobar": "Pide que te enseñe la prueba fallando en la copia con el valor cambiado. Después mira la aplicación: el aviso tiene que seguir saltando al 80 %, porque el original no se toca.",
+  "noUsar": "Si la regla aún no está aprobada, todavía no toca vigilarla. Si lo que quieres es cambiar el porcentaje de una regla ya vigilada, eso es otro procedimiento.",
+  "modelo": "Lee la regla aprobada, sus casos y, si hace falta, el cambio propuesto y su aprobación. Crea las pruebas que falten y las apunta como protegidas.",
+  "negocio": "Protege el presupuesto y el total del mes: el aviso tiene que saltar en el porcentaje acordado y una prueba debe delatar a quien lo mueva."
+ },
+ "en": {
+  "valor": "You know that every approved rule has a test that really fails when the rule is broken, because the rule has been broken on purpose in a copy of the project to see.",
+  "antes": "The rule says the app warns you on reaching 80% of the budget. Its test only checks that a warning exists. Someone moves the limit to 90%, the test passes and Luis finds out late.",
+  "despues": "The agent copies the project to a temporary folder, changes 80% to 81% there and runs the test. If it does not fail because of that change, it stops and says so before treating the rule as watched.",
+  "queda": "In tests/protected-tests.yaml, one entry for each approved case with its rule, version, test, expected value and owner. Any missing tests are now in tests/, and the temporary copy is deleted.",
+  "comprobar": "Ask to be shown the test failing in the copy with the altered value. Then look at the app: the warning still has to appear at 80%, because the original is left alone.",
+  "noUsar": "If the rule has not been approved yet, it is too early to watch it. If you want to change the percentage in a rule that is already watched, that is a different procedure.",
+  "modelo": "It reads the approved rule, its cases and, where needed, the proposed change and its approval. It creates any missing tests and records them as protected.",
+  "negocio": "It protects the budget and the monthly total: the warning has to appear at the agreed percentage, and a test must give away anyone who moves it."
+ }
+}

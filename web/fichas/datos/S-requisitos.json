@@ -1,0 +1,44 @@
+{
+ "id": "S-requisitos",
+ "version": "1.2",
+ "modelo": {
+  "crea": [
+   "deltas"
+  ],
+  "cambia": [
+   "glossary"
+  ],
+  "lee": [
+   "intention",
+   "requirement"
+  ]
+ },
+ "relaciones": [
+  "uses-terms"
+ ],
+ "negocio": [
+  "refund",
+  "monthly-total",
+  "spending-date"
+ ],
+ "es": {
+  "valor": "Cada comportamiento que quieres queda en una frase comprobable de la forma «cuando pase esto, el sistema deberá hacer aquello», con su identificador, las palabras del negocio y ninguna decisión técnica.",
+  "antes": "Marta pide «que las devoluciones se descuenten bien». El agente supone que restan el mes en que llegan. Para Marta debían restar el mes del gasto, y se entera al ver los totales.",
+  "despues": "El agente redacta la frase, ve que falta saber de qué mes se restan los 12,50 € y lo marca como pendiente de aclarar. Marta contesta y confirma la redacción antes de que se diseñe nada.",
+  "queda": "El fichero deltas.md, en la carpeta del cambio, con los requisitos nuevos pendientes de aprobar, y los términos que faltaban añadidos a docs/glossary.md.",
+  "comprobar": "Pide el requisito de algo que hayas dicho sin medida, como «que el total cargue rápido». Tiene que proponerte una cifra o marcar que necesita aclaración, y esperar tu confirmación.",
+  "noUsar": "Si quedan dudas que cambiarían el diseño, primero hay que aclararlas. Si la regla ya está aprobada y quieres otra, eso es cambiar la regla, que sigue otro camino.",
+  "modelo": "Lee las intenciones y los requisitos que ya existen sobre el tema, crea los deltas, que son los requisitos que el cambio añade, y completa el glosario.",
+  "negocio": "Fija qué significa devolución respecto al total del mes y a la fecha del gasto, y evita que se llame de dos maneras distintas."
+ },
+ "en": {
+  "valor": "Each behaviour you want becomes a testable sentence of the form “when this happens, the system shall do that”, with an identifier, the business words and no technical decisions.",
+  "antes": "Marta asks for “refunds to be taken off properly”. The agent assumes they reduce the month they arrive. Marta meant the month of the expense, and finds out when she sees the totals.",
+  "despues": "The agent writes the sentence, sees that nobody has said which month the €12.50 comes off and marks it as needing an answer. Marta replies and confirms the wording before anything is designed.",
+  "queda": "The deltas.md file in the change folder, with the new requirements awaiting approval, and any missing terms added to docs/glossary.md.",
+  "comprobar": "Ask for the requirement behind something you said without a measure, such as “the total should load quickly”. It has to propose a figure or mark it for clarification, and wait for your confirmation.",
+  "noUsar": "If open questions would change the design, settle them first. If the rule is already approved and you want another, that is changing the rule, which follows a different route.",
+  "modelo": "It reads the intentions and existing requirements on the subject, creates the deltas, meaning the requirements the change adds, and fills gaps in the glossary.",
+  "negocio": "It settles what a refund means for the monthly total and the spending date, and stops the same thing being called by two names."
+ }
+}

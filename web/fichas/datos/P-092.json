@@ -1,0 +1,34 @@
+{
+ "id": "P-092",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "expense"
+ ],
+ "es": {
+  "valor": "Al acabar un trabajo largo sabes qué se leyó o se mostró de más y con qué filtro, rango o resumen guardado se evita la próxima vez.",
+  "antes": "Tras toda una tarde con la importación del extracto, Marta ve que la cuota ha bajado mucho. El agente abrió entero el CSV varias veces y nadie lo ha comentado.",
+  "despues": "Al cerrar, el agente señala que el extracto entero sobraba y propone leer solo las primeras filas y las que dan error, o guardar un resumen de sus columnas.",
+  "queda": "Las propuestas se quedan en la conversación; la petición no pide guardarlas. Si quieres aplicarlas otro día, pídele que las apunte donde las vuelva a leer.",
+  "comprobar": "Al final de una tarea larga, pide el repaso. Tiene que nombrar lecturas u órdenes concretas que viste en la sesión y decir cómo recortar cada una.",
+  "noUsar": "Después de una tarea corta, o si no vas a repetir un trabajo parecido. El repaso consume más de lo que podrás aprovechar.",
+  "modelo": "No toca documentos ni tipos del proyecto: repasa lo que ocurrió en la sesión.",
+  "negocio": "Hace que la próxima importación encuentre cada gasto en el extracto del banco leyendo menos, sin volver a cargar el fichero completo cada vez."
+ },
+ "en": {
+  "valor": "When a long job ends you know what was read or shown beyond need, and which filter, range or saved summary would avoid it next time.",
+  "antes": "After a whole afternoon on the statement import, Marta sees the quota has dropped a lot. The agent opened the full CSV file several times and nobody mentioned it.",
+  "despues": "On closing, the agent points out that the full statement was unnecessary and suggests reading only the first rows and those with errors, or saving a summary of its columns.",
+  "queda": "The proposals stay in the conversation; the prompt does not ask for them to be saved. To apply them another day, ask it to note them where it will read them again.",
+  "comprobar": "At the end of a long task, ask for the review. It should name actual reads or commands you saw in the session and say how to trim each one.",
+  "noUsar": "After a short task, or if you will not repeat similar work. The review uses up more than you will get back.",
+  "modelo": "It touches no project documents or types: it looks back over what happened in the session.",
+  "negocio": "It lets the next import find each expense in the bank statement with less reading, without loading the whole file again every time."
+ }
+}

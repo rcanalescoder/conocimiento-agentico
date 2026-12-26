@@ -1,0 +1,34 @@
+{
+ "id": "P-083",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "expense",
+  "category"
+ ],
+ "es": {
+  "valor": "Compruebas con una prueba inofensiva si una fuente de instrucciones que creías excluida se sigue cargando, sin tocar tu proyecto de trabajo.",
+  "antes": "Marta excluye el fichero de instrucciones de una carpeta superior, que manda apuntar cada gasto en la categoría «otros», y da por hecho que ya no llega. Nadie lo ha mirado.",
+  "despues": "En una copia aislada, el agente crea arriba un fichero de prueba que pide acabar con CANARIO. Marta abre una sesión nueva y juntos miran qué instrucciones se cargaron y qué contestó.",
+  "queda": "Al terminar no queda nada: el agente borra solo el fichero de prueba. Te llevas la respuesta sobre qué fuentes se cargaron en la copia.",
+  "comprobar": "Abre una sesión nueva en la copia y revisa la lista de instrucciones cargadas. El fichero excluido no debe figurar. Que la respuesta no diga CANARIO, por sí solo, no lo demuestra.",
+  "noUsar": "Si no vas a excluir ninguna fuente, o si solo quieres saber qué instrucciones hay: para eso basta con pedir la lista, sin montar una copia de prueba.",
+  "modelo": "No toca documentos ni tipos del proyecto: trabaja en una copia aislada con un fichero de instrucciones de prueba que después elimina.",
+  "negocio": "Protege que cada gasto se apunte en la categoría que le corresponde, sin que una orden que creías apagada los mande todos a «otros»."
+ },
+ "en": {
+  "valor": "With a harmless trial you find out whether a source of instructions you believed excluded is still being loaded, without touching your working project.",
+  "antes": "Marta excludes the instruction file in a higher folder, which says to note every expense under the category “other”, and assumes it no longer gets through. Nobody has checked.",
+  "despues": "In an isolated copy, the agent creates a test file higher up asking for replies to end with CANARY. Marta opens a new session and they check what was loaded and what it answered.",
+  "queda": "Nothing is left at the end: the agent deletes only the test file. What you take away is the answer about which sources were loaded in the copy.",
+  "comprobar": "Open a new session in the copy and check the list of loaded instructions. The excluded file should not appear. A reply without CANARY does not prove it on its own.",
+  "noUsar": "If you are not going to exclude any source, or you only want to know which instructions exist: asking for the list is enough, with no test copy.",
+  "modelo": "It touches no project documents or types: it works in an isolated copy with a trial instruction file that it removes afterwards.",
+  "negocio": "It protects the rule that each expense goes in its proper category, so that an order you believed switched off does not send them all to “other”."
+ }
+}

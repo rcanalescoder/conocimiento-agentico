@@ -1,0 +1,37 @@
+{
+ "id": "P-015",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "requirement"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "refund",
+  "monthly-total",
+  "category"
+ ],
+ "es": {
+  "valor": "Recibes errores inventados a partir de tus reglas aprobadas, parecidos a los que alguien cometería de verdad, listos para que un programa compruebe si tus pruebas los cazan.",
+  "antes": "Las pruebas de las devoluciones solo usan la categoría comida. Si el programa dejara de restarlas en las demás, todo seguiría en verde y nadie lo sospecharía.",
+  "despues": "Sin mirar las pruebas, el agente propone ese error: restar la devolución solo en comida, con fichero, línea y cambio. Al aplicarlo un programa sobrevive, y Marta pide una prueba con otra categoría.",
+  "queda": "Una lista de uno o dos mutantes (versiones alteradas a propósito) por regla, con fichero, línea y cambio. El agente no los aplica, no ejecuta pruebas y la petición no pide guardar fichero.",
+  "comprobar": "Elige una regla aprobada y lee sus mutantes: cada uno debe señalar una línea existente y describir un error que incumpla esa regla. El código no tiene que haber cambiado.",
+  "noUsar": "Si ninguna regla está ratificada o no tienes un programa que aplique los cambios y ejecute las pruebas. Para estudiar un informe ya obtenido se usa la petición de supervivientes.",
+  "modelo": "Lee los requisitos ratificados y el código, sin abrir las pruebas, para que las alteraciones no se adapten a lo que ya se comprueba.",
+  "negocio": "Pone a prueba que la devolución se reste del total del mes en cualquier categoría, como dice la regla."
+ },
+ "en": {
+  "valor": "You get errors invented from your approved rules, like those someone might really make, ready for a program to check whether your tests catch them.",
+  "antes": "The refund tests only use the food category. If the program stopped subtracting refunds elsewhere, everything would stay green and nobody would suspect.",
+  "despues": "Without looking at the tests, the agent proposes that error: subtract the refund only for food, with file, line and change. When a program applies it, it survives, and Marta asks for another category’s test.",
+  "queda": "A list of one or two mutants (deliberately altered versions) per rule, with file, line and change. The agent does not apply them or run tests, and the prompt asks for no file.",
+  "comprobar": "Pick an approved rule and read its mutants: each should point to an existing line and describe an error that breaks that rule. The code must not have changed.",
+  "noUsar": "If no rule has been ratified or you have no program to apply the changes and run the tests. To study an existing report, use the survivors prompt.",
+  "modelo": "It reads the ratified requirements and the code, without opening the tests, so the alterations are not shaped around what is already checked.",
+  "negocio": "It tests that a refund is subtracted from the monthly total in every category, as the rule says."
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "P-109",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "tasks"
+  ],
+  "cambia": [],
+  "lee": [
+   "plan"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "expense"
+ ],
+ "es": {
+  "valor": "Ves la lista de trabajo en pasos pequeños que se pueden comprobar, cada uno con el requisito que lo justifica, y así detectas un requisito al que nadie ha asignado nada.",
+  "antes": "La importación del extracto es una sola tarea: «hacer importación». Cuando el agente la marca como hecha, Marta descubre que nadie programó el rechazo de un CSV mal formado, aunque estaba pedido.",
+  "despues": "El agente divide el diseño en casillas como «leer el CSV (FR-002)» y «rechazar un fichero mal formado (FR-003)». Marta ve qué cubre cada una y que no falta ningún requisito.",
+  "queda": "Un `tasks.md` con casillas numeradas y, al final de cada línea, sus requisitos; en el modelo común, en `changes/<cambio>/tasks.md`. Solo incluye tareas de escribir o probar código.",
+  "comprobar": "Recorre los requisitos del cambio y busca cada identificador en `tasks.md`: todos deben aparecer, y ninguna casilla debe quedarse sin requisito ni mezclar trabajos que no sean de programar o probar.",
+  "noUsar": "Cuando el cambio es un único paso que se comprueba de una vez, como ajustar el texto de un aviso.",
+  "modelo": "Lee el diseño y crea la lista de tareas con los requisitos que cubre cada una.",
+  "negocio": "Protege que todo lo pedido sobre el extracto del banco tenga su trabajo asignado antes de apuntar gastos con él."
+ },
+ "en": {
+  "valor": "You see the work as small, checkable steps, each with the requirement that justifies it, so you can spot a requirement that nobody has been given any work for.",
+  "antes": "Statement import is a single task: “do the import”. When the agent ticks it off, Marta finds that nobody programmed the rejection of a badly formed CSV, though it had been asked for.",
+  "despues": "The agent breaks the design into boxes such as “read the CSV (FR-002)” and “reject a badly formed file (FR-003)”. Marta sees what each covers and that no requirement is missing.",
+  "queda": "A `tasks.md` with numbered tick boxes and each line's requirements at the end; in the common model, in `changes/<change>/tasks.md`. It holds only tasks that write or test code.",
+  "comprobar": "Go through the change's requirements and look for each identifier in `tasks.md`: all should appear, and no box should lack a requirement or include work other than coding or testing.",
+  "noUsar": "When the change is a single step that can be checked in one go, such as adjusting the wording of a warning.",
+  "modelo": "It reads the design and creates the task list with the requirements each task covers.",
+  "negocio": "It makes sure everything asked about the bank statement has work assigned before expenses are noted from it."
+ }
+}

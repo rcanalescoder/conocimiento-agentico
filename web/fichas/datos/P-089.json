@@ -1,0 +1,36 @@
+{
+ "id": "P-089",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "handover"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "budget",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Cuando avisas de que queda poca cuota, el agente trabaja de uno en uno, gasta menos en cada paso y deja escrito por dónde va por si hay que parar.",
+  "antes": "Marta dice que le queda un 12 % de la semana. El agente lanza tres ayudantes para cambiar el aviso del presupuesto, se agota la cuota y nadie sabe qué quedó hecho.",
+  "despues": "El agente trabaja en serie, usa el modelo más barato que sirva, recorta lo que devuelven las órdenes y actualiza el relevo antes de cambiar el aviso del 80 %.",
+  "queda": "El relevo, en docs/handover.md o en el fichero que ya use el proyecto, actualizado antes de cada tarea larga con lo necesario para continuar.",
+  "comprobar": "Di que queda menos del 15 % y pide una tarea larga. No debe lanzar ayudantes en paralelo y el relevo tiene que cambiar antes de que empiece.",
+  "noUsar": "Cuando tienes cuota de sobra y prisa: trabajar en serie tarda más que repartir tareas independientes. Tampoco se activa solo, porque depende de que tú avises.",
+  "modelo": "Cambia el relevo, el documento que permite a otra sesión continuar, antes de cada tarea larga.",
+  "negocio": "Protege que el aviso del presupuesto, el que salta con 326,40 € de 400 €, no se quede a medio cambiar sin constancia de lo que falta."
+ },
+ "en": {
+  "valor": "When you warn that little quota is left, the agent works one thing at a time, spends less at each step and writes down where it has got to in case you must stop.",
+  "antes": "Marta warns that only 12% of the week is left. The agent launches three helpers to change the budget warning, the quota runs out and nobody knows what got done.",
+  "despues": "The agent works serially, uses the cheapest model that will do, trims what commands return and updates the handover before changing the 80% warning.",
+  "queda": "The handover, in docs/handover.md or the file the project already uses, updated before each long task with what is needed to carry on.",
+  "comprobar": "Say that less than 15% is left and ask for a long task. No helpers should run in parallel and the handover must change before it starts.",
+  "noUsar": "When you have quota to spare and are in a hurry: working serially takes longer than sharing out independent tasks. Nor does it switch on alone, since it relies on your warning.",
+  "modelo": "It changes the handover, the document that lets another session carry on, before each long task.",
+  "negocio": "It protects the budget warning, the one that fires at €326.40 of €400, from being left half changed with no record of what remains."
+ }
+}

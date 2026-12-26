@@ -1,0 +1,38 @@
+{
+ "id": "P-023",
+ "version": "2.2",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "plan"
+  ],
+  "lee": [
+   "tasks"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "refund",
+  "budget"
+ ],
+ "es": {
+  "valor": "Las dudas salen antes de empezar y no a mitad del código. Si decides dejar una abierta, queda apuntada y el trabajo que no depende de ella sigue adelante.",
+  "antes": "El agente empieza el aviso del presupuesto sin saber si una devolución que baja el total del 81,6 % debe retirarlo. Lo supone, y Marta lo descubre ya programado.",
+  "despues": "El agente pregunta antes. Marta lo deja abierto y le pide seguir: la duda y la decisión quedan en el plan, y se hace el aviso al 80 % sin la parte de retirarlo.",
+  "queda": "La duda aplazada y tu decisión escritas en changes/<cambio>/plan.md, o en el plan que ya use el proyecto. Las preguntas aún sin responder las verás en la conversación.",
+  "comprobar": "Pide una tarea dejando sin decir un dato que cambia el resultado. El agente tiene que preguntarlo antes de empezar en lugar de elegir por su cuenta.",
+  "noUsar": "En una corrección evidente, como una errata en un botón. También conviene tener acordado qué es estar listo: sin esa lista, el agente tendrá que interpretarlo.",
+  "modelo": "Lee la tarea antes de empezarla y anota en el plan las dudas que dejaste abiertas y lo que decidiste sobre ellas.",
+  "negocio": "Protege que la relación entre una devolución y el aviso del presupuesto la decida Marta, y que no se suponga al programar."
+ },
+ "en": {
+  "valor": "Doubts surface before work starts rather than halfway through the code. If you choose to leave one open, it is noted and the work that does not depend on it goes ahead.",
+  "antes": "The agent starts the budget warning without knowing whether a refund that brings the total down from 81.6% should remove it. It assumes, and Marta finds out once it is built.",
+  "despues": "The agent asks first. Marta leaves it open and tells it to continue: the doubt and decision go in the plan, and the warning at 80% is built without the removal part.",
+  "queda": "The deferred doubt and your decision written in changes/<cambio>/plan.md, or in the plan the project already uses. Questions still unanswered appear in the conversation.",
+  "comprobar": "Ask for a task while leaving out a detail that changes the result. The agent should ask about it before starting instead of choosing for itself.",
+  "noUsar": "For an obvious fix, such as a typo on a button. It also helps to have agreed what ready means: without that list, the agent has to interpret it.",
+  "modelo": "It reads the task before starting it and records in the plan the doubts you left open and what you decided about them.",
+  "negocio": "It makes sure Marta decides how a refund affects the budget warning, and that nobody assumes it while programming."
+ }
+}

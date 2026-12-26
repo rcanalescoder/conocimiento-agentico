@@ -1,0 +1,36 @@
+{
+ "id": "P-118",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "deltas"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "refund",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Cuando te toca revisar una propuesta, sus fallos de formato ya están corregidos y recibes aparte la lista de lo que de verdad tienes que decidir tú.",
+  "antes": "Marta revisa el cambio de las devoluciones y pierde la tarde señalando un apartado mal titulado y un requisito sin escenario. No llega a la duda de si restan en mayo o en junio.",
+  "despues": "El agente ejecuta la validación estricta, arregla el título y el escenario que faltaba y le pregunta a Marta solo en qué mes resta una devolución de un gasto del mes anterior.",
+  "queda": "Los documentos del cambio con su estructura corregida y, en la conversación, las decisiones de contenido pendientes. La orden usada es openspec validate con la opción --strict, que comprueba el formato.",
+  "comprobar": "Ejecuta tú openspec validate --strict sobre el cambio: no debe dar errores. El mensaje del agente debe separar las preguntas para ti de lo que ya arregló.",
+  "noUsar": "En un proyecto que no usa OpenSpec, la herramienta que ordena los cambios en carpetas con un formato fijo: la orden no tendrá nada que comprobar.",
+  "modelo": "Corrige la forma de los deltas y demás documentos del cambio. La validación mira la estructura, así que el fondo sigue pendiente de tu revisión.",
+  "negocio": "Reserva tu atención para reglas como cuándo resta una devolución del total del mes."
+ },
+ "en": {
+  "valor": "When it is your turn to review a proposal, its formatting faults are already fixed and you receive separately the list of what you actually have to decide.",
+  "antes": "Marta reviews the refunds change and spends the afternoon pointing out a wrongly titled section and a requirement with no scenario. She never reaches whether refunds count in May or June.",
+  "despues": "The agent runs strict validation, fixes the heading and the missing scenario, and asks Marta only which month a refund of last month's expense should be subtracted from.",
+  "queda": "The change documents with their structure corrected and, in the conversation, the content decisions still open. The command used is openspec validate with the --strict option, which checks the format.",
+  "comprobar": "Run openspec validate --strict on the change yourself: it should report no errors. The agent's message should separate the questions for you from what it has already fixed.",
+  "noUsar": "In a project that does not use OpenSpec, the tool that arranges changes in folders with a fixed format: the command will have nothing to check.",
+  "modelo": "It corrects the form of the deltas and other change documents. Validation looks at structure, so the substance still awaits your review.",
+  "negocio": "It saves your attention for rules such as when a refund is taken off the monthly total."
+ }
+}

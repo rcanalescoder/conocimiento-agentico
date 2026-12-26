@@ -1,0 +1,41 @@
+{
+ "id": "P-120",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "deltas",
+   "tasks",
+   "requirement",
+   "test"
+  ]
+ },
+ "relaciones": [
+  "is-implemented-by"
+ ],
+ "negocio": [
+  "receipt",
+  "expense"
+ ],
+ "es": {
+  "valor": "Recibes las diferencias entre lo que se acordó y lo que se construyó en las dos direcciones, lo que falta y lo que sobra, antes de que nadie corrija nada.",
+  "antes": "Todas las tareas de los justificantes están marcadas y Marta da el cambio por bueno. Nadie ve que falta probar el rechazo de un fichero que no es foto y que se añadió un borrado no pedido.",
+  "despues": "El agente compara código, deltas y tareas y dice que el rechazo del fichero no tiene prueba y que el botón de borrar justificantes no responde a ningún requisito. Marta decide qué hacer.",
+  "queda": "La lista de requisitos sin código o sin prueba y del código que no corresponde a ninguno, en la conversación. El código queda como estaba. La petición no pide guardar un informe.",
+  "comprobar": "Borra en una copia la prueba de un requisito y vuelve a pedir la comparación: debe señalar ese requisito como sin prueba y no haber cambiado ningún fichero.",
+  "noUsar": "Antes de empezar a programar, cuando aún no hay nada construido que comparar, o en un cambio sin deltas ni tareas escritas.",
+  "modelo": "Lee los requisitos de los deltas, las tareas y las pruebas, y comprueba qué requisito tiene código que lo cumpla. No modifica nada.",
+  "negocio": "Señala si alguna regla sobre los justificantes de un gasto se quedó sin construir o sin prueba."
+ },
+ "en": {
+  "valor": "You get the differences between what was agreed and what was built in both directions, what is missing and what is extra, before anyone corrects anything.",
+  "antes": "All the receipt tasks are ticked and Marta accepts the change. Nobody sees that rejecting a non-photo file is untested and that an unrequested delete feature was added.",
+  "despues": "The agent compares code, deltas and tasks and reports that the file rejection has no test and the delete receipt button matches no requirement. Marta decides what to do.",
+  "queda": "The list of requirements lacking code or a test, and of code that matches none, in the conversation. The code stays as it was. The request does not ask for a saved report.",
+  "comprobar": "In a copy, delete one requirement's test and ask for the comparison again: it should flag that requirement as untested and have changed no files.",
+  "noUsar": "Before coding starts, when nothing has been built to compare yet, or for a change with no written deltas or tasks.",
+  "modelo": "It reads the requirements in the deltas, the tasks and the tests, and checks which requirements have code that fulfils them. It modifies nothing.",
+  "negocio": "It points out whether any rule about the receipts of an expense was left unbuilt or untested."
+ }
+}

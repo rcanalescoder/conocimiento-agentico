@@ -1,0 +1,39 @@
+{
+ "id": "P-049",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "requirement",
+   "decision"
+  ],
+  "lee": []
+ },
+ "relaciones": [
+  "is-governed-by"
+ ],
+ "negocio": [
+  "receipt",
+  "expense"
+ ],
+ "es": {
+  "valor": "Separas lo que Marta ha pedido y aceptado de lo que el agente eligió por su cuenta al programar. Así puedes cambiar una biblioteca sin reabrir el acuerdo, y las exigencias de calidad quedan escritas de forma que se puedan comprobar.",
+  "antes": "La especificación de los justificantes dice qué biblioteca reduce las fotos y que la pantalla debe ir rápida. Luis espera con el móvil en la mano y nadie puede decir si eso incumple algo.",
+  "despues": "La especificación dice que la foto del justificante se guarda con su gasto y fija un tiempo máximo, medido desde el móvil de Luis en unas condiciones concretas. La biblioteca elegida pasa a un registro de decisión técnica.",
+  "queda": "Los requisitos de calidad quedan con su condición y su comprobación. Los detalles de construcción pasan al código o a un documento de decisión en adr/ADR-NNN.md, o donde el proyecto guarde las decisiones.",
+  "comprobar": "Abre un requisito de calidad y busca la condición que se puede observar y cómo se comprueba. Si habla de rapidez o tamaño, debe decir la medida, el límite y en qué entorno.",
+  "noUsar": "En un prototipo de usar y tirar en el que todavía no hay ningún comportamiento acordado. Repartir cada detalle entre especificación, decisiones y código costaría más que el propio experimento.",
+  "modelo": "Cambia los requisitos para que recojan comportamiento y restricciones aceptadas, y lleva al documento de decisión los detalles de construcción que merezca la pena explicar.",
+  "negocio": "Aclara qué se ha acordado sobre el justificante de un gasto, por ejemplo que se conserve con él, y lo separa de la forma concreta de programarlo."
+ },
+ "en": {
+  "valor": "You separate what Marta asked for and accepted from what the agent chose on its own while programming. That way you can swap a library without reopening the agreement, and quality demands are written so that they can be checked.",
+  "antes": "The specification for receipts names the library that shrinks the photos and says the screen must be fast. Luis waits with his phone in his hand and nobody can say whether that breaks anything.",
+  "despues": "The specification says the receipt photo is kept with its expense and sets a maximum time, measured on Luis's phone under stated conditions. The chosen library moves to a record of technical decisions.",
+  "queda": "Each quality requirement is left with its condition and its check. Construction details go into the code or into a decision document at adr/ADR-NNN.md, or wherever the project keeps its decisions.",
+  "comprobar": "Open a quality requirement and look for the condition you can observe and how it is checked. If it talks about speed or size, it must state the measure, the threshold and the environment.",
+  "noUsar": "In a throwaway prototype where no behaviour has been agreed yet. Sorting every detail into specification, decisions and code would cost more than the experiment itself.",
+  "modelo": "It changes the requirements so that they hold behaviour and accepted constraints, and moves construction details worth explaining into the decision document.",
+  "negocio": "It makes clear what has been agreed about an expense's receipt, such as keeping the two together, and separates that from the particular way of programming it."
+ }
+}

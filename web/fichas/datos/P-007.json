@@ -1,0 +1,39 @@
+{
+ "id": "P-007",
+ "version": "2.2",
+ "modelo": {
+  "crea": [
+   "test"
+  ],
+  "cambia": [],
+  "lee": [
+   "requirement"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "budget",
+  "monthly-total",
+  "budget-left"
+ ],
+ "es": {
+  "valor": "Cada prueba nueva comprueba una sola cosa, desde lo que ve quien usa la aplicación, y su resultado esperado sale de lo acordado en vez de copiarse de lo que el programa devuelve.",
+  "antes": "El aviso del presupuesto salta al 90 % por error. El agente escribe la prueba ejecutando el programa, copia ese 90 % como resultado esperado y la prueba pasa.",
+  "despues": "El agente toma el 80 % de la regla escrita: con 400 € de presupuesto y 326,40 € gastados debe salir el aviso. La prueba falla, porque el programa todavía espera al 90 %.",
+  "queda": "Las pruebas en la carpeta de pruebas del proyecto, escritas siguiendo docs/testing-guide.md u otra guía si existe. La petición no indica una ruta concreta.",
+  "comprobar": "Coge un resultado esperado de una prueba y búscalo en la especificación, el documento de reglas acordadas. Tiene que poder deducirse de él sin ejecutar la aplicación.",
+  "noUsar": "Para fotografiar lo que hace hoy un código sin reglas escritas. Eso son pruebas de caracterización, que guardan a propósito la salida actual y se marcan como tales.",
+  "modelo": "Lee los requisitos para sacar de ellos los valores esperados y crea las pruebas que los comprueban.",
+  "negocio": "Protege que el aviso del presupuesto se calcule sobre el total del mes como se acordó, también cuando el código dice otra cosa."
+ },
+ "en": {
+  "valor": "Each new test checks one thing, through what the user of the app can see, and its expected result comes from what was agreed, not copied from what the program returns.",
+  "antes": "The budget warning wrongly fires at 90%. The agent writes the test by running the program, copies that 90% as the expected result and the test passes.",
+  "despues": "The agent takes 80% from the written rule: with a €400 budget and €326.40 spent the warning must appear. The test fails, because the program still waits for 90%.",
+  "queda": "The tests in the project’s test folder, written following docs/testing-guide.md or another guide if there is one. The prompt does not name a specific path.",
+  "comprobar": "Take an expected result from a test and look for it in the specification, the document of agreed rules. It has to follow from that without running the app.",
+  "noUsar": "To capture what code with no written rules does today. Those are characterisation tests, which deliberately record the current output and are marked as such.",
+  "modelo": "It reads the requirements to take the expected values from them and creates the tests that check them.",
+  "negocio": "It protects the budget warning being worked out from the monthly total as agreed, even when the code says otherwise."
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "id": "P-056",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "constitution"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "receipt",
+  "amount",
+  "expense"
+ ],
+ "es": {
+  "valor": "Cuando la conversación se hace larga y la herramienta la resume, el agente vuelve a leer las normas fijas antes de seguir editando. Una prohibición no se pierde por haber quedado fuera del resumen.",
+  "antes": "Tras horas de trabajo, la herramienta resume la conversación y se deja fuera que los importes no se escriben en los registros del servidor. El agente añade un mensaje de diagnóstico con los 84,30 € de la compra.",
+  "despues": "Nada más resumirse la conversación, el agente relee la constitución y AGENTS.md. Encuentra la prohibición y escribe el mensaje de diagnóstico sin el importe.",
+  "queda": "No deja ningún fichero nuevo. Lo que cambia es que el agente lee docs/constitution.md y AGENTS.md, o los documentos equivalentes, antes de la siguiente edición.",
+  "comprobar": "En una sesión larga, fuerza el resumen de la conversación y pide un cambio. Antes de editar, el agente tiene que volver a abrir los dos ficheros de reglas.",
+  "noUsar": "En tareas cortas que terminan sin que la conversación llegue a resumirse, o en un proyecto que todavía no tiene reglas escritas que releer.",
+  "modelo": "Lee la constitución, además de las instrucciones del proyecto, después de cada resumen de la conversación. No modifica ninguna de las dos.",
+  "negocio": "Protege lo que esté prohibido hacer con los gastos y sus importes, aunque la conversación donde se habló ya se haya condensado."
+ },
+ "en": {
+  "valor": "When the conversation grows long and the tool summarises it, the agent rereads the fixed rules before editing any further. A ban is not lost because the summary left it out.",
+  "antes": "After hours of work, the tool summarises the conversation and leaves out that amounts are not written to the server logs. The agent adds a diagnostic message containing the €84.30 shop.",
+  "despues": "As soon as the conversation is summarised, the agent rereads the constitution and AGENTS.md. It finds the ban and writes the diagnostic message without the amount.",
+  "queda": "It leaves no new file. What changes is that the agent reads docs/constitution.md and AGENTS.md, or the equivalent documents, before its next edit.",
+  "comprobar": "In a long session, force the conversation to be summarised and ask for a change. Before editing, the agent has to open both rules files again.",
+  "noUsar": "In short tasks that finish before the conversation is ever summarised, or in a project that has no written rules to reread yet.",
+  "modelo": "It reads the constitution, along with the project instructions, after every summary of the conversation. It modifies neither.",
+  "negocio": "It protects whatever is forbidden with expenses and their amounts, even when the conversation where it was discussed has been condensed."
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "id": "P-084",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "share"
+ ],
+ "es": {
+  "valor": "El trabajo mecánico se encarga a agentes ayudantes con un modelo más barato, el modelo caro se reserva para lo delicado y lees en el plan quién hará cada parte.",
+  "antes": "Para cambiar la importación del extracto del banco, el mismo modelo caro busca en el código, lee registros, pasa las pruebas y diseña, todo seguido, y Marta no sabe por qué se ha gastado tanto.",
+  "despues": "El plan dice que un subagente (un agente ayudante) barato buscará dónde se lee el CSV y resumirá las pruebas que fallen, y que el modelo de la sesión decidirá el diseño.",
+  "queda": "No crea ningún fichero. En el plan de la tarea Marta encuentra qué modelo se usará en cada parte, y el modelo caro queda para diseño, seguridad y reglas aprobadas.",
+  "comprobar": "Pide un cambio con una búsqueda y una decisión de diseño. El plan tiene que asignar un modelo a cada parte, y la búsqueda no debe ir al más caro.",
+  "noUsar": "En un arreglo pequeño, como corregir un texto de la pantalla de gastos. Explicar el encargo a un ayudante cuesta más que hacerlo en la misma sesión.",
+  "modelo": "No toca documentos ni tipos del proyecto: actúa sobre cómo reparte el agente el trabajo entre modelos y sobre lo que anuncia en el plan.",
+  "negocio": "Reserva el modelo caro para cambios como el del reparto, si la regla que calcula la parte de cada persona está aprobada, y para lo que afecte al extracto del banco en seguridad."
+ },
+ "en": {
+  "valor": "Routine work goes to helper agents on a cheaper model, the expensive model is kept for delicate matters and the plan tells you who will do each part.",
+  "antes": "To change the bank statement import, the same expensive model searches the code, reads logs, runs the tests and designs, all in one go, and Marta cannot see why so much was spent.",
+  "despues": "The plan says a cheap subagent (a helper agent) will find where the CSV is read and report the failing tests, and that the session's model will decide the design.",
+  "queda": "It creates no file. In the plan for the task Marta finds which model will be used for each part, with the expensive one kept for design, security and ratified rules.",
+  "comprobar": "Ask for a change that needs a search and a design decision. The plan must give a model for each part, and the search should not go to the most expensive one.",
+  "noUsar": "For a small fix, such as correcting some wording on the expenses screen. Explaining the job to a helper costs more than doing it in the same session.",
+  "modelo": "It touches no project documents or types: it governs how the agent shares work between models and what it announces in the plan.",
+  "negocio": "It keeps the expensive model for changes such as the split, where the rule for each person's share is ratified, and for security matters around the bank statement."
+ }
+}

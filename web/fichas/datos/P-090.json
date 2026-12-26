@@ -1,0 +1,36 @@
+{
+ "id": "P-090",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "handover"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "amount",
+  "share"
+ ],
+ "es": {
+  "valor": "La conversación recibe de las pruebas y de la compilación solo los fallos y las líneas que los explican, y el agente te avisa cuando conviene limpiar o cambiar de sesión.",
+  "antes": "Al pasar las pruebas del reparto, cientos de líneas de pruebas correctas llenan la conversación. El único fallo, que 10,00 € sumen 9,99 €, queda perdido en medio.",
+  "despues": "El agente muestra ese fallo y las líneas que lo explican. Cuando la tarea se alarga, avisa de que puede compactar (resumir la conversación) o seguir en otra sesión desde el relevo.",
+  "queda": "No crea ningún fichero: recorta lo que entra en la conversación. Para seguir en una sesión nueva se apoya en docs/handover.md o en el relevo del proyecto.",
+  "comprobar": "Rompe a propósito una prueba del reparto y pide que las pase. Debes ver el fallo y su explicación, sin la lista entera de pruebas correctas.",
+  "noUsar": "Cuando la salida ya es corta, o cuando necesitas leer el registro completo para entender un fallo raro. Entonces pídelo entero.",
+  "modelo": "Lee el relevo cuando hay que continuar en una sesión nueva; el resto de lo que hace afecta a las salidas de las órdenes.",
+  "negocio": "Ayuda a que un fallo en el importe de las partes se vea enseguida, en lugar de perderse entre mensajes de pruebas que van bien."
+ },
+ "en": {
+  "valor": "From tests and builds the conversation receives only the failures and the lines that explain them, and the agent tells you when it is time to tidy up or start afresh.",
+  "antes": "When the splitting tests run, hundreds of lines of passing tests fill the conversation. The only failure, €10.00 adding up to €9.99, gets lost in the middle.",
+  "despues": "The agent shows that failure and the lines explaining it. When the task drags on, it says it can compact (condense the conversation) or continue in a new session from the handover.",
+  "queda": "It creates no file: it trims what enters the conversation. To carry on in a new session it relies on docs/handover.md or the project's handover.",
+  "comprobar": "Deliberately break a splitting test and ask for the tests to be run. You should see the failure and its explanation, without the whole list of passing tests.",
+  "noUsar": "When the output is already short, or when you need the complete log to understand an odd failure. In that case ask for all of it.",
+  "modelo": "It reads the handover when work has to continue in a new session; the rest of what it does affects command output.",
+  "negocio": "It helps a fault in the amounts of the shares show up at once, instead of being lost among messages from tests that pass."
+ }
+}

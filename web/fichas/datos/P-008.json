@@ -1,0 +1,39 @@
+{
+ "id": "P-008",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "review"
+  ],
+  "cambia": [],
+  "lee": [
+   "requirement",
+   "test"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "refund",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Descubres si una prueba ya escrita comprueba de verdad la regla: si no afirma nada, está desactivada o copia su resultado del propio programa, te lo señalan.",
+  "antes": "La prueba de las devoluciones aparece en verde, pero solo comprueba que la pantalla se abre. El total de comida ignora los 12,50 € devueltos y Marta cree que está vigilado.",
+  "despues": "El agente compara la prueba con la regla y con el diff, las líneas que han cambiado, y señala que no mira el total. Marta pide que compruebe la resta de los 12,50 €.",
+  "queda": "Los hallazgos en la conversación o, si dejas informe, en docs/reviews/REV-NNNN.md o en la ruta de revisiones del proyecto. La petición solo pide señalar, no corregir la prueba.",
+  "comprobar": "Dale una prueba que sepas vacía, por ejemplo una que compare un valor consigo mismo. El agente tiene que señalarla y explicar por qué no comprueba nada.",
+  "noUsar": "Para escribir pruebas desde cero, que es otra petición, o para los escenarios redactados en lenguaje corriente, que tienen su propia revisión. Aquí se examina una prueba concreta.",
+  "modelo": "Lee el requisito y la prueba que se le enseña y, si quieres informe, crea una revisión con lo encontrado.",
+  "negocio": "Vigila que la resta de cada devolución en el total del mes tenga una prueba que de verdad la mire."
+ },
+ "en": {
+  "valor": "You find out whether an existing test really checks the rule: if it asserts nothing, is switched off or copies its result from the program itself, you are told.",
+  "antes": "The refund test shows green, but it only checks that the screen opens. The food total ignores the €12.50 refunded and Marta believes it is being watched.",
+  "despues": "The agent compares the test with the rule and the diff, the lines that changed, and points out that it never looks at the total. Marta asks for it to check the €12.50 subtraction.",
+  "queda": "The findings in the conversation or, if you keep a report, in docs/reviews/REV-NNNN.md or the project’s review path. The prompt only asks for problems to be pointed out, not fixed.",
+  "comprobar": "Give it a test you know is empty, for instance one comparing a value with itself. The agent has to flag it and explain why it checks nothing.",
+  "noUsar": "For writing tests from scratch, which is a different prompt, or for scenarios written in everyday language, which have their own review. This one examines a particular test.",
+  "modelo": "It reads the requirement and the test it is shown and, if you want a report, creates a review of what it found.",
+  "negocio": "It watches that subtracting each refund from the monthly total has a test which really looks at it."
+ }
+}

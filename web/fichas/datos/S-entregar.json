@@ -1,0 +1,36 @@
+{
+ "id": "S-entregar",
+ "version": "1.3",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "change"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "receipt",
+  "expense"
+ ],
+ "es": {
+  "valor": "Antes de publicar, sabes que la versión se construye y pasa las pruebas en una copia limpia, fuera de tu carpeta de trabajo, y queda escrito qué se publica y cómo volver a la anterior.",
+  "antes": "La foto del justificante funciona en el ordenador donde trabaja el agente porque allí hay una biblioteca instalada a mano. Marta publica y en el servidor Luis no puede adjuntar ninguna foto.",
+  "despues": "El agente descarga el proyecto en una carpeta nueva, instala solo lo declarado y la construcción falla. Dice qué biblioteca falta y no publica hasta que el proyecto la declare.",
+  "queda": "En docs/releases/, un registro de la versión con el cambio guardado que se publica, lo que incluye y cómo volver atrás. Si todo coincide y Marta decide publicar, también una etiqueta en Git.",
+  "comprobar": "Abre el registro de la versión y busca la identificación del cambio publicado, la huella del paquete comprobado y los pasos para volver a la anterior.",
+  "noUsar": "Si el cambio todavía no está unido a la versión principal o las comprobaciones automáticas no han pasado sobre lo que quieres publicar. No instala la aplicación en el servidor.",
+  "modelo": "Lee los cambios ya archivados para saber qué entra en la versión. El registro de la entrega se guarda aparte, fuera de los tipos del modelo.",
+  "negocio": "Protege que los gastos y sus justificantes sigan funcionando al publicar, y deja escrito qué pasa con los datos si hay que volver atrás."
+ },
+ "en": {
+  "valor": "Before publishing, you know that the version builds and passes its tests in a clean copy, away from your working folder, and there is a record of what goes out and how to go back.",
+  "antes": "Attaching a receipt photo works on the agent's computer because a library was installed there by hand. Marta publishes, and on the server Luis cannot attach any photo.",
+  "despues": "The agent downloads the project into a new folder, installs only what is declared and the build fails. It names the missing library and publishes nothing until the project declares it.",
+  "queda": "In docs/releases/, a record of the version with the commit being published, what it contains and how to go back. If all matches and Marta chooses to publish, a Git tag as well.",
+  "comprobar": "Open the version's record and look for the identifier of the published commit, the fingerprint of the checked package and the steps for returning to the previous version.",
+  "noUsar": "If the change has not yet joined the main version, or the automatic checks have not passed on exactly what you want to publish. It does not install the app on the server.",
+  "modelo": "It reads the archived changes to know what goes into the version. The release record is kept separately, outside the model's types.",
+  "negocio": "It protects expenses and their receipts from breaking on release, and records what happens to the data if you have to go back."
+ }
+}

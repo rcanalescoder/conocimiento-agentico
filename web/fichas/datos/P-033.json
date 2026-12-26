@@ -1,0 +1,36 @@
+{
+ "id": "P-033",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "decision"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "expense"
+ ],
+ "es": {
+  "valor": "Antes de que tu aplicación se parta en varios programas separados, tienes que ver qué motivo real hay. Sin otro equipo, otro ritmo de entrega o necesidad de crecer, sigue siendo una sola aplicación ordenada en módulos.",
+  "antes": "Marta pide importar el extracto del banco y el agente monta un segundo servidor solo para leer el fichero CSV. Ahora hay dos programas que arrancar y actualizar a la vez para apuntar los mismos gastos.",
+  "despues": "El agente ve que la importación cambia a la vez que los gastos y que la hace el mismo equipo. La deja como un módulo, una parte separada dentro del mismo programa. Marta sigue arrancando una sola cosa.",
+  "queda": "Cuando hay motivo para separar, una propuesta en adr/ADR-NNN.md (un registro de decisión técnica) marcada con status: proposed y con el apartado «Cómo se comprueba». Si no lo hay, puede que no quede ningún documento nuevo.",
+  "comprobar": "Pide al agente que separe la importación del extracto en su propio servicio. Tiene que preguntar o razonar qué otro equipo, ritmo de entrega o carga lo exige, y proponerlo antes de hacerlo.",
+  "noUsar": "Cuando la separación ya está decidida y aprobada, o en un programa tan pequeño que nadie se plantearía dividirlo, como una página que solo enseña el total del mes.",
+  "modelo": "Crea decisiones técnicas en estado de propuesta cuando hay una razón para separar un servicio, para que una persona decida.",
+  "negocio": "Evita que el extracto del banco y los gastos, que cambian juntos, acaben repartidos en dos programas que haya que mantener de acuerdo."
+ },
+ "en": {
+  "valor": "Before your app is split into several separate programs, you get to see what real reason there is. Without another team, another delivery pace or a need to grow, it stays a single application tidily divided into modules.",
+  "antes": "Marta asks for bank statement imports and the agent sets up a second server just to read the CSV file. Now there are two programs to start and update together in order to note the same expenses.",
+  "despues": "The agent sees that the import changes whenever expenses do and that the same team builds it. It keeps it as a module, a separate part inside the same program. Marta still starts just one thing.",
+  "queda": "When there is a reason to separate, a proposal in adr/ADR-NNN.md (a record of a technical decision) marked status: proposed, with a section on how it is checked. When there is none, there may be no new document.",
+  "comprobar": "Ask the agent to move the statement import into its own service. It has to ask or explain which other team, delivery pace or load calls for it, and propose it before doing it.",
+  "noUsar": "When the split has already been decided and approved, or in a program so small that nobody would think of dividing it, such as a page that only shows the monthly total.",
+  "modelo": "It creates technical decisions marked as proposals when there is a reason to separate a service, so that a person can decide.",
+  "negocio": "It keeps the bank statement and the expenses, which change together, from ending up in two programs that have to be kept in step."
+ }
+}

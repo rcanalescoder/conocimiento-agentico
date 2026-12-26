@@ -1,0 +1,39 @@
+{
+ "id": "P-117",
+ "version": "2.0",
+ "modelo": {
+  "crea": [
+   "deltas"
+  ],
+  "cambia": [],
+  "lee": [
+   "requirement"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount",
+  "expense"
+ ],
+ "es": {
+  "valor": "Ves de un vistazo qué reglas se añaden, cambian, desaparecen o solo cambian de nombre, y cada regla modificada se lee entera, sin tener que reconstruirla a partir de fragmentos.",
+  "antes": "El cambio del reparto llega como un texto seguido: «ahora el céntimo sobrante va a quien pagó». Marta no sabe si sustituye la regla anterior, se suma a ella o la elimina.",
+  "despues": "El agente pone la regla del reparto en «Modificados», copiada entera con su nueva redacción, y un escenario: CUANDO Luis paga 10,00 € entre tres, ENTONCES Luis asume 3,34 € y los demás 3,33 €.",
+  "queda": "Los deltas del cambio agrupados por capacidad (un tema de la aplicación, como el reparto), con cada requisito marcado y al menos un ejemplo escrito como CUANDO ocurre algo, ENTONCES pasa esto.",
+  "comprobar": "Elige un requisito marcado como modificado y compáralo con el vigente: tiene que estar completo, con la redacción nueva, y llevar debajo al menos un CUANDO y un ENTONCES.",
+  "noUsar": "Cuando el cambio no altera ninguna regla de la aplicación, por ejemplo al actualizar el color de un botón o reordenar el código sin que cambie lo que hace.",
+  "modelo": "Crea los deltas, la lista de diferencias sobre los requisitos vigentes, y lee esos requisitos para copiar completos los que se modifican.",
+  "negocio": "Deja a la vista qué pasa con la parte de cada persona cuando el importe de un gasto no se divide exacto."
+ },
+ "en": {
+  "valor": "You see at a glance which rules are added, changed, removed or merely renamed, and each modified rule can be read in full without piecing it together from fragments.",
+  "antes": "The change to the split arrives as running text: “the spare cent now goes to whoever paid”. Marta cannot tell whether it replaces the old rule, adds to it or removes it.",
+  "despues": "The agent lists the split rule as modified, copied in full with its new wording, plus a scenario: WHEN Luis pays €10.00 split three ways, THEN Luis takes €3.34 and the others €3.33.",
+  "queda": "The change's deltas grouped by capability (a topic in the app, such as splitting), with each requirement marked and at least one example written as WHEN something happens, THEN this follows.",
+  "comprobar": "Pick a requirement marked as modified and compare it with the current one: it should be complete, with the new wording, and have at least one WHEN and THEN below it.",
+  "noUsar": "When the change alters no rule of the application, for instance when updating a button's colour or tidying code without changing what it does.",
+  "modelo": "It creates the deltas, the list of differences against the current requirements, and reads those requirements to copy the modified ones in full.",
+  "negocio": "It shows what happens to each person's share when the amount of an expense does not divide exactly."
+ }
+}

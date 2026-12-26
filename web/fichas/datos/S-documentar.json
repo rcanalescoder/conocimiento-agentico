@@ -1,0 +1,37 @@
+{
+ "id": "S-documentar",
+ "version": "1.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "proposal",
+   "deltas"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "household-member"
+ ],
+ "es": {
+  "valor": "Quien usa la aplicación, quien la mantiene y quien decide tienen cada uno su explicación al día, escrita a partir de lo que el cambio hace de verdad y comprobada con el programa o una prueba.",
+  "antes": "Se añade el reparto entre los tres y nadie lo explica. Noa se incorpora, apunta 10,00 €, ve que una persona paga 3,34 € y cree que la aplicación calcula mal.",
+  "despues": "El agente explica en la guía de uso, con ese ejemplo de 10,00 €, que una parte es de 3,34 € y dos de 3,33 €. Antes de cerrar, alguien lee la guía y dice qué no ha entendido.",
+  "queda": "En docs/manual/, la guía de uso, las notas de mantenimiento y un resumen sin tecnicismos para Marta, guardados junto con el código del cambio.",
+  "comprobar": "Sigue el ejemplo de la guía de uso en la aplicación, como si no la conocieras. Tiene que salir lo mismo que dice el texto. Lo que no entiendas, díselo al agente.",
+  "noUsar": "Si quedan tareas abiertas o pruebas que fallan. Tampoco si el cambio no altera nada que vea quien usa la aplicación ni necesite saber quien la mantiene; entonces se anota el motivo al guardarlo.",
+  "modelo": "Lee la propuesta y las diferencias aprobadas del cambio y escribe en los manuales del proyecto, que quedan fuera de los tipos del modelo. No modifica el acuerdo.",
+  "negocio": "Aclara qué parte paga cada persona de la casa cuando un importe no se puede dividir en tres partes iguales."
+ },
+ "en": {
+  "valor": "The people who use the app, look after it and make the decisions each get an up-to-date explanation, written from what the change really does and checked against the program or a test.",
+  "antes": "Splitting between the three is added and nobody explains it. Noa joins, notes €10.00, sees that one person pays €3.34 and thinks the app has its sums wrong.",
+  "despues": "The agent explains in the user guide, with that €10.00 example, that one share is €3.34 and two are €3.33. Before closing, someone reads the guide and says what was unclear.",
+  "queda": "In docs/manual/, the user guide, the maintenance notes and a summary free of jargon for Marta, saved together with the code for the change.",
+  "comprobar": "Follow the example in the user guide in the app as though you had never seen it. You should get what the text says. Tell the agent anything you do not understand.",
+  "noUsar": "If tasks are still open or tests are failing. Nor if the change alters nothing a user sees or a maintainer needs to know; in that case the reason is noted when saving it.",
+  "modelo": "It reads the change's proposal and approved differences and writes in the project's manuals, which sit outside the model's types. It does not alter what was agreed.",
+  "negocio": "It makes clear what share each household member pays when an amount cannot be divided into three equal parts."
+ }
+}

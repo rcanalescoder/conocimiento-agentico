@@ -1,0 +1,37 @@
+{
+ "id": "S-aplicar-aprendizaje",
+ "version": "1.2",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "lessons",
+   "test"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Un fallo que ya corregiste se convierte en algo que el siguiente agente va a encontrar (una instrucción, un bloqueo, una comprobación o una prueba), o se descarta dejando escrito por qué.",
+  "antes": "Al repartir 10,00 € entre tres se perdió un céntimo y Marta lo hizo corregir. Quedó apuntado como aprendizaje pendiente, y en otra conversación un agente vuelve a dividir sin mirar la suma.",
+  "despues": "El agente propone convertir ese aprendizaje en una prueba del reparto y explica que habría detenido el fallo original. Marta lo aprueba, se aplica en su propio commit y la entrada queda marcada como aplicada.",
+  "queda": "El cambio en su destino, por ejemplo una prueba en `tests/`, y en `docs/lessons.md` la entrada con estado aplicado o descartado, el destino y el commit o el motivo.",
+  "comprobar": "Abre `docs/lessons.md` y elige una entrada aplicada. Su commit tiene que existir, y al reproducir el fallo original la prueba o regla nueva debe detectarlo.",
+  "noUsar": "Cuando el fallo todavía no se ha apuntado, que corresponde al cierre, o cuando lo que quieres cambiar es una regla de la aplicación, como el porcentaje del aviso.",
+  "modelo": "Cambia el fichero de lecciones y, cuando el destino aprobado es una prueba, la añade o la modifica. No borra ninguna entrada.",
+  "negocio": "Protege que las partes de cada persona sigan sumando el importe exacto del gasto repartido."
+ },
+ "en": {
+  "valor": "A fault you already corrected becomes something the next agent will run into (an instruction, a block, a check or a test), or is discarded with the reason written down.",
+  "antes": "Splitting €10.00 three ways lost a cent and Marta had it fixed. It was noted as a pending lesson, and in another conversation an agent divides again without checking the sum.",
+  "despues": "The agent proposes turning that lesson into a test of the split and explains that it would have stopped the original fault. Marta approves, it is applied in its own commit and the entry is marked as applied.",
+  "queda": "The change in its destination, for example a test in `tests/`, and in `docs/lessons.md` the entry marked applied or discarded, with the destination and commit or the reason.",
+  "comprobar": "Open `docs/lessons.md` and pick an applied entry. Its commit must exist, and when you reproduce the original fault the new test or rule should catch it.",
+  "noUsar": "When the fault has not been noted yet, which belongs to closing the work, or when what you want to change is an application rule, such as the warning percentage.",
+  "modelo": "It changes the lessons file and, when the approved destination is a test, adds or alters it. It deletes no entry.",
+  "negocio": "It keeps each person's share adding up to the exact amount of the split expense."
+ }
+}

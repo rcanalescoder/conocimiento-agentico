@@ -1,0 +1,38 @@
+{
+ "id": "P-014",
+ "version": "2.2",
+ "modelo": {
+  "crea": [
+   "review"
+  ],
+  "cambia": [],
+  "lee": [
+   "requirement"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "budget",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Por cada error introducido a propósito que tus pruebas dejaron pasar, sabes si es un hueco que conviene tapar o un cambio que ningún dato podría distinguir, y por qué.",
+  "antes": "El informe dice que cambiar «al llegar al 80 %» por «al pasar del 80 %» no rompe ninguna prueba. Es una lista de líneas y nadie sabe si importa.",
+  "despues": "El agente explica que afecta a la regla del aviso y que es un hueco: con 320 € de 400 € debe avisar. Propone esa prueba y la coloca entre las primeras, por tratarse de una regla aprobada.",
+  "queda": "Una propuesta en docs/reviews/REV-NNNN.md, o en el fichero de revisión del proyecto, con cada mutante (la versión alterada del código), su clasificación y la prueba sugerida. No se cambia código ni pruebas.",
+  "comprobar": "Cuenta los supervivientes del informe de mutantes y los de la revisión: deben coincidir. Cada hueco tiene que traer una entrada y su resultado esperado.",
+  "noUsar": "Sin un informe de una herramienta de mutantes, que altera el código y repite las pruebas, no hay qué revisar. Para inventar alteraciones desde las reglas hay otra petición.",
+  "modelo": "Lee las reglas de la especificación para juzgar cada superviviente de un informe ya hecho y crea una revisión con las pruebas propuestas.",
+  "negocio": "Protege el umbral exacto del aviso del presupuesto y la cuenta del total del mes frente a cambios que hoy pasarían inadvertidos."
+ },
+ "en": {
+  "valor": "For each deliberately introduced error that your tests let through, you learn whether it is a gap worth closing or a change no data could tell apart, and why.",
+  "antes": "The report says that changing “on reaching 80%” to “above 80%” breaks no test. It is a list of lines and nobody knows whether it matters.",
+  "despues": "The agent explains that it affects the warning rule and is a gap: at €320 of €400 it must warn. It proposes that test and ranks it near the top, as the rule is approved.",
+  "queda": "A proposal in docs/reviews/REV-NNNN.md, or the project’s review file, with each mutant (the altered version of the code), its classification and the suggested test. No code or tests change.",
+  "comprobar": "Count the survivors in the mutation report and in the review: they should match. Each gap has to come with an input and its expected result.",
+  "noUsar": "Without a report from a mutation tool, which alters the code and reruns the tests, there is nothing to review. Another prompt covers inventing alterations from the rules.",
+  "modelo": "It reads the rules in the specification to judge each survivor of an existing report and creates a review with the proposed tests.",
+  "negocio": "It protects the exact threshold of the budget warning and the monthly total calculation against changes that would slip through today."
+ }
+}

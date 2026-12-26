@@ -1,0 +1,38 @@
+{
+ "id": "P-101",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "proposal"
+  ],
+  "lee": [
+   "requirement"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Contestas como mucho cinco preguntas, una cada vez y con una opción ya propuesta, empezando por las que más cambiarían el diseño. Cada respuesta queda escrita antes de planificar.",
+  "antes": "La especificación del reparto no dice quién se queda el céntimo que sobra de 10,00 € entre tres, ni si se puede repartir solo entre dos. El agente planifica suponiendo, y Marta lo descubre con la pantalla hecha.",
+  "despues": "El agente pregunta primero si un gasto puede repartirse entre dos, porque cambia los datos guardados, y propone que sí. Marta responde. Después pregunta por el céntimo y apunta cada decisión antes de planificar.",
+  "queda": "Las decisiones, en el apartado «Aclaraciones» de `changes/<cambio>/proposal.md`, o donde el proyecto guarde las aclaraciones de la especificación.",
+  "comprobar": "Lanza la petición y cuenta: llega una sola pregunta por mensaje, con su opción recomendada, y no pasan de cinco. Tras responder, abre proposal.md y busca tu respuesta en «Aclaraciones».",
+  "noUsar": "Cuando la especificación no deja nada importante sin decidir, o el cambio es tan pequeño que equivocarse se arregla en un minuto.",
+  "modelo": "Lee la especificación y añade a la propuesta de cambio las aclaraciones que salen de tus respuestas.",
+  "negocio": "Aclara cómo se calcula la parte de cada persona a partir del importe antes de que se diseñe la pantalla de reparto."
+ },
+ "en": {
+  "valor": "You answer at most five questions, one at a time and each with a suggested option, starting with those that would change the design most. Every answer is written down before planning.",
+  "antes": "The specification for splitting does not say who takes the spare cent of €10.00 split three ways, or whether two people can split alone. The agent plans on guesses, and Marta finds out once the screen is built.",
+  "despues": "The agent first asks whether an expense can be split between two, because that changes the stored data, and suggests yes. Marta answers. Then it asks about the cent and records each decision before planning.",
+  "queda": "The decisions, in the “Aclaraciones” (clarifications) section of `changes/<change>/proposal.md`, or wherever the project keeps clarifications to the specification.",
+  "comprobar": "Run the prompt and count: one question arrives per message, with its recommended option, and never more than five. After answering, open proposal.md and look for your answer among the clarifications.",
+  "noUsar": "When the specification leaves nothing important undecided, or the change is so small that a wrong guess takes a minute to put right.",
+  "modelo": "It reads the specification and adds to the change proposal the clarifications that come out of your answers.",
+  "negocio": "It settles how each person's share is worked out from the amount before the splitting screen is designed."
+ }
+}

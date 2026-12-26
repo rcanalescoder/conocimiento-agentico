@@ -2,7 +2,7 @@
 // (build/modelo-pagina.mjs) los copia en modelo-datos.js. Los rótulos del modelo vienen de sus diccionarios.
 const es = {
   pagina: 'El modelo del proyecto · hardMent', titulo: 'El modelo del proyecto', salto: 'Saltar al contenido', barra: 'Catálogo de activos agénticos',
-  explorar: 'Explorar', arranque: 'Petición de inicio', pestana: 'Modelo del proyecto', visor: 'Visor', glosario: 'Glosario', guia: 'Guía explicada',
+  explorar: 'Explorar', fichas: 'Fichas', arranque: 'Petición de inicio', pestana: 'Modelo del proyecto', visor: 'Visor', glosario: 'Glosario', guia: 'Guía explicada',
   entradilla: 'Qué fichas tiene un proyecto, dónde vive cada una, qué datos lleva y cómo se enlazan.',
   idioma: 'Idioma', modelo: 'Modelo', enObras: '3.0 · en obras', planoAria: 'Plano del modelo',
   aviso: 'El 3.0 está en obras: se puede usar y descargar, pero la revisión independiente todavía no lo da por conforme y algún nombre puede cambiar.',
@@ -38,7 +38,7 @@ const es = {
 };
 const en = {
   pagina: 'The project model · hardMent', titulo: 'The project model', salto: 'Skip to content', barra: 'Agentic assets catalogue',
-  explorar: 'Explore', arranque: 'Starter prompt', pestana: 'Project model', visor: 'Viewer', glosario: 'Glossary', guia: 'Explanatory guide',
+  explorar: 'Explore', fichas: 'Item sheets', arranque: 'Starter prompt', pestana: 'Project model', visor: 'Viewer', glosario: 'Glossary', guia: 'Explanatory guide',
   entradilla: 'Which records a project has, where each one lives, what data it holds and how they link together.',
   idioma: 'Language', modelo: 'Model', enObras: '3.0 · under construction', planoAria: 'Model map',
   aviso: 'Version 3.0 is under construction: you can use and download it, but the independent review has not yet approved it and some names may change.',

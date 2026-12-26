@@ -1,0 +1,39 @@
+{
+ "id": "P-103",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "deltas",
+   "plan",
+   "tasks",
+   "constitution"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "budget",
+  "budget-left"
+ ],
+ "es": {
+  "valor": "Recibes una revisión ordenada por gravedad de lo que no encaja entre requisitos, plan y tareas, sin que el agente toque ningún fichero mientras la hace.",
+  "antes": "El cambio de presupuestos tiene un requisito para avisar al 80 % sin ninguna tarea, y una tarea de exportar a PDF que nadie pidió. Además, «presupuesto» significa el máximo en un sitio y lo que queda en otro.",
+  "despues": "El agente enumera primero el aviso sin tarea, luego la tarea de PDF sin requisito y el doble significado de «presupuesto». Marta decide qué arreglar y los documentos siguen como estaban.",
+  "queda": "No escribe nada en el proyecto. La revisión llega en la conversación: requisitos sin tarea, tareas sin requisito, palabras con dos significados y contradicciones con la constitución, ordenados por gravedad.",
+  "comprobar": "Quita una tarea a propósito y pide la revisión. El requisito que queda sin cubrir tiene que aparecer en la lista, y `git status` (la orden que enseña ficheros modificados) no debe mostrar cambios.",
+  "noUsar": "Antes de que existan el plan y las tareas, porque no hay nada que cruzar. Si quieres que el agente corrija lo que encuentre, tendrás que pedírselo aparte.",
+  "modelo": "Lee los requisitos propuestos, el plan y las tareas del cambio y los contrasta con la constitución, sin modificarlos.",
+  "negocio": "Aclara la diferencia entre el presupuesto de 400 € y lo que queda de él, dos cosas que no pueden llamarse igual."
+ },
+ "en": {
+  "valor": "You get a review, ordered by severity, of what does not fit between requirements, plan and tasks, without the agent touching any file while it does it.",
+  "antes": "The budget change has a requirement to warn at 80% with no task, and a PDF export task nobody asked for. Also, “budget” means the maximum in one place and what is left in another.",
+  "despues": "The agent lists first the warning with no task, then the PDF task with no requirement and the double meaning of “budget”. Marta decides what to fix and the documents stay as they were.",
+  "queda": "It writes nothing in the project. The review arrives in the conversation: requirements without tasks, tasks without requirements, words with two meanings and clashes with the constitution, ordered by severity.",
+  "comprobar": "Deliberately remove a task and ask for the review. The uncovered requirement has to appear in the list, and `git status` (the command showing modified files) should show no changes.",
+  "noUsar": "Before the plan and tasks exist, as there is nothing to compare. If you want the agent to correct what it finds, you have to ask for that separately.",
+  "modelo": "It reads the change's proposed requirements, plan and tasks and compares them with the constitution, without modifying them.",
+  "negocio": "It clarifies the difference between the €400 budget and the budget left, two things that cannot share one name."
+ }
+}

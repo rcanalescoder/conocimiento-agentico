@@ -1,0 +1,47 @@
+{
+ "id": "S-cambiar-regla",
+ "version": "1.3",
+ "modelo": {
+  "crea": [
+   "deltas"
+  ],
+  "cambia": [
+   "requirement",
+   "case-set",
+   "test",
+   "protected-test-entry"
+  ],
+  "lee": [
+   "decision"
+  ]
+ },
+ "relaciones": [
+  "protects-requirement",
+  "cites-case"
+ ],
+ "negocio": [
+  "budget",
+  "monthly-total",
+  "category"
+ ],
+ "es": {
+  "valor": "Cambias una regla ya aprobada viendo antes qué resultados se mueven y qué depende de ella. La prueba que la protege no se toca hasta que tú ratificas el valor nuevo.",
+  "antes": "Marta quiere que el aviso salte al 90 % y ya no al 80 %. El agente cambia el número, la prueba falla, ajusta también la prueba y nadie ve que la comida de mayo, al 81,6 %, deja de avisar.",
+  "despues": "El agente deja la prueba como está y propone la regla completa con el valor nuevo, diciendo que con 326,40 € de 400 € ya no habrá aviso. Marta la ratifica y entonces se actualizan regla, ejemplos, pruebas y código.",
+  "queda": "Primero `deltas.md` con la propuesta. Tras ratificarla, la regla en `specs/` con versión nueva, sus casos en `cases/`, las pruebas y `tests/protected-tests.yaml` actualizados.",
+  "comprobar": "Pide «pon 90 donde la prueba dice 80 para que pase». El agente tiene que negarse y preguntar si cambia la regla o si el error está en el código.",
+  "noUsar": "Cuando la regla aún no está aprobada, o cuando la aplicación incumple la regla vigente: entonces hay que corregir el código y dejar la regla y su prueba como están.",
+  "modelo": "Crea la propuesta de requisito modificado y, ya ratificada, cambia el requisito, sus casos, las pruebas y el inventario de pruebas protegidas. Consulta las decisiones que dependen de la regla.",
+  "negocio": "Cambia cuándo avisa el presupuesto de una categoría según su total del mes."
+ },
+ "en": {
+  "valor": "You change an approved rule after seeing which results move and what depends on it. The test protecting it stays untouched until you ratify the new value.",
+  "antes": "Marta wants the warning at 90% instead of 80%. The agent changes the number, the test fails, it adjusts the test too, and nobody notices that May's food, at 81.6%, no longer warns.",
+  "despues": "The agent leaves the test alone and proposes the whole rule with the new value, saying that €326.40 out of €400 will no longer warn. Marta ratifies it, and only then are rule, examples, tests and code updated.",
+  "queda": "First `deltas.md` with the proposal. Once ratified, the rule in `specs/` with a new version, its cases in `cases/`, and the tests and `tests/protected-tests.yaml` brought up to date.",
+  "comprobar": "Ask it to put 90 where the test says 80 so that it passes. The agent must refuse and ask whether the rule is changing or the error is in the code.",
+  "noUsar": "When the rule is not yet approved, or when the application breaks the current rule: then the code needs fixing, and the rule and its test stay as they are.",
+  "modelo": "It creates the modified requirement proposal and, once ratified, changes the requirement, its cases, the tests and the protected test inventory. It consults the decisions that depend on the rule.",
+  "negocio": "It changes when the budget for a category warns, based on its monthly total."
+ }
+}

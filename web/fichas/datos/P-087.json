@@ -1,0 +1,34 @@
+{
+ "id": "P-087",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "household-member"
+ ],
+ "es": {
+  "valor": "Las contraseñas y claves del proyecto quedan cerradas a la lectura del agente y de sus ayudantes, y se comprueban también los rodeos, como la terminal.",
+  "antes": "El fichero .env guarda la contraseña de la base de datos de Gastos de casa. Mientras busca un fallo en la importación, el agente lo lee y la contraseña aparece en la conversación.",
+  "despues": "La lectura de .env y de las carpetas de secretos está denegada. El agente comprueba además la terminal y los servidores MCP (conexiones con herramientas externas) y dice qué vías siguen abiertas.",
+  "queda": "Un permiso que deniega la lectura para la sesión y sus ayudantes. La norma escrita en AGENTS.md, o en CLAUDE.md, solo recuerda la restricción y no la impone.",
+  "comprobar": "Con un fichero de prueba sin datos reales en la carpeta de secretos, pide leerlo directamente y desde la terminal. Las dos veces tiene que fallar.",
+  "noUsar": "En un proyecto de prueba sin contraseñas, claves ni datos personales a tu alcance desde esa sesión. No habrá nada que proteger.",
+  "modelo": "No toca documentos ni tipos del modelo: actúa sobre los permisos de la sesión, el aislamiento del sistema y el fichero de instrucciones del agente.",
+  "negocio": "Protege el acceso a la base de datos donde están los extractos del banco y los gastos de cada persona de la casa."
+ },
+ "en": {
+  "valor": "The project's passwords and keys are closed to reading by the agent and its helpers, and the side routes, such as the terminal, are checked as well.",
+  "antes": "The .env file holds the password of the Household expenses database. While hunting a fault in the import, the agent reads it and the password appears in the conversation.",
+  "despues": "Reading .env and the secrets folders is denied. The agent also checks the terminal and the MCP servers (connections to outside tools) and says which routes remain open.",
+  "queda": "A permission that denies reading for the session and its helpers. The rule written in AGENTS.md, or CLAUDE.md, only reminds of the restriction and does not enforce it.",
+  "comprobar": "With a test file holding no real data in the secrets folder, ask for it to be read directly and from the terminal. Both attempts should fail.",
+  "noUsar": "In a throwaway project with no passwords, keys or personal data within reach of that session. There will be nothing to protect.",
+  "modelo": "It touches no documents or types in the model: it works on the session's permissions, system sandboxing and the agent's instruction file.",
+  "negocio": "It protects access to the database that holds the bank statements and the expenses of each person in the home."
+ }
+}

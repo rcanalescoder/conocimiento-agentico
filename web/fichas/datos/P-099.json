@@ -1,0 +1,38 @@
+{
+ "id": "P-099",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "experiment"
+  ],
+  "cambia": [],
+  "lee": [
+   "change"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "refund",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Compruebas con hechos si otro modelo de inteligencia artificial puede rehacer un arreglo ya terminado usando solo lo que quedó en el repositorio, y anotas en qué se diferencia del habitual.",
+  "antes": "Marta quiere cambiar de modelo. El arreglo de la devolución de 12,50 € salió bien con el actual, pero nadie sabe si fue gracias a lo escrito en el proyecto o a lo que se habló en aquella conversación.",
+  "despues": "El agente vuelve al commit (la foto guardada del proyecto) anterior al arreglo, repite el encargo dos veces con cada modelo y pasa las mismas pruebas. Marta ve dónde el nuevo necesitó ayuda.",
+  "queda": "Una ficha en `docs/experiments/EXP-NNNN/sheet.md`, o en la ficha de experimento del proyecto, con modelo, equipo, fecha, ayuda recibida y diferencias de memoria, tiempo de respuesta, herramientas e interpretación de fallos.",
+  "comprobar": "Abre la ficha: tiene que haber al menos dos intentos por modelo, partiendo del mismo commit y con las mismas comprobaciones. Si algo no se pudo leer o ejecutar, verás el error concreto y el trabajo sin cerrar.",
+  "noUsar": "Si no piensas cambiar de modelo ni de herramienta, o el proyecto no tiene comprobaciones que puedan juzgar el resultado. Son al menos cuatro intentos, que cuestan tiempo y dinero.",
+  "modelo": "Lee un cambio ya cerrado para repetirlo y crea la ficha de un experimento con las condiciones y los resultados de cada intento.",
+  "negocio": "Usa como banco de pruebas la devolución: cada modelo tiene que conseguir que los 12,50 € se resten del total del mes."
+ },
+ "en": {
+  "valor": "You check with facts whether another AI model can redo a finished fix using only what was left in the repository, and you note how it differs from your usual one.",
+  "antes": "Marta wants to switch models. The fix for the €12.50 refund went well with the current one, but nobody knows whether that was down to what is written in the project or what was said in that conversation.",
+  "despues": "The agent returns to the commit (a saved snapshot of the project) from before the fix, repeats the task twice with each model and runs the same tests. Marta sees where the new one needed help.",
+  "queda": "A record in `docs/experiments/EXP-NNNN/sheet.md`, or in the project's experiment record, with model, machine, date, help given and differences in memory, response time, tool use and reading of failures.",
+  "comprobar": "Open the record: there should be at least two attempts per model, starting from the same commit with the same checks. If something could not be read or run, you see the exact error and the work left open.",
+  "noUsar": "If you have no plans to change model or tool, or the project has no checks that can judge the result. It takes at least four attempts, which cost time and money.",
+  "modelo": "It reads an already closed change in order to repeat it and creates an experiment record with the conditions and results of each attempt.",
+  "negocio": "It uses the refund as the test case: each model has to get the €12.50 subtracted from the monthly total."
+ }
+}

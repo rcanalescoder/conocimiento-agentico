@@ -1,0 +1,36 @@
+{
+ "id": "P-002",
+ "version": "1.1",
+ "modelo": {
+  "crea": [
+   "characterisation"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Antes de tocar una parte sin pruebas, guardas lo que devuelve hoy con datos fijos, y así cualquier diferencia que aparezca después del cambio queda a la vista.",
+  "antes": "El agente reordena el código que reparte gastos, que no tiene pruebas. Ahora 10,00 € entre tres salen como 3,33 € cada uno y Luis lo descubre semanas más tarde al cuadrar las cuentas.",
+  "despues": "Antes de reordenar, el agente anota que hoy 10,00 € dan 3,34 €, 3,33 € y 3,33 €. Tras el cambio repite la prueba, falla, y el céntimo perdido aparece en ese mismo momento.",
+  "queda": "Pruebas en tests/characterisation/ (o donde las guarde el proyecto), marcadas como fotografía del comportamiento actual, y preguntas sobre las salidas que parezcan un fallo. No entran en tests/protected-tests.yaml, la lista de pruebas protegidas.",
+  "comprobar": "Ejecútalas dos veces sin tocar nada y tienen que pasar igual las dos. Después altera a propósito el redondeo del reparto y alguna tiene que fallar.",
+  "noUsar": "Si el módulo ya tiene pruebas que cubren lo que vas a cambiar, o si vas a sustituirlo entero por un comportamiento distinto y lo de hoy no importa.",
+  "modelo": "Crea pruebas de caracterización, que describen lo que hace hoy el código y quedan fuera de las pruebas protegidas porque nadie ha aprobado ese comportamiento.",
+  "negocio": "Conserva cómo se calcula hoy la parte de cada persona a partir del importe, incluidas las rarezas que haya que preguntar."
+ },
+ "en": {
+  "valor": "Before touching an untested part, you record what it returns today with fixed data, so that any difference appearing after the change is plain to see.",
+  "antes": "The agent tidies up the code that splits expenses, which has no tests. Now €10.00 split three ways gives €3.33 each, and Luis finds out weeks later when balancing the accounts.",
+  "despues": "Before tidying up, the agent records that today €10.00 gives €3.34, €3.33 and €3.33. After the change it reruns the test, it fails, and the lost cent shows up there and then.",
+  "queda": "Tests in tests/characterisation/ (or wherever the project keeps them), marked as a snapshot of current behaviour, plus questions about outputs that look wrong. They stay out of tests/protected-tests.yaml, the list of protected tests.",
+  "comprobar": "Run them twice without touching anything and both runs have to pass. Then deliberately alter the rounding of the split and at least one has to fail.",
+  "noUsar": "If the module already has tests covering what you are about to change, or if you are replacing it entirely with different behaviour and today’s does not matter.",
+  "modelo": "It creates characterisation tests, which describe what the code does today and stay out of the protected tests because nobody has approved that behaviour.",
+  "negocio": "It preserves how each person’s share is worked out from the amount today, including any oddities that need asking about."
+ }
+}

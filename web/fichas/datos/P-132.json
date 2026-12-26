@@ -1,0 +1,34 @@
+{
+ "id": "P-132",
+ "version": "1.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "amount",
+  "expense"
+ ],
+ "es": {
+  "valor": "Los errores del modelo se corrigen antes de generar código a partir de él, y las restricciones que el modelo no sabe expresar te llegan dichas, en lugar de quedarse escondidas en un comentario.",
+  "antes": "El modelo del gasto dice en un comentario que el importe debe ser mayor que cero. El agente genera el código sin validar y Luis puede guardar desde el móvil un gasto de 0 €.",
+  "despues": "El agente valida el modelo antes de generar y avisa de que no puede expresar «mayor que cero» con los decoradores (las anotaciones del modelo). Marta sabe que esa regla hay que programarla aparte.",
+  "queda": "El modelo corregido antes de la generación y, en la conversación, la lista de restricciones que no se pueden expresar. La petición no dice en qué fichero anotarlas.",
+  "comprobar": "Introduce a propósito un error en el modelo, como un tipo que no existe, y pide generar. El agente tiene que enseñarte el error y corregirlo antes de generar nada.",
+  "noUsar": "Si el proyecto escribe su código a mano y no tiene un modelo del que generarlo, no hay nada que validar antes.",
+  "modelo": "No toca ningún documento de la lista. Actúa sobre el modelo del que se genera código, que valida y corrige antes de generar.",
+  "negocio": "Protege la regla de que un gasto tiene un importe válido: si el modelo no puede exigirla, te enteras y decides dónde comprobarla."
+ },
+ "en": {
+  "valor": "Errors in the model are fixed before code is generated from it, and you are told about any constraint the model cannot express instead of it being left hidden in a comment.",
+  "antes": "The expense model says in a comment that the amount must be above zero. The agent generates the code without validating, and Luis can save an expense of €0 from his phone.",
+  "despues": "The agent validates the model before generating and reports that it cannot express \"above zero\" with decorators (the model's annotations). Marta knows that rule must be programmed separately.",
+  "queda": "The model, corrected before generation, and in the conversation a list of the constraints that cannot be expressed. The prompt does not say which file to record them in.",
+  "comprobar": "Deliberately put an error in the model, such as a type that does not exist, and ask for generation. The agent has to show you the error and fix it before generating anything.",
+  "noUsar": "If the project writes its code by hand and has no model to generate it from, there is nothing to validate beforehand.",
+  "modelo": "It touches none of the listed documents. It works on the model that code is generated from, validating and correcting it before generation.",
+  "negocio": "It protects the rule that an expense has a valid amount: if the model cannot enforce it, you find out and decide where to check it."
+ }
+}

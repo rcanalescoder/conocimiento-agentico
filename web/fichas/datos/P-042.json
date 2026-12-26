@@ -1,0 +1,37 @@
+{
+ "id": "P-042",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "closing",
+   "lessons"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "spending-date",
+  "bank-statement"
+ ],
+ "es": {
+  "valor": "Lo que se descubre a mitad de un cambio se convierte en una corrección concreta de la especificación, el código o una regla, y en el siguiente cambio está escrito aunque nadie recuerde la conversación.",
+  "antes": "Al importar el extracto, el agente descubre que la fecha del banco no siempre es el día en que se pagó. Lo comenta y lo arregla ahí. Meses después, Noa repite el mismo error con otra importación.",
+  "despues": "El hallazgo se apunta con su consecuencia: la especificación aclara qué fecha vale y el cierre anota que conviene una prueba. Cuando Noa prepara la otra importación, lo encuentra escrito.",
+  "queda": "En changes/<cambio>/closing.md, un apartado «Aprendizajes» con lo que debería ser un script o una regla. Si llevas lecciones comunes, además, una entrada en docs/lessons.md o donde ya las guardes.",
+  "comprobar": "Cierra un cambio en el que haya aparecido algo imprevisto y abre closing.md. Cada hallazgo debe decir qué cambia en la especificación, en el código o en una regla.",
+  "noUsar": "En un cambio rutinario sin ninguna sorpresa, como mover un botón, no hay nada que apuntar. Distinto de la lista de pendientes, esto recoge lo aprendido, no lo que falta hacer.",
+  "modelo": "Cambia el cierre del cambio para anotar los aprendizajes y, si el proyecto las lleva, las lecciones comunes para otros cambios.",
+  "negocio": "Aclara que la fecha del gasto es el día en que se pagó, también en los movimientos que vienen del extracto del banco."
+ },
+ "en": {
+  "valor": "What is discovered halfway through a change becomes a definite correction to the specification, the code or a rule, and is written down for the next change even if nobody remembers the conversation.",
+  "antes": "While importing the statement, the agent finds that the bank's date is not always the day of payment. It mentions this and fixes it there. Months later, Noa repeats the mistake with another import.",
+  "despues": "The finding is noted with its consequence: the specification makes clear which date counts and the closing notes that a test is advisable. When Noa prepares the other import, it is there in writing.",
+  "queda": "In changes/<change>/closing.md, a ‘Lessons’ section listing what should be a script or a rule. If you keep shared lessons, also an entry in docs/lessons.md or wherever you keep them.",
+  "comprobar": "Close a change in which something unexpected turned up and open closing.md. Each finding should say what changes in the specification, the code or a rule.",
+  "noUsar": "In a routine change with no surprises, such as moving a button, there is nothing to note. Unlike a task list, this records what was learnt, not what is left to do.",
+  "modelo": "It changes the closing document of the change to record lessons and, if the project keeps them, the shared lessons for other changes.",
+  "negocio": "It makes clear that the spending date is the day of payment, including for transactions that come from the bank statement."
+ }
+}

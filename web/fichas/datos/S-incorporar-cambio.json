@@ -1,0 +1,45 @@
+{
+ "id": "S-incorporar-cambio",
+ "version": "1.4",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "requirement",
+   "case-set",
+   "change"
+  ],
+  "lee": [
+   "proposal",
+   "deltas",
+   "closing",
+   "execution"
+  ]
+ },
+ "relaciones": [
+  "has-case"
+ ],
+ "negocio": [
+  "budget",
+  "category"
+ ],
+ "es": {
+  "valor": "Las reglas vigentes pasan a decir lo que aprobaste, en el mismo envío que el código, y se guarda la carpeta que explica por qué se cambió. Si el texto varió después de aprobarlo, se para.",
+  "antes": "El código ya avisa al 80 % del presupuesto, pero la regla vigente no lo menciona y la propuesta sigue abierta. Meses después, Noa no sabe si aquello se aprobó o era un borrador.",
+  "despues": "El agente comprueba que la propuesta aprobada no ha cambiado, pasa la regla del aviso a specs/, archiva la carpeta del cambio y espera las comprobaciones antes de unirlo todo.",
+  "queda": "La regla en specs/ con quién la aprobó y cuándo, sus ejemplos en cases/ y la carpeta del cambio dentro de changes/archive/, todo en la misma petición de unión del código.",
+  "comprobar": "Edita una línea de deltas.md después de aprobarlo y pide que incorpore el cambio. El agente tiene que avisar de que la aprobación ya no vale y detenerse.",
+  "noUsar": "Si falta la aprobación o el texto propuesto ha cambiado desde entonces. No sirve para aprobar nada ni para redactar la regla.",
+  "modelo": "Lee la propuesta, las diferencias y la evidencia de las pruebas, y actualiza los requisitos y sus casos. Mueve la carpeta del cambio al archivo.",
+  "negocio": "Deja en las reglas vigentes lo acordado sobre el presupuesto de cada categoría, para que no haya que buscarlo en conversaciones."
+ },
+ "en": {
+  "valor": "The current rules come to say what you approved, in the same submission as the code, and the folder explaining why it changed is kept. If the text shifted after approval, it stops.",
+  "antes": "The code already warns at 80% of the budget, but the current rule does not mention it and the proposal is still open. Months later, Noa cannot tell whether it was approved or a draft.",
+  "despues": "The agent checks that the approved proposal has not changed, moves the warning rule into specs/, archives the change folder and waits for the checks before merging it all.",
+  "queda": "The rule in specs/ with who approved it and when, its examples in cases/ and the change folder inside changes/archive/, all in the same pull request as the code.",
+  "comprobar": "Edit a line of deltas.md after approving it and ask for the change to be integrated. The agent has to warn you that the approval no longer holds and stop.",
+  "noUsar": "If approval is missing or the proposed text has changed since. It is not a way to approve anything or to draft the rule.",
+  "modelo": "It reads the proposal, the differences and the test evidence, and updates the requirements and their cases. It moves the change folder to the archive.",
+  "negocio": "It puts what was agreed about each category's budget into the current rules, so that nobody has to hunt for it in old conversations."
+ }
+}

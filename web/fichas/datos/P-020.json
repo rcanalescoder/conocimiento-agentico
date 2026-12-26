@@ -1,0 +1,34 @@
+{
+ "id": "P-020",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "receipt"
+ ],
+ "es": {
+  "valor": "La conversación no se llena de ficheros enteros ni de registros interminables, y los borradores del agente quedan juntos en una carpeta que puedes borrar sin miedo.",
+  "antes": "Para arreglar la importación del extracto, el agente abre el CSV entero y registros antiguos, y deja en la raíz varios ficheros de prueba mezclados con la aplicación.",
+  "despues": "El agente busca solo las líneas del extracto que fallan, guarda el registro largo en un fichero y prueba dentro de throwaway. La raíz queda como estaba.",
+  "queda": "Los ficheros auxiliares dentro de la carpeta throwaway y, si algo se recorta, el registro largo en un fichero. No escribe ningún documento sobre el proyecto.",
+  "comprobar": "Al acabar la tarea, borra la carpeta throwaway entera y ejecuta las pruebas. Todo tiene que seguir funcionando igual, porque nada dependía de ella.",
+  "noUsar": "En un proyecto de muy pocos ficheros y tareas cortas. Ahí abrir un fichero entero no llena la conversación y andar recortando solo estorba.",
+  "modelo": "No toca ningún documento del modelo. Actúa sobre lo que el agente lee y muestra en la conversación y sobre dónde deja sus ficheros temporales.",
+  "negocio": "No cambia ningún término. En el ejemplo afecta a cómo se leen el extracto y los justificantes: solo la parte necesaria y sin dejar copias sueltas."
+ },
+ "en": {
+  "valor": "The conversation does not fill up with whole files and endless logs, and the agent's drafts stay together in one folder you can delete without worry.",
+  "antes": "To fix the bank statement import, the agent opens the whole CSV and old logs, and leaves several test files at the root mixed in with the application.",
+  "despues": "The agent searches only for the statement lines that fail, saves the long log to a file and experiments inside throwaway. The root stays as it was.",
+  "queda": "The auxiliary files inside the throwaway folder and, where output is trimmed, the long log in a file. It writes no document about the project.",
+  "comprobar": "When the task ends, delete the whole throwaway folder and run the tests. Everything should work as before, because nothing depended on it.",
+  "noUsar": "In a project with very few files and short tasks. Opening a whole file there does not fill the conversation and trimming only gets in the way.",
+  "modelo": "It touches no document in the model. It acts on what the agent reads and shows in the conversation and on where it leaves temporary files.",
+  "negocio": "It changes no terms. In the example it affects how the statement and receipts are read: only the part needed, leaving no stray copies."
+ }
+}

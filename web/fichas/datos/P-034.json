@@ -1,0 +1,36 @@
+{
+ "id": "P-034",
+ "version": "2.2",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "contract"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "receipt",
+  "expense"
+ ],
+ "es": {
+  "valor": "Dejas decidido qué hace tu aplicación cuando otro servicio del que depende tarda o falla: cuánto espera, qué contesta, cuántas veces reintenta y cómo evita hacer lo mismo dos veces.",
+  "antes": "Las fotos de los justificantes se guardan en un servicio externo que un día no responde. La pantalla de Luis se queda esperando, pulsa otra vez y aparecen dos gastos de 84,30 € del mismo supermercado.",
+  "despues": "La aplicación deja de esperar al llegar al tiempo fijado y avisa a Luis. Antes de reintentar comprueba si la foto llegó a guardarse, así que queda un solo gasto de 84,30 € con su justificante.",
+  "queda": "En el contrato del servicio, dentro de contracts/ o donde ya lo guardes, la respuesta ante un fallo. En el código, el tiempo de espera, los reintentos limitados y un cortacircuitos que deja de llamar tras fallos seguidos y lo registra.",
+  "comprobar": "En el entorno de pruebas, haz que el servicio externo no conteste y adjunta un justificante. La pantalla debe responder en el tiempo previsto, sin gastos duplicados, y el registro debe mostrar el cortacircuitos.",
+  "noUsar": "Si tu aplicación no llama a ningún servicio de fuera. Leer un fichero CSV que Marta sube desde su ordenador no necesita cortacircuitos ni reintentos.",
+  "modelo": "Cambia los contratos, que describen cómo se habla con un servicio, para que digan también qué se responde cuando falla.",
+  "negocio": "Protege el justificante y su gasto: un fallo del servicio de fotos no debe apuntar el gasto dos veces ni perderlo sin avisar."
+ },
+ "en": {
+  "valor": "You settle what your app does when another service it relies on is slow or fails: how long it waits, what it replies, how often it retries and how it avoids doing the same thing twice.",
+  "antes": "Receipt photos are stored in an outside service which one day does not answer. Luis's screen keeps waiting, he taps again and two expenses of €84.30 from the same supermarket appear.",
+  "despues": "The app stops waiting once the set time is up and tells Luis. Before retrying it checks whether the photo was in fact stored, so there is a single €84.30 expense with its receipt.",
+  "queda": "In the service contract, in contracts/ or wherever you already keep it, the reply to a failure. In the code, the timeout, limited retries and a circuit breaker, which stops calling after repeated failures and records it.",
+  "comprobar": "In the test environment, stop the outside service answering and attach a receipt. The screen should reply within the set time, with no duplicate expense, and the log should show the circuit breaker.",
+  "noUsar": "If your app calls no outside service. Reading a CSV file that Marta uploads from her computer needs neither a circuit breaker nor retries.",
+  "modelo": "It changes the contracts, which describe how to talk to a service, so that they also say what is returned when it fails.",
+  "negocio": "It protects the receipt and its expense: a fault in the photo service should neither note the expense twice nor lose it without saying so."
+ }
+}

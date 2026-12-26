@@ -1,0 +1,35 @@
+{
+ "id": "P-052",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "receipt",
+  "bank-statement",
+  "household-member"
+ ],
+ "es": {
+  "valor": "Cada tarea pasa por un examen automático del código en busca de descuidos de seguridad y de las bibliotecas que se añaden, aunque pidas solo una pantalla. Un fallo ahí pesa igual que una prueba rota.",
+  "antes": "Marta pide adjuntar la foto del justificante y no menciona la seguridad. El agente añade una biblioteca con un fallo conocido, la pantalla funciona y el cambio se da por terminado.",
+  "despues": "La misma petición incluye el análisis estático (una revisión automática del código sin ejecutarlo) y la de dependencias. La biblioteca da un fallo y el agente lo trata antes de terminar.",
+  "queda": "El código revisado y el resultado de los dos análisis, que pueden detener la tarea. La petición no fija qué herramienta usar ni en qué fichero guardar el informe.",
+  "comprobar": "Pide un cambio pequeño sin hablar de seguridad y comprueba que el agente ejecuta los dos análisis. Si uno falla, no debe decir que ha terminado.",
+  "noUsar": "En un ensayo local que se va a borrar, sin datos de nadie. Montar las herramientas de análisis para eso lleva más tiempo que la propia prueba.",
+  "modelo": "No toca ningún documento de la lista. Actúa sobre el código y las bibliotecas de cada tarea, con especial cuidado en los primeros módulos, que luego se copian.",
+  "negocio": "Protege los justificantes y el extracto del banco, que contienen datos de la casa, desde la primera pantalla que los maneja."
+ },
+ "en": {
+  "valor": "Every task goes through an automatic examination of the code for security slips and of the libraries being added, even if you only ask for a screen. A failure there counts the same as a broken test.",
+  "antes": "Marta asks to attach a photo of the receipt and does not mention security. The agent adds a library with a known flaw, the screen works and the change is called finished.",
+  "despues": "The same request includes static analysis (an automatic review of the code without running it) and a dependency review. The library raises a failure and the agent deals with it before finishing.",
+  "queda": "The reviewed code and the results of both analyses, which can stop the task. The prompt does not say which tool to use or where to keep the report.",
+  "comprobar": "Ask for a small change without mentioning security and check that the agent runs both analyses. If either fails, it must not say it has finished.",
+  "noUsar": "In a local trial that will be deleted and holds nobody's data. Setting up the analysis tools for that takes longer than the trial itself.",
+  "modelo": "It touches no document on the list. It acts on the code and libraries of each task, with particular care in the first modules, which are copied later.",
+  "negocio": "It protects the receipts and the bank statement, which hold the household's data, from the first screen that handles them."
+ }
+}

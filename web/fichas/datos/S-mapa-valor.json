@@ -1,0 +1,44 @@
+{
+ "id": "S-mapa-valor",
+ "version": "1.3",
+ "modelo": {
+  "crea": [
+   "requirement",
+   "case-set",
+   "test"
+  ],
+  "cambia": [
+   "agent-knowledge"
+  ],
+  "lee": []
+ },
+ "relaciones": [
+  "has-case",
+  "cites-case"
+ ],
+ "negocio": [
+  "household-member",
+  "budget",
+  "expense"
+ ],
+ "es": {
+  "valor": "Ves en una página qué le falta a una aplicación que ya funciona y eliges qué completar. Cada punto elegido se cierra con prueba y revisión, se descarta con motivo o espera tu respuesta.",
+  "antes": "Gastos de casa apunta y suma bien, y Marta la da por terminada. Nadie ha mirado qué pasa si ella y Luis cambian a la vez el presupuesto, así que un cambio borra el otro.",
+  "despues": "El agente le cuenta lo que falta con ejemplos suyos y pregunta. Ella elige; el agente provoca los dos cambios simultáneos con una prueba, lo arregla y otro agente intenta demostrar que sigue fallando.",
+  "queda": "El fichero docs/value-map.json con el estado de cada punto y la página docs/value-map.html. Si Marta pide arreglar, además las pruebas, correcciones y documentos de cada cambio.",
+  "comprobar": "Abre docs/value-map.html antes de contestar: tienen que aparecer los puntos sin atender y el programa debe seguir igual, porque el agente no arregla nada hasta que se lo pides.",
+  "noUsar": "Si la aplicación aún no arranca o hay una corrección urgente a medias. Completarlo todo puede llevar horas y gastar bastante, así que puedes pedir solo algunas partes o ninguna.",
+  "modelo": "Crea requisitos, casos y pruebas para lo que se aprueba y corrige, y anota las piezas usadas si el proyecto tiene su registro. El mapa de valor es un fichero aparte.",
+  "negocio": "Saca a la luz qué falta por proteger en los gastos, el presupuesto y lo que puede hacer cada persona de la casa."
+ },
+ "en": {
+  "valor": "A page shows what a working app still lacks and you choose what to complete. Each chosen point is closed with proof and review, discarded with a reason or left awaiting your answer.",
+  "antes": "Household expenses notes and adds up correctly, and Marta considers it finished. Nobody has checked what happens if she and Luis change the budget together, so one change wipes out the other.",
+  "despues": "The agent explains what is missing with her own examples and asks. She chooses; the agent provokes the two changes with a test, fixes it and another agent tries to show it still fails.",
+  "queda": "The file docs/value-map.json with the state of each point and the page docs/value-map.html. If Marta asks for fixes, also the tests, corrections and documents for each change.",
+  "comprobar": "Open docs/value-map.html before answering: the unattended points should be listed and the program unchanged, because the agent fixes nothing until you ask.",
+  "noUsar": "If the app does not start yet or an urgent fix is half done. Completing everything can take hours and cost a fair amount, so you can ask for some parts or none.",
+  "modelo": "It creates requirements, cases and tests for what gets approved and fixed, and records the pieces used if the project keeps that register. The value map is a separate file.",
+  "negocio": "It brings out what still needs protecting in expenses, the budget and what each household member is able to do."
+ }
+}

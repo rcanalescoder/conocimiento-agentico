@@ -1,0 +1,39 @@
+{
+ "id": "P-005",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "deltas"
+  ],
+  "cambia": [],
+  "lee": [
+   "requirement"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "category",
+  "budget",
+  "share"
+ ],
+ "es": {
+  "valor": "Ves tus requisitos agrupados por áreas del negocio, con los que encajan en varias o en ninguna puestos aparte, y nada se mueve hasta que apruebas los nombres.",
+  "antes": "La aplicación acumula reglas sobre presupuestos, reparto e importación en una sola lista. Cuando Luis quiere cambiar el reparto, nadie sabe cuáles le afectan ni a quién consultar.",
+  "despues": "El agente propone áreas como reparto, presupuesto e importación y dice dónde va cada requisito. Señala que «avisar cuando el reparto de un gasto haga pasar el presupuesto» toca dos, y Marta decide dónde queda.",
+  "queda": "Primero, una tabla con identificador, área propuesta, motivo y dudas de cada requisito. Tras tu aprobación, los cambios de nombre en changes/<cambio>/deltas.md, apartado «Renombrados», con el identificador antiguo como alias.",
+  "comprobar": "Cuenta los requisitos de la propuesta y compáralos con los de la lista: no puede faltar ninguno. Antes de aprobar, ningún fichero debe haberse movido ni cambiado de nombre.",
+  "noUsar": "Con pocas reglas, que se leen de un vistazo, o cuando una sola persona decide sobre todo y la agrupación no ayudaría a encontrar ni a repartir nada.",
+  "modelo": "Lee los requisitos actuales y, solo cuando ratificas las áreas, crea los deltas, que son la lista de requisitos que un cambio renombra.",
+  "negocio": "Ordena las reglas sobre categoría, presupuesto y parte para saber cuáles hablan de cada asunto."
+ },
+ "en": {
+  "valor": "You see your requirements grouped by business area, with those that fit several or none set apart, and nothing moves until you approve the names.",
+  "antes": "The app piles up rules about budgets, splitting and importing in a single list. When Luis wants to change the split, nobody knows which rules affect it or whom to ask.",
+  "despues": "The agent proposes areas such as splitting, budget and importing and places each requirement. It points out that “warn when splitting an expense takes spending over budget” touches two, and Marta decides where it goes.",
+  "queda": "First, a table giving each requirement’s identifier, proposed area, reason and doubts. After your approval, the renames under “Renombrados” in changes/<change>/deltas.md, keeping the old identifier as an alias.",
+  "comprobar": "Count the requirements in the proposal against those on the list: none may be missing. Before you approve, no file should have been moved or renamed.",
+  "noUsar": "With only a few rules that can be read at a glance, or when one person decides everything and grouping would not help to find or share out anything.",
+  "modelo": "It reads the current requirements and, only once you ratify the areas, creates the deltas, which list the requirements a change renames.",
+  "negocio": "It sorts the rules about category, budget and share so you know which ones deal with each subject."
+ }
+}

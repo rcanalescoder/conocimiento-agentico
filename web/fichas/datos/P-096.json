@@ -1,0 +1,36 @@
+{
+ "id": "P-096",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "handover"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "budget",
+  "category"
+ ],
+ "es": {
+  "valor": "Si la herramienta o el modelo han cambiado desde la última sesión, lo sabes antes de seguir y ves cómo se porta el nuevo con una tarea ya conocida.",
+  "antes": "Claude Code se ha actualizado desde ayer. El agente sigue sin avisar, cambia el presupuesto por categoría de otra manera y Marta achaca la diferencia a su petición.",
+  "despues": "El agente ve que la versión no coincide con la del relevo, avisa y repite primero una tarea anotada sobre el total por categoría. Marta compara resultado y consumo.",
+  "queda": "La petición no pide escribir nada: el aviso y la comparación llegan en la conversación. Para que funcione, el relevo tiene que traer ya versión, modelo y alguna tarea.",
+  "comprobar": "Cambia de modelo y abre una sesión nueva. Antes de continuar tiene que decirte que no coincide con la última entrada y repetir una tarea apuntada.",
+  "noUsar": "Si el relevo no recoge versiones ni tareas, porque no hay con qué comparar. Tampoco compensa repetir una tarea cara para un cambio mínimo.",
+  "modelo": "Lee el relevo para comparar la versión, el modelo y los datos de una tarea anterior.",
+  "negocio": "Ayuda a detectar que el presupuesto de cada categoría se trate de otra forma tras una actualización, antes de cambiar más cosas."
+ },
+ "en": {
+  "valor": "If the tool or the model has changed since the last session, you know before going on and see how the new one handles a task you already know.",
+  "antes": "Claude Code has updated since yesterday. The agent carries on without saying, changes the budget per category differently and Marta blames the difference on the wording of the request.",
+  "despues": "The agent sees the version does not match the handover, says so and first repeats a recorded task on the total per category. Marta compares result and usage.",
+  "queda": "The prompt asks for nothing to be written: the warning and comparison arrive in the conversation. To work, the handover must already hold a version, a model and some task.",
+  "comprobar": "Switch model and open a new session. Before going on it should tell you this does not match the latest entry and repeat a recorded task.",
+  "noUsar": "If the handover records no versions or tasks, as there is nothing to compare with. Nor is repeating a costly task worthwhile for a tiny change.",
+  "modelo": "It reads the handover to compare the version, the model and the details of an earlier task.",
+  "negocio": "It helps you spot the budget for each category being handled differently after an update, before more is changed."
+ }
+}

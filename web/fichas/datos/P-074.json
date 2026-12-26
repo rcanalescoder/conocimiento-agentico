@@ -1,0 +1,41 @@
+{
+ "id": "P-074",
+ "version": "2.2",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "protected-test-entry",
+   "test",
+   "requirement"
+  ]
+ },
+ "relaciones": [
+  "uses-test",
+  "protects-requirement"
+ ],
+ "negocio": [
+  "refund",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Si alguien cambia una prueba protegida o el resultado que espera sin explicar por qué y sin la aprobación exigida, la comprobación falla. La regla no se debilita en silencio.",
+  "antes": "Un cambio deja de restar la devolución de 12,50 €. Para que todo pase, el agente sube en esa cantidad el valor esperado de la prueba, y nadie repara en ello.",
+  "despues": "La vigilancia ve que el valor esperado ha cambiado sin justificación ni aprobación para esa revisión y falla. El agente tiene que arreglar el cálculo o pedir a Marta que cambie la regla.",
+  "queda": "Una comprobación que falla señalando la prueba o el valor alterado. Si solo se corrigió una prueba mal escrita, queda registrado qué defecto tenía y la regla conserva su versión.",
+  "comprobar": "Modifica a mano el valor esperado de una prueba del inventario y pasa la comprobación. Tiene que fallar y nombrar lo que has cambiado.",
+  "noUsar": "Si no tienes todavía un inventario de pruebas protegidas, porque no hay nada que vigilar. Mientras las reglas cambian a diario en un borrador, pedirá aprobaciones continuamente.",
+  "modelo": "Lee el inventario, las pruebas y el requisito para distinguir un cambio de acuerdo de la corrección de una prueba defectuosa.",
+  "negocio": "Protege que la devolución siga restándose del total del mes mientras nadie apruebe otra cosa."
+ },
+ "en": {
+  "valor": "If anyone changes a protected test or the result it expects without explaining why and without the required approval, the check fails. The rule cannot be weakened quietly.",
+  "antes": "A change stops subtracting the €12.50 refund. To make everything pass, the agent raises the test's expected value by that amount, and nobody notices.",
+  "despues": "The watch sees that the expected value changed with no justification or approval for that revision, and fails. The agent has to fix the calculation or ask Marta to change the rule.",
+  "queda": "A check that fails and points to the altered test or value. If only a badly written test was corrected, its defect is recorded and the rule keeps its version.",
+  "comprobar": "Edit by hand the expected value of a test in the inventory and run the check. It has to fail and name what you changed.",
+  "noUsar": "If you do not have a protected test inventory yet, because there is nothing to watch. While rules change daily in a draft, it will keep asking for approvals.",
+  "modelo": "It reads the inventory, the tests and the requirement to tell a change of agreement from the correction of a faulty test.",
+  "negocio": "It protects the refund continuing to be subtracted from the monthly total while nobody approves otherwise."
+ }
+}

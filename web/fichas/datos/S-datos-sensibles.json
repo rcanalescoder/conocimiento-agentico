@@ -1,0 +1,44 @@
+{
+ "id": "S-datos-sensibles",
+ "version": "1.2",
+ "modelo": {
+  "crea": [
+   "deltas",
+   "case-set",
+   "test"
+  ],
+  "cambia": [
+   "glossary",
+   "domain-model"
+  ],
+  "lee": []
+ },
+ "relaciones": [
+  "is-case-of"
+ ],
+ "negocio": [
+  "bank-statement",
+  "household-member",
+  "receipt"
+ ],
+ "es": {
+  "valor": "Sabes qué datos de tu aplicación hay que proteger y por dónde pasa cada uno: pantallas, base de datos, registros o servicios de fuera. Donde aparece uno que no debe, queda una prueba que falla.",
+  "antes": "Al importar el extracto del banco, el servidor apunta cada línea en su registro, el fichero donde anota lo que va haciendo. El número de cuenta de la casa queda ahí entero y nadie lo ha mirado.",
+  "despues": "El agente marca el número de cuenta como sensible, sigue su recorrido, lo encuentra en el registro y escribe una prueba que falla mientras aparezca entero. También pregunta a Marta cuánto tiempo hay que conservarlo.",
+  "queda": "La marca de cada dato en el modelo o en docs/glossary.md; su recorrido, plazo de conservación y excepciones en docs/security.md; y los requisitos en deltas.md con sus casos en cases/.",
+  "comprobar": "Importa un extracto con un número de cuenta inventado y búscalo en el registro del servidor: no debe salir entero. Si vuelves a escribirlo allí a propósito, la prueba tiene que fallar.",
+  "noUsar": "En cambios que no añaden, leen, guardan ni muestran datos de personas, secretos u otros datos marcados como reservados. No sustituye a una auditoría ni a una evaluación legal de protección de datos.",
+  "modelo": "Añade la marca al glosario o al modelo del dominio, que explica qué representa cada concepto, y crea requisitos, casos y pruebas para los incumplimientos.",
+  "negocio": "Protege los datos del extracto del banco, de las personas de la casa y de los justificantes, cuyas fotos pueden enseñar más de lo que hace falta."
+ },
+ "en": {
+  "valor": "You learn which data in your application needs protecting and where each item travels: screens, database, logs or outside services. Where one shows up that should not, a failing test is left behind.",
+  "antes": "When the bank statement is imported, the server writes each line to its log, the file where it notes what it is doing. The household's account number sits there in full and nobody has looked.",
+  "despues": "The agent marks the account number as sensitive, traces its path, finds it in the log and writes a test that fails while it appears in full. It also asks Marta how long it needs to be kept.",
+  "queda": "Each item's mark in the model or in docs/glossary.md; its path, retention period and exceptions in docs/security.md; and the requirements in deltas.md with their cases in cases/.",
+  "comprobar": "Import a statement with a made-up account number and search the server log for it: it must not appear in full. If you deliberately write it there again, the test has to fail.",
+  "noUsar": "For changes that do not add, read, store or show personal data, secrets or other data marked as restricted. It does not replace an audit or a legal data protection assessment.",
+  "modelo": "It adds the mark to the glossary or to the domain model, which explains what each concept represents, and creates requirements, cases and tests for the breaches.",
+  "negocio": "It protects data from the bank statement, about household members and in receipts, whose photos can show more than is needed."
+ }
+}

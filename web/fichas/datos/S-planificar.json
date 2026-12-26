@@ -1,0 +1,43 @@
+{
+ "id": "S-planificar",
+ "version": "1.3",
+ "modelo": {
+  "crea": [
+   "plan",
+   "tasks"
+  ],
+  "cambia": [],
+  "lee": [
+   "deltas",
+   "proposal",
+   "constitution",
+   "decision",
+   "lessons"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "receipt",
+  "expense"
+ ],
+ "es": {
+  "valor": "Antes de que se toque el código ves cómo se va a hacer el cambio y en qué orden, con tareas pequeñas que dicen qué se verá, qué regla cubren y cómo se comprueban.",
+  "antes": "Marta aprueba que se puedan adjuntar justificantes. El agente empieza por la pantalla, a mitad descubre que no ha pensado dónde guardar las fotos y añade una biblioteca sin decir nada.",
+  "despues": "El agente escribe el plan, señala que la biblioteca nueva necesita una decisión técnica y divide el trabajo en tareas. Marta lee el orden y lo aprueba antes de la primera línea de código.",
+  "queda": "En la carpeta del cambio, plan.md con lo que cambia, los errores previstos y las pruebas, y tasks.md con casillas que el agente va marcando.",
+  "comprobar": "Lee una tarea de tasks.md: tiene que decir qué se verá al acabarla, qué requisito cubre, qué ficheros toca y cómo se comprueba. El código todavía no ha cambiado.",
+  "noUsar": "Si las diferencias propuestas aún no están aprobadas o el cambio no altera el comportamiento. Para un retoque de texto, un plan solo añade espera.",
+  "modelo": "Lee la propuesta, las diferencias aprobadas, los principios del proyecto, las decisiones y las lecciones, y crea el plan y las tareas.",
+  "negocio": "Ordena el trabajo para que cada gasto pueda llevar su justificante, sin cambiar lo que se aprobó sobre ellos."
+ },
+ "en": {
+  "valor": "Before any code is touched you see how the change will be made and in what order, with small tasks saying what will be visible, which rule they cover and how to check them.",
+  "antes": "Marta approves attaching receipts. The agent starts with the screen, discovers halfway that it never decided where to keep the photos and adds a library without saying anything.",
+  "despues": "The agent writes the plan, points out that the new library needs a technical decision and splits the work into tasks. Marta reads the order and approves it before the first line of code.",
+  "queda": "In the change folder, plan.md with what changes, the errors foreseen and the tests, and tasks.md with tick boxes the agent marks as it goes.",
+  "comprobar": "Read a task in tasks.md: it should say what will be visible when done, which requirement it covers, which files it touches and how it is checked. No code has changed yet.",
+  "noUsar": "If the proposed differences are not yet approved or the change does not affect behaviour. For a wording tweak, a plan only adds waiting.",
+  "modelo": "It reads the proposal, the approved differences, the project's principles, the decisions and the lessons, and creates the plan and the tasks.",
+  "negocio": "It orders the work so that each expense can carry its receipt, without altering what was approved about them."
+ }
+}

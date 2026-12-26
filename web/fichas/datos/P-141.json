@@ -1,0 +1,38 @@
+{
+ "id": "P-141",
+ "version": "1.3",
+ "modelo": {
+  "crea": [
+   "structure"
+  ],
+  "cambia": [
+   "commands"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "expense"
+ ],
+ "es": {
+  "valor": "Queda escrito, con tu aprobación, qué carpetas son de cada parte de la aplicación y qué funciones usa una de otra, y una comprobación falla si aparece código fuera o cambia una función.",
+  "antes": "Para importar el extracto, el agente crea un fichero en una carpeta nueva y añade un parámetro a la función que guarda gastos. Noa lo descubre semanas después, cuando algo falla.",
+  "despues": "La comprobación se detiene: pregunta a qué parte pertenece el fichero nuevo y enseña cómo era y cómo es la función. Marta decide y las listas cambian en la misma propuesta.",
+  "queda": "El plano contracts/structure.json (o el que ya uses), con las listas de partes y de llamadas, y una comprobación añadida a check que usa un analizador del lenguaje.",
+  "comprobar": "Crea un fichero de código fuera de las carpetas apuntadas y ejecuta check: tiene que fallar y preguntar su parte. Repite cambiando los parámetros de una función.",
+  "noUsar": "En un programa de una sola parte y pocos ficheros. Tampoco detecta una función que conserva sus parámetros y hace otra cosa: para eso están las pruebas.",
+  "modelo": "Crea el plano de carpetas a partir del código que ya hay y añade su comprobación a las órdenes con las que das un cambio por bueno.",
+  "negocio": "Deja a la vista qué parte trata el extracto del banco y cuál guarda los gastos, y qué pide una a la otra."
+ },
+ "en": {
+  "valor": "With your approval, it is written down which folders belong to each part of the app and which functions one part uses from another, and a check fails if code appears outside them or a function changes.",
+  "antes": "To import the statement, the agent creates a file in a new folder and adds a parameter to the function that saves expenses. Noa finds out weeks later, when something breaks.",
+  "despues": "The check stops: it asks which part the new file belongs to and shows the function before and after. Marta decides and the lists change in the same proposal.",
+  "queda": "The layout file contracts/structure.json (or the one you already use), with the lists of parts and calls, and a check added to check that uses a language analyser.",
+  "comprobar": "Create a code file outside the listed folders and run check: it has to fail and ask which part it is. Repeat after changing a function's parameters.",
+  "noUsar": "In a program with a single part and few files. Nor does it detect a function that keeps its parameters and does something else: tests are there for that.",
+  "modelo": "It creates the folder layout from the existing code and adds its check to the commands you use to accept a change.",
+  "negocio": "It shows which part handles the bank statement and which saves expenses, and what one asks of the other."
+ }
+}

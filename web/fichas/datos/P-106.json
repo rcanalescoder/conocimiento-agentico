@@ -1,0 +1,39 @@
+{
+ "id": "P-106",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "decision"
+  ],
+  "cambia": [
+   "plan",
+   "tasks"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "receipt",
+  "expense"
+ ],
+ "es": {
+  "valor": "Meses después, quien lea el plan o una tarea puede seguir el enlace hasta la decisión y ver por qué se hizo así, qué se descartó y cómo se comprueba.",
+  "antes": "El agente guarda las fotos de justificantes como ficheros en el servidor y no dentro de la base de datos. Seis meses después, Noa no sabe por qué y propone moverlas, repitiendo una discusión ya cerrada.",
+  "despues": "El agente propone un ADR (una ficha corta de decisión) con las dos opciones y cómo se comprueba, y lo enlaza desde el plan y la tarea. Noa llega desde la tarea y lee el motivo.",
+  "queda": "Un ADR en `adr/ADR-NNN.md` con `status: proposed`, las alternativas descartadas y el apartado «Cómo se comprueba», más su enlace en `changes/<cambio>/plan.md` y `tasks.md`.",
+  "comprobar": "Abre `tasks.md` del cambio, pulsa el enlace de la tarea y mira que llegue a un ADR con estado propuesto, al menos una alternativa descartada y una forma de comprobarlo.",
+  "noUsar": "En decisiones rutinarias que nadie querrá entender dentro de seis meses, como el nombre de una variable o el orden de dos campos en una pantalla.",
+  "modelo": "Crea la decisión como propuesta y añade su enlace al plan y a la tarea que la aplica.",
+  "negocio": "Aclara dónde queda el justificante de un gasto y por qué se eligió ese sitio."
+ },
+ "en": {
+  "valor": "Months later, whoever reads the plan or a task can follow the link to the decision and see why it was done that way, what was rejected and how to check it.",
+  "antes": "The agent stores receipt photos as files on the server rather than inside the database. Six months on, Noa does not know why and suggests moving them, reopening a settled discussion.",
+  "despues": "The agent proposes an ADR (a short decision record) with both options and how to check it, and links it from the plan and the task. Noa follows the link and reads the reason.",
+  "queda": "An ADR in `adr/ADR-NNN.md` with `status: proposed`, the rejected alternatives and a section on how it is checked, plus its link in `changes/<change>/plan.md` and `tasks.md`.",
+  "comprobar": "Open the change's `tasks.md`, follow the link on the task and check that it leads to an ADR marked proposed, with at least one rejected alternative and a way to check it.",
+  "noUsar": "For routine decisions nobody will want to understand in six months, such as a variable name or the order of two fields on a screen.",
+  "modelo": "It creates the decision as a proposal and adds its link to the plan and to the task that applies it.",
+  "negocio": "It clarifies where an expense's receipt is kept and why that place was chosen."
+ }
+}

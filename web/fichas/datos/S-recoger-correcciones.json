@@ -1,0 +1,36 @@
+{
+ "id": "S-recoger-correcciones",
+ "version": "1.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "lessons"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "refund",
+  "spending-date"
+ ],
+ "es": {
+  "valor": "Lo que tuviste que corregir durante una conversación queda escrito con tus palabras, con cuándo se aplica y cuándo no, y solo se guarda lo que tú apruebas.",
+  "antes": "Marta corrige dos veces que una devolución se apunta con la fecha en que vuelve el dinero. Al día siguiente abre otra conversación y el agente vuelve a ponerle la fecha de la compra.",
+  "despues": "Al acabar, el agente le enseña esa corrección con sus frases y pregunta si vale siempre. Marta la aprueba y queda escrita para que después se lleve a las instrucciones o al programa.",
+  "queda": "En docs/lessons.md, como mucho cinco entradas aprobadas por repaso, marcadas como pendientes. No cambia instrucciones ni código; eso lo hace después el procedimiento de aplicar lo aprendido.",
+  "comprobar": "Pide el repaso tras haber corregido algo. Antes de escribir tiene que enseñarte las candidatas; descarta una y comprueba que no aparece en docs/lessons.md.",
+  "noUsar": "Si la lección sale de cerrar un cambio con sus pruebas, ya está escrita y solo falta aplicarla, o no has pedido ni aceptado que se repase la conversación.",
+  "modelo": "Repasa la conversación y las instrucciones para no repetir lo ya escrito, y añade a las lecciones solo lo que apruebas.",
+  "negocio": "Conserva tu criterio sobre la fecha que lleva una devolución, limitado a los casos que tú indiques."
+ },
+ "en": {
+  "valor": "What you had to correct during a conversation is written down in your own words, with when it applies and when not, and only what you approve is kept.",
+  "antes": "Twice Marta corrects that a refund is noted with the date the money comes back. The next day she opens a new conversation and the agent uses the purchase date again.",
+  "despues": "At the end, the agent shows her that correction in her own words and asks whether it always holds. She approves it, ready to be moved later into instructions or the program.",
+  "queda": "In docs/lessons.md, at most five approved entries per review, marked as pending. Instructions and code stay unchanged; a later procedure for applying lessons does that.",
+  "comprobar": "Ask for the review after correcting something. Before writing, it has to show you the candidates; reject one and check that it is absent from docs/lessons.md.",
+  "noUsar": "If the lesson comes from closing a change with its tests, is already written and only needs applying, or you neither asked for nor accepted a review of the conversation.",
+  "modelo": "It goes over the conversation and the instructions to avoid repeating what is written, and adds to the lessons only what you approve.",
+  "negocio": "It keeps your judgement about which date a refund carries, limited to the cases you state."
+ }
+}

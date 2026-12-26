@@ -1,0 +1,36 @@
+{
+ "id": "P-093",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "review"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "refund",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Una revisión deja de parecer completa cuando no lo es: ves qué ficheros se abrieron de verdad, también por los agentes ayudantes, y cuáles faltan.",
+  "antes": "Marta pide revisar seis ficheros que calculan el total del mes. El agente contesta que todo está bien, pero nunca abrió el que resta las devoluciones.",
+  "despues": "El agente lista los seis, marca cinco como abiertos y declara en el informe que el de las devoluciones quedó sin revisar. Marta pide que lo mire antes de aceptar.",
+  "queda": "El informe de la revisión, en docs/reviews/REV-NNNN.md o donde los guarde el proyecto, indica los ficheros que quedaron sin abrir.",
+  "comprobar": "Compara la lista de ficheros marcados como abiertos con las lecturas que aparecen en la sesión, o en las respuestas de los ayudantes. Tienen que coincidir.",
+  "noUsar": "En una revisión de un solo fichero que has visto abrir. La lista no añade información. Abrir un fichero tampoco demuestra que se haya revisado bien.",
+  "modelo": "Cambia el informe de revisión para que diga qué parte del encargo quedó sin mirar.",
+  "negocio": "Protege que el total del mes no se dé por revisado sin haber mirado dónde se restan las devoluciones."
+ },
+ "en": {
+  "valor": "A review stops looking complete when it is not: you see which files were really opened, by helper agents too, and which are missing.",
+  "antes": "Marta asks for a review of six files that work out the monthly total. The agent replies that all is well, but it never opened the one that subtracts refunds.",
+  "despues": "The agent lists all six, marks five as opened and states in the report that the refunds file was not reviewed. Marta asks for it to be checked before accepting.",
+  "queda": "The review report, in docs/reviews/REV-NNNN.md or wherever the project keeps them, states which files were left unopened.",
+  "comprobar": "Compare the files marked as opened with the reads shown in the session, or in the helpers' replies. They should match.",
+  "noUsar": "For a review of a single file that you watched being opened. The list adds nothing. Nor does opening a file prove it was reviewed well.",
+  "modelo": "It changes the review report so that it says which part of the assignment was not looked at.",
+  "negocio": "It stops the monthly total being passed as reviewed without anyone looking at where refunds are subtracted."
+ }
+}

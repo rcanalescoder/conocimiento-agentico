@@ -1,0 +1,73 @@
+{
+ "id": "P-142",
+ "version": "1.10",
+ "modelo": {
+  "crea": [
+   "purpose",
+   "intention",
+   "capability",
+   "requirement",
+   "case-set",
+   "glossary",
+   "decision",
+   "change",
+   "proposal",
+   "deltas",
+   "plan",
+   "tasks",
+   "closing",
+   "execution",
+   "observation",
+   "test",
+   "protected-test-entry",
+   "contract",
+   "handover",
+   "logbook",
+   "agent-knowledge",
+   "folder-note",
+   "domain-model",
+   "method",
+   "structure",
+   "commands",
+   "deliberate-failure"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [
+  "derives-from",
+  "is-governed-by",
+  "is-implemented-by",
+  "is-case-of",
+  "cites-case",
+  "protects-requirement",
+  "protects-case",
+  "uses-test",
+  "is-motivated-by"
+ ],
+ "negocio": [
+  "budget",
+  "monthly-total",
+  "category"
+ ],
+ "es": {
+  "valor": "Es el recorrido completo para empezar una aplicación desde cero: de tus preguntas y ejemplos salen requisitos que tú ratificas, pruebas protegidas y una sola orden, check, que comprueba lo acordado y dice qué queda fuera.",
+  "antes": "Marta pide Gastos de casa en una conversación y el agente programa. Que se avise al llegar al 80 % solo consta en el chat, y Noa, al incorporarse, no lo sabe.",
+  "despues": "El agente pregunta con ejemplos, escribe el aviso como requisito con su caso (326,40 € de 400 € avisa) y espera a que Marta lo ratifique. Después viene la prueba, y por último el código.",
+  "queda": "Carpetas intentions/, specs/, cases/, contracts/, adr/, tests/ y changes/, las órdenes check, approve y check-model, hooks, tres skills, docs/handover.md y agent-knowledge.json.",
+  "comprobar": "Intenta cambiar el resultado de un caso aprobado, editando y por terminal, e integrar con una prueba que falla. Las tres cosas tienen que bloquearse.",
+  "noUsar": "Para una prueba de una tarde que vas a tirar. Sirve para consultar el método paso a paso; para empezar una aplicación de verdad, usa la petición de inicio, P-150.",
+  "modelo": "Crea los documentos del método, desde el propósito y el glosario hasta requisitos, casos, pruebas protegidas y cierre, y los enlaza entre sí.",
+  "negocio": "Fija con palabras acordadas qué son el presupuesto, el total del mes y la categoría, y cuándo tiene que avisar la aplicación."
+ },
+ "en": {
+  "valor": "It is the full route for starting an app from scratch: your answers and examples become requirements you ratify, protected tests and a single command, check, that verifies what was agreed and says what is left out.",
+  "antes": "Marta asks for Household expenses in a conversation and the agent codes. The warning at 80% exists only in the chat, and Noa, joining later, does not know about it.",
+  "despues": "The agent asks with examples, writes the warning as a requirement with its case (€326.40 of €400 warns) and waits for Marta to ratify it. Then comes the test, and only then the code.",
+  "queda": "Folders intentions/, specs/, cases/, contracts/, adr/, tests/ and changes/, the commands check, approve and check-model, hooks, three skills, docs/handover.md and agent-knowledge.json.",
+  "comprobar": "Try to change the result of an approved case, by editing and from the terminal, and to merge with a failing test. All three have to be blocked.",
+  "noUsar": "For an afternoon experiment you will throw away. It serves to look up the method step by step; to start a real app, use the starting prompt, P-150.",
+  "modelo": "It creates the method's documents, from purpose and glossary to requirements, cases, protected tests and closing, and links them to one another.",
+  "negocio": "It settles in agreed words what the budget, monthly total and category are, and when the app has to warn you."
+ }
+}

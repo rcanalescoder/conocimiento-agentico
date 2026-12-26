@@ -1,0 +1,38 @@
+{
+ "id": "S-mantener-skills",
+ "version": "1.2",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "plan"
+  ],
+  "lee": [
+   "change"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "category"
+ ],
+ "es": {
+  "valor": "Las instrucciones que el agente reutiliza, llamadas skills, tienen versión, se comparan cuando cambian y se miden: la misma tarea con ellas y sin ellas, contando pruebas superadas y consumo.",
+  "antes": "Marta pide por tercera vez que, al importar el extracto, se revise la categoría de cada movimiento. Cada conversación lo hace de una manera y nadie sabe si las indicaciones ayudan.",
+  "despues": "El agente propone guardar ese procedimiento, enseña el borrador, hace la misma importación con él y sin él y muestra los resultados. Marta aprueba la versión antes de usarla en cambios aprobados.",
+  "queda": "El fichero SKILL.md del procedimiento con su número de versión y, en plan.md del cambio, qué versión se ha seguido. La aprobación queda en la petición de unión.",
+  "comprobar": "Cambia una línea del SKILL.md sin subir el número de versión y pide que lo revise. El agente tiene que avisar y enseñar qué instrucciones difieren de la aprobada.",
+  "noUsar": "Si lo que has corregido vale para cualquier tarea, va en las instrucciones generales del proyecto. Si no puede fallar nunca, necesita un permiso o un programa que lo compruebe.",
+  "modelo": "Lee los cambios en los que se ha usado el procedimiento y anota en el plan la versión seguida. El fichero de la skill queda fuera de los tipos del modelo.",
+  "negocio": "Ayuda a que la categoría de cada movimiento del extracto del banco se asigne siguiendo un mismo procedimiento, revisado y aprobado."
+ },
+ "en": {
+  "valor": "The reusable instructions the agent follows, called skills, carry a version, are compared when they change and are measured: the same task with and without them, counting tests passed and tokens spent.",
+  "antes": "For the third time, Marta asks for each transaction's category to be checked on importing the statement. Every conversation does it differently and nobody knows whether the instructions help.",
+  "despues": "The agent suggests saving that procedure, shows the draft, runs the same import with and without it and presents the results. Marta approves the version before it is used on approved changes.",
+  "queda": "The procedure's SKILL.md file with its version number and, in the change's plan.md, which version was followed. The approval is recorded in the pull request.",
+  "comprobar": "Change a line of SKILL.md without raising the version number and ask for a review. The agent has to warn you and show which instructions differ from the approved ones.",
+  "noUsar": "If your correction applies to every task, it belongs in the project's general instructions. If it must never fail, it needs a permission or a program that checks it.",
+  "modelo": "It reads the changes where the procedure was used and notes the version followed in the plan. The skill file itself sits outside the model's types.",
+  "negocio": "It helps each bank statement transaction get its category by one procedure that has been reviewed and approved."
+ }
+}

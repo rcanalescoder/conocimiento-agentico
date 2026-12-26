@@ -1,0 +1,41 @@
+{
+ "id": "S-escribir-pruebas",
+ "version": "1.3",
+ "modelo": {
+  "crea": [
+   "test"
+  ],
+  "cambia": [],
+  "lee": [
+   "case-set",
+   "requirement"
+  ]
+ },
+ "relaciones": [
+  "cites-case"
+ ],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Cada prueba compara el programa con el resultado que se acordó, no con lo que el programa ya devuelve, y la ves fallar antes de que exista el código que la hace pasar.",
+  "antes": "El agente programa el reparto de 10,00 €, lo ejecuta, obtiene tres veces 3,33 € y copia eso en la prueba. La prueba pasa y el céntimo perdido queda dado por bueno.",
+  "despues": "El agente toma de la tabla de casos 3,34 €, 3,33 € y 3,33 €, escribe la prueba, enseña que falla y solo entonces programa el reparto hasta que pasa.",
+  "queda": "Las pruebas en tests/, una por caso y con el identificador del caso al principio del nombre. Si la regla tiene ejemplos escritos, también el código que ejecuta sus pasos.",
+  "comprobar": "Pide ver la prueba fallando antes del código y pasando después. Compara el valor que espera con el de la tabla de casos: tienen que ser el mismo.",
+  "noUsar": "Si el caso aún no tiene un resultado esperado aprobado, primero hay que acordarlo. Si la prueba va a vigilar una regla protegida, corresponde el procedimiento que comprueba que detecta incumplimientos.",
+  "modelo": "Lee el requisito y su tabla de casos, y crea las pruebas que los citan. No cambia los valores acordados.",
+  "negocio": "Protege que las partes de un gasto sumen el importe, porque el resultado esperado sale de lo acordado."
+ },
+ "en": {
+  "valor": "Each test compares the program with the result that was agreed, not with what the program already returns, and you see it fail before the code that makes it pass exists.",
+  "antes": "The agent programs the €10.00 split, runs it, gets €3.33 three times and copies that into the test. The test passes and the lost cent is accepted as correct.",
+  "despues": "The agent takes €3.34, €3.33 and €3.33 from the table of cases, writes the test, shows that it fails and only then programs the split until it passes.",
+  "queda": "The tests in tests/, one per case, each name beginning with the case identifier. Where the rule has written examples, also the code that carries out their steps.",
+  "comprobar": "Ask to see the test fail before the code is written and pass afterwards. Compare the value it expects with the one in the case table: they have to match.",
+  "noUsar": "If the case has no approved expected result yet, agree it first. If the test is to watch over a protected rule, use the procedure that checks it catches a breach.",
+  "modelo": "It reads the requirement and its table of cases, and creates the tests that cite them. It does not change the agreed values.",
+  "negocio": "It protects the rule that the shares of an expense add up to the amount, because the expected result comes from what was agreed."
+ }
+}

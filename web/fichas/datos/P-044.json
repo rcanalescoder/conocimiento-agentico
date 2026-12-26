@@ -1,0 +1,34 @@
+{
+ "id": "P-044",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "expense"
+ ],
+ "es": {
+  "valor": "Antes de que entre código de terceros en tu aplicación sabes para qué hace falta, quién lo mantiene y con qué licencia. De lo ya instalado, qué tiene fallos de seguridad conocidos y qué cambiaría al actualizar.",
+  "antes": "Para leer el extracto del banco, el agente instala una biblioteca (código de otra persona) sin decirlo. Lleva años sin actualizarse y nadie sabe que la aplicación de los gastos depende de ella.",
+  "despues": "El agente explica que el CSV se puede leer con unas líneas propias o con esa biblioteca, enseña quién la mantiene, su última versión y su licencia, y espera la respuesta de Marta.",
+  "queda": "Si Marta acepta, la versión exacta fijada en el fichero de bloqueo, el que anota qué se instala. Recibe también las vulnerabilidades que afectan y, si falta, una propuesta para generar el inventario de componentes (SBOM).",
+  "comprobar": "Pide una función que invite a añadir una biblioteca. Antes de instalar nada deben aparecer el motivo, el nombre exacto, quién la mantiene, la fecha y la licencia, y una pregunta.",
+  "noUsar": "En un proyecto sin dependencias de terceros, o en una maqueta desechable. La revisión de inventario y procedencia sobra si no construyes ni entregas paquetes.",
+  "modelo": "No crea ni cambia documentos del modelo. Actúa sobre las bibliotecas del proyecto, su fichero de bloqueo y el inventario de la construcción.",
+  "negocio": "Protege los gastos y el extracto del banco que la aplicación maneja, al vigilar qué código ajeno pasa a tocarlos."
+ },
+ "en": {
+  "valor": "Before third-party code enters your app, you know what it is needed for, who maintains it and under which licence. For what is already installed, which parts have known security flaws and what an update would change.",
+  "antes": "To read the bank statement, the agent installs a library (someone else's code) without saying. It has not been updated for years and nobody knows the expenses app depends on it.",
+  "despues": "The agent explains that the CSV can be read with a few lines of your own or with that library, shows who maintains it, its latest version and licence, and waits for Marta's answer.",
+  "queda": "If Marta agrees, the exact version pinned in the lock file, which records what gets installed. She also gets the vulnerabilities that apply and, if missing, a proposal to generate a component inventory (SBOM).",
+  "comprobar": "Ask for a feature that invites adding a library. Before anything is installed you should see the reason, exact name, maintainer, date and licence, and a question.",
+  "noUsar": "In a project with no third-party dependencies, or a throwaway mock-up. The inventory and provenance review is unnecessary if you neither build nor deliver packages.",
+  "modelo": "It creates and changes no model documents. It acts on the project's libraries, its lock file and the inventory of the build.",
+  "negocio": "It protects the expenses and the bank statement the app handles, by watching which outside code gets to touch them."
+ }
+}

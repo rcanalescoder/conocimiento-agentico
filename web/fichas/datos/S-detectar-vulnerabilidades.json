@@ -1,0 +1,34 @@
+{
+ "id": "S-detectar-vulnerabilidades",
+ "version": "1.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "receipt"
+ ],
+ "es": {
+  "valor": "Sabes cuáles de las bibliotecas que usa tu aplicación, es decir, el código de otros que incorpora, tienen fallos de seguridad publicados, sin enviar fuera nada más que sus nombres, versiones y registro de procedencia.",
+  "antes": "La importación del extracto del banco usa una biblioteca para leer el CSV. Se publica un fallo de seguridad en su versión y Marta entrega la aplicación sin enterarse, porque las pruebas siguen pasando.",
+  "despues": "Antes de la entrega, el agente consulta un registro público de fallos, ve el aviso sobre la biblioteca del CSV y lo presenta con su gravedad y la versión que lo corrige. Marta decide actualizarla.",
+  "queda": "En docs/security.md, la fecha, el servicio consultado, las bibliotecas revisadas y lo encontrado. Por cada fallo que Marta decida corregir queda además una tarea con la versión que lo arregla.",
+  "comprobar": "Pide la revisión con el servicio desconectado. El agente tiene que decir que no ha podido comprobarlo y qué bibliotecas quedan sin consultar, nunca que no hay fallos.",
+  "noUsar": "Si la aplicación no usa bibliotecas de terceros. Si no tiene anotadas las versiones exactas instaladas, primero hay que fijarlas. Tampoco revisa los fallos del código que escribe tu propio proyecto.",
+  "modelo": "No toca documentos ni tipos del modelo: actúa sobre la lista de versiones instaladas y deja el resultado en el fichero de seguridad del proyecto.",
+  "negocio": "Protege el extracto del banco y los justificantes, que pasan por código de terceros: permite saber si ese código tiene un fallo conocido antes de publicar la aplicación."
+ },
+ "en": {
+  "valor": "You learn which of the libraries your app uses, meaning other people's code built into it, have published security flaws, sending out nothing more than their names, versions and source registry.",
+  "antes": "The bank statement import uses a library to read the CSV file. A security flaw is published for that version and Marta releases the app without hearing of it, because the tests still pass.",
+  "despues": "Before the release, the agent consults a public database of flaws, sees the warning about the CSV library and reports its severity and the version that fixes it. Marta decides to update.",
+  "queda": "In docs/security.md, the date, the service consulted, the libraries checked and what was found. For each flaw Marta decides to fix there is also a task naming the version that mends it.",
+  "comprobar": "Ask for the check with the service unreachable. The agent has to say that it could not check and which libraries were left out, and never that there are no flaws.",
+  "noUsar": "If the app uses no third-party libraries. If the exact installed versions are not recorded, pin them down first. Nor does it check for flaws in your project's own code.",
+  "modelo": "It touches no documents or types in the model: it works from the list of installed versions and writes the result in the project's security file.",
+  "negocio": "It protects the bank statement and the receipts, which pass through other people's code, by showing whether that code has a known flaw before the app is published."
+ }
+}

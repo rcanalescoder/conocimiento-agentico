@@ -1,0 +1,37 @@
+{
+ "id": "H-01",
+ "version": "2.4",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "constitution",
+   "handover"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "monthly-total",
+  "refund"
+ ],
+ "es": {
+  "valor": "Cada sesión nueva empieza con las reglas del proyecto y el punto donde se quedó el trabajo ya delante del agente, sin que tengas que contárselo otra vez.",
+  "antes": "Marta abre una sesión para seguir con las devoluciones. El agente no sabe que ayer acordaron restarlas en el mes del gasto y vuelve a proponer restarlas cuando llegan.",
+  "despues": "Al abrir la sesión, el programa le pone delante docs/constitution.md, docs/handover.md y la última nota de trabajo. El agente lee lo acordado sobre las devoluciones y continúa desde ahí.",
+  "queda": "No escribe nada. Muestra al agente el contenido de docs/constitution.md, docs/handover.md y throwaway/workpoint.md, los que existan; la lista se puede cambiar en project.json.",
+  "comprobar": "Apunta en docs/handover.md una frase reconocible, abre una sesión nueva y pregunta al agente qué queda pendiente. Debe contestar con esa frase sin abrir ningún fichero.",
+  "noUsar": "En un proyecto que no tiene reglas ni relevo escritos, porque no habrá nada que cargar, o si tu herramienta de agente no admite programas que se lanzan solos al empezar.",
+  "modelo": "Lee la constitución, que son las reglas del proyecto, y el relevo, la nota de dónde se quedó el trabajo, y no cambia ninguno.",
+  "negocio": "Recuerda al agente desde el primer momento lo acordado sobre cómo una devolución afecta al total del mes."
+ },
+ "en": {
+  "valor": "Every new session starts with the project’s rules and the point where work stopped already in front of the agent, without you having to explain it again.",
+  "antes": "Marta opens a session to carry on with refunds. The agent does not know that yesterday they agreed to take them off the month of the expense, and suggests the month they arrive again.",
+  "despues": "When the session opens, the program puts docs/constitution.md, docs/handover.md and the latest work note in front of it. The agent reads what was agreed about refunds and continues from there.",
+  "queda": "It writes nothing. It shows the agent the contents of docs/constitution.md, docs/handover.md and throwaway/workpoint.md, whichever exist; the list can be changed in project.json.",
+  "comprobar": "Put a recognisable sentence in docs/handover.md, open a new session and ask the agent what is pending. It should answer with that sentence without opening any file.",
+  "noUsar": "In a project with no written rules or handover, since there will be nothing to load, or if your agent tool cannot run programs automatically at start-up.",
+  "modelo": "It reads the constitution, meaning the project’s rules, and the handover, the note of where work stopped, and changes neither.",
+  "negocio": "From the first moment it reminds the agent what was agreed about how a refund affects the monthly total."
+ }
+}

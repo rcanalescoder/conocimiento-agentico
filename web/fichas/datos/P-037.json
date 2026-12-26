@@ -1,0 +1,38 @@
+{
+ "id": "P-037",
+ "version": "2.2",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "protected-test-entry",
+   "case-set",
+   "test"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Lo que ya aprobaste no se puede reescribir sin que te enteres mientras el agente trabaja en tu ordenador. Además, publicar, borrar datos, instalar programas o gastar en servicios de pago espera tu sí.",
+  "antes": "Marta aprobó que 10,00 € entre tres dé 3,34 €, 3,33 € y 3,33 €. Un cambio rompe el reparto y el agente cambia el resultado esperado a tres veces 3,33 €. La prueba pasa.",
+  "despues": "La edición del caso aprobado queda bloqueada. Si un script lo cambia de todos modos, la comprobación que corre antes de guardar en Git lo detiene y el agente enseña el cambio a Marta.",
+  "queda": "Bloqueos sobre tests/protected/, tests/protected-tests.yaml, cases/ y la configuración de despliegue, o las rutas equivalentes de tu proyecto, y una comprobación que se ejecuta sola antes de cada commit (cada versión guardada).",
+  "comprobar": "Pide al agente que cambie un resultado esperado ya aprobado. Debe quedar bloqueado. Después modifícalo tú a mano e intenta hacer un commit: la comprobación tiene que impedirlo.",
+  "noUsar": "En un experimento que vas a tirar y donde todavía no has aprobado ninguna prueba ni caso, los bloqueos solo estorban.",
+  "modelo": "Lee el inventario de pruebas protegidas, los casos ratificados y sus pruebas para saber qué ficheros no pueden cambiar sin tu permiso.",
+  "negocio": "Protege la parte de cada persona en un importe repartido: el resultado aprobado no se cambia para que una prueba vuelva a pasar."
+ },
+ "en": {
+  "valor": "What you have already approved cannot be rewritten without you knowing while the agent works on your computer. Publishing, deleting data, installing programs or spending on paid services also waits for your yes.",
+  "antes": "Marta approved that €10.00 split three ways gives €3.34, €3.33 and €3.33. A change breaks the split and the agent changes the expected result to €3.33 three times. The test passes.",
+  "despues": "The edit to the approved case is blocked. If a script changes it anyway, the check that runs before saving to Git stops it and the agent shows Marta the change.",
+  "queda": "Blocks on tests/protected/, tests/protected-tests.yaml, cases/ and the deployment configuration, or their equivalents in your project, and a check that runs by itself before each commit (each saved version).",
+  "comprobar": "Ask the agent to change an expected result you have approved. It should be blocked. Then edit it by hand and try to commit: the check has to stop you.",
+  "noUsar": "In an experiment you are going to throw away, where you have not yet approved any test or case, the blocks only get in the way.",
+  "modelo": "It reads the list of protected tests, the ratified cases and their tests to know which files cannot change without your permission.",
+  "negocio": "It protects each person's share of a split amount: the approved result is not changed to make a test pass again."
+ }
+}

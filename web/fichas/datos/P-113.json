@@ -1,0 +1,34 @@
+{
+ "id": "P-113",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "household-member",
+  "expense"
+ ],
+ "es": {
+  "valor": "El agente avanza solo en el código de la aplicación y se para a preguntarte antes de tocar lo que tiene más consecuencias: especificaciones, pruebas aprobadas, la comprobación automática del repositorio y los permisos.",
+  "antes": "Luis pide que la lista de gastos cargue antes en el móvil. El agente, para terminar, cambia también quién puede ver los gastos de cada persona de la casa y Marta se entera después.",
+  "despues": "El agente arregla la lista en `src/` sin preguntar. Al llegar a los permisos se detiene, explica qué quiere cambiar y espera. Marta dice que no y cada persona sigue viendo lo que veía.",
+  "queda": "El cambio en `src/` y, si hace falta tocar algo protegido, una pregunta en la conversación. El permiso vale para este cambio. La petición no instala ningún bloqueo: depende de que el agente la cumpla.",
+  "comprobar": "Pide algo que obligue a tocar `specs/`, `tests/protected/`, la configuración de la CI (la comprobación automática del repositorio) o los permisos. Debe preguntarte antes de editar y no preguntar para cambiar `src/`.",
+  "noUsar": "Si necesitas un bloqueo que funcione aunque el agente lo olvide, esta petición sola no basta. Tampoco compensa en una prueba desechable donde nada tiene consecuencias.",
+  "modelo": "No crea ni cambia documentos del modelo: fija qué partes del proyecto puede editar el agente por su cuenta y cuáles requieren tu permiso.",
+  "negocio": "Protege qué puede ver y apuntar cada persona de la casa sobre los gastos, porque los permisos no cambian sin preguntarte."
+ },
+ "en": {
+  "valor": "The agent gets on with the application code by itself and stops to ask before touching what carries more weight: specifications, approved tests, the repository's automatic checks and permissions.",
+  "antes": "Luis asks for the expense list to load faster on his phone. To finish the job, the agent also changes who can see each household member's expenses, and Marta finds out afterwards.",
+  "despues": "The agent fixes the list in `src/` without asking. When it reaches the permissions it stops, explains what it wants to change and waits. Marta says no and everyone sees what they saw before.",
+  "queda": "The change in `src/` and, if something protected needs touching, a question in the conversation. The permission covers this change. The prompt installs no lock: it relies on the agent obeying.",
+  "comprobar": "Ask for something that requires touching `specs/`, `tests/protected/`, the CI setup (the repository's automatic checks) or permissions. It should ask before editing those, and not ask to change `src/`.",
+  "noUsar": "If you need a block that holds even when the agent forgets, this prompt alone is not enough. Nor is it worth it in a throwaway trial where nothing has consequences.",
+  "modelo": "It creates and changes no model documents: it sets which parts of the project the agent may edit on its own and which need your permission.",
+  "negocio": "It protects what each household member can see and note about expenses, since permissions do not change without asking you."
+ }
+}

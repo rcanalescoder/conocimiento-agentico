@@ -1,0 +1,39 @@
+{
+ "id": "P-062",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "closing"
+  ],
+  "cambia": [],
+  "lee": [
+   "execution"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "expense",
+  "amount"
+ ],
+ "es": {
+  "valor": "Al acabar una tarea tienes por escrito lo que el agente leyó, tocó y ejecutó, el resultado de cada caso y un registro tomado por el programa que ejecutó las pruebas, separado de lo que el agente cuenta.",
+  "antes": "El agente dice que la importación del extracto funciona y pega una salida que ha copiado en el chat. Marta no puede saber contra qué versión del código se ejecutó.",
+  "despues": "La nota de cierre lista lo leído y cambiado, el resultado de cada fila del extracto probado y enlaza el registro con la orden, el commit candidato y el resultado.",
+  "queda": "changes/<cambio>/closing.md, enlazado con execution.json del mismo cambio, o las rutas que use el proyecto. Si el registro es grande, se conserva una huella (un código que delata alteraciones) y sin secretos.",
+  "comprobar": "Abre el enlace al registro y repite la orden sobre el commit que figura en él. El resultado debe coincidir con el que dice la nota de cierre.",
+  "noUsar": "En una consulta o un retoque sin nada que ejecutar. Sin ejecutor que capture las órdenes, tampoco obtendrás una prueba independiente, solo el relato del agente.",
+  "modelo": "Crea la nota de cierre del cambio y lee el registro de ejecución que escribe el programa de pruebas para enlazarlo.",
+  "negocio": "Deja constancia de qué se comprobó sobre los gastos importados del extracto y sus importes."
+ },
+ "en": {
+  "valor": "When a task ends you have in writing what the agent read, touched and ran, the result of each case and a log taken by the program that ran the tests, separate from the agent's own account.",
+  "antes": "The agent says the statement import works and pastes output it has copied into the chat. Marta cannot tell which version of the code it was run against.",
+  "despues": "The closing note lists what was read and changed and the result for each statement row tested, and links to the log with the command, candidate commit and result.",
+  "queda": "changes/<change>/closing.md, linked to the same change's execution.json, or the paths the project uses. A large log is kept with a fingerprint (a code that reveals alterations) and without secrets.",
+  "comprobar": "Open the link to the log and repeat the command on the commit shown there. The result should match the one in the closing note.",
+  "noUsar": "For a question or a touch-up with nothing to run. Without a runner capturing the commands you get no independent evidence either, only the agent's account.",
+  "modelo": "It creates the change's closing note and reads the execution log written by the test program so as to link to it.",
+  "negocio": "It records what was checked about the expenses imported from the statement and their amounts."
+ }
+}

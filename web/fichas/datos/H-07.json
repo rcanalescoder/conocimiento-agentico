@@ -1,0 +1,36 @@
+{
+ "id": "H-07",
+ "version": "2.4",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "tasks"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "receipt",
+  "expense"
+ ],
+ "es": {
+  "valor": "Al cerrar la sesión queda apuntado solo dónde estaba el código y qué faltaba, para que quien la abra después, tú u otra persona, sepa por dónde seguir.",
+  "antes": "Marta cierra la sesión con la subida de justificantes a medias. Noa abre otra al día siguiente y el agente empieza desde cero, sin saber que hay un fichero sin guardar.",
+  "despues": "Al salir se escribe la nota con la rama, el último commit, ese fichero sin guardar y las tareas abiertas. Noa abre la sesión, H-01 la carga y el agente retoma la subida.",
+  "queda": "El fichero throwaway/workpoint.md, que se reescribe en cada cierre. Está en una carpeta que Git no sigue, así que solo se encuentra en la misma copia del proyecto.",
+  "comprobar": "Deja un cambio sin confirmar, cierra la sesión y abre throwaway/workpoint.md. Debe nombrar ese cambio. En Codex comprueba la hora, porque al salir con /quit no llegó a lanzarse.",
+  "noUsar": "Si cada sesión termina con todo confirmado y sin tareas. Para pasar el trabajo a otro ordenador no sirve, porque la nota no viaja con Git; escribe el relevo en docs/handover.md.",
+  "modelo": "Lee las listas de tareas al cerrar y anota las abiertas en una nota temporal, que no sustituye al relevo escrito.",
+  "negocio": "Conserva que la foto del justificante de un gasto todavía no se podía adjuntar del todo."
+ },
+ "en": {
+  "valor": "When you close the session, where the code stood and what was missing are noted automatically, so that whoever opens the next one, you or someone else, knows where to resume.",
+  "antes": "Marta closes the session with receipt uploads half done. Noa opens another the next day and the agent starts from scratch, unaware of an uncommitted file.",
+  "despues": "On exit, the note is written with the branch, last commit, that uncommitted file and the open tasks. Noa opens a session, H-01 loads it and the agent picks up the upload.",
+  "queda": "The file throwaway/workpoint.md, rewritten at every close. It sits in a folder Git does not track, so it is only found in the same copy of the project.",
+  "comprobar": "Leave a change uncommitted, close the session and open throwaway/workpoint.md. It should name that change. In Codex check the time, as quitting with /quit did not trigger it.",
+  "noUsar": "If every session ends with everything committed and no tasks left. It is no use for moving work to another computer, because the note does not travel with Git; write docs/handover.md.",
+  "modelo": "It reads the task lists on closing and notes the open ones in a temporary note, which does not replace the written handover.",
+  "negocio": "It preserves the fact that attaching the photo of an expense’s receipt was not yet fully working."
+ }
+}

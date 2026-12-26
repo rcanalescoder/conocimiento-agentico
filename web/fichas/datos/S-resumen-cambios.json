@@ -1,0 +1,36 @@
+{
+ "id": "S-resumen-cambios",
+ "version": "1.2",
+ "modelo": {
+  "crea": [
+   "change-summary"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "expense"
+ ],
+ "es": {
+  "valor": "Antes de guardar un cambio con Git, el programa que lleva el historial del código, ves por separado qué va a entrar, qué se queda fuera y qué ficheros nuevos Git todavía ignora.",
+  "antes": "El agente ha cambiado la importación del extracto. Marta confirma con Git solo lo que estaba preparado y el fichero nuevo que lee el CSV se queda fuera. En otro ordenador, la importación no arranca.",
+  "despues": "El resumen enseña tres grupos y el lector del CSV aparece entre los ficheros sin seguimiento. Avisa además de que no hay prueba para una línea mal escrita. Marta lo añade antes de confirmar.",
+  "queda": "No deja nada escrito ni toca el repositorio. El resumen y los riesgos señalados quedan en la conversación, y Marta decide qué preparar y qué confirmar.",
+  "comprobar": "Crea un fichero nuevo y modifica otro ya preparado, y pide el resumen. El nuevo tiene que salir sin seguimiento y el modificado en dos grupos, preparado y pendiente.",
+  "noUsar": "Cuando no hay nada sin confirmar, o cuando buscas una revisión a fondo del diseño o de la seguridad: aquí solo resume el cambio y señala riesgos evidentes.",
+  "modelo": "Crea un resumen de cambios en la conversación, que puede contrastarse con lo que Git dice de tu copia de trabajo.",
+  "negocio": "Hace visible que la parte que importa el extracto del banco y convierte sus líneas en gastos quedaba fuera de lo que se iba a guardar."
+ },
+ "en": {
+  "valor": "Before saving a change with Git, the program that keeps the history of the code, you see separately what will go in, what stays out and which new files Git is still ignoring.",
+  "antes": "The agent has changed the statement import. Marta commits only what was staged and the new file that reads the CSV is left behind. On another computer, the import will not start.",
+  "despues": "The summary shows three groups, and the CSV reader appears among the untracked files. It also warns that no test covers a badly written line. Marta adds the file before committing.",
+  "queda": "It writes nothing and does not touch the repository. The summary and the risks it points out stay in the conversation, and Marta decides what to stage and commit.",
+  "comprobar": "Create a new file and edit one that is already staged, then ask for the summary. The new one must show as untracked and the edited one in two groups, staged and unstaged.",
+  "noUsar": "When there is nothing uncommitted, or when you want a thorough review of design or security: this only summarises the change and points out obvious risks.",
+  "modelo": "It creates a change summary in the conversation, which can be checked against what Git says about your working copy.",
+  "negocio": "It shows that the part which imports the bank statement and turns its lines into expenses was being left out of what would be saved."
+ }
+}

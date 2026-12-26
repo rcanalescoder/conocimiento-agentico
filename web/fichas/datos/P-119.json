@@ -1,0 +1,38 @@
+{
+ "id": "P-119",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "tasks",
+   "deltas"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "expense",
+  "amount"
+ ],
+ "es": {
+  "valor": "Sabes en qué punto va un cambio mirando sus casillas, y si al programar resulta que una regla no sirve, se reescribe antes de que el código siga por otro camino.",
+  "antes": "El agente programa la importación del extracto, descubre que dos compras iguales del mismo día se toman por una sola y cambia la regla en el código. La lista de tareas no dice nada.",
+  "despues": "El agente para en esa tarea, actualiza primero el delta para que dos movimientos iguales cuenten como dos gastos y después sigue. Marta ve las tareas terminadas marcadas y las demás abiertas.",
+  "queda": "El fichero tasks.md con una marca en cada tarea terminada y, si hubo que cambiar un requisito, el delta actualizado con la regla nueva.",
+  "comprobar": "A mitad del trabajo abre tasks.md: las tareas marcadas deben estar hechas, en orden, y las siguientes sin marcar. Cada cambio de regla debe aparecer también en los deltas.",
+  "noUsar": "En un cambio de un solo paso, como subir el aviso del presupuesto del 80 % a otra cifra, donde no hay avance que seguir.",
+  "modelo": "Marca las tareas del cambio conforme las termina y actualiza los deltas cuando una tarea obliga a cambiar un requisito.",
+  "negocio": "Evita que la forma de convertir el extracto del banco en gastos cambie en el código sin que la regla lo diga."
+ },
+ "en": {
+  "valor": "You know where a change has got to by looking at its tick boxes, and if coding shows that a rule does not work, it is rewritten before the code goes another way.",
+  "antes": "The agent codes the statement import, finds that two identical purchases on one day are treated as one and changes the rule in the code. The task list says nothing.",
+  "despues": "The agent stops at that task, first updates the delta so that two identical transactions count as two expenses, then carries on. Marta sees finished tasks ticked and the rest open.",
+  "queda": "The tasks.md file with a tick against each finished task and, if a requirement had to change, the delta updated with the new rule.",
+  "comprobar": "Halfway through, open tasks.md: ticked tasks should be done, in order, and later ones left unticked. Every change of rule should also appear in the deltas.",
+  "noUsar": "For a one-step change, such as moving the budget warning from 80% to another figure, where there is no progress to follow.",
+  "modelo": "It ticks off the change's tasks as it finishes them and updates the deltas when a task forces a requirement to change.",
+  "negocio": "It stops the way the bank statement becomes expenses from changing in the code without the rule saying so."
+ }
+}

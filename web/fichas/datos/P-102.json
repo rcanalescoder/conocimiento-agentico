@@ -1,0 +1,38 @@
+{
+ "id": "P-102",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "plan"
+  ],
+  "cambia": [],
+  "lee": [
+   "constitution"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "receipt",
+  "household-member"
+ ],
+ "es": {
+  "valor": "Sabes antes de construir nada si el plan rompe alguno de los principios del proyecto, y en ese caso ves el motivo y la alternativa más sencilla que se descartó para decidir tú.",
+  "antes": "La constitución (la lista de reglas fijas del proyecto) dice que las fotos de justificantes no salen del servidor de casa. El plan las guarda en un servicio externo y Marta se entera cuando ya está programado.",
+  "despues": "Antes de proponer el plan, el agente repasa cada principio, avisa de que guardar fuera las fotos lo incumple, explica por qué lo quería y qué descartó, y espera. Marta dice que no.",
+  "queda": "El plan en `changes/<cambio>/plan.md` y, en la conversación, si cumple cada principio de `docs/constitution.md`. Las excepciones que propone esperan tu aprobación.",
+  "comprobar": "Pide un cambio que choque a propósito con un principio. El agente tiene que nombrar ese principio, explicar la razón, decir qué opción más sencilla descartó y parar hasta que respondas.",
+  "noUsar": "Si el proyecto no tiene constitución ni reglas equivalentes escritas, porque no habrá nada contra lo que contrastar. En cambios que no necesitan plan tampoco aporta.",
+  "modelo": "Lee la constitución principio por principio y prepara el plan del cambio señalando lo que se salga de ella.",
+  "negocio": "Protege los justificantes de cada persona de la casa, que no deben acabar donde nadie había acordado."
+ },
+ "en": {
+  "valor": "You know before anything is built whether the plan breaks one of the project's principles, and if so you see the reason and the simpler alternative that was rejected, so you can decide.",
+  "antes": "The constitution (the project's list of fixed rules) says receipt photos never leave the home server. The plan stores them in an outside service, and Marta finds out once it is already programmed.",
+  "despues": "Before proposing the plan, the agent goes through each principle, warns that storing the photos elsewhere breaks one, explains why it wanted to and what it rejected, then waits. Marta says no.",
+  "queda": "The plan in `changes/<change>/plan.md` and, in the conversation, whether it meets each principle in `docs/constitution.md`. Any exception it proposes waits for your approval.",
+  "comprobar": "Ask for a change that deliberately clashes with a principle. The agent has to name the principle, give its reason, say which simpler option it rejected and stop until you reply.",
+  "noUsar": "If the project has no constitution or equivalent written rules, since there is nothing to check against. It adds nothing either to changes that need no plan.",
+  "modelo": "It reads the constitution principle by principle and prepares the change plan, flagging anything that departs from it.",
+  "negocio": "It protects each household member's receipts, which must not end up somewhere nobody had agreed to."
+ }
+}

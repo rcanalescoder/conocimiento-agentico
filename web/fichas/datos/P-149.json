@@ -1,0 +1,38 @@
+{
+ "id": "P-149",
+ "version": "1.1",
+ "modelo": {
+  "crea": [
+   "experiment"
+  ],
+  "cambia": [],
+  "lee": [
+   "test"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "monthly-total",
+  "category"
+ ],
+ "es": {
+  "valor": "Eliges entre dos o tres formas de resolver una lentitud o un exceso de consumo viendo sus números, obtenidos con la misma orden, los mismos datos y la misma máquina.",
+  "antes": "Luis se queja de que el total del mes por categoría tarda en salir en el móvil. El agente cambia algo, dice que ahora va más rápido y nadie ha medido cuánto tardaba antes ni probado otra solución.",
+  "despues": "Primero se fija cómo se mide ese total y cuánto tarda hoy. Marta aprueba tres diseños, el agente construye cada uno en una copia separada y enseña una tabla. Ella elige y solo queda ese cambio.",
+  "queda": "Una ficha en `docs/experiments/EXP-NNNN/sheet.md` con las condiciones, la partida, cada candidato, cuánto varía la medida y la orden exacta. Las copias descartadas se borran.",
+  "comprobar": "Ejecuta tú la orden anotada en la ficha sobre el código que se ha quedado. El resultado tiene que parecerse al de la tabla, dentro de la variación que allí se indica.",
+  "noUsar": "Cuando no hay un número que se obtenga rápido y repetido, o preparar cada copia cuesta mucho. Probar tres diseños para un ahorro que Luis no va a notar sale caro.",
+  "modelo": "Crea la ficha de un experimento y ejecuta las pruebas que ya existen sin modificarlas. Un diseño que las falla queda descartado.",
+  "negocio": "El total del mes por categoría tiene que seguir dando la misma suma, y la mejora está en lo que tarda en mostrarse."
+ },
+ "en": {
+  "valor": "You choose between two or three ways of fixing slowness or heavy resource use by looking at their figures, obtained with the same command, the same data and the same machine.",
+  "antes": "Luis complains that the monthly total by category is slow to appear on his phone. The agent changes something and says it is faster now, though nobody measured the earlier time or tried another solution.",
+  "despues": "First they settle how to measure that total and how long it takes today. Marta approves three designs, the agent builds each in a separate copy and shows a table. She chooses, and only that change remains.",
+  "queda": "A sheet in `docs/experiments/EXP-NNNN/sheet.md` with the conditions, the starting value, each candidate, how much the measurement varies and the exact command. The rejected copies are deleted.",
+  "comprobar": "Run the command written on the sheet yourself against the code that was kept. The result should be close to the one in the table, within the variation stated there.",
+  "noUsar": "When no number can be obtained quickly and repeatedly, or preparing each copy is costly. Trying three designs for a saving Luis will never notice is expensive.",
+  "modelo": "It creates an experiment sheet and runs the existing tests without altering them. A design that fails them is ruled out.",
+  "negocio": "The monthly total by category must still give the same sum; the improvement lies in how long it takes to appear."
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "P-030",
+ "version": "2.0",
+ "modelo": {
+  "crea": [
+   "contract"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Las cuentas que no pueden salir mal llevan escrito al lado qué tienen que cumplir. Además, el agente ha intentado colar una versión equivocada para ver si esas condiciones la detectan.",
+  "antes": "El reparto divide 10,00 € entre tres y da 3,33 € a cada uno. Falta un céntimo. La única condición escrita dice que haya tres partes, y ese reparto la cumple.",
+  "despues": "El agente prueba con ese reparto, ve que pasa y añade la condición que faltaba: las tres partes suman el importe. Ahora solo vale un reparto como 3,34 €, 3,33 € y 3,33 €.",
+  "queda": "Junto a la función que reparte, las condiciones que exige antes de calcular (un importe positivo y al menos una persona) y las que cumple al acabar (tantas partes como personas, y que sumen el importe).",
+  "comprobar": "Pide al agente la versión equivocada que ha usado y ponla en lugar de la función. El contrato tiene que rechazarla. Si la acepta, todavía le falta una condición.",
+  "noUsar": "En funciones que solo colocan cosas en la pantalla o copian datos. Escribir contratos ahí cuesta tiempo y no evita ningún error de los que duelen.",
+  "modelo": "Crea contratos: condiciones que el programa comprueba al ejecutarse, junto al código al que protegen.",
+  "negocio": "Protege la parte que paga cada persona y su relación con el importe: la suma de todas las partes tiene que dar el importe exacto."
+ },
+ "en": {
+  "valor": "The calculations that must not go wrong have their conditions written beside them. The agent has also tried to slip a wrong version past those conditions, to see whether they catch it.",
+  "antes": "The split divides €10.00 by three and gives each person €3.33. A cent is missing. The only written condition says there must be three shares, and that split meets it.",
+  "despues": "The agent tries that split, sees it pass and adds the missing condition: the three shares add up to the amount. Now only a split such as €3.34, €3.33 and €3.33 will do.",
+  "queda": "Beside the function that splits the expense, the conditions it needs before it starts (a positive amount and at least one person) and those it meets at the end (one share per person, adding up to the amount).",
+  "comprobar": "Ask the agent for the wrong version it used and put it in place of the function. The contract has to reject it. If it is accepted, a condition is still missing.",
+  "noUsar": "For functions that only lay things out on the screen or copy data. Writing contracts there takes time and prevents none of the errors that hurt.",
+  "modelo": "It creates contracts: conditions that the program checks as it runs, next to the code they protect.",
+  "negocio": "It protects each person's share and how it relates to the amount: all the shares together must come to the exact amount."
+ }
+}

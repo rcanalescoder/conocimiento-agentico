@@ -1,0 +1,36 @@
+{
+ "id": "P-032",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "decision"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Sabes qué has aprobado tú y qué ha elegido el agente por ti: cada opción se te explica en palabras sencillas y lo delegado queda pendiente de tu visto bueno.",
+  "antes": "Marta dice «decide tú» sobre quién se queda el céntimo de 10,00 € entre tres. El agente lo asigna a la primera persona y semanas después parece que Marta lo aprobó.",
+  "despues": "El agente elige una opción, la escribe con las alternativas como propuesta y sigue con lo que no depende de ella. Marta la ratifica, es decir, la aprueba, cuando la ha leído.",
+  "queda": "La decisión en adr/ADR-NNN.md, o donde el proyecto guarde las suyas, en estado proposed, con las alternativas y cómo se comprueba. Lo decidido sin pedírselo queda apuntado como supuesto.",
+  "comprobar": "Delega una decisión y abre el fichero. Debe decir proposed, enumerar las alternativas y no presentar la elección como aprobada por ti.",
+  "noUsar": "Cuando quieres decidir tú todo sobre la marcha y estás disponible para contestar, o en detalles que se cambian en un segundo y no afectan a nada.",
+  "modelo": "Crea la decisión con sus alternativas y la deja como propuesta hasta que tú la ratifiques.",
+  "negocio": "Deja a la vista quién decidió cómo se reparte el céntimo del importe entre las partes, y que aún está por confirmar."
+ },
+ "en": {
+  "valor": "You know what you approved and what the agent chose for you: each option is explained in plain words and anything delegated stays awaiting your approval.",
+  "antes": "Marta says “you decide” about who takes the odd cent of €10.00 split three ways. The agent gives it to the first person, and weeks later it looks as if Marta approved that.",
+  "despues": "The agent picks an option, writes it up with the alternatives as a proposal and carries on with what does not depend on it. Marta ratifies, that is approves, after reading it.",
+  "queda": "The decision in adr/ADR-NNN.md, or wherever the project keeps them, with status proposed, the alternatives and how to check it. Unrequested choices are noted as assumptions.",
+  "comprobar": "Delegate a decision and open the file. It should say proposed, list the alternatives and not present the choice as approved by you.",
+  "noUsar": "When you want to decide everything as you go and are there to answer, or for details that take a second to change and affect nothing.",
+  "modelo": "It creates the decision with its alternatives and leaves it as a proposal until you ratify it.",
+  "negocio": "It shows who decided how the spare cent of the amount is divided among the shares, and that it is still to be confirmed."
+ }
+}

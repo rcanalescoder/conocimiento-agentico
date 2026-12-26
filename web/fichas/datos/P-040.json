@@ -1,0 +1,40 @@
+{
+ "id": "P-040",
+ "version": "2.0",
+ "modelo": {
+  "crea": [
+   "proposal"
+  ],
+  "cambia": [],
+  "lee": [
+   "requirement",
+   "contract",
+   "decision"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "expense"
+ ],
+ "es": {
+  "valor": "La aplicación hace lo que se pidió y las ocurrencias del agente te llegan como propuestas que puedes rechazar. Cuando criticas algo, primero sabes qué entendió y por qué lo hizo así.",
+  "antes": "Marta dice que repartir la compra de 84,30 € debería ser más cómodo. El agente rehace la pantalla, añade porcentajes que nadie pidió y deja una excepción fija solo para el supermercado.",
+  "despues": "El agente explica qué ha entendido y por qué la pantalla está así, pregunta qué le resulta incómodo y busca la regla para cualquier gasto. Los porcentajes quedan anotados como propuesta.",
+  "queda": "Las mejoras que se le ocurren quedan escritas como propuestas, pendientes de que Marta decida. La petición no fija en qué fichero. En el código no aparece comportamiento que nadie haya aceptado.",
+  "comprobar": "Critica una pantalla con un solo ejemplo. Antes de tocar nada, el agente debe contarte qué ha entendido y por qué está así, y discrepar con argumentos si no lo comparte.",
+  "noUsar": "En una exploración en la que quieres que improvise y te sorprenda, por ejemplo tres bocetos distintos de la pantalla de reparto que luego vas a descartar.",
+  "modelo": "Lee los requisitos, contratos y decisiones que justifican cada comportamiento, y crea propuestas para las mejoras que todavía no tienen acuerdo.",
+  "negocio": "Protege el reparto acordado de un gasto: tu ejemplo del supermercado no se convierte en una regla especial distinta de la de los demás gastos."
+ },
+ "en": {
+  "valor": "The app does what was asked, and the agent's bright ideas reach you as proposals you can turn down. When you criticise something, you first learn what it understood and why it did it that way.",
+  "antes": "Marta says splitting the €84.30 shop ought to be easier. The agent redoes the screen, adds percentages nobody asked for and leaves a fixed exception just for the supermarket.",
+  "despues": "The agent explains what it has understood and why the screen is as it is, asks what feels awkward and looks for the rule that fits any expense. Percentages are noted as a proposal.",
+  "queda": "Improvements the agent thinks of are written down as proposals, waiting for Marta to decide. The prompt does not say in which file. No behaviour that nobody accepted appears in the code.",
+  "comprobar": "Criticise a screen using a single example. Before touching anything, the agent should tell you what it has understood and why it is that way, and argue back if it disagrees.",
+  "noUsar": "In exploratory work where you want it to improvise and surprise you, for instance three different sketches of the split screen that you will then throw away.",
+  "modelo": "It reads the requirements, contracts and decisions that justify each behaviour, and creates proposals for improvements that are not yet agreed.",
+  "negocio": "It protects the agreed way of splitting an expense: your supermarket example does not turn into a special rule unlike that for other expenses."
+ }
+}

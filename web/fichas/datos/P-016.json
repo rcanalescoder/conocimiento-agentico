@@ -1,0 +1,40 @@
+{
+ "id": "P-016",
+ "version": "2.2",
+ "modelo": {
+  "crea": [
+   "architecture"
+  ],
+  "cambia": [],
+  "lee": [
+   "decision",
+   "requirement",
+   "test"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "receipt"
+ ],
+ "es": {
+  "valor": "Tienes por escrito cómo están montadas las partes de tu aplicación y qué datos salen de ella, separando lo que el agente ha visto en el código de lo que solo supone.",
+  "antes": "Noa se incorpora y quiere saber dónde acaban las fotos de los justificantes y si el extracto del banco sale a algún servicio de fuera. Tiene que preguntar a Marta o rebuscar en el código.",
+  "despues": "Noa abre la descripción y ve qué parte recibe las fotos, dónde se guardan y qué datos salen. Lo que el agente no ha podido saber del extracto aparece como pregunta.",
+  "queda": "El documento docs/architecture.md, o el que el proyecto ya use, sin darlo por aprobado. Además, dos líneas en AGENTS.md o CLAUDE.md que piden leerlo y proponer cambios cuando haga falta.",
+  "comprobar": "Elige una frase del documento presentada como vista en el código, por ejemplo dónde se guardan las fotos, y pide al agente el fichero que lo demuestra. Si no lo hay, debía figurar como deducción.",
+  "noUsar": "En un prototipo de una sola pantalla que se va a tirar, o si ya tienes una descripción al día. Mantenerla cuesta trabajo y apenas habrá partes que explicar.",
+  "modelo": "Crea la descripción de la arquitectura a partir de las decisiones técnicas, los requisitos y las pruebas, y enlaza cada parte con la decisión que la justifica.",
+  "negocio": "Aclara por dónde pasan el extracto del banco y el justificante: qué parte los recibe, dónde quedan guardados y si salen de la aplicación."
+ },
+ "en": {
+  "valor": "You get a written account of how the parts of your application fit together and which data leave it, separating what the agent saw in the code from what it only assumes.",
+  "antes": "Noa joins and wants to know where the receipt photos end up and whether the bank statement is sent to any outside service. Noa has to ask Marta or dig through the code.",
+  "despues": "Noa opens the description and sees which part receives the photos, where they are stored and which data leave. Anything the agent could not find out about the statement appears as a question.",
+  "queda": "The document docs/architecture.md, or the one the project already uses, not presented as approved. Also two lines in AGENTS.md or CLAUDE.md asking to read it and to propose updates when needed.",
+  "comprobar": "Pick a statement the document presents as seen in the code, such as where photos are stored, and ask the agent for the file that shows it. Without one, it should have been marked as deduced.",
+  "noUsar": "For a one-screen prototype you will throw away, or if you already have an up-to-date description. Keeping it takes work and there will be few parts to explain.",
+  "modelo": "It creates the architecture description from the technical decisions, requirements and tests, and links each part to the decision that justifies it.",
+  "negocio": "It makes clear where the bank statement and the receipt travel: which part receives them, where they are kept and whether they leave the application."
+ }
+}

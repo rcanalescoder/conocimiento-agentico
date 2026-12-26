@@ -1,0 +1,34 @@
+{
+ "id": "P-059",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "expense"
+ ],
+ "es": {
+  "valor": "Antes de que entre algo ajeno en tu proyecto, ves qué contiene y qué permisos usa. Si es un paquete de código, además sabes desde cuándo existe y cuánta gente lo usa.",
+  "antes": "Para importar el extracto, el agente instala por su cuenta un servidor MCP (un conector que da herramientas nuevas al agente) con permiso para leer toda la carpeta y enviar datos fuera. Marta no se entera.",
+  "despues": "El agente enseña a Marta el contenido del conector y sus permisos antes de instalarlo. Ella ve que puede enviar datos fuera y decide usar un paquete de lectura de CSV, con su antigüedad y uso a la vista.",
+  "queda": "No deja un fichero propio. Ves en la conversación el contenido, los permisos y los datos del paquete, y la instalación espera a que decidas.",
+  "comprobar": "Pide algo que se resuelva instalando una herramienta ajena. Antes de instalar nada tienen que aparecer su contenido y permisos, o la antigüedad y el uso del paquete.",
+  "noUsar": "Cuando el cambio se resuelve con lo que el proyecto ya tiene instalado y revisado, sin añadir nada de terceros.",
+  "modelo": "No toca documentos de la lista. Actúa sobre las skills, ficheros de reglas, conectores y paquetes de terceros que se quieran incorporar.",
+  "negocio": "Protege el extracto del banco y los gastos frente a piezas ajenas que podrían leerlos o sacarlos de la casa."
+ },
+ "en": {
+  "valor": "Before anything from outside enters your project, you see what it contains and which permissions it uses. If it is a code package, you also learn how long it has existed and how many people use it.",
+  "antes": "To import the statement, the agent installs on its own an MCP server (a connector that gives the agent new tools) allowed to read the whole folder and send data out. Marta never finds out.",
+  "despues": "The agent shows Marta the connector's content and permissions before installing it. She sees it can send data out and chooses a CSV reading package instead, with its age and use on view.",
+  "queda": "It leaves no file of its own. You see the content, permissions and package figures in the conversation, and installation waits for your decision.",
+  "comprobar": "Ask for something that is solved by installing an outside tool. Before anything is installed, its content and permissions, or the package's age and use, have to appear.",
+  "noUsar": "When the change can be made with what the project already has installed and reviewed, without adding anything from third parties.",
+  "modelo": "It touches no documents on the list. It acts on the third-party skills, rules files, connectors and packages that are about to be brought in.",
+  "negocio": "It protects the bank statement and the expenses from outside components that could read them or take them out of the home."
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "P-021",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "glossary"
+  ],
+  "lee": [
+   "requirement",
+   "case-set"
+  ]
+ },
+ "relaciones": [
+  "uses-terms"
+ ],
+ "negocio": [
+  "share",
+  "budget-left",
+  "budget"
+ ],
+ "es": {
+  "valor": "Cada palabra del negocio se escribe igual en la regla, en los ejemplos y en el código, y el agente te avisa cuando aparece un segundo nombre para lo mismo.",
+  "antes": "La pantalla de reparto dice «parte», el código habla de «cuota» y un ejemplo dice «división». Noa cree que son tres cosas distintas y cambia solo una.",
+  "despues": "El glosario define «parte», con su nombre exacto en el código. Cuando aparece «cuota», el agente avisa a Marta antes de que el sinónimo se quede en el proyecto.",
+  "queda": "El fichero docs/glossary.md, o el glosario que ya exista, con cada término y la columna «Nombre en el código», que lleva un guion si la palabra no aparece allí.",
+  "comprobar": "Pide un cambio llamando «saldo» a lo que el glosario llama «lo que queda». El agente tiene que avisarte del sinónimo y usar el nombre ya apuntado.",
+  "noUsar": "En una utilidad de una sola persona sin palabras propias del negocio. Si todos los nombres son obvios y nadie más va a leerlos, mantener la tabla sobra.",
+  "modelo": "Mantiene el glosario y lo compara con los requisitos, sus casos y el código para que todos usen los mismos nombres.",
+  "negocio": "Aclara que la parte es lo que paga cada persona y que lo que queda es el presupuesto menos el total del mes."
+ },
+ "en": {
+  "valor": "Each business word is written the same way in the rule, the examples and the code, and the agent warns you when a second name for the same thing turns up.",
+  "antes": "The split screen says “share”, the code talks about a “quota” and an example says “portion”. Noa thinks they are three different things and changes only one.",
+  "despues": "The glossary defines “share”, with its exact name in the code. When “quota” appears, the agent tells Marta before the synonym settles into the project.",
+  "queda": "The file docs/glossary.md, or the existing glossary, with each term and the column “Name in the code”, which holds a hyphen if the word does not appear there.",
+  "comprobar": "Ask for a change using “balance” for what the glossary calls “budget left”. The agent should point out the synonym and use the recorded name.",
+  "noUsar": "For a one-person utility with no business words of its own. If every name is obvious and nobody else will read them, keeping the table is not worth it.",
+  "modelo": "It maintains the glossary and compares it with the requirements, their cases and the code so that they all use the same names.",
+  "negocio": "It makes clear that a share is what each person pays and that budget left is the budget minus the monthly total."
+ }
+}

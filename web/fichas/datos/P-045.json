@@ -1,0 +1,34 @@
+{
+ "id": "P-045",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "refund",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Las comprobaciones y el paso a producción se ejecutan en tu propio ordenador, con GitHub solo para guardar el código. Ves fallar la entrega antes de que llegue a quien usa la aplicación.",
+  "antes": "Un cambio en las devoluciones funciona en una carpeta a medio instalar, pero falla al construir desde cero. Se descubre al ponerlo en marcha, cuando Luis ya no puede apuntar los 12,50 €.",
+  "despues": "Jenkins, un programa que automatiza las comprobaciones, construye el cambio en un contenedor limpio y lo marca como fallido en GitHub. Nada pasa a producción hasta que Marta lo aprueba.",
+  "queda": "Un Jenkinsfile con los mismos pasos que ci.yml y un docker-compose con dos entornos, uno de ensayo (staging) y producción. Fuera del repositorio, Jenkins en marcha con una credencial de solo lectura.",
+  "comprobar": "Sube un commit con una prueba que falle. En unos cinco minutos debe aparecer en GitHub marcado como fallido, y el paso a producción debe seguir esperando tu aprobación.",
+  "noUsar": "Si no quieres mantener Docker y Jenkins en tu equipo, o si las comprobaciones que ya tienes en GitHub te bastan. Ten en cuenta que da por hecho un proyecto con Node.js.",
+  "modelo": "No crea ni cambia documentos del modelo. Actúa sobre los ficheros de construcción y despliegue y sobre los contenedores de tu ordenador.",
+  "negocio": "Protege que las devoluciones y el total del mes lleguen probados a quien usa la aplicación, sin cambiar lo que significan."
+ },
+ "en": {
+  "valor": "The checks and the move to production run on your own computer, with GitHub used only to hold the code. You see a delivery fail before it reaches the people who use the app.",
+  "antes": "A change to refunds works in a half-installed folder but fails when built from scratch. This comes out when it is put into service, and Luis can no longer note the €12.50.",
+  "despues": "Jenkins, a program that automates checks, builds the change in a clean container and marks it as failed on GitHub. Nothing goes to production until Marta approves it.",
+  "queda": "A Jenkinsfile with the same steps as ci.yml and a docker-compose with two environments, staging and production. Outside the repository, a running Jenkins with a read-only credential.",
+  "comprobar": "Push a commit with a failing test. Within about five minutes it should show as failed on GitHub, and the move to production should still be waiting for your approval.",
+  "noUsar": "If you would rather not maintain Docker and Jenkins on your computer, or the checks you already have on GitHub are enough. Bear in mind that it assumes a Node.js project.",
+  "modelo": "It creates and changes no model documents. It acts on the build and deployment files and on the containers on your computer.",
+  "negocio": "It protects refunds and the monthly total by having them tested before they reach users, without changing what they mean."
+ }
+}

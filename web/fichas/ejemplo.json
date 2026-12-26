@@ -1,0 +1,48 @@
+{
+  "queEs": "El caso común de todas las fichas. Todas cuentan la misma aplicación, con las mismas personas y cifras, para que se puedan leer seguidas.",
+  "app": {
+    "es": "Gastos de casa: una aplicación web pequeña, con un servidor y una base de datos, donde Marta, Luis y Noa apuntan lo que gastan en la casa que comparten.",
+    "en": "Household expenses: a small web app, with a server and a database, where Marta, Luis and Noa note what they spend on the home they share."
+  },
+  "personas": {
+    "es": "Marta pide la aplicación y decide. Luis la usa cada día desde el móvil. Noa se incorpora más tarde y no conoce lo hablado. El agente la construye.",
+    "en": "Marta asks for the app and makes the decisions. Luis uses it every day on his phone. Noa joins later and does not know what was discussed. The agent builds it."
+  },
+  "hace": {
+    "es": ["Apuntar un gasto con importe, fecha y categoría", "Ver el total del mes por categoría", "Poner un presupuesto por categoría y avisar al llegar al 80 %", "Repartir un gasto entre los tres", "Importar el extracto del banco en CSV", "Adjuntar la foto del justificante", "Apuntar una devolución"],
+    "en": ["Note an expense with its amount, date and category", "See the monthly total by category", "Set a budget per category and warn at 80%", "Split an expense between the three of them", "Import the bank statement as a CSV file", "Attach a photo of the receipt", "Note a refund"]
+  },
+  "cifras": {
+    "es": ["Compra del 14 de mayo en el supermercado: 84,30 €", "Presupuesto de comida de mayo: 400 €", "Total de comida de mayo: 326,40 €, el 81,6 %", "Devolución del 20 de mayo: 12,50 €", "Un gasto de 10,00 € entre tres: 3,34 €, 3,33 € y 3,33 €"],
+    "en": ["Supermarket shop on 14 May: €84.30", "Food budget for May: €400", "Food total for May: €326.40, or 81.6%", "Refund on 20 May: €12.50", "An expense of €10.00 split three ways: €3.34, €3.33 and €3.33"]
+  },
+  "terminos": [
+    {"id": "expense", "es": "gasto", "en": "expense", "esEs": "Dinero que alguien de la casa ha pagado y ha apuntado.", "enEs": "Money that someone in the home has paid and noted."},
+    {"id": "amount", "es": "importe", "en": "amount", "esEs": "Euros y céntimos de un gasto.", "enEs": "The euros and cents of an expense."},
+    {"id": "category", "es": "categoría", "en": "category", "esEs": "Grupo al que pertenece un gasto, como comida o luz.", "enEs": "The group an expense belongs to, such as food or electricity."},
+    {"id": "spending-date", "es": "fecha del gasto", "en": "spending date", "esEs": "Día en que se pagó, no el día en que se apuntó.", "enEs": "The day it was paid, not the day it was noted."},
+    {"id": "monthly-total", "es": "total del mes", "en": "monthly total", "esEs": "Suma de los importes de un mes, restadas las devoluciones.", "enEs": "The sum of a month's amounts, minus refunds."},
+    {"id": "budget", "es": "presupuesto", "en": "budget", "esEs": "Lo máximo que la casa quiere gastar al mes en una categoría.", "enEs": "The most the home wants to spend in a category each month."},
+    {"id": "budget-left", "es": "lo que queda", "en": "budget left", "esEs": "Presupuesto menos total del mes.", "enEs": "The budget minus the monthly total."},
+    {"id": "refund", "es": "devolución", "en": "refund", "esEs": "Dinero que vuelve de un gasto ya apuntado.", "enEs": "Money returned from an expense already noted."},
+    {"id": "share", "es": "parte", "en": "share", "esEs": "Lo que le toca pagar a cada persona de un gasto repartido.", "enEs": "What each person pays of a split expense."},
+    {"id": "household-member", "es": "persona de la casa", "en": "household member", "esEs": "Quien puede apuntar y ver los gastos.", "enEs": "Someone who can note and see the expenses."},
+    {"id": "receipt", "es": "justificante", "en": "receipt", "esEs": "Foto que demuestra un gasto.", "enEs": "A photo that proves an expense."},
+    {"id": "bank-statement", "es": "extracto del banco", "en": "bank statement", "esEs": "Fichero CSV con los movimientos de la cuenta.", "enEs": "A CSV file with the account's transactions."}
+  ],
+  "relaciones": [
+    {"de": "expense", "tipo": "is-related-to", "a": "amount"},
+    {"de": "expense", "tipo": "is-related-to", "a": "category"},
+    {"de": "expense", "tipo": "is-related-to", "a": "spending-date"},
+    {"de": "expense", "tipo": "is-related-to", "a": "household-member"},
+    {"de": "expense", "tipo": "is-related-to", "a": "receipt"},
+    {"de": "expense", "tipo": "is-related-to", "a": "bank-statement"},
+    {"de": "refund", "tipo": "is-related-to", "a": "expense"},
+    {"de": "monthly-total", "tipo": "is-calculated-from", "a": "amount"},
+    {"de": "monthly-total", "tipo": "is-calculated-from", "a": "refund"},
+    {"de": "budget", "tipo": "is-related-to", "a": "category"},
+    {"de": "budget-left", "tipo": "is-calculated-from", "a": "budget"},
+    {"de": "budget-left", "tipo": "is-calculated-from", "a": "monthly-total"},
+    {"de": "share", "tipo": "is-calculated-from", "a": "amount"}
+  ]
+}

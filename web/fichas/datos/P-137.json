@@ -1,0 +1,34 @@
+{
+ "id": "P-137",
+ "version": "1.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "amount",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "La integración continua (las comprobaciones automáticas de cada cambio) rechaza un commit cuya salida generada no coincide con la que produce la versión fijada del generador.",
+  "antes": "Se cambia en el modelo cómo se guarda el importe, pero no se vuelve a generar. El cambio se integra y el móvil de Luis envía datos que el servidor ya no espera.",
+  "despues": "La integración regenera la salida, ve que el código del importe no coincide con el del commit y falla. El cambio no entra hasta que se suba la salida regenerada.",
+  "queda": "Un paso nuevo en la configuración de la integración continua, con la versión del generador fijada. La petición no nombra el fichero; depende del servicio que uses.",
+  "comprobar": "Sube en una rama de prueba un cambio del modelo sin regenerar. La integración tiene que fallar; después de regenerar y subir el resultado, tiene que pasar.",
+  "noUsar": "Si no hay código generado versionado, o si no tienes integración continua. Para una duda puntual basta con pedir la comparación sin montar nada.",
+  "modelo": "No toca ningún documento de la lista. Añade a la integración continua una comprobación sobre el código generado.",
+  "negocio": "Protege que el importe y el total del mes se traten según el modelo vigente y no según una generación antigua."
+ },
+ "en": {
+  "valor": "Continuous integration (the automatic checks run on each change) rejects a commit whose generated output does not match what the pinned version of the generator produces.",
+  "antes": "The way the amount is stored changes in the model, but nobody generates again. The change gets merged and Luis's phone sends data the server no longer expects.",
+  "despues": "The integration regenerates the output, sees that the amount code does not match the commit and fails. The change stays out until the regenerated output is pushed.",
+  "queda": "A new step in the continuous integration configuration, with the generator version pinned. The prompt names no file; that depends on the service you use.",
+  "comprobar": "Push a model change to a trial branch without regenerating. The integration has to fail; once you regenerate and push the result, it has to pass.",
+  "noUsar": "If no generated code is kept under version control, or you have no continuous integration. For a one-off doubt, asking for the comparison is enough.",
+  "modelo": "It touches none of the listed documents. It adds a check on generated code to continuous integration.",
+  "negocio": "It ensures the amount and monthly total are handled according to the current model and not an old generation."
+ }
+}

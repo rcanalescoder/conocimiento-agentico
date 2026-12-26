@@ -1,0 +1,37 @@
+{
+ "id": "P-115",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "requirement"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "budget",
+  "category",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Antes de autorizar ningún cambio, sabes qué reglas tiene ya tu aplicación sobre ese asunto y entre qué caminos puedes elegir, sin que se haya tocado un solo fichero.",
+  "antes": "Marta pide avisar cuando comida pase de su presupuesto. El agente programa un aviso nuevo sin mirar que ya hay otro al 80 %, y Luis empieza a recibir dos mensajes en el móvil.",
+  "despues": "El agente lee la especificación y el código y contesta que ya existe el aviso al 80 %. Propone ampliarlo al 100 % o añadir uno aparte. Marta elige antes de que se cambie nada.",
+  "queda": "No deja nada escrito. Marta tiene en la conversación la lista de reglas que ya existen y las opciones del agente. Si quiere conservarla, tiene que copiarla o pedir que se guarde después.",
+  "comprobar": "Después de recibir la respuesta, mira los cambios pendientes del proyecto: no debe haber ninguno. Y la respuesta debe mencionar el aviso al 80 % que ya estaba.",
+  "noUsar": "En un arreglo evidente, como corregir una palabra mal escrita en un botón, o en un proyecto recién empezado que todavía no tiene reglas ni código que leer.",
+  "modelo": "Lee los requisitos vigentes (las reglas ya acordadas de la aplicación) y el código afectado. No crea ni modifica ningún documento.",
+  "negocio": "Ayuda a que el presupuesto de una categoría y el aviso sobre su total del mes sigan una sola regla conocida."
+ },
+ "en": {
+  "valor": "Before you authorise any change, you know which rules your application already has on the subject and which routes you can choose from, without a single file being touched.",
+  "antes": "Marta asks for a warning when food goes over its budget. The agent codes a new warning without noticing the existing one at 80%, and Luis starts getting two messages on his phone.",
+  "despues": "The agent reads the specification and the code and replies that a warning at 80% already exists. It suggests extending it to 100% or adding a separate one. Marta chooses before anything changes.",
+  "queda": "Nothing is written down. Marta has the list of existing rules and the agent's options in the conversation. To keep them, she has to copy them or ask for them to be saved later.",
+  "comprobar": "Once you have the reply, look at the project's pending changes: there should be none. The reply should also mention the warning at 80% that was already there.",
+  "noUsar": "For an obvious fix, such as correcting a misspelt word on a button, or in a brand new project that has no rules or code to read yet.",
+  "modelo": "It reads the current requirements (the rules already agreed for the application) and the affected code. It creates and modifies no documents.",
+  "negocio": "It helps a category's budget and the warning about its monthly total follow one known rule."
+ }
+}

@@ -1,0 +1,41 @@
+{
+ "id": "P-070",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "test"
+  ],
+  "cambia": [],
+  "lee": [
+   "requirement",
+   "case-set"
+  ]
+ },
+ "relaciones": [
+  "cites-case"
+ ],
+ "negocio": [
+  "budget",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "El resultado que espera la prueba sale de la regla que aprobaste y no de lo que ya hace el programa. Si la regla no lo dice, el agente te lo pregunta antes de seguir.",
+  "antes": "El agente programa el aviso para que salte al superar el 80 % y luego escribe la prueba mirando su código. Con 320 € de 400 € no hay aviso, y la prueba lo da por bueno.",
+  "despues": "El agente escribe la prueba leyendo la regla, que pide avisar al llegar al 80 %, antes de abrir el código. Espera aviso con 320 € y la prueba falla, así que se ve el error.",
+  "queda": "Una prueba cuyo nombre empieza por el identificador del caso, como FR-001-C01, el código con que se reconoce cada ejemplo de una regla, y que compara contra el valor que da la regla.",
+  "comprobar": "Lee el nombre y el valor esperado de la prueba y búscalos en cases/ o donde guardes los ejemplos. El caso tiene que existir y pedir ese mismo resultado.",
+  "noUsar": "Cuando no hay regla escrita ni persona que pueda contestar. Para anotar lo que hace hoy un código heredado, sin decidir si está bien, se usan otro tipo de pruebas.",
+  "modelo": "Lee el requisito y sus casos y crea la prueba a partir de ellos, sin mirar antes la implementación.",
+  "negocio": "Protege que el presupuesto avise cuando el total del mes llega al punto acordado, también cuando cae justo en el límite."
+ },
+ "en": {
+  "valor": "The result the test expects comes from the rule you approved and not from what the program already does. If the rule does not say, the agent asks you before going on.",
+  "antes": "The agent programs the warning to appear above 80% and then writes the test by looking at its own code. At €320 of €400 there is no warning, and the test accepts that.",
+  "despues": "The agent writes the test from the rule, which asks for a warning on reaching 80%, before opening the code. It expects a warning at €320 and the test fails, exposing the mistake.",
+  "queda": "A test whose name starts with the case ID, such as FR-001-C01, the code that identifies each example of a rule, and which compares against the value the rule gives.",
+  "comprobar": "Read the test's name and expected value and look them up in cases/ or wherever you keep examples. The case has to exist and ask for that same result.",
+  "noUsar": "When there is no written rule and nobody who can answer. To record what inherited code does today, without deciding whether it is right, a different kind of test is used.",
+  "modelo": "It reads the requirement and its cases and creates the test from them, without looking at the implementation first.",
+  "negocio": "It protects the budget warning appearing when the monthly total reaches the agreed point, including when it lands exactly on the limit."
+ }
+}

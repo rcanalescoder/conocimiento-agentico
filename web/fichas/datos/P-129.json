@@ -1,0 +1,34 @@
+{
+ "id": "P-129",
+ "version": "1.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "household-member",
+  "expense"
+ ],
+ "es": {
+  "valor": "Lo que aprobaste es una versión concreta de una skill o plugin: cuando cambia, ves qué instrucciones son distintas y la nueva espera tu visto bueno.",
+  "antes": "La skill con la que se trabaja en Gastos de casa se actualiza y deja de pedir permiso antes de cambiar reglas. El agente la usa en el siguiente cambio aprobado sin que Marta lo sepa.",
+  "despues": "El agente compara la versión nueva con la aprobada, le dice a Marta que ha desaparecido la petición de permiso y no la usa en cambios ratificados hasta que ella decida.",
+  "queda": "La lista de instrucciones que han cambiado, en la conversación. La petición no crea un registro de versiones aprobadas, así que conviene tener la versión aprobada guardada en el repositorio.",
+  "comprobar": "Cambia una frase de una skill aprobada y pide un cambio: el agente debe enseñarte esa diferencia y esperar tu respuesta antes de usarla.",
+  "noUsar": "Mientras estás escribiendo la skill y la cambias cada pocos minutos para probarla, sin usarla todavía en cambios aprobados.",
+  "modelo": "No toca documentos del modelo. Actúa sobre las instrucciones de la skill o el plugin, comparando la versión nueva con la aprobada.",
+  "negocio": "Protege que las reglas sobre los gastos de las personas de la casa no se cambien siguiendo instrucciones que nadie ha revisado."
+ },
+ "en": {
+  "valor": "What you approved is one particular version of a skill or plugin: when it changes, you see which instructions differ and the new one waits for your approval.",
+  "antes": "The skill used to work on Household expenses is updated and stops asking permission before changing rules. The agent uses it on the next approved change without Marta knowing.",
+  "despues": "The agent compares the new version with the approved one, tells Marta that the request for permission has gone and keeps it out of ratified changes until she decides.",
+  "queda": "The list of changed instructions, in the conversation. The request creates no record of approved versions, so keep the approved one saved in the repository.",
+  "comprobar": "Change a sentence in an approved skill and ask for a change: the agent should show you that difference and wait for your reply before using it.",
+  "noUsar": "While you are writing the skill and changing it every few minutes to try it out, before using it on any approved change.",
+  "modelo": "It touches no model documents. It works on the instructions of the skill or plugin, comparing the new version with the approved one.",
+  "negocio": "It helps rules about household members' expenses avoid being changed by following instructions nobody has reviewed."
+ }
+}

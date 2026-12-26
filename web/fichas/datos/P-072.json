@@ -1,0 +1,46 @@
+{
+ "id": "P-072",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "test"
+  ],
+  "cambia": [
+   "protected-test-entry"
+  ],
+  "lee": [
+   "requirement",
+   "case-set"
+  ]
+ },
+ "relaciones": [
+  "cites-case",
+  "protects-requirement",
+  "uses-test"
+ ],
+ "negocio": [
+  "spending-date",
+  "monthly-total",
+  "expense"
+ ],
+ "es": {
+  "valor": "Ves el fallo que has comunicado reproducido por una prueba antes de que se toque el código. Esa prueba se queda en el proyecto y salta si el fallo vuelve.",
+  "antes": "Luis apunta en junio la compra de 84,30 € del 14 de mayo y aparece en el total de junio. El agente cambia el cálculo, dice que está arreglado y no deja ninguna prueba.",
+  "despues": "El agente escribe una prueba con esa compra, te enseña que falla porque cuenta el día en que se apuntó, corrige el cálculo y deja la prueba junto a las demás.",
+  "queda": "La prueba, con una referencia al fallo, y la corrección en el código. Solo si protege una regla que aprobaste se añade además una entrada en tests/protected-tests.yaml.",
+  "comprobar": "Pide ver la salida de la prueba antes y después del arreglo. Primero tiene que fallar por la fecha de la compra y después pasar junto con todas las demás.",
+  "noUsar": "Si lo que quieres es que la aplicación haga algo distinto de lo acordado, eso es cambiar una regla. En una errata de un texto en pantalla la prueba no aporta.",
+  "modelo": "Lee la regla y el caso afectados, crea la prueba que reproduce el fallo y la apunta como protegida solo si vigila una regla ratificada.",
+  "negocio": "Protege que cada gasto cuente en el total del mes según la fecha en que se pagó."
+ },
+ "en": {
+  "valor": "You see the failure you reported reproduced by a test before the code is touched. That test stays in the project and goes off if the failure returns.",
+  "antes": "In June, Luis notes the €84.30 shop of 14 May and it appears in June's total. The agent changes the calculation, says it is fixed and leaves no test behind.",
+  "despues": "The agent writes a test with that shop, shows you it fails because it counts the day it was noted, fixes the calculation and leaves the test with the others.",
+  "queda": "The test, with a reference to the failure, and the fix in the code. Only if it protects a rule you approved is an entry also added to tests/protected-tests.yaml.",
+  "comprobar": "Ask to see the test output before and after the fix. It must first fail because of the date of the shop and then pass along with all the others.",
+  "noUsar": "If you want the application to do something other than what was agreed, that is changing a rule. For a typo in on-screen text a test adds nothing.",
+  "modelo": "It reads the affected rule and case, creates the test that reproduces the failure and records it as protected only if it watches a ratified rule.",
+  "negocio": "It protects each expense counting towards the monthly total according to the date it was paid."
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "P-060",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "requirement"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "La regla escrita y el programa que la aplica cambian en la misma entrega. Cuando mires el historial sabrás qué revisión alteró ambos, y si la especificación no cambió habrá un motivo.",
+  "antes": "El agente cambia quién recibe el céntimo sobrante de 10,00 € entre tres y solo entrega el código. La especificación sigue diciendo otra cosa y Noa se fía de ella.",
+  "despues": "El cambio de reparto ratificado viaja en el mismo candidato que el código. En otra tarea que solo reordena el programa, el agente explica por qué la especificación no necesita edición.",
+  "queda": "Un commit (una foto guardada del proyecto) con el código y la regla actualizada o citada, o con la justificación de por qué no había que tocarla.",
+  "comprobar": "Mira en el historial el commit que cambió el reparto: deben estar el código y el cambio aprobado de la regla. En una reordenación, busca el motivo escrito y ningún retoque vacío.",
+  "noUsar": "En cambios que no rozan ningún comportamiento acordado, como el aspecto de un botón en un proyecto sin reglas sobre él: basta con decirlo.",
+  "modelo": "Cambia el requisito, o cita su cambio ya aprobado, cuando el código altera el comportamiento. Si solo se reorganiza el programa, no lo toca.",
+  "negocio": "Protege que la parte de cada persona y su relación con el importe digan lo mismo en el documento y en la aplicación."
+ },
+ "en": {
+  "valor": "The written rule and the program that applies it change in the same delivery. When you look at the history you will know which revision altered both, and if the specification did not change there will be a reason.",
+  "antes": "The agent changes who gets the spare cent of €10.00 split three ways and delivers only the code. The specification still says otherwise and Noa trusts it.",
+  "despues": "The ratified change to the split travels in the same candidate as the code. In another task that only rearranges the program, the agent explains why the specification needs no editing.",
+  "queda": "A commit (a saved snapshot of the project) with the code and the rule updated or cited, or with the reason why it did not need touching.",
+  "comprobar": "Look in the history for the commit that changed the split: the code and the approved rule change should both be there. For a rearrangement, look for the written reason and no empty edits.",
+  "noUsar": "For changes that brush against no agreed behaviour, such as the look of a button in a project with no rule about it: saying so is enough.",
+  "modelo": "It changes the requirement, or cites its approved change, when the code alters behaviour. If the program is only being reorganised, it leaves it alone.",
+  "negocio": "It protects each person's share and its link to the amount, so the document and the app say the same."
+ }
+}

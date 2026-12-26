@@ -1,0 +1,37 @@
+{
+ "id": "P-024",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "requirement"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "receipt",
+  "expense"
+ ],
+ "es": {
+  "valor": "Un encargo grande se convierte en piezas que puedes probar una a una, cada una con lo que se verá, lo que cumple, los ficheros que toca y cómo comprobarla.",
+  "antes": "Marta pide reparto y justificantes a la vez. El agente trabaja una hora, toca muchos ficheros y entrega todo junto: si el reparto falla, cuesta saber dónde.",
+  "despues": "El agente propone primero las unidades y Marta aprueba el plan. Después las hace seguidas, y al acabar el reparto ella puede probar 10,00 € entre tres mientras sigue con las fotos.",
+  "queda": "Las unidades se te explican antes de empezar y cada una deja algo probable. La petición no pide guardarlas en un fichero, así que indícalo si las quieres conservar.",
+  "comprobar": "Cuando termine la primera unidad, prueba lo que anunció, por ejemplo un reparto de 10,00 €. Debe poder verse sin esperar al resto del encargo.",
+  "noUsar": "En un cambio que cabe en un solo paso y se comprueba de un vistazo. Partirlo y esperar tu aprobación del plan tardaría más que hacerlo.",
+  "modelo": "Lee los requisitos para decir cuáles cubre cada unidad. No crea ni cambia por sí sola ningún documento del modelo.",
+  "negocio": "Separa el trabajo del reparto del de los justificantes de un gasto, para que cada cosa se pueda aceptar o rechazar sola."
+ },
+ "en": {
+  "valor": "A large job becomes pieces you can try one by one, each stating what you will see, what it fulfils, which files it touches and how to check it.",
+  "antes": "Marta asks for splitting and receipts at once. The agent works for an hour, touches many files and delivers it all together: if the split fails, finding where is hard.",
+  "despues": "The agent proposes the units first and Marta approves the plan. It then does them in a row, and once splitting is ready Marta can try €10.00 three ways while photos are built.",
+  "queda": "The units are explained before work starts and each leaves something to try. The prompt does not ask for them to be saved, so say so if you want to keep them.",
+  "comprobar": "When the first unit is finished, try what it announced, such as splitting €10.00. You should be able to see it without waiting for the rest of the job.",
+  "noUsar": "For a change that fits in one step and can be checked at a glance. Splitting it and waiting for your approval of the plan would take longer than doing it.",
+  "modelo": "It reads the requirements to say which ones each unit covers. On its own it creates and changes no document in the model.",
+  "negocio": "It separates the work on splitting from the work on an expense's receipts, so each can be accepted or rejected on its own."
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "id": "P-094",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Antes de que el agente empiece, acordáis la orden que demostrará que ha terminado, y no lo da por hecho hasta que su resultado se ve en la conversación.",
+  "antes": "Marta pide que el reparto cuadre. El agente cambia el cálculo, dice que ya está y no ejecuta nada. Con 10,00 € sigue faltando un céntimo.",
+  "despues": "Antes de tocar nada, el agente propone pasar las pruebas del reparto, donde 10,00 € deben dar 3,34 €, 3,33 € y 3,33 €. Solo termina cuando la salida aparece sin fallos.",
+  "queda": "La salida de la orden en la conversación. La petición no pide guardar ningún fichero ni crear una prueba nueva, aunque el agente puede necesitarla para demostrar la condición.",
+  "comprobar": "Pide un cambio sin decir cómo comprobarlo. Antes de editar tiene que proponerte una orden concreta, y al terminar enseñar lo que ha devuelto.",
+  "noUsar": "Si tu encargo ya dice con qué orden se comprueba, o si el resultado solo puede juzgarse mirando, como la posición de un botón.",
+  "modelo": "No toca documentos ni tipos del proyecto: actúa sobre la condición de terminado de cada tarea y la salida que la demuestra.",
+  "negocio": "Protege que la suma de las partes sea igual al importe del gasto, comprobada con una ejecución a la vista."
+ },
+ "en": {
+  "valor": "Before the agent starts, you agree on the command that will show it has finished, and it does not count the task as done until the result is visible in the conversation.",
+  "antes": "Marta asks for the split to add up. The agent changes the calculation, says it is done and runs nothing. With €10.00 there is still a penny missing.",
+  "despues": "Before touching anything, the agent proposes running the splitting tests, where €10.00 must give €3.34, €3.33 and €3.33. It finishes only when the output appears without failures.",
+  "queda": "The command's output in the conversation. The prompt does not ask for a file to be saved or a new test, although the agent may need one to show the condition.",
+  "comprobar": "Ask for a change without saying how to check it. Before editing it should propose a specific command, and at the end show what it returned.",
+  "noUsar": "If your request already says which command checks it, or the result can only be judged by eye, such as where a button sits.",
+  "modelo": "It touches no project documents or types: it acts on each task's finishing condition and the output that shows it.",
+  "negocio": "It protects the rule that the shares add up to the amount of the expense, checked by a run you can see."
+ }
+}

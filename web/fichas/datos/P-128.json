@@ -1,0 +1,37 @@
+{
+ "id": "P-128",
+ "version": "1.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "integration-policy"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount",
+  "expense"
+ ],
+ "es": {
+  "valor": "Antes de integrar sabes si este cambio en concreto necesita que lo mire una persona y qué regla lo dice, mirando los ficheros que de verdad toca.",
+  "antes": "Un cambio que parecía de pantalla toca también el fichero que calcula el reparto. El agente propone integrarlo sin más y Marta no lo mira.",
+  "despues": "El agente compara los ficheros tocados con las rutas de human-review-paths y avisa: el del reparto está en la lista, así que Marta debe revisarlo antes de integrar.",
+  "queda": "La respuesta en la conversación: hace falta o no revisión humana y por qué regla. No cambia la política ni bloquea por sí sola la integración.",
+  "comprobar": "Toca en una prueba un fichero que figure en human-review-paths, dentro de docs/integration-policy.yaml, y pregunta: debe pedir revisión y citar esa ruta.",
+  "noUsar": "Cuando el proyecto no tiene ninguna política de riesgo escrita, o trabajas tú solo y ya revisas cada línea antes de integrar.",
+  "modelo": "Lee la política de integración, el fichero que fija qué comprobar antes de integrar un cambio, o la política de riesgo que ya use el proyecto.",
+  "negocio": "Lleva la atención de una persona a los cambios que afectan a la parte que paga cada uno de un gasto."
+ },
+ "en": {
+  "valor": "Before merging you know whether this particular change needs a person to look at it and which rule says so, judged by the files it actually touches.",
+  "antes": "A change that seemed to be about a screen also touches the file that calculates the split. The agent proposes merging it straight away and Marta does not look.",
+  "despues": "The agent compares the touched files with the human-review-paths entries and warns that the splitting file is listed, so Marta should review it before merging.",
+  "queda": "The answer in the conversation: whether human review is needed and under which rule. It changes no policy and does not block the merge by itself.",
+  "comprobar": "As a test, touch a file listed under human-review-paths in docs/integration-policy.yaml and ask: it should call for review and quote that path.",
+  "noUsar": "When the project has no written risk policy, or you work alone and already review every line before merging.",
+  "modelo": "It reads the integration policy, the file setting what to check before a change is merged, or the risk policy the project already uses.",
+  "negocio": "It directs a person's attention to changes affecting what each one pays of an expense."
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "id": "S-proponer-cambio",
+ "version": "2.2",
+ "modelo": {
+  "crea": [
+   "change",
+   "proposal",
+   "deltas"
+  ],
+  "cambia": [],
+  "lee": [
+   "intention",
+   "requirement",
+   "lessons"
+  ]
+ },
+ "relaciones": [
+  "is-motivated-by"
+ ],
+ "negocio": [
+  "budget",
+  "category",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Ves por qué se cambia algo, qué incluye, qué queda fuera y en qué difiere cada regla, en una carpeta aparte, mientras lo aprobado sigue igual hasta que decidas.",
+  "antes": "Marta pide que el aviso salte antes. El agente cambia el 80 % por el 70 % directamente en la regla y en el código, también para todas las categorías, aunque ella hablaba de comida.",
+  "despues": "El agente escribe la propuesta limitada a comida, deja fuera las demás categorías y muestra la regla antigua y la nueva. Marta corrige el alcance o la aprueba antes de programar.",
+  "queda": "En una carpeta dentro de changes/, proposal.md con el motivo, el alcance y después quién aprobó, y deltas.md con cada regla añadida, modificada, eliminada o renombrada. La carpeta specs/ no cambia.",
+  "comprobar": "Pide un cambio de regla y mira specs/ con git antes de aprobarlo: tiene que seguir intacta, y la diferencia debe leerse en deltas.md.",
+  "noUsar": "Si el cambio respeta las reglas vigentes, como un retoque que no afecta a la accesibilidad, basta guardarlo con sus pruebas. Si tu petición no está registrada, eso va primero.",
+  "modelo": "Lee la petición registrada, los requisitos relacionados y las lecciones, y crea la carpeta del cambio con la propuesta y las diferencias.",
+  "negocio": "Protege el presupuesto de cada categoría y la forma de compararlo con el total del mes: nada acordado cambia sin que lo apruebes."
+ },
+ "en": {
+  "valor": "You see why something is changing, what it includes, what it leaves out and how each rule differs, in a separate folder, while what was approved stays put until you decide.",
+  "antes": "Marta asks for the warning to come sooner. The agent changes 80% to 70% straight in the rule and the code, for every category too, although she meant food.",
+  "despues": "The agent writes a proposal limited to food, leaves the other categories out and shows the old rule and the new. Marta corrects the scope or approves it before programming.",
+  "queda": "In a folder inside changes/, proposal.md with the reason, scope and later who approved, and deltas.md with each rule added, modified, removed or renamed. The specs/ folder is unchanged.",
+  "comprobar": "Ask for a rule to change and check specs/ with git before approving: it should be untouched, and the difference should be readable in deltas.md.",
+  "noUsar": "If the change respects the current rules, such as a tweak that leaves accessibility intact, just save it with its tests. If your request is not yet recorded, do that first.",
+  "modelo": "It reads the recorded request, the related requirements and the lessons, and creates the change folder with the proposal and the differences.",
+  "negocio": "It protects each category's budget and how it is compared with the monthly total: nothing agreed changes without your approval."
+ }
+}

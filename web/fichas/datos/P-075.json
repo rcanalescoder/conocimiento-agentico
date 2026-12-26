@@ -1,0 +1,36 @@
+{
+ "id": "P-075",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "test"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "expense"
+ ],
+ "es": {
+  "valor": "Otra persona puede repetir las pruebas en las mismas condiciones y obtener lo mismo. Una prueba que unas veces pasa y otras no queda señalada en lugar de repetirse hasta que salga bien.",
+  "antes": "La prueba que importa el extracto del banco falla en el ordenador de Noa y pasa en el de Marta. El agente la ejecuta otra vez, sale en verde y da el trabajo por terminado.",
+  "despues": "El agente fija las versiones de las librerías y del entorno, y la semilla (el número del que salen los datos aleatorios). La prueba sigue variando: la marca como inestable y avisa a Marta.",
+  "queda": "Versiones de dependencias y entorno fijadas, semillas anotadas y las pruebas inestables marcadas. Si las repite para diagnosticarlas, conserva todos los resultados, también los fallidos.",
+  "comprobar": "Ejecuta las pruebas dos veces sobre el mismo commit, en dos ordenadores si puedes. Deben dar lo mismo, y cualquier diferencia tiene que aparecer señalada como inestable.",
+  "noUsar": "En un experimento de una tarde que nadie más va a ejecutar. Fijar el entorno cuesta mantenimiento y allí no habrá resultados que contrastar.",
+  "modelo": "Lee las pruebas y los resultados de ejecutarlas sobre el mismo commit, y actúa sobre las dependencias, el entorno y las semillas.",
+  "negocio": "Protege que la comprobación de la importación del extracto del banco en gastos dé siempre el mismo resultado con los mismos datos."
+ },
+ "en": {
+  "valor": "Someone else can rerun the tests under the same conditions and get the same answer. A test that sometimes passes and sometimes fails is flagged instead of being rerun until it succeeds.",
+  "antes": "The bank statement import test fails on Noa's computer and passes on Marta's. The agent runs it again, gets a green result and calls the work finished.",
+  "despues": "The agent pins library and environment versions, and the seed (the number random data is generated from). The test still varies: it marks it as flaky and tells Marta.",
+  "queda": "Pinned dependency and environment versions, recorded seeds and flaky tests marked as such. If it reruns them to diagnose them, it keeps every result, failures included.",
+  "comprobar": "Run the tests twice on the same commit, on two computers if you can. They should agree, and any difference has to show up flagged as flaky.",
+  "noUsar": "For an afternoon's experiment that nobody else will run. Pinning the environment takes upkeep and there will be no results to compare there.",
+  "modelo": "It reads the tests and the results of running them on the same commit, and works on the dependencies, the environment and the seeds.",
+  "negocio": "It protects the check on importing the bank statement into expenses giving the same result every time with the same data."
+ }
+}

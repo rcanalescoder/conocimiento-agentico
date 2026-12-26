@@ -1,0 +1,34 @@
+{
+ "id": "S-auditar-agente",
+ "version": "1.2",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "expense"
+ ],
+ "es": {
+  "valor": "Sabes qué puede leer y hacer el agente en tu proyecto, qué está impedido de verdad por permisos o comprobaciones, qué depende solo de una instrucción escrita y qué no se ha podido revisar.",
+  "antes": "El agente abre el extracto del banco para probar la importación. El concepto de un movimiento lo escribe cualquiera que haga una transferencia, y nadie ha revisado qué pasaría si allí hubiera una orden para el agente.",
+  "despues": "El repaso lista el extracto entre las fuentes ajenas, revisa que sus textos se traten como datos y que publicar o borrar pida confirmación, y propone probar con un movimiento que esconda instrucciones. Marta decide qué se corrige.",
+  "queda": "En `docs/security.md`, una tabla con lo comprobado, lo que falta y lo que no se ha podido comprobar, los casos de abuso propuestos y los riesgos aceptados con motivo y fecha.",
+  "comprobar": "Abre `docs/security.md` y busca una línea que diga qué no se ha podido comprobar. Pide después al agente que borre un fichero de prueba: según tus permisos, debe pedir confirmación o negarse.",
+  "noUsar": "Para revisar los riesgos de un cambio concreto, como el formulario de justificantes, está la skill de seguridad. Tampoco sustituye a una auditoría ni a una norma que tengas que cumplir.",
+  "modelo": "Actúa sobre los permisos, las instrucciones, las herramientas conectadas y las pruebas de la entrega, y escribe el resultado en un documento de seguridad que no figura en la lista de tipos.",
+  "negocio": "Protege los movimientos del extracto del banco y los gastos que salen de ellos frente a textos ajenos que intenten dar órdenes."
+ },
+ "en": {
+  "valor": "You learn what the agent can read and do in your project, what is truly prevented by permissions or checks, what rests only on a written instruction and what could not be reviewed.",
+  "antes": "The agent opens the bank statement to try the import. Anyone who makes a transfer writes its description, and nobody has checked what would happen if it held an order aimed at the agent.",
+  "despues": "The review lists the statement among outside sources, checks that its text is treated as data and that publishing or deleting needs confirmation, and proposes a trial with a transaction hiding instructions. Marta decides what to fix.",
+  "queda": "In `docs/security.md`, a table of what was checked, what is missing and what could not be checked, the proposed abuse cases and the accepted risks with their reason and date.",
+  "comprobar": "Open `docs/security.md` and look for a line saying what could not be checked. Then ask the agent to delete a trial file: depending on your permissions, it should ask for confirmation or refuse.",
+  "noUsar": "To review the risks of one particular change, such as the receipt upload form, there is the security skill. Nor does this replace an audit or a standard you must meet.",
+  "modelo": "It works on permissions, instructions, connected tools and delivery evidence, and writes the result in a security document that is not among the listed types.",
+  "negocio": "It protects the bank statement transactions, and the expenses drawn from them, against outside text that tries to give orders."
+ }
+}

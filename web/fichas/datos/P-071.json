@@ -1,0 +1,43 @@
+{
+ "id": "P-071",
+ "version": "2.2",
+ "modelo": {
+  "crea": [
+   "deliberate-failure"
+  ],
+  "cambia": [
+   "protected-test-entry"
+  ],
+  "lee": [
+   "requirement",
+   "test"
+  ]
+ },
+ "relaciones": [
+  "uses-test"
+ ],
+ "negocio": [
+  "budget",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Antes de fiarte de una prueba nueva, ves que falla cuando se estropea a propósito lo que vigila. Se hace con cada cosa que promete la regla, no solo con la primera.",
+  "antes": "La prueba del aviso usa el total de 326,40 €, el 81,6 % del presupuesto, y pasa. Seguiría pasando si alguien subiera el límite al 81 %, y nadie lo ha probado.",
+  "despues": "El agente sube el límite al 81 %, ejecuta la prueba y ve que sigue pasando. Deshace el cambio, añade el caso de 320 € justos y repite: ahora falla.",
+  "queda": "La prueba reforzada en tests/. Si se documenta el ensayo, su entrada en tests/protected-tests.yaml lleva el bloque deliberate-failure con qué se rompió, la fecha y la prueba que lo detectó.",
+  "comprobar": "Cambia tú el límite del aviso en el código y ejecuta las pruebas: alguna tiene que fallar. Deshaz el cambio y todas deben volver a pasar.",
+  "noUsar": "En pruebas provisionales que vas a borrar, o en comprobaciones de aspecto sin un valor concreto que alterar. Repetirlo en cada detalle sin importancia cuesta más de lo que aporta.",
+  "modelo": "Lee el requisito y la prueba nueva, y puede anotar el incumplimiento provocado en la entrada de la prueba protegida.",
+  "negocio": "Comprueba que la vigilancia del presupuesto reacciona de verdad si cambia el punto en que el total del mes debe provocar el aviso."
+ },
+ "en": {
+  "valor": "Before trusting a new test, you see it fail when what it watches is broken on purpose. This is done for each thing the rule promises, not only the first.",
+  "antes": "The warning test uses the total of €326.40, 81.6% of the budget, and passes. It would go on passing if someone raised the limit to 81%, and nobody has tried.",
+  "despues": "The agent raises the limit to 81%, runs the test and sees it still pass. It undoes the change, adds the case of exactly €320 and tries again: now it fails.",
+  "queda": "The strengthened test in tests/. If the trial is documented, its entry in tests/protected-tests.yaml gets a deliberate-failure block with what was broken, the date and the test that caught it.",
+  "comprobar": "Change the warning limit in the code yourself and run the tests: at least one has to fail. Undo the change and they should all pass again.",
+  "noUsar": "For temporary tests you are going to delete, or appearance checks with no specific value to alter. Repeating it for every minor detail costs more than it gives.",
+  "modelo": "It reads the requirement and the new test, and may record the deliberate failure in the protected test's entry.",
+  "negocio": "It checks that the watch on the budget really reacts if the point at which the monthly total should trigger the warning changes."
+ }
+}

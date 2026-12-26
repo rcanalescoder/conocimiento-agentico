@@ -1,0 +1,36 @@
+{
+ "id": "H-05",
+ "version": "2.5",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "tasks"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "expense"
+ ],
+ "es": {
+  "valor": "El agente no puede dar por terminada la respuesta mientras el cambio que le has indicado tenga tareas sin marcar. Se le devuelve el trabajo, y si no consigue cerrar ninguna más, para y te avisa.",
+  "antes": "El cambio de importar el extracto tiene tres tareas. El agente lee las líneas del CSV, crea los gastos, dice que está y se para sin tratar las líneas repetidas.",
+  "despues": "Al intentar parar, recibe la tarea que falta, evitar gastos repetidos, y sigue. Si dependiera de una decisión de Marta, el agente se lo dice y ella decide si la aplaza.",
+  "queda": "No escribe en el proyecto. Devuelve al agente el recuento y las primeras tareas abiertas. Lo que aplaces lo apuntas tú en .claude/aplazamientos.txt, con el nombre del cambio delante.",
+  "comprobar": "Abre la sesión indicando el cambio en la variable SDD_CAMBIO, un dato que se pasa al arrancar, con una tarea sin marcar y pide al agente que termine. Debe seguir trabajando.",
+  "noUsar": "Si no vas a indicar el cambio al abrir la sesión, porque entonces no hace nada. Si solo quieres un recordatorio, basta el aviso de H-04; no pongas los dos a la vez.",
+  "modelo": "Lee la lista de tareas del cambio elegido y, mientras queden casillas vacías, devuelve el trabajo al agente.",
+  "negocio": "Evita que la importación del extracto se dé por acabada creando gastos repetidos, porque la tarea que lo impedía seguía abierta."
+ },
+ "en": {
+  "valor": "The agent cannot finish its reply while the change you named still has unticked tasks. The work is handed back, and if it cannot close any more, it stops and tells you.",
+  "antes": "The statement import change has three tasks. The agent reads the CSV lines, creates the expenses, says it is done and stops without dealing with repeated lines.",
+  "despues": "When it tries to stop, it gets the missing task, avoiding duplicate expenses, and carries on. If that depended on a decision from Marta, it tells her and she decides whether to postpone it.",
+  "queda": "It writes nothing in the project. It hands the agent the count and the first open tasks. You note anything you postpone in .claude/aplazamientos.txt, preceded by the change name.",
+  "comprobar": "Open the session naming the change in the SDD_CAMBIO variable, a value passed at start-up, with one task unticked, and ask the agent to finish. It must keep working.",
+  "noUsar": "If you will not name the change when opening the session, since it then does nothing. If you only want a reminder, the H-04 notice is enough; do not use both.",
+  "modelo": "It reads the task list of the chosen change and, while boxes remain empty, hands the work back to the agent.",
+  "negocio": "It stops the statement import being called finished while it creates duplicate expenses, because the task preventing that was still open."
+ }
+}

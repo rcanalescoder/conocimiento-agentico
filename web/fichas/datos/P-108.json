@@ -1,0 +1,38 @@
+{
+ "id": "P-108",
+ "version": "2.0",
+ "modelo": {
+  "crea": [
+   "plan"
+  ],
+  "cambia": [],
+  "lee": [
+   "requirement"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "refund",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Tienes un diseño que puedes comparar con lo que aprobaste, y si al diseñar aparece una regla que faltaba, el agente vuelve a preguntarte en lugar de inventarla.",
+  "antes": "Al diseñar las devoluciones, el agente ve que nadie dijo qué pasa si se devuelven en junio 12,50 € de una compra de mayo. Lo resuelve en el diseño restando en junio, y Marta no se entera.",
+  "despues": "El agente avisa de que falta ese requisito y vuelve al documento de requisitos. Marta decide que se reste de mayo, se apunta la regla y después el diseño describe componentes, datos, errores y pruebas.",
+  "queda": "Un diseño escrito con la arquitectura, los componentes, los datos, el tratamiento de errores y la estrategia de pruebas: `design.md` en Kiro, o `plan.md` en la carpeta del cambio del modelo común.",
+  "comprobar": "Lee el diseño buscando los cinco apartados y compara cada comportamiento con los requisitos aprobados. No debe haber ninguna regla de negocio en el diseño que no esté también en los requisitos.",
+  "noUsar": "En cambios pequeños que no tocan componentes ni datos, como corregir un texto, o si todavía no has aprobado ningún requisito del que partir.",
+  "modelo": "Lee los requisitos aprobados y crea el diseño a partir de ellos; si falta alguno, vuelve a los requisitos antes de seguir.",
+  "negocio": "Aclara en qué total del mes cuenta una devolución, algo que se decide como regla y no dentro del diseño."
+ },
+ "en": {
+  "valor": "You get a design you can compare with what you approved, and if designing reveals a missing rule, the agent comes back to ask you instead of making one up.",
+  "antes": "While designing refunds, the agent sees nobody said what happens if €12.50 of a May purchase is refunded in June. It settles it in the design by subtracting in June, and Marta never knows.",
+  "despues": "The agent says that requirement is missing and goes back to the requirements. Marta decides it comes off May, the rule is written, and then the design describes components, data, errors and tests.",
+  "queda": "A written design covering architecture, components, data, error handling and test strategy: `design.md` in Kiro, or `plan.md` in the common model's change folder.",
+  "comprobar": "Read the design looking for those five parts and compare each behaviour with the approved requirements. No business rule should appear in the design without also being in the requirements.",
+  "noUsar": "For small changes that touch no components or data, such as correcting a label, or if you have not yet approved any requirement to start from.",
+  "modelo": "It reads the approved requirements and creates the design from them; if one is missing, it goes back to the requirements before going on.",
+  "negocio": "It clarifies which monthly total a refund counts towards, something decided as a rule rather than inside the design."
+ }
+}

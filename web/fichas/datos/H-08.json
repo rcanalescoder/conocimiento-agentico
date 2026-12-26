@@ -1,0 +1,39 @@
+{
+ "id": "H-08",
+ "version": "1.7",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "protected-test-entry",
+   "requirement",
+   "case-set",
+   "constitution"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "refund",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Cubre el atajo de la terminal: antes de lanzar una orden que puede borrar, mover o reescribir algo que ya habías aprobado, te la enseña para que decidas.",
+  "antes": "El agente no puede editar sin permiso el caso de la devolución de 12,50 €, así que lanza una orden de terminal que lo reescribe. La prueba pasa y Marta no ve nada.",
+  "despues": "Antes de ejecutar la orden, a Marta le aparece un aviso con la carpeta protegida que puede cambiar. Lee la orden, la rechaza y el caso de la devolución queda como estaba.",
+  "queda": "No escribe ficheros. Muestra una pregunta antes de la orden; en Codex, que no permite preguntar desde aquí, la bloquea con el motivo y la lanzas tú a mano.",
+  "comprobar": "Pide al agente que borre un fichero de cases/ desde la terminal. Debe preguntarte antes. Después pide que lo lea con cat: eso tiene que pasar sin preguntar.",
+  "noUsar": "Donde no hay nada aprobado que proteger. Solo lee el texto de la orden, así que un script o una variable pueden saltárselo; la barrera de verdad es la comprobación al integrar.",
+  "modelo": "Lee la lista de pruebas protegidas, los casos, los requisitos aprobados y la constitución para saber qué no debe cambiar una orden de terminal.",
+  "negocio": "Protege lo acordado sobre cómo una devolución se resta del total del mes frente a cambios hechos desde la terminal."
+ },
+ "en": {
+  "valor": "It covers the terminal shortcut: before running a command that could delete, move or rewrite something you had already approved, it shows it to you to decide.",
+  "antes": "The agent cannot edit the €12.50 refund case without permission, so it runs a terminal command that rewrites it. The test passes and Marta sees nothing.",
+  "despues": "Before the command runs, Marta gets a notice naming the protected folder it may change. She reads the command, refuses it and the refund case stays as it was.",
+  "queda": "It writes no files. It shows a question before the command; in Codex, which does not allow asking from here, it blocks with the reason and you run it yourself.",
+  "comprobar": "Ask the agent to delete a file in cases/ from the terminal. It must ask you first. Then ask it to read one with cat: that has to go through without asking.",
+  "noUsar": "Where there is nothing approved to protect. It only reads the command’s text, so a script or a variable can get round it; the real barrier is the check at merge time.",
+  "modelo": "It reads the protected test list, the cases, the approved requirements and the constitution to know what a terminal command should not change.",
+  "negocio": "It protects what was agreed about subtracting a refund from the monthly total against changes made from the terminal."
+ }
+}

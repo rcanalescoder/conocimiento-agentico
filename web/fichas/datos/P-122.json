@@ -1,0 +1,39 @@
+{
+ "id": "P-122",
+ "version": "1.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "proposal"
+  ],
+  "lee": [
+   "decision"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "amount",
+  "budget",
+  "category"
+ ],
+ "es": {
+  "valor": "Antes de aplicar un cambio ves de qué otras propuestas o decisiones técnicas depende y te enteras si alguna de ellas ha cambiado desde que se escribió.",
+  "antes": "La propuesta del presupuesto por categoría se escribió cuando los importes se guardaban en euros con decimales. Se decidió pasar a céntimos y, semanas después, el agente la aplica tal cual.",
+  "despues": "proposal.md enlaza el ADR (el documento que recoge una decisión técnica) sobre los importes. Antes de aplicar, el agente avisa de que ahora manda guardar céntimos y Marta ajusta la propuesta.",
+  "queda": "En proposal.md, los enlaces a las propuestas o ADR de los que depende el cambio. El aviso, si alguno ha variado, llega en la conversación.",
+  "comprobar": "Modifica el ADR enlazado y pide al agente que siga con el cambio. Debe avisarte de que esa decisión ha cambiado desde que se escribió la propuesta.",
+  "noUsar": "Cuando el cambio es independiente, sin ninguna propuesta previa ni decisión técnica que lo condicione: no hay nada que enlazar ni que vigilar.",
+  "modelo": "Añade a la propuesta de cambio los enlaces de sus dependencias y lee las decisiones enlazadas para ver si han variado.",
+  "negocio": "Protege que el presupuesto por categoría se calcule con los importes guardados como se decidió."
+ },
+ "en": {
+  "valor": "Before applying a change you see which other proposals or technical decisions it depends on, and you hear if any of them has changed since it was written.",
+  "antes": "The budget by category proposal was written when amounts were stored as decimal euros. The team moved to cents and, weeks later, the agent applies it unchanged.",
+  "despues": "proposal.md links the ADR (the document recording a technical decision) on amounts. Before applying it, the agent warns that cents are now required and Marta adjusts the proposal.",
+  "queda": "In proposal.md, links to the proposals or ADRs the change depends on. The warning, if any of them has moved on, arrives in the conversation.",
+  "comprobar": "Edit the linked ADR and ask the agent to carry on with the change. It should warn you that the decision has changed since the proposal was written.",
+  "noUsar": "When the change stands alone, with no earlier proposal or technical decision affecting it: there is nothing to link or watch.",
+  "modelo": "It adds links to dependencies in the change proposal and reads the linked decisions to see whether they have changed.",
+  "negocio": "It helps the budget for each category be calculated from amounts stored as was decided."
+ }
+}

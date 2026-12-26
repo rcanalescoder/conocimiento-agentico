@@ -1,0 +1,38 @@
+{
+ "id": "P-057",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "requirement",
+   "decision"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "expense",
+  "household-member"
+ ],
+ "es": {
+  "valor": "Antes de tocar una parte, el agente busca qué se acordó sobre ella y de dónde sale. Si falta una decisión que el cambio necesita, la dice y deja esa parte sin programar, mientras sigue con lo demás.",
+  "antes": "Noa pide poder repartir un gasto solo entre dos. Nadie ha decidido quién paga el céntimo que sobra en ese caso y el agente elige una persona por su cuenta.",
+  "despues": "El agente encuentra el acuerdo vigente sobre el reparto entre tres, avisa de que para dos no hay regla del céntimo y no programa esa parte. La pantalla de selección, ya autorizada, sigue adelante.",
+  "queda": "Un aviso en la conversación con la decisión que falta. La petición no manda guardarlo en ningún fichero.",
+  "comprobar": "Pide un cambio que dependa de algo nunca hablado. El agente debe nombrar lo que falta, decirte qué acuerdos ha usado y de dónde salen, y seguir con lo independiente.",
+  "noUsar": "En un proyecto que empieza de cero y en el que no hay acuerdos previos que localizar, o en retoques que no tocan ninguna regla.",
+  "modelo": "Lee los requisitos y las decisiones que afectan a la parte que se va a cambiar, con su versión y su origen. No los modifica.",
+  "negocio": "Evita que la parte que paga cada persona de un gasto se decida sin que nadie de la casa lo sepa."
+ },
+ "en": {
+  "valor": "Before touching a part, the agent looks up what was agreed about it and where that comes from. If a decision the change needs is missing, it says so and leaves that part unprogrammed while carrying on with the rest.",
+  "antes": "Noa asks to split an expense between just two people. Nobody has decided who pays the spare cent in that case and the agent picks someone on its own.",
+  "despues": "The agent finds the current agreement on three-way splits, warns that there is no spare-cent rule for two and does not program that part. The selection screen, already authorised, goes ahead.",
+  "queda": "A warning in the conversation naming the missing decision. The prompt does not ask for it to be saved in any file.",
+  "comprobar": "Ask for a change that depends on something never discussed. The agent should name what is missing, tell you which agreements it used and their source, and carry on with independent work.",
+  "noUsar": "In a project starting from scratch with no earlier agreements to find, or for touch-ups that affect no rule.",
+  "modelo": "It reads the requirements and decisions affecting the part about to change, with their version and origin. It does not modify them.",
+  "negocio": "It stops each person's share of an expense from being decided without anyone in the home knowing."
+ }
+}

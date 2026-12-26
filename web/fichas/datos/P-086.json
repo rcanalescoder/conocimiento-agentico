@@ -1,0 +1,36 @@
+{
+ "id": "P-086",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "experiment"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "expense"
+ ],
+ "es": {
+  "valor": "Decides si un subagente (un agente ayudante especializado) se queda en tu proyecto a la vista de cómo le va en tus propias tareas, comparado con no tenerlo.",
+  "antes": "Marta quiere dejar fijo un revisor de la importación del extracto porque una vez acertó. No sabe si sin él habría salido lo mismo ni cuánto consume de más.",
+  "despues": "El agente prepara seis tareas reales, como importar un extracto con un movimiento repetido, y ejecuta cada una dos veces con el revisor y dos sin él. Marta compara la tabla.",
+  "queda": "Una tabla con resultado, tiempo y consumo de cada ejecución en docs/experiments/EXP-NNNN/sheet.md, o en la ficha de experimento que ya use el proyecto, con las tareas que cambian de resultado señaladas.",
+  "comprobar": "Abre la ficha y cuenta las filas: cada tarea debe aparecer cuatro veces, dos con el subagente y dos sin él, con su resultado, tiempo y consumo.",
+  "noUsar": "Para un ayudante que vas a usar una sola vez. Con cinco tareas, dos veces y en dos variantes ya son veinte ejecuciones, que cuestan tiempo y cuota.",
+  "modelo": "Crea la ficha de experimento con las tareas, las dos variantes y las medidas de cada ejecución.",
+  "negocio": "Comprueba con tareas reales que cada movimiento del extracto del banco acaba en un solo gasto, con y sin el ayudante que se quiere incorporar."
+ },
+ "en": {
+  "valor": "You decide whether a subagent (a specialised helper agent) stays in your project by seeing how it does on your own tasks, compared with not having it.",
+  "antes": "Marta wants to make a reviewer of the statement import permanent because it got something right once. Nobody knows whether the result would be the same without it, or what it costs.",
+  "despues": "The agent prepares six real tasks, such as importing a statement with a repeated transaction, and runs each twice with the reviewer and twice without. Marta compares the table.",
+  "queda": "A table with the result, time and usage of every run in docs/experiments/EXP-NNNN/sheet.md, or the project's existing experiment sheet, with the tasks whose result changes pointed out.",
+  "comprobar": "Open the sheet and count the rows: each task should appear four times, twice with the subagent and twice without, with its result, time and usage.",
+  "noUsar": "For a helper you will use only once. Five tasks, twice each in two variants, already make twenty runs, which cost time and quota.",
+  "modelo": "It creates the experiment sheet with the tasks, the two variants and the measurements of each run.",
+  "negocio": "It checks on real tasks that each transaction in the bank statement ends up as a single expense, with and without the helper you are thinking of adding."
+ }
+}

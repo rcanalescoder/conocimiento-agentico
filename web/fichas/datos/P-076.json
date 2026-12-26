@@ -1,0 +1,36 @@
+{
+ "id": "P-076",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "structure"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Las separaciones entre partes del programa que solo estaban en el diseño pasan a comprobarse solas. Si una parte usa otra que no debía, el cambio no entra.",
+  "antes": "El diseño dice que el cálculo del reparto no depende de la pantalla. El agente hace que el cálculo importe una función de la pantalla para redondear, y nadie lo ve.",
+  "despues": "La regla ejecutable detecta que la lógica importa algo de la interfaz, es decir, de la pantalla. La integración continua cuenta una infracción y el cambio se queda fuera.",
+  "queda": "Una regla que se puede ejecutar, con los módulos que no pueden importar a otros, y un paso en la integración continua que cuenta las infracciones en cada cambio.",
+  "comprobar": "Añade en el cálculo del reparto una importación desde la pantalla y sube el cambio a una rama. La comprobación tiene que fallar y señalar esa línea.",
+  "noUsar": "En una aplicación de pocos ficheros sin partes separadas, o mientras todavía no has decidido cómo dividirla. La regla frenaría cambios sin proteger ningún diseño.",
+  "modelo": "Consulta el plano de carpetas, si lo hay, y convierte sus separaciones en una regla que se ejecuta. No cambia el plano.",
+  "negocio": "Protege que la parte de cada persona se calcule a partir del importe sin depender de cómo esté hecha la pantalla."
+ },
+ "en": {
+  "valor": "Separations between parts of the program that existed only in the design are now checked automatically. If one part uses another it should not, the change does not go in.",
+  "antes": "The design says the split calculation does not depend on the screen. The agent has the calculation import a screen function to do the rounding, and nobody sees it.",
+  "despues": "The executable rule spots that the logic imports something from the interface, meaning the screen. Continuous integration counts one violation and the change is kept out.",
+  "queda": "A rule that can be run, naming which modules may not import which, and a continuous integration step that counts violations on every change.",
+  "comprobar": "Add an import from the screen into the split calculation and push it to a branch. The check has to fail and point to that line.",
+  "noUsar": "In an application of a few files with no separate parts, or while you have not yet decided how to divide it. The rule would block changes and protect no design.",
+  "modelo": "It consults the folder map, if there is one, and turns its separations into a rule that runs. It does not change the map.",
+  "negocio": "It protects each person's share being worked out from the amount without depending on how the screen is built."
+ }
+}

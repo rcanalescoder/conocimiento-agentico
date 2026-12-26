@@ -1,0 +1,38 @@
+{
+ "id": "P-018",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "commands"
+  ],
+  "cambia": [],
+  "lee": [
+   "requirement"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "expense",
+  "household-member"
+ ],
+ "es": {
+  "valor": "El agente empieza cada sesión sabiendo qué es el proyecto, dónde está cada parte y qué reglas sigue, y tú arrancas y paras la aplicación siempre de la misma forma.",
+  "antes": "En una sesión nueva, el agente no sabe que cada gasto se apunta desde el móvil de Luis ni dónde están las pruebas. Además arranca otro servidor encima del que ya estaba en marcha.",
+  "despues": "El agente lee las reglas del proyecto, sabe dónde mirar y ejecuta start. Como la aplicación ya estaba arrancada, no falla ni duplica procesos y dice en qué dirección abrirla.",
+  "queda": "Las reglas en AGENTS.md o CLAUDE.md, los ficheros start y stop en la raíz si hay algo que arrancar, las preferencias comunes en un fichero global y las de tareas concretas aparte.",
+  "comprobar": "Ejecuta start dos veces y después stop dos veces. Ninguna debe fallar ni dejar procesos colgados, y al arrancar tiene que decir dónde está la aplicación.",
+  "noUsar": "En una pregunta suelta o en un script de usar y tirar. Tampoco si el proyecto ya tiene estas reglas y órdenes al día, porque repetirlas solo crea dos versiones.",
+  "modelo": "Crea las órdenes para arrancar y parar, y lee los requisitos antes de cambiar un comportamiento. Las reglas las escribe en los ficheros que el agente carga al empezar.",
+  "negocio": "Deja dicho qué hace la aplicación con los gastos y quiénes de la casa la usan, para que el agente no parta de una idea equivocada."
+ },
+ "en": {
+  "valor": "The agent starts every session knowing what the project is, where each part lives and which rules it follows, and you start and stop the application the same way every time.",
+  "antes": "In a new session, the agent does not know that Luis notes each expense from a phone, or where the tests are. It also starts another server on top of the one already running.",
+  "despues": "The agent reads the project rules, knows where to look and runs start. As the application was already running, nothing fails or is duplicated, and it says which address to open.",
+  "queda": "The rules in AGENTS.md or CLAUDE.md, the start and stop files at the root if something has to run, shared preferences in a global file and task-specific rules in separate ones.",
+  "comprobar": "Run start twice and then stop twice. None of them should fail or leave processes hanging, and starting should tell you where the application is.",
+  "noUsar": "For a one-off question or a throwaway script. Nor if the project already has these rules and commands up to date, because repeating them only creates two versions.",
+  "modelo": "It creates the start and stop commands and reads the requirements before changing how something works. The rules go in the files the agent loads at the start.",
+  "negocio": "It states what the application does with expenses and who in the home uses it, so the agent does not set off from a mistaken idea."
+ }
+}

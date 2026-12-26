@@ -1,0 +1,36 @@
+{
+ "id": "P-091",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "handover"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "receipt",
+  "expense"
+ ],
+ "es": {
+  "valor": "La tarea en marcha no se interrumpe para cambiar de modelo o añadir una herramienta si puede esperar. La propuesta te llega al terminar, apuntada para no olvidarla.",
+  "antes": "A mitad de añadir la foto del justificante, el agente pide instalar un servidor MCP (una conexión con una herramienta externa) para ver imágenes. Luis necesita la función y todo se para.",
+  "despues": "El agente sigue, porque no está bloqueado, apunta en el relevo que ese servidor vendría bien y, al cerrar la tarea, se lo propone a Marta antes de empezar la siguiente.",
+  "queda": "Una nota en docs/handover.md, o en el relevo que ya use el proyecto, con el modelo o el servidor MCP que habría venido bien.",
+  "comprobar": "Pide una tarea en la que una herramienta nueva ayudaría sin ser imprescindible. No debe pedirla hasta el final, y la nota tiene que aparecer en el relevo.",
+  "noUsar": "En una pregunta suelta o una tarea de pocos minutos, donde el final llega enseguida. Si sin la herramienta no puede avanzar, te la pedirá igualmente.",
+  "modelo": "Cambia el relevo para apuntar lo que propondrá cuando cierre la tarea.",
+  "negocio": "Evita dejar a medias la relación entre un gasto y su justificante por una petición que podía esperar."
+ },
+ "en": {
+  "valor": "The task under way is not interrupted to switch model or add a tool if that can wait. The proposal reaches you at the end, noted down so it is not forgotten.",
+  "antes": "Halfway through adding receipt photos, the agent asks to install an MCP server (a connection to an outside tool) for viewing images. Luis needs the feature and everything stops.",
+  "despues": "The agent carries on, as it is not blocked, notes in the handover that the server would help and, on closing the task, proposes it to Marta before starting the next.",
+  "queda": "A note in docs/handover.md, or the project's existing handover, with the model or MCP server that would have helped.",
+  "comprobar": "Ask for a task where a new tool would help without being essential. It should not ask until the end, and the note must appear in the handover.",
+  "noUsar": "For a one-off question or a task of a few minutes, where the end comes soon. If it cannot progress without the tool, it will ask you anyway.",
+  "modelo": "It changes the handover to note what it will propose once the task is closed.",
+  "negocio": "It avoids leaving the link between an expense and its receipt half built because of a request that could have waited."
+ }
+}

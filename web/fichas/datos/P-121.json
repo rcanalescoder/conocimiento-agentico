@@ -1,0 +1,41 @@
+{
+ "id": "P-121",
+ "version": "2.0",
+ "modelo": {
+  "crea": [
+   "closing"
+  ],
+  "cambia": [
+   "requirement",
+   "case-set",
+   "test",
+   "change"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Lo que llega a la rama principal es exactamente lo que se probó, con la regla actualizada, el expediente del cambio, el código y sus pruebas juntos, y solo cuando lo has autorizado.",
+  "antes": "Marta aprueba la nueva regla del reparto y el agente integra el código. La especificación sigue con la regla vieja y las pruebas se pasaron antes del último retoque.",
+  "despues": "El agente reúne en un solo commit candidato la regla, el expediente, el código y las pruebas. La CI, que son las pruebas automáticas del servidor, lo aprueba y entonces, autorizado, lo integra.",
+  "queda": "En la rama principal, specs/ al día, la carpeta del cambio movida al archivo, el código y las pruebas. Un commit es cada foto guardada de los ficheros del proyecto.",
+  "comprobar": "Mira en el historial el commit integrado: debe coincidir con el que pasó la CI y contener la regla nueva, el expediente archivado y las pruebas.",
+  "noUsar": "En un prototipo sin rama principal protegida, sin pruebas automáticas y sin cambios escritos como deltas: no hay candidato que comprobar ni expediente que archivar.",
+  "modelo": "Actualiza requisitos, casos y pruebas, archiva el cambio y deja su cierre, el documento que recoge el resultado de las pruebas.",
+  "negocio": "Hace que la regla acordada sobre la parte de cada persona entre a la vez que el código que la calcula."
+ },
+ "en": {
+  "valor": "What reaches the main branch is exactly what was tested, with the updated rule, the change file, the code and its tests together, and only once you have authorised it.",
+  "antes": "Marta approves the new splitting rule and the agent merges the code. The specification still holds the old rule and the tests ran before the last tweak.",
+  "despues": "The agent gathers the rule, change file, code and tests into one candidate commit. CI, the server's automatic tests, passes it and then, once authorised, the agent merges it.",
+  "queda": "On the main branch, an up-to-date specs/, the change folder moved to the archive, the code and the tests. A commit is each saved snapshot of the project's files.",
+  "comprobar": "Look in the history for the merged commit: it should be the one CI passed and contain the new rule, the archived change file and the tests.",
+  "noUsar": "In a prototype with no protected main branch, no automatic tests and no changes written as deltas: there is no candidate to check and no change file to archive.",
+  "modelo": "It updates requirements, cases and tests, archives the change and leaves its closing record, the document that holds the test results.",
+  "negocio": "It brings the agreed rule about each person's share in together with the code that calculates it."
+ }
+}

@@ -1,0 +1,40 @@
+{
+ "id": "P-012",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "proposal",
+   "test"
+  ],
+  "cambia": [],
+  "lee": [
+   "contract"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "expense",
+  "household-member"
+ ],
+ "es": {
+  "valor": "Tienes propuesto cómo apagar a mano una operación delicada si falla, qué sigue funcionando mientras tanto y quién puede pulsar ese interruptor.",
+  "antes": "La importación del extracto empieza a duplicar gastos un sábado. La única forma de pararla es apagar toda la aplicación, y Luis se queda sin poder apuntar ni consultar nada.",
+  "despues": "La propuesta prevé suspender solo la importación, con un mensaje claro, mientras Luis sigue apuntando y consultando. Dice que solo Marta lo activa y lo desactiva, y que cada vez queda quién, cuándo y por qué.",
+  "queda": "La propuesta en changes/<cambio>/proposal.md, o donde el proyecto las guarde, una prueba de la respuesta con el interruptor activo y las decisiones pendientes, como cuánto tiempo puede estar puesto.",
+  "comprobar": "Lee la propuesta de una operación: tiene que decir qué se suspende, qué respuesta se devuelve con su código y mensaje, qué sigue disponible y quién puede activarlo.",
+  "noUsar": "En operaciones que no hacen daño si fallan, como cambiar la forma de ver la lista, o sin haber decidido antes cuáles son las operaciones críticas.",
+  "modelo": "Crea una propuesta por cambio y una prueba del contrato OpenAPI, la descripción formal de qué responde el servidor, que consulta para definir la respuesta.",
+  "negocio": "Protege los gastos importados del extracto del banco y deja fijado qué persona de la casa puede detener la importación."
+ },
+ "en": {
+  "valor": "You get a proposal for how to switch off a delicate operation by hand if it fails, what keeps working meanwhile and who may flip that switch.",
+  "antes": "The statement import starts duplicating expenses one Saturday. The only way to stop it is to switch off the whole app, and Luis can neither note nor look up anything.",
+  "despues": "The proposal suspends only the import, with a clear message, while Luis carries on noting and looking things up. Only Marta may turn it on and off, and each time records who, when and why.",
+  "queda": "The proposal in changes/<change>/proposal.md, or wherever the project keeps them, a test of the response with the switch on, and open decisions such as how long it may stay on.",
+  "comprobar": "Read the proposal for one operation: it has to say what is suspended, which response is returned with its code and message, what stays available and who may activate it.",
+  "noUsar": "For operations that do no harm if they fail, such as changing how the list looks, or before you have decided which operations are critical.",
+  "modelo": "It creates a change proposal and a test of the OpenAPI contract, the formal description of what the server replies, which it consults to define the response.",
+  "negocio": "It protects the expenses imported from the bank statement and settles which household member may stop the import."
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "P-058",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "capability",
+   "requirement"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "budget",
+  "category",
+  "refund"
+ ],
+ "es": {
+  "valor": "El agente empieza por la parte de la especificación que corresponde al cambio, en vez de leerlo todo. Si necesita salir de ahí, dice por qué, y el requisito que va a cambiar lo lee entero.",
+  "antes": "Para cambiar el aviso del presupuesto, el agente lee por encima todas las especificaciones, incluidas justificantes y extracto, y trabaja con un resumen del requisito que omite que las devoluciones restan.",
+  "despues": "Lee la raíz de specs/ y la carpeta de presupuestos, abre además la de devoluciones porque el total depende de ellas, lo deja anotado y lee completo el requisito del aviso.",
+  "queda": "Queda registrado el motivo de cada lectura fuera de la zona afectada. La petición no dice en qué fichero anotarlo, así que puedes pedirlo en la conversación o en la nota del cambio.",
+  "comprobar": "Pide un cambio en presupuestos y revisa qué ficheros abre el agente. Si entra en otra carpeta, debe explicar qué dependencia lo justifica.",
+  "noUsar": "En un proyecto cuya especificación cabe en dos o tres ficheros. Leerlo todo cuesta menos que decidir qué dejar fuera.",
+  "modelo": "Lee la raíz de la especificación, las carpetas por tema afectadas y el texto íntegro del requisito que va a cambiar, respetando los límites de acceso.",
+  "negocio": "Mantiene a la vista las devoluciones cuando se toca el presupuesto de una categoría, porque cambian lo que queda."
+ },
+ "en": {
+  "valor": "The agent starts with the part of the specification that matches the change, instead of reading everything. If it needs to go further it says why, and it reads in full the requirement it is going to change.",
+  "antes": "To change the budget warning, the agent skims every specification, receipts and statement included, and works from a summary of the requirement that leaves out that refunds are subtracted.",
+  "despues": "It reads the root of specs/ and the budgets folder, also opens the refunds one because the total depends on them, records that and reads the warning requirement in full.",
+  "queda": "The reason for each reading outside the affected area is recorded. The prompt does not say in which file, so you can ask for it in the conversation or the change note.",
+  "comprobar": "Ask for a change to budgets and look at which files the agent opens. If it goes into another folder, it should explain which dependency justifies it.",
+  "noUsar": "In a project whose specification fits in two or three files. Reading it all costs less than deciding what to leave out.",
+  "modelo": "It reads the specification root, the affected topic folders and the whole text of the requirement it is going to change, respecting access limits.",
+  "negocio": "It keeps refunds in view when a category's budget is touched, because they change what is left."
+ }
+}

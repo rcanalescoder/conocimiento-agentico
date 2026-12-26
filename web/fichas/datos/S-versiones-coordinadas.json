@@ -1,0 +1,36 @@
+{
+ "id": "S-versiones-coordinadas",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "contract"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "expense",
+  "spending-date"
+ ],
+ "es": {
+  "valor": "El programa, la base de datos y los servicios llevan números de versión que avanzan juntos, y el programa se niega a arrancar contra unos datos que no entiende, diciendo por qué.",
+  "antes": "El agente añade a la base de datos la fecha del gasto aparte de la fecha de apunte. Marta vuelve a la versión anterior por un fallo y esa versión escribe sobre datos que no conoce.",
+  "despues": "El cambio llega con su migración (el fichero que transforma los datos), su número de versión y un ensayo de vuelta atrás. La versión anterior arranca con los datos ya cambiados, probado antes de desplegar.",
+  "queda": "La migración versionada, una fila en la tabla esquema_version, la etiqueta de Git con el número, un commit que explica por qué se eligió y los pasos ensayados para volver atrás.",
+  "comprobar": "En el entorno de pruebas, pon en esquema_version un número fuera del intervalo admitido y arranca. Debe detenerse diciendo la versión del programa, la del esquema y qué hacer.",
+  "noUsar": "En un prototipo que nadie usa y cuyos datos se pueden borrar, o en un cambio que no afecta al producto publicado, donde basta la política de versiones del proyecto.",
+  "modelo": "Cambia los contratos de servicio cuando hace falta: si el cambio es incompatible, publica una versión nueva y deja la anterior funcionando hasta que autorices retirarla.",
+  "negocio": "Protege los gastos ya apuntados y su fecha cuando cambia la forma de guardarlos, también si hay que volver a la versión anterior."
+ },
+ "en": {
+  "valor": "The program, the database and the services carry version numbers that move together, and the program refuses to start against data it does not understand, saying why.",
+  "antes": "The agent adds the spending date to the database, separate from the date of entry. Marta goes back to the earlier version because of a fault, and that version writes over data it does not know.",
+  "despues": "The change arrives with its migration (the file that transforms the data), its version number and a rollback rehearsal. The earlier version starts with the changed data, tried before deployment.",
+  "queda": "The versioned migration, a row in the esquema_version table, the Git tag with the number, a commit explaining why it was chosen and the rehearsed steps for going back.",
+  "comprobar": "In the test environment, put a number outside the supported range into esquema_version and start the program. It must stop and state the program version, the schema version and what to do.",
+  "noUsar": "For a prototype nobody uses whose data can be thrown away, or a change that does not affect the released product, where the project’s own versioning policy is enough.",
+  "modelo": "It changes service contracts when needed: if the change is incompatible, it publishes a new version and keeps the old one running until you authorise its removal.",
+  "negocio": "It protects the expenses already noted and their dates when the way they are stored changes, including when you have to go back a version."
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "P-010",
+ "version": "2.2",
+ "modelo": {
+  "crea": [
+   "domain-model"
+  ],
+  "cambia": [
+   "glossary"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "expense",
+  "refund",
+  "share"
+ ],
+ "es": {
+  "valor": "Antes de que haya código, ves las cosas de tu aplicación, cómo se identifica cada una y qué datos tienen que cambiar juntos, explicado con tus palabras para que lo corrijas.",
+  "antes": "El agente guarda cada devolución como un gasto suelto con importe negativo. Más tarde Marta quiere saber a qué compra pertenecen los 12,50 € y no hay forma de saberlo.",
+  "despues": "El agente propone antes que la devolución vaya unida a su gasto y que las partes cambien con él. Explica la regla que eso protege, deja como pregunta si puede devolverse más de lo pagado y espera.",
+  "queda": "docs/domain-model.md con los conceptos, sus identificadores, unidades y grupos, y docs/glossary.md con los términos propuestos. Si faltaban, se crean. No escribe código.",
+  "comprobar": "Pregunta por un concepto, por ejemplo la devolución: el documento debe decir si tiene identidad propia o solo valor, por qué, y qué regla protege su grupo.",
+  "noUsar": "En un cambio de aspecto o en una función que solo muestra datos ya definidos. Si no hay reglas que liguen unos datos con otros, el documento aporta poco.",
+  "modelo": "Crea o completa el modelo del dominio, que describe los conceptos y sus reglas, y propone en el glosario los términos que faltan.",
+  "negocio": "Define gasto, devolución y parte, y qué tiene que cambiar a la vez para que no se contradigan."
+ },
+ "en": {
+  "valor": "Before there is any code, you see the things in your app, how each is identified and which data must change together, explained in your own words so you can correct it.",
+  "antes": "The agent stores each refund as a loose expense with a negative amount. Later Marta wants to know which purchase the €12.50 belongs to and there is no way of telling.",
+  "despues": "First the agent proposes that the refund be tied to its expense and the shares change with it. It explains the rule this protects, asks whether more than was paid can be refunded, and waits.",
+  "queda": "docs/domain-model.md with the concepts, identifiers, units and groups, and docs/glossary.md with the proposed terms. If they were missing, they are created. No code is written.",
+  "comprobar": "Ask about one concept, the refund for instance: the document should say whether it has an identity or only a value, why, and which rule its group protects.",
+  "noUsar": "For a change of appearance, or a feature that only displays data already defined. With no rules tying some data to other data, the document adds little.",
+  "modelo": "It creates or completes the domain model, which describes the concepts and their rules, and proposes missing terms in the glossary.",
+  "negocio": "It defines expense, refund and share, and what has to change at the same time so that they do not contradict each other."
+ }
+}

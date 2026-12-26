@@ -11,7 +11,7 @@ export const TEXTOS = {
     ui: {
       pagina: 'La petición de inicio · Catálogo de activos agénticos · hardMent',
       titulo: 'La petición de inicio', salto: 'Saltar al contenido', barra: 'Catálogo de activos agénticos',
-      explorar: 'Explorar', pestana: 'Petición de inicio', modelo: 'Modelo del proyecto', visor: 'Visor', glosario: 'Glosario', guia: 'Guía explicada',
+      explorar: 'Explorar', fichas: 'Fichas', pestana: 'Petición de inicio', modelo: 'Modelo del proyecto', visor: 'Visor', glosario: 'Glosario', guia: 'Guía explicada',
       entradilla: 'P-150 sirve tanto para crear una aplicación como para revisar una que ya funciona. El agente mira la carpeta y te dice cuál de los dos casos ha encontrado.',
       version: 'Versión', estado: 'Propuesta en revisión', modeloSello: 'Modelo', enObras: 'en obras', catalogo: 'Catálogo',
       idioma: 'Idioma', indice: 'En esta página', menu: 'Índice', capitulosMenu: 'Bloques de P-142',
@@ -110,7 +110,7 @@ export const TEXTOS = {
     ui: {
       pagina: 'The starter prompt · Agentic assets catalogue · hardMent',
       titulo: 'The starter prompt', salto: 'Skip to content', barra: 'Agentic assets catalogue',
-      explorar: 'Explore', pestana: 'Starter prompt', modelo: 'Project model', visor: 'Viewer', glosario: 'Glossary', guia: 'Explanatory guide',
+      explorar: 'Explore', fichas: 'Item sheets', pestana: 'Starter prompt', modelo: 'Project model', visor: 'Viewer', glosario: 'Glossary', guia: 'Explanatory guide',
       entradilla: 'Use P-150 to build an application or review one that already works. The agent checks the folder and tells you which situation applies.',
       version: 'Version', estado: 'Proposal under review', modeloSello: 'Model', enObras: 'work in progress', catalogo: 'Catalogue',
       idioma: 'Language', indice: 'On this page', menu: 'Contents', capitulosMenu: 'Blocks in P-142',

@@ -1,0 +1,40 @@
+{
+ "id": "P-011",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "requirement",
+   "case-set",
+   "test"
+  ]
+ },
+ "relaciones": [
+  "is-case-of"
+ ],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Ves en una sola tabla los ejemplos de una misma regla estén donde estén, con fichero y línea, y detectas los que se contradicen o aparecen en un solo sitio.",
+  "antes": "La especificación dice que 10,00 € entre tres dan 3,34 €, 3,33 € y 3,33 €, pero una prueba espera 3,33 € tres veces. Noa no sabe cuál vale porque nunca los ve juntos.",
+  "despues": "El agente recorre especificación, escenarios, ejemplos aprobados, pruebas e incidencias y pone las dos versiones una al lado de otra, con su línea. No elige: Marta decide que sobra la de la prueba.",
+  "queda": "Una tabla en la conversación con cada entrada, lo que se espera en cada sitio y de dónde sale. La petición no pide guardar fichero ni cambia ejemplos ni código.",
+  "comprobar": "Cambia a propósito la cifra de un ejemplo en una sola prueba y pide la tabla de esa regla. Esa entrada tiene que salir señalada como discrepancia.",
+  "noUsar": "Si la regla solo tiene ejemplos en un fichero, no hay nada que cruzar. Tampoco sirve para saber cuál es el resultado correcto, porque eso lo decides tú.",
+  "modelo": "Lee el requisito, sus casos (la lista de ejemplos con su resultado esperado) y las pruebas para compararlos, sin modificar ninguno.",
+  "negocio": "Saca a la luz resultados distintos para la parte de cada persona con el mismo importe."
+ },
+ "en": {
+  "valor": "You see the examples of one rule in a single table wherever they live, with file and line, and spot those that contradict each other or appear in only one place.",
+  "antes": "The specification says €10.00 split three ways gives €3.34, €3.33 and €3.33, but a test expects €3.33 three times. Noa cannot tell which holds, never seeing them together.",
+  "despues": "The agent goes through the specification, scenarios, approved examples, tests and issues and puts both versions side by side, with their lines. It does not choose: Marta decides the test is wrong.",
+  "queda": "A table in the conversation with each input, what each place expects and where it comes from. The prompt asks for no file and changes neither examples nor code.",
+  "comprobar": "Deliberately change the figure of an example in just one test and ask for that rule’s table. That input has to be flagged as a discrepancy.",
+  "noUsar": "If the rule has examples in only one file, there is nothing to compare. Nor does it tell you which result is correct, because that is your decision.",
+  "modelo": "It reads the requirement, its cases (the list of examples with expected results) and the tests to compare them, without modifying any.",
+  "negocio": "It brings to light different results for each person’s share from the same amount."
+ }
+}

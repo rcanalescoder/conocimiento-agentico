@@ -491,6 +491,8 @@
           : h('span', { class: 'insignia insignia--' + p.origen }, (p.procedencia && p.procedencia.fuente === 'catalogo' ? T('origins').catalogo : T('origins')[p.origen]) || p.origen),
         h('span', { class: 'insignia insignia--' + (propuesta(p) ? 'propuesta' : p.estado === 'aprobado-por-el-equipo' ? 'aprobado' : 'publicado') }, T('states')[p.estado] || p.estado));
     }
+    // La ficha de la pieza: qué se gana con ella y qué cambia en un proyecto. Solo existe para las piezas del catálogo general.
+    const enlaceFicha = p => ES_EQUIPO ? null : h('p', {}, h('a', { class: 'al-glosario', href: window.conIdioma(casa.fichas, L) + '#' + p.id }, T('readSheet')));
     function relaciones(p) {
       const rs = [...(p.relaciones || []), ...(p.relacionesInversas || [])];
       if (!rs.length) return null;
@@ -547,7 +549,7 @@
         notaTraduccion(p),
         abierta ? [
           p.grupo ? h('p', { class: 'pieza__grupo' }, T('group'), ': ', grupoTx(p.grupo)) : null,
-          procedencia(p), relaciones(p),
+          enlaceFicha(p), procedencia(p), relaciones(p),
           p.versionAnterior ? h('details', { class: 'historial' }, h('summary', {}, T('history')),
             h('p', {}, T('changedFrom', { v: p.versionAnterior.version })),
             h('p', { class: 'huella' }, T('fingerprint'), ' ', h('code', {}, String(p.huella).replace('sha256:', '').slice(0, 16) + '…'))) : null,
@@ -568,7 +570,7 @@
         insignias(p),
         h('p', { class: 'pieza__desc' }, tx(p.descripcion)),
         boton, pre, notaTraduccion(p),
-        abierta ? [procedencia(p), relaciones(p), cubre(p), glosario('skill')] : null);
+        abierta ? [enlaceFicha(p), procedencia(p), relaciones(p), cubre(p), glosario('skill')] : null);
     }
     function configuracionHook(p) {
       const k = p.hook || {};
@@ -610,7 +612,7 @@
         h('pre', { class: 'caja-hook' }, config),
         configCodex ? [h('p', { class: 'pieza__desc' }, T('hookConfigCodex')), h('div', { class: 'pieza__programa' }, botonCopiar(configCodex)), h('pre', { class: 'caja-hook' }, configCodex)] : null,
         programaHook(p, abierta),
-        abierta ? [procedencia(p), relaciones(p), cubre(p), glosario('hook')] : null);
+        abierta ? [enlaceFicha(p), procedencia(p), relaciones(p), cubre(p), glosario('hook')] : null);
     }
     // Un ADR es una decisión: no se copia, se cumple. Su ficha dice de quién es, en qué estado está y a qué obliga.
     // El texto del ADR viene en Markdown sencillo (títulos, párrafos, listas, `código` y **negrita**) y se monta con nodos.
@@ -1190,6 +1192,14 @@
         const suave = !REDUCIDO && desplaza !== 'carga', y0 = window.scrollY;
         f.scrollIntoView({ behavior: suave ? 'smooth' : 'auto', block: 'start' });
         if (suave) { const h0 = location.hash; reintento = setTimeout(() => { if (location.hash === h0 && window.scrollY === y0 && Math.abs(f.getBoundingClientRect().top) > 8) f.scrollIntoView({ block: 'start' }); }, 800); }
+        else if (desplaza === 'carga') {
+          // Lo que aparece por encima después de colocar la ficha la empuja hacia abajo: se recoloca hasta que la persona toca algo.
+          let quieto = true;
+          for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) window.addEventListener(e, () => { quieto = false; }, { once: true, passive: true });
+          const ojo = new ResizeObserver(() => { if (quieto && f.isConnected) f.scrollIntoView({ block: 'start' }); else ojo.disconnect(); });
+          ojo.observe(document.body);
+          setTimeout(() => ojo.disconnect(), 3000);
+        }
       }
     }
 

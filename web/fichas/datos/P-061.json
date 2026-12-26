@@ -1,0 +1,35 @@
+{
+ "id": "P-061",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "refund",
+  "expense",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "La explicación para quien usa o cuida la aplicación se actualiza en la misma entrega que el cambio, escrita con un ejemplo para alguien que no ha visto el código.",
+  "antes": "El agente añade la opción de apuntar devoluciones. Luis no sabe que existe y apunta los 12,50 € como un gasto más, así que el total del mes sube en lugar de bajar.",
+  "despues": "En la misma entrega, la guía de uso explica cómo apuntar una devolución con el caso de los 12,50 € y qué le pasa al total. Luis la sigue desde el móvil.",
+  "queda": "La página actualizada en docs/manual/user-guide.md, en la guía que use el proyecto o en el README.md, dentro del mismo commit que el código.",
+  "comprobar": "Dale la guía a alguien que no conozca el cambio y pídele que apunte una devolución siguiendo solo el texto. Debe conseguirlo y ver bajar el total.",
+  "noUsar": "En cambios internos que ni los usuarios notan ni afectan al mantenimiento, como renombrar algo dentro del código.",
+  "modelo": "No toca documentos de la lista. Actúa sobre la guía de usuario o el README, sin copiar allí la especificación ni las notas de trabajo.",
+  "negocio": "Aclara para quien usa la aplicación que una devolución se apunta aparte y resta del total del mes."
+ },
+ "en": {
+  "valor": "The explanation for whoever uses or looks after the app is updated in the same delivery as the change, written with an example for someone who has not seen the code.",
+  "antes": "The agent adds the option to note refunds. Luis does not know it exists and notes the €12.50 as one more expense, so the monthly total goes up instead of down.",
+  "despues": "In the same delivery, the user guide explains how to note a refund using the €12.50 case and what happens to the total. Luis follows it on his phone.",
+  "queda": "The updated page in docs/manual/user-guide.md, in the project's own guide or in README.md, within the same commit as the code.",
+  "comprobar": "Give the guide to someone who does not know about the change and ask them to note a refund using only the text. They should manage it and see the total fall.",
+  "noUsar": "For internal changes that users do not notice and that do not affect maintenance, such as renaming something inside the code.",
+  "modelo": "It touches no documents on the list. It works on the user guide or the README, without copying the specification or working notes into them.",
+  "negocio": "It makes clear to whoever uses the app that a refund is noted separately and comes off the monthly total."
+ }
+}

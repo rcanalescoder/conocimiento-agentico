@@ -1,0 +1,44 @@
+{
+ "id": "P-043",
+ "version": "2.4",
+ "modelo": {
+  "crea": [
+   "commands"
+  ],
+  "cambia": [],
+  "lee": [
+   "test",
+   "protected-test-entry",
+   "case-set",
+   "requirement"
+  ]
+ },
+ "relaciones": [
+  "protects-requirement",
+  "cites-case"
+ ],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Una sola orden decide si un cambio puede entrar en la rama principal. Aunque las pruebas salgan bien, se detiene si alguien ha retocado lo que aprobaste, comparándolo con la copia del servidor remoto.",
+  "antes": "Un cambio deja el reparto de 10,00 € en tres partes de 3,33 € y ajusta a la vez la prueba y el caso. Todo sale en verde y entra en la rama principal.",
+  "despues": "La orden check compara el caso y la prueba con los de la rama principal remota, ve que han cambiado sin aprobación y no deja pasar el cambio. Dice qué requisito protegen y quién responde.",
+  "queda": "La orden check en la raíz, ejecutada en cada pull request (petición de integrar un cambio), y la lista de lo que Marta debe activar en el repositorio para que nadie la salte. Sin repositorio remoto, además integrate.",
+  "comprobar": "Pide la demostración: cambia el valor de una prueba aprobada, rehaz todo para disimularlo y ejecuta check. Tiene que fallar y nombrar el fichero afectado.",
+  "noUsar": "En un prototipo sin casos ni pruebas aprobadas, que nadie va a usar. Si solo quieres frenar ediciones en tu ordenador, los bloqueos antes de guardar bastan.",
+  "modelo": "Crea la orden de la raíz que lee pruebas, inventario de protegidas, casos y requisitos para decidir si un cambio puede integrarse.",
+  "negocio": "Protege que las partes repartidas sigan sumando el importe: el resultado acordado solo cambia con la aprobación de quien responde de él."
+ },
+ "en": {
+  "valor": "A single command decides whether a change may enter the main branch. Even if the tests pass, it stops if anyone has altered what you approved, comparing it with the copy on the remote server.",
+  "antes": "A change leaves the €10.00 split as three shares of €3.33 and adjusts the test and the case to match. Everything comes up green and it enters the main branch.",
+  "despues": "The check command compares the case and the test with those on the remote main branch, sees they have changed without approval and blocks the change. It names the requirement and who is responsible.",
+  "queda": "The check command at the project root, run on every pull request (a request to merge a change), and a list of what Marta must turn on in the repository so nobody skips it. Without a remote, integrate too.",
+  "comprobar": "Ask for the demonstration: change the value in an approved test, redo everything to hide it and run check. It has to fail and name the file affected.",
+  "noUsar": "In a prototype with no approved cases or tests, which nobody will use. If you only want to stop edits on your computer, blocks before saving are enough.",
+  "modelo": "It creates the root command that reads tests, the protected list, cases and requirements to decide whether a change may be merged.",
+  "negocio": "It protects the shares still adding up to the amount: the agreed result only changes with the approval of whoever is responsible for it."
+ }
+}

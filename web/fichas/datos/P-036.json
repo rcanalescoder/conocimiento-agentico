@@ -1,0 +1,37 @@
+{
+ "id": "P-036",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "test"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "budget",
+  "monthly-total",
+  "category"
+ ],
+ "es": {
+  "valor": "Puedes probar una parte de tu aplicación sin depender de un servicio ajeno, poniendo en su lugar una imitación para las pruebas. Las piezas propias siguen siendo las de verdad, para que la prueba diga algo de ellas.",
+  "antes": "La prueba del aviso del presupuesto sustituye también el cálculo del total del mes por un valor fijo. Pasa siempre, aunque la suma real de comida esté mal y el aviso no salte nunca.",
+  "despues": "El cálculo se prueba de verdad con los gastos de comida, 326,40 €. Solo se sustituye el servicio externo que envía el aviso al móvil, y la prueba comprueba que se le llamó.",
+  "queda": "Pruebas en el proyecto que usan dobles (imitaciones controladas) solo para lo que no controlas: lo que liste docs/testing-guide.md o tu guía, y los servicios externos que se llamen.",
+  "comprobar": "Estropea a propósito la suma del total de comida y ejecuta las pruebas. Alguna tiene que fallar. Si todas siguen en verde, se ha sustituido algo que debía probarse de verdad.",
+  "noUsar": "Si la función solo calcula con datos que tú le pasas, como repartir 10,00 € entre tres. No hay nada externo que sustituir.",
+  "modelo": "Cambia las pruebas para que las imitaciones ocupen solo el lugar de lo que queda fuera de tu control.",
+  "negocio": "Protege que el total del mes por categoría y su presupuesto se comprueben con el cálculo real y no con una cifra puesta a mano."
+ },
+ "en": {
+  "valor": "You can test one part of your app without depending on someone else's service, by replacing it with a test stand-in. Your own parts stay real, so the test tells you something about them.",
+  "antes": "The budget warning test also replaces the monthly total calculation with a fixed value. It always passes, even if the real food sum is wrong and the warning never appears.",
+  "despues": "The calculation is really tested with the food expenses, €326.40. Only the outside service that sends the warning to the phone is replaced, and the test checks that it was called.",
+  "queda": "Tests in the project that use test doubles (controlled imitations) only for what you do not control: whatever docs/testing-guide.md or your own guide lists, and any outside services called.",
+  "comprobar": "Deliberately break the sum of the food total and run the tests. At least one has to fail. If they all stay green, something that should be tested for real has been replaced.",
+  "noUsar": "If the function only works on the data you hand it, such as splitting €10.00 three ways. There is nothing outside to replace.",
+  "modelo": "It changes the tests so that imitations stand only in place of what is outside your control.",
+  "negocio": "It makes sure the monthly total for a category and its budget are checked with the real calculation, not with a figure typed in by hand."
+ }
+}

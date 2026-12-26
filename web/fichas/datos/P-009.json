@@ -1,0 +1,43 @@
+{
+ "id": "P-009",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "review"
+  ],
+  "cambia": [],
+  "lee": [
+   "glossary",
+   "case-set",
+   "requirement"
+  ]
+ },
+ "relaciones": [
+  "uses-terms"
+ ],
+ "negocio": [
+  "budget",
+  "budget-left",
+  "category"
+ ],
+ "es": {
+  "valor": "Antes de dar por buenos los escenarios, ejemplos escritos de cómo debe comportarse la aplicación, ves cuáles usan palabras distintas, omiten el punto de partida o dejan sin probar un límite.",
+  "antes": "Un escenario dice «cuando Luis pulsa el botón, el saldo está bien». No dice cuánto presupuesto había ni qué tiene que verse, y llama saldo a lo que el glosario llama «lo que queda».",
+  "despues": "El agente señala la palabra ajena al vocabulario, el botón y el punto de partida que falta, y propone el caso justo por debajo del aviso: 319,99 € de 400 €. Marta decide qué se reescribe.",
+  "queda": "Las observaciones y las dudas pendientes en la conversación o, si dejas informe, en docs/reviews/REV-NNNN.md o la ruta de revisiones del proyecto. Los escenarios no se modifican.",
+  "comprobar": "Escribe a propósito un sinónimo de un término del glosario y quita la cifra inicial de un escenario. La revisión tiene que señalar las dos cosas sin tocar el fichero.",
+  "noUsar": "Si no tienes escenarios escritos, o si lo que quieres revisar es el código de una prueba, para lo que hay otra petición. En ejemplos desechables tampoco merece la pena.",
+  "modelo": "Lee el glosario, los requisitos y sus ejemplos para comprobar que hablan de lo mismo con las mismas palabras, y puede crear una revisión.",
+  "negocio": "Aclara qué son presupuesto y lo que queda, y en qué punto exacto de una categoría cambia el resultado."
+ },
+ "en": {
+  "valor": "Before accepting the scenarios, written examples of how the app should behave, you see which ones use different words, leave out the starting point or leave a limit untested.",
+  "antes": "A scenario says “when Luis presses the button, the balance is right”. It does not say what the budget was or what should appear, and calls “balance” what the glossary calls “budget left”.",
+  "despues": "The agent flags the unknown word, the button and the missing starting point, and proposes the case just below the warning: €319.99 out of €400. Marta decides what gets rewritten.",
+  "queda": "The remarks and open doubts in the conversation or, if you keep a report, in docs/reviews/REV-NNNN.md or the project’s review path. The scenarios are not modified.",
+  "comprobar": "Deliberately write a synonym for a glossary term and remove the starting figure from a scenario. The review has to flag both without touching the file.",
+  "noUsar": "If you have no written scenarios, or want to review the code of a test, for which there is another prompt. Nor is it worthwhile for disposable examples.",
+  "modelo": "It reads the glossary, the requirements and their examples to check that they speak of the same things in the same words, and may create a review.",
+  "negocio": "It clarifies what budget and budget left are, and at exactly what point in a category the result changes."
+ }
+}

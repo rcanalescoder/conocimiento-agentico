@@ -1,0 +1,40 @@
+{
+ "id": "P-114",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "proposal"
+  ],
+  "lee": [
+   "deltas",
+   "plan",
+   "tasks"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "budget",
+  "category"
+ ],
+ "es": {
+  "valor": "Queda apuntado quién aprobó cada documento, cuándo y sobre qué versión exacta, y el agente te avisa si lo modifica después, porque esa aprobación ya no sirve.",
+  "antes": "Marta aprueba que el presupuesto se ponga por categoría y al mes. Luego el agente edita el documento para que sea por semana. Sigue figurando como aprobado y se programa lo que ella nunca vio.",
+  "despues": "El agente guarda quién aprobó, la fecha y el commit (la foto guardada del proyecto) del documento. Al modificar el plazo, avisa a Marta de que su aprobación ya no vale.",
+  "queda": "En el repositorio, la persona, la fecha y el commit de cada aprobación. En el modelo común, la ratificación del cambio entero va en `proposal.md` con `ratified-by`, `ratified-at`, `ratified-commit` y `ratified-content`.",
+  "comprobar": "Aprueba un documento, busca tu nombre, la fecha y el commit anotados y después cambia una frase. El agente tiene que decirte que la aprobación anterior ya no es válida.",
+  "noUsar": "En borradores o experimentos que nadie va a aprobar, donde llevar la cuenta de firmas solo estorba.",
+  "modelo": "Lee los documentos aprobados (requisitos, diseño y tareas) y anota en la propuesta de cambio la ratificación, ligada a una versión concreta.",
+  "negocio": "Protege lo acordado sobre el presupuesto de cada categoría para que no cambie con una firma antigua."
+ },
+ "en": {
+  "valor": "A record is kept of who approved each document, when and on which exact version, and the agent warns you if it is modified afterwards, because that approval no longer counts.",
+  "antes": "Marta approves a monthly budget for each category. Later the agent edits the document to make it weekly. It still shows as approved and something she never saw gets programmed.",
+  "despues": "The agent records who approved it, the date and the document's commit (a saved snapshot of the project). On changing the period, it tells Marta her approval no longer stands.",
+  "queda": "In the repository, the person, date and commit of each approval. In the common model, ratification of the whole change goes in `proposal.md` with `ratified-by`, `ratified-at`, `ratified-commit` and `ratified-content`.",
+  "comprobar": "Approve a document, look for your name, the date and the commit recorded, then change one sentence. The agent has to tell you that the earlier approval is no longer valid.",
+  "noUsar": "For drafts or experiments that nobody is going to approve, where keeping track of sign-offs only gets in the way.",
+  "modelo": "It reads the approved documents (requirements, design and tasks) and records the ratification in the change proposal, tied to a specific version.",
+  "negocio": "It protects what was agreed about each category's budget so that it does not change under an old signature."
+ }
+}

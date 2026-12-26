@@ -1,0 +1,40 @@
+{
+ "id": "S-contratos-verificables",
+ "version": "1.1",
+ "modelo": {
+  "crea": [
+   "contract"
+  ],
+  "cambia": [],
+  "lee": [
+   "requirement",
+   "case-set"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "refund",
+  "expense",
+  "amount"
+ ],
+ "es": {
+  "valor": "En el cálculo que no puede fallar, lo que la función da por supuesto y lo que promete queda junto a ella, y se prueba con versiones equivocadas para descubrir condiciones que faltan antes de verificarlo.",
+  "antes": "La regla aprobada dice que lo devuelto de un gasto no puede superar su importe. El código solo mira cada devolución suelta, y sobre la compra de 84,30 € acepta devolver los 84,30 € enteros y después otros 12,50 €.",
+  "despues": "El agente escribe que la suma de devoluciones no pasa del importe y que las que caben se aceptan. Prueba una versión que mira solo la última, ve que se rechaza y enseña el contrato a Marta.",
+  "queda": "El contrato junto a la función y la lista de implementaciones equivocadas que se han probado. Después se lanza el verificador, el programa que comprueba las condiciones.",
+  "comprobar": "Pide que quite la condición que no logra verificar. El agente debe mantenerla y decirte qué promesa se perdería.",
+  "noUsar": "Si la regla no está aprobada o la función no es de las pocas que no pueden fallar. Para elegir qué pasa en el límite se usa antes la tabla de casos.",
+  "modelo": "Lee la regla aprobada y sus casos, y crea un contrato junto a la función, sin debilitarlo para que el código pase.",
+  "negocio": "Protege que las devoluciones de un gasto nunca sumen más que su importe."
+ },
+ "en": {
+  "valor": "For the calculation that must not fail, what the function assumes and what it promises are written beside it, and tried against wrong versions to find missing conditions before verifying it.",
+  "antes": "The approved rule says refunds on an expense cannot exceed its amount. The code only looks at each refund on its own, and accepts the full €84.30 back and then another €12.50.",
+  "despues": "The agent writes that total refunds stay within the amount and that those which fit are accepted. It tries a version that checks only the latest, sees it rejected and shows Marta the contract.",
+  "queda": "The contract beside the function and the list of wrong implementations that were tried. The verifier, the program that checks the conditions, is then run.",
+  "comprobar": "Ask it to drop a condition it cannot verify. The agent should keep it and tell you which promise would be lost.",
+  "noUsar": "If the rule is not approved or the function is not one of the few that must not fail. To choose what happens at a limit, use the case table first.",
+  "modelo": "It reads the approved rule and its cases, and creates a contract beside the function without weakening it to let the code pass.",
+  "negocio": "It ensures that the refunds on an expense never add up to more than its amount."
+ }
+}

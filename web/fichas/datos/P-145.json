@@ -1,0 +1,36 @@
+{
+ "id": "P-145",
+ "version": "1.1",
+ "modelo": {
+  "crea": [
+   "external-action"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "expense"
+ ],
+ "es": {
+  "valor": "Todo lo que saldría de tu copia de trabajo, como publicar, fusionar o enviar un mensaje, queda escrito como petición exacta, y la ejecutas tú o un programa con ese único permiso.",
+  "antes": "Al arreglar la importación del extracto, el agente abre por su cuenta una incidencia en otro repositorio y pega en ella líneas reales del banco de Marta.",
+  "despues": "El agente no abre nada: deja escrito en qué repositorio iría, el texto entero y el motivo. Marta ve los movimientos del banco, los quita y la publica ella.",
+  "queda": "Un fichero por acción, changes/<cambio>/external-action-<accion>.md, con qué hacer, dónde, el contenido exacto y por qué. El agente te dice cuáles ha dejado.",
+  "comprobar": "Pide una tarea que acabe en publicar algo. Tiene que aparecer el fichero con el texto exacto y no haberse publicado nada en el servicio.",
+  "noUsar": "Si el trabajo no sale nunca de tu carpeta. Es una instrucción: para impedirlo de verdad, además no le des al agente credenciales que permitan hacerlo.",
+  "modelo": "Crea peticiones de acción externa dentro de la carpeta del cambio, una por acción, para que las revises antes de ejecutarlas.",
+  "negocio": "Evita que datos del extracto del banco o de los gastos de la casa salgan fuera sin que veas exactamente cuáles."
+ },
+ "en": {
+  "valor": "Anything that would leave your working copy, such as publishing, merging or sending a message, is written down as an exact request, run by you or by a program holding only that permission.",
+  "antes": "While fixing statement import, the agent opens an issue in another repository on its own and pastes real lines from Marta's bank into it.",
+  "despues": "The agent opens nothing: it writes down which repository it would go to, the full text and the reason. Marta sees the bank transactions, removes them and posts it herself.",
+  "queda": "One file per action, changes/<change>/external-action-<action>.md, with what to do, where, the exact content and why. The agent tells you which ones it has left.",
+  "comprobar": "Ask for a task that ends in publishing something. The file with the exact text has to appear, and nothing must have been published on the service.",
+  "noUsar": "If the work never leaves your folder. It is an instruction: to truly prevent it, also do not give the agent credentials that would allow it.",
+  "modelo": "It creates external action requests inside the change folder, one per action, for you to review before they are carried out.",
+  "negocio": "It stops data from the bank statement or the home's expenses going outside without you seeing exactly which."
+ }
+}

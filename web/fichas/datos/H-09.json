@@ -1,0 +1,43 @@
+{
+ "id": "H-09",
+ "version": "1.8",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "requirement",
+   "decision",
+   "contract",
+   "protected-test-entry"
+  ]
+ },
+ "relaciones": [
+  "is-governed-by",
+  "protects-requirement"
+ ],
+ "negocio": [
+  "share",
+  "amount",
+  "household-member"
+ ],
+ "es": {
+  "valor": "Cuando el agente abre o crea un fichero de código, recibe en ese momento las reglas, las decisiones técnicas y los contratos que lo nombran, aunque nadie le haya dicho que existen.",
+  "antes": "Noa pide cambiar la pantalla de reparto. El agente abre el fichero de las partes y redondea cada una hacia abajo, sin saber que una regla exige que sumen el importe.",
+  "despues": "Al abrir el fichero recibe la regla que lo cita, con la nota de que tiene prueba aprobada. El agente mantiene que 10,00 € se repartan en 3,34 €, 3,33 € y 3,33 €.",
+  "queda": "No escribe nada ni bloquea. Añade al contexto del agente hasta doce documentos de specs/, adr/ (las decisiones) y contracts/, y las rutas de otros que no caben.",
+  "comprobar": "Escribe en un requisito la ruta de un fichero de código y pide al agente que lo abra. Debe mencionar ese requisito antes de cambiar nada.",
+  "noUsar": "Si las especificaciones, las decisiones y los contratos no dicen qué ficheros los cumplen, porque no encontrará nada. En un proyecto recién empezado, sin esos documentos, tampoco aporta.",
+  "modelo": "Lee requisitos, decisiones, contratos y la lista de pruebas protegidas, y enseña al agente los que nombran el fichero que abre.",
+  "negocio": "Recuerda, al tocar el código, la regla sobre la parte que paga cada persona de la casa y su suma exacta."
+ },
+ "en": {
+  "valor": "When the agent opens or creates a code file, it receives there and then the rules, technical decisions and contracts that name it, even if nobody told it they exist.",
+  "antes": "Noa asks for a change to the split screen. The agent opens the file that works out shares and rounds each one down, unaware that a rule requires them to add up to the amount.",
+  "despues": "On opening the file it receives the rule that cites it, noted as having an approved test. The agent keeps €10.00 splitting into €3.34, €3.33 and €3.33.",
+  "queda": "It writes nothing and blocks nothing. It adds to the agent’s context up to twelve documents from specs/, adr/ (the decisions) and contracts/, plus the paths of others that do not fit.",
+  "comprobar": "Write the path of a code file into a requirement and ask the agent to open it. It should mention that requirement before changing anything.",
+  "noUsar": "If specifications, decisions and contracts do not say which files fulfil them, as it will find nothing. In a brand-new project without those documents, it adds nothing either.",
+  "modelo": "It reads requirements, decisions, contracts and the protected test list, and shows the agent those naming the file it opens.",
+  "negocio": "As the code is touched, it recalls the rule on what each household member pays and its exact total."
+ }
+}

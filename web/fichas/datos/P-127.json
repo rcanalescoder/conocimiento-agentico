@@ -1,0 +1,36 @@
+{
+ "id": "P-127",
+ "version": "1.2",
+ "modelo": {
+  "crea": [
+   "experiment"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Decides si conservar una skill con datos de la misma tarea hecha con ella y sin ella: qué casos arregla, cuáles estropea y cuántos tokens cuesta cada opción.",
+  "antes": "Marta añade una skill para cálculos con dinero porque parece útil. Luis nota que el agente gasta más, y nadie sabe si los repartos salen mejor o si algo ha empeorado.",
+  "despues": "El agente resuelve el mismo cambio del reparto con y sin la skill y compara: enseña los casos que pasan solo con ella, los que rompe y los tokens (trozos de texto que se pagan).",
+  "queda": "Una ficha en docs/experiments/EXP-NNNN/sheet.md, o la que use el proyecto, con el saldo, los tokens de cada intento y dos listas: casos arreglados y casos rotos.",
+  "comprobar": "Abre la ficha y comprueba que las dos pruebas usan los mismos casos. Si más del 5 % quedó sin resultado, no debe haber cifra principal hasta repetirlos.",
+  "noUsar": "Cuando no tienes pruebas que distingan un resultado bueno de uno malo, o la skill se va a usar una vez: medir costaría más que probarla.",
+  "modelo": "Crea un experimento, la ficha que recoge cómo se comparó, qué pasó en cada variante y cuánto se gastó.",
+  "negocio": "Muestra si la skill mejora o estropea los casos que calculan la parte de cada persona a partir del importe."
+ },
+ "en": {
+  "valor": "You decide whether to keep a skill using data from the same task done with and without it: which cases it fixes, which it spoils and how many tokens each costs.",
+  "antes": "Marta adds a skill for money calculations because it looks useful. Luis notices the agent uses more, and nobody knows whether splits come out better or something has got worse.",
+  "despues": "The agent solves the same splitting change with and without the skill and compares: cases that pass only with it, cases it breaks and tokens (the text chunks you pay for).",
+  "queda": "A sheet in docs/experiments/EXP-NNNN/sheet.md, or the project's own, with the overall result, the tokens for each attempt and two lists: cases fixed and cases broken.",
+  "comprobar": "Open the sheet and check that both runs use the same cases. If more than 5% ended with no result, there should be no headline figure until they are rerun.",
+  "noUsar": "When you have no tests that tell a good result from a bad one, or the skill will be used once: measuring would cost more than trying it.",
+  "modelo": "It creates an experiment, the sheet recording how the comparison was made, what happened in each variant and what was spent.",
+  "negocio": "It shows whether the skill improves or spoils the cases that work out each person's share from the amount."
+ }
+}

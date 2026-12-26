@@ -1,0 +1,39 @@
+{
+ "id": "P-013",
+ "version": "2.0",
+ "modelo": {
+  "crea": [
+   "test"
+  ],
+  "cambia": [],
+  "lee": [
+   "requirement"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount",
+  "refund"
+ ],
+ "es": {
+  "valor": "La aplicación se prueba con muchos datos generados, sobre todo en los límites, y cuando algo incumple una regla recibes el ejemplo más pequeño que lo provoca y cómo repetirlo.",
+  "antes": "Las pruebas reparten 10,00 € y 84,30 € y todo pasa. Nadie ha probado a repartir 0,02 € entre tres, y el programa devuelve ahí una parte negativa.",
+  "despues": "El agente escribe la propiedad «las partes suman el importe y ninguna es negativa», con la frase del requisito de la que sale. Aparece el contraejemplo de 0,02 € y se lo enseña a Marta sin tocar el código.",
+  "queda": "Pruebas basadas en propiedades (reglas que deben cumplirse para cualquier dato), con fast-check, Hypothesis o la biblioteca equivalente, y la semilla, el número que permite repetir los mismos datos, fijada en la configuración.",
+  "comprobar": "Ejecuta las pruebas dos veces: con la semilla fija deben dar lo mismo. Cada propiedad tiene que citar la frase del requisito que comprueba.",
+  "noUsar": "En pantallas o textos donde no hay una regla que deba cumplirse con cualquier dato, o si no hay requisitos escritos de los que sacar las propiedades.",
+  "modelo": "Lee los requisitos sin abrir el código y crea pruebas que intentan romperlos con muchas entradas.",
+  "negocio": "Protege que la suma de las partes dé el importe, también con cantidades diminutas, enormes o combinadas con una devolución."
+ },
+ "en": {
+  "valor": "The app is tried with lots of generated data, especially at the limits, and when something breaks a rule you get the smallest example that causes it and how to repeat it.",
+  "antes": "The tests split €10.00 and €84.30 and everything passes. Nobody has tried splitting €0.02 three ways, and there the program returns a negative share.",
+  "despues": "The agent writes the property “the shares add up to the amount and none is negative”, quoting the requirement it comes from. The €0.02 counterexample appears and it shows Marta without touching the code.",
+  "queda": "Property-based tests (rules that must hold for any data), using fast-check, Hypothesis or an equivalent library, with the seed, the number that lets you repeat the same data, fixed in the configuration.",
+  "comprobar": "Run the tests twice: with a fixed seed they must give the same result. Each property has to quote the requirement sentence it checks.",
+  "noUsar": "For screens or wording with no rule that must hold for any data, or if there are no written requirements to draw properties from.",
+  "modelo": "It reads the requirements without opening the code and creates tests that try to break them with many inputs.",
+  "negocio": "It protects the shares adding up to the amount, even with tiny or huge sums or when combined with a refund."
+ }
+}

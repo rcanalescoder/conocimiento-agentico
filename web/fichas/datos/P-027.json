@@ -1,0 +1,43 @@
+{
+ "id": "P-027",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "proposal",
+   "deltas",
+   "intention"
+  ],
+  "cambia": [
+   "requirement"
+  ],
+  "lee": []
+ },
+ "relaciones": [
+  "is-motivated-by",
+  "derives-from"
+ ],
+ "negocio": [
+  "budget",
+  "category"
+ ],
+ "es": {
+  "valor": "Para aprobar un cambio lees solo lo que se añade, modifica, elimina o renombra, con el motivo y tus palabras, sin repasar toda la especificación.",
+  "antes": "Marta pide por chat que el aviso de comida salte antes. El agente cambia el código, y un mes después nadie recuerda por qué ya no avisa al 80 %.",
+  "despues": "El agente guarda la petición con fecha y sus palabras, y presenta el delta (la diferencia con lo vigente) del aviso. Marta lo lee en pocas líneas y decide.",
+  "queda": "En changes/<cambio>/, proposal.md con el motivo y las aclaraciones y deltas.md con las diferencias. La primera petición, en intentions/INT-NNNN.md, o donde el proyecto ya guarde todo esto.",
+  "comprobar": "Pide cambiar el aviso del presupuesto y abre deltas.md. Debe aparecer solo esa modificación, y en la propuesta o la petición, la fecha y tus palabras.",
+  "noUsar": "En una errata o un arreglo que devuelve la aplicación a lo ya acordado. Si ninguna regla cambia ni se aclara, el expediente es papeleo.",
+  "modelo": "Crea la petición, la propuesta y los deltas de cada cambio, y anota en el requisito los criterios que se aclaran.",
+  "negocio": "Deja ver con exactitud qué cambia en el presupuesto de una categoría y por qué, antes de que la regla vigente se toque."
+ },
+ "en": {
+  "valor": "To approve a change you read only what is added, modified, removed or renamed, with the reason and your own words, without going through the whole specification.",
+  "antes": "Marta asks in a chat for the food warning to appear sooner. The agent changes the code, and a month later nobody recalls why it no longer warns at 80%.",
+  "despues": "The agent records the request with its date and Marta's words, and presents the delta (the difference from what is in force) for the warning. Marta reads a few lines and decides.",
+  "queda": "In changes/<cambio>/, proposal.md with the reason and clarifications and deltas.md with the differences. The first request goes in intentions/INT-NNNN.md, or wherever the project already keeps these.",
+  "comprobar": "Ask for a change to the budget warning and open deltas.md. Only that change should be there, with the date and your words in the proposal or the request.",
+  "noUsar": "For a typo or a fix that brings the application back to what was agreed. If no rule changes or gets clarified, the paperwork adds nothing.",
+  "modelo": "It creates the request, the proposal and the deltas for each change, and notes clarified criteria on the requirement.",
+  "negocio": "It shows exactly what changes in a category's budget and why, before the rule in force is touched."
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "id": "P-144",
+ "version": "1.3",
+ "modelo": {
+  "crea": [
+   "deltas",
+   "case-set",
+   "test"
+  ],
+  "cambia": [],
+  "lee": [
+   "requirement"
+  ]
+ },
+ "relaciones": [
+  "is-case-of",
+  "cites-case"
+ ],
+ "negocio": [
+  "expense",
+  "budget",
+  "spending-date"
+ ],
+ "es": {
+  "valor": "Antes de cerrar un cambio se repasan cinco situaciones (uso normal, dos operaciones a la vez, cortes o repeticiones, permisos y paso del tiempo), y las que aplican acaban en casos y pruebas.",
+  "antes": "El cambio que permite editar gastos se prueba una vez con un dato normal. Marta y Luis guardan el mismo gasto a la vez y el importe de Luis pisa el de Marta sin aviso.",
+  "despues": "El agente propone casos para las ediciones simultáneas, el reintento desde el móvil y el cambio de mes. Marta los aprueba, las pruebas descubren la sobrescritura y se corrige.",
+  "queda": "Los casos propuestos en changes/<cambio>/deltas.md, después en cases/<requisito>.md, y pruebas cuyo nombre empieza por el identificador del caso, como FR-001-C01.",
+  "comprobar": "Mira el repaso final: cada situación tiene casos con pruebas ejecutadas o una línea que dice por qué no aplica, y se indica qué pruebas pasaron antes de programar.",
+  "noUsar": "En un cambio de textos o colores que no guarda, comparte ni calcula datos: repasar las cinco situaciones cuesta más que lo que puede encontrar.",
+  "modelo": "Propone casos en los deltas, los pasa a la carpeta de casos cuando los apruebas y escribe sus pruebas, leyendo el requisito afectado.",
+  "negocio": "Protege el gasto, el presupuesto y la fecha del gasto en los bordes: dos personas a la vez o un apunte al cambiar de mes."
+ },
+ "en": {
+  "valor": "Before a change is closed, five situations are reviewed (normal use, two operations at once, interruptions or repeats, permissions and the passing of time), and those that apply end up as cases and tests.",
+  "antes": "The change that lets people edit expenses is tried once with ordinary data. Marta and Luis save the same expense together and Luis's amount overwrites Marta's without warning.",
+  "despues": "The agent proposes cases for simultaneous edits, a retry from the phone and the change of month. Marta approves them, the tests expose the overwrite and it gets fixed.",
+  "queda": "The proposed cases in changes/<change>/deltas.md, later in cases/<requirement>.md, and tests whose names begin with the case identifier, such as FR-001-C01.",
+  "comprobar": "Look at the final review: each situation has cases with tests that ran or one line saying why it does not apply, and you are told which tests passed before any coding.",
+  "noUsar": "For a change of wording or colours that saves, shares and calculates no data: going through the five situations costs more than it could find.",
+  "modelo": "It proposes cases in the deltas, moves them to the cases folder once you approve and writes their tests, reading the requirement concerned.",
+  "negocio": "It protects expenses, budget and spending date at the edges: two people at once, or an entry made as the month changes."
+ }
+}

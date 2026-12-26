@@ -1,0 +1,38 @@
+{
+ "id": "P-066",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "requirement",
+   "closing",
+   "execution"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "expense",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Recibes cifras sacadas del propio repositorio sobre cómo ha ido una tanda de trabajo, cada una con su periodo, sobre qué se ha contado y cómo. Así ves dónde merece la pena mirar más de cerca.",
+  "antes": "Marta pregunta si el proyecto va mejor tras varios cambios en la pantalla de gastos. El agente contesta que sí, sin decir qué ha contado ni si algún informe suyo difiere de lo ejecutado.",
+  "despues": "El agente informa de cuántos cambios tocaron a la vez reglas y código, qué avisos y complejidad hay y en qué su informe no coincide con lo ejecutado. Cuenta aparte las reorganizaciones de código y los cambios que no tocan ningún acuerdo.",
+  "queda": "Un informe de la tanda con las medidas, su periodo, el grupo contado, el total sobre el que se calculan y el método. La petición no fija en qué fichero guardarlo.",
+  "comprobar": "Elige una medida del informe y pide al agente los cambios que ha contado. Cuéntalos en el historial del repositorio y tiene que salirte la misma cifra.",
+  "noUsar": "Cuando solo hay uno o dos cambios, porque las proporciones no dicen nada. Tampoco sirve para aprobar un cambio: estas cifras señalan qué investigar y no prueban que algo esté mal.",
+  "modelo": "Lee los requisitos, la nota de cierre y el registro de lo que ejecutaron las pruebas para comparar lo acordado, lo contado y lo ocurrido. No cambia ninguno.",
+  "negocio": "No cambia ningún término. Ayuda a ver si los cambios sobre el gasto o el total del mes actualizan sus reglas a la vez que el código."
+ },
+ "en": {
+  "valor": "You get figures taken from the repository itself about how a batch of work went, each with its period, what was counted and how. That shows you where a closer look is worthwhile.",
+  "antes": "Marta asks whether the project is getting better after several changes to the expenses screen. The agent says it is, without saying what it counted or whether any of its reports differs from what actually ran.",
+  "despues": "The agent reports how many changes touched rules and code together, the warnings and complexity, and where its report does not match what ran. It counts code reorganisations and changes that touch no agreement separately.",
+  "queda": "A report on the batch with the measures, their period, the group counted, the total they are worked out against and the method. The prompt does not say which file to keep it in.",
+  "comprobar": "Pick one measure from the report and ask the agent which changes it counted. Count them in the repository history and you should get the same figure.",
+  "noUsar": "When there are only one or two changes, because the proportions say nothing. Nor is it for approving a change: these figures point to what to investigate and prove nothing is wrong.",
+  "modelo": "It reads the requirements, the closing note and the record of what the tests ran, to compare what was agreed, reported and done. It changes none of them.",
+  "negocio": "It changes no terms. It helps you see whether changes to expenses or the monthly total update their rules along with the code."
+ }
+}

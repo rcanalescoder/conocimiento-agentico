@@ -1,0 +1,42 @@
+{
+ "id": "P-029",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "case-set"
+  ],
+  "cambia": [],
+  "lee": [
+   "requirement",
+   "test"
+  ]
+ },
+ "relaciones": [
+  "is-case-of",
+  "cites-case"
+ ],
+ "negocio": [
+  "budget",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Ves en una tabla qué pasará justo en el límite y a cada lado, decides los casos dudosos y solo después se escriben las pruebas.",
+  "antes": "El aviso debe salir «al llegar al 80 %» de 400 €. El agente lo programa como «más del 80 %», y con 320,00 € exactos Luis no recibe nada.",
+  "despues": "Antes de escribir pruebas, el agente propone 319,99 €, 320,00 € y 320,01 € con su resultado y marca el dudoso. Marta confirma que con 320,00 € ya avisa.",
+  "queda": "La tabla en cases/<requisito>.md, o donde el proyecto guarde sus casos, con identificador, entrada y resultado. Cada prueba posterior empieza su nombre por el identificador completo.",
+  "comprobar": "Busca en la tabla el valor del límite y los dos de al lado. Deben estar los tres, y el agente tiene que haber esperado tu confirmación en los dudosos.",
+  "noUsar": "En funciones sin ningún límite, orden ni caso vacío, como cambiar el título de una pantalla. La tabla repetiría un único ejemplo.",
+  "modelo": "Lee el requisito, crea la tabla de casos límite y hace que las pruebas lleven el identificador de cada caso en el nombre.",
+  "negocio": "Fija desde qué total del mes avisa el presupuesto, con las cifras de ambos lados del 80 %."
+ },
+ "en": {
+  "valor": "A table shows you what will happen exactly at the limit and on each side, you settle the doubtful cases and only then are the tests written.",
+  "antes": "The warning must appear “on reaching 80%” of €400. The agent builds it as “over 80%”, and at exactly €320.00 Luis receives nothing.",
+  "despues": "Before writing tests, the agent proposes €319.99, €320.00 and €320.01 with their results and marks the doubtful one. Marta confirms that €320.00 already warns.",
+  "queda": "The table in cases/<requisito>.md, or wherever the project keeps its cases, with identifier, input and result. Each later test starts its name with the full identifier.",
+  "comprobar": "Look in the table for the limit value and the two beside it. All three should be there, and the agent should have awaited your confirmation on doubtful ones.",
+  "noUsar": "For functions with no limit, ordering or empty case, such as changing a screen's title. The table would repeat a single example.",
+  "modelo": "It reads the requirement, creates the table of boundary cases and makes the tests carry each case identifier in their names.",
+  "negocio": "It settles from which monthly total the budget warns, with the figures on both sides of 80%."
+ }
+}

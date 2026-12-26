@@ -1,0 +1,34 @@
+{
+ "id": "P-123",
+ "version": "1.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "amount"
+ ],
+ "es": {
+  "valor": "El agente escribe el código según la versión de cada biblioteca que tu proyecto usa, y cuando no puede confirmarla te lo dice en lugar de fiarse de su memoria.",
+  "antes": "Para leer el extracto en CSV, el agente usa una opción que recuerda de una versión más nueva de la biblioteca. La instalada la ignora y los importes con coma se leen mal.",
+  "despues": "El agente mira qué versión está instalada, consulta su documentación y ve que esa opción no existe todavía. Se lo dice a Marta y convierte la coma de otra forma.",
+  "queda": "No deja ningún documento nuevo. Queda el código escrito para la versión instalada y, si algo no se pudo confirmar, el aviso del agente en la conversación.",
+  "comprobar": "Pregunta al agente qué versión ha consultado y compárala con la que fija el archivo de bloqueo (el que anota las versiones exactas instaladas). Deben coincidir.",
+  "noUsar": "En código que no usa bibliotecas externas, como sumar las partes de un gasto con las operaciones propias del lenguaje.",
+  "modelo": "No crea ni cambia documentos del modelo. Actúa sobre las bibliotecas que declara package.json, el fichero que lista lo que el proyecto necesita.",
+  "negocio": "Protege que cada importe del extracto del banco se lea con el valor que tiene."
+ },
+ "en": {
+  "valor": "The agent writes code for the version of each library your project uses, and when it cannot confirm it, it tells you instead of trusting its memory.",
+  "antes": "To read the CSV statement, the agent uses an option it remembers from a newer release of the library. The installed one ignores it and amounts with commas are misread.",
+  "despues": "The agent checks which version is installed, reads its documentation and sees that the option does not exist yet. It tells Marta and converts the comma another way.",
+  "queda": "No new document. What remains is code written for the installed version and, if something could not be confirmed, the agent's warning in the conversation.",
+  "comprobar": "Ask the agent which version it consulted and compare it with the one in the lock file (which records the exact versions installed). They should match.",
+  "noUsar": "In code that uses no external libraries, such as adding up the shares of an expense with the language's own operations.",
+  "modelo": "It creates and changes no model documents. It works on the libraries declared in package.json, the file listing what the project needs.",
+  "negocio": "It helps each amount in the bank statement be read with its true value."
+ }
+}

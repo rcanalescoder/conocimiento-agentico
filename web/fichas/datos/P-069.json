@@ -1,0 +1,46 @@
+{
+ "id": "P-069",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "protected-test-entry"
+  ],
+  "cambia": [],
+  "lee": [
+   "requirement",
+   "case-set",
+   "test"
+  ]
+ },
+ "relaciones": [
+  "protects-requirement",
+  "protects-case",
+  "uses-test"
+ ],
+ "negocio": [
+  "refund",
+  "monthly-total",
+  "share",
+  "budget"
+ ],
+ "es": {
+  "valor": "Tienes una lista que dice, caso por caso, qué prueba vigila cada regla que aprobaste, qué resultado espera y quién responde de ella. Las reglas sin prueba aparecen aparte.",
+  "antes": "Noa quiere cambiar el cálculo del total. Hay pruebas, pero no sabe cuál vigila que la devolución de 12,50 € se reste ni si el aviso del presupuesto tiene alguna.",
+  "despues": "Noa abre la lista y ve la regla de la devolución con su caso, su prueba, el valor esperado y Marta como responsable. El aviso del 80 % figura entre las reglas sin prueba.",
+  "queda": "El fichero tests/protected-tests.yaml, o el inventario que ya use el proyecto, con una entrada por caso probado y, aparte, las reglas aprobadas que aún no tienen prueba.",
+  "comprobar": "Elige una entrada y abre la ruta que indica. La prueba tiene que existir, llevar el identificador del caso y esperar el mismo valor que la lista.",
+  "noUsar": "Cuando todavía no has aprobado ninguna regla, porque la lista quedaría vacía o el agente tendría que rellenarla. En un prototipo que vas a tirar tampoco compensa mantenerla.",
+  "modelo": "Lee requisitos, casos y pruebas, y crea en el inventario una entrada por cada caso protegido, enlazada con su requisito y con el fichero que lo prueba.",
+  "negocio": "Deja a la vista qué reglas sobre la devolución, el total del mes, la parte de cada persona y el presupuesto están vigiladas y cuáles no."
+ },
+ "en": {
+  "valor": "You have a list saying, case by case, which test watches each rule you approved, what result it expects and who is responsible for it. Rules with no test are listed separately.",
+  "antes": "Noa wants to change how the total is worked out. There are tests, but Noa cannot tell which one checks that the €12.50 refund is subtracted, or whether the budget warning has any.",
+  "despues": "Noa opens the list and sees the refund rule with its case, test, expected value and Marta as owner. The warning at 80% appears among the rules with no test.",
+  "queda": "The file tests/protected-tests.yaml, or the inventory the project already uses, with one entry per tested case and, separately, the approved rules that still have no test.",
+  "comprobar": "Pick an entry and open the path it gives. The test has to exist, carry the case ID and expect the same value as the list.",
+  "noUsar": "When you have not approved any rules yet, because the list would be empty or the agent would have to fill it. Nor is it worth keeping for a throwaway prototype.",
+  "modelo": "It reads requirements, cases and tests, and creates one inventory entry per protected case, linked to its requirement and to the file that tests it.",
+  "negocio": "It shows which rules about refunds, the monthly total, each person's share and the budget are being watched and which are not."
+ }
+}

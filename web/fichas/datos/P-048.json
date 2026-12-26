@@ -1,0 +1,39 @@
+{
+ "id": "P-048",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "requirement"
+  ],
+  "lee": [
+   "commands"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount",
+  "expense"
+ ],
+ "es": {
+  "valor": "El esfuerzo va según lo que puede pasar: un retoque de texto entra en un solo paso, y un cambio en reglas de negocio, pagos, identidad o datos personales espera a que una persona revise primero la especificación.",
+  "antes": "Marta pide cambiar el título de una pantalla y la regla del céntimo sobrante del reparto. El agente trata igual las dos cosas: las programa del tirón y nadie revisa quién paga 3,34 €.",
+  "despues": "El título entra en un commit con sus pruebas. Para el céntimo, el agente cambia antes la especificación, espera a que Marta la revise y solo entonces programa y ejecuta la comprobación.",
+  "queda": "En los cambios de reglas, la especificación modificada y revisada antes del código y el resultado de check, la orden que comprueba el proyecto. En los menores, un único commit que cita el requisito afectado.",
+  "comprobar": "Pide cambiar cómo se reparte un céntimo sobrante. El agente debe decir qué tipo de cambio es, tocar primero la especificación y detenerse hasta que la revises.",
+  "noUsar": "En un prototipo que vas a tirar, sin especificación ni datos reales, donde clasificar cada cambio solo retrasa.",
+  "modelo": "Cambia primero los requisitos cuando se toca una regla y usa la orden de comprobación del proyecto para verificar el resultado.",
+  "negocio": "Protege la regla que dice qué parte paga cada persona de un gasto: no cambia sin que alguien la haya leído antes."
+ },
+ "en": {
+  "valor": "The effort matches what could go wrong: a wording tweak goes in as one step, while a change to business rules, payments, identity or personal data waits for a person to review the specification first.",
+  "antes": "Marta asks to change a screen title and the rule for the spare cent in a split. The agent treats both alike: it programs them in one go and nobody reviews who pays €3.34.",
+  "despues": "The title goes in as one commit with its tests. For the cent, the agent changes the specification first, waits for Marta to review it and only then programs and runs the check.",
+  "queda": "For rule changes, the specification amended and reviewed before the code, and the result of check, the project's checking command. For minor ones, a single commit naming the requirement affected.",
+  "comprobar": "Ask to change how a spare cent is shared out. The agent should say what kind of change it is, edit the specification first and stop until you have reviewed it.",
+  "noUsar": "In a prototype you are going to throw away, with no specification or real data, where classifying each change only slows things down.",
+  "modelo": "It changes the requirements first when a rule is involved and uses the project's checking command to verify the result.",
+  "negocio": "It protects the rule that sets each person's share of an expense: it does not change without someone having read it first."
+ }
+}

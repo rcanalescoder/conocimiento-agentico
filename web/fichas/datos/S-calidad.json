@@ -1,0 +1,38 @@
+{
+ "id": "S-calidad",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "deltas"
+  ],
+  "lee": [
+   "requirement"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "receipt",
+  "expense"
+ ],
+ "es": {
+  "valor": "Decides qué necesita una funcionalidad además de hacer su trabajo (rapidez, facilidad de uso, seguridad y otras seis cualidades), y lo que no aplica queda descartado por escrito.",
+  "antes": "Está redactado que Luis pueda adjuntar la foto del justificante desde el móvil. Nadie dice cuánto puede tardar ni qué pasa si se corta la conexión, y la foto del gasto de 84,30 € se pierde sin aviso.",
+  "despues": "El agente repasa las nueve cualidades de la norma ISO/IEC 25010, pregunta por las que nadie había pensado y espera. Marta elige que un envío cortado se pueda reintentar y eso queda escrito con su medida y su prueba.",
+  "queda": "En `deltas.md`, el documento de lo que el cambio añade, los requisitos de calidad con medida, umbral y prueba, y la lista de las nueve características con su estado.",
+  "comprobar": "Abre `deltas.md` y cuenta las nueve características. Cada una debe estar cubierta por un requisito, marcada como «no aplica» o señalada como pendiente de pensar.",
+  "noUsar": "Cuando todavía hay dudas sobre lo que debe hacer la funcionalidad: primero se aclaran. Tampoco compensa para corregir una errata en la pantalla de gastos.",
+  "modelo": "Lee los requisitos de calidad que ya existen y añade los nuevos, con las características revisadas, a los cambios propuestos sobre los requisitos.",
+  "negocio": "Aclara qué condiciones debe cumplir el justificante de un gasto para que adjuntarlo sirva en el móvil."
+ },
+ "en": {
+  "valor": "You decide what a feature needs besides doing its job (speed, ease of use, security and six other qualities), and whatever does not apply is ruled out in writing.",
+  "antes": "It is written that Luis can attach a photo of the receipt from his phone. Nobody says how long it may take or what happens if the connection drops, and the photo for the €84.30 expense vanishes without warning.",
+  "despues": "The agent goes through the nine qualities of the ISO/IEC 25010 standard, asks about those nobody had considered and waits. Marta chooses that an interrupted upload can be retried, and this is written with its measure and test.",
+  "queda": "In `deltas.md`, the document of what the change adds, the quality requirements with measure, threshold and test, and the list of the nine characteristics with their status.",
+  "comprobar": "Open `deltas.md` and count the nine characteristics. Each should be covered by a requirement, marked as not applicable or flagged as still to be considered.",
+  "noUsar": "While there are still doubts about what the feature should do, settle those first. Nor is it worth it for fixing a typo on the expense screen.",
+  "modelo": "It reads the existing quality requirements and adds the new ones, with the characteristics reviewed, to the proposed requirement changes.",
+  "negocio": "It clarifies what conditions an expense receipt must meet for attaching it to work well on a phone."
+ }
+}

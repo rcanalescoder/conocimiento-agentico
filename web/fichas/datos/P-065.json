@@ -1,0 +1,36 @@
+{
+ "id": "P-065",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "test"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Una prueba en verde vuelve a significar que se comparó un resultado. El agente no escribe pruebas vacías ni que se den la razón a sí mismas, y señala las que encuentra.",
+  "antes": "La prueba del reparto llama a la función con 10,00 € y compara su resultado consigo mismo. Sale en verde aunque devuelva 3,33 € tres veces y se pierda un céntimo.",
+  "despues": "El agente señala esa prueba. La que escribe compara las tres partes con 3,34 €, 3,33 € y 3,33 €, de modo que perder el céntimo la hace fallar.",
+  "queda": "Las pruebas nuevas comprueban un resultado y las huecas quedan señaladas. La petición no fija dónde apuntar el aviso ni pide borrar las antiguas.",
+  "comprobar": "Rompe a propósito el reparto para que pierda un céntimo y ejecuta las pruebas. Alguna tiene que fallar. Revisa también que ninguna señalada tuviera su comprobación en una función auxiliar.",
+  "noUsar": "En un proyecto que todavía no tiene pruebas y en el que no vas a pedirlas. No hay nada que escribir ni que revisar.",
+  "modelo": "Lee las pruebas del proyecto, incluidas las funciones auxiliares que usan, antes de señalar una como hueca.",
+  "negocio": "Protege que la parte de cada persona se compruebe de verdad contra el importe del gasto."
+ },
+ "en": {
+  "valor": "A green test once again means that a result was compared. The agent writes no empty tests or tests that agree with themselves, and points out any it finds.",
+  "antes": "The test for the split calls the function with €10.00 and compares its result with itself. It passes even if it returns €3.33 three times and a cent goes missing.",
+  "despues": "The agent points out that test. The one it writes compares the three shares with €3.34, €3.33 and €3.33, so losing the cent makes it fail.",
+  "queda": "New tests check a result and hollow ones are pointed out. The prompt does not say where to record the warning or ask for old ones to be deleted.",
+  "comprobar": "Deliberately break the split so that it loses a cent and run the tests. At least one has to fail. Also check that none flagged had its assertion in a helper function.",
+  "noUsar": "In a project that has no tests yet and where you are not going to ask for any. There is nothing to write or to review.",
+  "modelo": "It reads the project's tests, including the helper functions they use, before flagging one as hollow.",
+  "negocio": "It protects the check of each person's share against the amount of the expense."
+ }
+}

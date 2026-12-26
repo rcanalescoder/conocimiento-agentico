@@ -1,0 +1,36 @@
+{
+ "id": "P-100",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "deltas"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "expense"
+ ],
+ "es": {
+  "valor": "Acuerdas qué necesitas de una función nueva antes de hablar de tecnología, y las dudas quedan marcadas como preguntas en lugar de resolverse con una suposición del agente.",
+  "antes": "Marta pide importar el extracto del banco. El agente empieza proponiendo una biblioteca para leer CSV y, de paso, decide por su cuenta que un movimiento repetido se apunta dos veces.",
+  "despues": "El agente escribe qué necesita Marta y por qué, sin nombrar bibliotecas. Donde no sabe qué hacer con un movimiento repetido pone [NECESITA ACLARACIÓN] y la pregunta, y ella contesta antes de elegir nada técnico.",
+  "queda": "Los requisitos propuestos en `changes/<cambio>/deltas.md`, o donde el proyecto guarde sus propuestas, con las marcas [NECESITA ACLARACIÓN] en los puntos sin decidir.",
+  "comprobar": "Busca en el documento nombres de lenguajes, bibliotecas o tipos de base de datos: no deberían aparecer como elección nueva. Cada punto dudoso tiene que llevar su pregunta concreta.",
+  "noUsar": "En un arreglo pequeño o cuando lo que hay que decidir es precisamente la tecnología, por ejemplo si conviene cambiar de base de datos.",
+  "modelo": "Crea los deltas, que son la lista de requisitos que el cambio quiere añadir o modificar, todavía como propuesta.",
+  "negocio": "Aclara qué es para la casa importar el extracto del banco y cuándo un movimiento ya cuenta como gasto apuntado."
+ },
+ "en": {
+  "valor": "You agree what you need from a new feature before talking about technology, and doubts are marked as questions instead of being settled by the agent's guesswork.",
+  "antes": "Marta asks for bank statement import. The agent starts by suggesting a library for reading CSV files and, along the way, decides on its own that a repeated transaction gets noted twice.",
+  "despues": "The agent writes down what Marta needs and why, without naming libraries. Where it does not know what to do with a repeated transaction it writes [NECESITA ACLARACIÓN] (needs clarification) and the question, which she answers first.",
+  "queda": "The proposed requirements in `changes/<change>/deltas.md`, or wherever the project keeps its proposals, with the clarification marks on the undecided points.",
+  "comprobar": "Search the document for names of languages, libraries or kinds of database: none should appear as a new choice. Every doubtful point has to carry its own specific question.",
+  "noUsar": "For a small fix, or when the thing to be decided is the technology itself, for example whether to move to a different database.",
+  "modelo": "It creates the deltas, which are the list of requirements the change wants to add or modify, still as a proposal.",
+  "negocio": "It clarifies what importing the bank statement means for the home and when a transaction already counts as a noted expense."
+ }
+}

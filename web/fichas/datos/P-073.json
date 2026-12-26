@@ -1,0 +1,46 @@
+{
+ "id": "P-073",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "proposal",
+   "deltas"
+  ],
+  "cambia": [
+   "requirement",
+   "case-set",
+   "test",
+   "protected-test-entry"
+  ],
+  "lee": []
+ },
+ "relaciones": [
+  "protects-requirement",
+  "protects-case",
+  "uses-test"
+ ],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Antes de sustituir una regla que aprobaste, lees por qué se quiere cambiar y cómo quedaría. Nada se toca hasta que dices que sí, y entonces regla, casos y pruebas cambian juntos.",
+  "antes": "La regla da el céntimo sobrante de 10,00 € a la primera persona. El agente decide que es mejor dárselo a quien pagó, cambia la prueba y Marta no se entera.",
+  "despues": "El agente explica el motivo y propone la regla nueva con sus casos, sin tocar la prueba. Marta la ratifica, y regla, versión, casos, pruebas e inventario se actualizan en un mismo commit.",
+  "queda": "En changes/, la carpeta del cambio con proposal.md y deltas.md. Tras tu aprobación, un commit que actualiza el requisito, cases/, las pruebas y tests/protected-tests.yaml.",
+  "comprobar": "Antes de contestar, mira qué ha modificado el agente: solo la propuesta y los deltas. Después de aprobar, el commit tiene que incluir la regla y sus pruebas a la vez.",
+  "noUsar": "Cuando el código no cumple la regla vigente, porque eso es un fallo y se corrige sin cambiarla. Tampoco para reorganizar código que sigue dando los mismos resultados.",
+  "modelo": "Crea la propuesta y los deltas, y tras la ratificación cambia el requisito, sus casos, las pruebas y sus entradas protegidas.",
+  "negocio": "Cambia, con tu permiso, a quién le toca el céntimo sobrante en la parte de cada persona, sin alterar la suma del importe."
+ },
+ "en": {
+  "valor": "Before a rule you approved is replaced, you read why someone wants to change it and how it would look. Nothing moves until you agree, and then rule, cases and tests change together.",
+  "antes": "The rule gives the spare cent of €10.00 to the first person. The agent decides whoever paid should get it, changes the test and Marta never hears about it.",
+  "despues": "The agent explains why and proposes the new rule with its cases, leaving the test alone. Marta ratifies it, and rule, version, cases, tests and inventory are updated in a single commit.",
+  "queda": "Under changes/, the change folder with proposal.md and deltas.md. After your approval, one commit that updates the requirement, cases/, the tests and tests/protected-tests.yaml.",
+  "comprobar": "Before answering, see what the agent has altered: only the proposal and the deltas. After you approve, the commit has to include the rule and its tests together.",
+  "noUsar": "When the code does not follow the current rule, because that is a failure to fix without changing the rule. Nor for reorganising code that still gives the same results.",
+  "modelo": "It creates the proposal and the deltas, and after ratification changes the requirement, its cases, the tests and their protected entries.",
+  "negocio": "It changes, with your permission, who gets the spare cent in each person's share, without altering the total of the amount."
+ }
+}

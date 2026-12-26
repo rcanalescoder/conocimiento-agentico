@@ -1,0 +1,34 @@
+{
+ "id": "P-135",
+ "version": "1.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "household-member",
+  "expense"
+ ],
+ "es": {
+  "valor": "Una norma que se repite en todos los módulos pasa al generador, así que se aplica igual en todos, y antes de decidirlo ves qué ficheros cambiarían.",
+  "antes": "Cada módulo comprueba a mano que quien pide es una persona de la casa. En el de justificantes se olvidó, y cualquiera con la dirección puede ver la foto de la compra.",
+  "despues": "El agente ve la comprobación repetida, propone que la ponga el generador y enumera los ficheros que cambiarían, incluido el de justificantes. Marta lo revisa antes de aprobarlo.",
+  "queda": "Una propuesta en la conversación con la lista de ficheros que cambiarían al regenerar. Si la apruebas, la norma queda escrita en el generador.",
+  "comprobar": "Cuando aparezca la propuesta, genera en una copia de prueba y compara. Los ficheros cambiados tienen que ser los que el agente anunció.",
+  "noUsar": "Si la norma solo aparece en uno o dos módulos, o cada uno necesita una variante distinta, o el proyecto no tiene generador: meterla allí complica más de lo que ahorra.",
+  "modelo": "No toca ningún documento de la lista. Actúa sobre el generador y los ficheros que salen de él.",
+  "negocio": "Hace que la regla de quién puede ver o apuntar gastos sea la misma en todas las partes de la aplicación."
+ },
+ "en": {
+  "valor": "A rule repeated in every module moves into the generator, so it applies the same way everywhere, and you see which files would change before deciding.",
+  "antes": "Each module checks by hand that the person asking is a household member. The receipts module forgot, so anyone with the address can see the photo of the shopping receipt.",
+  "despues": "The agent spots the repeated check, proposes that the generator add it and lists the files that would change, including the receipts one. Marta reviews it before approving.",
+  "queda": "A proposal in the conversation with the list of files that would change on regenerating. If you approve it, the rule ends up written in the generator.",
+  "comprobar": "When the proposal appears, generate in a trial copy and compare. The files that change have to be the ones the agent announced.",
+  "noUsar": "If the rule only appears in one or two modules, each needs a different variant, or the project has no generator: putting it there adds more trouble than it saves.",
+  "modelo": "It touches none of the listed documents. It works on the generator and the files that come out of it.",
+  "negocio": "It makes the rule about who may see or note expenses the same in every part of the app."
+ }
+}

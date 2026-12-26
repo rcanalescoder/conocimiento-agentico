@@ -1,0 +1,36 @@
+{
+ "id": "P-041",
+ "version": "2.2",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "tasks"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "receipt",
+  "bank-statement"
+ ],
+ "es": {
+  "valor": "Antes de oír «terminado» recibes la lista de lo que pediste con lo hecho, lo que falta y lo que no se ha podido comprobar. Cada pendiente queda apuntado, aplazado con motivo o esperando tu respuesta.",
+  "antes": "Marta pide importar el extracto y adjuntar justificantes. El agente hace la importación, prueba la foto solo en el ordenador y dice que está listo. Noa no sabe que falta probarla en el móvil.",
+  "despues": "El agente repasa las dos peticiones: la importación está hecha y la foto queda sin comprobar en el móvil de Luis. Lo apunta como tarea abierta y se lo dice a Marta.",
+  "queda": "La lista de tareas, changes/<cambio>/tasks.md o la que use el proyecto, con los pendientes anotados. En la conversación, el repaso punto por punto de lo que se pidió.",
+  "comprobar": "Pide dos cosas y deja una sin poder comprobarse. Al acabar, el agente debe nombrarla como no comprobada y debe aparecer en tasks.md o quedar esperando tu decisión.",
+  "noUsar": "En un encargo de una sola cosa que ves con tus propios ojos, como cambiar el título de la pantalla de gastos.",
+  "modelo": "Cambia el fichero de tareas del cambio para que ningún pendiente se quede solo en la conversación.",
+  "negocio": "Aclara qué falta todavía en los justificantes y en la importación del extracto del banco, y quién tiene que hacer algo con ello."
+ },
+ "en": {
+  "valor": "Before hearing “done”, you get the list of what you asked for, showing what is done, what is missing and what could not be checked. Each open item is noted, postponed with a reason or waiting for your answer.",
+  "antes": "Marta asks for statement imports and receipt photos. The agent builds the import, tries the photo only on a computer and says it is ready. Noa has no idea it still needs trying on a phone.",
+  "despues": "The agent goes back over both requests: the import is done and the photo is still unchecked on Luis's phone. It notes this as an open task and tells Marta.",
+  "queda": "The task list, changes/<change>/tasks.md or whichever the project uses, with the open items noted. In the conversation, the point-by-point review of what was asked.",
+  "comprobar": "Ask for two things and make one impossible to check. At the end the agent should name it as unchecked, and it should appear in tasks.md or be waiting for your decision.",
+  "noUsar": "For a job with a single item that you can see with your own eyes, such as changing the title of the expenses screen.",
+  "modelo": "It changes the change's task file so that no open item lives only in the conversation.",
+  "negocio": "It makes clear what is still missing in receipts and in the bank statement import, and who has to do something about it."
+ }
+}

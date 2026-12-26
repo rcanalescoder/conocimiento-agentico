@@ -1,0 +1,34 @@
+{
+ "id": "P-055",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "budget",
+  "category"
+ ],
+ "es": {
+  "valor": "El fichero de instrucciones que lee el agente queda sin enredos: cada regla dice qué hacer, por qué y cuándo vale, y las que ya no encajan con el código se señalan en lugar de cambiarse solas.",
+  "antes": "AGENTS.md dice «cuidado con los presupuestos» y manda guardar los gastos en un fichero que ya no existe, porque ahora hay base de datos. El agente obedece a ratos y Marta no sabe por qué.",
+  "despues": "La regla vieja aparece señalada como distinta de lo que hace el código, con una propuesta para arreglarla. La del presupuesto queda escrita con la acción, el fallo que la motivó y sus límites.",
+  "queda": "Las reglas reescritas en AGENTS.md, o en el fichero de instrucciones del proyecto, con el fallo que motivó cada una. Si usas Codex y Claude Code, CLAUDE.md queda solo con @AGENTS.md.",
+  "comprobar": "Lee tres reglas al azar y busca en cada una la acción, el motivo y las condiciones. Si una contradice el código, el agente debe habértelo dicho.",
+  "noUsar": "En un proyecto recién creado con dos o tres reglas claras y recientes. Todavía no hay nada duplicado ni anticuado que ordenar.",
+  "modelo": "No toca documentos de la lista. Actúa sobre el fichero de instrucciones del agente y respeta los requisitos, la seguridad y las decisiones aprobadas hasta que autorices cambiarlos.",
+  "negocio": "Aclara lo que el agente debe respetar al tocar categorías y presupuestos, sin cambiar por su cuenta lo que ya estaba aprobado."
+ },
+ "en": {
+  "valor": "The instructions file the agent reads stays free of muddle: each rule says what to do, why and when it applies, and those that no longer match the code are pointed out, not silently changed.",
+  "antes": "AGENTS.md says “careful with budgets” and orders expenses to be saved in a file that no longer exists, because there is now a database. The agent obeys now and then and Marta does not know why.",
+  "despues": "The old rule is flagged as differing from what the code does, with a proposal to put it right. The budget rule is written with its action, the failure behind it and its limits.",
+  "queda": "The rewritten rules in AGENTS.md, or the project's instructions file, with the failure behind each one. If you use Codex and Claude Code, CLAUDE.md holds only @AGENTS.md.",
+  "comprobar": "Read three rules at random and look for the action, the reason and the conditions in each. If one contradicts the code, the agent should have told you.",
+  "noUsar": "In a brand new project with two or three clear, recent rules. There is nothing duplicated or out of date to tidy yet.",
+  "modelo": "It touches no documents on the list. It works on the agent's instructions file and respects requirements, security and approved decisions until you authorise changing them.",
+  "negocio": "It makes clear what the agent must respect when touching categories and budgets, without altering on its own what had already been approved."
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "P-098",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "requirement",
+   "decision",
+   "test"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "budget",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Descubres qué órdenes del fichero de instrucciones del agente vienen de algo escrito en el proyecto y cuáles solo están ahí, y recibes una propuesta de dónde guardar cada una de las sueltas.",
+  "antes": "El fichero de instrucciones dice «avisa del presupuesto al 80 %». Ningún requisito, decisión ni prueba lo recoge. Si alguien borra o reescribe ese fichero, la regla del aviso desaparece y nadie sabe de dónde salió.",
+  "despues": "El agente señala que la regla del 80 % no tiene respaldo y propone escribirla como requisito con su prueba. Marta decide. Después, esa línea del fichero de instrucciones puede volver a salir de ahí.",
+  "queda": "En la conversación, la lista de instrucciones sin respaldo y el sitio propuesto para cada una. La petición no pide mover nada ni escribir ficheros: eso lo encargas después, cuando hayas decidido.",
+  "comprobar": "Añade a propósito al fichero de instrucciones una regla inventada, como «redondea siempre hacia abajo», y lanza la petición. Tiene que aparecer en la lista de instrucciones sin respaldo, con un destino propuesto.",
+  "noUsar": "En un proyecto recién empezado, sin especificaciones, decisiones ni pruebas todavía, porque saldrían sin respaldo todas las líneas y la lista no te ayudaría a elegir nada.",
+  "modelo": "Lee requisitos, decisiones y pruebas para buscar el origen de cada instrucción. Propone dónde guardar las que no lo tienen, sin crear esos documentos.",
+  "negocio": "Protege reglas como la del aviso del presupuesto al 80 % del total del mes, para que no vivan solo en las instrucciones de una herramienta."
+ },
+ "en": {
+  "valor": "You find out which orders in the agent's instruction file come from something written in the project and which are simply there, with a suggestion of where to keep each unsupported one.",
+  "antes": "The instruction file says “warn when the budget reaches 80%”. No requirement, decision or test records it. If someone deletes or rewrites that file, the warning rule vanishes and nobody knows where it came from.",
+  "despues": "The agent points out that the 80% rule has nothing behind it and suggests writing it down as a requirement with a test. Marta decides. From then on, that instruction line can be rebuilt from there.",
+  "queda": "In the conversation, a list of unsupported instructions and a suggested home for each. The prompt does not ask for anything to be moved or written: you request that later, once you have decided.",
+  "comprobar": "Deliberately add a made-up rule to the instruction file, such as “always round down”, and run the prompt. It has to appear in the list of unsupported instructions, with a suggested home.",
+  "noUsar": "In a brand new project with no specifications, decisions or tests yet, because every line would come out unsupported and the list would not help you choose anything.",
+  "modelo": "It reads requirements, decisions and tests to find where each instruction comes from. It suggests where to keep those without a source, without creating those documents.",
+  "negocio": "It protects rules such as warning when the monthly total reaches 80% of the budget, so that they do not live only in one tool's instructions."
+ }
+}

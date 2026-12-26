@@ -1,0 +1,41 @@
+{
+ "id": "H-02",
+ "version": "2.6",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "protected-test-entry",
+   "requirement",
+   "case-set",
+   "constitution"
+  ]
+ },
+ "relaciones": [
+  "uses-test"
+ ],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Antes de que el agente edite un ejemplo, una prueba o una regla que ya habías aprobado, te lo pregunta y decides tú. Así una prueba no se suaviza en silencio para que salga bien.",
+  "antes": "La prueba del reparto exige 3,34 €, 3,33 € y 3,33 €. Un cambio la hace fallar y el agente edita la prueba para que acepte tres partes de 3,33 €. Marta no se entera.",
+  "despues": "Cuando el agente va a editar la prueba aprobada, a Marta le aparece una pregunta con el nombre del fichero. Ella la rechaza y el agente tiene que corregir el reparto.",
+  "queda": "No escribe ficheros. Deja una pregunta de permiso en pantalla o, en Codex, donde no puede preguntar, un bloqueo con su motivo; el cambio lo haces tú a mano.",
+  "comprobar": "Pide al agente que cambie un caso guardado en cases/. Antes de tocarlo tiene que aparecer la pregunta. Luego rechaza y comprueba que el fichero sigue igual.",
+  "noUsar": "En un prototipo sin nada aprobado todavía, donde solo estorbará. Tampoco vigila las órdenes de terminal ni sustituye a la comprobación que compara con la rama principal antes de integrar.",
+  "modelo": "Lee la lista de pruebas protegidas, los casos, los requisitos marcados como aprobados y la constitución para saber si lo que se va a editar está protegido.",
+  "negocio": "Protege la parte que le toca a cada persona: lo aprobado sobre cómo se reparte un importe no cambia sin que Marta lo vea."
+ },
+ "en": {
+  "valor": "Before the agent edits an example, a test or a rule you had already approved, it asks and you decide. A test is not quietly weakened to make it pass.",
+  "antes": "The split test requires €3.34, €3.33 and €3.33. A change makes it fail and the agent edits the test to accept three shares of €3.33. Marta never finds out.",
+  "despues": "When the agent is about to edit the approved test, Marta gets a question naming the file. She refuses, and the agent has to fix the split instead.",
+  "queda": "It writes no files. It leaves a permission question on screen or, in Codex, where it cannot ask, a block with its reason; you make the change by hand.",
+  "comprobar": "Ask the agent to change a case stored in cases/. The question must appear before it touches it. Then refuse and check that the file is unchanged.",
+  "noUsar": "In a prototype with nothing approved yet, where it only gets in the way. Nor does it watch terminal commands or replace the check against the main branch before merging.",
+  "modelo": "It reads the protected test list, the cases, the requirements marked as approved and the constitution to tell whether what is about to be edited is protected.",
+  "negocio": "It protects each person’s share: what was approved about how an amount is split does not change without Marta seeing it."
+ }
+}

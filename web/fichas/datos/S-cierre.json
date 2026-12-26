@@ -1,0 +1,42 @@
+{
+ "id": "S-cierre",
+ "version": "2.2",
+ "modelo": {
+  "crea": [
+   "closing"
+  ],
+  "cambia": [
+   "lessons"
+  ],
+  "lee": [
+   "plan",
+   "tasks",
+   "execution"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "refund",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Quien recibe un cambio lee en una nota qué se hizo frente a lo planeado, el resultado de cada caso, qué no comprueba ninguna prueba y qué preguntas tiene que saber responder antes de darlo por bueno.",
+  "antes": "El agente dice «ya están las devoluciones» y Marta lo integra. Noa no sabe que también se tocó la pantalla del total del mes ni que su aspecto nadie lo ha comprobado.",
+  "despues": "La nota dice que el devuelto de 12,50 € resta del total, enlaza el registro de las pruebas ejecutadas, avisa del cambio de pantalla con una captura y deja dos preguntas que Marta contesta antes de cerrar.",
+  "queda": "`closing.md` en la carpeta del cambio, con los resultados por caso y el enlace a `execution.json`, y en `docs/lessons.md` los hallazgos como pendientes.",
+  "comprobar": "Di «ciérralo» sin contestar las preguntas. El agente debe recordarte cuáles faltan, y el enlace a `execution.json` tiene que abrir el registro de una ejecución real.",
+  "noUsar": "Mientras queden tareas abiertas o pruebas fallando. Para buscar lo que falta o sobra antes de cerrar se usa la skill de contrastar.",
+  "modelo": "Crea la nota de cierre a partir del plan, las tareas y el registro de ejecución, y apunta aprendizajes en el fichero de lecciones.",
+  "negocio": "Deja visible qué ha cambiado en las devoluciones y en el total del mes, y con qué resultado se probó."
+ },
+ "en": {
+  "valor": "Whoever receives a change reads in one note what was done against the plan, the result of each case, what no test checks and which questions to answer before accepting it.",
+  "antes": "The agent says refunds are done and Marta merges it. Noa does not know that the monthly total screen was also touched, or that nobody has checked how it looks.",
+  "despues": "The note says the €12.50 refund is subtracted from the total, links the record of the tests run, flags the screen change with a screenshot and leaves two questions that Marta answers before closing.",
+  "queda": "`closing.md` in the change folder, with results case by case and the link to `execution.json`, and the findings marked as pending in `docs/lessons.md`.",
+  "comprobar": "Tell it to close the work without answering the questions. The agent should remind you which are missing, and the `execution.json` link must open the record of a real run.",
+  "noUsar": "While there are open tasks or failing tests. To look for what is missing or surplus before closing, use the skill that compares request and delivery.",
+  "modelo": "It creates the closing note from the plan, the tasks and the execution record, and notes lessons in the lessons file.",
+  "negocio": "It shows what changed in refunds and the monthly total, and with what result it was tested."
+ }
+}

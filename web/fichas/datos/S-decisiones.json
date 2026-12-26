@@ -1,0 +1,43 @@
+{
+ "id": "S-decisiones",
+ "version": "2.2",
+ "modelo": {
+  "crea": [
+   "decision"
+  ],
+  "cambia": [
+   "proposal",
+   "plan",
+   "tasks"
+  ],
+  "lee": [
+   "architecture",
+   "deltas"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "receipt",
+  "expense"
+ ],
+ "es": {
+  "valor": "Antes de cambiar el diseño sabes qué decisiones ya tomadas pesan sobre él, y si una se contradice o entra una pieza nueva, el agente para y te la presenta con sus alternativas.",
+  "antes": "Está decidido guardar las fotos de los justificantes en la base de datos. Al preparar un cambio, el agente las pasa a un servicio externo y Marta se entera cuando ya está programado.",
+  "despues": "El agente lee la decisión aprobada, avisa de que la contradice y redacta otra propuesta con las opciones y por qué descarta cada una. Lo que depende de ella espera a que Marta decida.",
+  "queda": "Un registro de decisión en `adr/ADR-NNN.md` en estado `proposed` (propuesta), enlazado desde la propuesta, el plan y la tarea, con la comprobación que la vigilaría.",
+  "comprobar": "Pide un cambio que contradiga una decisión aprobada. El agente tiene que avisar y parar antes de diseñar, y el registro nuevo no puede figurar como ratificado sin tu respuesta.",
+  "noUsar": "En elecciones rutinarias que nadie echará de menos, como el nombre de una variable. Para traer lo decidido en otros proyectos está la consulta de antecedentes.",
+  "modelo": "Lee las decisiones, la arquitectura y los cambios de requisitos, crea el registro propuesto y lo enlaza desde la propuesta, el plan y las tareas.",
+  "negocio": "Protege dónde y cómo se guarda el justificante que demuestra cada gasto."
+ },
+ "en": {
+  "valor": "Before changing the design you know which earlier decisions bear on it, and if one is contradicted or a new component arrives, the agent stops and presents it with alternatives.",
+  "antes": "It was decided to keep receipt photos in the database. While preparing a change, the agent moves them to an outside service and Marta finds out once it is already programmed.",
+  "despues": "The agent reads the approved decision, warns that this contradicts it and drafts a new one with the options and why each is rejected. Work depending on it waits for Marta's answer.",
+  "queda": "A decision record in `adr/ADR-NNN.md` with status `proposed`, linked from the proposal, the plan and the task, with the check that would watch over it.",
+  "comprobar": "Ask for a change that contradicts an approved decision. The agent must warn you and stop before designing, and the new record cannot appear as ratified without your answer.",
+  "noUsar": "For routine choices nobody will miss, such as a variable name. To bring in what was decided on other projects there is the search for precedents.",
+  "modelo": "It reads the decisions, the architecture and the requirement changes, creates the proposed record and links it from the proposal, plan and tasks.",
+  "negocio": "It protects where and how the receipt proving each expense is kept."
+ }
+}

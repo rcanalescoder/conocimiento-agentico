@@ -1,0 +1,36 @@
+{
+ "id": "P-095",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "handover"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "spending-date",
+  "bank-statement"
+ ],
+ "es": {
+  "valor": "Cada tarea cerrada deja apuntado con qué versión de Claude Code, qué modelo, cuántos ayudantes y cuántos intentos se consiguió, para compararlo más adelante.",
+  "antes": "Semanas después, la importación del extracto pone mal la fecha del gasto. Noa quiere saber con qué herramienta y modelo se hizo aquel cambio y nadie lo recuerda.",
+  "despues": "Noa abre el relevo y lee la versión de Claude Code, el modelo, un ayudante lanzado y tres intentos hasta tener las pruebas en verde, es decir, sin fallos.",
+  "queda": "Una anotación por tarea en docs/handover.md con la versión que devuelve claude --version, el modelo, el número de ayudantes y el de intentos.",
+  "comprobar": "Cierra una tarea, abre docs/handover.md y ejecuta claude --version. La versión apuntada tiene que coincidir y deben estar los otros tres datos.",
+  "noUsar": "En pruebas de usar y tirar que nadie va a repetir ni revisar. Además, está pensada para Claude Code, porque pide su número de versión.",
+  "modelo": "Cambia el relevo, el documento que otra sesión lee para continuar, añadiendo los datos del entorno.",
+  "negocio": "Permite rastrear con qué se programó el cambio que trata la fecha del gasto al importar el extracto del banco."
+ },
+ "en": {
+  "valor": "Each closed task records which Claude Code version, which model, how many helpers and how many attempts it took, so it can be compared later.",
+  "antes": "Weeks later, the statement import records the wrong spending date. Noa wants to know which tool and model made that change and nobody remembers.",
+  "despues": "Noa opens the handover and reads the Claude Code version, the model, one helper launched and three attempts until the tests went green, meaning no failures.",
+  "queda": "One entry per task in docs/handover.md with the version returned by claude --version, the model, the number of helpers and the number of attempts.",
+  "comprobar": "Close a task, open docs/handover.md and run claude --version. The recorded version should match and the other three items must be there.",
+  "noUsar": "For throwaway experiments nobody will repeat or review. It is also written for Claude Code, since it asks for its version number.",
+  "modelo": "It changes the handover, the document another session reads to carry on, by adding the details of the environment.",
+  "negocio": "It lets you trace what was used to program the change that handles the spending date when importing the bank statement."
+ }
+}

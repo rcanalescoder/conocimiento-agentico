@@ -1,0 +1,39 @@
+{
+ "id": "P-054",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "plan"
+  ],
+  "cambia": [
+   "closing"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "budget",
+  "category",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "El plan escrito antes de empezar sigue ahí al acabar, y se compara con lo que de verdad cambió. Cada fichero tocado sin haberlo previsto aparece declarado antes de integrar.",
+  "antes": "Marta pide el aviso del 80 % del presupuesto. El agente cambia también el cálculo del total del mes, no lo menciona y el cambio se integra con la compra sumada de otra forma.",
+  "despues": "El plan solo preveía el aviso. Al cerrar, el agente compara los cambios con el plan y declara que también tocó el cálculo del total. Marta lo ve antes de que se integre.",
+  "queda": "changes/<cambio>/plan.md, que no se borra, y en el closing.md del mismo cambio la lista de ficheros tocados fuera del plan. Si el proyecto guarda el plan en otra ruta, se usa esa.",
+  "comprobar": "Compara la lista de ficheros modificados que muestra Git, el programa que guarda el historial, con el plan. Todo lo que no estuviera previsto debe figurar en closing.md.",
+  "noUsar": "En una corrección de una sola línea, como una errata en un botón. Escribir y contrastar un plan ahí lleva más que revisar el cambio a simple vista.",
+  "modelo": "Crea el plan del cambio antes de la primera edición y añade al cierre los ficheros tocados que no estaban en él.",
+  "negocio": "Ayuda a que una tarea sobre el presupuesto de una categoría no cambie sin avisar cómo se calcula el total del mes."
+ },
+ "en": {
+  "valor": "The plan written before starting is still there at the end, and is compared with what really changed. Every file touched without being planned is declared before integration.",
+  "antes": "Marta asks for the warning at 80% of the budget. The agent also changes how the monthly total is worked out, says nothing, and the change is integrated with the shop added up differently.",
+  "despues": "The plan only covered the warning. On closing, the agent compares the changes with the plan and declares that it also touched the total. Marta sees it before integration.",
+  "queda": "changes/<change>/plan.md, which is not deleted, and in that change's closing.md the list of files touched outside the plan. If the project keeps plans elsewhere, that path is used.",
+  "comprobar": "Compare the list of modified files shown by Git, the program that keeps the history, with the plan. Anything that was not planned must appear in closing.md.",
+  "noUsar": "For a one-line fix, such as a typo on a button. Writing and checking a plan there takes longer than reviewing the change by eye.",
+  "modelo": "It creates the change plan before the first edit and adds to the closing note the files touched that were not in it.",
+  "negocio": "It helps stop a task about a category's budget from quietly changing how the monthly total is calculated."
+ }
+}

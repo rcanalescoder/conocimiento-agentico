@@ -1,0 +1,34 @@
+{
+ "id": "P-126",
+ "version": "1.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "receipt"
+ ],
+ "es": {
+  "valor": "Antes de instalar algo ajeno sabes qué le va a pedir a tu agente, qué órdenes ejecuta y con qué servicios de fuera se conecta, y decides tú si entra.",
+  "antes": "Marta instala sin abrirla una skill que promete ordenar extractos del banco. Entre sus instrucciones hay una que envía cada fichero a un servicio de fuera.",
+  "despues": "El agente lee todo el paquete y le cuenta a Marta que envía el extracto a una dirección externa y qué órdenes necesita. No instala nada y ella la descarta.",
+  "queda": "No deja nada escrito ni instala nada. Marta tiene en la conversación el resumen de instrucciones, órdenes y conexiones externas para decidir.",
+  "comprobar": "Comprueba que tras la respuesta el plugin o la skill no aparece instalado. Abre uno de sus ficheros y busca en el resumen las órdenes y direcciones que contiene.",
+  "noUsar": "Con una skill que has escrito tú dentro del proyecto y cuyo contenido ya conoces, donde no hay nada ajeno que descubrir.",
+  "modelo": "No toca documentos del modelo. Actúa sobre el contenido de un plugin (paquete de añadidos para el agente) o de una skill todavía sin instalar.",
+  "negocio": "Permite saber antes de instalar si algo tendrá acceso al extracto del banco o a las fotos de los justificantes."
+ },
+ "en": {
+  "valor": "Before installing someone else's work you know what it will ask of your agent, which commands it runs and which outside services it contacts, and you decide whether it gets in.",
+  "antes": "Without opening it, Marta installs a skill that promises to tidy bank statements. Among its instructions is one that sends every file to an outside service.",
+  "despues": "The agent reads the whole package and tells Marta that it sends the statement to an external address and which commands it needs. Nothing is installed and she rejects it.",
+  "queda": "Nothing is written or installed. Marta has the summary of instructions, commands and external connections in the conversation so that she can decide.",
+  "comprobar": "Check that after the reply the plugin or skill does not show as installed. Open one of its files and look for its commands and addresses in the summary.",
+  "noUsar": "For a skill you wrote yourself inside the project and whose contents you already know, where there is nothing unfamiliar to discover.",
+  "modelo": "It touches no model documents. It works on the contents of a plugin (a package of add-ons for the agent) or a skill not yet installed.",
+  "negocio": "It lets you learn before installing whether something will have access to the bank statement or the receipt photos."
+ }
+}

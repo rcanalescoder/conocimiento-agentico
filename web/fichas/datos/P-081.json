@@ -1,0 +1,36 @@
+{
+ "id": "P-081",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "closing"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "receipt",
+  "expense"
+ ],
+ "es": {
+  "valor": "Antes de integrar, recibes la lista de lo que ninguna prueba ha mirado, como la apariencia de la pantalla o cómo responde un botón, con la captura o grabación para revisarlo.",
+  "antes": "Las pruebas de adjuntar el justificante pasan y el agente pide integrar. En el móvil de Luis el botón queda tapado por el teclado, y nadie lo había mirado.",
+  "despues": "El agente apunta que ninguna prueba comprueba cómo se ve ese botón y adjunta una captura de móvil. Marta ve que queda tapado y pide arreglarlo antes de integrar.",
+  "queda": "El apartado «Lo que ninguna prueba comprueba» en changes/<cambio>/closing.md, o en la nota de cierre del proyecto, con una captura o grabación corta.",
+  "comprobar": "Abre el apartado antes de aprobar y compáralo con la aplicación en marcha. Cada efecto visible del cambio que no tenga prueba debe estar en la lista con su evidencia.",
+  "noUsar": "En cambios internos sin ningún efecto que una persona pueda ver o notar y que las pruebas cubren por completo. Ahí la lista quedaría vacía.",
+  "modelo": "Modifica la nota de cierre del cambio para añadir los efectos sin probar y lo necesario para que una persona los revise.",
+  "negocio": "Aclara qué falta por mirar al adjuntar el justificante de un gasto, antes de darlo por bueno."
+ },
+ "en": {
+  "valor": "Before merging, you get the list of what no test has looked at, such as how the screen looks or how a button responds, with a screenshot or recording to review it.",
+  "antes": "The tests for attaching a receipt pass and the agent asks to merge. On Luis's phone the button is hidden behind the keyboard, and nobody had looked.",
+  "despues": "The agent notes that no test checks how that button looks and attaches a phone screenshot. Marta sees it is hidden and asks for a fix before merging.",
+  "queda": "The ‘What no test checks’ section in changes/<change>/closing.md, or in the project's closing note, with a screenshot or short recording.",
+  "comprobar": "Open the section before approving and compare it with the running app. Every visible effect of the change with no test should be listed with its evidence.",
+  "noUsar": "For internal changes with no effect a person could see or notice and which the tests cover fully. The list would be empty there.",
+  "modelo": "It amends the change's closing note to add the untested effects and what a person needs to review them.",
+  "negocio": "It makes clear what still needs a human look when attaching the receipt for an expense, before accepting it."
+ }
+}

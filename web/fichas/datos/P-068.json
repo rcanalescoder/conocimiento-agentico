@@ -1,0 +1,36 @@
+{
+ "id": "P-068",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "integration-policy"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Dejas escrito qué pruebas son obligatorias, qué carpetas exigen que las revise una persona y qué cambios detienen el trabajo. Un paso automático lo evalúa sobre los mismos cambios que van a entrar.",
+  "antes": "El agente cambia la prueba del reparto para que acepte 3,33 € tres veces, comprueba que todo pasa y une el cambio a la versión principal. Marta se entera después.",
+  "despues": "La política dice que tocar una prueba aprobada detiene el trabajo. La comprobación automática falla y el agente tiene que pedir a Marta que lo revise antes de que entre.",
+  "queda": "El fichero docs/integration-policy.yaml, o el que el proyecto ya use, y un paso nuevo en la integración continua (el servidor que comprueba cada cambio). El agente te dice qué protección de rama activar.",
+  "comprobar": "Activa la protección que te indique, propón un cambio de prueba en una rama y mira la comprobación. Tiene que salir en rojo y la plataforma no debe dejar integrarlo sin aprobación.",
+  "noUsar": "En un proyecto de una sola persona sin integración continua ni repositorio compartido. Si nadie activa la protección de rama, el paso avisa pero no puede frenar nada.",
+  "modelo": "Crea la política de integración, con las listas de pruebas obligatorias, rutas que revisa una persona y motivos para detener el trabajo.",
+  "negocio": "Protege las reglas sobre la parte de cada persona y el total del mes: un cambio que toque su comprobación necesita que alguien lo apruebe."
+ },
+ "en": {
+  "valor": "You write down which tests are mandatory, which folders need a person to review them and which changes stop the work. An automatic step checks this against the very changes about to go in.",
+  "antes": "The agent changes the splitting test so that it accepts €3.33 three times, sees everything pass and merges the change into the main version. Marta finds out afterwards.",
+  "despues": "The policy says that touching an approved test stops the work. The automatic check fails and the agent has to ask Marta to review it before it can go in.",
+  "queda": "The file docs/integration-policy.yaml, or the one the project already uses, and a new step in continuous integration (the server that checks each change). The agent tells you which branch protection to enable.",
+  "comprobar": "Enable the protection it names, propose a test change on a branch and watch the check. It must turn red and the platform must not let it be merged without approval.",
+  "noUsar": "For a one-person project with no continuous integration or shared repository. If nobody enables branch protection, the step warns but cannot stop anything.",
+  "modelo": "It creates the integration policy, with the lists of mandatory tests, paths a person reviews and reasons to stop the work.",
+  "negocio": "It protects the rules about each person's share and the monthly total: a change that touches how they are checked needs someone's approval."
+ }
+}

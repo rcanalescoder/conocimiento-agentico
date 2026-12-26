@@ -1,0 +1,38 @@
+{
+ "id": "H-10",
+ "version": "1.2",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "protected-test-entry",
+   "deliberate-failure"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "budget",
+  "household-member",
+  "bank-statement"
+ ],
+ "es": {
+  "valor": "El agente no puede decir que ha terminado mientras quede sin hacer algo que tú aceptaste. Antes de dejarlo salir, este programa pasa las pruebas y compara el trabajo con el mapa de valor.",
+  "antes": "Marta aceptó que cada persona viera solo lo suyo y que hubiera copia de los datos. El agente termina la pantalla de gastos, escribe «listo» y se detiene. La copia no existe y nadie lo dice.",
+  "despues": "Al intentar terminar, el programa ve que la copia sigue sin hacer y le devuelve ese trabajo. El agente la prepara, apunta su prueba y vuelve a intentarlo. Marta recibe la aplicación con la copia hecha.",
+  "queda": "El estado de cada valor en docs/value-map.json y una página, docs/value-map.html, que se abre sin conexión y enseña lo hecho, lo descartado y lo que espera respuesta de Marta.",
+  "comprobar": "Acepta un valor pequeño, pide al agente que termine sin hacerlo y mira qué ocurre. Tiene que seguir trabajando o explicarte por qué no puede. En la página, ese valor no debe salir como hecho.",
+  "noUsar": "En un cambio de cinco minutos o en un proyecto sin pruebas. Sin pruebas que ejecutar, no acepta nada como hecho y solo añade vueltas. Tras cinco intentos sin avanzar deja terminar y avisa.",
+  "modelo": "Lee la lista de pruebas protegidas para comprobar que todas las aprobadas se han ejecutado, y mira los incumplimientos provocados que apoyan cada valor. No cambia el acuerdo.",
+  "negocio": "No cambia ningún término. Vigila que lo aceptado sobre ellos llegue a hacerse, por ejemplo que el aviso del presupuesto o la importación del extracto no se queden a medias."
+ },
+ "en": {
+  "valor": "The agent cannot say it has finished while something you accepted is still undone. Before letting it go, this program runs the tests and compares the work with the value map.",
+  "antes": "Marta agreed that each person should see only their own data and that there should be a backup. The agent finishes the expenses screen, writes “done” and stops. There is no backup and nobody says so.",
+  "despues": "When it tries to finish, the program sees that the backup is still missing and hands that work back. The agent sets it up, records its evidence and tries again. Marta gets the app with the backup in place.",
+  "queda": "The state of each value in docs/value-map.json and a page, docs/value-map.html, which opens offline and shows what is done, what was ruled out and what is waiting for Marta's answer.",
+  "comprobar": "Accept a small value, ask the agent to finish without doing it and see what happens. It has to keep working or explain why it cannot. On the page, that value must not appear as done.",
+  "noUsar": "For a five-minute change or a project with no tests. With no tests to run, it accepts nothing as done and only adds rounds. After five attempts without progress it lets the agent finish and tells you.",
+  "modelo": "It reads the list of protected tests to check that every approved one has run, and looks at the deliberate failures that support each value. It does not change what was agreed.",
+  "negocio": "It changes no terms. It watches that what was accepted about them actually gets done, for example that the budget warning or the bank statement import is not left half finished."
+ }
+}

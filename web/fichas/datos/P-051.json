@@ -1,0 +1,37 @@
+{
+ "id": "P-051",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "constitution"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "household-member",
+  "expense",
+  "bank-statement"
+ ],
+ "es": {
+  "valor": "Las líneas rojas de seguridad quedan escritas en un solo sitio, cada una con la prueba o revisión que la vigila. Si alguien propone una regla que nadie puede comprobar, te lo dicen.",
+  "antes": "Marta dijo una vez que solo las tres personas de la casa podían ver los gastos. Meses después se añade la importación del extracto y esa pantalla no comprueba quién la usa.",
+  "despues": "La regla de comprobar los permisos en cada operación está escrita con su comprobación al lado. La importación nueva tiene que pasarla, y una petición sin permiso hace que la comprobación falle.",
+  "queda": "Las reglas y su comprobación en docs/constitution.md (el documento de normas fijas del proyecto) o en el que ya se use. Las reglas sin comprobación te las señala el agente.",
+  "comprobar": "Abre el documento y mira que cada regla tenga su comprobación. Después propón una sin forma de comprobarla: el agente debe avisarte.",
+  "noUsar": "En una maqueta sin datos reales ni usuarios, que se va a tirar. Mantener reglas y comprobaciones tiene un coste que ahí no protege nada.",
+  "modelo": "Cambia la constitución del proyecto: añade o mantiene reglas de seguridad, cada una emparejada con la comprobación que la vigila.",
+  "negocio": "Protege que los gastos y el extracto del banco solo estén al alcance de las personas de la casa, en cada operación."
+ },
+ "en": {
+  "valor": "The security lines you will not cross are written in one place, each with the test or review that guards it. If someone proposes a rule that nobody can check, you are told.",
+  "antes": "Marta once said that only the three people in the home could see the expenses. Months later the statement import is added and that screen does not check who is using it.",
+  "despues": "The rule to check permissions on every operation is written with its check beside it. The new import has to pass it, and a request without permission makes the check fail.",
+  "queda": "The rules and their checks in docs/constitution.md (the project's document of fixed rules) or the one already in use. The agent points out any rule that has no check.",
+  "comprobar": "Open the document and see that every rule has its check. Then propose one with no way of being checked: the agent should tell you.",
+  "noUsar": "In a mock-up with no real data or users that will be thrown away. Keeping rules and checks has a cost that protects nothing there.",
+  "modelo": "It changes the project constitution: it adds or keeps security rules, each paired with the check that guards it.",
+  "negocio": "It protects the rule that expenses and the bank statement are only within reach of household members, on every operation."
+ }
+}

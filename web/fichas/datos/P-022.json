@@ -1,0 +1,38 @@
+{
+ "id": "P-022",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "purpose"
+  ],
+  "lee": [
+   "intention"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "household-member",
+  "bank-statement"
+ ],
+ "es": {
+  "valor": "Antes de especificar, sale la lista de quién usa la aplicación o se relaciona con ella, personas y otros sistemas, y se ve a quién no se le ha pensado nada.",
+  "antes": "La aplicación se diseña pensando en Luis con su móvil. Cuando Noa se incorpora, nadie había previsto cómo se da de alta a una persona de la casa ni quién puede hacerlo.",
+  "despues": "Antes de especificar, la lista recoge a Marta como quien decide, a Luis, a Noa y al banco que entrega el extracto. El agente señala que a Noa le falta su historia de alta.",
+  "queda": "El apartado «Para quién» de intentions/purpose.md, o donde se recoja el propósito, con los tipos de usuario, los administradores y los otros sistemas.",
+  "comprobar": "Abre «Para quién» y busca a cada uno de la lista entre las historias (relatos de lo que alguien quiere conseguir). Quien no tenga ninguna debe estar señalado.",
+  "noUsar": "En una herramienta que solo usas tú y que no intercambia datos con nada. La lista tendría una línea y no descubrirías nada.",
+  "modelo": "Completa en el propósito quién se relaciona con la aplicación y lee las peticiones para comprobar que cada uno tiene sus historias.",
+  "negocio": "Precisa quiénes son las personas de la casa y que el extracto viene de fuera, del banco, antes de escribir reglas sobre ellos."
+ },
+ "en": {
+  "valor": "Before anything is specified, you get a list of who uses the application or deals with it, people and other systems, and see who has been forgotten.",
+  "antes": "The application is designed around Luis and a phone. When Noa joins, nobody had thought about how to add a household member or who is allowed to do it.",
+  "despues": "Before specifying, the list includes Marta as the one who decides, Luis, Noa and the bank that provides the statement. The agent points out that Noa has no sign-up story.",
+  "queda": "The “Who it is for” section of intentions/purpose.md, or wherever the purpose is recorded, with the kinds of user, the administrators and the other systems.",
+  "comprobar": "Open “Who it is for” and look for each entry among the stories (accounts of what someone wants to achieve). Anyone with none should be flagged.",
+  "noUsar": "For a tool only you use that exchanges data with nothing. The list would have one line and you would discover nothing.",
+  "modelo": "It fills in, within the purpose, who deals with the application and reads the requests to check that each of them has their stories.",
+  "negocio": "It pins down who the household members are and that the statement comes from outside, from the bank, before any rules about them are written."
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "id": "P-139",
+ "version": "1.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Lo ya acordado solo puede cambiar con la aprobación de la persona que responde de ello, elegida por ti, y sabes qué activar para que el repositorio lo exija de verdad.",
+  "antes": "El agente cambia el caso del reparto de 10,00 € para que acepte tres partes de 3,33 €. Las pruebas pasan, el cambio se integra y Marta no se entera.",
+  "despues": "El cambio de ese caso queda esperando la aprobación de Marta. Ella ve que falta un céntimo y lo rechaza, porque la carpeta cases/ tiene responsable y la rama principal lo exige.",
+  "queda": "El fichero .github/CODEOWNERS con quién responde de cada carpeta, los pasos para proteger la rama principal y una pull request (petición de integrar un cambio) de prueba.",
+  "comprobar": "Abre la pull request de prueba que cambia un resultado esperado. Tiene que quedar esperando tu aprobación; si se puede integrar sin ella, falta activar la protección.",
+  "noUsar": "Sin repositorio remoto que permita exigir aprobaciones. Si el agente usa tu misma cuenta, el repositorio no distingue quién aprueba y la protección vale mucho menos.",
+  "modelo": "No crea ni cambia documentos de la lista. Pone responsables sobre requisitos, casos, contratos, decisiones, pruebas aprobadas, instrucciones y comprobaciones.",
+  "negocio": "Protege lo acordado sobre la parte de cada persona y el importe, porque cambiar sus casos o requisitos pide la aprobación de su responsable."
+ },
+ "en": {
+  "valor": "What has been agreed can only change with the approval of the person responsible for it, chosen by you, and you learn what to switch on so the repository really requires it.",
+  "antes": "The agent changes the case for splitting €10.00 so that it accepts three shares of €3.33. Tests pass, the change is merged and Marta never finds out.",
+  "despues": "The change to that case waits for Marta's approval. She sees a cent is missing and rejects it, because the cases/ folder has an owner and the main branch requires them.",
+  "queda": "The .github/CODEOWNERS file saying who is responsible for each folder, the steps to protect the main branch and a trial pull request (a request to merge a change).",
+  "comprobar": "Open the trial pull request that changes an expected result. It has to wait for your approval; if it can be merged without it, the protection still needs switching on.",
+  "noUsar": "Without a remote repository that can require approvals. If the agent uses your own account, the repository cannot tell who approves and the protection is worth far less.",
+  "modelo": "It neither creates nor changes listed documents. It assigns owners to requirements, cases, contracts, decisions, approved tests, instructions and checks.",
+  "negocio": "It protects what was agreed about each person's share and the amount, since changing their cases or requirements needs the owner's approval."
+ }
+}

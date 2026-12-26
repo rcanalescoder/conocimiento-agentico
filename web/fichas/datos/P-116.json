@@ -1,0 +1,41 @@
+{
+ "id": "P-116",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "change",
+   "proposal",
+   "plan",
+   "tasks",
+   "deltas"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "refund",
+  "expense",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Puedes discutir un cambio entero, con su motivo, su alcance y sus tareas, en una carpeta aparte, mientras la especificación vigente sigue diciendo lo que la aplicación hace hoy.",
+  "antes": "Marta pide apuntar devoluciones y el agente escribe la regla nueva directamente en la especificación. Una semana después Noa la lee y cree que la aplicación ya resta devoluciones del total.",
+  "despues": "El agente abre una carpeta en changes/ para las devoluciones y escribe ahí la propuesta. Noa ve en specs/ solo lo que funciona hoy y, en la carpeta, lo que se está discutiendo.",
+  "queda": "Una carpeta dentro de changes/ con proposal.md (motivo y alcance), el diseño, las tareas y los deltas, que son la lista de requisitos que cambiarían. La carpeta specs/ queda como estaba.",
+  "comprobar": "Abre la carpeta nueva y busca en proposal.md por qué se hace el cambio y hasta dónde llega. Después comprueba que specs/ no tiene ninguna modificación pendiente.",
+  "noUsar": "En una corrección pequeña que no cambia ninguna regla, como alinear una columna del total del mes. Preparar propuesta, diseño y tareas costaría más que hacer el arreglo.",
+  "modelo": "Crea la carpeta del cambio con su propuesta, su plan de diseño, sus tareas y sus deltas, sin tocar los requisitos vigentes.",
+  "negocio": "Permite discutir cómo una devolución de un gasto afectará al total del mes antes de dar la regla por buena."
+ },
+ "en": {
+  "valor": "You can discuss a whole change, with its reason, scope and tasks, in a separate folder, while the current specification still says what the application does today.",
+  "antes": "Marta asks to record refunds and the agent writes the new rule straight into the specification. A week later Noa reads it and believes the app already subtracts refunds from the total.",
+  "despues": "The agent opens a folder in changes/ for refunds and writes the proposal there. Noa sees in specs/ only what works today and, in the folder, what is still being discussed.",
+  "queda": "A folder inside changes/ with proposal.md (reason and scope), the design, the tasks and the deltas, which list the requirements that would change. The specs/ folder is left as it was.",
+  "comprobar": "Open the new folder and look in proposal.md for why the change is being made and how far it goes. Then check that specs/ has no pending modifications.",
+  "noUsar": "For a small fix that changes no rule, such as aligning a column in the monthly total. Preparing a proposal, a design and tasks would cost more than the fix.",
+  "modelo": "It creates the change folder with its proposal, design plan, tasks and deltas, without touching the current requirements.",
+  "negocio": "It lets you discuss how a refund of an expense will affect the monthly total before the rule is accepted."
+ }
+}

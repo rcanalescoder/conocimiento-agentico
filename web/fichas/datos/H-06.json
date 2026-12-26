@@ -1,0 +1,36 @@
+{
+ "id": "H-06",
+ "version": "2.4",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "tasks"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "expense"
+ ],
+ "es": {
+  "valor": "Cuando la conversación se llena y la herramienta va a resumirla para hacer sitio, antes se apunta solo en qué rama estabais, el último commit, los ficheros sin guardar y las tareas abiertas.",
+  "antes": "A mitad del reparto entre los tres, la herramienta resume la conversación. El agente pierde el detalle, da por hecho que la pantalla está terminada y no recuerda dos ficheros a medias.",
+  "despues": "Justo antes del resumen se escribe la nota con los dos ficheros sin guardar y la tarea abierta del reparto. Al abrir la sesión siguiente, H-01 se la enseña al agente.",
+  "queda": "El fichero throwaway/workpoint.md, en una carpeta que Git no sigue, con fecha, rama, último commit, ficheros sin guardar y tareas sin marcar. No dice si las pruebas pasan.",
+  "comprobar": "Con un fichero modificado, pide a la herramienta que resuma la conversación y abre throwaway/workpoint.md. Tiene que aparecer ese fichero y la hora de hace un momento.",
+  "noUsar": "En tareas cortas que nunca llegan a resumirse. Tampoco sustituye al relevo de docs/handover.md, donde se explica qué se decidió, y en Codex no se ha podido comprobar la compactación.",
+  "modelo": "Lee las listas de tareas para copiar las que siguen abiertas en una nota temporal, que no es uno de los documentos del acuerdo.",
+  "negocio": "Deja constancia de que el reparto de un gasto entre los tres estaba a medias y en qué ficheros."
+ },
+ "en": {
+  "valor": "When the conversation fills up and the tool is about to summarise it to make room, the branch, last commit, unsaved files and open tasks are noted down first, automatically.",
+  "antes": "Halfway through splitting expenses three ways, the tool summarises the conversation. The agent loses the detail, assumes the screen is finished and does not remember two half-done files.",
+  "despues": "Just before the summary, the note is written with the two uncommitted files and the open split task. When the next session opens, H-01 shows it to the agent.",
+  "queda": "The file throwaway/workpoint.md, in a folder Git does not track, with date, branch, last commit, uncommitted files and unticked tasks. It does not say whether tests pass.",
+  "comprobar": "With a file modified, ask the tool to summarise the conversation and open throwaway/workpoint.md. That file and a time from moments ago must appear.",
+  "noUsar": "For short tasks that never get summarised. Nor does it replace the handover in docs/handover.md, which explains what was decided, and compaction could not be tried in Codex.",
+  "modelo": "It reads the task lists to copy those still open into a temporary note, which is not one of the agreement documents.",
+  "negocio": "It records that splitting an expense between the three of them was half done, and in which files."
+ }
+}

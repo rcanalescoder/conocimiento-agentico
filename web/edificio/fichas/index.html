@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'none'; object-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'">
+  <title>Fichas de las piezas del catálogo de activos agénticos · hardMent</title>
+  <link rel="icon" href="../recursos/favicon-hardment.svg">
+  <link rel="stylesheet" href="../recursos/fonts/fonts.css">
+  <link rel="stylesheet" href="../catalogo-base.css">
+  <link rel="stylesheet" href="../glosario/glosario.css">
+  <link rel="stylesheet" href="fichas.css">
+</head>
+<body>
+  <a class="salto" href="#contenido" data-t="salto">Saltar al contenido</a>
+
+  <!-- hardment:cabecera -->
+  <div class="catalogo-sdd">
+
+  <section class="local">
+    <div class="gl-cab"><h1 data-t="titulo">Fichas</h1><span class="gl-recuento" data-total></span></div>
+    <nav class="barra-local" aria-label="Catálogo de activos agénticos" data-t-label="barra">
+      <a href="../" data-t="explorar" data-idioma>Explorar</a>
+      <a href="./" aria-current="page" data-t="titulo" data-idioma>Fichas</a>
+      <a href="../arranque/" data-t="arranque" data-idioma>Petición de inicio</a>
+      <a href="../modelo/" data-t="modelo" data-idioma>Modelo del proyecto</a>
+      <a href="../visor/" data-t="visor" data-idioma>Visor</a>
+      <a href="../glosario/" data-t="glosario" data-idioma>Glosario</a>
+      <a href="../guia/" data-t="guia" data-idioma>Guía explicada</a>
+    </nav>
+  </section>
+
+  <main class="glosario fichas" id="contenido" tabindex="-1">
+    <div class="gl-herramientas">
+      <nav class="gl-vistas" aria-label="Consultar las fichas" data-t-label="consultar">
+        <a href="#aporta" data-modo="aporta" aria-current="page" data-t="aporta">Por lo que aporta</a>
+        <a href="#documentos" data-modo="documentos" data-t="documentos">Por documento</a>
+        <a href="#choques" data-modo="choques" data-t="choques">Choques</a>
+      </nav>
+      <form class="gl-busca" role="search" data-form>
+        <label class="oculto" for="termino" data-t="buscar">Buscar una pieza</label>
+        <input id="termino" type="search" data-filtro autocomplete="off" spellcheck="false">
+        <button type="button" data-limpiar hidden data-t-label="limpiar" aria-label="Borrar búsqueda">×</button>
+      </form>
+    </div>
+    <p role="status" class="oculto" data-estado></p>
+    <div class="panel" data-panel><p class="cargando" data-t="cargando">Cargando las fichas…</p></div>
+  </main>
+
+  </div>
+
+  <script src="fichas.js"></script>
+
+  <!-- hardment:pie -->
+</body>
+</html>

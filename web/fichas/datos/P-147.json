@@ -1,0 +1,36 @@
+{
+ "id": "P-147",
+ "version": "1.1",
+ "modelo": {
+  "crea": [
+   "decision"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "expense"
+ ],
+ "es": {
+  "valor": "Antes de dar permiso, ves línea por línea cómo cambiaría la instalación de las bibliotecas de terceros y la integración continua (las comprobaciones automáticas que se lanzan con cada cambio), para que no se ejecute nada que no hayas aprobado.",
+  "antes": "La biblioteca que lee el extracto del banco se instala de nuevo en cada comprobación automática, y puede llegar una versión distinta de la que probó Marta. Además, los guiones de cualquier paquete se ejecutan al instalarse sin que nadie los haya mirado.",
+  "despues": "El agente enseña los cambios sin aplicarlos. La instalación usará las versiones exactas del fichero de bloqueo y fallará si no coinciden. Los guiones quedan desactivados y Marta decide, paquete por paquete, si alguno debe ejecutarse.",
+  "queda": "Tras tu aprobación, cambios en la configuración de las comprobaciones y en `.npmrc`, y las reglas recogidas en `adr/ADR-NNN.md`, marcadas como propuestas hasta que las ratifiques y diciendo cuáles quedan solo escritas.",
+  "comprobar": "En una copia desechable, cambia una dependencia declarada sin actualizar el fichero de bloqueo y lanza la instalación. Tiene que fallar, en lugar de rehacer el fichero por su cuenta.",
+  "noUsar": "En un proyecto sin bibliotecas de terceros ni comprobaciones automáticas. Si solo quieres saber qué versiones usas y cuáles actualizar, te sirve mejor la skill que comprueba dependencias.",
+  "modelo": "Crea una decisión técnica propuesta con las reglas de instalación y de la integración continua, y con lo que vigila cada una. Los ficheros de configuración que cambia no son documentos de la lista.",
+  "negocio": "Protege la importación del extracto del banco, de donde salen los gastos: la biblioteca que lo lee llega en la versión revisada."
+ },
+ "en": {
+  "valor": "Before giving permission, you see line by line what would change in how third-party libraries are installed and in continuous integration (the automatic checks run on each change), so that nothing runs without your approval.",
+  "antes": "The library that reads the bank statement is installed afresh for every automatic check, and a different version from the one Marta tried may arrive. Scripts inside any package also run on installation without anyone having looked at them.",
+  "despues": "The agent shows the changes without applying them. Installation will use the exact versions in the lock file and fail if they do not match. Scripts are switched off, and Marta decides, package by package, whether any must run.",
+  "queda": "Once you approve, changes to the check configuration and to `.npmrc`, with the rules recorded in `adr/ADR-NNN.md`, marked as proposed until you ratify them and saying which ones are only written down.",
+  "comprobar": "In a throwaway copy, change a declared dependency without updating the lock file and run the installation. It must fail instead of rewriting the lock file on its own.",
+  "noUsar": "In a project with no third-party libraries or automatic checks. If you only want to know which versions you use and what to update, the skill that checks dependencies serves you better.",
+  "modelo": "It creates a proposed technical decision holding the installation and continuous integration rules, with what watches over each one. The configuration files it changes are not documents on the list.",
+  "negocio": "It protects the bank statement import, where expenses come from: the library that reads it arrives in the version that was reviewed."
+ }
+}

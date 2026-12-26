@@ -1,0 +1,36 @@
+{
+ "id": "S-consultar-antecedentes",
+ "version": "1.2",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "requirement"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Ante una decisión abierta, recuperas cómo se resolvió en otro proyecto, con el enlace a la fuente, lo que se probó allí y las diferencias con el tuyo, sin que nada se adopte solo.",
+  "antes": "Marta duda quién se queda el céntimo que sobra al repartir 10,00 €. Ya lo resolvió en otro proyecto suyo, pero el agente no lo sabe y propone una solución sin ese antecedente.",
+  "despues": "El agente busca en el catálogo de proyectos, enlaza la decisión y su prueba en la versión consultada y señala que allí eran dos personas y aquí tres. Marta decide si la adopta, la adapta o la descarta.",
+  "queda": "No deja nada escrito: entrega una respuesta con los enlaces y la decisión pendiente. Las reglas de los dos proyectos siguen como estaban.",
+  "comprobar": "Abre los enlaces de la respuesta y comprueba que llevan a la decisión y a su prueba. Si descartas la idea, ningún requisito ni instrucción tuya debe haber cambiado.",
+  "noUsar": "Cuando es tu primer proyecto, no hay ningún otro accesible o la duda no está abierta. Para las decisiones de este proyecto está la revisión de arquitectura.",
+  "modelo": "Lee las reglas vigentes del proyecto para compararlas con lo encontrado fuera, a partir del catálogo en `docs/project-catalogue.md`.",
+  "negocio": "Ayuda a decidir cómo se calcula la parte de cada persona cuando el importe no se divide exacto."
+ },
+ "en": {
+  "valor": "Faced with an open decision, you recover how another project settled it, with a link to the source, what was tested there and how it differs from yours, and nothing is adopted automatically.",
+  "antes": "Marta wonders who takes the spare cent when splitting €10.00. She already settled this in another project of hers, but the agent does not know and proposes a solution without that precedent.",
+  "despues": "The agent searches the project catalogue, links the decision and its test in the version consulted and points out that there were two people there and three here. Marta adopts, adapts or discards it.",
+  "queda": "Nothing is written: it delivers a reply with the links and the pending decision. The rules of both projects stay as they were.",
+  "comprobar": "Open the links in the reply and check that they lead to the decision and its test. If you discard the idea, none of your requirements or instructions should have changed.",
+  "noUsar": "When this is your first project, no other is accessible or the question is not open. For decisions within this project there is the architecture review.",
+  "modelo": "It reads the project's current rules to compare them with what is found elsewhere, starting from the catalogue in `docs/project-catalogue.md`.",
+  "negocio": "It helps decide how each person's share is calculated when the amount does not divide exactly."
+ }
+}

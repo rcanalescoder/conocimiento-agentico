@@ -1,0 +1,77 @@
+{
+ "id": "P-143",
+ "version": "1.10",
+ "modelo": {
+  "crea": [
+   "purpose",
+   "intention",
+   "capability",
+   "requirement",
+   "case-set",
+   "glossary",
+   "decision",
+   "change",
+   "proposal",
+   "deltas",
+   "plan",
+   "tasks",
+   "closing",
+   "execution",
+   "observation",
+   "test",
+   "protected-test-entry",
+   "contract",
+   "handover",
+   "logbook",
+   "agent-knowledge",
+   "folder-note",
+   "domain-model",
+   "method",
+   "structure",
+   "commands",
+   "deliberate-failure",
+   "characterisation"
+  ],
+  "cambia": [
+   "architecture"
+  ],
+  "lee": []
+ },
+ "relaciones": [
+  "derives-from",
+  "is-governed-by",
+  "is-implemented-by",
+  "is-case-of",
+  "cites-case",
+  "protects-requirement",
+  "protects-case",
+  "uses-test",
+  "is-motivated-by",
+  "has-observation"
+ ],
+ "negocio": [
+  "refund",
+  "monthly-total",
+  "expense"
+ ],
+ "es": {
+  "valor": "Puedes seguir desarrollando una aplicación que ya funciona: primero se inventaría y se guarda lo que hace hoy, tú decides qué se conserva y qué es un defecto, y luego se cambia por partes.",
+  "antes": "La aplicación ya resta las devoluciones del total del mes, pero nadie lo escribió. El agente toca el total, deja de restar los 12,50 € y nadie sabe si era intencionado.",
+  "despues": "Antes de cambiar, el agente guarda con una prueba de caracterización (foto de lo que responde hoy) que la devolución se resta. Marta decide conservarlo y pasa a ser requisito.",
+  "queda": "El inventario, el mapa de partes en docs/architecture.md, observed.md con hechos, deducciones y preguntas, pruebas en tests/characterisation/, las órdenes check y approve y cinco skills.",
+  "comprobar": "Compara lo que la aplicación hacía antes de la preparación con lo que hace ahora. Después altera la resta de la devolución en una copia: una prueba tiene que fallar.",
+  "noUsar": "En una aplicación nueva, o en un arreglo mínimo de algo que vas a retirar. Para mejorar una aplicación de verdad, empieza por la petición de inicio, P-150.",
+  "modelo": "Recoge lo observado y las pruebas de lo que hoy se hace, sitúa las partes de la arquitectura y crea los requisitos, casos y pruebas de lo que apruebes.",
+  "negocio": "Obliga a decidir qué significan hoy la devolución y el total del mes antes de cambiarlos, sin dar por bueno lo que haga el código."
+ },
+ "en": {
+  "valor": "You can keep developing an app that already works: first what it does today is inventoried and recorded, you decide what stays and what is a defect, and then it changes part by part.",
+  "antes": "The app already subtracts refunds from the monthly total, but nobody wrote it down. The agent touches the total, the €12.50 stops being subtracted and nobody knows if that was intended.",
+  "despues": "Before changing anything, the agent records with a characterisation test (a snapshot of today's answers) that the refund is subtracted. Marta decides to keep it and it becomes a requirement.",
+  "queda": "The inventory, the map of parts in docs/architecture.md, observed.md with facts, inferences and questions, tests in tests/characterisation/, the check and approve commands and five skills.",
+  "comprobar": "Compare what the app did before the preparation with what it does now. Then break the refund subtraction in a copy: a test has to fail.",
+  "noUsar": "For a new app, or a tiny fix to something you are about to retire. To improve a real app, begin with the starting prompt, P-150.",
+  "modelo": "It gathers observations and tests of current behaviour, places the parts of the architecture and creates requirements, cases and tests for whatever you approve.",
+  "negocio": "It forces a decision on what refund and monthly total mean today before changing them, without taking whatever the code does as right."
+ }
+}

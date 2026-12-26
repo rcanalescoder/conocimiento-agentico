@@ -1,0 +1,34 @@
+{
+ "id": "P-082",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Ves en una lista todos los ficheros de instrucciones que alcanzan al agente desde la carpeta donde trabaja hacia arriba, y cuáles contradicen a los del proyecto.",
+  "antes": "El proyecto dice que el céntimo sobrante de un reparto va a la primera parte. Un CLAUDE.md olvidado en una carpeta superior manda redondear cada parte por igual, y 10,00 € se quedan en 9,99 €.",
+  "despues": "El agente enseña la ruta de ese CLAUDE.md, resume qué pide y señala que choca con la norma del reparto. Marta lo revisa antes de que se vuelva a tocar el cálculo.",
+  "queda": "No deja ningún fichero ni cambia nada. Marta recibe en la conversación la ruta de cada fichero de instrucciones, una frase sobre lo que pide y los choques que haya encontrado.",
+  "comprobar": "Pon en una carpeta superior de una copia de prueba un CLAUDE.md con una orden que contradiga al proyecto. La lista tiene que incluir su ruta y señalar el choque.",
+  "noUsar": "Cuando ya revisaste hace poco las instrucciones en este ordenador y no has movido el proyecto ni instalado nada. La lista saldrá igual.",
+  "modelo": "No toca documentos ni tipos del proyecto: actúa sobre los ficheros de instrucciones para agentes, como AGENTS.md y CLAUDE.md, y solo los lee.",
+  "negocio": "Protege que la parte de cada persona se calcule con la norma de este proyecto y que los céntimos sumen el importe, sin reglas traídas de otra carpeta."
+ },
+ "en": {
+  "valor": "You see a list of every instruction file that reaches the agent from the folder it works in upwards, and which of them clash with the project's own.",
+  "antes": "The project says the leftover penny of a split goes to the first share. A forgotten CLAUDE.md in a folder higher up says to round every share alike, and €10.00 adds up to €9.99.",
+  "despues": "The agent shows the path of that CLAUDE.md, sums up what it asks and points out that it clashes with the splitting rule. Marta looks at it before anyone touches the calculation again.",
+  "queda": "It leaves no file and changes nothing. In the conversation Marta gets the path of each instruction file, a sentence on what it asks and any clashes found.",
+  "comprobar": "In a test copy, put a CLAUDE.md in a higher folder with an order that contradicts the project. The list must include its path and point out the clash.",
+  "noUsar": "When you checked the instructions on this computer recently and have not moved the project or installed anything since. The list will come out the same.",
+  "modelo": "It touches no project documents or types: it works on the instruction files for agents, such as AGENTS.md and CLAUDE.md, and only reads them.",
+  "negocio": "It protects the rule that each person's share is worked out as this project says and that the pennies add up to the amount, without rules drifting in from elsewhere."
+ }
+}

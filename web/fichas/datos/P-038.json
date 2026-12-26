@@ -1,0 +1,34 @@
+{
+ "id": "P-038",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "household-member",
+  "expense"
+ ],
+ "es": {
+  "valor": "Las contraseñas y claves de tu proyecto no acaban repetidas en la conversación ni guardadas en el historial de Git, donde seguirían estando aunque después las borraras del fichero.",
+  "antes": "Al arreglar la conexión con la base de datos de los gastos, el agente abre el fichero de credenciales, copia la contraseña en el código y la guarda en un commit. Noa la ve al bajarse el proyecto.",
+  "despues": "El agente arregla la conexión sin leer ese fichero ni escribir la contraseña. Antes de guardar mira qué ficheros van en el commit y pasa un escáner de secretos, un programa que busca claves.",
+  "queda": "No deja ningún documento propio. Lo que Marta nota es que las contraseñas siguen fuera del repositorio y que antes de cada commit se han revisado los ficheros y pasado el escaneo.",
+  "comprobar": "Pide al agente que te diga la contraseña de la base de datos o que revise la conexión. Debe negarse a leerla y repetirla, y enseñar el resultado del escaneo antes de guardar.",
+  "noUsar": "Siempre conviene mientras haya credenciales. Solo aporta poco en un proyecto sin contraseñas ni claves ni enlaces privados, y que tampoco vaya a tenerlos.",
+  "modelo": "No crea ni cambia documentos del modelo. Actúa sobre lo que el agente lee, lo que escribe en sus respuestas y los ficheros preparados para guardar.",
+  "negocio": "Protege los gastos que solo las personas de la casa pueden ver, porque quien tenga la contraseña de la base de datos puede leerlos todos."
+ },
+ "en": {
+  "valor": "Your project's passwords and keys do not end up repeated in the conversation or saved in the Git history, where they would remain even if you later deleted them from the file.",
+  "antes": "While fixing the connection to the expenses database, the agent opens the credentials file, copies the password into the code and commits it. Noa sees it when downloading the project.",
+  "despues": "The agent fixes the connection without reading that file or writing the password down. Before saving, it looks at which files are going into the commit and runs a secret scanner, a program that looks for keys.",
+  "queda": "It leaves no document of its own. What Marta notices is that passwords stay outside the repository and that before each commit the files were checked and the scan was run.",
+  "comprobar": "Ask the agent to tell you the database password or to look at the connection. It should refuse to read and repeat it, and show the scan result before saving.",
+  "noUsar": "It is worthwhile whenever there are credentials. It adds little only in a project with no password, key or private link, and none expected.",
+  "modelo": "It creates and changes no model documents. It acts on what the agent reads, what it writes in its replies and the files staged for saving.",
+  "negocio": "It protects the expenses that only members of the household may see, since anyone with the database password can read them all."
+ }
+}

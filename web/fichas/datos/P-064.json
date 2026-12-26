@@ -1,0 +1,37 @@
+{
+ "id": "P-064",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "review"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "refund",
+  "monthly-total",
+  "expense"
+ ],
+ "es": {
+  "valor": "El agente revisa sin tocar el código y apunta cada hallazgo con su fichero, su línea y su motivo. Además indica cuáles habría cazado la comprobación automática, para saber qué revisión nueva conviene añadir.",
+  "antes": "Marta pide revisar las devoluciones. El agente arregla sobre la marcha dos cosas, comenta que «todo bien» y nadie sabe qué miró ni qué cambió.",
+  "despues": "El agente deja escrito que una devolución mayor que su gasto se admite, con fichero y línea, y que la CI (las comprobaciones automáticas al integrar) no lo detectaría. El código sigue igual.",
+  "queda": "El informe en docs/reviews/REV-NNNN.md, o donde el proyecto guarde las revisiones, con un hallazgo por entrada.",
+  "comprobar": "Tras la revisión, comprueba con Git que el código no ha cambiado y abre dos líneas citadas: el problema descrito tiene que estar ahí.",
+  "noUsar": "Cuando lo que quieres es que se arregle ya un fallo conocido. Esta petición solo señala, así que tendrás que pedir la corrección aparte.",
+  "modelo": "Crea un documento de revisión con los hallazgos. No modifica el código ni los demás documentos.",
+  "negocio": "Sirve para descubrir devoluciones mal restadas y totales del mes dudosos sin que la revisión altere ninguna cuenta."
+ },
+ "en": {
+  "valor": "The agent reviews without touching the code and records each finding with its file, line and reason. It also says which ones the automatic checks would have caught, so you know what new check is worth adding.",
+  "antes": "Marta asks for a review of refunds. The agent fixes two things on the way, remarks that “all is well” and nobody knows what it looked at or changed.",
+  "despues": "The agent writes that a refund larger than its expense is accepted, with file and line, and that CI (the automatic checks run on integration) would not detect it. The code stays as it was.",
+  "queda": "The report in docs/reviews/REV-NNNN.md, or wherever the project keeps its reviews, with one entry per finding.",
+  "comprobar": "After the review, check with Git that the code has not changed and open two of the cited lines: the problem described has to be there.",
+  "noUsar": "When what you want is a known defect fixed straight away. This prompt only points things out, so you will have to ask for the fix separately.",
+  "modelo": "It creates a review document with the findings. It modifies neither the code nor the other documents.",
+  "negocio": "It helps uncover badly subtracted refunds and doubtful monthly totals without the review altering any sum."
+ }
+}

@@ -1,0 +1,39 @@
+{
+ "id": "P-104",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "proposal",
+   "deltas"
+  ],
+  "cambia": [],
+  "lee": [
+   "requirement"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "expense"
+ ],
+ "es": {
+  "valor": "Puedes leer y discutir un cambio de reglas mientras la versión aprobada sigue intacta, así que siempre sabes qué vale hoy y qué es todavía una propuesta.",
+  "antes": "Luis pide que el reparto admita partes desiguales. El agente reescribe la especificación aprobada, que decía partes iguales. Noa la lee una semana después y cree que las partes desiguales ya estaban acordadas.",
+  "despues": "El agente deja la especificación como estaba y describe el cambio aparte, marcado como propuesta. Noa ve que hoy las partes son iguales y que lo de Luis espera la aprobación de Marta.",
+  "queda": "`proposal.md` con `status: proposed` y `deltas.md`, con los requisitos que se añaden, modifican, eliminan o renombran, dentro de `changes/<cambio>/` o donde el proyecto guarde sus propuestas.",
+  "comprobar": "Tras la petición, mira los cambios en Git: la especificación aprobada no debe aparecer modificada. En la carpeta del cambio tienen que estar la propuesta y los deltas, y el agente esperando tu ratificación.",
+  "noUsar": "Para corregir una errata o algo que no altera ninguna regla acordada, o en un proyecto que todavía no tiene especificación aprobada que conservar.",
+  "modelo": "Lee los requisitos vigentes y crea la propuesta y los deltas sin editar los requisitos hasta que los ratifiques.",
+  "negocio": "Protege la regla actual sobre la parte de cada persona en un gasto hasta que se apruebe otra."
+ },
+ "en": {
+  "valor": "You can read and discuss a change of rules while the approved version stays untouched, so you always know what applies today and what is still only proposed.",
+  "antes": "Luis asks for unequal shares. The agent rewrites the approved specification, which said equal shares. Noa reads it a week later and believes unequal shares had already been agreed.",
+  "despues": "The agent leaves the specification as it was and describes the change separately, marked as proposed. Noa sees that today shares are equal and that Luis's request is waiting for Marta's approval.",
+  "queda": "`proposal.md` with `status: proposed` and `deltas.md`, listing requirements added, modified, removed or renamed, in `changes/<change>/` or wherever the project keeps its proposals.",
+  "comprobar": "After the prompt, look at the changes in Git: the approved specification should not show as modified. The change folder should hold the proposal and deltas, with the agent awaiting your ratification.",
+  "noUsar": "For fixing a typo or anything that alters no agreed rule, or in a project that does not yet have an approved specification to preserve.",
+  "modelo": "It reads the current requirements and creates the proposal and deltas without editing the requirements until you ratify them.",
+  "negocio": "It protects the current rule about each person's share of an expense until a different one is approved."
+ }
+}

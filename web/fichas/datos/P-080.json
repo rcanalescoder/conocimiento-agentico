@@ -1,0 +1,34 @@
+{
+ "id": "P-080",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "receipt",
+  "household-member"
+ ],
+ "es": {
+  "valor": "Cada petición de integrar cambios pasa por un análisis del código y de las librerías en busca de riesgos de seguridad. Un hallazgo grave, según lo que hayas acordado, frena el cambio.",
+  "antes": "Para admitir la foto del justificante, el agente añade una librería de imágenes con un fallo de seguridad conocido. Las pruebas pasan y entra en la aplicación.",
+  "despues": "El análisis de dependencias, es decir, de librerías ajenas, encuentra el fallo. Como la política acordada lo considera grave, la integración se detiene igual que con una prueba en rojo.",
+  "queda": "En cada petición de integración, el resultado del análisis con la base de vulnerabilidades usada y su fecha, y la revisión anotada de los posibles falsos positivos.",
+  "comprobar": "Abre una petición de integración que añada en una rama de prueba una versión antigua con un fallo conocido. El análisis tiene que señalarla y bloquear.",
+  "noUsar": "En un experimento que no sale de tu ordenador ni maneja datos de nadie. Sin una política de gravedad acordada, no se sabe qué hallazgo debe detener el cambio.",
+  "modelo": "No toca documentos del modelo: actúa sobre el código, las dependencias y cada petición de integración, aplicando la política de gravedad acordada.",
+  "negocio": "Protege las fotos de justificantes y los datos de cada persona de la casa frente a riesgos conocidos."
+ },
+ "en": {
+  "valor": "Every request to merge changes goes through an analysis of the code and libraries for security risks. A serious finding, by the standard you agreed, stops the change.",
+  "antes": "To accept the photo of a receipt, the agent adds an image library with a known security flaw. The tests pass and it goes into the application.",
+  "despues": "The dependency scan, meaning a check of third-party libraries, finds the flaw. As the agreed policy rates it serious, the merge stops just as with a red test.",
+  "queda": "On each pull request, the analysis result with the vulnerability database used and its date, and a recorded review of possible false positives.",
+  "comprobar": "Open a pull request on a trial branch that adds an old version with a known flaw. The analysis has to flag it and block.",
+  "noUsar": "For an experiment that never leaves your computer and handles nobody's data. Without an agreed severity policy, there is no telling which finding should stop a change.",
+  "modelo": "It touches no model documents: it works on the code, the dependencies and each pull request, applying the agreed severity policy.",
+  "negocio": "It protects the receipt photos and each household member's data against known risks."
+ }
+}

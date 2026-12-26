@@ -1,0 +1,38 @@
+{
+ "id": "P-050",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "requirement",
+   "proposal"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "refund",
+  "monthly-total",
+  "spending-date"
+ ],
+ "es": {
+  "valor": "Lo que contestas cuando el agente tiene una duda queda escrito como regla y junto a la pregunta que lo motivó. Quien llegue después sabe qué decidiste sin tener la conversación delante.",
+  "antes": "El agente pregunta si la devolución de 12,50 € del 20 de mayo de una compra de abril resta en abril o en mayo. Marta contesta en el chat y, meses después, Noa no encuentra la respuesta.",
+  "despues": "La respuesta de Marta queda como decisión en la especificación, y la pregunta con su contestación se copia en el apartado «Aclaraciones» de la propuesta. Noa la lee allí y sabe por qué el total sale así.",
+  "queda": "La regla en la especificación y el apartado «Aclaraciones» en changes/<cambio>/proposal.md, o donde el proyecto guarde la propuesta, con cada pregunta y su respuesta.",
+  "comprobar": "Pide algo que admita dos lecturas, contesta la pregunta y abre una conversación nueva. Pregunta allí cómo se resta una devolución: el agente debe encontrar tu respuesta escrita.",
+  "noUsar": "En tareas sin ninguna duda, o cuando la especificación ya contesta. En ese caso el agente no tiene que preguntar nada ni añadir aclaraciones por cumplir.",
+  "modelo": "Cambia los requisitos con las decisiones tomadas y completa la propuesta del cambio con las preguntas y sus respuestas.",
+  "negocio": "Deja decidido en qué total del mes pesa una devolución y qué fecha manda, para que esa cuenta no dependa de la memoria de nadie."
+ },
+ "en": {
+  "valor": "What you answer when the agent has a doubt is written down as a rule, next to the question that prompted it. Whoever comes later knows what you decided without having the conversation in front of them.",
+  "antes": "The agent asks whether the €12.50 refund on 20 May for an April purchase comes off April or May. Marta answers in the chat and, months later, Noa cannot find the answer.",
+  "despues": "Marta's answer is recorded as a decision in the specification, and the question and reply are copied under ‘Clarifications’ in the proposal. Noa reads it there and knows why the total comes out that way.",
+  "queda": "The rule in the specification and a ‘Clarifications’ section in changes/<change>/proposal.md, or wherever the project keeps the proposal, with each question and its answer.",
+  "comprobar": "Ask for something that can be read two ways, answer the question and open a new conversation. Ask there how a refund is subtracted: the agent should find your written answer.",
+  "noUsar": "In tasks with no doubt at all, or when the specification already answers it. In that case the agent has nothing to ask and no clarifications to add for the sake of it.",
+  "modelo": "It changes the requirements with the decisions taken and fills in the change proposal with the questions and their answers.",
+  "negocio": "It settles which monthly total a refund counts towards and which date rules, so that the sum does not depend on anyone's memory."
+ }
+}

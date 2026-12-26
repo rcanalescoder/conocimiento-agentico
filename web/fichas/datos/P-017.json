@@ -1,0 +1,60 @@
+{
+ "id": "P-017",
+ "version": "2.4",
+ "modelo": {
+  "crea": [
+   "folder-note",
+   "purpose",
+   "intention",
+   "glossary",
+   "domain-model",
+   "method",
+   "requirement",
+   "case-set",
+   "test",
+   "protected-test-entry",
+   "change",
+   "proposal",
+   "deltas",
+   "plan",
+   "tasks",
+   "closing",
+   "execution"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [
+  "derives-from",
+  "is-governed-by",
+  "is-implemented-by",
+  "is-case-of",
+  "cites-case",
+  "protects-requirement",
+  "uses-test"
+ ],
+ "negocio": [
+  "refund",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "El proyecto queda preparado antes de programar: cada cosa tiene su carpeta y su orden, y desde una petición tuya puedes llegar fichero a fichero hasta la regla, sus ejemplos y su prueba.",
+  "antes": "Marta pregunta por qué la devolución de 12,50 € se resta del total de mayo. La respuesta está repartida entre conversaciones antiguas, comentarios del código y la memoria de Marta.",
+  "despues": "Marta abre el requisito de las devoluciones, ve de qué petición salió, quién lo aprobó y cuándo, y sigue el identificador hasta sus casos y la prueba con los 12,50 €.",
+  "queda": "Las carpetas intentions/, specs/, cases/, contracts/, adr/, tests/, changes/, throwaway/ y docs/, cada una con su README.md, los documentos de partida y el orden de trabajo en AGENTS.md o CLAUDE.md.",
+  "comprobar": "Haz una petición pequeña. Tiene que aparecer guardada en intentions/ con tus palabras, y el agente debe esperar tu aprobación de la regla y de las pruebas antes de escribir código.",
+  "noUsar": "En un experimento de una tarde que vas a borrar. Son muchas carpetas y pasos, y solo compensan si el proyecto va a seguir vivo y habrá que volver a entenderlo.",
+  "modelo": "Crea las carpetas y los documentos del propósito, las peticiones, las palabras, los requisitos, los casos, las pruebas y cada cambio, y los enlaza entre sí.",
+  "negocio": "Fija dónde queda escrito qué es una devolución y cómo afecta al total del mes, para que la regla se pueda seguir desde la petición hasta la prueba."
+ },
+ "en": {
+  "valor": "The project is set up before any programming: everything has its folder and its order, and from one of your requests you can follow file by file to the rule, its examples and its test.",
+  "antes": "Marta asks why the €12.50 refund is subtracted from the May total. The answer is scattered across old conversations, comments in the code and Marta's own memory.",
+  "despues": "Marta opens the refunds requirement, sees which request it came from, who approved it and when, and follows its identifier to the cases and the test with the €12.50.",
+  "queda": "The folders intentions/, specs/, cases/, contracts/, adr/, tests/, changes/, throwaway/ and docs/, each with its README.md, the starting documents and the order of work in AGENTS.md or CLAUDE.md.",
+  "comprobar": "Make a small request. It should appear in intentions/ in your own words, and the agent must wait for your approval of the rule and the tests before writing code.",
+  "noUsar": "For an afternoon experiment you are going to delete. There are many folders and steps, and they only pay off if the project will live on and need to be understood again.",
+  "modelo": "It creates the folders and the documents for the purpose, requests, words, requirements, cases, tests and each change, and links them to one another.",
+  "negocio": "It settles where it is written what a refund is and how it affects the monthly total, so the rule can be followed from the request to the test."
+ }
+}

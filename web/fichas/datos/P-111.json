@@ -1,0 +1,34 @@
+{
+ "id": "P-111",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "category",
+  "expense"
+ ],
+ "es": {
+  "valor": "El agente lee siempre las reglas generales y, además, las propias de la parte que está tocando, sin mezclar en cada tarea instrucciones que no le sirven. Al acabar te dice cuáles tuvo en cuenta.",
+  "antes": "Todas las reglas están en un solo fichero largo: cómo nombrar categorías, cómo escribir pruebas, cómo hablar con la base de datos. Al cambiar la pantalla de gastos, el agente arrastra todo y pasa por alto una regla de pruebas.",
+  "despues": "Las reglas comunes quedan en `AGENTS.md` y las de pruebas se cargan solo al trabajar en `tests/`. El agente cambia una prueba de categorías, aplica esas reglas y dice qué ficheros leyó.",
+  "queda": "Las reglas generales en `AGENTS.md` o en el fichero de tu herramienta, las de cada zona en ficheros que se activan por sus rutas y, si usas Codex y Claude Code, `CLAUDE.md` con solo `@AGENTS.md`.",
+  "comprobar": "Pide un cambio dentro de `tests/` y lee la lista que da al terminar: deben figurar las reglas generales y las de pruebas. En un cambio fuera de esa carpeta, las de pruebas no deberían aparecer.",
+  "noUsar": "En un proyecto pequeño cuyas reglas caben en unas pocas líneas y valen para todo, porque repartirlas solo añade ficheros que mantener.",
+  "modelo": "No toca ningún documento del modelo: actúa sobre los ficheros de instrucciones que la herramienta del agente carga.",
+  "negocio": "Ayuda a que reglas como la de las categorías de un gasto lleguen al agente cuando toca la parte que las usa."
+ },
+ "en": {
+  "valor": "The agent always reads the general rules plus those belonging to the part it is working on, without loading unhelpful instructions into every task. At the end it says which ones it used.",
+  "antes": "All the rules sit in one long file: how to name categories, how to write tests, how to talk to the database. While changing the expense screen, the agent carries the lot and overlooks a testing rule.",
+  "despues": "Shared rules live in `AGENTS.md` and testing rules load only for work in `tests/`. The agent changes a category test, applies those rules and says which files it read.",
+  "queda": "General rules in `AGENTS.md` or your tool's file, area rules in files triggered by their paths and, if you use both Codex and Claude Code, a `CLAUDE.md` containing only `@AGENTS.md`.",
+  "comprobar": "Ask for a change inside `tests/` and read the list given at the end: it should name the general and testing rules. For a change outside that folder, testing rules should not appear.",
+  "noUsar": "In a small project whose rules fit in a few lines and apply everywhere, because splitting them only adds files to look after.",
+  "modelo": "It touches no model document: it works on the instruction files that the agent's tool loads.",
+  "negocio": "It helps rules such as the one about expense categories reach the agent when it works on the part that uses them."
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "id": "H-03",
+ "version": "2.4",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "test"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "share",
+  "amount"
+ ],
+ "es": {
+  "valor": "Los fallos de las pruebas aparecen justo después del cambio que los provoca, cuando es fácil saber cuál ha sido, en lugar de salir todos juntos al final del trabajo.",
+  "antes": "El agente retoca el reparto y 10,00 € entre tres pasa a sumar 9,99 €. Sigue cambiando la pantalla y los justificantes, y al final ve una prueba en rojo sin saber qué cambio la rompió.",
+  "despues": "Nada más editar el reparto, el programa pasa las pruebas y muestra que las tres partes suman 9,99 €. El agente lo tiene delante con el cambio recién hecho y puede corregirlo antes de pasar a los justificantes.",
+  "queda": "El programa tras-editar.mjs en .claude/hooks/ (o .codex/hooks/ si solo usas Codex), que se ajusta con project.json. En cada edición deja el aviso de lo que falla; con Prettier instalado, también el fichero con formato.",
+  "comprobar": "Pide al agente que rompa a propósito el reparto. Justo después de editar tiene que aparecer el fallo de la prueba, sin que nadie haya pedido ejecutarla.",
+  "noUsar": "Si las pruebas tardan mucho, porque se ejecutan tras cada edición. Viene preparado para JavaScript y TypeScript, y sin Git no comprueba lo que se cambia con órdenes de terminal.",
+  "modelo": "No escribe documentos del proyecto. Ejecuta las pruebas que ya existen y, si el proyecto tiene Prettier y ESLint, da formato y revisa el código.",
+  "negocio": "Vigila las reglas que ya tienen prueba, como que las partes de un reparto sumen el importe. Lo que no tenga prueba puede romperse sin aviso."
+ },
+ "en": {
+  "valor": "Test failures appear straight after the change that causes them, when it is easy to tell which one it was, instead of all turning up together at the end of the work.",
+  "antes": "The agent reworks the split and €10.00 between three now adds up to €9.99. It goes on to the screen and the receipts, and at the end finds a failing test without knowing which change broke it.",
+  "despues": "As soon as the split is edited, the program runs the tests and shows that the three shares add up to €9.99. The agent sees this with the change still fresh and can fix it before moving on.",
+  "queda": "The tras-editar.mjs program in .claude/hooks/ (or .codex/hooks/ if you only use Codex), adjusted through project.json. On each edit it reports what fails; with Prettier installed, the file is formatted too.",
+  "comprobar": "Ask the agent to break the split on purpose. Straight after the edit, the test failure has to appear without anyone having asked for the test to be run.",
+  "noUsar": "If the tests are slow, because they run after every edit. It comes set up for JavaScript and TypeScript, and without Git it does not check changes made by terminal commands.",
+  "modelo": "It writes no project documents. It runs the tests that already exist and, if the project has Prettier and ESLint, formats and checks the code.",
+  "negocio": "It watches the rules that already have a test, such as the shares of a split adding up to the amount. Anything without a test can break unnoticed."
+ }
+}

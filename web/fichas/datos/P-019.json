@@ -1,0 +1,36 @@
+{
+ "id": "P-019",
+ "version": "2.2",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "handover"
+  ],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "expense"
+ ],
+ "es": {
+  "valor": "Si la sesión se corta, quien retome el trabajo sabe qué estaba hecho y probado, qué se decidió, qué falta y en qué trampas no volver a caer.",
+  "antes": "La sesión se corta a mitad de la importación del extracto. El agente siguiente no sabe que Marta ya decidió no duplicar los gastos repetidos y vuelve a preguntarlo o hace lo contrario.",
+  "despues": "El agente siguiente lee el relevo, ve la tarea activa, la decisión de Marta sobre los repetidos y el último commit (cambio guardado) con las pruebas pasando, y continúa desde ahí.",
+  "queda": "El fichero docs/handover.md, o el que ya use el proyecto, actualizado al terminar cada tarea o al parar a medias, con quién lo lleva, lo decidido, lo pendiente y las trampas conocidas.",
+  "comprobar": "Cierra la sesión tras una tarea, abre otra y pide que te diga por dónde ibais. Tiene que coincidir con el relevo sin releer conversaciones ni carpetas enteras.",
+  "noUsar": "En un arreglo que empieza y termina en la misma sesión y no deja nada pendiente. Escribir el relevo después de algo así apenas aporta.",
+  "modelo": "Actualiza el relevo, el documento que dice lo aprobado, lo pendiente y por dónde se iba, y empieza cada sesión leyéndolo.",
+  "negocio": "Conserva lo acordado sobre el extracto del banco y los gastos que salen de él, para que otra sesión no lo decida de nuevo."
+ },
+ "en": {
+  "valor": "If the session is cut off, whoever picks up the work knows what was done and tested, what was decided, what is left and which traps to avoid.",
+  "antes": "The session is cut off halfway through the bank statement import. The next agent does not know Marta already ruled out duplicating repeated expenses, so it asks again or does the opposite.",
+  "despues": "The next agent reads the handover, sees the active task, Marta's decision about repeats and the last commit (saved change) with the tests passing, and carries on from there.",
+  "queda": "The file docs/handover.md, or the one the project already uses, updated after each task or when stopping partway, with who has it, decisions, pending work and known traps.",
+  "comprobar": "Close the session after a task, open another and ask where you had got to. The answer should match the handover without rereading conversations or whole folders.",
+  "noUsar": "For a fix that starts and ends in one session and leaves nothing pending. Writing a handover after something like that adds very little.",
+  "modelo": "It updates the handover, the document that states what is approved, what is pending and where things stood, and starts each session by reading it.",
+  "negocio": "It keeps what was agreed about the bank statement and the expenses that come from it, so another session does not decide it all over again."
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "id": "S-regenerar",
+ "version": "1.2",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "amount",
+  "category"
+ ],
+ "es": {
+  "valor": "Sabes si el código generado de tu proyecto sigue saliendo de sus fuentes, y qué ficheros cambiarían antes de escribir sobre ellos.",
+  "antes": "Alguien corrigió a mano, en un fichero generado, que el importe admita céntimos. Semanas después se añade una categoría, se genera de nuevo y la corrección desaparece sin aviso.",
+  "despues": "El agente genera primero en una carpeta temporal, compara y enseña que el importe está editado a mano. Marta decide llevar la corrección al modelo y entonces se genera sobre el proyecto.",
+  "queda": "La lista de ficheros que difieren, con la causa de cada diferencia, y la salida generada de nuevo cuando ya está decidido qué hacer. La petición no dice dónde guardar la lista.",
+  "comprobar": "Cambia a mano una línea de un fichero generado y pide la comparación. El agente tiene que señalarla sin corregirla y preguntar qué hacer con ella.",
+  "noUsar": "Si el proyecto no tiene generador, un programa que escribe código a partir de un modelo, o si el cambio queda fuera de lo que ese modelo describe.",
+  "modelo": "No toca documentos ni tipos de la lista: actúa sobre el modelo que lee el generador, el propio generador y el código que produce.",
+  "negocio": "Protege que lo definido sobre el importe y la categoría no se pierda al volver a generar el código."
+ },
+ "en": {
+  "valor": "You learn whether your project's generated code still comes from its sources, and which files would change before anything is written over them.",
+  "antes": "Someone hand-edited a generated file so that the amount accepts cents. Weeks later a category is added, the code is generated again and the fix vanishes without warning.",
+  "despues": "The agent generates into a temporary folder first, compares and shows that the amount was edited by hand. Marta decides to move the fix into the model, then generates over the project.",
+  "queda": "The list of files that differ, with the cause of each difference, and the freshly generated output once it is decided what to do. The prompt does not say where to keep the list.",
+  "comprobar": "Hand-edit one line of a generated file and ask for the comparison. The agent has to point it out without correcting it and ask what to do.",
+  "noUsar": "If the project has no generator, a program that writes code from a model, or if the change falls outside what that model describes.",
+  "modelo": "It touches no listed documents or types: it works on the model the generator reads, the generator itself and the code it produces.",
+  "negocio": "It protects what has been defined about amounts and categories from being lost when the code is generated again."
+ }
+}

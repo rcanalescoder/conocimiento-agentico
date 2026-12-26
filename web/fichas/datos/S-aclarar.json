@@ -1,0 +1,40 @@
+{
+ "id": "S-aclarar",
+ "version": "1.4",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "requirement",
+   "proposal"
+  ],
+  "lee": [
+   "intention"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "refund",
+  "monthly-total",
+  "expense"
+ ],
+ "es": {
+  "valor": "Antes de que se planifique nada, ves la lista de lo que tu petición deja sin decidir al juntarla con las reglas que ya existen, y qué haría el programa en cada caso si nadie contestase.",
+  "antes": "Marta pide apuntar devoluciones. El 20 de mayo llegan 12,50 € de una compra que podría ser de abril, y el agente decide por su cuenta restarlos del total de mayo. Marta se entera al no cuadrar las cuentas.",
+  "despues": "El agente pregunta primero a qué mes resta una devolución de una compra anterior, con un ejemplo de cada opción, y espera. Marta contesta y la respuesta queda anotada junto a la regla afectada.",
+  "queda": "Una sección de aclaraciones junto al requisito, o en `proposal.md` si aún no existe. Lo que siga sin respuesta queda marcado como [NECESITA ACLARACIÓN] con su pregunta.",
+  "comprobar": "Pide las devoluciones sin decir a qué mes cuentan. El agente tiene que preguntártelo antes de tocar el código y no elegir por ti.",
+  "noUsar": "Cuando la duda es qué resultado da un caso concreto junto a un límite, se usa la skill de casos límite, y para cambiar una regla ya aprobada, la de cambiar una regla.",
+  "modelo": "Lee la petición original y anota las respuestas en el requisito afectado o en la propuesta del cambio. No escribe código ni da por aprobada ninguna regla.",
+  "negocio": "Aclara cómo afecta una devolución al total del mes cuando el gasto al que corresponde se pagó en otro mes."
+ },
+ "en": {
+  "valor": "Before anything is planned, you see what your request leaves undecided once it meets the existing rules, and what the program would do in each case if nobody answered.",
+  "antes": "Marta asks to record refunds. On 20 May €12.50 comes back from a purchase that may date from April, and the agent decides by itself to subtract it from May's total. Marta finds out when the sums do not add up.",
+  "despues": "The agent first asks which month a refund for an earlier purchase reduces, with an example of each option, and waits. Marta answers, and the answer is noted beside the rule it affects.",
+  "queda": "A clarifications section beside the requirement, or in `proposal.md` if the requirement does not exist yet. Anything still unanswered stays marked [NECESITA ACLARACIÓN] with its question.",
+  "comprobar": "Ask for refunds without saying which month they count in. The agent must ask you before touching the code and must not choose for you.",
+  "noUsar": "When the doubt is what result a particular case gives near a limit, use the edge cases skill, and to alter an approved rule, the skill for changing a rule.",
+  "modelo": "It reads the original request and notes the answers on the affected requirement or in the change proposal. It writes no code and approves no rule.",
+  "negocio": "It settles how a refund affects the monthly total when the expense it belongs to was paid in a different month."
+ }
+}

@@ -1,0 +1,42 @@
+{
+ "id": "S-contrastar",
+ "version": "1.2",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": [
+   "deltas",
+   "plan",
+   "tasks",
+   "constitution",
+   "glossary",
+   "test"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "refund",
+  "monthly-total",
+  "category"
+ ],
+ "es": {
+  "valor": "Recibes una lista ordenada por gravedad de lo que pediste y no está, y de lo que se ha construido sin que nadie lo pidiera, antes de enviar el cambio a revisión.",
+  "antes": "Todas las tareas de las devoluciones están marcadas como hechas. El total del mes las resta, pero el total por categoría no, y además aparece un botón para borrar gastos que nadie pidió.",
+  "despues": "El agente cruza requisitos, tareas, código y pruebas, y señala que la devolución de 12,50 € no resta en su categoría y que el botón de borrar no responde a ningún requisito. No toca nada.",
+  "queda": "Nada en el repositorio: la lista se entrega en la conversación y la nota de cierre la recoge después.",
+  "comprobar": "Quita de la lista de tareas la que cubre un requisito y pide el contraste. Debe decir que ese requisito se ha quedado sin tarea y no modificar ningún fichero.",
+  "noUsar": "Con tareas todavía abiertas, o cuando ya sabes qué falta y quieres corregirlo. Dejar constancia de resultados y preguntas es trabajo del cierre.",
+  "modelo": "Lee los requisitos que cambian, el plan, las tareas, las reglas del proyecto, el glosario, el código y las pruebas, sin escribir en ninguno.",
+  "negocio": "Comprueba que la devolución reste igual en el total del mes y en el de cada categoría."
+ },
+ "en": {
+  "valor": "You receive a list, ordered by seriousness, of what you asked for that is missing and what was built without anyone asking, before the change goes to review.",
+  "antes": "Every refund task is ticked as done. The monthly total subtracts refunds, but the category total does not, and there is also a button to delete expenses that nobody requested.",
+  "despues": "The agent cross-checks requirements, tasks, code and tests, and reports that the €12.50 refund is not subtracted in its category and that the delete button answers no requirement. It changes nothing.",
+  "queda": "Nothing in the repository: the list is delivered in the conversation and the closing note picks it up later.",
+  "comprobar": "Remove from the task list the task covering one requirement and ask for the comparison. It should say that requirement has no task and modify no file.",
+  "noUsar": "While tasks are still open, or when you already know what is missing and want it fixed. Recording results and questions belongs to closing the work.",
+  "modelo": "It reads the changing requirements, the plan, the tasks, the project rules, the glossary, the code and the tests, writing to none of them.",
+  "negocio": "It checks that a refund is subtracted the same way from the monthly total and from each category."
+ }
+}

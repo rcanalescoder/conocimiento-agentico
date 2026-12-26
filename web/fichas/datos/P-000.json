@@ -1,0 +1,40 @@
+{
+ "id": "P-000",
+ "version": "1.0.1",
+ "modelo": {
+  "crea": [
+   "test",
+   "glossary",
+   "logbook",
+   "commands"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "expense",
+  "refund",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Arrancas una aplicación nueva con un solo mensaje que ya trae tus condiciones: ves las pruebas antes de aprobarlas, el agente pregunta antes de borrar o publicar y al final dice qué queda sin comprobar.",
+  "antes": "Marta escribe «hazme una aplicación para apuntar los gastos de casa». El agente la construye de un tirón, decide solo cómo se restan las devoluciones y le dice que está terminada.",
+  "despues": "El agente pregunta juntas sus dudas, entre ellas la de las devoluciones, y enseña las pruebas. Marta las aprueba, él construye y, al acabar, repasa lo pedido y señala lo que no ha podido comprobar.",
+  "queda": "Pruebas aprobadas, un fichero de vocabulario, un documento en la raíz, una bitácora con fechas y decisiones, los guiones start y stop, tres skills (procedimientos guardados para el agente), el fichero CLAUDE.md y una carpeta throwaway para lo desechable.",
+  "comprobar": "Borra entera la carpeta throwaway y arranca la aplicación con start. Todo tiene que seguir funcionando y la pantalla tiene que decirte dónde abrirla.",
+  "noUsar": "En un proyecto que ya está en marcha o para un cambio suelto. Es un mensaje largo con muchas reglas, y para empezar hoy conviene más la petición de inicio P-150.",
+  "modelo": "Pide crear las pruebas, el vocabulario, la bitácora y las órdenes de arranque y parada, además de ficheros propios del agente que quedan fuera de esta lista.",
+  "negocio": "Fija desde el principio qué significan gasto, devolución y total del mes, para que Luis y Marta lean la misma cifra de la misma manera."
+ },
+ "en": {
+  "valor": "You start a new application with a single message that already carries your conditions: you see the tests before approving them, the agent asks before deleting or publishing, and at the end it says what remains unchecked.",
+  "antes": "Marta writes “make me an app to note what we spend at home”. The agent builds it in one go, decides by itself how refunds are subtracted and says it is finished.",
+  "despues": "The agent asks all its questions together, including the one about refunds, and shows the tests. Marta approves them, it builds and, at the end, goes through the requests and points out what it could not check.",
+  "queda": "Approved tests, a vocabulary file, a document at the root, a logbook with dates and decisions, the start and stop scripts, three skills (saved procedures for the agent), the CLAUDE.md file and a throwaway folder for disposable work.",
+  "comprobar": "Delete the whole throwaway folder and launch the application with start. Everything has to keep working and the screen has to tell you where to open it.",
+  "noUsar": "On a project already under way, or for a single change. It is a long message with many rules, and to get started today the starting prompt P-150 is the better choice.",
+  "modelo": "It asks for the tests, the vocabulary, the logbook and the start and stop commands to be created, plus files for the agent that fall outside this list.",
+  "negocio": "It settles from the start what expense, refund and monthly total mean, so that Luis and Marta read the same figure in the same way."
+ }
+}

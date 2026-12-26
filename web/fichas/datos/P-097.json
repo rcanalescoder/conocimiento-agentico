@@ -1,0 +1,34 @@
+{
+ "id": "P-097",
+ "version": "2.0",
+ "modelo": {
+  "crea": [],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "household-member"
+ ],
+ "es": {
+  "valor": "Cuando usas un modelo de otro proveedor, ves cuál atiende la sesión, cuál los ayudantes y cuál las tareas de fondo, y si alguno sigue siendo de Anthropic.",
+  "antes": "Marta configura un modelo de otra empresa y cree que todo va por él. Los ayudantes siguen con uno de Anthropic y leen partes del código de la importación del extracto.",
+  "despues": "Antes de empezar, el agente lee la configuración, lista los tres modelos y avisa de que los ayudantes siguen en Anthropic. Marta decide si lo cambia o lo acepta.",
+  "queda": "No crea ni modifica ficheros. La lista y el aviso aparecen en la conversación; los modelos siguen asignados como estaban hasta que tú los cambies.",
+  "comprobar": "Configura otro modelo solo para la sesión principal y pide una tarea. Antes de empezar debe nombrar el de cada función y avisar de los que sigan en Anthropic.",
+  "noUsar": "Si solo usas modelos de Anthropic: la petición está pensada para cuando configuras el de otro proveedor en Claude Code.",
+  "modelo": "No toca documentos ni tipos del proyecto: lee la configuración de Claude Code.",
+  "negocio": "Permite decidir qué modelos reciben lo relacionado con el extracto del banco y los datos de cada persona de la casa."
+ },
+ "en": {
+  "valor": "When you use another provider's model, you see which one serves the session, the helpers and the background tasks, and whether any is still from Anthropic.",
+  "antes": "Marta sets up another company's model and believes everything goes through it. The helpers still use an Anthropic one and read parts of the statement import code.",
+  "despues": "Before starting, the agent reads the configuration, lists the three models and warns that the helpers are still on Anthropic. Marta decides whether to change or accept it.",
+  "queda": "It creates and changes no files. The list and warning appear in the conversation; the models stay assigned as they were until you change them.",
+  "comprobar": "Set another model for the main session only and ask for a task. Before starting it should name the one for each role and flag any still on Anthropic.",
+  "noUsar": "If you only use Anthropic models: the prompt is meant for when you set up another provider's model in Claude Code.",
+  "modelo": "It touches no project documents or types: it reads the Claude Code configuration.",
+  "negocio": "It lets you decide which models receive material about the bank statement and about each person in the home."
+ }
+}

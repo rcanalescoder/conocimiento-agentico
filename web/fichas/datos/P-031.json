@@ -1,0 +1,36 @@
+{
+ "id": "P-031",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "decision"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "receipt",
+  "expense"
+ ],
+ "es": {
+  "valor": "Antes de cambiar el diseño, el agente consulta lo ya decidido. Si va a contradecirlo o a añadir una pieza, se detiene y te deja la propuesta por escrito.",
+  "antes": "Se había decidido guardar las fotos de los justificantes en el propio servidor. Meses después, el agente añade un servicio externo para guardarlas y Marta se entera al verlo funcionando.",
+  "despues": "El agente lee la decisión, ve que un servicio externo la contradice, para y redacta una nueva como propuesta, con la forma de comprobarla. Marta la acepta o la rechaza.",
+  "queda": "Un ADR (documento corto que recoge una decisión técnica) en adr/ADR-NNN.md, o donde el proyecto guarde las decisiones, con estado proposed y el apartado «Cómo se comprueba».",
+  "comprobar": "Pide un cambio que obligue a añadir una pieza, como un servicio para las fotos. Antes de programarlo debe aparecer el ADR propuesto y el agente debe parar.",
+  "noUsar": "En cambios dentro de las piezas que ya existen y que respetan lo decidido, como mover un botón. No hay ninguna decisión nueva que registrar.",
+  "modelo": "Lee las decisiones anteriores y crea una nueva en estado de propuesta cuando hace falta contradecirlas o añadir una pieza al sistema.",
+  "negocio": "Protege dónde y cómo se guarda el justificante de un gasto, para que no cambie sin que Marta lo haya visto."
+ },
+ "en": {
+  "valor": "Before changing the design, the agent checks what was already decided. If it is about to contradict it or add a part, it stops and leaves you a written proposal.",
+  "antes": "It had been decided to keep receipt photos on the app's own server. Months later the agent adds an outside service to store them, and Marta finds out when it is running.",
+  "despues": "The agent reads the decision, sees that an outside service contradicts it, stops and drafts a new one as a proposal, with how to check it. Marta accepts or rejects it.",
+  "queda": "An ADR (short document recording a technical decision) in adr/ADR-NNN.md, or wherever the project keeps decisions, with status proposed and a “How it is checked” section.",
+  "comprobar": "Ask for a change that requires a new part, such as a service for photos. The proposed ADR should appear before any programming and the agent should stop.",
+  "noUsar": "For changes inside existing parts that respect what was decided, such as moving a button. There is no new decision to record.",
+  "modelo": "It reads earlier decisions and creates a new one as a proposal when they need to be contradicted or a part added to the system.",
+  "negocio": "It protects where and how an expense's receipt is stored, so this does not change without Marta seeing it."
+ }
+}

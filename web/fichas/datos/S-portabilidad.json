@@ -1,0 +1,38 @@
+{
+ "id": "S-portabilidad",
+ "version": "1.3",
+ "modelo": {
+  "crea": [
+   "experiment"
+  ],
+  "cambia": [],
+  "lee": [
+   "change"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "refund",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Sabes si un cambio ya hecho se puede repetir con otro modelo de IA usando solo lo guardado en el proyecto, y qué indicaciones dependían de la conversación o del entorno actual.",
+  "antes": "Marta quiere pasar a otro modelo. Que las devoluciones se restan el mes en que llegan solo se dijo en una charla, así que el nuevo recalcula mal el total y nadie sabía que dependían de ella.",
+  "despues": "El agente repite el cambio de las devoluciones dos veces con cada entorno, ve que el alternativo falla y señala que esa regla no está en ningún fichero. Marta la guarda antes de cambiar.",
+  "queda": "La ficha docs/experiments/EXP-NNNN/sheet.md con el modelo, el equipo, la fecha, la ayuda que necesitó cada intento y las diferencias. El número EXP-NNNN cambia en cada ensayo.",
+  "comprobar": "Abre la ficha y cuenta los intentos: tiene que haber al menos dos con cada entorno, todos desde el cambio guardado anterior y con las mismas pruebas.",
+  "noUsar": "Si quieres saber qué modelo es mejor en general. El resultado solo vale para ese cambio, y repetirlo cuatro veces cuesta tiempo y dinero.",
+  "modelo": "Lee un cambio ya cerrado y crea un experimento con los ensayos. No modifica las reglas del proyecto por su cuenta.",
+  "negocio": "Comprueba que lo acordado sobre las devoluciones y el total del mes se pueda reproducir sin recordar ninguna conversación."
+ },
+ "en": {
+  "valor": "You learn whether a finished change can be repeated with another AI model using only what the project holds, and which instructions relied on the conversation or the current setup.",
+  "antes": "Marta wants to switch models. That refunds count in the month they arrive was only said in a chat, so the new one gets the total wrong and nobody knew it mattered.",
+  "despues": "The agent repeats the refund change twice in each setup, sees the alternative fail and points out that the rule is in no file. Marta saves it before switching.",
+  "queda": "The sheet docs/experiments/EXP-NNNN/sheet.md with the model, machine, date, help each attempt needed and differences seen. The number in EXP-NNNN changes with each trial.",
+  "comprobar": "Open the sheet and count the attempts: there should be at least two in each setup, all starting from the earlier commit and running the same tests.",
+  "noUsar": "If you want to know which model is better in general. The result only holds for that change, and four repetitions cost time and money.",
+  "modelo": "It reads a closed change and creates an experiment with the trials. It does not alter the project's rules on its own.",
+  "negocio": "It checks that what was agreed about refunds and the monthly total can be reproduced without remembering any conversation."
+ }
+}

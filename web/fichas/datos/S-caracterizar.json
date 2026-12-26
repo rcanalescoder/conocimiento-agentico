@@ -1,0 +1,39 @@
+{
+ "id": "S-caracterizar",
+ "version": "1.2",
+ "modelo": {
+  "crea": [
+   "characterisation"
+  ],
+  "cambia": [],
+  "lee": [
+   "test"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "bank-statement",
+  "expense",
+  "spending-date"
+ ],
+ "es": {
+  "valor": "Antes de tocar código antiguo sin pruebas, guardas lo que hace hoy con datos fijos, y así cualquier diferencia que meta la modificación salta a la vista.",
+  "antes": "La importación del extracto del banco funciona, pero no tiene pruebas. El agente la reordena para admitir una columna nueva y, sin que nadie lo note, los gastos pasan a tener otra fecha.",
+  "despues": "Antes de cambiarla, el agente importa un extracto de ejemplo y guarda cada gasto que sale. Tras el cambio la comparación muestra qué fechas difieren, y lo que parezca raro queda apuntado como pregunta.",
+  "queda": "En `tests/characterisation/`, las entradas usadas, la salida que se obtenía y las pruebas que las comparan. El código de la importación no se modifica en este paso.",
+  "comprobar": "Cambia a propósito cómo se lee la fecha y ejecuta esas pruebas. Deben fallar enseñando la diferencia. Deshaz el cambio y deben volver a pasar.",
+  "noUsar": "Cuando la regla ya está aprobada: las pruebas deben comparar con lo que dice la regla, aunque el programa haga hoy otra cosa.",
+  "modelo": "Crea pruebas de caracterización, que describen el comportamiento actual sin darlo por acordado, después de mirar las pruebas que ya existen.",
+  "negocio": "Conserva cómo cada movimiento del extracto del banco se convierte en un gasto con su fecha, mientras se decide si eso es lo correcto."
+ },
+ "en": {
+  "valor": "Before touching old code that has no tests, you record what it does today with fixed data, so that any difference introduced by the change shows up.",
+  "antes": "The bank statement import works but has no tests. The agent reorganises it to accept a new column and, without anyone noticing, expenses end up with a different date.",
+  "despues": "Before changing it, the agent imports a sample statement and saves every expense produced. After the change the comparison shows which dates differ, and anything odd is noted as a question.",
+  "queda": "In `tests/characterisation/`, the inputs used, the output obtained and the tests that compare them. The import code is not altered at this stage.",
+  "comprobar": "Deliberately change how the date is read and run those tests. They should fail and show the difference. Undo the change and they should pass again.",
+  "noUsar": "When the rule is already approved: tests should compare against what the rule says, even if the program does something else today.",
+  "modelo": "It creates characterisation tests, which describe current behaviour without treating it as agreed, after looking at the tests that already exist.",
+  "negocio": "It preserves how each bank statement transaction becomes an expense with its date, while it is being decided whether that is right."
+ }
+}

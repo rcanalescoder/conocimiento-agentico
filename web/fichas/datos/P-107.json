@@ -1,0 +1,37 @@
+{
+ "id": "P-107",
+ "version": "2.1",
+ "modelo": {
+  "crea": [
+   "deltas"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "budget",
+  "monthly-total",
+  "category"
+ ],
+ "es": {
+  "valor": "Lees en frases cortas y con la misma forma qué hará la aplicación en cada situación, errores incluidos, y das el visto bueno antes de que el agente empiece a diseñarla.",
+  "antes": "Marta pide un aviso cuando la comida llegue al 80 % del presupuesto. El agente decide solo que avise al pasar de 320 €, no al llegar. La comida suma justo 320 €, no sale nada y Marta cree que está roto.",
+  "despues": "El agente escribe «cuando el total de comida llegue a 320 €, el sistema deberá avisar» y añade qué pasa si la categoría no tiene presupuesto. Pregunta si lo aprueba. Marta lee, corrige lo que no quiere y después empieza el diseño.",
+  "queda": "Un fichero requirements.md con historias de usuario y sus criterios en EARS, una forma fija de escribir «cuando pase esto, el sistema deberá hacer aquello». Con el modelo común, van a changes/<cambio>/deltas.md con sus casos.",
+  "comprobar": "Antes de contestar al agente, mira que cada historia tenga criterios para lo normal, los límites y los errores, y que todavía no haya empezado el diseño. Si falta un caso, pídelo en lugar de aprobar.",
+  "noUsar": "Para un arreglo pequeño o una prueba de usar y tirar, donde leer y aprobar criterios cuesta más que rehacer lo que salga mal.",
+  "modelo": "Crea los deltas, que son la lista de requisitos que el cambio añade o modifica, con sus casos. El diseño espera a tu aprobación.",
+  "negocio": "Aclara en qué momento avisa el presupuesto de una categoría según su total del mes, y qué ocurre cuando no hay presupuesto."
+ },
+ "en": {
+  "valor": "You read, in short sentences that share one pattern, what the application will do in each situation, errors included, and you give your approval before the agent starts designing it.",
+  "antes": "Marta asks for a warning when food reaches 80% of the budget. The agent decides on its own to warn once €320 is exceeded, not when it is reached. Food comes to exactly €320, nothing appears and Marta thinks it is broken.",
+  "despues": "The agent writes “when the food total reaches €320, the system shall give a warning” and adds what happens if the category has no budget. It asks for approval. Marta reads, corrects what she does not want, and then design begins.",
+  "queda": "A requirements.md file with user stories and their criteria in EARS, a fixed way of writing “when this happens, the system shall do that”. With the common model, they go in changes/<change>/deltas.md with their cases.",
+  "comprobar": "Before answering the agent, check that every story has criteria for normal use, limits and errors, and that design has not started. If a case is missing, ask for it instead of approving.",
+  "noUsar": "For a small fix or a throwaway experiment, where reading and approving criteria costs more than redoing whatever comes out wrong.",
+  "modelo": "It creates the deltas, the list of requirements that the change adds or alters, with their cases. Design waits for your approval.",
+  "negocio": "It settles when a category's budget warning appears, based on its monthly total, and what happens when there is no budget."
+ }
+}

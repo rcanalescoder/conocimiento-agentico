@@ -1,0 +1,38 @@
+{
+ "id": "P-124",
+ "version": "1.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "plan"
+  ],
+  "lee": [
+   "method"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "household-member",
+  "expense"
+ ],
+ "es": {
+  "valor": "Tu forma de trabajar con especificaciones queda escrita como una skill (instrucciones que el agente carga cuando las necesita) con número de versión, y cada cambio dice cuál siguió.",
+  "antes": "Noa se incorpora y pide un cambio en otra sesión. El agente no sabe que en Gastos de casa se acuerda la regla antes de programar, y toca el reparto directamente.",
+  "despues": "El agente carga la skill del proyecto, prepara primero la propuesta y apunta en el plan del cambio qué versión ha seguido. Noa puede leer el mismo procedimiento que usó Marta.",
+  "queda": "La skill dentro de .claude/skills/, .agents/skills/ o la carpeta de tu herramienta, con su versión, y esa versión anotada en el plan de cada cambio.",
+  "comprobar": "Abre una sesión nueva, pide un cambio pequeño y mira su plan.md: debe nombrar la versión de la skill, y los pasos seguidos deben coincidir con lo escrito.",
+  "noUsar": "Cuando el equipo todavía prueba cómo quiere trabajar y el procedimiento cambia cada día, o para una tarea que solo se va a hacer una vez.",
+  "modelo": "Lee el método de trabajo del proyecto y anota en el plan de cada cambio la versión de la skill seguida.",
+  "negocio": "Permite que cualquier persona de la casa obtenga del agente el mismo recorrido al cambiar cómo se apuntan los gastos."
+ },
+ "en": {
+  "valor": "Your way of working with specifications is written down as a skill (instructions the agent loads when needed) with a version number, and each change records which one it followed.",
+  "antes": "Noa joins and asks for a change in another session. The agent does not know that in Household expenses the rule is agreed before coding, and edits the split directly.",
+  "despues": "The agent loads the project skill, prepares the proposal first and notes in the change's plan which version it followed. Noa can read the same procedure Marta used.",
+  "queda": "The skill inside .claude/skills/, .agents/skills/ or your tool's folder, with its version, and that version noted in each change's plan.",
+  "comprobar": "Open a new session, ask for a small change and look at its plan.md: it should name the skill version, and the steps taken should match what is written.",
+  "noUsar": "While the team is still trying out how it wants to work and the procedure changes daily, or for a task that will only ever happen once.",
+  "modelo": "It reads the project's working method and notes in each change's plan the version of the skill followed.",
+  "negocio": "It lets any household member get the same steps from the agent when changing how expenses are noted."
+ }
+}

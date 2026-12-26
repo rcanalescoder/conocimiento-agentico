@@ -1,0 +1,39 @@
+{
+ "id": "P-063",
+ "version": "2.1",
+ "modelo": {
+  "crea": [],
+  "cambia": [
+   "closing"
+  ],
+  "lee": [
+   "requirement"
+  ]
+ },
+ "relaciones": [],
+ "negocio": [
+  "budget",
+  "monthly-total",
+  "category"
+ ],
+ "es": {
+  "valor": "Quien revisa recibe qué se comporta distinto, en qué regla y en qué código, con dos o tres preguntas que tiene que contestar. El cambio no se cierra hasta que las responde.",
+  "antes": "Noa debe revisar el cambio del aviso de presupuesto y recibe una lista larga de ficheros. Mira por encima, da el visto bueno y no advierte que ahora avisa al 90 %.",
+  "despues": "La nota dice que cambia el momento del aviso, cita el requisito y la función, y pregunta: con 326,40 € de 400 €, ¿debe avisar? Noa tiene que contestarla antes del cierre.",
+  "queda": "El apartado «Para quien revisa» en changes/<cambio>/closing.md, o en la nota de cierre que ya uses, con el comportamiento, las referencias y las preguntas.",
+  "comprobar": "Lee ese apartado sin abrir el código: debes saber qué cambió y dónde mirar. Deja las preguntas sin contestar y el agente no debe dar el cambio por cerrado.",
+  "noUsar": "Cuando trabajas solo en una prueba desechable y no hay revisión. Las preguntas quedarían esperando a alguien que no existe.",
+  "modelo": "Añade a la nota de cierre un apartado para quien revisa, tras leer el requisito que ha cambiado de comportamiento.",
+  "negocio": "Hace visible un cambio en el aviso del presupuesto y obliga a mirar el total del mes con el que se dispara."
+ },
+ "en": {
+  "valor": "The reviewer gets what behaves differently, in which rule and in which code, with two or three questions to answer. The change is not closed until they have answered.",
+  "antes": "Noa has to review the change to the budget warning and receives a long list of files. They skim it, approve and miss that it now warns at 90%.",
+  "despues": "The note says the moment of the warning changes, cites the requirement and the function, and asks: with €326.40 out of €400, should it warn? Noa has to answer before it closes.",
+  "queda": "A ‘For the reviewer’ section in changes/<change>/closing.md, or in the closing note you already use, with the behaviour, the references and the questions.",
+  "comprobar": "Read that section without opening the code: you should know what changed and where to look. Leave the questions unanswered and the agent must not call the change closed.",
+  "noUsar": "When you are working alone on a disposable trial and there is no review. The questions would be left waiting for someone who does not exist.",
+  "modelo": "It adds a section for the reviewer to the closing note, after reading the requirement whose behaviour has changed.",
+  "negocio": "It brings a change to the budget warning into view and makes someone look at the monthly total that triggers it."
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "id": "P-148",
+ "version": "1.2",
+ "modelo": {
+  "crea": [
+   "recovery",
+   "test"
+  ],
+  "cambia": [],
+  "lee": []
+ },
+ "relaciones": [],
+ "negocio": [
+  "receipt",
+  "expense",
+  "monthly-total"
+ ],
+ "es": {
+  "valor": "Compruebas que una copia de seguridad devuelve la aplicación entera y que se puede seguir trabajando sobre ella, con los datos comparados uno a uno con los originales y una operación nueva de prueba.",
+  "antes": "Cada noche se copia la base de datos y todos se quedan tranquilos. Las fotos de los justificantes están en una carpeta que la copia no recoge. El día que haya que restaurar, el gasto de 84,30 € aparecerá sin su foto.",
+  "despues": "El agente hace inventario, ve que la carpeta de fotos queda fuera, corrige la copia y la restaura en un entorno aparte. Compara recuentos, totales y el gasto de 84,30 € con su foto, y apunta un gasto nuevo.",
+  "queda": "`docs/recovery.md` (o el documento de recuperación que ya tengas) con lo que se guarda, las órdenes para restaurar y el último ensayo, y una prueba aparte en `tests/` que se puede repetir.",
+  "comprobar": "Restaura en una carpeta aparte siguiendo las órdenes anotadas, abre el total de mayo y el justificante de la compra del supermercado, y apunta un gasto. Los datos tienen que coincidir y el gasto nuevo guardarse.",
+  "noUsar": "En un programa que no guarda nada entre un uso y otro, como una calculadora de reparto que olvida las cifras al cerrarse. No habría datos que recuperar.",
+  "modelo": "Crea el documento del ensayo de recuperación y una prueba que lo repite. No toca los datos reales: restaura siempre en otro sitio.",
+  "negocio": "Protege los gastos, sus justificantes y el total del mes, que después de restaurar tienen que ser los mismos que antes."
+ },
+ "en": {
+  "valor": "You check that a backup brings the whole application back and that work can carry on with it, with the data compared against the originals and a new trial operation.",
+  "antes": "The database is copied every night and everyone feels safe. The receipt photos sit in a folder the backup does not include. When a restore is needed, the €84.30 expense will appear without its photo.",
+  "despues": "The agent takes an inventory, sees that the photo folder is left out, fixes the backup and restores it into a separate environment. It compares counts, totals and the €84.30 expense with its photo, then notes a new expense.",
+  "queda": "`docs/recovery.md` (or the recovery document you already have) with what is stored, the commands to restore it and the latest rehearsal, plus a separate test in `tests/` that can be repeated.",
+  "comprobar": "Restore into a separate folder using the recorded commands, open the May total and the receipt for the supermarket shop, and note an expense. The data must match and the new expense must be saved.",
+  "noUsar": "For a program that keeps nothing between uses, such as a splitting calculator that forgets its figures when closed. There would be no data to recover.",
+  "modelo": "It creates the recovery rehearsal document and a test that repeats it. It leaves the real data alone, always restoring somewhere else.",
+  "negocio": "It protects expenses, their receipts and the monthly total, which must be the same after a restore as they were before."
+ }
+}
