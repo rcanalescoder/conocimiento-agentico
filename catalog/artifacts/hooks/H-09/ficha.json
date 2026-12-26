@@ -8,15 +8,15 @@
     "en": "Show what applies to a file"
   },
   "descripcion": {
-    "es": "Cuando el agente abre un fichero de código, o crea uno, le enseña los requisitos, las decisiones y los contratos que lo nombran, para que sepa qué tiene que respetar. De cada requisito dice si tiene prueba aprobada, y de cada decisión, qué se decidió y con qué se comprueba. Solo informa: no bloquea nada. Busca en specs/, adr/ y contracts/, así que depende de que esas fichas digan qué ficheros las cumplen. Lo que el proyecto tenga distinto se escribe en project.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. En Codex da el contexto al leer con cat y al editar con un parche; si la orden no nombra el fichero (un bucle, por ejemplo), no lo ve.",
-    "en": "When the agent opens a code file, or creates one, shows it the requirements, decisions and contracts that name it, so that it knows what it has to respect. For each requirement it says whether it has an approved test, and for each decision, what was decided and what checks it. It only informs: it does not block anything. It looks in specs/, adr/ and contracts/, so it depends on those entries saying which files fulfil them. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. In Codex it gives the context on reading with cat and on editing with a patch; if the command does not name the file (a loop, for example), it does not see it."
+    "es": "Cuando el agente abre un fichero de código, o crea uno, le enseña los requisitos, las decisiones y los contratos que lo nombran, para que sepa qué tiene que respetar. De cada requisito dice si tiene prueba aprobada, y de cada decisión, qué se decidió y con qué se comprueba. Enseña doce como mucho, con las decisiones primero, y nombra por su ruta hasta cuarenta más para que el agente las abra; si hay más, dice cuántas. Solo informa: no bloquea nada. Busca en specs/, adr/ y contracts/, así que depende de que esas fichas digan qué ficheros las cumplen. Lo que el proyecto tenga distinto se escribe en project.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. En Codex da el contexto al leer con cat y al editar con un parche; si la orden no nombra el fichero (un bucle, por ejemplo), no lo ve.",
+    "en": "When the agent opens a code file, or creates one, shows it the requirements, decisions and contracts that name it, so that it knows what it has to respect. For each requirement it says whether it has an approved test, and for each decision, what was decided and what checks it. It shows twelve at most, decisions first, and names up to forty more by their path so that the agent opens them; if there are more, it says how many. It only informs: it does not block anything. It looks in specs/, adr/ and contracts/, so it depends on those entries saying which files fulfil them. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. In Codex it gives the context on reading with cat and on editing with a patch; if the command does not name the file (a loop, for example), it does not see it."
   },
-  "version": "1.7",
-  "huella": "sha256:f3615b3f2119705e8e862bf8388f46f8a245f9c9d3e10fde0f4cae3e896fa654",
+  "version": "1.8",
+  "huella": "sha256:259cd29faf0b56d7586ff42b97a8352e19d228d0c08915b4024c6592fbd6e5b0",
   "archivo": "configuracion.json",
   "versionAnterior": {
-    "version": "1.6",
-    "huella": "sha256:6ff56850e4d81951d0c10501f01c7ff5aceacce24bff5ca3d5b3ca7d4083eec3"
+    "version": "1.7",
+    "huella": "sha256:f3615b3f2119705e8e862bf8388f46f8a245f9c9d3e10fde0f4cae3e896fa654"
   },
   "hook": {
     "evento": "PreToolUse",
@@ -31,7 +31,7 @@
     },
     "programa": {
       "fichero": "que-afecta.mjs",
-      "huella": "sha256:8200aba85e03c760f187002a951cb692fe1f87643e50b01aabc88553ccf294bc"
+      "huella": "sha256:204075d79bb9997c2466239b71c162c8e4bd951eba62051fe1f3b4ba90d4533e"
     }
   },
   "incompleto": false,

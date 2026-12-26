@@ -11,8 +11,9 @@
 // When you have asked for something to be fixed and there are values marked as done, it runs the project's tests. While they fail,
 // none of them counts as done. It uses the "check" command in the root. If there is none, "tests" in project.json or "test" in package.json.
 // Those commands belong to the project and do whatever the project says. Apart from that, it changes nothing else, does not use the network and does not launch agents.
-// It reads from .claude/hooks/project.json (or from .codex/hooks/): tests, minutes.
-// By hand: echo '{}' | node .claude/hooks/value-gate.mjs --page   → only brings the page up to date and says where it is.
+// If what the tests write names the cases (FR-001-C01), it also checks that every approved one has been run.
+// It reads from .claude/hooks/project.json (or from .codex/hooks/): tests, minutes, approved.
+// By hand: echo '{}' | node .claude/hooks/value-gate.mjs --page   → only brings the page up to date and says where it is. It does not run the tests.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { closeSync, existsSync, lstatSync, mkdtempSync, openSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -25,6 +26,7 @@ const ROUNDS = 3;   // times it insists on the same values without any of them b
 const STOPS = 5;    // times in a row it hands work back without anything new being closed; then it leaves it and tells you
 const REPEATED = 4; // values that can rest on the same line or on the same review
 const MINUTES = 5;  // how long it waits for the tests; changed with "minutes" in project.json, up to 9
+const APPROVED = 'tests/protected-tests.yaml'; // the list of approved tests; changed with "approved" in project.json
 const OFFERS = 4;   // times per session it reminds the agent that you have not been asked
 const SHOTS = 12;   // days the page keeps for comparison; the first one is never lost
 
@@ -46,7 +48,12 @@ const STATE = 'docs/value-map.json';
 const PAGE = 'docs/value-map.html';
 
 const allow = (notice) => { if (notice) console.log(JSON.stringify({ systemMessage: notice })); process.exit(0); };
-const handBack = (reason) => { console.log(JSON.stringify({ decision: 'block', reason })); process.exit(0); };
+// If it cannot remember what it has already said, it insists only once per turn: otherwise the agent could never finish.
+let noMemory = false;
+const handBack = (reason) => {
+  if (noMemory && event.stop_hook_active) allow('H-10: it cannot remember what it has already said in this session, so it does not insist any further and the value map is not fully checked.');
+  console.log(JSON.stringify({ decision: 'block', reason })); process.exit(0);
+};
 
 try {
   const mapPath = join(dirname(fileURLToPath(import.meta.url)), 'value-map.json');
@@ -71,14 +78,12 @@ try {
   const session = typeof event.session_id === 'string' && event.session_id;
   const notePath = join(tmpdir(), `value-gate-${createHash('sha256').update(root + session).digest('hex').slice(0, 24)}.json`);
   let note = {};
+  noMemory = !session;
   if (session) try { note = JSON.parse(readFileSync(notePath, 'utf8')) || {}; } catch { /* first time */ }
   const keep = (change) => {
     note = { ...note, ...change };
     if (!session) return;
-    // If it cannot note down what it has already said, it insists only once per turn: otherwise the agent could never finish.
-    try { writeFileSync(notePath, JSON.stringify(note)); } catch {
-      if (event.stop_hook_active) allow('H-10: the temporary folder cannot be written to, so the value map is not fully checked.');
-    }
+    try { writeFileSync(notePath, JSON.stringify(note)); } catch { noMemory = true; }
   };
 
   if (broken) {
@@ -158,9 +163,15 @@ try {
     try { if (atLeast(JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')).scripts.test, 1)) return 'npm test --silent'; } catch { /* no package.json, or it declares no tests */ }
     return '';
   }
-  // The fingerprint of the project's files, without reading them: if nothing has changed since the tests passed, they are not repeated.
+  // The fingerprint of the project's files, without reading them, and of the state of Git: if nothing has changed since the tests passed, they are not repeated.
+  // An approval may depend on which commit the project is at. If Git does not answer, nothing is taken as unchanged and the tests are repeated.
   function fingerprint() {
     const sum = createHash('sha256'); let n = 0;
+    if (existsSync(join(root, '.git'))) for (const args of [['rev-parse', '--symbolic-full-name', 'HEAD'], ['for-each-ref'], ['ls-files', '--stage'], ['log', '-1', '--format=%H']]) {
+      const g = spawnSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 1 << 26 });
+      if (g.error || (g.status !== 0 && args[0] !== 'log')) return '';
+      sum.update(`${g.status}\0${g.stdout}\0`);
+    }
     const walk = (d) => {
       for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
         const f = join(d, e.name);
@@ -172,9 +183,28 @@ try {
     };
     try { walk(root); return sum.digest('hex'); } catch { return ''; }
   }
+  // The approved cases that have not been run, according to what the tests wrote. Lines that only announce a test (# Subtest: …, === RUN …, ▶ …)
+  // and comments do not count. If a case comes out as skipped, there must also be a line saying that it passed.
+  // If it names none, there is no way of knowing and nothing is said: some test runners do not write the names.
+  function notRun(text, approved) {
+    const ID = '[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-C\\d+';
+    let list;
+    try { list = readFileSync(join(root, atLeast(approved, 1) ? approved.trim() : APPROVED), 'utf8').replace(/(^|\s)#.*$/gm, ''); } catch { return []; }
+    const ran = new Set(), passed = new Set(), skipped = new Set();
+    for (const l of text.split('\n')) {
+      if (/^\s*(#|\/\/|=== |▶(?!.*\(\d[\d.]*\s*m?s\)))/.test(l)) continue;
+      const wasSkipped = /#\s*(skip|todo)\b|[[(]\s*skipped\b|\.\.\. ?skipped\b|^\s*[﹣↓○]/i.test(l) || /\bSKIP(PED)?\b/.test(l);
+      for (const c of l.match(new RegExp(`(?<![\\w-])${ID}(?![\\w-])`, 'g')) || []) {
+        (wasSkipped ? skipped : ran).add(c);
+        if (!wasSkipped && /^\s*(ok\b|[✔✓√✅▶]|--- PASS|PASS\b)|\bPASSED\b|\.\.\. ?ok\b/.test(l)) passed.add(c);
+      }
+    }
+    const approvedCases = new Set([...list.matchAll(new RegExp(`\\bcase["']?\\s*:\\s*["']?(${ID})(?![\\w-])`, 'g'))].map((m) => m[1]));
+    return [...approvedCases].filter((c) => (skipped.has(c) ? !passed.has(c) : !ran.has(c) && ran.size + skipped.size));
+  }
   // Returns null if they pass, or what has failed with the end of what they wrote.
   function runTests() {
-    const { tests, minutes } = settings(), command = testCommand(tests);
+    const { tests, minutes, approved } = settings(), command = testCommand(tests);
     if (!command) return ['there is no command that runs the project\'s tests', 'Create an executable program called "check" in the root that runs all the tests and ends with an error if any fails.'];
     const before = fingerprint();
     if (before && before === note.green) return null;
@@ -187,14 +217,37 @@ try {
       if (r.pid && process.platform !== 'win32') try { process.kill(-r.pid, 'SIGKILL'); } catch { /* nothing was left */ }
       text = readFileSync(log, 'utf8');
     } finally { closeSync(out); rmSync(folder, { recursive: true, force: true }); }
-    if (!r.error && r.status === 0) { keep({ green: fingerprint() }); return null; }
-    const end = text.replace(/\x1b\[[0-9;]*m/g, '').trim().split('\n').slice(-20).join('\n').slice(-2000);
+    text = text.replace(/\x1b\[[0-9;]*m/g, '');
+    if (!r.error && r.status === 0) {
+      const missing = notRun(text, approved);
+      if (!missing.length) { keep({ green: fingerprint() }); return null; }
+      const which = missing.slice(0, 12).join(', ') + (missing.length > 12 ? ` and ${missing.length - 12} more` : '');
+      return [`the project's tests ("${command}") finish without errors, but have not run every approved case`,
+        `Missing: ${which}. Make that command run them, and start each test name with the ID of its case. Do not remove them from the approved list: that is for the person to decide.`];
+    }
+    const end = text.trim().split('\n').slice(-20).join('\n').slice(-2000);
     if (r.error && r.error.code === 'ETIMEDOUT') return [`the project's tests ("${command}") have not finished in ${limit} minutes`, end];
     return [`the project's tests ("${command}") fail`, end || (r.error ? r.error.message : `They end with code ${r.status} and write nothing.`)];
   }
   const doneOnes = seen.filter((p) => p.how === 'done');
-  const red = scope && Array.isArray(scope.floors) && scope.floors.length && atLeast(scope.said, 2) && doneOnes.length ? runTests() : null;
-  if (red) for (const p of doneOnes) reopen(p, `it does not count as done: ${red[0]}`);
+  // First it checks that the authorisation is properly noted: without it nothing is run. Nor with --page: that only brings the page up to date.
+  const pageOnly = process.argv.includes('--page');
+  const unknown = scope && Array.isArray(scope.floors) ? scope.floors.filter((x) => x !== 'all' && !floors.some((f) => f.id === x)) : [];
+  const lacks = scope && Array.isArray(scope.floors) && scope.floors.length ? [
+    unknown.length ? `these floors do not exist: ${unknown.join(', ')} (valid ones: all, ${floors.map((f) => f.id).join(', ')})` : '',
+    atLeast(scope.said, 2) ? '' : '"said" is missing, the words the person used to ask for it',
+    /^\d{4}-\d{2}-\d{2}/.test(scope.date || '') ? '' : '"date" is missing, the day they asked for it'
+  ].filter(Boolean).join('; ') : 'nothing asked for';
+  const text = (t) => (typeof t === 'string' && t.trim() ? t.trim() : undefined);
+  const runs = !lacks && !pageOnly && doneOnes.length > 0;
+  const red = runs ? runTests() : null;
+  // If they are not run now, what the last time left written stands: a failure is still a failure until the tests pass,
+  // and once something has been asked for, only what was confirmed with the tests passing is done ("ok" in the page).
+  const previous = runs ? {} : readPage().data || {}, failure = red ? red[0] : text(previous.tests);
+  const asked = Boolean(scope && Array.isArray(scope.floors) && scope.floors.length);
+  const confirmed = (id) => (runs ? !red : Boolean(previous.now && previous.now[id] && previous.now[id].ok));
+  if (failure) for (const p of doneOnes) reopen(p, `it does not count as done: ${failure}`);
+  else if (asked) for (const p of doneOnes) if (!confirmed(p.id)) reopen(p, "the project's tests still have to pass; they are run when the agent is about to finish");
 
   // Values are what is counted: one with parts only counts when all of them are settled.
   const countValues = (list) => {
@@ -206,6 +259,15 @@ try {
     return n;
   };
 
+  // What the existing page keeps. If this program did not write it, or it cannot be read, it says why.
+  function readPage() {
+    const f = join(root, PAGE);
+    if (!existsSync(f)) return {};
+    let m;
+    try { m = !lstatSync(f).isSymbolicLink() && readFileSync(f, 'utf8').match(/<script type="application\/json" id="value-map-data">([\s\S]*?)<\/script>/); } catch (e) { return { wrong: `${PAGE} cannot be read (${e.code || e.message})` }; }
+    if (!m) return { wrong: `${PAGE} already exists and was not written by this program` };
+    try { return { data: JSON.parse(m[1]) }; } catch { return { wrong: `${PAGE} is damaged; delete it to create it again` }; }
+  }
   // The page the person looks at. It only shows what was checked above: if writing it fails, the control stays the same.
   function draw() {
     const template = join(dirname(mapPath), 'value-map-page.html'), output = join(root, PAGE);
@@ -213,34 +275,29 @@ try {
     if (!Object.keys(values).length) return `no value is noted yet in ${STATE}`;
     const folder = relative(realpathSync(root), realpathSync(dirname(output)));
     if (folder.startsWith('..') || isAbsolute(folder)) return 'the docs folder is outside the project';
-    let before = null;
-    if (existsSync(output)) {
-      const m = !lstatSync(output).isSymbolicLink() && readFileSync(output, 'utf8').match(/<script type="application\/json" id="value-map-data">([\s\S]*?)<\/script>/);
-      if (!m) return `${PAGE} already exists and was not written by this program`;
-      try { before = JSON.parse(m[1]); } catch { return `${PAGE} is damaged; delete it to create it again`; }
-    }
-    const text = (t) => (typeof t === 'string' && t.trim() ? t.trim() : undefined);
+    const { data: before = null, wrong } = readPage();
+    if (wrong) return wrong;
     const now = {}, states = {};
     for (const p of seen) {
       const v = values[p.id] && typeof values[p.id] === 'object' ? values[p.id] : {};
       const started = v.status === 'done' || v.status === 'discarded' || v.status === 'ask' || atLeast(v.blocked, 20) || (Array.isArray(v.evidence) && v.evidence.length);
       const s = { done: 'd', discarded: 'x', ask: 'a', open: started ? 'p' : 'n' }[p.how];
       (states[s] = states[s] || []).push(p.id);
-      now[p.id] = { s, note: text(v.note), saw: 'dx'.includes(s) ? text(v.review.saw) : undefined, question: s === 'a' ? text(v.question) : undefined,
+      now[p.id] = { s, ok: s === 'd' && confirmed(p.id) ? true : undefined, note: text(v.note), saw: 'dx'.includes(s) ? text(v.review.saw) : undefined, question: s === 'a' ? text(v.question) : undefined,
         reason: s === 'x' ? text(v.reason) : undefined, missing: s === 'p' ? p.lacks : undefined,
         evidence: 'dp'.includes(s) && Array.isArray(v.evidence) ? v.evidence.filter((e) => e && text(e.file) && text(e.text)).map((e) => ({ file: e.file, text: e.text })) : undefined };
     }
     const when = new Date().toISOString();
     const shots = before && Array.isArray(before.shots) ? before.shots : [], last = shots[shots.length - 1];
     if (!last || JSON.stringify(last.states) !== JSON.stringify(states)) {
-      // The first shot is fixed once the person answers; after that, one is kept per day.
-      if (last && (shots.length === 1 ? !before.scope : last.when.slice(0, 10) === when.slice(0, 10))) shots.pop();
+      // The first shot, what was already there, is refined until the person answers; after that, one is kept per day.
+      if (last && (shots.length === 1 ? !before.scope && !asked : last.when.slice(0, 10) === when.slice(0, 10))) shots.pop();
       shots.push({ when, states });
       while (shots.length > SHOTS) shots.splice(1, 1);
     }
     const data = JSON.parse(JSON.stringify({ lang: map.language, app: text(state.app) || basename(root), when: before ? before.when : when,
       scope: scope && Array.isArray(scope.floors) ? { floors: scope.floors, said: text(scope.said), date: text(scope.date) } : undefined,
-      floors: map.floors, values: map.values.map((v) => ({ id: v.id, floor: v.floor, value: v.value, done: v.done, parts: v.parts && v.parts.map((p) => ({ id: p.id, value: p.value })) })), now, shots }));
+      floors: map.floors, values: map.values.map((v) => ({ id: v.id, floor: v.floor, value: v.value, done: v.done, parts: v.parts && v.parts.map((p) => ({ id: p.id, value: p.value })) })), now, shots, tests: failure }));
     const written = (d) => readFileSync(template, 'utf8').replace('{{lang}}', () => map.language).replace('{{data}}', () => JSON.stringify(d).replace(/</g, '\\u003c'));
     if (before && readFileSync(output, 'utf8') === written(data)) return '';
     writeFileSync(output, written({ ...data, when }));
@@ -248,7 +305,7 @@ try {
   }
   let page;
   try { page = draw(); } catch (error) { page = error.message; }
-  if (process.argv.includes('--page')) allow(page ? `H-10: the page could not be written (${page}).` : `The map is in ${PAGE}. It opens in the browser, with no connection.`);
+  if (pageOnly) allow(page ? `H-10: the page could not be written (${page}).` : `The map is in ${PAGE}. It opens in the browser, with no connection. The project's tests have not been run now: they run when the agent is about to finish.`);
 
   // 1. The person's answer is not on record yet.
   if (!scope || !Array.isArray(scope.floors)) {
@@ -268,12 +325,6 @@ try {
 
   // 2. Only the floors they asked for are worked on, and how they asked has to be on record.
   if (!scope.floors.length) allow();
-  const unknown = scope.floors.filter((x) => x !== 'all' && !floors.some((f) => f.id === x));
-  const lacks = [
-    unknown.length ? `these floors do not exist: ${unknown.join(', ')} (valid ones: all, ${floors.map((f) => f.id).join(', ')})` : '',
-    atLeast(scope.said, 2) ? '' : '"said" is missing, the words the person used to ask for it',
-    /^\d{4}-\d{2}-\d{2}/.test(scope.date || '') ? '' : '"date" is missing, the day they asked for it'
-  ].filter(Boolean).join('; ');
   if (lacks) {
     if (note.scope === lacks) allow(`H-10: what you asked for is not properly noted in ${STATE} (${lacks}), so the value map is not checked.`);
     keep({ scope: lacks });

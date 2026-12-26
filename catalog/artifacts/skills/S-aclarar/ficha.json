@@ -11,12 +11,12 @@
   "descripcion": {
     "es": "Encontrar lo que una petición o una especificación deja sin decidir y preguntarlo antes de planificar. Usar cuando llegue una funcionalidad nueva o cuando un requisito lleve la marca [NECESITA ACLARACIÓN]."
   },
-  "version": "1.3",
-  "huella": "sha256:5bb1b739e3fe468a0d63583fd247bfadde493c6b8213a86db8905399c63468f8",
+  "version": "1.4",
+  "huella": "sha256:3d92ab3efb1af310a59a59db076d05531bc9cb91aae86eb18b5179fe4494d612",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.2",
-    "huella": "sha256:b636ca4435058f5f8c91fcf11a6cf4731e25984ab1ed7665dd81f4ec38ea00a2"
+    "version": "1.3",
+    "huella": "sha256:5bb1b739e3fe468a0d63583fd247bfadde493c6b8213a86db8905399c63468f8"
   },
   "capacidades": [
     "CAP-0002"

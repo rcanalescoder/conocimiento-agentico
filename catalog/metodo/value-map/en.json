@@ -1,6 +1,6 @@
 {
  "format": "value-map/1",
- "version": "1.0",
+ "version": "1.1",
  "language": "en",
  "floors": [
   {
@@ -72,6 +72,10 @@
   {
    "id": "from-the-start",
    "name": "Only when starting from the catalogue"
+  },
+  {
+   "id": "existing-work",
+   "name": "When the application is going to do people’s work"
   }
  ],
  "values": [
@@ -126,7 +130,7 @@
    "id": "V-011",
    "floor": "agreement",
    "value": "Quality requirements are explicitly reviewed, and the ones discarded are justified.",
-   "done": "Reviewing each function reveals an assessment of all nine characteristics in the ISO/IEC 25010 product quality standard. Each characteristic refers to a measurable requirement and its test, or provides a verifiable justification for excluding it from the intended use.",
+   "done": "Reviewing each function reveals an assessment of all nine characteristics in the ISO/IEC 25010 product quality standard. Each characteristic refers to a measurable requirement and its test, or provides a verifiable justification for excluding it from the intended use. If there is a screen, a test completes the main task using only the keyboard, correcting an error along the way.",
    "question": "What speed, ease of use, security and recovery conditions do you need, and which of the excluded conditions would you like to retain?",
    "needs": [
     "decision"
@@ -394,7 +398,7 @@
    "id": "V-164",
    "floor": "ontologies",
    "value": "The words of the method (intention, requirement, case, ratify…) mean the same in all your projects and are written in the project itself.",
-   "done": "Opening the project definitions reveals purpose, intention, change, requirement, case, test, decision, contract, evidence and ratification with their shared meanings. Comparison with the common reference and identified extracts from every declared project confirms consistency; if there are no other projects, this is explicitly recorded.",
+   "done": "Opening the project definitions reveals purpose, intention, change, requirement, case, test, decision, contract, evidence and ratification with their shared meanings. Comparison with the common reference, kept unchanged with its edition, and identified extracts from every declared project confirms consistency; if there are no other projects, this is explicitly recorded.",
    "question": "In which other projects do you use this method, and which definitions and examples can we compare to check that the words mean the same thing?",
    "needs": [
     "decision"
@@ -792,7 +796,7 @@
    "id": "V-039",
    "floor": "data",
    "value": "It is checked what happens when two operations act on the same data at the same time, where applicable.",
-   "done": "Compatible creations and conflicting changes are launched at once against the same data. Compatible creations remain; if they compete for a unique key, only one succeeds and the other receives the agreed rejection. Nothing is lost silently, and this is checked after restarting. Ruling it out requires showing that no operation can overlap with another.",
+   "done": "Compatible creations and conflicting changes are launched at once against the same data. Compatible creations remain; if they compete for a unique key, only one succeeds and the other receives the agreed rejection. A backup downloaded from an old window includes what another had already saved. Nothing is lost silently, and this is checked after restarting. Ruling it out requires showing that no operation can overlap with another.",
    "pieces": [
     "P-144"
    ]
@@ -811,7 +815,7 @@
    "id": "V-042",
    "floor": "data",
    "value": "Expiry, date changes and old data are checked when the passing of time affects behaviour.",
-   "done": "Controlled dates exercise relevant day, month and year boundaries, leap years, expiry and clock changes. Reopening old data produces results for the correct period and respects deadlines; ruling this out requires demonstrating that no rule depends on time.",
+   "done": "Controlled dates exercise relevant day, month and year boundaries, leap years, expiry and clock changes. Reopening old data produces results for the correct period and respects deadlines, including the retention period of personal data; ruling this out requires demonstrating that no rule depends on time.",
    "pieces": [
     "P-144"
    ]
@@ -839,7 +843,7 @@
    "id": "V-094",
    "floor": "data",
    "value": "Going back to a previous version is rehearsed with the already migrated data before deployment.",
-   "done": "Before release, the new version runs, data is converted and the previous version starts against that same data. Dated instructions and results show correct queries without restoring old copies. It is ruled out with evidence that there is no previous version or that the change converts no data.",
+   "done": "Before release, the new version runs, data is converted and the previous version starts against that same data. Dated instructions and results show correct queries without restoring old copies. If both versions can be open at once, saving with the old one, the new one and the old one again loses nothing. It is ruled out with evidence that there is no previous version or that the change converts no data.",
    "pieces": [
     "P-047",
     "S-versiones-coordinadas"
@@ -849,7 +853,7 @@
    "id": "V-095",
    "floor": "data",
    "value": "Recovery from a backup is tested in a separate environment, checking data and a new operation of the application.",
-   "done": "A backup is restored in a separate environment, the application starts, and counts, values and records are compared with the original. A new write survives a restart; if the application is read-only, a known query is repeated. The original stays intact. Ruling it out requires showing that there is no persistent information to recover.",
+   "done": "A backup is restored in a separate environment, the application starts, and counts, values and records are compared with the original. A new write survives a restart; if the application is read-only, a known query is repeated. The original stays intact, even when the backup is downloaded from an old window. Ruling it out requires showing that there is no persistent information to recover.",
    "pieces": [
     "P-148"
    ]
@@ -970,7 +974,7 @@
    "id": "V-065",
    "floor": "security",
    "value": "Sensitive data is identified and its path is followed to check where it can be shown, stored or sent.",
-   "done": "The list of sensitive data and permitted destinations is opened; fictional information is traced through presentation, transmission, storage, backups, exports and records. Every route respects permissions; exclusion requires reviewing all information handled and explaining why none is sensitive.",
+   "done": "The list of sensitive data, its permitted destinations and the retention period of personal data is opened; fictional information is traced through presentation, transmission, storage, backups, exports and records. Every route respects permissions; exclusion requires reviewing all information handled and explaining why none is sensitive.",
    "pieces": [
     "S-datos-sensibles"
    ]
@@ -2863,6 +2867,28 @@
    "do": "Record its actual identifier, version and fingerprint.",
    "pieces": [
     "P-142"
+   ]
+  },
+  {
+   "id": "V-237",
+   "moment": "existing-work",
+   "value": "If the same event arrives from two places, you find out when they do not match.",
+   "when": "The application receives data from another one, such as bank transactions or a shop's orders.",
+   "do": "Compare record by record, not just the totals, and show what is missing, extra or different without correcting it unprompted. Test it with two opposite differences that leave the same total.",
+   "pieces": [
+    "P-030",
+    "P-144"
+   ]
+  },
+  {
+   "id": "V-238",
+   "moment": "conversation",
+   "value": "What you have already corrected once does not have to be corrected again in the next conversation.",
+   "when": "You have corrected the agent more than once in the same conversation.",
+   "do": "Save a few lessons, in your words and with the cases where they hold, and only the ones you approve. Then propose where they should go and wait for you to approve it.",
+   "pieces": [
+    "S-recoger-correcciones",
+    "S-aplicar-aprendizaje"
    ]
   }
  ]

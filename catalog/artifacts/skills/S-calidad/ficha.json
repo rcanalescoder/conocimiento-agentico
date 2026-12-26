@@ -11,12 +11,12 @@
   "descripcion": {
     "es": "Revisar qué requisitos de calidad necesita una funcionalidad con el vocabulario de ISO/IEC 25010 y marcar los que no apliquen. Usar cuando los requisitos funcionales del cambio estén redactados."
   },
-  "version": "2.0",
-  "huella": "sha256:0f9bc8372add19cb478c64c19713b11aaafe30480ae78c9204d3fa1efb94a151",
+  "version": "2.1",
+  "huella": "sha256:7c8fcb82b150dbec7468eea6f53af5eac517f4621d21644163dd6ff209cb57f9",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:f3597fc2db463585d42538ef7c9177ffa037e0a0e5ea0c4c05edce7ceee478d7"
+    "version": "2.0",
+    "huella": "sha256:0f9bc8372add19cb478c64c19713b11aaafe30480ae78c9204d3fa1efb94a151"
   },
   "capacidades": [
     "CAP-0044"

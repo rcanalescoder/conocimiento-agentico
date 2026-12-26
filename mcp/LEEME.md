@@ -55,14 +55,14 @@ Enseña el resumen del aviso legal (y si lo has aceptado), carga el catálogo, e
 ### Cómo leer las cifras de `--prueba`
 
 ```
-Cifras: 349 capacidades / 149 peticiones y la de arranque / 37 skills / 10 hooks (217 huecos)
+Cifras: 349 capacidades / 149 peticiones y la de arranque / 38 skills / 10 hooks (217 huecos)
 ```
 
 - **«149 peticiones»** son las peticiones normales del catálogo, sin contar la de arranque. En el catálogo del equipo del ejemplo son las 147 del catálogo general más las 2 propias del equipo. La cifra sube con cada petición que se apruebe.
 - **«y la de arranque»** cuenta la primera petición del libro, `P-000` (página 24). Las piezas de inicio y de consulta se cuentan aparte de las peticiones normales. Para empezar o mejorar una aplicación, usa `get` con `arranque` (P-150).
 - **El 25 de «arranque 25»** (lo ves al generar con `node build/construir.mjs`; en `catalogo.json` es `cifras.enElArranque`) es otra cosa: el número de **capacidades** que cubre esa petición de arranque. No son peticiones ni frases. Cada una de esas capacidades dice en su campo `arranque` qué frases de `P-000` la cubren (formato en `docs/formato-catalogo.md`).
 - Los «217 huecos» son capacidades sin ninguna pieza enlazada.
-- Hay una tercera categoría que `--prueba` no imprime pero está en el catálogo (`cifras.conPiezaPropuesta`, 18 en el ejemplo): capacidades **con propuesta**, cuyas únicas piezas están enlazadas por una propuesta nuestra y sin revisar. No cuentan como hueco ni como cubiertas: con pieza + con propuesta + huecos = el total de capacidades. Una capacidad con pieza puede tener además propuestas pendientes: «con propuesta» son solo las que no tienen ninguna pieza aprobada. El servidor las enseña con la marca «[propuesta sin revisar]».
+- Hay una tercera categoría que `--prueba` no imprime pero está en el catálogo (`cifras.conPiezaPropuesta`, 24 en el ejemplo): capacidades **con propuesta**, cuyas únicas piezas están enlazadas por una propuesta nuestra y sin revisar. No cuentan como hueco ni como cubiertas: con pieza + con propuesta + huecos = el total de capacidades. Una capacidad con pieza puede tener además propuestas pendientes: «con propuesta» son solo las que no tienen ninguna pieza aprobada. El servidor las enseña con la marca «[propuesta sin revisar]».
 - La marca **«[sin-revisar]»** que sale detrás de «Qué es:» en `get` de una capacidad (campo `queEstado` del catálogo) significa que ese texto «Qué es» todavía no lo ha revisado ninguna persona. Lo normal es que sea de una capacidad sin pieza, pero también puede ser de una con pieza (por ejemplo, si la pieza llegó después).
 
 (Las cifras de arriba son las del catálogo de ejemplo del equipo; las de tu catálogo pueden ser otras.)

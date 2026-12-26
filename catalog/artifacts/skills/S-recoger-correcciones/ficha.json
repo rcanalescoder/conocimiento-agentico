@@ -1,0 +1,43 @@
+{
+  "id": "S-recoger-correcciones",
+  "alias": [
+    "recoger-correcciones"
+  ],
+  "tipo": "skill",
+  "papel": null,
+  "titulo": {
+    "es": "recoger-correcciones"
+  },
+  "descripcion": {
+    "es": "Repasar una conversación de trabajo, encontrar lo que la persona tuvo que corregir y guardar en docs/lessons.md solo lo que ella apruebe, con sus palabras y con los casos en los que vale. Usar cuando la persona lo pida o cuando acepte hacerlo al terminar una sesión con varias correcciones."
+  },
+  "version": "1.0",
+  "huella": "sha256:964da0399f278e3be1255dec3f4f97110285a93d56f413a4897e1b8ddf0526b1",
+  "archivo": "SKILL.md",
+  "capacidades": [],
+  "capacidadesPropuestas": [
+    "CAP-0197"
+  ],
+  "aplicabilidad": {
+    "es": "Cuando la persona ha tenido que corregir varias veces al agente en una conversación",
+    "en": "When the person has had to correct the agent several times in one conversation"
+  },
+  "relaciones": [
+    {
+      "tipo": "amplia",
+      "pieza": "S-aplicar-aprendizaje"
+    },
+    {
+      "tipo": "amplia",
+      "pieza": "S-cierre"
+    }
+  ],
+  "motivoPropuesta": {
+    "es": "Las correcciones que hace una persona mientras habla con el agente se pierden al cerrar la conversación, y la siguiente repite el mismo error. Guardarlas todas tampoco sirve: una corrección de un caso acaba tratada como una norma. Hace falta escoger pocas, con las palabras de la persona y el alcance que ella confirme."
+  },
+  "procedencia": {
+    "fuente": "catalogo",
+    "pagina": null
+  },
+  "estado": "propuesta"
+}

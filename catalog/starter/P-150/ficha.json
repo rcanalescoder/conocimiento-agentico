@@ -14,12 +14,12 @@
     "en": "If the folder is empty, the agent builds and tests a first version. If it already contains an application, the agent tests a copy. The value map then shows you what is missing so you can decide what to improve."
   },
   "grupo": null,
-  "version": "1.1",
-  "huella": "sha256:509f4e04bef625c2715fa4fb250679ff46c894514269e8638e2a817c8227100a",
+  "version": "1.2",
+  "huella": "sha256:12037c5a6d40a6b15d4642d25b169ade298d63e35ac3d014245eebc93a89fed4",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:8175c7baf6979a5c5b9f51dfe2c2a7cdef95e9170634b01d62c28e2903a5aa63"
+    "version": "1.1",
+    "huella": "sha256:509f4e04bef625c2715fa4fb250679ff46c894514269e8638e2a817c8227100a"
   },
   "capacidades": [],
   "capacidadesPropuestas": [],

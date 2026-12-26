@@ -3,7 +3,7 @@
  "nota": "Generado por piloto-fr-001/tools/en-obras.mjs desde la rama nombres-universales. No se edita a mano.",
  "version": "3.0.0-pilot",
  "rama": "nombres-universales",
- "commit": "b25fbce8",
+ "commit": "29891c3d",
  "oficial": "2.10.1",
  "entidades": [
   {
@@ -3219,8 +3219,8 @@
     "en": "Lessons learnt"
    },
    "definicion": {
-    "es": "Vincula lo observado al cerrar un cambio con la corrección que conviene hacer en una regla, una especificación o el código.",
-    "en": "Link the evidence gathered when closing a change to a proposed correction to a rule, specification or piece of code."
+    "es": "Reúne lo aprendido al cerrar un cambio o al corregir una conversación, con los casos en los que vale y la corrección que conviene hacer en una regla, una especificación o el código. Cada lección es una entrada con sus campos y sus tres apartados.",
+    "en": "Gathers what was learnt when closing a change or correcting a conversation, with the cases where it holds and the proposed correction to a rule, specification or piece of code. Each lesson is an entry with its fields and its three sections."
    }
   },
   {

@@ -11,12 +11,12 @@
   "descripcion": {
     "es": "Comparar una aplicación que ya funciona con el mapa de valor del catálogo, contar a la persona qué tiene sin atender y, si dice que sí, completarlo planta a planta hasta cerrarlo. Usar cuando la primera versión funcione, cuando pregunten qué le falta a la aplicación o cuando lo pida el hook value-gate."
   },
-  "version": "1.2",
-  "huella": "sha256:4594ff6f2295cd2a33f91659b96791515a2a93a425d9ee7ea01ed432c18b730a",
+  "version": "1.3",
+  "huella": "sha256:6908e436c792419554f1e09ca4b45f853930b9cae98977affdcff3d2b0cd7a21",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.1",
-    "huella": "sha256:1d15190b9f8328a606c6575dd28e7aa7d985e023f03feca31b07e9573440d92d"
+    "version": "1.2",
+    "huella": "sha256:4594ff6f2295cd2a33f91659b96791515a2a93a425d9ee7ea01ed432c18b730a"
   },
   "capacidades": [],
   "capacidadesPropuestas": [

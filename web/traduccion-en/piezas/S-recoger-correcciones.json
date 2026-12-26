@@ -1,0 +1,5 @@
+{
+  "id": "S-recoger-correcciones",
+  "descripcion": "Go back over a working conversation, find what the person had to correct and save in docs/lessons.md only what they approve, with their words and the cases where it holds. Use when the person asks for it, or when they agree to it at the end of a session with several corrections.",
+  "titulo": "gather-corrections"
+}

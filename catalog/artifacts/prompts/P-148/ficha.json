@@ -11,12 +11,12 @@
   },
   "descripcion": null,
   "grupo": "Peticiones de control de versiones, integración y entrega",
-  "version": "1.1",
-  "huella": "sha256:7647506e7f648179ae48932e2d1b4842512888ec712d2ae1759eaac118eeb565",
+  "version": "1.2",
+  "huella": "sha256:6ee732fb2d3c2f3d80a8a353649c1e80d0a2fc46e643bede193b45d290b74fb4",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:359bf72571c46038cf4ea57a5c92a4dd013594e4994c788d6f153e881a55c0ff"
+    "version": "1.1",
+    "huella": "sha256:7647506e7f648179ae48932e2d1b4842512888ec712d2ae1759eaac118eeb565"
   },
   "capacidades": [],
   "capacidadesPropuestas": [

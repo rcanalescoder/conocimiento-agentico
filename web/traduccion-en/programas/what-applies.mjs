@@ -14,6 +14,7 @@ const AGREEMENTS = ['specs', 'adr', 'contracts'];
 const APPROVED = 'tests/protected-tests.yaml';
 // Nothing is reported about these: they are not code.
 const NOT_CODE = /^(specs|cases|adr|contracts|changes|intentions|docs|throwaway|\.claude|\.codex|\.git)\//i;
+const REST = 40; // of those that do not fit in that maximum, how many it names
 const MAXIMUM = 12;
 
 // Reads project.json from .claude/hooks/ (or .codex/hooks/). Returns the values (the defaults where a key is missing) and any faults it found.
@@ -131,15 +132,17 @@ function contextOf(file, root) {
   const test = (d) => {
     if (approved === null || !/^specs\/.*\.md$/i.test(d.f)) return '';
     const id = (d.text.match(/^id:\s*["']?([\w.-]+)/m) || [])[1] || basename(d.f, '.md');
-    const listed = new RegExp(`(^|[^\\w-])${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\w-]|$)`, 'm').test(approved);
+    const listed = new RegExp(`(?:^|[{,])[ \\t]*(?:-[ \\t]+)?["']?requirement["']?[ \\t]*:[ \\t]*["']?${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`, 'm').test(approved);
     return listed ? ` (listed in ${values.approved}: it has an approved test)` : ` (not listed in ${values.approved}: no approved test)`;
   };
   const line = (d) => `- ${d.f}${test(d)}${byName.has(d) ? ' (names it only by its name, without a folder: check that it is this file)' : ''}` +
     (d.f.endsWith('.md') ? ': ' + (d.f.startsWith('adr/') ? ofDecision(d.text) : summary(d.text)) : '');
 
   if (found.size) {
-    const list = [...found].slice(0, MAXIMUM).map(line);
-    if (found.size > MAXIMUM) list.push(`- and ${found.size - MAXIMUM} more.`);
+    // Decisions come first: they are the hardest to see in the code. For what does not fit, the path is given so that it can be opened.
+    const order = [...found].sort((a, b) => b.f.startsWith('adr/') - a.f.startsWith('adr/'));
+    const list = order.slice(0, MAXIMUM).map(line), rest = order.slice(MAXIMUM, MAXIMUM + REST).map((d) => d.f);
+    if (rest.length) list.push(`- These name it too, and have to be opened to see what they say: ${rest.join(', ')}${order.length > MAXIMUM + REST ? ` and ${order.length - MAXIMUM - REST} more` : ''}.`);
     return `Before changing ${file}, take into account what has already been agreed about it:\n${list.join('\n')}\nIf the change does not fit with any of this, say so before going on.`;
   }
   return '';

@@ -769,15 +769,21 @@ Identify the folders that belong to each part and the functions that one part ca
 
 ### Lessons learnt (`lessons`)
 
-Link the evidence gathered when closing a change to a proposed correction to a rule, specification or piece of code.
+Gathers what was learnt when closing a change or correcting a conversation, with the cases where it holds and the proposed correction to a rule, specification or piece of code. Each lesson is an entry with its fields and its three sections.
 
 - File: `docs/lessons.md`
 - Written by: `agent`, `person`
 - Related to: `logbook`, `change`, `requirement`
 
-- `evidence` — Observation and evidence. Describe what happened and link to the test or record that shows it.
-- `lesson` — What we learnt. Explain how you interpret the result and where it applies.
-- `action` — Proposed change. Say what you would change and how you would check the outcome.
+- `status` — Status. pending | applied | discarded
+- `kind` — Kind. experience | rule confirmed by the person
+- `origin` — Date and source. [day, and the change, incident or conversation]
+- `destination` — Destination. [rule, test, hook, skill or instruction where it is applied, with its commit; empty while pending]
+- `applies-when` — Applies when. [cases like the one seen]
+- `not-when` — Does not apply when. [different cases; if unknown, write “only seen in this case”]
+- `evidence` — Observation and evidence. Describe what happened and link to the test or record that shows it. If it is something the person said, quote their words. If only the agent remembers it, say so.
+- `lesson` — What we learnt. Explain what was tried, what did not help and what worked.
+- `action` — Proposed change. Say what you would change and how you would check the outcome. When a lesson is withdrawn, the reason and which one replaces it.
 
 ### Integration policy (`integration-policy`)
 

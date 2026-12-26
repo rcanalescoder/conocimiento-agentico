@@ -426,7 +426,7 @@ for (const [idioma, n] of Object.entries(N)) {
       'specs/juego/FR-180.md': '---\nid: FR-180\n---\nOtra cosa, en otro.partida.js y en src/otra/partida.js.\n',
       'adr/003-sin-reloj.md': `# ADR-003\n\n${largo}\n\n## Decisión\n\nEl juego no usa reloj.\n\n## Cómo se comprueba\n\n### En local\n\nCon una regla de ESLint.\n\n## Descartado\n\nNada.\n`,
       'adr/004-sin-vigilante.md': '# ADR-004\n\n## Decision\n\nTodo pasa por src/juego/bolas.js.\n',
-      [n.protegidas + '-tests.yaml']: '- requirement: FR-018\n  value: 200\n- requirement: FR-0190 # FR-019 todavía no\n', 'specs/carpeta.md/x.txt': '' });
+      [n.protegidas + '-tests.yaml']: '- requirement: FR-018\n  value: 200\n- requirement: FR-0190 # FR-019 todavía no\n  description: Se parece a FR-019\n', 'specs/carpeta.md/x.txt': '' });
     const pide = (f) => JSON.parse(lanza(n, 'H-09', n.afecta, d, { tool_input: { file_path: path.join(d, f) } }).stdout).hookSpecificOutput.additionalContext;
     const bolas = pide('src/juego/bolas.js'), partida = pide('src/juego/partida.js');
     assert.match(bolas, /FR-018\.md \((sale en tests\/protected-tests\.yaml: tiene prueba aprobada|listed in tests\/protected-tests\.yaml: it has an approved test)\): Como mucho/);
@@ -716,6 +716,16 @@ for (const [idioma, n] of Object.entries(N)) {
     assert.equal(lanza(n, 'H-03', n.editar, sinGit, codex(sinGit, 'apply_patch', { command: parche('*** Update File: src/a.js', '@@', '-', '+x') }, 'PostToolUse'), SIN).status, 2);
   });
 
+  test(`${idioma}: H-09 da primero las decisiones y nombra los documentos que no caben`, () => {
+    const mas = Object.fromEntries(Array.from({ length: 15 }, (_, i) => [`specs/juego/FR-1${String(i).padStart(2, '0')}.md`, `---\nid: FR-1${String(i).padStart(2, '0')}\n---\nAfecta a src/uno.js.\n`]));
+    const d = proyecto(n, { 'src/uno.js': '', ...mas, 'adr/007-guardar.md': '# Guardar\n\n## Decisión\n\nSe guarda en src/uno.js antes de contestar.\n' });
+    const texto = JSON.parse(lanza(n, 'H-09', n.afecta, d, codex(d, 'Bash', { command: 'cat src/uno.js' }), SIN).stdout).hookSpecificOutput.additionalContext;
+    const lineas = texto.split('\n').filter((l) => l.startsWith('- '));
+    assert.equal(lineas.length, 13); assert.match(lineas[0], /^- adr\/007-guardar\.md: Se guarda/);
+    for (const f of Object.keys(mas)) assert.ok(texto.includes(f), f);
+    assert.match(lineas[12], /FR-111\.md, .*FR-114\.md\.$/);
+  });
+
   test(`${idioma}: Codex, H-09 da el contexto al nombrar ficheros en una orden de terminal o en un parche (como mucho tres)`, () => {
     const d = proyecto(n, { 'src/juego/bolas.js': '', 'src/uno.js': '', 'src/dos.js': '', 'src/tres.js': '', 'specs/juego/FR-018.md': '---\nid: FR-018\n---\nComo mucho, 200 bolas. Código en src/juego/bolas.js, src/uno.js, src/dos.js y src/tres.js.\n' });
     const pide = (tool_name, tool_input) => lanza(n, 'H-09', n.afecta, d, codex(d, tool_name, tool_input), SIN);
@@ -939,6 +949,15 @@ for (const [idioma, dir] of [['es', path.join(RAIZ, 'catalog/artifacts/hooks/H-1
     assert.ok(vueltas.length <= 7, `${vueltas.length} vueltas`);
   });
 
+  test(`${idioma}: H-10 no encierra al agente si no llega la sesión: insiste una vez por turno`, () => {
+    for (const estado of [lleno8(), { scope: alcance(['data']) }, '{mal', { ...lleno8(), scope: alcance(['data'], { date: '' }) }]) {
+      const cierra = abre(monta(estado));
+      assert.ok(cierra({ session_id: undefined }).sigue, 'la primera vez del turno sí avisa');
+      const r = cierra({ session_id: undefined, stop_hook_active: true });
+      assert.ok(!r.sigue, 'la segunda deja terminar'); assert.match(r.texto, /H-10/);
+    }
+  });
+
   test(`${idioma}: H-10 pide el repaso final, y otra vez si algo se reabre y se vuelve a cerrar`, () => {
     const ids = deLaPlanta('data'), lleno = { scope: alcance(['data']), values: todos(ids, hecho) };
     const d = monta(lleno), cierra = abre(d);
@@ -968,6 +987,33 @@ for (const [idioma, dir] of [['es', path.join(RAIZ, 'catalog/artifacts/hooks/H-1
     assert.throws(() => process.kill(Number(fs.readFileSync(path.join(lento, 'hijo.txt'), 'utf8')), 0), 'no deja nada en marcha');
   });
 
+  test(`${idioma}: H-10 no da nada por hecho si las pruebas pasan sin ejecutar todos los casos aprobados`, () => {
+    const lista = ['FR-001-C01', 'FR-001-C02', 'FR-002-C01'].map((c) => `- requirement: ${c.slice(0, 6)}\n  case: ${c}\n`).join('') + '# case: FR-009-C09\n';
+    const con = (cuerpo, donde = 'tests/protected-tests.yaml', ajuste) => {
+      const d = monta(lleno8()); fs.mkdirSync(path.dirname(path.join(d, donde)), { recursive: true }); fs.writeFileSync(path.join(d, donde), lista); orden(d, cuerpo);
+      if (ajuste) fs.writeFileSync(path.join(d, '.claude/hooks/project.json'), JSON.stringify(ajuste));
+      return { d, cierra: abre(d) };
+    };
+    const { d, cierra } = con('echo "✔ FR-001-C01 suma"; echo "✔ FR-002-C01 resta"'), r = cierra();
+    assert.ok(r.sigue); assert.match(r.texto, /: 0 (de|of) 8/); assert.match(r.texto, /FR-001-C02/); assert.doesNotMatch(r.texto, /FR-001-C01|FR-009/);
+    orden(d, 'echo "ok 1 - FR-001-C01"; echo "ok 2 - FR-001-C02"; echo "ok 3 - FR-002-C01"'); assert.match(cierra().texto, /: 8 (de|of) 8/, 'al ejecutarse todos, cuentan');
+    // Una prueba omitida no se ha ejecutado, la escriba como la escriba cada programa de pruebas.
+    for (const l of ['ok 2 - FR-001-C02 # SKIP', 'ok 2 - FR-001-C02 # TODO', '﹣ FR-001-C02 suma', 'test_a[FR-001-C02] SKIPPED', '○ FR-001-C02 suma', 'FR-001-C02 suma ... skipped'])
+      assert.match(con(`echo "✔ FR-001-C01"; echo "✔ FR-002-C01"; echo "${l}"`).cierra().texto, /: 0 (de|of) 8/, l);
+    assert.match(con('echo "✔ FR-001-C01"; echo "✔ FR-002-C01"; echo "✔ FR-001-C02 a skipped day"').cierra().texto, /: 8 (de|of) 8/, 'la palabra dentro del nombre no la da por omitida');
+    // La salida completa de Node anuncia la prueba antes de decir que se ha omitido, y el anuncio no vale.
+    const tap = (fin) => `cat <<'FIN'\nTAP version 13\n# Subtest: FR-001-C01\nok 1 - FR-001-C01\n  ---\n  duration_ms: 0.4\n  ...\n# Subtest: FR-002-C01\nok 2 - FR-002-C01\n# Subtest: FR-001-C02\nok 3 - FR-001-C02${fin}\n1..3\nFIN`;
+    assert.match(con(tap(' # SKIP')).cierra().texto, /: 0 (de|of) 8/, 'TAP con una omitida');
+    assert.match(con(tap('')).cierra().texto, /: 8 (de|of) 8/, 'TAP completo');
+    assert.match(con('echo "=== RUN   FR-001-C02"; echo "--- SKIP: FR-001-C02 (0.00s)"; echo "--- PASS: FR-001-C01"; echo "--- PASS: FR-002-C01"').cierra().texto, /: 0 (de|of) 8/, 'Go con una omitida');
+    assert.match(con('echo "Preparando FR-001-C02"; echo "﹣ FR-001-C02 suma"; echo "✔ FR-001-C01"; echo "✔ FR-002-C01"').cierra().texto, /: 0 (de|of) 8/, 'nombrarla no es ejecutarla');
+    assert.match(con('echo "# Subtest: FR-001-C01"; echo "ok 1 - FR-001-C01 # SKIP"').cierra().texto, /: 0 (de|of) 8/, 'todas omitidas');
+    // Si no nombra ningún caso o no hay lista, no se puede saber y no estorba.
+    assert.match(con('echo "3 passed"').cierra().texto, /: 8 (de|of) 8/);
+    assert.match(con('echo "✔ FR-001-C01"', 'otra/lista.yaml').cierra().texto, /: 8 (de|of) 8/);
+    assert.match(con('echo "✔ FR-001-C01"', 'otra/lista.yaml', { approved: 'otra/lista.yaml' }).cierra().texto, /: 0 (de|of) 8/);
+  });
+
   test(`${idioma}: H-10 no ejecuta nada sin permiso, ni repite unas pruebas que ya pasaron si nada ha cambiado`, () => {
     const veces = (d) => { try { return fs.readFileSync(path.join(d, 'veces.txt'), 'utf8').length; } catch { return 0; } };
     for (const scope of [undefined, { floors: [] }, { floors: ['data'], date: '2026-12-25' }]) {
@@ -975,8 +1021,21 @@ for (const [idioma, dir] of [['es', path.join(RAIZ, 'catalog/artifacts/hooks/H-1
     }
     const nada = monta({ scope: alcance(['data']) }); orden(nada, 'printf x >> veces.txt'); abre(nada)(); assert.equal(veces(nada), 0, 'sin nada hecho no hay qué confirmar');
     const d = monta(lleno8()); orden(d, 'printf x >> veces.txt');
+    const git = (...a) => { const r = spawnSync('git', ['-c', 'user.name=prueba', '-c', 'user.email=prueba@example.com', ...a], { cwd: d, encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); };
+    git('init', '-q'); git('add', '-A'); git('commit', '-qm', 'inicio');
     const cierra = abre(d); cierra(); cierra(); cierra(); assert.equal(veces(d), 1);
     fs.appendFileSync(path.join(d, 'src/a.js'), '\n// cambio'); cierra(); assert.equal(veces(d), 2);
+    // Un commit nuevo puede dejar sin validez una aprobación aunque no cambie ningún fichero.
+    git('commit', '-q', '--allow-empty', '-m', 'otro'); cierra(); assert.equal(veces(d), 3); cierra(); assert.equal(veces(d), 3);
+    // Si Git no contesta, no se reutiliza el resultado.
+    const ajeno = monta(lleno8()); orden(ajeno, 'printf x >> veces.txt'); const otra = abre(ajeno); otra(); otra(); assert.equal(veces(ajeno), 2);
+    // Con la autorización mal apuntada, o si solo se pide la página, no se ejecuta la orden del proyecto.
+    for (const scope of [alcance(['data'], { date: '' }), alcance(['data', 'sótano']), alcance(['data'], { said: '' })]) {
+      const m = monta({ ...lleno8(), scope }); orden(m, 'printf x >> veces.txt'); abre(m)(); assert.equal(veces(m), 0, JSON.stringify(scope));
+    }
+    const p = monta(lleno8()); orden(p, 'printf x >> veces.txt');
+    spawnSync(process.execPath, [path.join(p, '.claude/hooks/value-gate.mjs'), '--page'], { cwd: p, input: '{}', encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: p } });
+    assert.equal(veces(p), 0, 'con --page');
     // Si las pruebas ponen en marcha este mismo programa, no se llama a sí mismo sin fin.
     const dentro = monta(lleno8()); orden(dentro, 'printf x >> veces.txt; echo {} | node .claude/hooks/value-gate.mjs'); abre(dentro)(); assert.equal(veces(dentro), 1);
   });
@@ -1012,6 +1071,27 @@ for (const [idioma, dir] of [['es', path.join(RAIZ, 'catalog/artifacts/hooks/H-1
     assert.equal(r.status, 0, r.stderr); return JSON.parse(r.stdout).systemMessage;
   };
 
+  test(`${idioma}: H-10 no da por hecho un valor al poner la página al día`, () => {
+    const ids = deLaPlanta('data'), d = conPagina(lleno8()), cierra = abre(d), cuantos = (s) => (datosDe(d).now[ids[0]].s === s ? ids.filter((id) => datosDe(d).now[id].s === s).length : 0);
+    // Sin que hayan pasado las pruebas, la página no lo enseña como comprobado.
+    orden(d, 'exit 0'); pinta(d); assert.equal(cuantos('p'), 8);
+    cierra(); assert.equal(cuantos('d'), 8); pinta(d); assert.equal(cuantos('d'), 8);
+    // Si fallan, sigue a medias por mucho que se regenere la página, y aunque se cambie el proyecto o se quite la autorización.
+    orden(d, 'exit 1'); cierra(); assert.equal(cuantos('p'), 8);
+    const motivo = datosDe(d).now[ids[0]].missing;
+    pinta(d); pinta(d); assert.equal(cuantos('p'), 8); assert.equal(datosDe(d).now[ids[0]].missing, motivo);
+    orden(d, 'exit 0'); pinta(d); assert.equal(cuantos('p'), 8);
+    pon(d, { ...lleno8(), scope: undefined }); pinta(d); assert.equal(cuantos('p'), 8); pon(d, lleno8());
+    // Vuelve a estar hecho cuando las pruebas pasan de verdad.
+    cierra(); assert.equal(cuantos('d'), 8); assert.equal(datosDe(d).tests, undefined);
+    // Lo que se vio antes de la respuesta queda en la primera foto, pero no vale como comprobado una vez autorizado.
+    const e = conPagina({ ...lleno8(), scope: undefined }), cuantosE = (s) => ids.filter((id) => datosDe(e).now[id].s === s).length, cierraE = abre(e);
+    pinta(e); assert.equal(cuantosE('d'), 8);
+    pon(e, { ...lleno8(), scope: { ...lleno8().scope, date: undefined } }); pinta(e); assert.equal(cuantosE('p'), 8);
+    pon(e, lleno8()); pinta(e); assert.equal(cuantosE('p'), 8); assert.equal(datosDe(e).shots[0].states.d.length, 8);
+    orden(e, 'exit 0'); cierraE(); assert.equal(cuantosE('d'), 8);
+  });
+
   test(`${idioma}: H-10 escribe la página con el antes y el ahora, y no pierde nunca el punto de partida`, () => {
     const ids = deLaPlanta('data'), d = conPagina({ app: 'Gastos </script><b>', offered: '2026-12-25', values: { [ids[0]]: { ...hecho(ids[0]), note: 'Nadie pierde un gasto' }, [ids[1]]: { status: 'open', blocked: 'falta una segunda carpeta donde copiar' } } });
     assert.match(pinta(d), /docs\/value-map\.html/);
@@ -1040,6 +1120,9 @@ for (const [idioma, dir] of [['es', path.join(RAIZ, 'catalog/artifacts/hooks/H-1
     const enlace = conPagina(lleno), fuera = path.join(enlace, 'src/otra.html'); fs.writeFileSync(fuera, 'otra'); fs.symlinkSync(fuera, pagina(enlace));
     pinta(enlace); assert.equal(fs.readFileSync(fuera, 'utf8'), 'otra');
     const vacio = conPagina(null); pinta(vacio); assert.ok(!fs.existsSync(pagina(vacio)), 'sin nada apuntado no crea la página');
+    // Una página que no se puede leer (aquí, una carpeta con su nombre) no deja terminar sin comprobar lo que falta.
+    const ilegible = conPagina({ ...lleno, values: { [deLaPlanta('data')[0]]: { status: 'open' } } }), cierraIlegible = abre(ilegible); fs.mkdirSync(pagina(ilegible), { recursive: true });
+    const falta = cierraIlegible(); assert.ok(falta.sigue); assert.ok(falta.texto.includes(deLaPlanta('data')[0])); assert.match(pinta(ilegible), /EISDIR/);
     const sinPlantilla = monta(lleno), cierra = abre(sinPlantilla);
     assert.ok(cierra().sigue); const r = cierra(); assert.ok(!r.sigue); assert.match(r.texto, /8 (de|of) 8/); assert.match(r.texto, /value-map-page\.html/);
     const d = conPagina(lleno); pinta(d);

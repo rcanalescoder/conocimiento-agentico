@@ -136,6 +136,10 @@
       "huella": "sha256:2374f1e3ba7112ae2b3fe110017a88702e0e495a82753c8f45db6ee246d60a60",
       "sellada": "2026-12-25",
       "nota": "Una sola petición de inicio, peticiones con los nombres del modelo 3.0, H-10 1.1 y S-mapa-valor 1.2"
+    },
+    "1.0.32": {
+      "huella": "sha256:361246b2cd6de2d48358f8a5feb87aef9aa6f12be20d3ca1f52cac346c786ac5",
+      "sellada": "2026-12-26"
     }
   },
   "equipo": {
@@ -317,6 +321,10 @@
       "huella": "sha256:849079d2666f988b3f82fc248259bf9179c71fb3281671504cd54b6355faa3b9",
       "sellada": "2026-12-25",
       "nota": "Una sola petición de inicio, peticiones con los nombres del modelo 3.0, H-10 1.1 y S-mapa-valor 1.2"
+    },
+    "0.15.28": {
+      "huella": "sha256:4c2c1d40f9eb672ee26a530ada56ec13a6ce821f3afd3476eec7f7968b29aefc",
+      "sellada": "2026-12-26"
     }
   }
 }

@@ -14,6 +14,7 @@ const ACUERDOS = ['specs', 'adr', 'contracts'];
 const APROBADAS = 'tests/protected-tests.yaml';
 // Sobre esto no se informa de nada: no es código.
 const NO_ES_CODIGO = /^(specs|cases|adr|contracts|changes|intentions|docs|throwaway|\.claude|\.codex|\.git)\//i;
+const RESTO = 40; // de los que no caben en ese máximo, cuántos nombra
 const MAXIMO = 12;
 
 // Lee project.json de .claude/hooks/ (o de .codex/hooks/). Devuelve los valores (los de por defecto donde falte la clave) y los fallos que haya encontrado.
@@ -131,15 +132,17 @@ function contextoDe(fichero, raiz) {
   const prueba = (d) => {
     if (aprobadas === null || !/^specs\/.*\.md$/i.test(d.f)) return '';
     const id = (d.texto.match(/^id:\s*["']?([\w.-]+)/m) || [])[1] || basename(d.f, '.md');
-    const esta = new RegExp(`(^|[^\\w-])${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^\\w-]|$)`, 'm').test(aprobadas);
+    const esta = new RegExp(`(?:^|[{,])[ \\t]*(?:-[ \\t]+)?["']?requirement["']?[ \\t]*:[ \\t]*["']?${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`, 'm').test(aprobadas);
     return esta ? ` (sale en ${valores.approved}: tiene prueba aprobada)` : ` (no sale en ${valores.approved}: sin prueba aprobada)`;
   };
   const linea = (d) => `- ${d.f}${prueba(d)}${porNombre.has(d) ? ' (lo cita solo por el nombre, sin carpeta: comprueba que es este fichero)' : ''}` +
     (d.f.endsWith('.md') ? ': ' + (d.f.startsWith('adr/') ? deDecision(d.texto) : resumen(d.texto)) : '');
 
   if (hallados.size) {
-    const lista = [...hallados].slice(0, MAXIMO).map(linea);
-    if (hallados.size > MAXIMO) lista.push(`- y ${hallados.size - MAXIMO} más.`);
+    // Las decisiones van primero: son las que menos se ven en el código. De lo que no cabe se da la ruta, para que se pueda abrir.
+    const orden = [...hallados].sort((a, b) => b.f.startsWith('adr/') - a.f.startsWith('adr/'));
+    const lista = orden.slice(0, MAXIMO).map(linea), resto = orden.slice(MAXIMO, MAXIMO + RESTO).map((d) => d.f);
+    if (resto.length) lista.push(`- También lo nombran, y hay que abrirlos para saber qué dicen: ${resto.join(', ')}${orden.length > MAXIMO + RESTO ? ` y ${orden.length - MAXIMO - RESTO} más` : ''}.`);
     return `Antes de cambiar ${fichero}, ten en cuenta lo que ya está acordado sobre él:\n${lista.join('\n')}\nSi el cambio no encaja con algo de esto, dilo antes de seguir.`;
   }
   return '';

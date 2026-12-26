@@ -268,7 +268,7 @@ test('los cuatro ZIP enseñan el mismo registro 3.0 con las huellas de su edici�
       assert.match(r.stdout, /# Inventario|# Inventory/);
       assert.doesNotMatch(r.stdout, /conocimiento-agentico\.json|proyecto\.json|starts empty|empieza vacío/);
       assert.ok(r.stdout.includes('project.json'));
-      if (idioma === 'en') assert.match(r.stdout, /15 templates per language, including 12 Markdown/);
+      if (idioma === 'en') assert.match(r.stdout, /20 templates per language, including 17 Markdown/);
       const registro = JSON.parse(r.stdout.match(/```json\n([\s\S]*?)\n```/)[1]);
       assert.equal(registro.language, idioma);
       assert.equal(registro['model-version'], '3.0.0-pilot');

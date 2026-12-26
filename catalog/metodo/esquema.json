@@ -277,8 +277,8 @@
       "en": "docs/lessons.md",
       "opcional": true,
       "descripcion": {
-        "es": "Vincula lo observado al cerrar un cambio con la corrección que conviene hacer en una regla, una especificación o el código.",
-        "en": "Link the evidence gathered when closing a change to a proposed correction to a rule, specification or piece of code."
+        "es": "Reúne lo aprendido al cerrar un cambio o al corregir una conversación, con los casos en los que vale y la corrección que conviene hacer en una regla, una especificación o el código. Cada lección es una entrada con sus campos y sus tres apartados.",
+        "en": "Gathers what was learnt when closing a change or correcting a conversation, with the cases where it holds and the proposed correction to a rule, specification or piece of code. Each lesson is an entry with its fields and its three sections."
       },
       "escriben": [
         "agent",
@@ -289,6 +289,24 @@
         "change",
         "requirement"
       ],
+      "camposDeEntrada": {
+        "es": [
+          "Estado",
+          "Clase",
+          "Fecha y origen",
+          "Destino",
+          "Se aplica cuando",
+          "No se aplica cuando"
+        ],
+        "en": [
+          "Status",
+          "Kind",
+          "Date and source",
+          "Destination",
+          "Applies when",
+          "Does not apply when"
+        ]
+      },
       "apartados": {
         "es": [
           "Hecho y evidencia",
@@ -474,7 +492,8 @@
         "descripcion": {
           "es": "El motivo y el alcance del cambio.",
           "en": "The reason and scope of the change."
-        }
+        },
+        "plantilla": "proposal.md"
       },
       "deltas": {
         "nombre": "deltas.md",
@@ -482,7 +501,8 @@
         "descripcion": {
           "es": "Lo que el cambio añade, modifica, elimina o renombra.",
           "en": "What the change adds, modifies, removes or renames."
-        }
+        },
+        "plantilla": "deltas.md"
       },
       "plan": {
         "nombre": "plan.md",
@@ -490,7 +510,8 @@
         "descripcion": {
           "es": "Cómo se hará el cambio.",
           "en": "How the change will be done."
-        }
+        },
+        "plantilla": "plan.md"
       },
       "tareas": {
         "nombre": "tasks.md",
@@ -498,7 +519,8 @@
         "descripcion": {
           "es": "Las tareas del cambio.",
           "en": "The tasks of the change."
-        }
+        },
+        "plantilla": "tasks.md"
       },
       "cierre": {
         "nombre": "closing.md",
@@ -506,7 +528,8 @@
         "descripcion": {
           "es": "La nota de cierre con la salida de las pruebas.",
           "en": "The closing note with the test output."
-        }
+        },
+        "plantilla": "closing.md"
       },
       "accionExterna": {
         "nombre": "external-action-{action}.md",
@@ -877,6 +900,44 @@
           "S-registrar-intencion"
         ],
         "en": "intention.md"
+      },
+      "proposal.md": {
+        "usan": [
+          "S-proponer-cambio",
+          "S-incorporar-cambio",
+          "P-017"
+        ],
+        "en": "proposal.md"
+      },
+      "deltas.md": {
+        "usan": [
+          "S-proponer-cambio",
+          "S-incorporar-cambio",
+          "P-017"
+        ],
+        "en": "deltas.md"
+      },
+      "plan.md": {
+        "usan": [
+          "S-planificar",
+          "P-017"
+        ],
+        "en": "plan.md"
+      },
+      "tasks.md": {
+        "usan": [
+          "S-planificar",
+          "P-017"
+        ],
+        "en": "tasks.md"
+      },
+      "closing.md": {
+        "usan": [
+          "S-incorporar-cambio",
+          "S-cierre",
+          "P-017"
+        ],
+        "en": "closing.md"
       },
       "protected-tests.yaml": {
         "usan": [

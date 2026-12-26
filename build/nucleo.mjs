@@ -1031,7 +1031,7 @@ y para una existente. En \`catalogo.json\`, el campo \`pasos\` de cada una enlaz
 ## Cuando la aplicación ya funciona: el mapa de valor
 
 \`metodo/value-map/es.json\` (en inglés, \`en.json\`) dice qué tiene una aplicación bien hecha y casi nunca se pide: 118 valores en
-ocho plantas, cada uno con cuándo se da por hecho (\`done\`) y qué piezas lo resuelven (\`pieces\`), y otros 118 que dependen de un
+ocho plantas, cada uno con cuándo se da por hecho (\`done\`) y qué piezas lo resuelven (\`pieces\`), y otros 120 que dependen de un
 momento o de la conversación (\`rest\`). La skill S-mapa-valor explica cómo usarlo y el hook H-10 no deja terminar mientras quede
 trabajo en lo que la persona haya pedido; antes de dar algo por hecho, ejecuta las pruebas del proyecto. Con su permiso, instala los dos y copia junto al programa
 el mapa, como \`value-map.json\`, y \`metodo/value-map/page.html\`, como \`value-map-page.html\`. Con ella escribe \`docs/value-map.html\`,

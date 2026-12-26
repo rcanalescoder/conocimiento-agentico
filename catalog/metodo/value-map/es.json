@@ -1,6 +1,6 @@
 {
  "format": "value-map/1",
- "version": "1.0",
+ "version": "1.1",
  "language": "es",
  "floors": [
   {
@@ -72,6 +72,10 @@
   {
    "id": "from-the-start",
    "name": "Solo al empezar desde el catálogo"
+  },
+  {
+   "id": "existing-work",
+   "name": "Cuando la aplicación va a hacer un trabajo de personas"
   }
  ],
  "values": [
@@ -126,7 +130,7 @@
    "id": "V-011",
    "floor": "agreement",
    "value": "Los requisitos de calidad se revisan expresamente y los descartes quedan justificados.",
-   "done": "Al revisar cada función, consta una evaluación de las nueve características de la norma de calidad del producto ISO/IEC 25010. Cada característica remite a un requisito medible y su prueba, o aporta una justificación verificable para descartarla en el uso previsto.",
+   "done": "Al revisar cada función, consta una evaluación de las nueve características de la norma de calidad del producto ISO/IEC 25010. Cada característica remite a un requisito medible y su prueba, o aporta una justificación verificable para descartarla en el uso previsto. Si hay pantalla, una prueba completa la tarea principal solo con el teclado, corrigiendo un error por el camino.",
    "question": "¿Qué condiciones de rapidez, facilidad de uso, seguridad y recuperación necesitas, y cuáles de las condiciones descartadas quieres mantener?",
    "needs": [
     "decision"
@@ -394,7 +398,7 @@
    "id": "V-164",
    "floor": "ontologies",
    "value": "Las palabras del método (intención, requisito, caso, ratificar…) significan lo mismo en todos tus proyectos y están escritas en el propio proyecto.",
-   "done": "Al abrir las definiciones del proyecto, aparecen propósito, intención, cambio, requisito, caso, prueba, decisión, contrato, evidencia y ratificación con el significado compartido. El cotejo con la referencia común y extractos identificados de todos los proyectos declarados confirma su coherencia; si no existen otros, queda constancia expresa.",
+   "done": "Al abrir las definiciones del proyecto, aparecen propósito, intención, cambio, requisito, caso, prueba, decisión, contrato, evidencia y ratificación con el significado compartido. El cotejo con la referencia común, conservada sin cambios y con su edición, y extractos identificados de todos los proyectos declarados confirma su coherencia; si no existen otros, queda constancia expresa.",
    "question": "¿En qué otros proyectos usas este método y qué definiciones y ejemplos podemos comparar para comprobar que las palabras significan lo mismo?",
    "needs": [
     "decision"
@@ -792,7 +796,7 @@
    "id": "V-039",
    "floor": "data",
    "value": "Se comprueba qué sucede cuando dos operaciones actúan simultáneamente sobre los mismos datos, cuando aplica.",
-   "done": "Se lanzan a la vez altas compatibles y cambios incompatibles sobre los mismos datos. Las altas compatibles permanecen; si compiten por una clave única, solo prospera una y la otra recibe el rechazo acordado. Nada se pierde en silencio, y se comprueba tras reiniciar. Para descartarlo, se demuestra que ninguna operación puede coincidir con otra.",
+   "done": "Se lanzan a la vez altas compatibles y cambios incompatibles sobre los mismos datos. Las altas compatibles permanecen; si compiten por una clave única, solo prospera una y la otra recibe el rechazo acordado. Una copia descargada desde una ventana antigua recoge lo que otra ya había guardado. Nada se pierde en silencio, y se comprueba tras reiniciar. Para descartarlo, se demuestra que ninguna operación puede coincidir con otra.",
    "pieces": [
     "P-144"
    ]
@@ -811,7 +815,7 @@
    "id": "V-042",
    "floor": "data",
    "value": "Se comprueban vencimientos, cambios de fecha y datos antiguos cuando el paso del tiempo afecta al comportamiento.",
-   "done": "Con fechas controladas se ejecutan cambios de día, mes y año, años bisiestos, vencimientos y cambios de hora pertinentes. Al reabrir datos antiguos, los resultados corresponden al periodo correcto y se cumplen los plazos; descartarlo exige demostrar que ninguna regla depende del tiempo.",
+   "done": "Con fechas controladas se ejecutan cambios de día, mes y año, años bisiestos, vencimientos y cambios de hora pertinentes. Al reabrir datos antiguos, los resultados corresponden al periodo correcto y se cumplen los plazos, incluido el de conservación de datos personales; descartarlo exige demostrar que ninguna regla depende del tiempo.",
    "pieces": [
     "P-144"
    ]
@@ -839,7 +843,7 @@
    "id": "V-094",
    "floor": "data",
    "value": "La vuelta a una versión anterior se ensaya con los datos ya migrados antes del despliegue.",
-   "done": "Antes de publicar, se ejecuta la versión nueva, se convierten los datos y se arranca la anterior sobre esos mismos datos. Las instrucciones y resultados fechados demuestran consultas correctas sin restaurar copias antiguas. Se descarta si se acredita que no existe versión anterior o que el cambio no convierte datos.",
+   "done": "Antes de publicar, se ejecuta la versión nueva, se convierten los datos y se arranca la anterior sobre esos mismos datos. Las instrucciones y resultados fechados demuestran consultas correctas sin restaurar copias antiguas. Si ambas versiones pueden estar abiertas a la vez, guardar con la antigua, la nueva y otra vez la antigua no pierde nada. Se descarta si se acredita que no existe versión anterior o que el cambio no convierte datos.",
    "pieces": [
     "P-047",
     "S-versiones-coordinadas"
@@ -849,7 +853,7 @@
    "id": "V-095",
    "floor": "data",
    "value": "La recuperación de una copia se prueba en un entorno separado, comprobando datos y una operación nueva de la aplicación.",
-   "done": "Se restaura una copia en un entorno separado, se arranca la aplicación y se comparan recuentos, valores y registros con el original. Una escritura nueva permanece tras reiniciar; si la aplicación solo consulta, se repite una consulta conocida. El original sigue intacto. Para descartarlo, se demuestra que no hay información persistente que recuperar.",
+   "done": "Se restaura una copia en un entorno separado, se arranca la aplicación y se comparan recuentos, valores y registros con el original. Una escritura nueva permanece tras reiniciar; si la aplicación solo consulta, se repite una consulta conocida. El original sigue intacto, también si la copia se descarga desde una ventana antigua. Para descartarlo, se demuestra que no hay información persistente que recuperar.",
    "pieces": [
     "P-148"
    ]
@@ -970,7 +974,7 @@
    "id": "V-065",
    "floor": "security",
    "value": "Los datos sensibles se identifican y se sigue su recorrido para comprobar dónde pueden mostrarse, guardarse o enviarse.",
-   "done": "Se abre la relación de datos sensibles y sus destinos permitidos; con información ficticia se recorre su presentación, transmisión, almacenamiento, copias, exportaciones y registros. Cada recorrido respeta los permisos; descartarlo exige revisar todos los datos tratados y justificar que ninguno es sensible.",
+   "done": "Se abre la relación de datos sensibles, sus destinos permitidos y el plazo de conservación de los personales; con información ficticia se recorre su presentación, transmisión, almacenamiento, copias, exportaciones y registros. Cada recorrido respeta los permisos; descartarlo exige revisar todos los datos tratados y justificar que ninguno es sensible.",
    "pieces": [
     "S-datos-sensibles"
    ]
@@ -2863,6 +2867,28 @@
    "do": "Registrar el identificador real, su versión y su huella.",
    "pieces": [
     "P-142"
+   ]
+  },
+  {
+   "id": "V-237",
+   "moment": "existing-work",
+   "value": "Si el mismo hecho llega por dos sitios, te enteras cuando no coinciden.",
+   "when": "La aplicación recibe datos de otra, como los movimientos del banco o los pedidos de una tienda.",
+   "do": "Comparar registro a registro, no solo los totales, y enseñar lo que falta, sobra o difiere sin corregirlo por su cuenta. Probarlo con dos diferencias opuestas que dejen el mismo total.",
+   "pieces": [
+    "P-030",
+    "P-144"
+   ]
+  },
+  {
+   "id": "V-238",
+   "moment": "conversation",
+   "value": "Lo que ya corregiste una vez no tienes que volver a corregirlo en la siguiente conversación.",
+   "when": "Has corregido al agente más de una vez en la misma conversación.",
+   "do": "Guardar pocas lecciones, con tus palabras y los casos en los que valen, y solo las que apruebes. Proponerte después dónde llevarlas y esperar a que lo apruebes.",
+   "pieces": [
+    "S-recoger-correcciones",
+    "S-aplicar-aprendizaje"
    ]
   }
  ]

@@ -11,8 +11,9 @@
 // Cuando has pedido que se arregle algo y hay valores dados por hechos, ejecuta las pruebas del proyecto. Mientras fallen, ninguno
 // cuenta como hecho. Usa la orden "check" de la raíz. Si no existe, la de "tests" en project.json o el "test" de package.json.
 // Esas órdenes son del proyecto y hacen lo que diga el proyecto. Aparte de eso, no cambia nada más, no usa la red y no lanza agentes.
-// Lee de .claude/hooks/project.json (o de .codex/hooks/): tests, minutes.
-// A mano: echo '{}' | node .claude/hooks/value-gate.mjs --page   → solo pone la página al día y dice dónde está.
+// Si lo que escriben las pruebas nombra los casos (FR-001-C01), comprueba también que se han ejecutado todos los aprobados.
+// Lee de .claude/hooks/project.json (o de .codex/hooks/): tests, minutes, approved.
+// A mano: echo '{}' | node .claude/hooks/value-gate.mjs --page   → solo pone la página al día y dice dónde está. No ejecuta las pruebas.
 import { spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { closeSync, existsSync, lstatSync, mkdtempSync, openSync, readdirSync, readFileSync, realpathSync, rmSync, statSync, writeFileSync } from 'node:fs';
@@ -25,6 +26,7 @@ const VUELTAS = 3;  // veces que se insiste en los mismos valores sin que se cie
 const PARADAS = 5;  // veces seguidas que devuelve trabajo sin que se cierre nada nuevo; después lo deja y te lo cuenta
 const REPETIDA = 4; // valores que pueden apoyarse en la misma línea o en la misma revisión
 const MINUTOS = 5;  // lo que espera a las pruebas; se cambia con "minutes" en project.json, hasta 9
+const APROBADAS = 'tests/protected-tests.yaml'; // la lista de pruebas aprobadas; se cambia con "approved" en project.json
 const OFERTAS = 4;  // veces por sesión que recuerda que falta ofrecértelo
 const FOTOS = 12;   // días que guarda la página para comparar; la primera no se pierde nunca
 
@@ -46,7 +48,12 @@ const ESTADO = 'docs/value-map.json';
 const PAGINA = 'docs/value-map.html';
 
 const deja = (aviso) => { if (aviso) console.log(JSON.stringify({ systemMessage: aviso })); process.exit(0); };
-const devuelve = (motivo) => { console.log(JSON.stringify({ decision: 'block', reason: motivo })); process.exit(0); };
+// Si no puede recordar lo que ya ha dicho, solo insiste una vez por turno: si no, el agente no podría terminar nunca.
+let sinMemoria = false;
+const devuelve = (motivo) => {
+  if (sinMemoria && entrada.stop_hook_active) deja('H-10: no puede recordar lo que ya ha dicho en esta sesión, así que no insiste más y el mapa de valor queda sin comprobar del todo.');
+  console.log(JSON.stringify({ decision: 'block', reason: motivo })); process.exit(0);
+};
 
 try {
   const rutaMapa = join(dirname(fileURLToPath(import.meta.url)), 'value-map.json');
@@ -71,14 +78,12 @@ try {
   const sesion = typeof entrada.session_id === 'string' && entrada.session_id;
   const memoria = join(tmpdir(), `value-gate-${createHash('sha256').update(raiz + sesion).digest('hex').slice(0, 24)}.json`);
   let recuerdo = {};
+  sinMemoria = !sesion;
   if (sesion) try { recuerdo = JSON.parse(readFileSync(memoria, 'utf8')) || {}; } catch { /* primera vez */ }
   const guarda = (cambio) => {
     recuerdo = { ...recuerdo, ...cambio };
     if (!sesion) return;
-    // Sin poder apuntar lo que ya ha dicho, solo insiste una vez por turno: si no, el agente no podría terminar nunca.
-    try { writeFileSync(memoria, JSON.stringify(recuerdo)); } catch {
-      if (entrada.stop_hook_active) deja('H-10: no se puede escribir en la carpeta temporal, así que el mapa de valor queda sin comprobar del todo.');
-    }
+    try { writeFileSync(memoria, JSON.stringify(recuerdo)); } catch { sinMemoria = true; }
   };
 
   if (roto) {
@@ -158,9 +163,15 @@ try {
     try { if (largo(JSON.parse(readFileSync(join(raiz, 'package.json'), 'utf8')).scripts.test, 1)) return 'npm test --silent'; } catch { /* no hay package.json o no declara pruebas */ }
     return '';
   }
-  // La huella de los ficheros del proyecto, sin leerlos: si nada ha cambiado desde que pasaron las pruebas, no se repiten.
+  // La huella de los ficheros del proyecto, sin leerlos, y del estado de Git: si nada ha cambiado desde que pasaron las pruebas, no se repiten.
+  // Una aprobación puede depender de en qué commit está el proyecto. Si Git no contesta, no se da nada por igual y las pruebas se repiten.
   function huella() {
     const suma = createHash('sha256'); let n = 0;
+    if (existsSync(join(raiz, '.git'))) for (const args of [['rev-parse', '--symbolic-full-name', 'HEAD'], ['for-each-ref'], ['ls-files', '--stage'], ['log', '-1', '--format=%H']]) {
+      const g = spawnSync('git', args, { cwd: raiz, encoding: 'utf8', maxBuffer: 1 << 26 });
+      if (g.error || (g.status !== 0 && args[0] !== 'log')) return '';
+      suma.update(`${g.status}\0${g.stdout}\0`);
+    }
     const recorre = (d) => {
       for (const e of readdirSync(d, { withFileTypes: true }).sort((a, b) => (a.name < b.name ? -1 : 1))) {
         const f = join(d, e.name);
@@ -172,9 +183,28 @@ try {
     };
     try { recorre(raiz); return suma.digest('hex'); } catch { return ''; }
   }
+  // Los casos aprobados que no se han ejecutado, según lo que han escrito las pruebas. No cuentan las líneas que solo anuncian una prueba
+  // (# Subtest: …, === RUN …, ▶ …) ni los comentarios. Si un caso sale omitido, hace falta además una línea que diga que ha pasado.
+  // Si no nombra ninguno, no se puede saber y no se dice nada: hay programas de pruebas que no escriben los nombres.
+  function sinEjecutar(texto, approved) {
+    const ID = '[A-Z][A-Z0-9]*(?:-[A-Z0-9]+)*-C\\d+';
+    let lista;
+    try { lista = readFileSync(join(raiz, largo(approved, 1) ? approved.trim() : APROBADAS), 'utf8').replace(/(^|\s)#.*$/gm, ''); } catch { return []; }
+    const vistos = new Set(), pasados = new Set(), omitidos = new Set();
+    for (const l of texto.split('\n')) {
+      if (/^\s*(#|\/\/|=== |▶(?!.*\(\d[\d.]*\s*m?s\)))/.test(l)) continue;
+      const omitida = /#\s*(skip|todo)\b|[[(]\s*skipped\b|\.\.\. ?skipped\b|^\s*[﹣↓○]/i.test(l) || /\bSKIP(PED)?\b/.test(l);
+      for (const c of l.match(new RegExp(`(?<![\\w-])${ID}(?![\\w-])`, 'g')) || []) {
+        (omitida ? omitidos : vistos).add(c);
+        if (!omitida && /^\s*(ok\b|[✔✓√✅▶]|--- PASS|PASS\b)|\bPASSED\b|\.\.\. ?ok\b/.test(l)) pasados.add(c);
+      }
+    }
+    const aprobados = new Set([...lista.matchAll(new RegExp(`\\bcase["']?\\s*:\\s*["']?(${ID})(?![\\w-])`, 'g'))].map((m) => m[1]));
+    return [...aprobados].filter((c) => (omitidos.has(c) ? !pasados.has(c) : !vistos.has(c) && vistos.size + omitidos.size));
+  }
   // Devuelve null si pasan, o qué ha fallado con el final de lo que han escrito.
   function pruebas() {
-    const { tests, minutes } = ajustes(), orden = ordenDePruebas(tests);
+    const { tests, minutes, approved } = ajustes(), orden = ordenDePruebas(tests);
     if (!orden) return ['no hay ninguna orden que ejecute las pruebas del proyecto', 'Crea en la raíz un programa ejecutable llamado "check" que pase todas las pruebas y termine con error si alguna falla.'];
     const antes = huella();
     if (antes && antes === recuerdo.verde) return null;
@@ -187,14 +217,37 @@ try {
       if (r.pid && process.platform !== 'win32') try { process.kill(-r.pid, 'SIGKILL'); } catch { /* no quedaba nada */ }
       texto = readFileSync(diario, 'utf8');
     } finally { closeSync(salida); rmSync(carpeta, { recursive: true, force: true }); }
-    if (!r.error && r.status === 0) { guarda({ verde: huella() }); return null; }
-    const fin = texto.replace(/\x1b\[[0-9;]*m/g, '').trim().split('\n').slice(-20).join('\n').slice(-2000);
+    texto = texto.replace(/\x1b\[[0-9;]*m/g, '');
+    if (!r.error && r.status === 0) {
+      const faltan = sinEjecutar(texto, approved);
+      if (!faltan.length) { guarda({ verde: huella() }); return null; }
+      const cuales = faltan.slice(0, 12).join(', ') + (faltan.length > 12 ? ` y ${faltan.length - 12} más` : '');
+      return [`las pruebas del proyecto ("${orden}") terminan bien, pero no han ejecutado todos los casos aprobados`,
+        `Faltan: ${cuales}. Haz que esa orden los ejecute y que cada prueba empiece por el identificador de su caso. No los quites de la lista de aprobados: eso lo decide la persona.`];
+    }
+    const fin = texto.trim().split('\n').slice(-20).join('\n').slice(-2000);
     if (r.error && r.error.code === 'ETIMEDOUT') return [`las pruebas del proyecto («${orden}») no han terminado en ${minutos} minutos`, fin];
     return [`las pruebas del proyecto («${orden}») fallan`, fin || (r.error ? r.error.message : `Terminan con el código ${r.status} y sin escribir nada.`)];
   }
   const hechos = mirados.filter((p) => p.como === 'hecho');
-  const rojo = alcance && Array.isArray(alcance.floors) && alcance.floors.length && largo(alcance.said, 2) && hechos.length ? pruebas() : null;
-  if (rojo) for (const p of hechos) reabre(p, `no cuenta como hecho: ${rojo[0]}`);
+  // Primero se mira si la autorización está bien apuntada: sin ella no se ejecuta nada. Con --page tampoco: solo se pone la página al día.
+  const soloPagina = process.argv.includes('--page');
+  const raras = alcance && Array.isArray(alcance.floors) ? alcance.floors.filter((x) => x !== 'all' && !plantas.some((f) => f.id === x)) : [];
+  const sin = alcance && Array.isArray(alcance.floors) && alcance.floors.length ? [
+    raras.length ? `estas plantas no existen: ${raras.join(', ')} (valen all, ${plantas.map((f) => f.id).join(', ')})` : '',
+    largo(alcance.said, 2) ? '' : 'falta "said", las palabras con las que lo pidió la persona',
+    /^\d{4}-\d{2}-\d{2}/.test(alcance.date || '') ? '' : 'falta "date", el día en que lo pidió'
+  ].filter(Boolean).join('; ') : 'nada pedido';
+  const texto = (t) => (typeof t === 'string' && t.trim() ? t.trim() : undefined);
+  const ejecuta = !sin && !soloPagina && hechos.length > 0;
+  const rojo = ejecuta ? pruebas() : null;
+  // Si ahora no se ejecutan, vale lo que dejó escrito la última vez: un fallo sigue siéndolo hasta que las pruebas pasen,
+  // y con algo pedido solo está hecho lo que ya se confirmó con las pruebas en verde (en la página, "ok").
+  const anterior = ejecuta ? {} : leePagina().datos || {}, fallo = rojo ? rojo[0] : texto(anterior.tests);
+  const pedido = Boolean(alcance && Array.isArray(alcance.floors) && alcance.floors.length);
+  const confirmado = (id) => (ejecuta ? !rojo : Boolean(anterior.now && anterior.now[id] && anterior.now[id].ok));
+  if (fallo) for (const p of hechos) reabre(p, `no cuenta como hecho: ${fallo}`);
+  else if (pedido) for (const p of hechos) if (!confirmado(p.id)) reabre(p, 'falta que pasen las pruebas del proyecto, que se ejecutan cuando el agente va a terminar');
 
   // Se cuenta por valores: uno con partes solo cuenta cuando están resueltas todas.
   const cuentaValores = (lista) => {
@@ -206,6 +259,15 @@ try {
     return n;
   };
 
+  // Lo que guarda la página que ya existe. Si no la ha escrito este programa o no se puede leer, dice por qué.
+  function leePagina() {
+    const f = join(raiz, PAGINA);
+    if (!existsSync(f)) return {};
+    let m;
+    try { m = !lstatSync(f).isSymbolicLink() && readFileSync(f, 'utf8').match(/<script type="application\/json" id="value-map-data">([\s\S]*?)<\/script>/); } catch (e) { return { mal: `${PAGINA} no se puede leer (${e.code || e.message})` }; }
+    if (!m) return { mal: `${PAGINA} ya existe y no la ha escrito este programa` };
+    try { return { datos: JSON.parse(m[1]) }; } catch { return { mal: `${PAGINA} está estropeada; bórrala para volver a crearla` }; }
+  }
   // La página que mira la persona. Solo enseña lo comprobado arriba: si falla al escribirla, el control sigue igual.
   function pinta() {
     const plantilla = join(dirname(rutaMapa), 'value-map-page.html'), salida = join(raiz, PAGINA);
@@ -213,34 +275,29 @@ try {
     if (!Object.keys(valores).length) return `todavía no hay ningún valor apuntado en ${ESTADO}`;
     const carpeta = relative(realpathSync(raiz), realpathSync(dirname(salida)));
     if (carpeta.startsWith('..') || isAbsolute(carpeta)) return 'la carpeta docs está fuera del proyecto';
-    let antes = null;
-    if (existsSync(salida)) {
-      const m = !lstatSync(salida).isSymbolicLink() && readFileSync(salida, 'utf8').match(/<script type="application\/json" id="value-map-data">([\s\S]*?)<\/script>/);
-      if (!m) return `${PAGINA} ya existe y no la ha escrito este programa`;
-      try { antes = JSON.parse(m[1]); } catch { return `${PAGINA} está estropeada; bórrala para volver a crearla`; }
-    }
-    const texto = (t) => (typeof t === 'string' && t.trim() ? t.trim() : undefined);
+    const { datos: antes = null, mal } = leePagina();
+    if (mal) return mal;
     const ahora = {}, estados = {};
     for (const p of mirados) {
       const v = valores[p.id] && typeof valores[p.id] === 'object' ? valores[p.id] : {};
       const empezado = v.status === 'done' || v.status === 'discarded' || v.status === 'ask' || largo(v.blocked, 20) || (Array.isArray(v.evidence) && v.evidence.length);
       const s = { hecho: 'd', descartado: 'x', pregunta: 'a', abierto: empezado ? 'p' : 'n' }[p.como];
       (estados[s] = estados[s] || []).push(p.id);
-      ahora[p.id] = { s, note: texto(v.note), saw: 'dx'.includes(s) ? texto(v.review.saw) : undefined, question: s === 'a' ? texto(v.question) : undefined,
+      ahora[p.id] = { s, ok: s === 'd' && confirmado(p.id) ? true : undefined, note: texto(v.note), saw: 'dx'.includes(s) ? texto(v.review.saw) : undefined, question: s === 'a' ? texto(v.question) : undefined,
         reason: s === 'x' ? texto(v.reason) : undefined, missing: s === 'p' ? p.falta : undefined,
         evidence: 'dp'.includes(s) && Array.isArray(v.evidence) ? v.evidence.filter((e) => e && texto(e.file) && texto(e.text)).map((e) => ({ file: e.file, text: e.text })) : undefined };
     }
     const cuando = new Date().toISOString();
     const fotos = antes && Array.isArray(antes.shots) ? antes.shots : [], ultima = fotos[fotos.length - 1];
     if (!ultima || JSON.stringify(ultima.states) !== JSON.stringify(estados)) {
-      // La primera foto queda fija cuando la persona contesta; después se guarda una por día.
-      if (ultima && (fotos.length === 1 ? !antes.scope : ultima.when.slice(0, 10) === cuando.slice(0, 10))) fotos.pop();
+      // La primera foto, lo que ya había, se afina hasta que la persona contesta; después se guarda una por día.
+      if (ultima && (fotos.length === 1 ? !antes.scope && !pedido : ultima.when.slice(0, 10) === cuando.slice(0, 10))) fotos.pop();
       fotos.push({ when: cuando, states: estados });
       while (fotos.length > FOTOS) fotos.splice(1, 1);
     }
     const datos = JSON.parse(JSON.stringify({ lang: mapa.language, app: texto(estado.app) || basename(raiz), when: antes ? antes.when : cuando,
       scope: alcance && Array.isArray(alcance.floors) ? { floors: alcance.floors, said: texto(alcance.said), date: texto(alcance.date) } : undefined,
-      floors: mapa.floors, values: mapa.values.map((v) => ({ id: v.id, floor: v.floor, value: v.value, done: v.done, parts: v.parts && v.parts.map((p) => ({ id: p.id, value: p.value })) })), now: ahora, shots: fotos }));
+      floors: mapa.floors, values: mapa.values.map((v) => ({ id: v.id, floor: v.floor, value: v.value, done: v.done, parts: v.parts && v.parts.map((p) => ({ id: p.id, value: p.value })) })), now: ahora, shots: fotos, tests: fallo }));
     const escrita = (d) => readFileSync(plantilla, 'utf8').replace('{{lang}}', () => mapa.language).replace('{{data}}', () => JSON.stringify(d).replace(/</g, '\\u003c'));
     if (antes && readFileSync(salida, 'utf8') === escrita(datos)) return '';
     writeFileSync(salida, escrita({ ...datos, when: cuando }));
@@ -248,7 +305,7 @@ try {
   }
   let pagina;
   try { pagina = pinta(); } catch (error) { pagina = error.message; }
-  if (process.argv.includes('--page')) deja(pagina ? `H-10: no se ha podido escribir la página (${pagina}).` : `El mapa está en ${PAGINA}. Se abre con el navegador, sin conexión.`);
+  if (soloPagina) deja(pagina ? `H-10: no se ha podido escribir la página (${pagina}).` : `El mapa está en ${PAGINA}. Se abre con el navegador, sin conexión. Ahora no se han ejecutado las pruebas del proyecto: se ejecutan cuando el agente va a terminar.`);
 
   // 1. Todavía no consta la respuesta de la persona.
   if (!alcance || !Array.isArray(alcance.floors)) {
@@ -268,12 +325,6 @@ try {
 
   // 2. Solo se trabaja en las plantas que ha pedido, y tiene que constar cómo lo pidió.
   if (!alcance.floors.length) deja();
-  const raras = alcance.floors.filter((x) => x !== 'all' && !plantas.some((f) => f.id === x));
-  const sin = [
-    raras.length ? `estas plantas no existen: ${raras.join(', ')} (valen all, ${plantas.map((f) => f.id).join(', ')})` : '',
-    largo(alcance.said, 2) ? '' : 'falta "said", las palabras con las que lo pidió la persona',
-    /^\d{4}-\d{2}-\d{2}/.test(alcance.date || '') ? '' : 'falta "date", el día en que lo pidió'
-  ].filter(Boolean).join('; ');
   if (sin) {
     if (recuerdo.alcance === sin) deja(`H-10: lo que pediste no está bien apuntado en ${ESTADO} (${sin}), así que el mapa de valor queda sin comprobar.`);
     guarda({ alcance: sin });

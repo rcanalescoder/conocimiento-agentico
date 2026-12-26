@@ -230,6 +230,9 @@ function svgFlujo() {
 
 
 // ---------- ejemplos y vídeos: los datos están en ejemplos-y-videos.json ----------
+// Cuántos valores tiene el mapa: se cuentan, no se escriben a mano.
+const MAPA_VALOR = JSON.parse(fs.readFileSync(new URL('../../catalog/metodo/value-map/es.json', import.meta.url), 'utf8'));
+const VALORES = MAPA_VALOR.values.length + MAPA_VALOR.rest.length;
 const EYV = JSON.parse(fs.readFileSync(new URL('./ejemplos-y-videos.json', import.meta.url), 'utf8'));
 const URL_PROY = 'https://hardment.com/proyectos/', URL_PROY_EN = 'https://hardment.com/en/proyectos/';
 // Una tarjeta de vídeo con su propia miniatura: YouTube solo se carga si la persona lo autoriza en el diálogo compartido.
@@ -405,7 +408,7 @@ ${el('p', 'Cómo llegan al catálogo las mejoras de cada proyecto, quién las re
   const G = {}, guarda = o => (Object.assign(G, o), '');
   const P_KICKER = el('p', 'Activos agénticos de hardMent', 'Agentic assets by hardMent', 'class="kicker"');
   const P_H1 = el('h1', 'Catálogo de activos agénticos', 'Agentic assets catalogue', 'id="portada-t"');
-  const P_ENTRADILLA = el('p', `El edificio reúne <span data-cifra="capacidades">${CG.cifras.capacidades}</span> capacidades en <span data-cifra="dimensiones">14</span> plantas. Si sabes qué necesitas, puedes buscar una tarea concreta. Para revisar tu aplicación, el <a href="mapa-de-activos.html">Mapa de valor</a> agrupa 236 valores en 11 temas. De ellos, 118 se pueden comprobar dentro del proyecto y se reparten en ocho plantas.`, `The building groups <span data-cifra="capacidades">${CG.cifras.capacidades}</span> capabilities across <span data-cifra="dimensiones">14</span> floors. If you know what you need, you can look up a specific task. To review your application, use the <a href="mapa-de-activos.html">value map</a>. It groups 236 values under 11 headings. Of these, 118 can be checked in a project and are grouped into eight floors.`, 'class="entradilla"');
+  const P_ENTRADILLA = el('p', `El edificio reúne <span data-cifra="capacidades">${CG.cifras.capacidades}</span> capacidades en <span data-cifra="dimensiones">14</span> plantas. Si sabes qué necesitas, puedes buscar una tarea concreta. Para revisar tu aplicación, el <a href="mapa-de-activos.html">Mapa de valor</a> agrupa ${VALORES} valores en 11 temas. De ellos, 118 se pueden comprobar dentro del proyecto y se reparten en ocho plantas.`, `The building groups <span data-cifra="capacidades">${CG.cifras.capacidades}</span> capabilities across <span data-cifra="dimensiones">14</span> floors. If you know what you need, you can look up a specific task. To review your application, use the <a href="mapa-de-activos.html">value map</a>. It groups ${VALORES} values under 11 headings. Of these, 118 can be checked in a project and are grouped into eight floors.`, 'class="entradilla"');
   const P_NOPROD = el('p', NOPROD_ES, NOPROD_EN, 'class="portada__experimental"', 'comun.noProduccion');
   // La edición (versión, huella y fecha) va en tres líneas y, debajo, el modelo del proyecto; sistema.js y versiones.js las refrescan con lo publicado.
   const P_TIPO = el('h2', 'Edición general', 'General edition', 'class="cat__tipo"');
@@ -1209,9 +1212,26 @@ ${g('Escaneo de secretos', 'Secret scan', 'Una revisión automática que busca c
   const fila = (v, vEn, et, etEn, pasa, pasaEn, estrena, estrenaEn) => `<tr><td>${el('span', v, vEn)}</td><td>${el('span', et, etEn)}</td><td>${el('span', pasa, pasaEn)}</td><td>${el('span', estrena, estrenaEn)}</td></tr>`;
   const V = Object.fromEntries(EYV.videos.map(v => [v.id, v]));
   const g = V.gastos;
+  // El primero es el vídeo corto, que se reproduce en la portada de hardMent. Solo hay versión en castellano.
+  const INSISTIR = 'https://hardment.com/#insistir', alt = ['Portada del vídeo: tu agente te entrega una aplicación que funciona. Es solo la planta baja.', 'Title card of the video, in Spanish: your agent delivers an application that works. That is only the ground floor.'];
   const body = `
-${bloqueVideo(`${el('p', 'Vídeos del sistema', 'System videos', 'class="kicker"')}
-${el('h1', g.titulo[0], g.titulo[1], 'id="video-t"')}
+<section class="seccion video" id="primero" aria-labelledby="primero-t">
+<div class="envoltorio video__rejilla">
+<div class="video__texto">
+${el('p', 'Empieza por este vídeo · 2 min 22 s', 'Start with this video · 2 min 22 s · in Spanish', 'class="kicker"')}
+${el('h1', 'Cuando insistes, la aplicación mejora', 'Keep asking and the app gets better', 'id="primero-t"')}
+${el('p', 'Tu agente te entrega una aplicación que funciona, pero le faltan cosas que no sabes que tienes que pedir. El vídeo cuenta cómo encontrarlas con el mapa de valor y qué pasa cuando sigues pidiendo.', 'Your agent delivers an application that works, but it lacks things you do not know you should ask for. The video shows how to find them with the value map and what happens when you keep asking.')}
+<p class="caso-destacado__acciones"><a class="boton boton--principal" href="${INSISTIR}" rel="noopener">${el('span', 'Ver el vídeo', 'Watch the video')}</a> <a class="boton" href="caso.html#valor-medido">${el('span', 'Ver el ejemplo completo', 'See the full example')}</a></p>
+</div>
+<figure class="video__marco">
+<div class="video__pantalla"><img src="recursos/video-insistir-es.webp" width="1280" height="720" decoding="async" alt="${alt[0]}" ${lab(alt[0], alt[1])}><a class="video__play" href="${INSISTIR}" rel="noopener" tabindex="-1" aria-hidden="true"><span class="video__boton"><span class="video__icono">▶</span>${el('span', 'Ver el vídeo · 2 min', 'Watch the video · 2 min', 'class="video__rotulo"')}</span></a></div>
+<figcaption>${el('span', 'Locución sintética a partir de la voz autorizada de Roberto Canales Mora.', 'Synthetic narration using Roberto Canales Mora\'s voice, with his permission.')}</figcaption>
+</figure>
+</div>
+</section>
+
+${bloqueVideo(`${el('p', 'Los tickets de gastos', 'The expense receipts', 'class="kicker"')}
+${el('h2', g.titulo[0], g.titulo[1], 'id="video-t"')}
 ${el('p', g.texto[0], g.texto[1])}
 <p><a class="boton boton--principal" href="${URL_PROY}${g.enlace[0]}.html" rel="noopener">${el('span', g.enlace[1], g.enlace[2])}</a></p>`, { es: g.es, en: g.en, img: g.imagen, min: g.minutos[0], alt: [g.titulo[0], g.titulo[1]] })}
 

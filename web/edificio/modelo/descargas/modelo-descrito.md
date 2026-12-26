@@ -769,15 +769,21 @@ Indica qué carpetas pertenecen a cada parte y qué funciones utiliza una parte 
 
 ### Lecciones (`lessons`)
 
-Vincula lo observado al cerrar un cambio con la corrección que conviene hacer en una regla, una especificación o el código.
+Reúne lo aprendido al cerrar un cambio o al corregir una conversación, con los casos en los que vale y la corrección que conviene hacer en una regla, una especificación o el código. Cada lección es una entrada con sus campos y sus tres apartados.
 
 - Fichero: `docs/lessons.md`
 - Lo escribe: `agent`, `person`
 - Se relaciona con: `logbook`, `change`, `requirement`
 
-- `evidence` — Hecho y evidencia. Describe lo ocurrido y enlaza la prueba o el registro que lo demuestra.
-- `lesson` — Qué hemos aprendido. Explica cómo interpretas el resultado y hasta dónde se aplica.
-- `action` — Cambio que se propone. Indica qué harías de otra manera y cómo comprobarías el resultado.
+- `status` — Estado. pendiente | aplicado | descartado
+- `kind` — Clase. experiencia | norma confirmada por la persona
+- `origin` — Fecha y origen. [día y cambio, incidencia o conversación]
+- `destination` — Destino. [regla, prueba, hook, skill o instrucción donde se aplica, con su commit; vacío mientras esté pendiente]
+- `applies-when` — Se aplica cuando. [casos como el que se vio]
+- `not-when` — No se aplica cuando. [casos distintos; si no se sabe, escribir «solo se ha visto en este caso»]
+- `evidence` — Hecho y evidencia. Describe lo ocurrido y enlaza la prueba o el registro que lo demuestra. Si es algo que dijo la persona, sus palabras entre comillas. Si solo lo recuerda el agente, dilo.
+- `lesson` — Qué hemos aprendido. Explica qué se probó, qué no sirvió y qué funcionó.
+- `action` — Cambio que se propone. Indica qué harías de otra manera y cómo comprobarías el resultado. Al retirar una lección, el motivo y cuál la sustituye.
 
 ### Política de integración (`integration-policy`)
 

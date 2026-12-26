@@ -2,11 +2,13 @@ Quiero una aplicación que se pueda usar pronto y saber qué le falta para estar
 
 Mira primero esta carpeta. Si está vacía, construye la aplicación que describo al final. Si ya hay una, no la rehagas: entiéndela y compárala. Dime en una frase cuál de los dos casos has encontrado y sigue sin esperar.
 
-En los dos casos, guarda mi petición en `intentions/` con mis palabras y la fecha, apunta en `logbook.md` lo que vayas decidiendo y los supuestos, y conserva mis cambios sin mezclarlos con los tuyos. Si el proyecto ya guarda esto en otro sitio, usa ese. Decide tú lo técnico sencillo. Reúne las decisiones que solo yo pueda tomar y que cambien el resultado. Pregúntamelas todas de una vez, sin sugerirme las respuestas. Mientras contesto, avanza en lo que no dependa de ellas. Mi respuesta vale para lo que me enseñaste, no para reglas que añadas después.
+En los dos casos, guarda mi petición en `intentions/` con mis palabras y la fecha (sin claves ni datos que identifiquen a alguien, y marcando lo que quites), apunta en `logbook.md` lo que vayas decidiendo y los supuestos, y conserva mis cambios sin mezclarlos con los tuyos. Si el proyecto ya guarda esto en otro sitio, usa ese. Decide tú lo técnico sencillo. Reúne las decisiones que solo yo pueda tomar y que cambien el resultado. Pregúntamelas todas de una vez, sin sugerirme las respuestas. Mientras contesto, avanza en lo que no dependa de ellas. Mi respuesta vale para lo que me enseñaste, no para reglas que añadas después.
+
+Si la aplicación va a hacer o decidir algo que hoy hacen personas, pregúntame también, junto a lo demás, si hay registros de casos ya resueltos, qué ha cambiado hace poco o va a cambiar en la forma de decidirlos y qué error no puede ocurrir nunca. Lo que siempre se ha hecho no es una regla hasta que yo lo confirme.
 
 Si la carpeta está vacía:
 
-- Escribe en `cases/` unos pocos casos con sus resultados esperados, sacados de lo que te he pedido y no de lo que haga el programa. Incluye repeticiones, datos equivocados y límites.
+- Escribe en `cases/` unos pocos casos con sus resultados esperados, sacados de lo que te he pedido y no de lo que haga el programa. Incluye repeticiones, datos equivocados y límites. Guárdalos en Git antes de programar lo que comprueban. Si apruebo algo después de que esté hecho, apúntalo con su fecha real, sin que parezca anterior.
 - Construye una primera versión que se pueda usar. Crea Git local y guarda tus cambios cada vez que algo funcione. Si Git no sabe quién soy, pídemelo sin inventarlo.
 - Prueba tú el uso principal por la misma pantalla que usaré yo: crear, cambiar y volver a abrir para ver que los datos siguen ahí. Reúne esas pruebas en una orden que yo pueda repetir, `./check`.
 

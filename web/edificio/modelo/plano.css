@@ -81,6 +81,8 @@
 .plano__mapa .cable .trazo { stroke-width: 1.85; fill: none; stroke-linejoin: round; stroke-linecap: round; }
 .plano__mapa .cable .halo { stroke: #fff; stroke-width: 5.7; fill: none; stroke-linejoin: round; }
 .plano__mapa .cable .diana { stroke: transparent; stroke-width: 15; fill: none; }
+.plano__mapa .cable--documento .trazo { stroke-width: 1.3; stroke-opacity: .5; }
+.plano__mapa .cable--documento.elegido .trazo, .plano__mapa .cable--documento:hover .trazo { stroke-opacity: 1; }
 .plano__mapa .cable.elegido .trazo, .plano__mapa .cable:hover .trazo { stroke-width: 3.35; }
 .plano__mapa .marco { fill: #fff; stroke: var(--tc); stroke-width: 1.25; }
 .plano__mapa .nodo--sin-fichero .marco { stroke-dasharray: 6 4; }
@@ -100,7 +102,7 @@
 .plano__mapa .muestra--simulada { fill: #ffebdc; }
 .plano__mapa [data-muestra]:hover .muestra { fill: #cde9d9; }
 .plano__mapa .muestra-texto { font-size: 13.5px; font-weight: 700; fill: #225944; }
-.plano__mapa .leyenda { fill: #395572; font-size: 15px; font-weight: 600; }
+.plano__mapa .leyenda { fill: #395572; font-size: 15px; font-weight: 600; paint-order: stroke; stroke: #fff; stroke-width: 6px; }
 .plano__mini { position: absolute; right: 12px; bottom: 12px; width: clamp(118px, 14vw, 230px); max-height: 160px; background: #fff; border: 1px solid #a7bdd3; border-radius: 7px; cursor: crosshair; touch-action: none; }
 .plano__mini--oculto { display: none; }
 .plano__tip { position: absolute; z-index: 4; font-size: 12px; max-width: min(390px, 95%); color: #fff; background: #132f4e; padding: 8px 11px; pointer-events: none; line-height: 1.45; border-radius: 6px; overflow-wrap: anywhere; }

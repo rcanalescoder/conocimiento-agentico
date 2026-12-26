@@ -50,7 +50,7 @@
   const seccion = id => { const i = MD.secciones.findIndex(x => x.id === id); return i < 0 ? id : String(i + 1).padStart(2, '0') + ' ' + MD.secciones[i].titulo; };
   const CAPAS = {
     extra: [t('capaExtra'), '#368379', 'raya'],
-    modelo: [t('capaModelo'), '#2f6da9', ''], calculada: [t('capaCalculada'), '#785397', 'raya'], regla: [t('capaRegla'), '#b66022', 'puntos'],
+    modelo: [t('capaModelo'), '#2f6da9', ''], calculada: [t('capaCalculada'), '#785397', 'raya'], regla: [t('capaRegla'), '#b66022', 'puntos'], documento: [t('capaDocumento'), '#b02a63', 'raya'],
     lector: [t('capaLector'), '#2f6da9', ''], referencia: [t('capaReferencia'), '#b66022', 'puntos'], estructura: [t('capaEstructura'), '#785397', 'raya']
   };
   const colorArista = e => CAPAS[e.capa][1];
@@ -69,9 +69,11 @@
   for (const [r, x] of PL.inicio.textos) TEXTOS.inicio.set(r, x);
   const textoDe = (m, r) => (TEXTOS[m].has(r) ? TEXTOS[m].get(r) : m === 'inicio' ? TEXTOS.cambio.get(r) : undefined);
 
+  // el texto de un documento opcional es el del ejemplo completo: el ejemplo mínimo del plano no lo necesita
+  const opcionalDe = k => (MD.documentos || []).find(d => d.id === k);
   function construir(m) {
     const P = PL[m];
-    const F = P.ficheros.map(f => ({ ...f, texto: f.rol === 'file' ? textoDe(m, f.ruta) || '' : '' }));
+    const F = P.ficheros.map(f => ({ ...f, texto: f.rol === 'file' ? textoDe(m, f.ruta) || '' : f.rol === 'opcional' ? (opcionalDe(f.kind) || { ejemplo: { texto: '' } }).ejemplo.texto : '' }));
     const nodos = g => g.nodos.map(n => ({ ...n, f: F[n.f] }));
     const dirs = new Map([['', []]]);
     const carpeta = partes => {
@@ -121,14 +123,21 @@
       const alturas = Array(ncol).fill(desde);
       for (const n of resto) { const c = alturas.indexOf(Math.min(...alturas)); situar(n, c, alturas[c]); alturas[c] += n.h + hueco; }
     };
-    let sueltosDesde = null;
+    let sueltosDesde = null, docsDesde = null;
     if (!gr.proyecto) {
       for (let c = 0; c < ncol; c++) {
         let bajo = 0;
-        for (const n of objs.filter(o => !o.extra && o.col === c).sort((a, b) => a.y0 - b.y0)) {
+        for (const n of objs.filter(o => !o.extra && !o.opcional && o.col === c).sort((a, b) => a.y0 - b.y0)) {
           situar(n, c, Math.max(n.y0, bajo));
           bajo = n.y + n.h + (conCampos ? 72 : conRefs ? 32 : 24);
         }
+      }
+      // los documentos opcionales, en su franja bajo las columnas y por filas
+      const docs = objs.filter(o => o.opcional);
+      if (docs.length) {
+        docsDesde = fondo + 84;
+        const bajo = Array(ncol).fill(docsDesde);
+        for (const n of docs.sort((a, b) => a.y0 - b.y0 || a.col - b.col)) { situar(n, n.col, bajo[n.col]); bajo[n.col] = n.y + n.h + (conCampos ? 56 : 28); }
       }
       if (gr.conjunto) {
         const extra = objs.filter(n => n.extra).sort((a, b) => b.out.length - a.out.length || (a.f.ruta < b.f.ruta ? -1 : 1));
@@ -150,9 +159,11 @@
     const trazar = rejilla(objs, anchoTotal, alto);
     const pedidas = objs.flatMap(n => n.filas.filter(r => r.e).map(r => ({ a: n, b: at.get(r.e.b), y: r.y, e: r.e })));
     pedidas.forEach(r => { r.coste = Math.abs(r.a.x - r.b.x) + Math.abs(r.y - r.b.y - 24); });
-    pedidas.sort((p, q) => p.coste - q.coste);
+    // los vínculos de los documentos opcionales se trazan al final: los demás conservan su recorrido
+    const tarde = r => (r.e.capa === 'documento' ? 1 : 0);
+    pedidas.sort((p, q) => tarde(p) - tarde(q) || p.coste - q.coste);
     const enlaces = pedidas.map(r => ({ ...r, pts: trazar(r) }));
-    return { nodos: objs, at, enlaces, alto, ancho: anchoTotal, sueltosDesde };
+    return { nodos: objs, at, enlaces, alto, ancho: anchoTotal, sueltosDesde, docsDesde };
   }
 
   function rejilla(nodos, ancho, alto) {
@@ -412,7 +423,7 @@
   }
   function pintarCable(r) {
     const e = r.e, d = r.pts.map((p, i) => (i ? 'L' : 'M') + p.join(' ')).join(' '), estilo = CAPAS[e.capa][2];
-    return s('g', { class: 'cable', 'data-rel': e.id, 'aria-label': rotulo(e) },
+    return s('g', { class: 'cable' + (e.capa === 'documento' ? ' cable--documento' : ''), 'data-rel': e.id, 'aria-label': rotulo(e) },
       s('path', { class: 'halo', d }),
       s('path', { class: 'trazo', d, stroke: colorArista(e), 'stroke-dasharray': estilo === 'raya' ? '7 5' : estilo ? '2 5' : 'none', 'marker-end': 'url(#plano-m-' + e.capa + ')' }),
       s('path', { class: 'diana', d }));
@@ -420,7 +431,7 @@
   function pintarNodo(n) {
     const { w, f } = n;
     const sub = modo === 'conjunto' ? etiquetaRuta(f.ruta, conCampos ? 39 : 30) : modo === 'ficheros' ? (n.sub.length > 27 ? '…' + n.sub.slice(-25) : n.sub) : n.sub;
-    const g = tono(s('g', { class: 'nodo' + (f.rol === 'ausente' || f.rol === 'chat' ? ' nodo--sin-fichero' : ''), 'data-id': n.id, transform: 'translate(' + n.x + ' ' + n.y + ')' },
+    const g = tono(s('g', { class: 'nodo' + (f.rol === 'ausente' || f.rol === 'chat' || f.rol === 'opcional' ? ' nodo--sin-fichero' : ''), 'data-id': n.id, transform: 'translate(' + n.x + ' ' + n.y + ')' },
       s('rect', { class: 'marco', width: w, height: n.h, rx: 7 }),
       s('path', { class: 'cabeza', d: 'M0 29V7Q0 0 7 0H' + (w - 7) + 'Q' + w + ' 0 ' + w + ' 7V29Z' }),
       s('text', { class: 'titulo', x: 10, y: 20 }, recortar(n.nombre, conCampos ? 32 : modo === 'ficheros' ? 17 : 20)),
@@ -452,7 +463,8 @@
     const puertos = plan.enlaces.map(r => s('circle', { 'data-rel': r.e.id, class: 'puerto', cx: r.pts[0][0], cy: r.pts[0][1], r: 3.3, stroke: 'white', fill: colorArista(r.e) }));
     const sueltos = plan.nodos.filter(n => n.extra);
     const leyenda = modo === 'conjunto' && sueltos.length ? s('text', { class: 'leyenda', x: Math.min(...sueltos.map(n => n.x)), y: plan.sueltosDesde - 15 }, t('otrosFicheros', { n: sueltos.length })) : null;
-    mundo.replaceChildren(s('g', { class: 'cables' }, plan.enlaces.map(pintarCable)), leyenda || '', ...plan.nodos.map(pintarNodo), ...puertos);
+    const deDocs = plan.docsDesde ? s('text', { class: 'leyenda', x: 56, y: plan.docsDesde - 22 }, t('franjaDocumentos')) : null;
+    mundo.replaceChildren(s('g', { class: 'cables' }, [...plan.enlaces.filter(x => x.e.capa === 'documento'), ...plan.enlaces.filter(x => x.e.capa !== 'documento')].map(pintarCable)), leyenda || '', deDocs || '', ...plan.nodos.map(pintarNodo), ...puertos);
     mini.setAttribute('viewBox', '0 0 ' + plan.ancho + ' ' + plan.alto);
     mini.replaceChildren(...plan.nodos.map(n => s('rect', { x: n.x, y: n.y, width: n.w, height: n.h, fill: colorNodo(n), 'fill-opacity': '.72' })),
       s('rect', { class: 'ventana', stroke: '#163554', 'stroke-width': '2', 'vector-effect': 'non-scaling-stroke', fill: 'none' }));
@@ -468,7 +480,7 @@
     refrescar();
   }
   function filtros() {
-    const claves = modo === 'ficheros' ? ['lector', 'referencia', 'estructura'] : ['modelo', 'calculada', 'regla'];
+    const claves = modo === 'ficheros' ? ['lector', 'referencia', 'estructura'] : ['modelo', 'calculada', 'regla', 'documento'];
     const raya = (c, estilo) => tono(h('i', { class: estilo || 'lleno' }), c, '--c');
     capasX.replaceChildren(...claves.map(k => boton('capa:' + k, [raya(CAPAS[k][1], CAPAS[k][2]), CAPAS[k][0] + ' ', h('b', null, String(contar(grafo.aristas.filter(e => e.capa === k)))) ], null, { 'aria-pressed': String(!ocultas.has(k)) })));
     if (modo === 'conjunto') capasX.append(boton('extra', [raya(CAPAS.extra[1], 'raya'), t('capaExtra')], 'plano__extra', { 'aria-pressed': String(referencias) }));
@@ -476,8 +488,8 @@
     pulsado(botonOraculo, !!(sel && sel.oraculo));
     const pool = visibles(), c = G.cifras;
     cuenta.textContent = modo === 'ficheros' ? t('cuentaFicheros', { ficheros: c.ficheros, carpetas: c.conCarpeta, total: c.carpetas, refs: contar(pool), lineas: pool.length })
-      : modo === 'esquema' ? t('cuentaEsquema', { tipos: c.tipos, rel: pool.length, sueltos: plan.nodos.filter(n => !unidas(n.id, pool).length).length })
-        : t('cuentaConjunto', { tipos: c.tipos, ficheros: c.ficheros, conexiones: pool.length });
+      : modo === 'esquema' ? t('cuentaEsquema', { tipos: c.tipos, docs: c.documentos || 0, rel: pool.length, sueltos: plan.nodos.filter(n => !unidas(n.id, pool).length).length })
+        : t('cuentaConjunto', { tipos: c.tipos, docs: c.documentos || 0, ficheros: c.ficheros, conexiones: pool.length });
     pista.textContent = (modo === 'conjunto' ? t('pistaConjunto') + ' · ' : '') + (entero ? t('pistaEntero') : t('pistaPagina'));
   }
   function atenuar(sobre) {
@@ -663,7 +675,7 @@
   // el campo de una relación del modelo, si la relación sale de un campo con nombre
   function campoDeArista(e) {
     const n = nodo(e.a);
-    if (!n || !['modelo', 'regla', 'lector'].includes(e.capa)) return -1;
+    if (!n || !['modelo', 'regla', 'lector', 'documento'].includes(e.capa)) return -1;
     const i = n.f.campos.findIndex(o => o.n === e.src && (!e.linea || o.l === e.linea));
     return i >= 0 ? i : n.f.campos.findIndex(o => o.n === e.src);
   }
@@ -829,6 +841,7 @@
       return h('div', { class: 'plano__aviso' }, h('h3', null, t('dondeVive')), h('p', null, t(momento === 'inicio' ? 'aunNoExisteInicio' : 'aunNoExiste', { ruta: f.ruta })),
         cond ? h('p', null, t('condicion') + ' · ' + cond) : null, momento === 'inicio' ? boton('momento:cambio', t('verConCambio')) : null);
     }
+    if (f.rol === 'opcional') return h('div', { class: 'plano__aviso' }, h('h3', null, t('dondeVive')), h('p', null, t('documentoOpcional', { ruta: f.ruta, ejemplo: opcionalDe(f.kind).ejemplo.ruta })));
     if (f.rol === 'dir') return h('p', null, t('carpetaConFicha'));
     return null;
   }
@@ -867,7 +880,7 @@
       if (e.capa === 'referencia') fuera.push(h('p', { class: 'plano__nota' }, t('mencionNoDemuestra')));
     } else {
       fuera.push(h('h3', null, t('cardinalidad')), h('p', null, sentido(e.card)));
-      if (modo === 'conjunto') {
+      if (modo === 'conjunto' && e.capa !== 'documento') {
         fuera.push(h('h3', null, t('enElEjemplo', { proyecto: t('proyecto') })), h('code', { class: 'plano__camino' }, a.f.ruta + ' → ' + b.f.ruta));
         for (const r of e.observadas || []) {
           if (r.l) fuera.push(evidencia(a.f, r.l, 'L' + r.l + ' · ' + lineaTexto(a.f, r.l)), h('br'));
@@ -876,7 +889,7 @@
         if (!(e.observadas && e.observadas.length)) fuera.push(h('p', null, t('sinReferenciaDirecta')));
       }
       if (e.inversa) fuera.push(h('p', null, t('inversaLector') + ' · ', h('code', null, e.inversa)));
-      if (a.f.texto && (modo !== 'conjunto' || !(e.observadas && e.observadas.length))) fuera.push(evidencia(a.f, e.linea, t('abrir') + ' ' + nombreDe(a.f.ruta) + (e.linea ? ' · ' + t('lineaN', { l: e.linea }) : '')));
+      if (a.f.texto && (modo !== 'conjunto' || e.capa === 'documento' || !(e.observadas && e.observadas.length))) fuera.push(evidencia(a.f, e.linea, t('abrir') + ' ' + nombreDe(a.f.ruta) + (e.linea ? ' · ' + t('lineaN', { l: e.linea }) : '')));
       if (e.linea && a.f.texto) fuera.push(h('pre', null, lineasDe(a.f).slice(e.linea - 1, e.linea + (/^relations\./.test(e.src) || e.src === 'uses-terms' ? 1 : 0)).join('\n')));
       else if (e.capa === 'regla') fuera.push(h('p', null, t('reglaSinValor')));
       // la ruta interna de la relación es un dato técnico: va plegada, al final
@@ -925,7 +938,7 @@
   function ayuda() {
     const c = G.cifras;
     return [h('h2', null, t('comoLeer')), h('p', null, t('ayuda1')), h('h3', null, t('ayudaEsquemaT')), h('p', null, t('ayuda2')), h('p', null, t('ayuda3')),
-      h('p', null, t('ayuda4')), h('p', null, t('ayuda5', c)), h('p', null, t('ayuda6')),
+      h('p', null, t('ayuda4')), h('p', null, t('ayuda5', c)), c.documentos ? h('p', null, t('ayudaDocumentos', c)) : null, h('p', null, t('ayuda6')),
       h('h3', null, t('ayudaFicherosT', { proyecto: t('proyecto') })), h('p', null, t('ayuda7', { ficheros: c.ficheros, carpetas: c.carpetas, conCarpeta: c.conCarpeta })),
       h('h3', null, t('ayudaRecorrerT')), h('p', null, t('ayuda8')), h('p', null, t('ayuda9')), h('p', null, t('ayudaVersion', { version: window.MODELO.version }))];
   }

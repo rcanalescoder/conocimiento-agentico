@@ -86,7 +86,8 @@
     ".claude/hooks/proteger-ratificado.py": ".claude/hooks/protect-ratified.py",
     ".claude/hooks/tras-editar.sh": ".claude/hooks/after-edit.sh",
     ".claude/hooks/anotar-relevo.sh": ".claude/hooks/write-handover.sh",
-    "cat docs/constitucion.md docs/relevo.md": "cat docs/constitution.md docs/handover.md"
+    "cat docs/constitucion.md docs/relevo.md": "cat docs/constitution.md docs/handover.md",
+    "recoger-correcciones": "gather-corrections"
   },
   "se quedan": {
     ".claude/": "carpeta real de Claude Code",

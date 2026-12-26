@@ -15,8 +15,8 @@ Antes de preguntar: conserva la petición original y su procedencia. Identifica 
 2. Enumerar las decisiones que la especificación no resuelve al combinar lo nuevo con esas reglas: los límites, los casos que ocurren a la vez y el orden en que se aplican.
 3. Para cada una, decir qué haría el código si no se decide nada y qué alternativas hay.
 4. Entregar la lista completa en un solo mensaje, sin elegir ninguna opción.
-5. Con P-142, incluir todas las preguntas en ese mismo mensaje. En los demás casos, preguntar de una en una, hasta cinco por tanda, empezando por las que más cambien el resultado esperado o el alcance. Cuando haya varias respuestas plausibles, mostrar con un ejemplo qué cambia al elegir cada una. Mantener visibles las preguntas pendientes para otra tanda o para quien pueda resolverlas.
-6. ESPERA: con P-142, la persona responde al conjunto. En los demás casos responde antes de pasar a la siguiente pregunta.
+5. Con P-142 o P-150, incluir todas las preguntas en ese mismo mensaje. En los demás casos, preguntar de una en una, hasta cinco por tanda, empezando por las que más cambien el resultado esperado o el alcance. Cuando haya varias respuestas plausibles, mostrar con un ejemplo qué cambia al elegir cada una. Mantener visibles las preguntas pendientes para otra tanda o para quien pueda resolverlas.
+6. ESPERA: con P-142 o P-150, la persona responde al conjunto. En los demás casos responde antes de pasar a la siguiente pregunta.
 7. Anotar cada respuesta en una sección de aclaraciones, junto al requisito al que afecta o en proposal.md si el requisito todavía no existe.
 8. Dejar las que sigan abiertas con la marca [NECESITA ACLARACIÓN] y la pregunta concreta.
 
