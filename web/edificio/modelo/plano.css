@@ -1,7 +1,7 @@
 /* El plano del modelo: árbol, diagrama y lector, a todo el ancho bajo la cabecera de la página. Fondo blanco, sin
    sombras ni degradados. Todo va dentro de .plano para no tocar el resto de la guía. */
 .plano { --p-tinta: #1d3857; --p-texto: #25384b; --p-gris: #50667d; --p-linea: #d3dfe9; --p-azul: #2266a7; --p-placa: #f4f8fc; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  width: min(calc(100% - 2 * var(--cat-margen, 40px)), 2240px); margin: 0 auto 34px; color: var(--p-texto); font-size: 14px; line-height: 1.4; scroll-margin-top: var(--hm-envoltura-alto, 0px); }
+  width: min(calc(100% - 2 * var(--cat-margen, 40px)), 2240px); margin: 0 auto 34px; color: var(--p-texto); font-size: 14px; line-height: 1.4; }
 .plano [hidden] { display: none !important; }
 .plano *, .plano *::before, .plano *::after { box-sizing: border-box; }
 .plano button, .plano input, .plano select { font: inherit; color: inherit; }
@@ -33,6 +33,9 @@
 .plano__cab button:hover { background: #305779; }
 .plano__cab button[aria-pressed="true"] { color: var(--p-tinta); background: #fff; border-color: #fff; }
 .plano__vistas button, .plano__seg button { border-radius: 0; margin-left: -1px; }
+.plano__nav .conmutador[aria-pressed="true"]:hover { background: #17365d; border-color: #17365d; }
+.plano__seg button[aria-pressed="true"]:hover { background: #17365d; color: #fff; }
+.plano__cab button[aria-pressed="true"]:hover { background: #fff; color: var(--p-tinta); }
 .plano__vistas button:first-child, .plano__seg button:first-child { margin: 0; border-radius: 7px 0 0 7px; }
 .plano__vistas button:last-child, .plano__seg button:last-child { border-radius: 0 7px 7px 0; }
 .plano__vistas button { padding-inline: 17px; }
@@ -46,7 +49,7 @@
 .plano__herr, .plano__ruta { gap: 9px; padding: 8px 16px; border-bottom: 1px solid var(--p-linea); background: #fff; flex-wrap: wrap; }
 .plano__herr button { font-size: 12.5px; }
 .plano__seg button[aria-pressed="true"], .plano__todo { background: #234869; color: #fff; border-color: #234869; z-index: 1; }
-.plano__todo:hover { background: #185b98 !important; }
+.plano__todo:hover { background: #185b98 !important; color: #fff !important; }
 .plano__boton-arbol[aria-pressed="true"] { border-color: #a4bed9; color: #164d7b; background: #e1effc; }
 .plano__capas { gap: 3px; margin-left: 12px; flex-wrap: wrap; }
 .plano__capas button { border: 1px solid transparent; color: #324d68; font-weight: 500; gap: 6px; padding: 5px 8px; }

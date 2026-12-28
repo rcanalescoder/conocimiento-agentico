@@ -75,10 +75,10 @@ for(const l of ['es','en']){
  assert.equal(await p.locator('article[data-adr]').count(),13);assert.equal(await p.locator('.decision-niveles li').count(),3);
  assert.equal(await p.locator('[data-pagina=arquitectura] .tipos-activo dt').count(),4);
  const direct=await p.locator('.hm-proyecto-nav a').last().getAttribute('href');
- assert.equal(direct.replace("?lang="+l,""),ruta('lib',l)+'#activos-agenticos');
+ assert.equal(direct.replace("?lang="+l,""),ruta('lib',l)+'#sdd');
  await p.locator('.hm-proyecto-nav a').last().click();await once(p,'[data-video-grid]');
- assert.equal(await p.locator('[data-video-card]:visible').count(),4);
- assert.equal(await p.locator('[data-video-card]:visible [data-play-video]:visible').count(),4);
+ assert.equal(await p.locator('[data-video-card]:visible').count(),13);
+ assert.equal(await p.locator('[data-video-card]:visible [data-play-video]:visible').count(),11);
  assert.equal(await p.locator('iframe').count(),0);
  await p.locator('#sdd-3 h3 a').click();await once(p,'dialog[open]');
  await p.locator('[data-reject-video]').click();assert.equal(await p.locator('iframe').count(),0);
@@ -90,15 +90,15 @@ for(const l of ['es','en']){
  await p.locator('.vl-switch').click();
  assert.ok(await p.locator('[data-video-filter=todos]').isVisible());
  await p.locator('.vl-back').click();await once(p,'.vl-divider');
- assert.equal(await p.locator('[data-video-card]:visible').count(),33);assert.equal(await p.locator('.vl-divider:visible').count(),9);
+ assert.equal(await p.locator('[data-video-card]:visible').count(),33);assert.equal(await p.locator('.vl-divider:visible').count(),8);
  await p.locator('.vl-search input').fill('Claude Code');assert.ok(await p.locator('[data-video-card]:visible').count()>=1);
- await p.locator('[data-video-filter=sdd]').click();assert.equal(await p.locator('[data-video-card]:visible').count(),12);
+ await p.locator('[data-video-filter=sdd]').click();assert.equal(await p.locator('[data-video-card]:visible').count(),13);
  await p.locator('#sdd-3 .vl-exercise').click();await once(p,'#sdd-video-3:visible');
  assert.equal(await p.locator('#sdd-video-3 [data-play-video]').getAttribute('data-play-video'),id);
  await go(p,'sdd',l);
  assert.ok(await p.locator('#sdd-video-1 .lesson-screen img').evaluate(i=>i.naturalWidth>0));
- await p.goto(origin+'/conocimiento-agentico/videos.html?lang='+l).catch(e=>{if(!e.message.includes('interrupted'))throw e});await once(p,'h1#vl-results-title');assert.equal(await p.locator('[data-video-filter=activos-agenticos][aria-current]').count(),1);assert.equal(await p.locator('[data-video-card]:visible').count(),4);
- console.log(l,'Arquitectura, salto directo, 33 vídeos, 9 secciones, 4 y 12 por filtro, capítulo y consentimiento correctos.');
+ await p.goto(origin+'/conocimiento-agentico/videos.html?lang='+l).catch(e=>{if(!e.message.includes('interrupted'))throw e});await once(p,'h1#vl-results-title');assert.equal(await p.locator('[data-video-filter=sdd][aria-current]').count(),1);assert.equal(await p.locator('[data-video-card]:visible').count(),13);
+ console.log(l,'Arquitectura, salto directo, 33 vídeos, 8 secciones, 13 en el filtro unido, capítulo y consentimiento correctos.');
  await go(p,'gu',l);await p.locator('[data-video-play]').click();await once(p,'dialog[open]');await p.keyboard.press('Escape');
  assert.equal(await p.locator('iframe').count(),0);
  assert.equal(await p.locator('main [data-video]').count(),1);
@@ -115,8 +115,10 @@ for(const l of ['es','en']){
   }
  }
  console.log(l,'Sin desbordamiento en 9 páginas, anchos de 360, 820 y 1366 px.');
+ // El enlace de la categoría antigua abre la unida.
  await go(p,'lib',l,'#activos-agenticos');
- assert.equal(await p.locator('[data-video-card]:visible').count(),4);
+ assert.equal(await p.locator('[data-video-filter=sdd][aria-current]').count(),1);
+ assert.equal(await p.locator('[data-video-card]:visible').count(),13);
  assert.equal(await p.locator('.vl-back:visible').count(),1);
  await p.close();
 }

@@ -1,0 +1,137 @@
+/* El mapa de «Ficheros»: zonas con sus fichas, enlaces, leyenda y minimapa. Usa las piezas comunes de plano.css y ficheros.css. */
+.mapf__filtros, .mapf__leyenda { display: none; }
+.plano--mapa .mapf__filtros { display: flex; gap: 5px; min-width: 0; }
+.plano .mapf__filtros button { flex: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; font-size: 12.8px; }
+.plano .mapf__filtros button[aria-pressed="true"], .plano .mapf__leyenda button[data-estado][aria-pressed="true"] { background: #17365d; color: #fff; border-color: #17365d; }
+.mapf__filtros b, .mapf__leyenda b { font-weight: 600; color: #50667d; }
+.mapf__filtros [aria-pressed="true"] b, .mapf__leyenda [data-estado][aria-pressed="true"] b { color: #fff; }
+/* con el mapa, de la barra del diagrama solo quedan el árbol, el tamaño y «Ver todo» */
+.plano--mapa .plano__herr > .plano__seg:not(.plano__segfich):not(.plano__escala), .plano--mapa .plano__herr > .plano__capas, .plano--mapa .plano__herr > .plano__oraculo, .plano--mapa .plano__cuenta { display: none !important; }
+
+.mapf { display: flex; min-width: 0; }
+.mapf[hidden] { display: none; }
+.mapf .mapf__arbol { position: relative; inset: auto; flex: none; }
+.mapf__arbol .callada { opacity: .4; }
+.mapf__arbol .es-falta span { color: #5d6b78; }
+.mapf__arbol small { margin-left: auto; font-weight: 700; color: #35734a; }
+.mapf__centro { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.mapf__centro .plano__ruta select { max-width: 270px; }
+.mapf__resultado { font-size: 12.8px; font-weight: 600; color: #17365d; }
+.mapf__lienzo { position: relative; flex: 1; min-height: 0; overflow: hidden; background: #fff; }
+.mapf__mapa { display: block; width: 100%; height: 100%; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; font-family: inherit; }
+.mapf__mapa.arrastrando { cursor: grabbing; }
+
+/* zonas y carpetas */
+.mapf__suelo { fill: #fff; stroke: #b3c1cf; stroke-width: 1.3; }
+.mapf__carpeta--zona > .mapf__suelo { stroke: var(--c); stroke-width: 2.2; }
+.mapf__carpeta[data-ruta], .mapf__ficha { cursor: pointer; }
+.plano .mapf__carpeta:focus-visible, .plano .mapf__ficha:focus-visible { outline: none; } /* el foco se marca en el borde, más abajo */
+.mapf__rotulo { font-weight: 700; fill: #17365d; }
+.mapf__carpeta--zona .mapf__rotulo { fill: var(--c); font-size: calc(min(var(--kz, 26), var(--tope, 26)) * 1px); }
+.mapf__cuantas { font-weight: 600; fill: #50667d; }
+.mapf__carpeta--zona .mapf__cuantas { font-size: calc(min(var(--kz, 26), var(--tope, 26)) * .69px); }
+.mapf__sobre { fill: #25313c; font-weight: 500; }
+.mapf--lejos .mapf__sobre { display: none; }
+.mapf__dib { fill: none; stroke: var(--c); stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.mapf__tramo { fill: var(--c); }
+.mapf__tramo--nuevo { fill: #4a825b; }
+.mapf__tramo--falta { fill: #fff; stroke: #9fb0c0; stroke-width: 1; }
+.mapf__franja { font-weight: 700; fill: #17365d; }
+.mapf__flecha { fill: #17365d; }
+/* la carpeta que aún no existe, en hueco */
+.mapf__carpeta.es-falta:not(.mapf__carpeta--zona) > .mapf__suelo { stroke-dasharray: 5 4; }
+.mapf__carpeta--zona.es-falta > .mapf__suelo { stroke-dasharray: 9 6; }
+.mapf__carpeta.es-falta .mapf__rotulo { font-weight: 600; }
+.mapf__carpeta.es-nuevo:not(.mapf__carpeta--zona) > .mapf__suelo { stroke: #4a825b; stroke-width: 2; }
+
+/* fichas */
+.mapf__marco { fill: #fff; stroke: var(--c); stroke-width: 1.5; }
+.mapf__cabeza { fill: var(--c); transition: fill-opacity .35s; }
+.mapf__nombre { font-weight: 700; fill: #17365d; }
+.mapf__breve { fill: #25313c; font-weight: 500; }
+.mapf__tipo { font-weight: 700; fill: #fff; }
+.mapf__dib--cab { stroke: #fff; stroke-width: 2.8; }
+.mapf__pestana { fill: #fff; }
+.mapf__insignia { opacity: 0; transition: opacity .35s; }
+.mapf__insignia path { stroke: #fff; stroke-width: 2.4; stroke-linecap: round; }
+.mapf__ficha.es-falta .mapf__marco { stroke: #8c9dae; stroke-dasharray: 4 3; stroke-width: 1.2; }
+.mapf__ficha.es-falta .mapf__cabeza { fill-opacity: 0; }
+.mapf__ficha.es-falta .mapf__nombre { font-weight: 600; fill: #50606f; }
+.mapf__ficha.es-falta .mapf__breve { fill: #50606f; }
+.mapf__ficha.es-falta .mapf__tipo { fill: #50606f; }
+.mapf__ficha.es-falta .mapf__dib { stroke: #6f8092; }
+.mapf__marco { transition: stroke .35s, fill .35s; }
+/* lo nuevo, relleno entero: se distingue de lo que ya estaba también en las zonas verdes */
+.mapf__ficha.es-nuevo .mapf__marco { fill: #4a825b; stroke: #4a825b; stroke-width: 3; }
+.mapf__ficha.es-nuevo .mapf__cabeza { fill: #4a825b; }
+.mapf__ficha.es-nuevo .mapf__nombre, .mapf__ficha.es-nuevo .mapf__breve { fill: #fff; }
+.mapf__ficha.es-nuevo .mapf__dib { stroke: #fff; }
+.mapf--lejos .mapf__ficha.es-nuevo .mapf__clase { stroke: #fff; stroke-width: 1.6; }
+.mapf__ficha.es-nuevo .mapf__insignia { opacity: 1; }
+.mapf__clase { fill: none; stroke-width: 0; }
+.mapf__clase--siempre { fill: #3768a4; } .mapf__clase--trabajo { fill: #c5783e; } .mapf__clase--herramienta { fill: #80619d; } .mapf__clase--condicion { fill: #4a825b; }
+.mapf__clase--opcional { fill: #fff; stroke: #647a8f; stroke-width: 2.2; }
+.mapf__n0, .mapf__n12, .mapf__n1, .mapf__n2 { display: none; }
+.mapf--lejos .mapf__n0, .mapf--medio .mapf__n12, .mapf--cerca .mapf__n12, .mapf--medio .mapf__n1, .mapf--cerca .mapf__n2 { display: inline; }
+
+/* enlaces */
+.mapf__cables, .mapf__vivos, .mapf__paso { pointer-events: none; }
+.mapf__trazo { fill: none; stroke-width: 1.5; }
+.mapf__halo { fill: none; stroke: #fff; stroke-width: 6; display: none; }
+.mapf__cable--lector .mapf__trazo { stroke: #2f6da9; }
+.mapf__cable--referencia .mapf__trazo { stroke: #b66022; stroke-dasharray: 2 5; stroke-linecap: round; }
+.mapf__cable--estructura .mapf__trazo { stroke: #785397; stroke-dasharray: 8 5; }
+.mapf__cables { opacity: .45; }
+/* en columna los enlaces recorren muchas zonas: quedan muy tenues hasta elegir una ficha */
+.mapf__mapa--columna .mapf__cables { opacity: .16; }
+.mapf__mapa.mapf__mapa--foco .mapf__cables { opacity: .08; }
+.mapf__cable.oculta { display: none; }
+.mapf__vivos .mapf__trazo { stroke-width: 2.6; }
+.mapf__vivos .mapf__halo { display: inline; }
+.mapf__paso circle { fill: #17365d; stroke: #fff; stroke-width: 2; }
+.mapf__paso text { fill: #fff; font-weight: 700; }
+
+/* foco, selección y atenuado */
+.mapf__ficha, .mapf__carpeta > * { transition: opacity .15s; }
+.mapf__lienzo .plano__tip b, .mapf__lienzo .plano__tip span, .mapf__lienzo .plano__tip small { display: block; }
+.mapf__ficha.callada { opacity: .2; }
+.mapf__carpeta.callada > :not(.mapf__suelo) { opacity: .38; }
+.mapf__ficha.unida .mapf__marco { stroke-width: 3; }
+.mapf__ficha.elegida .mapf__marco { stroke: #17365d; stroke-width: 4.5; stroke-dasharray: none; }
+.mapf__carpeta.elegida > .mapf__suelo { stroke: #17365d; stroke-width: 4; stroke-dasharray: none; }
+.mapf__ficha:hover .mapf__marco { stroke: #17365d; stroke-width: 3; }
+.mapf__ficha:focus-visible .mapf__marco, .mapf__carpeta:focus-visible > .mapf__suelo { stroke: #c5783e; stroke-width: 3.5px; stroke-dasharray: none; vector-effect: non-scaling-stroke; }
+
+/* leyenda, al pie */
+.plano--mapa .mapf__leyenda { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; flex: 1; min-width: 0; }
+.mapf__leyenda > div { display: flex; align-items: center; gap: 4px 10px; }
+.mapf__leyenda > div + div { gap: 0; }
+.mapf__leyenda span { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; color: #25313c; }
+.mapf__leyenda .fich__ic { width: 15px; height: 15px; fill: none; stroke: #17365d; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.plano .mapf__leyenda button { display: inline-flex; align-items: center; gap: 6px; min-height: 28px; padding: 3px 7px; border: 1px solid transparent; background: #fff; font: inherit; color: #25313c; white-space: nowrap; }
+.plano .mapf__leyenda button:hover { border-color: #17365d; }
+.mapf__leyenda [data-capa][aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+.mapf__cuadro { width: 17px; height: 12px; border: 1.5px solid #17365d; border-top-width: 5px; border-radius: 3px; background: #fff; }
+.mapf__cuadro--nuevo { border-color: #4a825b; background: #4a825b; }
+.mapf__cuadro--falta { border: 1.3px dashed #6f8092; }
+.mapf__muestra { width: 22px; height: 0; border-top: 2.4px solid #2f6da9; }
+.mapf__muestra--referencia { border-top-style: dotted; border-color: #b66022; }
+.mapf__muestra--estructura { border-top-style: dashed; border-color: #785397; }
+
+/* minimapa */
+.mapf__mini-zona { fill: #fff; stroke: var(--c); stroke-width: 14; }
+.mapf__ventana { fill: #17365d; fill-opacity: .1; stroke: #17365d; stroke-width: 12; }
+.mapf .mapf__mini--columna { width: 26px; height: calc(100% - 16px); max-height: none; top: 8px; bottom: auto; right: 4px; left: auto; }
+.mapf__mini--columna * { vector-effect: non-scaling-stroke; }
+.mapf__mini--columna .mapf__mini-zona, .mapf__mini--columna .mapf__ventana { stroke-width: 1.6; }
+
+@media (max-width: 1500px) { .mapf__filtros b { display: none; } .plano .mapf__filtros button { padding-inline: 8px; } }
+@media (max-width: 1320px) and (min-width: 1100px) { .plano--mapa .plano__herr { gap: 6px; padding-inline: 8px; } .plano .mapf__filtros { gap: 3px; } .plano .mapf__filtros button, .plano--mapa .plano__herr button { padding-inline: 6px; } }
+@media (max-width: 1320px) { .plano--mapa .plano__pie { padding-inline: 9px; font-size: 11.6px; } .plano--mapa .mapf__leyenda { column-gap: 7px; } .mapf__leyenda > div { column-gap: 7px; } .mapf__leyenda [data-capa] b { display: none; } .plano .mapf__leyenda button { padding-inline: 4px; } }
+@media (max-width: 930px) { .mapf .mapf__arbol { position: absolute; inset: 0 auto 0 0; z-index: 5; max-width: 86%; } }
+@media (max-width: 780px) {
+  .plano--mapa .mapf__filtros, .plano--mapa .mapf__leyenda { overflow-x: auto; flex-wrap: nowrap; scrollbar-width: thin; }
+  .mapf__centro { min-height: 0; }
+  .mapf__centro .plano__ruta select { max-width: 60vw; }
+}
+@media (prefers-reduced-motion: reduce) { .mapf__marco, .mapf__cabeza, .mapf__insignia, .mapf__ficha, .mapf__carpeta > * { transition: none; } }

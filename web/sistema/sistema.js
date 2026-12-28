@@ -18,7 +18,7 @@
   }
   const L = idiomaInicial();
   // Las visitas directas antiguas llegan a la colección. Se respetan los marcadores de un vídeo concreto.
-  const videoteca = (L === 'en' ? '/en' : '') + '/redes.html#activos-agenticos';
+  const videoteca = (L === 'en' ? '/en' : '') + '/redes.html#sdd';
   if (location.pathname === '/conocimiento-agentico/videos.html' && !location.hash) {
     location.replace(videoteca);
     return;

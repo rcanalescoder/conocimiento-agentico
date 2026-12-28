@@ -34,6 +34,7 @@
 /* Las cifras son botones. El subrayado distingue la selección de la vista previa. */
 .cifras { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .cifra { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 6px 16px; width: 100%; height: 100%; position: relative; }
+a.cifra { text-decoration: none; color: var(--cat-texto); text-align: center; font-weight: 700; }
 .cifra[data-clave] { border-top: 3px solid var(--c, var(--cat-titulo)); }
 .cifra__dibujo { width: 64px; height: 48px; display: block; pointer-events: none; }
 .cifra__n { font-size: 2rem; font-weight: 800; line-height: 1.15; color: var(--c, var(--cat-titulo)); font-variant-numeric: tabular-nums; }

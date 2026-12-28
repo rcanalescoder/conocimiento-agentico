@@ -89,11 +89,11 @@
 .fich__lista small { display: block; font-size: 12px; font-weight: 500; line-height: 1.35; color: #50667d; margin-top: 2px; overflow-wrap: anywhere; }
 .plano .fich .fich__sin { font-size: 13px; color: #50667d; margin-top: 13px; }
 
-/* con el inventario puesto, el árbol, el lienzo y las herramientas del diagrama se quitan */
+/* con la lista puesta, el árbol, el lienzo y las herramientas del diagrama se quitan */
 .plano .plano__segfich { display: none; }
 .plano--ficheros .plano__segfich { display: flex; }
-.plano--inventario .plano__herr > :not(.plano__segfich), .plano--inventario .plano__pista, .plano--inventario .plano__pie button,
-.plano--inventario .plano__boton-ruta, .plano--inventario .plano__mesa > :not(.fich) { display: none !important; }
+.plano--inventario:not(.plano--mapa) .plano__herr > :not(.plano__segfich), .plano--inventario:not(.plano--mapa) .plano__boton-ruta,
+.plano--inventario .plano__pista, .plano--inventario .plano__pie > button, .plano--inventario .plano__mesa > :not(.fich) { display: none !important; }
 
 @container (max-width: 1080px) { .fich__clases { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @container (max-width: 480px) { .fich__clases { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } }

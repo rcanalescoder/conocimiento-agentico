@@ -293,10 +293,11 @@
   const capasX = h('div', { class: 'plano__capas', role: 'group', 'aria-label': t('capasAria') });
   const botonOraculo = boton('oraculo', t('seguirOraculo'), 'plano__oraculo', { 'aria-pressed': 'false' });
   const porcentaje = boton('real', '100 %', 'plano__pc', { 'aria-label': t('tamanoReal') });
-  // en «Ficheros» se empieza por el inventario entero; el diagrama de enlaces queda a un botón
+  // «Ficheros» se abre con el mapa de todo el proyecto; el diagrama de enlaces y la lista quedan cada uno a un botón
   const TF = MD.inventario.textos;
-  let inventario = true;
-  const segFich = h('div', { class: 'plano__seg plano__segfich', role: 'group', 'aria-label': TF.nivelAria }, boton('inventario:si', TF.mapa), boton('inventario:no', TF.enlaces));
+  const VISTAS_FICH = ['mapa', 'enlaces', 'lista'];
+  let vistaFich = 'mapa', mapaF = null;
+  const segFich = h('div', { class: 'plano__seg plano__segfich', role: 'group', 'aria-label': TF.nivelAria }, VISTAS_FICH.map(v => boton('inventario:' + v, TF[v])));
   const herr = h('div', { class: 'plano__herr' }, segFich, botonArbol,
     h('div', { class: 'plano__seg', role: 'group', 'aria-label': t('detalleAria') }, boton('detalle:enlaces', t('soloEnlaces')), boton('detalle:campos', t('conCampos'))),
     capasX, botonOraculo, h('span', { class: 'plano__hueco' }),
@@ -335,6 +336,23 @@
     datos: MD.inventario, momento: pagina.momento(), abrir: abrirDelInventario, cambiarMomento: m => pagina.ponerMomento(m),
     alPintar: ({ limpiaBusca }) => { if (enInventario() && limpiaBusca) buscador.value = ''; }
   });
+  /** El mapa de todos los ficheros se crea la primera vez que hace falta. */
+  function conMapa() {
+    if (mapaF) return mapaF;
+    mapaF = window.crearMapaFicheros({
+      datos: MD.inventario, momento: pagina.momento(), abrir: abrirDelInventario, cambiarMomento: m => pagina.ponerMomento(m),
+      rotulo: t, proyecto: MD.arranque.proyecto, ampliado: () => entero, alCambiar: marcarMapa, alLimpiar: () => { buscador.value = ''; }
+    });
+    mapaF.el.hidden = true;
+    app.querySelector('.plano__mesa').append(mapaF.el);
+    botonArbol.after(mapaF.barra); pie.prepend(mapaF.leyenda);
+    return mapaF;
+  }
+  function marcarMapa() {
+    if (!mapaF || !enMapa()) return;
+    porcentaje.textContent = Math.round(mapaF.escala() * 100) + ' %';
+    pulsado(botonArbol, mapaF.conArbol()); pulsado(botonRuta, mapaF.enRuta());
+  }
   fich.el.hidden = true;
   app.querySelector('.plano__mesa').append(fich.el);
   const volverAlPlano = h('a', { href: '#plano', class: 'plano__volver', hidden: true }, '↑ ' + t('volverPlano'));
@@ -538,7 +556,7 @@
   function colocar() {
     cuadro = 0;
     mundo.setAttribute('transform', 'translate(' + x + ' ' + y + ') scale(' + z + ')');
-    porcentaje.textContent = Math.round(z * 100) + ' %';
+    if (!enMapa()) porcentaje.textContent = Math.round(z * 100) + ' %';
     mini.classList.toggle('plano__mini--oculto', z <= zAjuste * 1.14);
     const v = mini.querySelector('.ventana');
     if (v) for (const [k, val] of Object.entries({ x: -x / z, y: -y / z, width: anchoMapa() / z, height: altoMapa() / z })) v.setAttribute(k, val);
@@ -960,24 +978,30 @@
   }
 
   // ---------- refrescar, recordar y elegir ----------
-  const enInventario = () => modo === 'ficheros' && inventario;
+  const enInventario = () => modo === 'ficheros' && vistaFich !== 'enlaces', enMapa = () => modo === 'ficheros' && vistaFich === 'mapa';
+  const vistaTodos = () => (enMapa() ? conMapa() : fich);
   function marcarVista() {
-    raiz.classList.toggle('plano--ficheros', modo === 'ficheros'); raiz.classList.toggle('plano--inventario', enInventario());
-    fich.el.hidden = !enInventario();
-    segFich.querySelectorAll('button').forEach((b, i) => pulsado(b, inventario === (i === 0)));
+    raiz.classList.toggle('plano--ficheros', modo === 'ficheros'); raiz.classList.toggle('plano--inventario', enInventario()); raiz.classList.toggle('plano--mapa', enMapa());
+    fich.el.hidden = !enInventario() || enMapa();
+    if (enMapa()) { const estaba = !conMapa().el.hidden; mapaF.el.hidden = false; if (!estaba) mapaF.mostrar(); marcarMapa(); } else {
+      if (mapaF) mapaF.el.hidden = true;
+      pulsado(botonArbol, !arbolX.hidden);
+    }
+    segFich.querySelectorAll('button').forEach((b, i) => pulsado(b, vistaFich === VISTAS_FICH[i]));
     if (enInventario()) { cuenta.textContent = ''; coincidencias.hidden = true; }
   }
   /** Del inventario al diagrama, con el contenido del fichero abierto. */
   function abrirDelInventario(ruta) {
-    inventario = false; marcarVista(); ajustar();
+    vistaFich = 'enlaces'; marcarVista(); ajustar();
     const n = grafo.nodos.find(x2 => x2.f.ruta === ruta);
     if (n) elegirItem({ id: n.id, idx: -1, hoja: n.f.texto ? 'fuente' : 'enlaces' }, true);
   }
-  function ponerInventario(si) {
-    if (si === inventario) return;
-    const f = sel && sel.id ? nodo(sel.id).f : null, r = fich.elegida();
-    inventario = si; buscador.value = ''; fich.buscar('');
-    if (si) { marcarVista(); fich.elegir(f ? f.ruta : r); return; }
+  function ponerInventario(vista) {
+    if (vista === vistaFich) return;
+    const antes = vistaFich, f = antes === 'enlaces' && sel && sel.id ? nodo(sel.id).f : null, r = antes === 'enlaces' ? f && f.ruta : vistaTodos().elegida();
+    buscador.value = ''; vistaTodos().buscar('');
+    vistaFich = vista;
+    if (vista !== 'enlaces') { marcarVista(); vistaTodos().elegir(r, true); return; }
     const n = r && grafo.nodos.find(x2 => x2.f.ruta === r);
     if (n) abrirDelInventario(r); else { sel = null; marcarVista(); pintar(); ajustar(); }
   }
@@ -1041,7 +1065,7 @@
   }
   // al cambiar de vista se conserva lo elegido: el mismo fichero, la misma línea y la misma hoja
   function ponerModo(m) {
-    const deInventario = enInventario() && fich.elegida(), antes = sel;
+    const deInventario = enInventario() && vistaTodos().elegida(), antes = sel;
     const f = deInventario ? G.F.find(x2 => x2.ruta === deInventario && tipoDe(x2)) || null : enInventario() ? null : sel && sel.id ? nodo(sel.id).f : null;
     modo = m; sel = null; enRuta = false; ocultas.clear(); rastro = []; buscador.value = ''; conCampos = false;
     if (f) {
@@ -1050,10 +1074,11 @@
       if (n) sel = { ...antes, id: n.id };
     }
     fich.buscar('');
-    if (m === 'ficheros') inventario = true;
+    if (mapaF) mapaF.buscar('');
+    if (m === 'ficheros') vistaFich = 'mapa';
     marcarVista();
     pintar(); ajustar();
-    if (enInventario()) { fich.elegir(f ? f.ruta : null); return; }
+    if (enInventario()) { conMapa().elegir(f ? f.ruta : null, !!f); return; }
     if (sel && sel.id) mirar([sel.id], 1.1);
   }
   function verCarpeta(p) {
@@ -1077,7 +1102,7 @@
     const f = sel && sel.id ? nodo(sel.id).f : null, antes = sel, hoja = f && hojaActual(nodo(sel.id));
     // el mismo campo puede estar en otra línea del otro momento: se busca por su nombre y su parte, no por el número
     const campo = f && (hoja === 'campos' ? f.campos[sel.idx] : sel.linea ? f.campos.find(o => o.l === sel.linea) : null);
-    fich.momento(m);
+    fich.momento(m); if (mapaF) mapaF.momento(m);
     momento = m; G = construir(m); cache.clear(); rastro = []; simulando = false; caso = 0; abrirPorDefecto();
     sel = null; enRuta = false;
     pintar();
@@ -1192,9 +1217,14 @@
   function hacer(accion, desde) {
     const [k, v, idx] = accion.split(':');
     coincidencias.hidden = true;
+    if (enMapa()) {
+      const delMapa = { arbol: () => mapaF.arbol(), ruta: () => mapaF.ponerRuta(), todo: () => mapaF.limpiar(true), real: () => mapaF.real(), alejar: () => mapaF.acercar(1 / 1.26), acercar: () => mapaF.acercar(1.26), cerrar: () => mapaF.limpiar() }[k];
+      if (delMapa) { delMapa(); return desde; }
+    }
     switch (k) {
       case 'modo': ponerModo(v); break;
-      case 'inventario': ponerInventario(v === 'si'); break;
+      case 'inventario': ponerInventario(v); break;
+      case 'ir': buscador.value = ''; conMapa().buscar(''); mapaF.elegir(v, true); break;
       case 'ampliar': ampliar(!entero); break;
       case 'ensanchar':
         ancho = !ancho; prepararHoja(sel && sel.id ? nodo(sel.id) : null); reencajar();
@@ -1282,6 +1312,11 @@
     return desde;
   }
   function buscar() {
+    if (enMapa()) {
+      const hay = mapaF.buscar(buscador.value).slice(0, 55);
+      coincidencias.replaceChildren(...(hay.length ? hay.map(e => boton('ir:' + e.ruta, [e.ruta, h('small', null, e.breve)])) : [h('p', null, t('sinCoincidencias'))]));
+      coincidencias.hidden = false; return;
+    }
     if (enInventario()) { fich.buscar(buscador.value); return; }
     const q = norm(buscador.value.trim()), opciones = [];
     for (const n of plan.nodos) {
@@ -1316,7 +1351,7 @@
     if (ev.key === 'Escape') {
       if (!coincidencias.hidden) { coincidencias.hidden = true; buscador.blur(); }
       else if (entero && !/INPUT|SELECT|TEXTAREA/.test(ev.target.tagName)) ampliar(false);
-      else limpiar();
+      else if (enMapa()) mapaF.limpiar(); else limpiar();
       ev.stopPropagation(); return;
     }
     if (!coincidencias.hidden && ev.target.closest('.plano__caja-buscar')) {
@@ -1438,6 +1473,6 @@
     localizar({ ruta: r, linea: q.get('linea') });
     requestAnimationFrame(llevarAlPlano);
   }
-  if (q.get('vista') === 'ficheros') { ponerModo('ficheros'); fich.elegir(q.get('ruta')); requestAnimationFrame(llevarAlPlano); }
+  if (q.get('vista') === 'ficheros') { ponerModo('ficheros'); conMapa().elegir(q.get('ruta'), true); requestAnimationFrame(llevarAlPlano); }
   actualizarVolver();
 })();

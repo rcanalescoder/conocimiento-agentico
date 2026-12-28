@@ -1,6 +1,7 @@
-// La vista «Ficheros» del plano: todas las carpetas y todos los ficheros que puede tener un proyecto, cada uno con su
-// explicación, cuándo aparece y si ya está en el ejemplo. Los datos salen de window.MODELO[idioma].inventario; aquí no se
-// escribe ninguna ruta. plano.js crea la vista, le dice el momento y lo que se busca, y abre el contenido cuando se pide.
+// La lista de la vista «Ficheros» del plano: todas las carpetas y todos los ficheros que puede tener un proyecto, cada uno
+// con su explicación, cuándo aparece y si ya está en el ejemplo. Los datos salen de window.MODELO[idioma].inventario; aquí
+// no se escribe ninguna ruta. plano.js crea la vista, le dice el momento y lo que se busca, y abre el contenido cuando se
+// pide. La ficha lateral del fichero elegido es la misma en la lista y en el mapa (mapa-ficheros.js).
 (function () {
   'use strict';
   const NS = 'http://www.w3.org/2000/svg';
@@ -31,11 +32,50 @@
     return g;
   }
 
+  const marca = c => h('i', { class: 'fich__marca fich__marca--' + c, 'aria-hidden': 'true' });
+  const esDir = e => e.ruta.endsWith('/');
+  const rellena = (texto, v) => String(texto).replace(/\{(\w+)\}/g, (todo, n) => (v && n in v ? String(v[n]) : todo));
+  /** Si una ruta ya está en el proyecto, si es nueva con el primer cambio o si aún falta. */
+  const presenciaEn = (e, momento) => (e.inicio ? 'esta' : momento === 'cambio' && e.cambio ? 'nuevo' : 'falta');
+
+  /** La ficha lateral de una ruta: qué guarda, cuándo aparece, quién la escribe, qué contiene y con qué enlaza. */
+  function crearFicha({ datos, momento, elegir, abrir, cambiarMomento }) {
+    const T = datos.textos, E = datos.entradas, porRuta = new Map(E.map(e => [e.ruta, e])), t = (k, v) => rellena(T[k], v);
+    const presencia = e => presenciaEn(e, momento()), enlacesDe = r => datos.relaciones[momento()].filter(a => a.de === r || a.a === r);
+    const ficha = h('aside', { class: 'fich__ficha', 'aria-label': t('ficha'), hidden: true });
+    const cuando = e => (e.condicion ? t('si', { c: e.condicion }) : e.soloCodex ? T.porque.soloCodex : e.clase === 'herramienta' ? T.porque[e.herramienta] || t('clase-herramientaD') : e.clase === 'condicion' ? t('clase-condicionD') : T.porque[e.clase]);
+    function pintar(ruta) {
+      const e = ruta && porRuta.get(ruta);
+      ficha.hidden = !e;
+      if (!e) { ficha.replaceChildren(); return; }
+      const p = presencia(e), dato = (k, ...v) => h('div', null, h('dt', null, t(k)), h('dd', null, ...v));
+      const dentro = esDir(e) ? E.filter(x => x.ruta !== e.ruta && x.ruta.startsWith(e.ruta) && !x.ruta.slice(e.ruta.length).replace(/\/$/, '').includes('/')) : [];
+      const ir = (r, sentido, resto) => h('li', null, h('button', { type: 'button', onclick: () => elegir(r, true) }, icono(sentido), h('span', null, h('code', null, r), resto ? h('small', null, resto) : null)));
+      const enl = enlacesDe(e.ruta), porCampo = a => a.campo + (a.veces > 1 ? ' · ' + t('veces', { n: a.veces }) : '');
+      const bloque = (titulo, filas) => (filas.length ? [h('h4', null, titulo + ' ', h('span', null, String(filas.length))), h('ul', { class: 'fich__lista' }, filas)] : null);
+      const van = enl.filter(a => a.de === e.ruta), vienen = enl.filter(a => a.a === e.ruta && a.de !== e.ruta);
+      ficha.replaceChildren(h('div', { class: 'fich__ficha-cab' }, icono(esDir(e) ? 'carpeta' : 'fichero'), h('h3', null, h('code', null, e.ruta)),
+        h('button', { type: 'button', class: 'fich__cerrar', 'aria-label': t('cerrar'), onclick: () => elegir(null) }, icono('cerrar'))),
+      h('div', { class: 'fich__ficha-cuerpo' }, h('p', { class: 'fich__sobre' }, e.sobre),
+        h('dl', null, dato('cuando', marca(e.clase), cuando(e)), dato('enEjemplo', icono(p, 'fich__' + p), t(p)),
+          e.nombre ? dato('tipo', e.nombre + (e.campos ? ' · ' + t('campos', { n: e.campos }) : '')) : null,
+          e.escriben ? dato('escribe', e.escriben.map(q => T.quien[q] || q).join(', ')) : null),
+        e.plano && p !== 'falta' ? h('button', { type: 'button', class: 'fich__abrir', onclick: () => abrir(e.ruta) }, t('abrir'))
+          : momento() === 'inicio' && !e.inicio && e.cambio ? h('button', { type: 'button', class: 'fich__abrir', onclick: () => cambiarMomento('cambio') }, t('verCambio')) : null,
+        bloque(t('contiene'), dentro.map(x => ir(x.ruta, esDir(x) ? 'carpeta' : 'fichero', x.breve))),
+        bloque(t('enlazaCon'), van.map(a => ir(a.a, 'va', porCampo(a)))), bloque(t('leEnlazan'), vienen.map(a => ir(a.de, 'viene', porCampo(a)))),
+        e.sinMuestra ? h('p', { class: 'fich__sin' }, t('sinMuestra')) : null,
+        e.plano && p !== 'falta' && !enl.length ? h('p', { class: 'fich__sin' }, t('sinEnlaces')) : null));
+      ficha.querySelector('.fich__ficha-cuerpo').scrollTop = 0;
+    }
+    return { el: ficha, pintar };
+  }
+  window.piezasFichero = { h, icono, norm, marca, rellena, presenciaEn, crearFicha, CLASES };
+
   /** Crea la vista. `abrir(ruta)` enseña el contenido en el diagrama; `cambiarMomento(m)` cambia el de toda la página. */
   window.crearInventario = function ({ datos, momento, abrir, cambiarMomento, alPintar }) {
     const T = datos.textos, E = datos.entradas, porRuta = new Map(E.map(e => [e.ruta, e]));
-    const t = (k, v) => String(T[k]).replace(/\{(\w+)\}/g, (todo, n) => (v && n in v ? String(v[n]) : todo));
-    const esDir = e => e.ruta.endsWith('/');
+    const t = (k, v) => rellena(T[k], v);
     let lista = false;
     const est = { momento, clase: null, solo: false, busca: '', ruta: null };
     const texto = new Map(E.map(e => [e, norm([e.ruta, e.breve, e.sobre, e.nombre || ''].join(' '))]));
@@ -47,11 +87,10 @@
     const leyenda = h('p', { class: 'fich__leyenda' }, ['esta', 'nuevo', 'falta'].map(k => h('span', null, icono(k, 'fich__' + k), t(k))));
     const rollo = h('div', { class: 'fich__rollo' },
       h('div', { class: 'fich__cabeza' }, h('div', null, cifra, ahora), h('label', { class: 'fich__solo' }, solo, t('soloAhora'))), filtros, leyenda, zonas);
-    const ficha = h('aside', { class: 'fich__ficha', 'aria-label': t('ficha'), hidden: true });
-    const el = h('section', { class: 'fich', 'aria-label': t('aria') }, rollo, ficha);
+    const ficha = crearFicha({ datos, momento: () => est.momento, elegir, abrir, cambiarMomento });
+    const el = h('section', { class: 'fich', 'aria-label': t('aria') }, rollo, ficha.el);
 
-    const presencia = e => (est.momento === 'inicio' ? (e.inicio ? 'esta' : 'falta') : e.inicio ? 'esta' : e.cambio ? 'nuevo' : 'falta');
-    const marca = c => h('i', { class: 'fich__marca fich__marca--' + c, 'aria-hidden': 'true' });
+    const presencia = e => presenciaEn(e, est.momento);
     const enlacesDe = r => datos.relaciones[est.momento].filter(a => a.de === r || a.a === r);
     const pasa = e => (!est.clase || e.clase === est.clase) && (!est.solo || presencia(e) !== 'falta') && (!est.busca || texto.get(e).includes(est.busca));
 
@@ -92,31 +131,7 @@
       if (!zonas.children.length) zonas.append(h('p', { class: 'fich__nada' }, t('nada') + ' ', h('button', { type: 'button', onclick: () => { est.clase = null; est.solo = solo.checked = false; est.busca = ''; pintar(true); } }, t('quitar'))));
       return vistas.length;
     }
-    const cuando = e => (e.condicion ? t('si', { c: e.condicion }) : e.soloCodex ? T.porque.soloCodex : e.clase === 'herramienta' ? T.porque[e.herramienta] || t('clase-herramientaD') : e.clase === 'condicion' ? t('clase-condicionD') : T.porque[e.clase]);
-    function pintarFicha() {
-      const e = est.ruta && porRuta.get(est.ruta);
-      ficha.hidden = !e; el.classList.toggle('fich--con-ficha', !!e);
-      if (!e) { ficha.replaceChildren(); return; }
-      const p = presencia(e), dato = (k, ...v) => h('div', null, h('dt', null, t(k)), h('dd', null, ...v));
-      const dentro = esDir(e) ? E.filter(x => x.ruta !== e.ruta && x.ruta.startsWith(e.ruta) && !x.ruta.slice(e.ruta.length).replace(/\/$/, '').includes('/')) : [];
-      const ir = (r, sentido, resto) => h('li', null, h('button', { type: 'button', onclick: () => elegir(r, true) }, icono(sentido), h('span', null, h('code', null, r), resto ? h('small', null, resto) : null)));
-      const enl = enlacesDe(e.ruta), porCampo = a => a.campo + (a.veces > 1 ? ' · ' + t('veces', { n: a.veces }) : '');
-      const bloque = (titulo, filas) => (filas.length ? [h('h4', null, titulo + ' ', h('span', null, String(filas.length))), h('ul', { class: 'fich__lista' }, filas)] : null);
-      const van = enl.filter(a => a.de === e.ruta), vienen = enl.filter(a => a.a === e.ruta && a.de !== e.ruta);
-      ficha.replaceChildren(h('div', { class: 'fich__ficha-cab' }, icono(esDir(e) ? 'carpeta' : 'fichero'), h('h3', null, h('code', null, e.ruta)),
-        h('button', { type: 'button', class: 'fich__cerrar', 'aria-label': t('cerrar'), onclick: () => elegir(null) }, icono('cerrar'))),
-      h('div', { class: 'fich__ficha-cuerpo' }, h('p', { class: 'fich__sobre' }, e.sobre),
-        h('dl', null, dato('cuando', marca(e.clase), cuando(e)), dato('enEjemplo', icono(p, 'fich__' + p), t(p)),
-          e.nombre ? dato('tipo', e.nombre + (e.campos ? ' · ' + t('campos', { n: e.campos }) : '')) : null,
-          e.escriben ? dato('escribe', e.escriben.map(q => T.quien[q] || q).join(', ')) : null),
-        e.plano && p !== 'falta' ? h('button', { type: 'button', class: 'fich__abrir', onclick: () => abrir(e.ruta) }, t('abrir'))
-          : est.momento === 'inicio' && !e.inicio && e.cambio ? h('button', { type: 'button', class: 'fich__abrir', onclick: () => cambiarMomento('cambio') }, t('verCambio')) : null,
-        bloque(t('contiene'), dentro.map(x => ir(x.ruta, esDir(x) ? 'carpeta' : 'fichero', x.breve))),
-        bloque(t('enlazaCon'), van.map(a => ir(a.a, 'va', porCampo(a)))), bloque(t('leEnlazan'), vienen.map(a => ir(a.de, 'viene', porCampo(a)))),
-        e.sinMuestra ? h('p', { class: 'fich__sin' }, t('sinMuestra')) : null,
-        e.plano && p !== 'falta' && !enl.length ? h('p', { class: 'fich__sin' }, t('sinEnlaces')) : null));
-      ficha.querySelector('.fich__ficha-cuerpo').scrollTop = 0;
-    }
+    function pintarFicha() { ficha.pintar(est.ruta); el.classList.toggle('fich--con-ficha', !!est.ruta); }
     function pintar(limpiaBusca) {
       const carpetas = E.filter(esDir).length, sinClase = E.filter(e => (!est.solo || presencia(e) !== 'falta') && (!est.busca || texto.get(e).includes(est.busca)));
       const chip = (c, n) => h('button', { type: 'button', 'data-clase': c || 'todas', 'aria-pressed': String(est.clase === c), onclick: () => { est.clase = est.clase === c ? null : c; pintar(); } },

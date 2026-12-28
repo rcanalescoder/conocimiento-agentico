@@ -163,7 +163,9 @@ export function describe(ruta, L) {
 // Los rótulos de la vista.
 export const ROTULOS = {
   es: {
-    aria: 'Todas las carpetas y ficheros del proyecto', mapa: 'Todos los ficheros', enlaces: 'Enlaces entre ficheros', nivelAria: 'Qué se ve de los ficheros',
+    aria: 'Todas las carpetas y ficheros del proyecto', mapa: 'Todos los ficheros', enlaces: 'Enlaces entre ficheros', lista: 'Lista', mapaAria: 'Mapa de las carpetas y los ficheros del proyecto',
+    recorrido: 'De la intención al código', 'tipo-documento': 'Documento', 'tipo-datos': 'Datos', 'tipo-codigo': 'Código', 'tipo-prueba': 'Prueba', 'tipo-programa': 'Programa',
+    nivelAria: 'Qué se ve de los ficheros',
     raiz: 'Raíz del proyecto', total: '{rutas} rutas: {ficheros} ficheros y {carpetas} carpetas', parcial: '{n} de {total} rutas',
     todas: 'Todas', todasD: 'Lo que puede haber en un proyecto',
     'clase-siempre': 'Siempre', 'clase-siempreD': 'Lo deja el arranque',
@@ -182,7 +184,9 @@ export const ROTULOS = {
     abrir: 'Ver su contenido y sus campos', cerrar: 'Cerrar la ficha', ficha: 'Ficha del fichero', verCambio: 'Verlo con el primer cambio'
   },
   en: {
-    aria: 'Every folder and file of the project', mapa: 'All the files', enlaces: 'Links between files', nivelAria: 'What to see of the files',
+    aria: 'Every folder and file of the project', mapa: 'All the files', enlaces: 'Links between files', lista: 'List', mapaAria: 'Map of the project folders and files',
+    recorrido: 'From intention to code', 'tipo-documento': 'Document', 'tipo-datos': 'Data', 'tipo-codigo': 'Code', 'tipo-prueba': 'Test', 'tipo-programa': 'Program',
+    nivelAria: 'What to see of the files',
     raiz: 'Project root', total: '{rutas} paths: {ficheros} files and {carpetas} folders', parcial: '{n} of {total} paths',
     todas: 'All', todasD: 'What a project can have',
     'clase-siempre': 'Always', 'clase-siempreD': 'Left by the setup',

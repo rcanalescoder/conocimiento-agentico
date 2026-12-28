@@ -92,7 +92,11 @@
     };
     // Lo que cuentan las cifras de la portada: peticiones, skills y hooks, sin la petición de arranque.
     const TRES = ['P', 'S', 'H'];
-    const CON_COLOR = [...TRES, 'ADR'];   // las cifras que dejan en color solo su tipo de pieza
+    // Una edición sin ADR propios enseña en esa casilla las decisiones de hardMent, que se leen en su página: no son piezas
+    // del catálogo, no se dibujan en el edificio y no heredan al proyecto de quien lee.
+    const APARTE = !CIFRAS.adr && window.DECISIONES || null;
+    const paginaDecisiones = () => '/conocimiento-agentico/arquitectura.html?lang=' + L;
+    const CON_COLOR = APARTE ? TRES : [...TRES, 'ADR'];   // las cifras que dejan en color solo su tipo de pieza
     const sueltas = C.piezas.filter(p => !esArranque(p) && TRES.includes(LETRA[p.tipo]));
     // Lo que se dibuja: lo anterior y los ADR. Un ADR es una decisión registrada: no entra en las cifras de piezas
     // que se copian, pero cubre capacidades y ocupa su sitio en el edificio.
@@ -122,7 +126,8 @@
       { k: 'P', t: 'statP', n: CIFRAS.peticiones, color: COL.P, lee: 'readP', eco: 'ecoP' },
       { k: 'S', t: 'statS', n: CIFRAS.skills, color: COL.S, lee: 'readS', eco: 'ecoS' },
       { k: 'H', t: 'statH', n: CIFRAS.hooks, color: COL.H, lee: 'readH', eco: 'ecoH' },
-      { k: 'ADR', t: 'statADR', n: CIFRAS.adr || 0, color: COL.ADR, lee: 'readADR', eco: CIFRAS.adr ? 'ecoADR' : 'ecoADR0' },
+      APARTE ? { k: 'ADR', t: 'statADRaparte', n: APARTE.total, color: COL.ADR, lee: 'readADRaparte', eco: 'ecoADR0', aparte: true }
+        : { k: 'ADR', t: 'statADR', n: CIFRAS.adr || 0, color: COL.ADR, lee: 'readADR', eco: CIFRAS.adr ? 'ecoADR' : 'ecoADR0' },
       { k: 'R', t: 'statR', n: CIFRAS.enElArranque, color: COL.R, lee: 'readR', eco: 'ecoR' }
     ];
     if (VERJAS) CLAVES.push({ k: 'V', t: 'statV', n: valladas().length, color: 'var(--cat-prueba)', lee: 'readV', eco: 'ecoV' });
@@ -309,11 +314,11 @@
     function pintaCifras() {
       botones.clear();
       $('[data-cifras]').replaceChildren(...CLAVES.map(c => {
-        const b = h('button', {
-          type: 'button', class: 'cifra', color: c.color, 'data-clave': c.k, 'aria-pressed': 'false', 'aria-label': `${num(c.n)} ${T(c.t)}`,
+        const b = h(c.aparte ? 'a' : 'button', {
+          ...(c.aparte ? { href: paginaDecisiones() } : { type: 'button', 'aria-pressed': 'false', onclick: () => pulsa(c.k) }),
+          class: 'cifra', color: c.color, 'data-clave': c.k, 'aria-label': `${num(c.n)} ${T(c.t)}`,
           onmouseenter: () => { if (CON_RATON) senala(c.k); }, onmouseleave: () => { if (CON_RATON) senala(null); },
-          onfocus: e => { if (e.target.matches && e.target.matches(':focus-visible')) senala(c.k); }, onblur: () => { if (pasajera === c.k) senala(null); },
-          onclick: () => pulsa(c.k)
+          onfocus: e => { if (e.target.matches && e.target.matches(':focus-visible')) senala(c.k); }, onblur: () => { if (pasajera === c.k) senala(null); }
         },
           h('canvas', { class: 'cifra__dibujo', 'aria-hidden': 'true' }),
           h('span', { class: 'cifra__n', 'aria-hidden': 'true' }, num(c.n)),
@@ -329,7 +334,7 @@
     }
     const numeroDe = k => botones.get(k) && botones.get(k).querySelector('.cifra__n');
     function ponFinales() { CLAVES.forEach(c => { const n = numeroDe(c.k); if (n) { n.textContent = num(c.n); n.style.minWidth = ''; } }); }
-    function ponCeros() { CLAVES.forEach(c => { const n = numeroDe(c.k); if (n) { n.style.minWidth = n.offsetWidth + 'px'; n.textContent = '0'; } }); }
+    function ponCeros() { CLAVES.filter(c => !c.aparte).forEach(c => { const n = numeroDe(c.k); if (n) { n.style.minWidth = n.offsetWidth + 'px'; n.textContent = '0'; } }); }
     function senala(k) { if (pasajera === k) return; pasajera = k; refresca(true); }
     // Si la escena no cabe entera en la ventana, la página se mueve lo justo para verla completa.
     function aLaVista() {
@@ -376,7 +381,7 @@
       despiece.bandeja(ruta.dim && ruta.dim !== BASE.id ? ruta.dim : null);
       despiece.elegido(ruta.tipo === 'cap' ? ruta.id : null);
       despiece.resaltados(enVuelo || arranque ? null : resRuta);
-      despiece.foco(enVuelo ? null : arranque ? 'R' : resRuta ? null : activa());
+      despiece.foco(enVuelo ? null : arranque ? 'R' : resRuta || APARTE && activa() === 'ADR' ? null : activa());
     }
     function ponVista(v) {
       if (v === vista) return;
@@ -407,15 +412,15 @@
     despiece.on('cuenta', c => {
       if (!enDespiece() || c.fin) return;
       cuentaViva = c;
-      CLAVES.forEach(x => { const n = numeroDe(x.k); if (n) n.textContent = num(Math.min(c[x.k], x.n)); });
+      CLAVES.filter(x => !x.aparte).forEach(x => { const n = numeroDe(x.k); if (n) n.textContent = num(Math.min(c[x.k], x.n)); });
       if (enVuelo) $('[data-eco]').textContent = T('ecoCounting', cuentaViva);
     });
     // Lo que cambia al señalar o fijar una cifra, sin tocar la ruta: los botones, el eco, el dibujo y la ficha de la portada.
     function refresca(conPausa) {
       const k = activa(), d = enDespiece();
-      botones.forEach((b, clave) => { b.setAttribute('aria-pressed', String(d && fijada === clave)); b.className = 'cifra' + (k === clave ? ' es-activa' : ''); });
+      botones.forEach((b, clave) => { if (!CLAVE.get(clave).aparte) b.setAttribute('aria-pressed', String(d && fijada === clave)); b.className = 'cifra' + (k === clave ? ' es-activa' : ''); });
       $('[data-eco]').textContent = d
-        ? (enVuelo ? T('ecoCounting', cuentaViva || { cap: 0, dim: 0, P: 0, S: 0, H: 0, R: 0, V: 0 }) : k === 'ADR' && !CIFRAS.adr ? T('ecoADR0') : '')
+        ? (enVuelo ? T('ecoCounting', cuentaViva || { cap: 0, dim: 0, P: 0, S: 0, H: 0, R: 0, V: 0 }) : k === 'ADR' && !CIFRAS.adr ? T('ecoADR0', { n: num(CLAVE.get(k).n) }) : '')
         : k && enPortada() ? T(CLAVE.get(k).eco, { n: num(CLAVE.get(k).n) }) : '';
       ponDespiece();
       pintaPortada();
@@ -691,8 +696,8 @@
         h('h3', {}, T('introWhy')),
         h('p', {}, T('introWhyText')),
         h('div', { class: 'tipos' },
-          [['legendP', CIFRAS.peticiones, 'p'], ['legendS', CIFRAS.skills, 's'], ['legendH', CIFRAS.hooks, 'h'], [CIFRAS.adr ? 'legendADRon' : 'legendADR', CIFRAS.adr, 'adr']]
-            .map(([k, n, r]) => h('a', { href: '#/piezas', class: 'tipo tipo--' + r }, h('b', {}, num(n)), h('span', {}, T(k)), r === 'p' ? h('small', {}, T('plusStart')) : null))),
+          [['legendP', CIFRAS.peticiones, 'p'], ['legendS', CIFRAS.skills, 's'], ['legendH', CIFRAS.hooks, 'h'], [CIFRAS.adr ? 'legendADRon' : 'legendADR', APARTE ? APARTE.total : CIFRAS.adr, 'adr']]
+            .map(([k, n, r]) => h('a', { href: r === 'adr' && APARTE ? paginaDecisiones() : '#/piezas', class: 'tipo tipo--' + r }, h('b', {}, num(n)), h('span', {}, T(k)), r === 'p' ? h('small', {}, T('plusStart')) : null))),
         glosario(),
         h('div', { class: 'tipos tipos--estados' },
           [['con', CIFRAS.conPieza], ['prop', CIFRAS.conPiezaPropuesta], ['hueco', CIFRAS.sinPieza]]
@@ -707,12 +712,29 @@
         deExiste.length ? h('p', { class: 'arranque-existe' }, enlace('p/P-143', T('existingTitle'))) : null
       ];
     }
+    // Identificador, versión y botón de copiar de una petición cuyo texto se lee explicado por pasos.
+    const cabeceraTexto = p => h('div', { class: 'pieza pieza--p' },
+      h('header', { class: 'pieza__cab' }, h('span', { class: 'pieza__tipo' }, T('prompt')), h('span', { class: 'pieza__id' }, p.id),
+        h('span', { class: 'pieza__meta' }, `${T('version')} ${p.version}`),
+        botonCopiar(cont(p), T('copiedFull', { id: p.id, v: p.version }))));
+    // Las peticiones de entrada distintas de P-150 (la del libro y la guía para una aplicación nueva) tienen su propia ficha.
+    function fichaEntrada(p) {
+      const guia = p.id === 'P-142' && VERJAS;
+      return [
+        migas({ t: `${p.id} · ${textoPieza(p)}` }),
+        h('h2', {}, textoPieza(p)),
+        p.id === 'P-000' && PZ.has('P-142') ? h('p', {}, T('bookExtended'), ' ', enlace('p/P-142', textoPieza(PZ.get('P-142')))) : null,
+        piezaInicio ? h('p', {}, enlace('arranque', T('railStart'))) : null,
+        guia ? [cabeceraTexto(p), metodo()] : tarjeta(p, true)
+      ];
+    }
     function fichaExiste() {
+      const p = PZ.get('P-143');
       return [
         migas({ t: T('existingTitle') }),
         h('h2', {}, T('existingTitle')),
         h('p', {}, enlace('arranque', T('railStart'))),
-        EXISTE ? peticionExiste() : null,
+        EXISTE ? [cabeceraTexto(p), peticionExiste()] : tarjeta(p, true),
         h('p', {}, T(EXISTE ? 'existingLooseText' : 'existingText', { g: GRUPO_EXISTE })),
         h('p', { class: 'nota' }, T('existingNote')),
         deExiste.map(p => [cuandoExiste(p) ? h('p', { class: 'existe__para' }, cuandoExiste(p)) : null, tarjeta(p)])
@@ -754,7 +776,7 @@
     // La cifra de los ADR explica qué es una decisión de arquitectura. Con cero, además, por qué esta edición no trae ninguna.
     function fichaADR() {
       return h('div', { class: 'adr-panel' },
-        CIFRAS.adr ? null : [T('adrCero').map(bloqueADR), h('p', { class: 'adr-panel__ver' }, h('a', { href: '/conocimiento-agentico/equipo/#/piezas' }, T('adrVerEquipo')), h('a', { href: '/conocimiento-agentico/arquitectura.html' }, T('adrVerArquitectura')))],
+        CIFRAS.adr ? null : [T('adrCero').map(bloqueADR), h('p', { class: 'adr-panel__ver' }, h('a', { href: '/conocimiento-agentico/equipo/#/piezas' }, T('adrVerEquipo')), h('a', { href: paginaDecisiones() }, T('adrVerArquitectura', { n: num(APARTE ? APARTE.total : 0) })))],
         T('adrSecs').map(sec => h('details', { class: 'adr-panel__sec' }, h('summary', {}, sec.t), sec.c.map(bloqueADR))));
     }
     const fichaPortada = () => activa() ? fichaCifra(activa()) : enDespiece() ? fichaInicioDespiece() : fichaInicio();
@@ -986,21 +1008,13 @@
 
     // ---------- la petición inicial, con las verjas dentro ----------
     // El texto va en dos colores (verde, la base; negro, las verjas) y cada párrafo lleva al lado para qué sirve y qué cubre.
-    function fichaInicial() {
+    function metodo() {
       const texto = p => p.segs.map(s => s[1]).join('');
       const partes = L === 'en' ? VERJAS.partesEn : VERJAS.partes;
-      const aLaPagina = () => h('a', { class: 'ir-arranque', href: window.conIdioma(casa.arranque, L) }, T('startPage'));
       const lista = (ids, m) => h('ul', { class: 'lista-verjas' }, ids.map(id => h('li', {}, h('span', { class: 'mu mu--' + m }), enlace('c/' + id, tx(CAPS.get(id).nombre)))));
       const de = t => valladas().filter(id => VERJAS.valla[id] === t);
       const cubre = p => { const t = texto(p), es = C.arranque.frases; return C.capacidades.filter(c => (c.arranque || []).some(i => t.includes(es[i - 1]))); };
       return [
-        migas({ t: T('startTitle') }),
-        h('h2', {}, T('startTitle')),
-        peticionInicio(),
-        h('h2', {}, T('longTitle')),
-        h('p', { class: 'inicial__pie' }, aLaPagina()),
-        h('p', { class: 'ir-arranque__pista' }, T('startPageHint')),
-        textoArranque(),
         h('p', {}, T('startExtended', { v: valladas().length })),
         h('p', { class: 'clave-colores' }, h('span', { class: 'es-base' }, T('inkBase')), h('span', { class: 'es-verja' }, T('inkFence'))),
         h('article', { class: 'inicial' },
@@ -1018,6 +1032,19 @@
         h('div', { class: 'inicial__vallas' },
           h('div', {}, h('h3', { class: 'titulo-verjas' }, T('fenceLocal', { n: de('local').length })), lista(de('local'), 'valla')),
           h('div', {}, h('h3', { class: 'titulo-verjas' }, T('fenceRemote', { n: de('remota').length })), lista(de('remota'), 'valla-abierta')))
+      ];
+    }
+    function fichaInicial() {
+      const aLaPagina = () => h('a', { class: 'ir-arranque', href: window.conIdioma(casa.arranque, L) }, T('startPage'));
+      return [
+        migas({ t: T('startTitle') }),
+        h('h2', {}, T('startTitle')),
+        peticionInicio(),
+        h('h2', {}, T('longTitle')),
+        h('p', { class: 'inicial__pie' }, aLaPagina()),
+        h('p', { class: 'ir-arranque__pista' }, T('startPageHint')),
+        textoArranque(),
+        metodo()
       ];
     }
     function fichaArranque() {
@@ -1049,7 +1076,7 @@
       return [
         migas({ t: TC('allTitle') }),
         h('h2', {}, TC('allTitle')),
-        h('p', {}, T(adrs.length ? 'allTextAdr' : 'allText', { p: CIFRAS.peticiones, s: CIFRAS.skills, h: CIFRAS.hooks, a: CIFRAS.adr })),
+        h('p', {}, T(adrs.length ? 'allTextAdr' : 'allText', { p: CIFRAS.peticiones, s: CIFRAS.skills, h: CIFRAS.hooks, a: CIFRAS.adr, d: num(APARTE ? APARTE.total : 0) })),
         notaSinPropio(),
         h('h3', { class: 'titulo-tipo titulo-tipo--h' }, `${T('hook')} · ${num(hooks.length)}`),
         h('ul', { class: 'indice' }, hooks.map(p => h('li', {}, chipPieza(p), ' ', textoPieza(p), h('small', {}, ' ', p.hook ? p.hook.evento : ''), etqPropuesta(p)))),
@@ -1057,12 +1084,12 @@
         h('ul', { class: 'indice' }, skills.map(p => h('li', {}, chipPieza(p), ' ', primeraFrase(p), etqPropuesta(p)))),
         h('h3', { class: 'titulo-tipo titulo-tipo--p' }, `${T('prompt')} · ${num(peticiones.length)}`),
         [...grupos].map(([g, ps]) => [g ? h('h4', { class: 'grupo' }, grupoTx(g)) : null, h('ul', { class: 'indice' }, ps.map(p => h('li', {}, chipPieza(p), ' ', textoPieza(p), etqPropuesta(p))))]),
-        h('h3', { class: 'titulo-tipo titulo-tipo--adr' + (CIFRAS.adr ? ' titulo-tipo--adr-hay' : '') }, `${T('adr')} · ${num(adrs.length)}`),
+        h('h3', { class: 'titulo-tipo titulo-tipo--adr' + (CIFRAS.adr ? ' titulo-tipo--adr-hay' : '') }, APARTE ? T('adr') : `${T('adr')} · ${num(adrs.length)}`),
         CIFRAS.adr
           ? [h('p', { class: 'nota' }, T('adrListNote')),
             h('ul', { class: 'indice' }, adrs.map(p => h('li', {}, chipPieza(p), ' ', textoPieza(p),
               h('small', {}, ' ', T('adrScopes')[p.ambito] || '', ' · ', T('adrStates')[(p.decision || {}).estado] || ''), etqPropuesta(p))))]
-          : h('p', { class: 'nota' }, T('legendADR'))
+          : [h('p', { class: 'nota' }, T('legendADR')), fichaADR()]
       ];
     }
 
@@ -1141,7 +1168,12 @@
         const real = resuelve(PZ, ALIAS_PZ, id);
         const pz = real && PZ.get(real);
         if (pz && pz.id === 'P-143') return { tipo: 'existe' };
-        if (pz && esArranque(pz)) { normaliza('arranque'); return { tipo: 'arranque' }; }
+        if (pz && esArranque(pz)) {
+          // P-150 se lee y se copia arriba en la página de inicio; las demás, en su propia ficha.
+          if (pz === piezaInicio) { normaliza('arranque'); return { tipo: 'arranque' }; }
+          if (real !== id || t !== 'p') normaliza('p/' + real);
+          return { tipo: 'entrada', id: real };
+        }
         const l = pz && LETRA[pz.tipo];
         if (l) {
           if (real !== id || RUTA_TIPO[l] !== t) normaliza(RUTA_TIPO[l] + '/' + real);
@@ -1166,15 +1198,16 @@
       else if (ruta.tipo === 'cap') contenido = fichaCapacidad(CAPS.get(ruta.id));
       else if (DIBUJADOS.includes(ruta.tipo)) contenido = fichaPieza(PZ.get(ruta.id));
       else if (ruta.tipo === 'arranque') contenido = VERJAS ? fichaInicial() : fichaArranque();
+      else if (ruta.tipo === 'entrada') contenido = fichaEntrada(PZ.get(ruta.id));
       else if (ruta.tipo === 'existe') contenido = fichaExiste();
       else if (ruta.tipo === 'piezas') contenido = fichaPiezas();
       else if (ruta.tipo === 'cambios') contenido = fichaCambios();
       else { contenido = fichaPortada(); firmaPortada = [L, activa(), enDespiece(), soloPropio].join('|'); }
-      document.documentElement.setAttribute('data-ancha', (ruta.tipo === 'arranque' || ruta.tipo === 'existe') && VERJAS ? 'si' : 'no');
+      document.documentElement.setAttribute('data-ancha', (ruta.tipo === 'arranque' || ruta.tipo === 'existe' || ruta.id === 'P-142' && ruta.tipo === 'entrada') && VERJAS ? 'si' : 'no');
       const f = ponFicha(contenido);
 
       let res = resaltadosDe(r);
-      if (!res && ruta.tipo === 'arranque') res = new Set(C.capacidades.filter(enArranque).map(c => c.id));
+      if (!res && (ruta.tipo === 'arranque' || ruta.tipo === 'entrada')) res = new Set(C.capacidades.filter(enArranque).map(c => c.id));
       if (!res && DIBUJADOS.includes(ruta.tipo)) { const p = PZ.get(ruta.id); res = new Set([...(p.capacidades || []), ...(p.capacidadesPropuestas || [])]); }
       if (!res && ruta.tipo === 'existe') res = new Set(deExiste.flatMap(capsDePieza));
       if (!res && soloPropio) { res = new Set(C.capacidades.filter(esPropiaCap).map(c => c.id)); if (!res.size) res.add('-'); }

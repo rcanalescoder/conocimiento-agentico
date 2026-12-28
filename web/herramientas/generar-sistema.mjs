@@ -889,11 +889,28 @@ ${el('p', `Para revisar una aplicación, copia <a href="../catalogosdd/arranque/
 ${bloqueCodigo(`Claude Code con la edición ${vs[0]}`, orden, `Claude Code with edition ${vs[0]}`)}
 <p class="nota">${el('span', 'El servidor la lee de esa dirección cada vez que arranca, así que necesita conexión; si quieres trabajar sin ella, descarga el fichero y pon su ruta en lugar de la dirección. Si ya tenías conectado el servidor, quítalo antes con <code>claude mcp remove conocimiento-agentico</code>, en la misma carpeta donde lo añadiste (y con <code>--scope user</code> si lo añadiste así), y vuelve a añadirlo. Para comprobar qué edición lee, ejecuta el servidor a mano con <code>--prueba</code> y esa misma dirección (<code>node ~/conocimiento-agentico-mcp.mjs --prueba --catalogo</code> y la dirección): la primera línea dice la versión. El servidor también la pone en la respuesta de cada búsqueda que haga tu agente, pero no cuando solo le pide una pieza.', 'The server reads it from that address every time it starts, so it needs a connection; to work without one, download the file and give its path instead of the address. If you had already connected the server, remove it first with <code>claude mcp remove conocimiento-agentico</code>, in the same folder where you added it (and with <code>--scope user</code> if you added it that way), and add it again. To check which edition it reads, run the server by hand with <code>--prueba</code> and that same address (<code>node ~/conocimiento-agentico-mcp.mjs --prueba --catalogo</code> and the address): the first line states the version. The server also states it in the answer to every search your agent makes, but not when it only asks for one piece.')}</p>`;
   };
+  // Lo que falta por probar va unido a su edición: al publicar otra deja de salir y hay que escribir el suyo.
+  const PRUEBAS = { '1.0.33': {
+    es: ['Qué se ha probado de esta edición', 'En la 1.0.33 cambian sesenta piezas. Se han probado haciendo trabajar al agente en doce situaciones, desde el inicio de un proyecto hasta la entrega. Con Claude Code se han hecho las doce, y con Codex cinco. Quedan siete por hacer con Codex: cambiar una aplicación con las peticiones sueltas, poner las protecciones, revisar el trabajo, corregir un fallo, manejar datos y los dos arranques, el de un proyecto nuevo y el de uno que ya existe.', 'Las piezas que todavía no se han probado con Codex en su versión actual son estas:', 'Hay además dos hooks con límites en Codex. H-07, que anota el punto de trabajo al cerrar la sesión, no siempre se lanza. H-06, que lo anota antes de resumir la conversación, solo se ha comprobado con sus pruebas automáticas. Si trabajas con Codex, pide el relevo antes de cerrar.'],
+    en: ['What has been tested in this edition', 'Sixty pieces change in 1.0.33. They were tested by putting the agent to work in twelve situations, from starting a project to delivering it. All twelve were run with Claude Code, and five with Codex. Seven are still to be run with Codex: changing an application with the individual prompts, setting up the protections, reviewing the work, fixing a fault, handling data, and the two ways of starting, with a new project and with an existing one.', 'These are the pieces that have not yet been tested with Codex in their current version:', 'Two hooks also have limits in Codex. H-07, which notes down where the work stands when the session closes, does not always run. H-06, which does so before the conversation is summarised, has only been checked with its automated tests. If you work with Codex, ask for the handover before you close.'],
+    piezas: ['P-024', 'P-027', 'P-029', 'P-035', 'P-037', 'P-043', 'P-048', 'P-054', 'P-064', 'P-069', 'P-071', 'P-074', 'P-084', 'P-085', 'P-099', 'P-105', 'P-107', 'P-108', 'P-109', 'P-114', 'P-116', 'P-121', 'P-139', 'P-142', 'P-143', 'P-148', 'P-149', 'S-corregir-fallo', 'S-mantener-skills'],
+  } };
+  const pruebas = () => {
+    const p = PRUEBAS[HU.general.version];
+    if (!p) return '';
+    return `
+<div class="panel" id="pruebas">
+${el('h3', p.es[0], p.en[0])}
+${el('p', p.es[1], p.en[1])}
+<p>${el('span', p.es[2], p.en[2])} ${p.piezas.map(i => `<a href="../catalogosdd/#/p/${i}">${i}</a>`).join(', ')}.</p>
+${el('p', p.es[3], p.en[3])}
+</div>`;
+  };
   const catalogo = (id, h, hEn, nota, notaEn) => `
 <div class="panel">
 ${el('h3', h, hEn)}
 ${el('p', nota, notaEn)}
-<p>${el('span', 'Versión', 'Version')}: ${fila(id, 'version')} · ${el('span', 'Fecha', 'Date')}: ${fila(id, 'fecha')}</p>
+<p>${el('span', 'Versión', 'Version')}: ${fila(id, 'version')} · ${el('span', 'Fecha', 'Date')}: ${fila(id, 'fecha')}${id === 'general' && PRUEBAS[HU.general.version] ? ` · <a href="#pruebas">${el('span', PRUEBAS[HU.general.version].es[0], PRUEBAS[HU.general.version].en[0])}</a>` : ''}</p>
 <div class="tabla-marco"><table>
 <thead><tr><th scope="col">${el('span', 'Fichero', 'File')}</th><th scope="col">${el('span', 'Tamaño', 'Size')}</th><th scope="col">sha256</th></tr></thead>
 <tbody>
@@ -944,6 +961,7 @@ ${el('h2', 'Descargar el catálogo y el material del caso', 'Download the catalo
 ${catalogo('general', 'Catálogo de activos agénticos', 'Agentic assets catalogue', `La edición general contiene ${CG.piezas.length} piezas. P-150 es la petición de inicio. P-142 y P-143 explican el método paso a paso.`, `The general edition contains ${CG.piezas.length} pieces. P-150 is the starter prompt. P-142 and P-143 explain the method step by step.`)}
 ${catalogo('equipo', 'Material del equipo de ejemplo', 'Example team materials', 'El que consulta el agente y el que crece. Tiene todo lo del libro y lo que ha aprobado el equipo del ejemplo: dos peticiones, dos skills adaptadas y nueve decisiones (ADR), cuatro de empresa y cinco de proyecto. Son de una empresa de ejemplo: sirven para ver cómo funciona, no para copiarlas. Dentro del fichero, el apartado <code>cambios</code> dice qué entró, cuándo y quién lo aprobó, con la huella de lo aprobado: cubre la pieza y su ficha, por eso no coincide con la huella de la pieza sola.', 'The one your agent consults and the one that grows. It holds everything in the book catalogue plus what the example team has approved: two prompts, two adapted skills and nine decisions (ADRs), four of the company and five of the project. They belong to an example company: they show how it works, they are not for copying. Inside the file, the <code>cambios</code> section says what went in, when and who approved it, with the checksum of what was approved: it covers the piece and its record, so it does not match the checksum of the piece alone.')}
 </div>
+${pruebas()}
 </div>
 </section>
 
@@ -1349,7 +1367,8 @@ ${v.faltan.map(f => `<li>${el('span', f.es, f.en)}<span class="medidas">${barra(
 ${el('h3', 'Lo que cuesta y hasta dónde llega la prueba', 'What it costs and how far the trial goes')}
 <div class="valor-parrafos">
 ${el('p', 'La mejora lleva tiempo. Claude tardó 4 minutos y gastó 0,85 dólares en la versión de la petición ingenua. Con el catálogo trabajó 31 minutos y gastó 3,64 dólares; la revisión siguiente llevó 79 minutos y 5,92 dólares. Codex tardó 2, 16 y 45 minutos, y no informa del coste.', 'The improvement takes time. Claude took 4 minutes and spent 0.85 dollars on the version from the naive request. With the catalogue it worked for 31 minutes and spent 3.64 dollars; the next review took 79 minutes and 5.92 dollars. Codex took 2, 16 and 45 minutes, and does not report the cost.', 'class="texto"')}
-${el('p', `Es una prueba de diciembre de 2026 con la edición ${v.edicion} del catálogo y una sola ejecución por agente. Las ediciones posteriores no se han medido. En la última comprobación, los revisores disponían de más información que en la anterior, así que no toda esa subida se debe a la revisión. Tómala como una señal de lo que puede pasar, no como una garantía para tu proyecto.`, `This is a trial from December 2026 with edition ${v.edicion} of the catalogue and a single run per agent. Later editions have not been measured. In the final check, the reviewers had more information than in the previous one, so the review does not account for all of that rise. Take it as a sign of what can happen, not as a guarantee for your project.`, 'class="texto"')}
+${el('p', `Es una prueba de diciembre de 2026 con la edición ${v.edicion} del catálogo y una sola ejecución por agente. En la última comprobación, los revisores disponían de más información que en la anterior, así que no toda esa subida se debe a la revisión. Tómala como una señal de lo que puede pasar, no como una garantía para tu proyecto.`, `This is a trial from December 2026 with edition ${v.edicion} of the catalogue and a single run per agent. In the final check, the reviewers had more information than in the previous one, so the review does not account for all of that rise. Take it as a sign of what can happen, not as a guarantee for your project.`, 'class="texto"')}
+${el('p', `La edición 1.0.32 se midió después con Claude Code, en tres aplicaciones más: una de gastos, una de préstamos y una de reservas. Sin el catálogo se entregaron entre 8 y 14 valores de 118, aunque se contestó a todas las preguntas del agente y se le insistió tres veces en que terminara. Con el catálogo, contestando a sus preguntas y con los hooks encendidos, fueron entre 37 y 46. Allí, cuando dos revisiones no coincidían, decidía una tercera, así que esas cifras no se pueden comparar una a una con las de esta página. La edición 1.0.33 no se ha medido.`, `Edition 1.0.32 was measured later with Claude Code, on three more applications: one for expenses, one for loans and one for bookings. Without the catalogue, between 8 and 14 of the 118 values were delivered, even though all the agent's questions were answered and it was told three times to finish. With the catalogue, with its questions answered and the hooks switched on, there were between 37 and 46. In that trial a third review decided whenever two disagreed, so those figures cannot be compared one by one with the ones on this page. Edition 1.0.33 has not been measured.`, 'class="texto"')}
 </div>
 <p class="caso-destacado__acciones">${el('span', '<a class="boton boton--principal" href="mapa-de-activos.html?lang=es#en-un-proyecto">Ver el mapa de esta aplicación</a>', '<a class="boton boton--principal" href="mapa-de-activos.html?lang=en#in-a-project">View this app’s map</a>')} ${el('a', 'Probarlo con la tuya', 'Try it with yours', 'class="boton" href="#probar"')}</p>
 </div>
@@ -1474,6 +1493,9 @@ ${el('p', 'El mismo texto, en Markdown, está en los repositorios (<a href="http
 {
   const { adrs, errores } = leerTodos();
   if (errores.length) throw new Error('[arquitectura] los ADR fuente no cumplen:\n  ' + errores.join('\n  '));
+  // La casilla de ADR de la portada del catálogo cuenta estas decisiones y dice en qué estado están: sale de aquí.
+  fs.writeFileSync(new URL('../edificio/decisiones-datos.js', import.meta.url), '// Generado por web/herramientas/generar-sistema.mjs desde docs/arquitectura/adr/. No se edita a mano.\nwindow.DECISIONES = '
+    + JSON.stringify({ total: adrs.length, propuestas: adrs.filter(a => a.es.cab.status === 'proposed').length }) + ';\n');
   const PAG = JSON.parse(fs.readFileSync(new URL('./arquitectura/pagina.json', import.meta.url), 'utf8'));
   const porId = Object.fromEntries(adrs.map(a => [a.id, a]));
   {
