@@ -30,7 +30,7 @@
     {
       "titulo": "Lee la especificación antes de aprobarla",
       "texto": "Antes de aprobar la especificación, revisa sus requisitos y los casos que hayan quedado abiertos. Cuando también existan el plan y la lista de tareas, pide una revisión de los tres documentos sin modificarlos: qué requisito no tiene tarea, qué tarea no responde a ningún requisito y qué término se usa con dos sentidos.",
-      "pieza": "P-103"
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Anota qué versión aprobaste",

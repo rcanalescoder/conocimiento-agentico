@@ -486,9 +486,9 @@ export function validar(general, equipo, esquemas) {
 
 // ---------- El candado de los ADR ----------
 function validarMetodo(m, errores) {
-  const lista = m.esquema && m.esquema.plantillas && m.esquema.plantillas.lista;
+  const lista = m.esquema && m.esquema.templates && m.esquema.templates.list;
   if (!m.esquema) return;
-  if (!lista || typeof lista !== 'object') { errores.push('[metodo] metodo/esquema.json: falta plantillas.lista'); return; }
+  if (!lista || typeof lista !== 'object') { errores.push('[metodo] metodo/esquema.json: falta templates.list'); return; }
   const por = { es: new Set(Object.keys(lista)), en: new Set(Object.values(lista).map((v) => v.en)) };
   for (const idioma of ['es', 'en']) {
     for (const n of por[idioma]) if (!(n in m.plantillas[idioma])) errores.push(`[metodo] falta la plantilla ${idioma}/${n}`);
@@ -800,7 +800,7 @@ function leerKit(raiz) {
 
 /** El método dentro del índice: el esquema, el mapa de valor y, de cada plantilla, su ruta y su huella en los dos idiomas. */
 function indiceMetodo(m) {
-  const lista = m.esquema.plantillas.lista;
+  const lista = m.esquema.templates.list;
   const texto = (b) => b.toString('utf8');
   const enMapa = (idioma) => ({ fichero: `metodo/value-map/${idioma}.json`, huella: huellaDe(m.mapa[idioma].datos), contenido: texto(m.mapa[idioma].datos) });
   return {
@@ -808,7 +808,7 @@ function indiceMetodo(m) {
     esquema: { fichero: 'metodo/esquema.json', huella: huellaDe(m.esquemaDatos), contenido: texto(m.esquemaDatos) },
     plantillas: Object.entries(lista).map(([es, v]) => ({
       id: es.replace(/\.[a-z]+$/, ''),
-      seCopiaA: v.seCopiaA || m.esquema.plantillas.carpetaEnElProyecto + es,
+      seCopiaA: v['copied-to'] || m.esquema.templates['project-folder'] + es,
       es: { fichero: `metodo/plantillas/es/${es}`, huella: huellaDe(m.plantillas.es[es]), contenido: texto(m.plantillas.es[es]) },
       en: { fichero: `metodo/plantillas/en/${v.en}`, huella: huellaDe(m.plantillas.en[v.en]), contenido: texto(m.plantillas.en[v.en]) }
     })),

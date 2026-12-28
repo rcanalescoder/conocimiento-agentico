@@ -66,7 +66,7 @@
     {
       "titulo": "Clear up doubts before the agent touches files",
       "texto": "Ask it to list the decisions the specification does not settle when the new functionality is combined with the existing rules, and to wait for your answer before writing code. It is the way to reduce the risk of a requirement that appears halfway through the work.",
-      "pieza": "P-003"
+      "pieza": "S-aclarar"
     },
     {
       "titulo": "Do not count a test that checks nothing",
@@ -112,5 +112,5 @@
     }
   ],
   "libro": "Chapter 21, page 357 (Spanish edition).",
-  "huella": "8fa0a9833d6e2200"
+  "huella": "b8a218aa62e92912"
 }

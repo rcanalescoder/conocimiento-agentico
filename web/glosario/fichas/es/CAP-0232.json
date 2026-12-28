@@ -33,13 +33,13 @@
     },
     {
       "titulo": "Añade antes de quitar",
-      "texto": "Cuando un cambio toque la estructura de los datos, pide que lo nuevo se añada sin retirar lo viejo y que el código funcione con los dos esquemas, de modo que la vuelta atrás sea posible. Esa petición pide también ensayar la vuelta atrás, hacer una copia de los datos y avisarte antes de aplicar una migración que destruya información, así que prepara tiempo para ello.",
-      "pieza": "P-047"
+      "texto": "Cuando un cambio toque la estructura de los datos, pide que lo nuevo se añada sin retirar lo viejo y que el código funcione con los dos esquemas, de modo que la vuelta atrás sea posible. Esa skill pide también ensayar la vuelta atrás, hacer una copia de los datos y avisarte antes de aplicar una migración que destruya información, así que prepara tiempo para ello.",
+      "pieza": "S-versiones-coordinadas"
     },
     {
       "titulo": "Numera las versiones y muéstralas",
       "texto": "Pide que cada cambio reciba un número de versión, que ese número viaje en el mismo commit y que la aplicación lo muestre al arrancar y en sus registros. Cuando algo falle, sabrás qué código estaba en marcha.",
-      "pieza": "P-046"
+      "pieza": "S-versiones-coordinadas"
     }
   ],
   "relacionadas": [

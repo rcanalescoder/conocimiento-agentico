@@ -32,8 +32,8 @@
     },
     {
       "titulo": "Ensaya la vuelta atrás antes de necesitarla",
-      "texto": "Pide al agente que escriba los pasos para volver a la versión anterior y que los ensaye en el entorno de pruebas. La petición también contempla compatibilidad de datos y copias antes de migrar, que irá más allá de la prueba de humo.",
-      "pieza": "P-047"
+      "texto": "Pide al agente que escriba los pasos para volver a la versión anterior y que los ensaye en el entorno de pruebas. La skill también contempla compatibilidad de datos y copias antes de migrar, que va más allá de la prueba de humo.",
+      "pieza": "S-versiones-coordinadas"
     },
     {
       "titulo": "Conecta el fallo con la reversión",

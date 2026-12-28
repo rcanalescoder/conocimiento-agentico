@@ -71,7 +71,7 @@
     {
       "titulo": "Do not take the summary as proof",
       "texto": "Have the closing link the log captured by whoever ran the tests, with the command, the commit and the result. A summary written by the agent does not replace that log.",
-      "pieza": "P-062"
+      "pieza": "S-cierre"
     },
     {
       "titulo": "Note each correction before closing",
@@ -93,5 +93,5 @@
     }
   ],
   "libro": "Chapters 8 and 9, pages 189 and 204 (Spanish edition).",
-  "huella": "1dfab19b4cd25e0a"
+  "huella": "5017f73ea911de7a"
 }

@@ -48,7 +48,7 @@
     {
       "titulo": "Ask for cases before asking for code",
       "texto": "For each rule, ask the agents for scenarios with a situation, an action and a result, and for them to note down the questions the specification does not answer. The answers are written into the specification.",
-      "pieza": "P-028"
+      "pieza": "S-escenarios"
     },
     {
       "titulo": "Include the boundary values",
@@ -73,5 +73,5 @@
     }
   ],
   "libro": "Chapter 3, pages 51 and 53 (Spanish edition).",
-  "huella": "ef5fd697ca3ade01"
+  "huella": "53f54b87948da045"
 }

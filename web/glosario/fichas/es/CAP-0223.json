@@ -41,7 +41,7 @@
     {
       "titulo": "Cambia el contrato sin romper a los consumidores",
       "texto": "Añade campos nuevos sin quitar los antiguos, publica una versión nueva si el cambio es incompatible y ensaya la vuelta atrás.",
-      "pieza": "P-047"
+      "pieza": "S-versiones-coordinadas"
     }
   ],
   "relacionadas": [

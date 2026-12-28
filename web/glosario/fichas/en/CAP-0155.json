@@ -33,8 +33,8 @@
     },
     {
       "titulo": "Link the real log of the run",
-      "texto": "Ask the agent to leave in the closing note the log captured by whatever runs the tests, with the command, the commit and the result, with secrets removed. This prompt covers the test log; the copy of the session is saved as well.",
-      "pieza": "P-062"
+      "texto": "Ask the agent to leave in the closing note the log captured by whatever runs the tests, with the command, the commit and the result, with secrets removed. This skill covers the test log; the copy of the session is saved as well.",
+      "pieza": "S-cierre"
     },
     {
       "titulo": "List separately what it decided without permission",
@@ -50,5 +50,5 @@
   ],
   "fuentes": [],
   "libro": "Appendix C, page 461 (Spanish edition).",
-  "huella": "07b2ec0388e3c641"
+  "huella": "916f5263601d3a6f"
 }

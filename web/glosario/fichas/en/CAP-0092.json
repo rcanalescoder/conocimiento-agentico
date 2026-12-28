@@ -40,7 +40,7 @@
     {
       "titulo": "Close each task with a note that links the evidence",
       "texto": "Ask it to link the captured log, the command, the candidate commit and the result, and not to present as proof of execution an output written by the agent itself.",
-      "pieza": "P-062"
+      "pieza": "S-cierre"
     }
   ],
   "relacionadas": [
@@ -57,5 +57,5 @@
     }
   ],
   "libro": "Chapters 2, 9, 18 and 20 and appendix B, pages 39, 200, 335, 341, 350 and 425 (Spanish edition).",
-  "huella": "9b3c95313932bde5"
+  "huella": "b4036c784212f919"
 }

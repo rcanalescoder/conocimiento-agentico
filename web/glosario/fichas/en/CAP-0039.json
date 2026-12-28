@@ -52,8 +52,7 @@
   "recomendaciones": [
     {
       "titulo": "Hand to a program everything that can be counted",
-      "texto": "Ask for the formatter and the quick tests to run after each edit, without disabling any rule to make it pass. This is the kind of check that should be repeated on every change.",
-      "pieza": "P-039"
+      "texto": "With the catalogue’s hook H-03, pending review, the formatter and the quick tests run after each edit, and the agent is told not to disable any rule to make it pass. This is the kind of check that should be repeated on every change."
     },
     {
       "titulo": "Ask for a reviewer who marks what CI would catch",
@@ -84,5 +83,5 @@
     }
   ],
   "libro": "Chapter 10, page 218 (Spanish edition).",
-  "huella": "f1a4c2a279bb4abc"
+  "huella": "27e4b06a438d71e0"
 }

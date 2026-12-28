@@ -56,9 +56,9 @@
       "texto": "The agent generates and fixes on its branch and, when it finishes, presents a pull request. Configure branch protection so that it only allows merging when the mandatory checks pass."
     },
     {
-      "titulo": "Number and tag every version you deliver",
-      "texto": "Ask it to compare what the program does with the previous version, assign a number using semantic versioning, put it in the same commit and create the tag. The prompt also states that the application shows the version at start-up and in its logs. If there is doubt about compatibility, it should ask before choosing.",
-      "pieza": "P-046"
+      "titulo": "Number every version and tag the one you deliver",
+      "texto": "Ask it to compare what the program does with the previous version, assign a number using semantic versioning and put it in the same commit. The tag is created on delivery, once the version has been checked. The skill also states that the application shows the version at start-up and in its logs. If there is doubt about compatibility, it should ask before choosing.",
+      "pieza": "S-versiones-coordinadas"
     },
     {
       "titulo": "Keep the specification and the code in the same candidate",
@@ -74,5 +74,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 6, pages 142, 143 and 150 (Spanish edition).",
-  "huella": "22fabb8474b443be"
+  "huella": "a9de2add839429e6"
 }

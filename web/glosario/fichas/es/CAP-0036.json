@@ -48,7 +48,7 @@
     {
       "titulo": "Pide casos antes de pedir código",
       "texto": "Para cada regla, pide a los agentes escenarios con una situación, una acción y un resultado, y que apunten las preguntas que la especificación no responde. Las respuestas se escriben en la especificación.",
-      "pieza": "P-028"
+      "pieza": "S-escenarios"
     },
     {
       "titulo": "Incluye los valores de frontera",

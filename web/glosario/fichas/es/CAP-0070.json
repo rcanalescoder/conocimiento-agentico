@@ -29,12 +29,12 @@
     {
       "titulo": "Compara lo implementado con lo acordado",
       "texto": "Cuando termines una implementación, pide al agente que compare el código con los cambios acordados y con la lista de tareas, y que diga qué requisitos no tienen código ni prueba. No debe corregir nada.",
-      "pieza": "P-120"
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Revisa los documentos sin tocarlos",
       "texto": "Si dudas de que los documentos estén al día, pide una revisión de solo lectura que señale requisitos sin tarea, tareas sin requisito y términos con dos significados.",
-      "pieza": "P-103"
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Mantén la verja como control obligatorio",

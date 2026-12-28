@@ -53,7 +53,7 @@
     {
       "titulo": "Pide un cruce sin cambios",
       "texto": "Que se revise la especificación, el plan y las tareas sin tocar ningún fichero, y se indique qué requisito no tiene tarea, qué tarea no responde a ningún requisito y qué término se usa con dos significados.",
-      "pieza": "P-103"
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Enlaza cada cambio con sus decisiones",

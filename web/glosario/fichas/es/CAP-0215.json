@@ -23,7 +23,7 @@
     {
       "titulo": "Revisa los tres documentos sin modificar nada antes de implementar",
       "texto": "Pide la revisión como lectura: requisitos sin tarea, tareas sin requisito, términos usados con dos significados y contradicciones con la constitución, ordenados por gravedad. Decide tú qué se corrige y dónde.",
-      "pieza": "P-103"
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Contrasta el plan con la constitución",

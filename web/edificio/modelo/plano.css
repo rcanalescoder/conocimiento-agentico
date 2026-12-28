@@ -1,6 +1,6 @@
 /* El plano del modelo: árbol, diagrama y lector, a todo el ancho bajo la cabecera de la página. Fondo blanco, sin
    sombras ni degradados. Todo va dentro de .plano para no tocar el resto de la guía. */
-.plano { --p-tinta: #1d3857; --p-texto: #25384b; --p-gris: #50667d; --p-linea: #d3dfe9; --p-azul: #2266a7; --p-placa: #f4f8fc; --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+.plano { --p-tinta: #1d3857; --p-texto: #25384b; --p-gris: #50667d; --p-linea: #d3dfe9; --p-azul: #2266a7; --p-placa: #f4f8fc; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   width: min(calc(100% - 2 * var(--cat-margen, 40px)), 2240px); margin: 0 auto 34px; color: var(--p-texto); font-size: 14px; line-height: 1.4; scroll-margin-top: var(--hm-envoltura-alto, 0px); }
 .plano [hidden] { display: none !important; }
 .plano *, .plano *::before, .plano *::after { box-sizing: border-box; }

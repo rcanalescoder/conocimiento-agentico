@@ -33,7 +33,7 @@
     {
       "titulo": "Compare the code with the document from time to time",
       "texto": "Ask the agent for a comparison between what is implemented and what was agreed, without fixing anything, and review the differences. It is the way to see the drift before months go by.",
-      "pieza": "P-120"
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Move to the anchored specification when the project grows",
@@ -60,5 +60,5 @@
     }
   ],
   "libro": "Chapter 7, page 173 (Spanish edition).",
-  "huella": "638229aab1a50cb7"
+  "huella": "6ae5d81a8a7ce202"
 }

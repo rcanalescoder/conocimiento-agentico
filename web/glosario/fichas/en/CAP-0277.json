@@ -28,8 +28,8 @@
   "recomendaciones": [
     {
       "titulo": "Ask for an aggregate only when a failure or a requirement justifies it",
-      "texto": "When requesting the domain model, ask it to group in an aggregate what shares the same rule, to name its root and to write the rule it protects. The prompt already says that aggregates should not be added without a requirement or a failure that justifies them. It mentions the files docs/glossary.md and docs/domain-model.md: if they do not exist, create them or remove those references.",
-      "pieza": "P-010"
+      "texto": "When requesting the domain model, ask it to group in an aggregate what shares the same rule, to name its root and to write the rule it protects. The skill already says that aggregates should not be added without a requirement or a failure that justifies them. It takes the terms from docs/glossary.md and leaves the model in docs/domain-model.md; if they do not exist, it creates them.",
+      "pieza": "S-modelo-dominio"
     },
     {
       "titulo": "Before the code, write the rule that the root must protect",
@@ -56,5 +56,5 @@
     }
   ],
   "libro": "Chapter 3, page 74 (Spanish edition).",
-  "huella": "ba03ef722c3fcc00"
+  "huella": "39e7de93863f808d"
 }

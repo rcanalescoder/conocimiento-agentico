@@ -41,7 +41,7 @@
     {
       "titulo": "Make the agent ask before extending",
       "texto": "Before adding a feature, ask it to list the decisions that remain open when it is combined with the rules that already exist, and to give you all the questions together. That way you choose, instead of finding out later what it chose.",
-      "pieza": "P-003"
+      "pieza": "S-aclarar"
     },
     {
       "titulo": "When the prototype carries on, get its rules out of the code",
@@ -78,5 +78,5 @@
     }
   ],
   "libro": "Chapter 1, page 21; chapter 21, page 355 (Spanish edition).",
-  "huella": "567fa996cd30fbf2"
+  "huella": "04bb30f83cb76a78"
 }

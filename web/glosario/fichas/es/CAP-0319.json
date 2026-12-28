@@ -40,7 +40,7 @@
     {
       "titulo": "Revisa la línea base sin tocarla",
       "texto": "Pide al agente que lea la especificación, el plan y las tareas sin modificar ningún fichero y que señale qué requisito no tiene tarea, qué tarea no responde a ninguno y qué contradice las reglas del proyecto.",
-      "pieza": "P-103"
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Si falta algo en el modelo, bloquea la tarea",

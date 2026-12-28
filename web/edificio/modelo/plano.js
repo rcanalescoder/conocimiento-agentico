@@ -30,6 +30,8 @@
   const boton = (accion, contenido, cls, extra) => h('button', { type: 'button', class: cls || null, 'data-run': accion, ...(extra || {}) }, contenido);
   const tono = (el, c, v = '--tc') => { el.style.setProperty(v, c); return el; };
   const norm = x => String(x).normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  // `q` está solo cuando otro campo de la misma caja se llama igual: dice además de qué parte es
+  const enCaja = o => o.q || o.n;
   const recortar = (x, n) => (x.length > n ? x.slice(0, n - 1) + '…' : x);
   const nombreDe = r => r.split('/').filter(Boolean).pop() || r;
   const etiquetaRuta = (p, w) => {
@@ -105,7 +107,7 @@
     const ids = new Set(gr.nodos.map(n => n.id));
     const objs = gr.nodos.map(n => {
       const out = pool.filter(e => e.a === n.id && ids.has(e.b));
-      const sueltos = conCampos ? n.f.campos.map((o, i) => ({ o, i })).filter(({ o }) => !out.some(e => e.src === o.n && e.linea === o.l)) : [];
+      const sueltos = conCampos ? n.f.campos.map((o, i) => ({ o, i })).filter(({ o }) => !out.some(e => e.capa !== 'documento' && e.src === o.n && (e.linea === o.l || e.etiqueta === enCaja(o)))) : [];
       const filas = [...out.map(e => ({ e })), ...sueltos];
       const pad = conMuestra && PL.fichasCaso.includes(n.id) ? 24 : 0;
       return { ...n, out, filas, h: 52 + pad + filas.length * 20, w, pad };
@@ -291,7 +293,11 @@
   const capasX = h('div', { class: 'plano__capas', role: 'group', 'aria-label': t('capasAria') });
   const botonOraculo = boton('oraculo', t('seguirOraculo'), 'plano__oraculo', { 'aria-pressed': 'false' });
   const porcentaje = boton('real', '100 %', 'plano__pc', { 'aria-label': t('tamanoReal') });
-  const herr = h('div', { class: 'plano__herr' }, botonArbol,
+  // en «Ficheros» se empieza por el inventario entero; el diagrama de enlaces queda a un botón
+  const TF = MD.inventario.textos;
+  let inventario = true;
+  const segFich = h('div', { class: 'plano__seg plano__segfich', role: 'group', 'aria-label': TF.nivelAria }, boton('inventario:si', TF.mapa), boton('inventario:no', TF.enlaces));
+  const herr = h('div', { class: 'plano__herr' }, segFich, botonArbol,
     h('div', { class: 'plano__seg', role: 'group', 'aria-label': t('detalleAria') }, boton('detalle:enlaces', t('soloEnlaces')), boton('detalle:campos', t('conCampos'))),
     capasX, botonOraculo, h('span', { class: 'plano__hueco' }),
     h('div', { class: 'plano__seg plano__escala' }, boton('alejar', '−', null, { 'aria-label': t('alejar') }), porcentaje, boton('acercar', '+', null, { 'aria-label': t('acercar') })),
@@ -325,6 +331,12 @@
   const pie = h('div', { class: 'plano__pie' }, cuenta, pista, boton('ayuda', t('comoLeer')));
   const app = h('div', { class: 'plano__app' }, cab, herr, buscaRuta, h('div', { class: 'plano__mesa' }, arbolX, lienzo, panel), pie);
   raiz.replaceChildren(nav, app);
+  const fich = window.crearInventario({
+    datos: MD.inventario, momento: pagina.momento(), abrir: abrirDelInventario, cambiarMomento: m => pagina.ponerMomento(m),
+    alPintar: ({ limpiaBusca }) => { if (enInventario() && limpiaBusca) buscador.value = ''; }
+  });
+  fich.el.hidden = true;
+  app.querySelector('.plano__mesa').append(fich.el);
   const volverAlPlano = h('a', { href: '#plano', class: 'plano__volver', hidden: true }, '↑ ' + t('volverPlano'));
   document.body.append(volverAlPlano);
 
@@ -445,8 +457,8 @@
     if (n.filas.length) g.append(s('path', { class: 'separa', d: 'M1 ' + (51 + n.pad) + 'H' + (w - 1) }));
     n.filas.forEach((fila, i) => {
       const yy = 50 + n.pad + i * 20, e = fila.e, o = fila.o;
-      const cabe = e ? (conCampos ? 31 : e.card.length > 4 ? 15 : 17) : (o.t.length > 8 ? 22 : 25);
-      const nombre = e ? e.etiqueta : o.n;
+      const cabe = conCampos ? 31 : e && e.card.length > 4 ? 15 : 17;
+      const nombre = e ? e.etiqueta : o.corto || enCaja(o);
       const corto = modo === 'conjunto' && !conCampos ? recortar(nombre, e && e.card.length > 4 ? 20 : 21) : recortar(nombre, cabe);
       g.append(s('g', { class: 'campo', ...(e ? { 'data-rel': e.id } : { 'data-campo': String(fila.i) }) },
         s('rect', { class: 'fondo-fila', x: 1, y: yy, width: w - 2, height: 20 }),
@@ -487,7 +499,7 @@
     botonOraculo.hidden = !hayCasos();
     pulsado(botonOraculo, !!(sel && sel.oraculo));
     const pool = visibles(), c = G.cifras;
-    cuenta.textContent = modo === 'ficheros' ? t('cuentaFicheros', { ficheros: c.ficheros, carpetas: c.conCarpeta, total: c.carpetas, refs: contar(pool), lineas: pool.length })
+    cuenta.textContent = enInventario() ? '' : modo === 'ficheros' ? t('cuentaFicheros', { ficheros: c.ficheros, carpetas: c.conCarpeta, total: c.carpetas, refs: contar(pool), lineas: pool.length })
       : modo === 'esquema' ? t('cuentaEsquema', { tipos: c.tipos, docs: c.documentos || 0, rel: pool.length, sueltos: plan.nodos.filter(n => !unidas(n.id, pool).length).length })
         : t('cuentaConjunto', { tipos: c.tipos, docs: c.documentos || 0, ficheros: c.ficheros, conexiones: pool.length });
     pista.textContent = (modo === 'conjunto' ? t('pistaConjunto') + ' · ' : '') + (entero ? t('pistaEntero') : t('pistaPagina'));
@@ -634,7 +646,7 @@
     fila.classList.add('actual');
     if (mover) info.scrollTop += fila.getBoundingClientRect().top - info.getBoundingClientRect().top - Math.min(104, info.clientHeight * 0.3);
     const campos = camposEn(n, l), destinos = destinosEn(n, l), ic0 = casoEn(n.f, l);
-    const acciones = [...campos.map(({ o, i }) => boton('alcampo:' + i, o.n)),
+    const acciones = [...campos.map(({ o, i }) => boton('alcampo:' + i, enCaja(o))),
       ...destinos.map(e => {
         const dest = nodo(e.b), regs = e.registros || e.observadas || [], reg = regs.find(r => r.l === l) || regs[0];
         const filaCaso = ic0 >= 0 ? filaDeCaso(G.casos[ic0], dest.f.kind) : 0;
@@ -670,14 +682,17 @@
   // ---------- el detalle de un campo: qué es, su tipo y multiplicidad, sus valores, su relación, quién lo escribe y el ejemplo ----------
   const entidadDe = n => MD.entidades.find(x => x.id === n.f.kind) || MD.entidades.find(x => x.id === n.id) || null;
   const tipoModelo = k => (MD.tipos || []).find(x => x.tipo === k) || null;
+  const sinIndice = n => n.replace(/\[\d+\]/g, '[]');
   // las relaciones de un campo: las de su nodo que salen por él, en la vista que se ve
-  const relacionesDe = (n, o) => grafo.aristas.filter(e => e.a === n.id && e.src === o.n && e.capa !== 'extra' && (!e.linea || !o.l || e.linea === o.l || e.capa === 'regla'));
+  const relacionesDe = (n, o) => grafo.aristas.filter(e => e.a === n.id && (e.src === o.n || e.src === sinIndice(o.n)) && e.capa !== 'extra' && (!e.linea || !o.l || e.linea === o.l || e.capa === 'regla'));
   // el campo de una relación del modelo, si la relación sale de un campo con nombre
   function campoDeArista(e) {
     const n = nodo(e.a);
     if (!n || !['modelo', 'regla', 'lector', 'documento'].includes(e.capa)) return -1;
-    const i = n.f.campos.findIndex(o => o.n === e.src && (!e.linea || o.l === e.linea));
-    return i >= 0 ? i : n.f.campos.findIndex(o => o.n === e.src);
+    // `plan[].case` es el campo que en el ejemplo aparece como `plan[0].case`
+    const suyo = o => o.n === e.src || sinIndice(o.n) === e.src;
+    const i = n.f.campos.findIndex(o => suyo(o) && (!e.linea || o.l === e.linea));
+    return i >= 0 ? i : n.f.campos.findIndex(suyo);
   }
   // el destino de un identificador: la pieza que lo lleva o, si es un prefijo de otra numeración, el propio prefijo
   function destinoDe(de) {
@@ -719,8 +734,8 @@
     if (!f.campos.length) return [h('p', null, t('sinCampos'))];
     if (idx >= 0 && f.campos[idx]) return verCampo(n, idx);
     return [...sobreEntidad(n, false), h('h3', null, t('camposN', { n: f.campos.length })), ...f.campos.map((o, i) => {
-      const k = o.g && f.campos.filter(q => q.n === o.n).length > 1 ? o.g + ' · ' + o.n : o.n;
-      return boton('alcampo:' + i, [h('span', { class: 'plano__campo-nombre' }, k, h('small', null, o.t)), h('span', { class: 'plano__campo-que' }, String(o.d || '').replace(/`/g, ''))], 'plano__campo', { 'data-item': String(i) });
+      const k = enCaja(o);
+      return boton('alcampo:' + i, [h('span', { class: 'plano__campo-nombre' }, k, h('small', null, o.t)), h('span', { class: 'plano__campo-que' }, o.rotulo ? h('b', null, o.rotulo + (o.d ? ' · ' : '')) : null, String(o.d || '').replace(/`/g, ''))], 'plano__campo', { 'data-item': String(i) });
     })];
   }
   function verCampo(n, i) {
@@ -728,6 +743,7 @@
     const esColumna = !!o.columna;
     const fuera = [boton('alcampo:-1', t('todosLosCampos'), 'plano__volver-campos'),
       h('p', { class: 'plano__miga' }, n.nombre + (o.g ? ' › ' + o.g : '')), h('h2', null, o.n)];
+    if (o.rotulo) fuera.push(dato(t('fEnDocumento'), o.rotulo));
     if (o.d) fuera.push(parrafo(enLinea(o.d)));
 
     // tipo y multiplicidad
@@ -944,6 +960,27 @@
   }
 
   // ---------- refrescar, recordar y elegir ----------
+  const enInventario = () => modo === 'ficheros' && inventario;
+  function marcarVista() {
+    raiz.classList.toggle('plano--ficheros', modo === 'ficheros'); raiz.classList.toggle('plano--inventario', enInventario());
+    fich.el.hidden = !enInventario();
+    segFich.querySelectorAll('button').forEach((b, i) => pulsado(b, inventario === (i === 0)));
+    if (enInventario()) { cuenta.textContent = ''; coincidencias.hidden = true; }
+  }
+  /** Del inventario al diagrama, con el contenido del fichero abierto. */
+  function abrirDelInventario(ruta) {
+    inventario = false; marcarVista(); ajustar();
+    const n = grafo.nodos.find(x2 => x2.f.ruta === ruta);
+    if (n) elegirItem({ id: n.id, idx: -1, hoja: n.f.texto ? 'fuente' : 'enlaces' }, true);
+  }
+  function ponerInventario(si) {
+    if (si === inventario) return;
+    const f = sel && sel.id ? nodo(sel.id).f : null, r = fich.elegida();
+    inventario = si; buscador.value = ''; fich.buscar('');
+    if (si) { marcarVista(); fich.elegir(f ? f.ruta : r); return; }
+    const n = r && grafo.nodos.find(x2 => x2.f.ruta === r);
+    if (n) abrirDelInventario(r); else { sel = null; marcarVista(); pintar(); ajustar(); }
+  }
   function refrescar() {
     // la simulación vive mientras se mira el oráculo o el inventario que cambia; al salir se deshace sola
     const esc = G.escenarios[0];
@@ -1004,14 +1041,19 @@
   }
   // al cambiar de vista se conserva lo elegido: el mismo fichero, la misma línea y la misma hoja
   function ponerModo(m) {
-    const f = sel && sel.id ? nodo(sel.id).f : null, antes = sel;
+    const deInventario = enInventario() && fich.elegida(), antes = sel;
+    const f = deInventario ? G.F.find(x2 => x2.ruta === deInventario && tipoDe(x2)) || null : enInventario() ? null : sel && sel.id ? nodo(sel.id).f : null;
     modo = m; sel = null; enRuta = false; ocultas.clear(); rastro = []; buscador.value = ''; conCampos = false;
     if (f) {
       const g = m === 'conjunto' ? G.conjunto : m === 'ficheros' ? G.proyecto : G.esquema;
       const n = g.nodos.find(x2 => x2.f.id === f.id) || g.nodos.find(x2 => x2.f.kind && x2.f.kind === f.kind);
       if (n) sel = { ...antes, id: n.id };
     }
+    fich.buscar('');
+    if (m === 'ficheros') inventario = true;
+    marcarVista();
     pintar(); ajustar();
+    if (enInventario()) { fich.elegir(f ? f.ruta : null); return; }
     if (sel && sel.id) mirar([sel.id], 1.1);
   }
   function verCarpeta(p) {
@@ -1032,12 +1074,20 @@
   // el momento lo comparte toda la página; al cambiarlo se busca lo elegido por su ruta
   function alCambiarMomento(m) {
     if (m === momento) return;
-    const f = sel && sel.id ? nodo(sel.id).f : null, linea = sel && sel.linea;
+    const f = sel && sel.id ? nodo(sel.id).f : null, antes = sel, hoja = f && hojaActual(nodo(sel.id));
+    // el mismo campo puede estar en otra línea del otro momento: se busca por su nombre y su parte, no por el número
+    const campo = f && (hoja === 'campos' ? f.campos[sel.idx] : sel.linea ? f.campos.find(o => o.l === sel.linea) : null);
+    fich.momento(m);
     momento = m; G = construir(m); cache.clear(); rastro = []; simulando = false; caso = 0; abrirPorDefecto();
     sel = null; enRuta = false;
     pintar();
     const n = f && grafo.nodos.find(x2 => x2.f.ruta === f.ruta);
-    if (n) elegirItem({ id: n.id, linea: n.f.texto ? linea : 0, hoja: n.f.texto ? 'fuente' : 'enlaces', idx: -1 }, true); else ajustar();
+    if (n) {
+      const i = campo ? n.f.campos.findIndex(o => o.n === campo.n && o.g === campo.g) : -1;
+      const linea = i >= 0 ? n.f.campos[i].l || 0 : campo || !antes.linea || n.f.texto !== f.texto ? 0 : antes.linea;
+      const nueva = hoja === 'campos' && i < 0 && !n.f.texto ? 'enlaces' : hoja === 'fuente' && !n.f.texto ? 'enlaces' : hoja;
+      elegirItem({ id: n.id, linea: nueva === 'fuente' ? linea : 0, hoja: nueva, idx: nueva === 'campos' ? i : -1 }, true);
+    } else ajustar();
     rastro = [];
     titular();
   }
@@ -1068,7 +1118,7 @@
   // ---------- la página: secciones 03, 06 y 07 ----------
   function avisarPagina(n) {
     const linea = n ? (hojaActual(n) === 'campos' ? (n.f.campos[sel.idx] || {}).l : sel.linea) : 0;
-    actualPagina = n ? { kind: n.f.kind, ruta: n.f.ruta, nombre: n.nombre, linea, rol: n.f.rol, campo: hojaActual(n) === 'campos' ? (n.f.campos[sel.idx] || {}).n : null } : null;
+    actualPagina = n ? { kind: n.f.kind, ruta: n.f.ruta, nombre: n.nombre, linea, rol: n.f.rol, campo: hojaActual(n) === 'campos' ? enCaja(n.f.campos[sel.idx] || {}) : null } : null;
     const i = n ? casoEn(n.f, linea) : -1;
     if (i >= 0 && caso !== i) {
       caso = i;
@@ -1080,7 +1130,7 @@
   fichaEnlace.addEventListener('click', ev => {
     if (!actualPagina || !actualPagina.kind || !pagina.tiene(actualPagina.kind)) return;
     ev.preventDefault();
-    const sitio = actualPagina.rol === 'file' || actualPagina.rol === 'dir' ? { ruta: actualPagina.ruta, etiqueta: nombreDe(actualPagina.ruta) + (actualPagina.linea ? ':' + actualPagina.linea : ''), ...(actualPagina.linea ? { lineas: [actualPagina.linea, actualPagina.linea] } : {}) } : null;
+    const sitio = actualPagina.rol === 'file' || actualPagina.rol === 'dir' ? { ruta: actualPagina.ruta, etiqueta: nombreDe(actualPagina.ruta) + (actualPagina.linea ? ':' + actualPagina.linea : ''), ...(actualPagina.linea ? { lineas: [actualPagina.linea, actualPagina.linea], momento } : {}) } : null;
     if (entero) ampliar(false);
     pagina.irAFicha(actualPagina.kind, { momento, sitio, campo: actualPagina.campo });
   });
@@ -1100,7 +1150,8 @@
     const n = (r && grafo.nodos.find(x2 => x2.f.ruta === r)) || grafo.nodos.find(x2 => x2.id === kind) || grafo.nodos.find(x2 => x2.f.kind === kind);
     if (!n) return false;
     const c = campo ? String(campo).split('|').pop() : null;
-    const idx = c ? n.f.campos.findIndex(o => o.n === c || o.n.endsWith('.' + c)) : -1;
+    const suyo = c ? [o => o.q === c, o => o.n === c, o => o.rotulo === c.replace(/^(?:## |\| )/, ''), o => o.n.endsWith('.' + c)].map(vale => n.f.campos.findIndex(vale)) : [];
+    const idx = suyo.find(i => i >= 0) ?? -1;
     const fila = Number(linea) || (idx >= 0 ? n.f.campos[idx].l : 0) || 0;
     elegirItem({ id: n.id, idx: fila ? -1 : idx, linea: fila, hoja: n.f.texto ? 'fuente' : idx >= 0 ? 'campos' : 'enlaces' }, true);
     return true;
@@ -1129,7 +1180,9 @@
   const irDesdeFicha = h('button', { type: 'button', class: 'plano__desde-ficha' }, t('verEnPlano') + ' ↑');
   irDesdeFicha.addEventListener('click', () => {
     const e = pagina.estado();
-    const sitio = e.sitio ? { ...e.sitio, momento: e.momento } : { momento: e.momento };
+    // las líneas que se leyeron en el otro momento no valen en este
+    const { lineas, ...resto } = e.sitio || {}, valen = lineas && (resto.momento || 'cambio') === e.momento;
+    const sitio = { ...resto, ...(valen ? { lineas } : {}), momento: e.momento };
     window.planoPagina.abrir(e.k, e.campo, sitio, irDesdeFicha);
   });
   const sitioFicha = document.querySelector('#explorador .explorador__momento');
@@ -1141,6 +1194,7 @@
     coincidencias.hidden = true;
     switch (k) {
       case 'modo': ponerModo(v); break;
+      case 'inventario': ponerInventario(v === 'si'); break;
       case 'ampliar': ampliar(!entero); break;
       case 'ensanchar':
         ancho = !ancho; prepararHoja(sel && sel.id ? nodo(sel.id) : null); reencajar();
@@ -1228,15 +1282,16 @@
     return desde;
   }
   function buscar() {
+    if (enInventario()) { fich.buscar(buscador.value); return; }
     const q = norm(buscador.value.trim()), opciones = [];
     for (const n of plan.nodos) {
       const porNombre = norm(n.nombre + ' ' + n.f.ruta + ' ' + n.f.kind + (n.f.kind === 'case-set' ? ' ' + t('oraculo') + ' ' + G.casos.map(c => c.id).join(' ') : '')).includes(q);
       if (porNombre) opciones.push({ n, idx: -1, rango: norm(n.nombre).startsWith(q) ? 0 : 1 });
-      if (q) n.f.campos.forEach((f, i) => { if (norm(f.n).includes(q)) opciones.push({ n, idx: i, rango: norm(f.n) === q ? 0 : 2 }); });
+      if (q) n.f.campos.forEach((f, i) => { if (norm(enCaja(f) + ' ' + (f.rotulo || '')).includes(q)) opciones.push({ n, idx: i, rango: norm(f.n) === q ? 0 : 2 }); });
     }
     const lista = opciones.sort((a, b) => a.rango - b.rango).slice(0, 55).map(({ n, idx }) => {
       const f = n.f.campos[idx];
-      return boton('buscado:' + n.id + ':' + idx, [n.nombre + (f ? ' · ' + f.n : ''), h('small', null, (f && f.g) || n.f.ruta)]);
+      return boton('buscado:' + n.id + ':' + idx, [n.nombre + (f ? ' · ' + enCaja(f) : ''), h('small', null, (f && f.g) || n.f.ruta)]);
     });
     coincidencias.replaceChildren(...(lista.length ? lista : [h('p', null, t('sinCoincidencias'))]));
     coincidencias.hidden = false;
@@ -1383,5 +1438,6 @@
     localizar({ ruta: r, linea: q.get('linea') });
     requestAnimationFrame(llevarAlPlano);
   }
+  if (q.get('vista') === 'ficheros') { ponerModo('ficheros'); fich.elegir(q.get('ruta')); requestAnimationFrame(llevarAlPlano); }
   actualizarVolver();
 })();

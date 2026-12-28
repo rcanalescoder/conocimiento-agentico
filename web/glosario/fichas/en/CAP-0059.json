@@ -28,8 +28,8 @@
     },
     {
       "titulo": "Require a note of what was read, touched and run",
-      "texto": "When closing a task, ask for a note that links the execution log, the command, the candidate commit and the result. The prompt assumes that there is a log captured by the program that runs the agent; if your environment does not keep one, it will have to be turned on first.",
-      "pieza": "P-062"
+      "texto": "When closing a task, ask for a note that links the execution log, the command, the candidate commit and the result. The skill assumes that there is a log captured by the program that runs the agent; if your environment does not keep one, it will have to be turned on first.",
+      "pieza": "S-cierre"
     },
     {
       "titulo": "Cross-check against something that does not depend on the account given",
@@ -50,5 +50,5 @@
     }
   ],
   "libro": "Appendix B, page 426 (Spanish edition).",
-  "huella": "431546dfbd796f92"
+  "huella": "954b1d3611304850"
 }

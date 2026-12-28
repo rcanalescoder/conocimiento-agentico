@@ -11,12 +11,12 @@
   "descripcion": {
     "es": "Escribir o modificar pruebas siguiendo docs/testing-guide.md, con la prueba antes que el código. Usar cada vez que se toque tests/ y siempre después de casos-limite."
   },
-  "version": "1.3",
-  "huella": "sha256:d84d4cb6c99c0193a7b6fcff635439c2c261f2e22494f9a933696b464096d10b",
+  "version": "1.4",
+  "huella": "sha256:f1aaa7b505a3f588fd088882839096e69e6a39efd8b599d67841a537e218f536",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.2",
-    "huella": "sha256:5d8c11b4055f8774c40bdaa13762a134aeaec5a63d2fbf24a5b59790e34c70b1"
+    "version": "1.3",
+    "huella": "sha256:d84d4cb6c99c0193a7b6fcff635439c2c261f2e22494f9a933696b464096d10b"
   },
   "capacidades": [
     "CAP-0057"

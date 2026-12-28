@@ -35,8 +35,8 @@
     },
     {
       "titulo": "Revisa los documentos sin modificarlos",
-      "texto": "Pide a un agente que lea especificación, plan y tareas sin tocar ningún fichero y te diga qué requisito no tiene tarea, qué tarea no responde a ningún requisito y qué término se usa con dos sentidos. La petición está escrita para los nombres de Spec Kit y puede adaptarse a otros.",
-      "pieza": "P-103"
+      "texto": "Pide a un agente que lea especificación, plan y tareas sin tocar ningún fichero y te diga qué requisito no tiene tarea, qué tarea no responde a ningún requisito y qué término se usa con dos sentidos. La skill lee los requisitos de deltas.md o, si el proyecto la usa, de spec.md.",
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Implementa por tareas y marca el avance",
@@ -46,7 +46,7 @@
     {
       "titulo": "Comprueba al final que todo llegó a código y prueba",
       "texto": "Después de implementar, pide que se compare lo hecho con los cambios y las tareas, y que se informe de requisitos sin código ni prueba y de código que no responde a ninguno. Que no corrija nada evita que el agente arregle el problema sin que lo veas.",
-      "pieza": "P-120"
+      "pieza": "S-contrastar"
     }
   ],
   "relacionadas": [

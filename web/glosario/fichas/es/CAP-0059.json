@@ -28,8 +28,8 @@
     },
     {
       "titulo": "Exige una nota con lo leído, tocado y ejecutado",
-      "texto": "Al cerrar una tarea, pide una nota que enlace el registro de ejecución, la orden, el commit candidato y el resultado. La petición da por hecho que existe un registro capturado por el programa que ejecuta al agente; si tu entorno no lo guarda, habrá que activarlo antes.",
-      "pieza": "P-062"
+      "texto": "Al cerrar una tarea, pide una nota que enlace el registro de ejecución, la orden, el commit candidato y el resultado. La skill da por hecho que existe un registro capturado por el programa que ejecuta al agente; si tu entorno no lo guarda, habrá que activarlo antes.",
+      "pieza": "S-cierre"
     },
     {
       "titulo": "Contrasta con algo que no dependa del relato",

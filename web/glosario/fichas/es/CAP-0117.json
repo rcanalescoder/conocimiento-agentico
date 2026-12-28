@@ -54,8 +54,8 @@
   "recomendaciones": [
     {
       "titulo": "Añade antes de quitar",
-      "texto": "Usa esta petición cuando un cambio toque la estructura de los datos o un servicio que usan otros. Pide escribir y ensayar los pasos para volver, hacer una copia y avisarte si algo no se puede deshacer.",
-      "pieza": "P-047"
+      "texto": "Usa esta skill cuando un cambio toque la estructura de los datos o un servicio que usan otros. Pide escribir y ensayar los pasos para volver, hacer una copia y avisarte si algo no se puede deshacer.",
+      "pieza": "S-versiones-coordinadas"
     },
     {
       "titulo": "Ensaya la vuelta con los datos ya cambiados",

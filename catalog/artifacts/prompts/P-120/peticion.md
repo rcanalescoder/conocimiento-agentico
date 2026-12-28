@@ -1,1 +1,0 @@
-Compara la implementación con los deltas y con tasks.md. Dime qué requisitos no tienen código ni prueba, y si hay código que no responda a ninguno. No corrijas nada.

@@ -8,20 +8,20 @@
   },
   "descripcion": null,
   "grupo": "Peticiones de control de versiones, integración y entrega",
-  "version": "2.0",
-  "huella": "sha256:7a58e34019b56b98fb5a29d5c41a4ae6c56e03a80485e1b5df09091e431397fa",
+  "version": "2.1",
+  "huella": "sha256:fdf333126652fb1dbbd9d3ea8bdb947867ce392f462ced19f0d6a207c0bb2def",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:fe33ace4ca1c0cbaf016f40ddebc91befbaa1af35e69ad6c9ad0f1dda12369fe"
+    "version": "2.0",
+    "huella": "sha256:7a58e34019b56b98fb5a29d5c41a4ae6c56e03a80485e1b5df09091e431397fa"
   },
   "capacidades": [
     "CAP-0113"
   ],
   "capacidadesPropuestas": [],
   "aplicabilidad": {
-    "es": "Sin restricciones conocidas",
-    "en": "No known restrictions"
+    "es": "Proyectos con el remoto en GitHub y Docker en el ordenador",
+    "en": "Projects with their remote on GitHub and Docker on the computer"
   },
   "relaciones": [],
   "procedencia": {

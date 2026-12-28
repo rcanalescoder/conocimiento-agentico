@@ -62,8 +62,7 @@
   "recomendaciones": [
     {
       "titulo": "Lanza las pruebas rápidas tras cada edición",
-      "texto": "Pide que, tras editar el código, el agente pase el formateador y las pruebas rápidas. La petición solo se lo dice al agente; para que ocurra de forma automática hay que configurar el hook en el proyecto.",
-      "pieza": "P-039"
+      "texto": "Con el hook H-03 del catálogo instalado (está pendiente de revisión), cada vez que el agente edita el código pasan el formateador y las pruebas rápidas, y el fallo aparece en ese momento. No depende de que el agente siga una instrucción."
     },
     {
       "titulo": "Revisa qué comprueba cada prueba que el hook ejecuta",

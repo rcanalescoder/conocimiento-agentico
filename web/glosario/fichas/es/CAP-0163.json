@@ -37,8 +37,7 @@
     },
     {
       "titulo": "Comprueba tras cada edición",
-      "texto": "La petición pide al agente que pase el formateador y las pruebas rápidas tras cada edición y que mantenga los ficheros y funciones pequeños. Sola es una instrucción; un hook con el evento y el filtro adecuados la convierte en algo que se ejecuta sin depender de su memoria.",
-      "pieza": "P-039"
+      "texto": "El hook H-03 del catálogo, pendiente de revisión, pasa el formateador y las pruebas rápidas en cuanto el agente edita, y avisa del tamaño de ficheros y funciones si lo tienes en ESLint. Se ejecuta por su evento y su filtro, sin depender de la memoria del agente."
     },
     {
       "titulo": "Bloquea lo que no debe cambiar",

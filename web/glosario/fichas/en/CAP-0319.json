@@ -40,7 +40,7 @@
     {
       "titulo": "Review the baseline without touching it",
       "texto": "Ask the agent to read the specification, the plan and the tasks without modifying any file and to point out which requirement has no task, which task does not correspond to any requirement and what contradicts the project's rules.",
-      "pieza": "P-103"
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "If something is missing from the model, block the task",
@@ -75,5 +75,5 @@
     }
   ],
   "libro": "Chapter 14, page 298 (Spanish edition).",
-  "huella": "55096a10ea734cb8"
+  "huella": "b2502b51e1d5a879"
 }

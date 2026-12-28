@@ -30,8 +30,7 @@
   "recomendaciones": [
     {
       "titulo": "Fija límites de tamaño y complejidad en el proyecto",
-      "texto": "Elige valores razonables para tu lenguaje, activa en el linter las reglas correspondientes y haz que la integración continua falle cuando se superen. Los números del ejemplo son orientativos: ajústalos a tu código.",
-      "pieza": "P-039",
+      "texto": "Elige valores razonables para tu lenguaje, activa en el linter las reglas correspondientes y haz que la integración continua falle cuando se superen. El hook H-03 del catálogo, pendiente de revisión, avisa de esas reglas en cuanto el agente edita, si están en ESLint. Los números del ejemplo son orientativos: ajústalos a tu código.",
       "aparte": "La petición pide mantener pequeños los ficheros y las funciones y ejecutar el formateador y las pruebas rápidas tras cada edición; configurar el linter y la integración continua hay que pedirlo aparte. La comprobación solo será obligatoria si la rama principal está protegida para exigirla."
     },
     {

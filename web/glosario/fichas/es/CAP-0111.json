@@ -64,8 +64,8 @@
   "recomendaciones": [
     {
       "titulo": "Pide que explique el número que elige",
-      "texto": "Usa esta petición al terminar cada cambio. El agente compara lo que ofrece el programa con la versión anterior, escribe por qué ha elegido ese número y pregunta cuando no está seguro de si rompe algo.",
-      "pieza": "P-046"
+      "texto": "Usa esta skill al terminar cada cambio. El agente compara lo que ofrece el programa con la versión anterior, escribe por qué ha elegido ese número y pregunta cuando no está seguro de si rompe algo.",
+      "pieza": "S-versiones-coordinadas"
     },
     {
       "titulo": "Coordina programa, datos y servicios",

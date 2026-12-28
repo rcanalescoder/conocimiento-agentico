@@ -3,7 +3,7 @@
 // Whatever a SessionStart hook prints goes into the agent's context.
 // Reads from .claude/hooks/project.json: onStart.
 import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 // Default values. Do not change them here: whatever differs in your project goes in .claude/hooks/project.json.
 const FILES = ['docs/constitution.md', 'docs/handover.md', 'throwaway/workpoint.md'];
@@ -51,7 +51,14 @@ function readConfiguration(root, expected) {
 // At the start, the project is the folder the session is opened in: the Claude Code variable or, if it is missing, the folder the tool sends.
 let event = {};
 try { if (!process.stdin.isTTY) event = JSON.parse(readFileSync(0, 'utf8')); } catch { /* no data: the session folder is used */ }
-const root = process.env.CLAUDE_PROJECT_DIR || (typeof event.cwd === 'string' && event.cwd) || process.cwd();
+// If the session is opened in a folder inside the repository, it goes up to the one that has .git; without Git, it stays in the session folder.
+function rootOf(start) {
+  for (let d = start; ; d = dirname(d)) {
+    if (existsSync(join(d, '.git'))) return d;
+    if (d === dirname(d)) return start;
+  }
+}
+const root = process.env.CLAUDE_PROJECT_DIR || rootOf((typeof event.cwd === 'string' && event.cwd) || process.cwd());
 const { values, faults } = readConfiguration(root, { onStart: ['paths', FILES] });
 if (faults.length) console.error(`${faults.join(' ')} For whatever fails, the default values are used.`);
 for (const file of values.onStart) {

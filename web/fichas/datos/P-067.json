@@ -1,6 +1,6 @@
 {
  "id": "P-067",
- "version": "2.0",
+ "version": "2.1",
  "modelo": {
   "crea": [],
   "cambia": [],
@@ -21,7 +21,7 @@
   "valor": "Compruebas si lo escrito sobre un módulo, una pieza del programa, basta para volver a construirlo. Además ves en qué casos el nuevo se comporta distinto del viejo, aunque las pruebas pasen.",
   "antes": "Noa cree que las reglas del reparto están completas. Nadie ha probado a rehacer esa parte desde ellas, así que no se sabe si quién recibe el céntimo de 10,00 € solo está en el código.",
   "despues": "El agente rehace el reparto en una rama aparte, pasa todas las pruebas y compara ambos con las mismas entradas. Con 10,00 €, el nuevo da los 3,34 € a otra persona: falta escribir esa regla.",
-  "queda": "Una rama nueva con el módulo rehecho, la salida literal de todas las pruebas y la lista de casos en que viejo y nuevo dan resultados distintos. Las dudas quedan apuntadas como preguntas.",
+  "queda": "Una rama nueva con el módulo rehecho, la salida literal de todas las pruebas en un fichero y la lista de casos en que viejo y nuevo dan resultados distintos. Las dudas quedan apuntadas como preguntas.",
   "comprobar": "Mira los cambios de la rama: las pruebas, los ejemplos, el contrato y las decisiones técnicas tienen que seguir intactos. Revisa además que la comparación use las mismas entradas en ambos.",
   "noUsar": "Si el módulo no tiene requisitos, ejemplos y pruebas propios, porque el agente tendría que inventar demasiado. Tampoco compensa en piezas pequeñas que nadie piensa sustituir.",
   "modelo": "Lee el paquete del módulo (requisitos, casos, contrato, decisiones y pruebas) y rehace el código a partir de él sin modificar ninguno de esos documentos.",
@@ -31,7 +31,7 @@
   "valor": "You find out whether what is written about a module, one piece of the program, is enough to build it again. You also see where the new one behaves differently, even with the tests passing.",
   "antes": "Noa believes the splitting rules are complete. Nobody has tried rebuilding that part from them, so there is no telling whether who gets the extra cent of €10.00 lives only in the code.",
   "despues": "The agent rebuilds the split on a separate branch, runs all the tests and compares both on the same inputs. With €10.00, the new one gives the €3.34 to someone else: that rule needs writing.",
-  "queda": "A new branch with the rebuilt module, the exact output of all the tests and the list of cases where old and new give different results. Any doubts are noted as questions.",
+  "queda": "A new branch with the rebuilt module, the exact output of all the tests in a file and the list of cases where old and new give different results. Any doubts are noted as questions.",
   "comprobar": "Look at the changes on the branch: tests, examples, contract and technical decisions must be untouched. Also check that the comparison used the same inputs for both versions.",
   "noUsar": "If the module has no requirements, examples and tests of its own, because the agent would have to make up too much. Nor for small pieces nobody intends to replace.",
   "modelo": "It reads the module's package (requirements, cases, contract, decisions and tests) and rebuilds the code from it without altering any of those documents.",

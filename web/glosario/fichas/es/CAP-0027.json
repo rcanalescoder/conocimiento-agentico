@@ -25,8 +25,8 @@
   "recomendaciones": [
     {
       "titulo": "Pide escenarios para cada regla",
-      "texto": "Usa esta petición cuando tengas las reglas escritas y quieras hablarlas con quien conoce el negocio. El agente propone los escenarios y apunta aparte las preguntas que la especificación no contesta. Esas preguntas son lo primero que conviene leer.",
-      "pieza": "P-028"
+      "texto": "Usa esta skill cuando tengas las reglas escritas y quieras hablarlas con quien conoce el negocio. El agente propone los escenarios y apunta aparte las preguntas que la especificación no contesta. Esas preguntas son lo primero que conviene leer.",
+      "pieza": "S-escenarios"
     },
     {
       "titulo": "Cuenta lo que quiere la persona, no los botones",

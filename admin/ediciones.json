@@ -140,6 +140,10 @@
     "1.0.32": {
       "huella": "sha256:361246b2cd6de2d48358f8a5feb87aef9aa6f12be20d3ca1f52cac346c786ac5",
       "sellada": "2026-12-26"
+    },
+    "1.0.33": {
+      "huella": "sha256:ca47e11465afd3a60cdab66bd102f4eda2236a0e3780bf3b7005fc48dee10550",
+      "sellada": "2026-12-28"
     }
   },
   "equipo": {
@@ -325,6 +329,10 @@
     "0.15.28": {
       "huella": "sha256:4c2c1d40f9eb672ee26a530ada56ec13a6ce821f3afd3476eec7f7968b29aefc",
       "sellada": "2026-12-26"
+    },
+    "0.15.29": {
+      "huella": "sha256:91cfdc012ffa2d9ec48bcc2250e09fe38179e9308bd5f12cbff11065da164113",
+      "sellada": "2026-12-28"
     }
   }
 }

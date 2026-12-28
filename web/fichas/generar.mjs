@@ -8,7 +8,7 @@ const parcial = process.argv.includes('--parcial');
 const M = modelo(), E = lee(join(aqui, 'ejemplo.json')), V = lee(join(aqui, 'valores.json'));
 const choques = existsSync(join(aqui, 'choques.json')) ? lee(join(aqui, 'choques.json')) : [];
 // Las piezas sin valores en el mapa no tienen tema: se les da el de su asunto.
-const TEMA = { 'P-005': 0, 'P-058': 8, 'P-091': 9, 'P-101': 0, 'P-115': 0, 'P-125': 2, 'P-136': 5, 'P-149': 1 };
+const TEMA = { 'P-005': 0, 'P-058': 8, 'P-091': 9, 'P-115': 0, 'P-125': 2, 'P-136': 5, 'P-149': 1 };
 const FAMILIAS = {
   acuerdo: ['Acuerdos', 'Agreements', '#0b7079'], decision: ['Decisiones', 'Decisions', '#2f6fb5'], cambio: ['Cambios', 'Changes', '#b02a63'],
   prueba: ['Pruebas', 'Tests', '#4a5562'], ontologia: ['Revisión y vocabulario', 'Review and vocabulary', '#80619d'], memoria: ['Memoria', 'Memory', '#17365d']

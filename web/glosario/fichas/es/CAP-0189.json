@@ -38,8 +38,8 @@
     },
     {
       "titulo": "Pide una nota para quien revisa",
-      "texto": "Al cerrar un cambio, que el agente deje por escrito qué comportamiento cambió, en qué requisito y en qué parte del código, con preguntas que quien revise deba saber contestar. La petición indica que el cambio no se dé por cerrado hasta que se hayan contestado.",
-      "pieza": "P-063"
+      "texto": "Al cerrar un cambio, que el agente deje por escrito qué comportamiento cambió, en qué requisito y en qué parte del código, con preguntas que quien revise deba saber contestar. La skill indica que el cambio no se dé por cerrado hasta que se hayan contestado.",
+      "pieza": "S-cierre"
     }
   ],
   "relacionadas": [

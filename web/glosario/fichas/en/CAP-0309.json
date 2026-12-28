@@ -38,8 +38,8 @@
     },
     {
       "titulo": "Compare what was done with what was agreed before reviewing",
-      "texto": "When the tasks are done, ask for a comparison between the implementation and the approved changes: which requirements have neither code nor a test, and which code does not answer to any requirement. The prompt asks it not to fix anything, so the decisions stay with you.",
-      "pieza": "P-120"
+      "texto": "When the tasks are done, ask for a comparison between the implementation and the approved changes: which requirements have neither code nor a test, and which code does not answer to any requirement. The skill does not fix anything, so the decisions stay with you.",
+      "pieza": "S-contrastar"
     }
   ],
   "relacionadas": [
@@ -56,5 +56,5 @@
     }
   ],
   "libro": "Chapter 7, pages 174 and 176, and page 432 (Spanish edition).",
-  "huella": "a3bcfedefe766aef"
+  "huella": "daba5f210c9afaef"
 }

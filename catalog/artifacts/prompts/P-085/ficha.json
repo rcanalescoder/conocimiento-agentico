@@ -8,12 +8,12 @@
   },
   "descripcion": null,
   "grupo": "Peticiones para el entorno del agente",
-  "version": "2.0",
-  "huella": "sha256:cd97fa133fcfd0f8099b9d7c4fa58c94f05ce99a7b5079cf01cc3262082ea2b7",
+  "version": "2.1",
+  "huella": "sha256:90f13deb60e0b6f4242cc7809147a19875c4194e9ee1e1d014898a8979dc65b2",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:a81abcc1ce30f0c3b9d945e10d99be6c62c4f7eabeef8dff262b724f1e09d30b"
+    "version": "2.0",
+    "huella": "sha256:cd97fa133fcfd0f8099b9d7c4fa58c94f05ce99a7b5079cf01cc3262082ea2b7"
   },
   "capacidades": [
     "CAP-0156"

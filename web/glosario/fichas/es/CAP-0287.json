@@ -66,7 +66,7 @@
     {
       "titulo": "Aclara las dudas antes de que el agente toque ficheros",
       "texto": "Pide que enumere las decisiones que la especificación no resuelve al combinar la funcionalidad nueva con las reglas existentes, y que espere tu respuesta antes de escribir código. Es la forma de reducir el riesgo de un requisito que aparece a mitad de la obra.",
-      "pieza": "P-003"
+      "pieza": "S-aclarar"
     },
     {
       "titulo": "No cuentes como prueba la que no comprueba nada",

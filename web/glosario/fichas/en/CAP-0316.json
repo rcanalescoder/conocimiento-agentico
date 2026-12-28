@@ -31,7 +31,7 @@
     {
       "titulo": "Write the rules as scenarios",
       "texto": "Ask the agent for scenarios with Given, When and Then for each rule, and to note down the questions the specification does not answer. Review them yourself before turning them into tests.",
-      "pieza": "P-028"
+      "pieza": "S-escenarios"
     },
     {
       "titulo": "Choose a small notation for what repeats",
@@ -57,5 +57,5 @@
     }
   ],
   "libro": "Chapters 4 and 5, pages 90 and 130 (Spanish edition).",
-  "huella": "b39b2d9ec5bd213d"
+  "huella": "75bb987526a03471"
 }

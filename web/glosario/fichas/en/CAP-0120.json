@@ -56,7 +56,7 @@
     {
       "titulo": "Ask for changes that add before removing",
       "texto": "When a change touches the data schema, ask for the new thing to be added without removing the old one and for the code to work with both schemas. The old one is removed in a later version, once it is clear that nobody uses it.",
-      "pieza": "P-047"
+      "pieza": "S-versiones-coordinadas"
     },
     {
       "titulo": "Have the program check the data version on start-up",
@@ -67,7 +67,7 @@
     {
       "titulo": "Rehearse the rollback with migrated data",
       "texto": "Ask for the steps to be written and tested in a test environment, and for a copy to be made before migrating, together with the restore time. Being able to go back depends on the previous version being compatible with the migrated data or on a suitable recovery procedure existing.",
-      "pieza": "P-047"
+      "pieza": "S-versiones-coordinadas"
     }
   ],
   "relacionadas": [
@@ -78,5 +78,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 6 and appendices A and B, pages 167, 168, 407 and 427 (Spanish edition).",
-  "huella": "97d1205de6675e20"
+  "huella": "b769837486d6de21"
 }

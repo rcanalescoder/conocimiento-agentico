@@ -28,8 +28,8 @@
   "recomendaciones": [
     {
       "titulo": "Pide un agregado solo cuando un fallo o un requisito lo justifique",
-      "texto": "Al encargar el modelo del dominio, pide que agrupe en un agregado lo que comparta una misma regla, que nombre su raíz y que escriba la regla que protege. La petición ya indica que no se añadan agregados sin un requisito o un fallo que los justifique. Menciona los ficheros docs/glossary.md y docs/domain-model.md: si no existen, créalos o quita esas referencias.",
-      "pieza": "P-010"
+      "texto": "Al encargar el modelo del dominio, pide que agrupe en un agregado lo que comparta una misma regla, que nombre su raíz y que escriba la regla que protege. La skill ya indica que no se añadan agregados sin un requisito o un fallo que los justifique. Toma los términos de docs/glossary.md y deja el modelo en docs/domain-model.md; si no existen, los crea.",
+      "pieza": "S-modelo-dominio"
     },
     {
       "titulo": "Antes del código, escribe la regla que la raíz tiene que proteger",

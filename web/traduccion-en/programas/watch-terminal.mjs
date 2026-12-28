@@ -25,6 +25,7 @@ const isRatified = (text) => {
 
 // Commands that only read. Any other that names something protected asks for permission.
 const READ_ONLY = /^(cat|less|more|head|tail|wc|ls|pwd|cd|pushd|popd|grep|rg|diff|cmp|stat|file|echo|printf|test|\[|true|false|shasum|sha256sum|jq|od|xxd|sort|uniq|cut|tr|nl|du|basename|dirname)$/;
+// The Git ones that do not change the content of a file: add and commit record what is already written.
 const GIT_READS_ONLY = /^(status|diff|log|show|blame|ls-files|add|commit)$/;
 // Commands that change a lot at once without naming the files.
 const GIT_ALL = /^(reset\s.*--hard|clean|stash(?!\s+(list|show))|(checkout|restore)\s(.*\s)?(\.|\*|:\/)(\s|$))/;
@@ -70,6 +71,25 @@ function readConfiguration(root, expected) {
     else faults.push(`${name}: the key "${key}" must be ${TYPES[type][1]}.`);
   }
   return { values, faults: [...new Set(faults)] };
+}
+
+// Options that tell Git not to run the project's checks (its hooks). The text of the message (-m) does not count.
+function saltaControles(texto) {
+  const p = (texto.match(/(?:[^\s"']|"[^"]*"|'[^']*')+/g) || []).map((x) => x.replace(/["']/g, ''));
+  let i = 1;
+  for (; i < p.length && p[i].startsWith('-'); i++) {
+    if (/^-c$/.test(p[i]) && /^core\.hookspath=/i.test(p[i + 1] || '')) return 'core.hooksPath';
+    if (/^(-C|-c|--git-dir|--work-tree|--namespace)$/.test(p[i])) i++;
+  }
+  if (p[i] === 'config' && p.slice(i + 1).some((x) => /^core\.hookspath$/i.test(x)) && !p.slice(i + 1).some((x) => /^(get|--get)$/.test(x))) return 'core.hooksPath';
+  if (!/^(commit|push|merge|rebase|am|pull)$/.test(p[i])) return '';
+  const corta = p[i] === 'commit' || p[i] === 'am';
+  for (let k = i + 1; k < p.length && p[k] !== '--'; k++) {
+    if (/^--no-veri(f|fy)?$/.test(p[k])) return '--no-verify';
+    if (corta && /^-[aeiopqsvz]*n/.test(p[k])) return '-n';
+    if (/^(-[a-zA-Z]*[mFCct]|--(message|file|author|date|template|trailer))$/.test(p[k])) k++;
+  }
+  return '';
 }
 
 function block(reason) {
@@ -183,6 +203,7 @@ try {
     if (!rel || rel.startsWith('..') || isAbsolute(rel)) return word;
     return paths.some((r) => within(rel, r)) ? before + rel : word;
   }
+  let salta = '';
   for (const piece of splitCommands(clean)) {
     // "do", "then" and other shell words come before the real command.
     const raw = piece.trim().replace(/^[({\s]+/, '').replace(/^((do|then|else|elif|if|while|until)\s+)+/, '').replace(/^(\w+=\S*\s+)+/, '');
@@ -190,6 +211,7 @@ try {
     const part = raw.split(/\s+/).map(normalise).join(' ');
     const words = part.split(/\s+/);
     const program = words[0].split('/').pop();
+    if (program === 'git' && !salta) salta = saltaControles(raw);
     if (program === 'cd' || program === 'pushd') {
       const target = (raw.split(/\s+/).slice(1).find((p) => !p.startsWith('-')) || '').replace(/^(["'])(.*)\1$/, '$2');
       if (!target || folder === null || /[$`~*?[{]/.test(target) || target === '-') folder = null;
@@ -240,7 +262,14 @@ try {
     }
   }
 
-  if (atRisk.size) {
+  if (salta) {
+    if (!canAsk) block(`The command tells Git not to run the project's checks (${salta}), and this tool cannot ask you from a hook: run the command yourself by hand.`);
+    console.log(JSON.stringify({ hookSpecificOutput: {
+      hookEventName: 'PreToolUse',
+      permissionDecision: 'ask',
+      permissionDecisionReason: `The command tells Git not to run the project's checks (${salta}). Accept it only if you know why they have to be skipped.`
+    } }));
+  } else if (atRisk.size) {
     if (!canAsk) block(`The command could change ${[...atRisk].join(', ')}, where something is protected, and this tool cannot ask you from a hook: the person runs the command by hand.`);
     console.log(JSON.stringify({ hookSpecificOutput: {
       hookEventName: 'PreToolUse',

@@ -54,7 +54,7 @@
     {
       "titulo": "Have the report link the run log",
       "texto": "When closing a task, ask for the log captured by whoever ran the tests, with the command, the commit and the result. A summary written by the agent must not be presented as independent proof.",
-      "pieza": "P-062"
+      "pieza": "S-cierre"
     },
     {
       "titulo": "List what no test checks",
@@ -81,5 +81,5 @@
     }
   ],
   "libro": "Chapter 4, page 87; appendix A, page 408 (Spanish edition).",
-  "huella": "8c945fb72bda724f"
+  "huella": "feeb3e95ca087806"
 }

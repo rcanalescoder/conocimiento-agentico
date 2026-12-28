@@ -37,8 +37,8 @@
     },
     {
       "titulo": "Leave a note for whoever reviews",
-      "texto": "Ask the agent, when closing the change, to say which behaviour changed, in which requirement and in which part of the code, with two or three questions for the reviewer. The prompt also says that the change is not to be closed until that person has answered them.",
-      "pieza": "P-063"
+      "texto": "Ask the agent, when closing the change, to say which behaviour changed, in which requirement and in which part of the code, with two or three questions for the reviewer. The skill also says that the change is not to be closed until that person has answered them.",
+      "pieza": "S-cierre"
     }
   ],
   "relacionadas": [
@@ -49,5 +49,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 10, page 240 (Spanish edition).",
-  "huella": "89140e768924e44b"
+  "huella": "d8edf2525e8f4faa"
 }

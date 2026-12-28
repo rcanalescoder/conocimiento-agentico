@@ -2,6 +2,7 @@
 // Después de editar código, le da formato, lo revisa y pasa las pruebas. Si algo falla, el agente lo ve en el momento.
 // Funciona en Claude Code y en Codex. Ve las ediciones con file_path (Claude Code), con parche (apply_patch, en Codex) y las órdenes de terminal:
 // tras una orden de terminal no sabe qué fichero cambió, así que mira con git qué código ha cambiado desde la última vez que pasaron las pruebas.
+// Para que los ficheros y las funciones sigan siendo pequeños, ponlo en ESLint como error (por ejemplo, max-lines con 180 y max-lines-per-function con 40): también se avisa de eso.
 // Lee de .claude/hooks/project.json: code, tests, minutes.
 import { existsSync, readFileSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -72,7 +73,7 @@ let minutos = MINUTOS;
 
 // Lo que se escribe aquí con la salida 2 le llega al agente. Solo el final, para no llenarle el contexto.
 function avisar(que, salida = '') {
-  console.error(`${que}\n${salida.trim().split('\n').slice(-25).join('\n')}`);
+  console.error(`${que}\n${salida.trim().split('\n').slice(-25).join('\n')}\nArregla la causa: no desactives una regla ni una prueba para que pase.`);
   process.exit(2);
 }
 
@@ -104,6 +105,13 @@ minutos = valores.minutes;
 const carpetaMarca = ['.claude', '.codex'].map((c) => join(raiz, c)).find((c) => existsSync(c));
 const marca = carpetaMarca ? join(carpetaMarca, '.pruebas-pasadas') : null;
 
+// Cuándo cambió un fichero. De uno borrado, cuándo cambió la carpeta más cercana que queda: borrarlo la cambia.
+function cambiado(ruta) {
+  for (let r = ruta; ; r = dirname(r)) {
+    try { return statSync(r).mtimeMs; } catch { if (r === dirname(r)) return 0; }
+  }
+}
+
 let codigo;
 if (porTerminal) {
   // No se sabe qué fichero cambió la orden: se mira qué código tiene cambios más recientes que las últimas pruebas que pasaron. Sin Git no se hace nada.
@@ -113,9 +121,7 @@ if (porTerminal) {
   // Lo que ya está preparado con «git add» no sale como modificado: se añade lo que cambia respecto al último commit (si lo hay).
   const preparado = git('diff', '-z', '--name-only', 'HEAD');
   const desde = marca && existsSync(marca) ? statSync(marca).mtimeMs : 0;
-  codigo = [...new Set([...g.stdout.split('\0'), ...(preparado.status === 0 ? preparado.stdout.split('\0') : [])])].filter((f) => f && !/^\.(claude|codex)\//.test(f) && !f.includes('node_modules/') && esCodigo.test(f)).filter((f) => {
-    try { return statSync(join(raiz, f)).mtimeMs > desde; } catch { return false; }
-  });
+  codigo = [...new Set([...g.stdout.split('\0'), ...(preparado.status === 0 ? preparado.stdout.split('\0') : [])])].filter((f) => f && !/^\.(claude|codex)\//.test(f) && !f.includes('node_modules/') && esCodigo.test(f)).filter((f) => cambiado(join(raiz, f)) > desde);
   if (!codigo.length) process.exit(0);
 } else {
   codigo = ficheros.filter((f) => esCodigo.test(f));

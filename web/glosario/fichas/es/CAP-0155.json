@@ -33,8 +33,8 @@
     },
     {
       "titulo": "Enlaza el registro real de la ejecución",
-      "texto": "Pide al agente que deje en la nota de cierre el registro capturado por quien ejecuta las pruebas, con el comando, el commit y el resultado, retirando secretos. Esta petición cubre el registro de las pruebas; la copia de la sesión se guarda además.",
-      "pieza": "P-062"
+      "texto": "Pide al agente que deje en la nota de cierre el registro capturado por quien ejecuta las pruebas, con el comando, el commit y el resultado, retirando secretos. Esta skill cubre el registro de las pruebas; la copia de la sesión se guarda además.",
+      "pieza": "S-cierre"
     },
     {
       "titulo": "Lista aparte lo que decidió sin permiso",

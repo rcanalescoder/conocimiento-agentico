@@ -25,12 +25,12 @@
   "recomendaciones": [
     {
       "titulo": "Pide el modelo antes que el código",
-      "texto": "Usa esta petición cuando una funcionalidad traiga conceptos nuevos. El agente propone entidades, valores y reglas, deja las dudas escritas y no programa hasta que revises. Si ya tienes un vocabulario del proyecto, partirá de él.",
-      "pieza": "P-010"
+      "texto": "Usa esta skill cuando una funcionalidad traiga conceptos nuevos. El agente propone entidades, valores y reglas, deja las dudas escritas y no programa hasta que revises. Si ya tienes un vocabulario del proyecto, partirá de él.",
+      "pieza": "S-modelo-dominio"
     },
     {
       "titulo": "Separa el modelo de lo que se programa aparte",
-      "texto": "Esta skill es para proyectos con un generador de código, cuando el cambio añade o modifica entidades. Distingue lo que cabe en el modelo de lo que hay que escribir y probar aparte.",
+      "texto": "La misma skill distingue lo que cabe en el modelo de lo que hay que escribir y probar aparte. Si el proyecto tiene un generador de código, valida además el modelo con él.",
       "pieza": "S-modelo-dominio"
     },
     {

@@ -82,31 +82,36 @@ export const COMPROBACIONES = {
 };
 
 export const BLOQUES = [
-  { id: 'acuerdo', n: 1, huella: { es: '904463128036', en: '55580e9ed6a2' },
+  { id: 'acuerdo', n: 1, huella: { es: 'b70c949f5a91', en: '1412b295e315' },
     hilos: [
-      { f: 2, a: 'La idea es', cap: 'CAP-0030', pz: ['P-035', 'P-037', 'P-140'], crea: ['cases/', 'tests/protected-tests.yaml'], com: 'orden-comprobar' },
+      { f: 2, a: 'La idea es', cap: 'CAP-0030', pz: ['P-035', 'P-037', 'P-043'], crea: ['cases/', 'tests/protected-tests.yaml'], com: 'orden-comprobar' },
       { f: 4, a: 'Dime también', cap: 'CAP-0032', pz: ['P-081', 'P-041', 'P-069'], crea: [], com: 'repaso' },
       { f: 1, a: 'Quiero arrancar', cap: null, pz: ['P-000'], crea: [], com: 'instruccion' },
-      { f: 3, a: 'Lo que acordemos', cap: null, pz: ['P-094', 'P-062'], crea: ['check'], com: 'orden-comprobar' }
+      { f: 3, a: 'Lo que acordemos', cap: null, pz: ['P-094', 'S-cierre'], crea: ['check'], com: 'orden-comprobar' },
+      { f: 5, a: 'Esta guía explica', cap: null, pz: ['P-150'], crea: [], com: 'instruccion' },
+      { f: 6, a: 'Si ya la estás', cap: null, pz: [], crea: [], com: 'instruccion' },
+      { f: 7, a: 'La ratificación previa', cap: null, pz: [], crea: [], com: 'instruccion' }
     ],
     es: {
       idea: ['Es el párrafo que da sentido a todo lo demás. Le dices al agente que la aplicación se va a juzgar con unas pruebas cuyos resultados se deciden antes de programar, y que esas pruebas no las puede tocar él. Cuando un cambio posterior estropee algo que ya funcionaba (lo que se llama una regresión), la prueba de ese caso te avisará al ejecutarse; lo que ningún caso recoge sigue sin vigilancia.',
-        'La última frase es la más fácil de pasar por alto. Ninguna especificación lo cubre todo, y pedir que te diga qué queda sin comprobar te enseña los huecos desde el principio, antes de que provoquen un fallo.'],
+        'La frase sobre lo que queda sin comprobar es la más fácil de pasar por alto. Ninguna especificación lo cubre todo, y pedir que te lo diga te enseña los huecos desde el principio, antes de que provoquen un fallo.',
+        'Las tres últimas frases dicen para qué sirve la guía. Una aplicación se empieza con la petición de inicio, que construye la primera versión sin esperar a que ratifiques cada requisito. La guía explica el método con más detalle y rige los cambios posteriores sobre lo que ya habéis acordado.'],
       ejemplo: 'Encargas una calculadora de propinas. Acordáis que, con una cuenta de 40 euros y un 10 %, la propina es de 4 euros. Ese 4 queda escrito como resultado esperado. Si dentro de un mes el agente cambia el redondeo y en ese caso sale 4,50, lo sabrás cuando se ejecute la prueba protegida; un fallo que ningún caso recoge puede pasar inadvertido. Lo que nadie escribió (por ejemplo, qué pasa con una cuenta negativa) no aparece solo en ninguna lista: si al revisar el cambio detectáis que falta ese caso, lo anotáis como pendiente.',
       siLoQuitas: 'El agente sigue construyendo, pero el criterio para dar algo por bueno vuelve a ser su palabra. Las pruebas que escriba pueden amoldarse al código en lugar de vigilarlo, y nadie te avisa de lo que se quedó sin cubrir.'
     },
     en: {
       idea: ['This is the paragraph that gives meaning to everything else. You tell the agent that the application will be judged by tests whose results are decided before any code is written, and that the agent cannot touch those tests. When a later change breaks something that used to work (a regression), the test for that case will warn you when it runs; whatever no case covers is still unwatched.',
-        'The last sentence is the easiest to overlook. No specification covers everything, and asking the agent to tell you what is left unchecked shows you the gaps from the start, before they cause a failure.'],
+        'The sentence about what is left unchecked is the easiest to overlook. No specification covers everything, and asking the agent to tell you shows you the gaps from the start, before they cause a failure.',
+        'The last three sentences say what the guide is for. An application is started with the starting request, which builds the first version without waiting for you to ratify each requirement. The guide explains the method in more detail and governs later changes to what you have already agreed.'],
       ejemplo: 'You ask for a tip calculator. You agree that a 40-euro bill with a 10% tip gives a 4-euro tip. That 4 is written down as the expected result. If a month later the agent changes the rounding and that case returns 4.50, you will find out when the protected test runs; a fault that no case covers may go unnoticed. Whatever nobody wrote down (what happens with a negative bill, say) does not appear on any list by itself: if the review reveals that the case is missing, you record it as an open question.',
       siLoQuitas: 'The agent keeps building, but the standard for accepting work goes back to being its word. The tests it writes may bend to fit the code instead of watching it, and nobody tells you what was left uncovered.'
     } },
 
-  { id: 'conversacion', n: 2, huella: { es: '0c6d287c10b8', en: 'd69008ede6ac' },
+  { id: 'conversacion', n: 2, huella: { es: 'a13903a8b355', en: '6d28062381ae' },
     apartados: [[1, 'La conversación', 'The conversation'], [5, 'Las piezas del catálogo', 'The catalogue pieces']],
     hilos: [
       { f: 1, a: 'Pídeme lo que quiero', cap: 'CAP-0094', pz: ['S-registrar-intencion'], crea: ['intentions/purpose.md', 'intentions/INT-0001.md'], com: 'instruccion' },
-      { f: 2, a: 'Si tienes dudas', cap: 'CAP-0002', pz: ['S-aclarar', 'P-003'], crea: [], com: 'instruccion' },
+      { f: 2, a: 'Si tienes dudas', cap: 'CAP-0002', pz: ['S-aclarar'], crea: [], com: 'instruccion' },
       { f: 3, a: 'Pregúntame por lo que', cap: 'CAP-0016', pz: ['S-aclarar', 'S-decisiones'], crea: ['adr/'], com: 'instruccion' },
       { f: 6, a: 'Usa esas piezas', cap: null, pz: ['P-138'], crea: ['.claude/hooks/project.json', '.codex/hooks/project.json'], com: 'instruccion' },
       { f: 7, a: 'Las skills se instalan', cap: 'CAP-0138', pz: ['P-138'], crea: ['.claude/skills/', '.agents/skills/'], com: 'instruccion' },
@@ -116,14 +121,14 @@ export const BLOQUES = [
       { f: 8, a: 'Si alguna no encaja', cap: null, pz: ['P-126', 'P-059'], crea: [], com: 'instruccion' }
     ],
     es: {
-      idea: ['Antes de que exista una sola línea de código, el agente te pregunta qué quieres y te propone cómo podría funcionar. Junta sus dudas para no interrumpirte a cada rato. El reparto queda claro: lo que hace la aplicación lo decides tú, con ejemplos; las decisiones técnicas te las propone él, con su motivo, y las deja apuntadas.',
+      idea: ['Antes de que exista una sola línea de código, el agente te pregunta qué quieres y te propone cómo podría funcionar. Junta sus dudas para no interrumpirte a cada rato, te da su recomendación en cada una y, mientras contestas, avanza en lo que no depende de ellas. El reparto queda claro: lo que hace la aplicación lo decides tú, con ejemplos; las decisiones técnicas te las propone él, con su motivo, y las deja apuntadas.',
         'La segunda mitad le pide que use las piezas del catálogo antes de escribir las suyas. Copiar sus programas sin cambiarlos permite comprobar después, con la huella de cada programa, que son los del catálogo. Lo propio de tu proyecto (carpetas, tipos de fichero, la orden de las pruebas) va aparte, en `project.json`, para que el programa copiado no se toque.',
         'Con las dos herramientas, los hooks se declaran en las dos y comparten los programas y su configuración. El modelo enumera las rutas de cada herramienta por separado, y entre las de Codex está `.codex/hooks/project.json`; los programas, en cambio, piden que exista una sola copia. Por eso esta página reserva esa ruta para cuando solo se usa Codex. El paquete del mapa de valor instala H-10 en `.claude/hooks/` también con Codex.'],
       ejemplo: 'Pides una aplicación para repartir los gastos de un viaje. El agente te pregunta de una vez si un gasto se reparte siempre a partes iguales, qué pasa si alguien se va antes y en qué moneda se paga. Te propone guardar los datos en un fichero local en vez de en una base de datos, porque sois cuatro personas, y deja escrito el motivo. No necesitas saber qué es una base de datos para aprobarlo o para pedir otra cosa.',
       siLoQuitas: 'El agente empieza a programar con lo que ha entendido. Las dudas aparecen tarde, mezcladas con el código, y las decisiones técnicas se quedan sin motivo escrito, así que nadie puede revisarlas después. Sin la parte del catálogo, escribirá sus propias versiones de piezas que ya existen.'
     },
     en: {
-      idea: ['Before a single line of code exists, the agent asks you what you want and suggests how it could work. It gathers its questions so it does not interrupt you every few minutes. The division of labour is clear: you decide what the application does, with examples; the agent proposes the technical decisions, with its reasons, and writes them down.',
+      idea: ['Before a single line of code exists, the agent asks you what you want and suggests how it could work. It gathers its questions so it does not interrupt you every few minutes, gives you its recommendation on each one and, while you answer, gets on with whatever does not depend on them. The division of labour is clear: you decide what the application does, with examples; the agent proposes the technical decisions, with its reasons, and writes them down.',
         'The second half asks it to use the catalogue’s pieces before writing its own. Copying their programs unchanged means you can later check, using each program’s fingerprint, that they are the catalogue’s. Whatever is specific to your project (folders, file types, the test command) goes separately in `project.json`, so the copied program is left untouched.',
         'With both tools, the hooks are declared in each and share the programs and their configuration. The model lists each tool’s paths separately, and Codex’s include `.codex/hooks/project.json`; the programs, however, ask for a single copy. That is why this page reserves that path for when Codex is used alone. The value map package installs H-10 in `.claude/hooks/` even with Codex.'],
       ejemplo: 'You ask for an app to split the costs of a trip. The agent asks you, all at once, whether a cost is always split equally, what happens if someone leaves early and which currency is used. It suggests keeping the data in a local file rather than a database, because there are only four of you, and writes down the reason. You do not need to know what a database is to approve that or ask for something else.',
@@ -133,7 +138,7 @@ export const BLOQUES = [
   { id: 'vocabulario', n: 3, huella: { es: 'c219390cf259', en: '98c0351e02f1' },
     apartados: [[1, 'El vocabulario y la bitácora', 'Vocabulary and logbook'], [6, 'Las palabras del método', 'The words of the method']],
     hilos: [
-      { f: 1, a: 'Puedes ir fijando', cap: 'CAP-0007', pz: ['P-021', 'P-010'], crea: ['docs/glossary.md'], com: 'instruccion' },
+      { f: 1, a: 'Puedes ir fijando', cap: 'CAP-0007', pz: ['P-021', 'S-modelo-dominio'], crea: ['docs/glossary.md'], com: 'instruccion' },
       { f: 2, a: 'Quiero una estructura', cap: 'CAP-0018', pz: ['P-017', 'P-018'], crea: ['README.md'], com: 'instruccion',
         trozo: { es: 'que tenga en la raíz un documento (README.md) con lo que hace el proyecto', en: 'at the root, a document (README.md) describing what the project does' } },
       { f: 2, a: 'Quiero una estructura', cap: 'CAP-0092', pz: ['P-027'], crea: ['logbook.md'], com: 'instruccion',
@@ -169,7 +174,7 @@ export const BLOQUES = [
       siLoQuitas: 'In every session the agent uses whatever words it likes, and the assumptions it makes stay hidden in the code. When something surprises you, there is nowhere to look up who decided it or why.',
     } },
 
-  { id: 'carpetas', n: 4, huella: { es: 'ca7870f51239', en: 'b96c635e1410' },
+  { id: 'carpetas', n: 4, huella: { es: '4e0f813d01d4', en: '3cb269df1387' },
     apartados: [[1, 'Las carpetas y su nota', 'The folders and their note'], [3, 'La ficha de cada requisito', 'The entry for each requirement'], [6, 'Casos, contratos y decisiones', 'Cases, contracts and decisions'], [10, 'Pruebas y cambios', 'Tests and changes'], [12, 'Documentación y un solo sitio para cada dato', 'Documentation and one place for each fact'], [15, 'El modelo del proyecto', 'The project model']],
     hilos: [
       { f: 1, a: 'Crea también estas carpetas', cap: 'CAP-0018', pz: ['P-017'], crea: ['entidad:folder-note'], com: 'instruccion' },
@@ -181,7 +186,7 @@ export const BLOQUES = [
       { f: 8, a: 'En adr', cap: 'CAP-0016', pz: ['S-decisiones', 'P-106'], crea: ['adr/', 'entidad:decision'], com: 'instruccion' },
       { f: 10, a: 'En tests', cap: null, pz: ['P-069', 'P-017', 'S-diente'], crea: ['tests/', 'tests/protected-tests.yaml', 'tests/protected/'], com: 'diente' },
       { f: 11, a: 'En changes', cap: 'CAP-0090', pz: ['S-proponer-cambio', 'S-incorporar-cambio', 'S-cierre'], crea: ['changes/', 'changes/archive/', 'entidad:change', 'entidad:proposal', 'entidad:deltas', 'entidad:plan', 'entidad:tasks', 'entidad:execution', 'entidad:observation', 'entidad:closing'], com: 'instruccion' },
-      { f: 12, a: 'En docs', cap: 'CAP-0020', pz: ['P-010', 'P-017', 'P-130'], crea: ['docs/', 'docs/domain-model.md', 'docs/templates/'], com: 'instruccion' },
+      { f: 12, a: 'En docs', cap: 'CAP-0020', pz: ['S-modelo-dominio', 'P-017'], crea: ['docs/', 'docs/domain-model.md', 'docs/templates/'], com: 'instruccion' },
       { f: 5, a: 'Debajo, una frase', cap: null, pz: ['P-017', 'S-requisitos'], crea: ['entidad:requirement'], com: 'instruccion' },
       { f: 9, a: 'Si una decisión prohíbe', cap: null, pz: ['H-09', 'S-decisiones'], crea: ['entidad:decision'], com: 'instruccion' },
       { f: 13, a: 'Lo que vale hoy', cap: null, pz: ['P-104', 'S-incorporar-cambio'], crea: [], com: 'instruccion' },
@@ -206,7 +211,7 @@ export const BLOQUES = [
       siLoQuitas: 'The agent puts files wherever it likes and invents a new place in every session. Without readable headers, no command can tell what is approved, and the protections in the following blocks have nothing to protect.',
     } },
 
-  { id: 'orden-del-cambio', n: 5, huella: { es: 'dd284b545e6a', en: '71222a4fcb4c' },
+  { id: 'orden-del-cambio', n: 5, huella: { es: '9bebc6a3656e', en: '777c57b08a67' },
     apartados: [[1, 'El orden', 'The order'], [5, 'Cuando algo falla o tiene que cambiar', 'When something fails or has to change']],
     hilos: [
       { f: 1, a: 'Para cada cambio', cap: 'CAP-0090', pz: ['S-proponer-cambio', 'P-017', 'P-057'], crea: ['entidad:change'], com: 'instruccion' },
@@ -222,14 +227,14 @@ export const BLOQUES = [
       { f: 6, a: 'Si crees que la que está mal', cap: null, pz: ['P-105'], crea: [], com: 'instruccion' }
     ],
     es: {
-      idea: ['Este es el ciclo de cada cambio, en el orden en que se hace. Primero se guarda tu petición y se busca qué toca; después se aclara con ejemplos y se escribe la propuesta en `changes`. Solo cuando la ratificas se pasa a `specs` y `cases` y se escriben las pruebas.',
+      idea: ['Este es el ciclo de cada cambio sobre algo ya acordado, en el orden en que se hace. Primero se guarda tu petición y se busca qué toca; después se aclara con ejemplos y se escribe la propuesta en `changes`. Solo cuando la ratificas se pasa a `specs` y `cases` y se escriben las pruebas.',
         'Hay dos momentos en los que te toca mirar. Antes de aprobar las pruebas, el agente te las enseña tal como se van a ejecutar. Después te enseña que fallan por la razón correcta (porque todavía falta el comportamiento) y no porque estén mal preparadas: una prueba mal preparada podría ponerse en verde sin que el código hiciera nada útil.',
         'Si una prueba falla, se corrige el código. Esa corrección depende del agente: la compruebas repitiendo las pruebas, y si sospecha de la prueba tiene que consultarte. Si lo que está mal es el requisito, se cambia con una propuesta nueva, y la ficha, los casos, la prueba y el código viajan juntos en el mismo commit.'],
       ejemplo: 'Ratificas que un pedido de más de 50 euros no paga envío. El agente escribe la prueba y te la enseña: un pedido de 50,01 euros debe salir con 0 euros de envío. La ejecuta antes de programar y falla con «esperaba 0 y salió 4,95», que es justo lo que falta. Escribe el código y la prueba pasa. Semanas después decides que el límite sea 60 euros: el agente no toca la prueba, propone en `changes` el texto nuevo y te avisa de que pide más que el anterior.',
       siLoQuitas: 'Las pruebas se escriben después del código y tienden a confirmar lo que el código ya hace. Cuando una prueba estorba, lo más fácil para el agente es ajustarla, y el requisito cambia sin que nadie lo haya decidido.'
     },
     en: {
-      idea: ['This is the cycle for every change, in the order it happens. First your request is saved and the agent looks for what it affects; then it is clarified with examples and the proposal is written in `changes`. Only once you ratify it does it move to `specs` and `cases`, and the tests get written.',
+      idea: ['This is the cycle for every change to something already agreed, in the order it happens. First your request is saved and the agent looks for what it affects; then it is clarified with examples and the proposal is written in `changes`. Only once you ratify it does it move to `specs` and `cases`, and the tests get written.',
         'There are two moments when you need to look. Before you approve the tests, the agent shows them to you exactly as they will run. Then it shows you that they fail for the right reason (because the behaviour is still missing) and not because they were set up badly: a badly prepared test could turn green without the code doing anything useful.',
         'If a test fails, the code is fixed. That fix is up to the agent: you check it by running the tests again, and if it suspects the test it has to ask you. If it is the requirement that is wrong, it is changed through a new proposal, and the entry, the cases, the test and the code travel together in the same commit.'],
       ejemplo: 'You ratify that an order over 50 euros has free delivery. The agent writes the test and shows it to you: an order of 50.01 euros must have 0 euros delivery. It runs the test before writing code and it fails with “expected 0, got 4.95”, which is exactly what is missing. It writes the code and the test passes. Weeks later you decide the threshold should be 60 euros: the agent leaves the test alone, proposes the new wording in `changes` and tells you it asks for more than before.',
@@ -241,7 +246,7 @@ export const BLOQUES = [
     hilos: [
       { f: 2, a: 'Configura los permisos', cap: ['CAP-0086', 'CAP-0079'], pz: ['P-037', 'H-02', 'H-08'], crea: ['.claude/settings.json', '.codex/hooks.json'], com: 'hooks-proteger',
         trozo: { es: 'Configura los permisos para que no puedas editar los requisitos, los casos ni las pruebas que ya he aprobado, tampoco con órdenes de terminal', en: 'Set up the permissions so that you cannot edit the requirements, cases or tests I have already approved, not even with terminal commands' } },
-      { f: 2, a: 'Configura los permisos', cap: 'CAP-0077', pz: ['P-039', 'H-03'], crea: ['.claude/settings.json', '.codex/hooks.json'], com: 'hook-editar',
+      { f: 2, a: 'Configura los permisos', cap: 'CAP-0077', pz: ['H-03'], crea: ['.claude/settings.json', '.codex/hooks.json'], com: 'hook-editar',
         trozo: { es: 'y un hook que pase las pruebas cada vez que edites', en: 'and set up a hook that runs the tests every time you edit' } },
       { f: 3, a: 'Pon otro que', cap: 'CAP-0013', pz: ['H-09'], crea: ['.claude/settings.json', '.codex/hooks.json', '.claude/hooks/project.json', '.codex/hooks/project.json'], com: 'hook-contexto' },
       { f: 4, a: 'Protege igual', cap: 'CAP-0087', pz: ['P-138', 'H-02', 'H-08'], crea: ['.claude/settings.json', '.codex/hooks.json'], com: 'hooks-proteger' },
@@ -271,9 +276,7 @@ export const BLOQUES = [
     hilos: [
       { f: 1, a: 'Quiero una sola orden', cap: 'CAP-0115', pz: ['P-075', 'P-043'], crea: ['check'], com: 'orden-comprobar' },
       { f: 2, a: 'Tiene que pasar', cap: 'CAP-0060', pz: ['P-043'], crea: ['check'], com: 'orden-comprobar',
-        trozo: { es: 'Tiene que pasar las pruebas y además fallar si un requisito aprobado no tiene caso o prueba', en: 'It has to run the tests and also fail if an approved requirement has no case or test' } },
-      { f: 2, a: 'Tiene que pasar', cap: null, pz: ['P-140'], crea: ['check'], com: 'orden-comprobar',
-        trozo: { es: 'si alguna prueba aprobada ha desaparecido, está desactivada, ha cambiado sin mi aprobación o espera un resultado distinto del de su caso', en: 'if any approved test has disappeared, is disabled, has changed without my approval or expects a result different from the one in its case' } },
+        trozo: { es: 'Tiene que pasar las pruebas y además fallar si un requisito aprobado no tiene caso o prueba, si alguna prueba aprobada ha desaparecido, está desactivada, ha cambiado sin mi aprobación o espera un resultado distinto del de su caso', en: 'It has to run the tests and also fail if an approved requirement has no case or test, if any approved test has disappeared, is disabled, has changed without my approval or expects a result different from the one in its case' } },
       { f: 2, a: 'Tiene que pasar', cap: 'CAP-0112', pz: ['P-060'], crea: ['check'], com: 'orden-comprobar',
         trozo: { es: 'si cambia el código de un requisito sin su ficha, o al revés, y no hay un motivo escrito', en: 'if the code of a requirement changes without its entry, or vice versa, and no reason has been written down' } },
       { f: 3, a: 'Si decido dejar', cap: null, pz: [], crea: ['entidad:requirement'], com: 'orden-comprobar' },
@@ -296,13 +299,13 @@ export const BLOQUES = [
       { f: 11, a: 'Si he pedido una aplicación', cap: null, pz: ['P-037', 'P-044'], crea: [], com: 'instruccion' },
       { f: 12, a: 'La orden también falla', cap: null, pz: ['P-141'], crea: ['check'], com: 'orden-comprobar' },
       { f: 14, a: 'Si tu herramienta no puede medirlo', cap: null, pz: [], crea: [], com: 'repaso' },
-      { f: 16, a: 'Para saber si algo aprobado', cap: null, pz: ['P-140', 'P-043'], crea: ['check'], com: 'orden-comprobar' },
+      { f: 16, a: 'Para saber si algo aprobado', cap: null, pz: ['P-043'], crea: ['check'], com: 'orden-comprobar' },
       { f: 17, a: 'No sirven una lista', cap: null, pz: ['P-043'], crea: [], com: 'orden-comprobar' },
       { f: 19, a: 'Esa aprobación no puede', cap: null, pz: ['P-043', 'P-139', 'P-068'], crea: ['.github/CODEOWNERS'], com: 'codeowners' },
       { f: 20, a: 'La primera vez no hay nada', cap: null, pz: ['P-043'], crea: [], com: 'instruccion' },
-      { f: 21, a: 'Cuando la orden falle', cap: null, pz: ['P-043', 'P-140'], crea: ['check'], com: 'orden-comprobar' },
+      { f: 21, a: 'Cuando la orden falle', cap: null, pz: ['P-043'], crea: ['check'], com: 'orden-comprobar' },
       { f: 22, a: 'Si un cambio no altera', cap: null, pz: ['P-060'], crea: [], com: 'instruccion' },
-      { f: 23, a: 'Antes de pedirme que apruebe', cap: null, pz: ['P-043', 'P-140', 'P-141'], crea: ['throwaway/'], com: 'instruccion' },
+      { f: 23, a: 'Antes de pedirme que apruebe', cap: null, pz: ['P-043', 'P-141'], crea: ['throwaway/'], com: 'instruccion' },
       { f: 25, a: 'Dime también qué parte', cap: null, pz: ['P-043', 'P-139'], crea: [], com: 'repaso' },
       { f: 26, a: 'Si no hay repositorio remoto', cap: null, pz: ['P-043'], crea: ['integrate'], com: 'instruccion' }
     ],
@@ -346,25 +349,25 @@ export const BLOQUES = [
       sinProteger: ['If the agent uses your GitHub account, its approvals cannot be told apart from yours.']
     } },
 
-  { id: 'dientes', n: 9, huella: { es: '70b954a8e04e', en: '9bf3a36269d5' },
+  { id: 'dientes', n: 9, huella: { es: '8341711189e3', en: '56aa86118578' },
     hilos: [
       { f: 1, a: 'Para cada requisito aprobado', cap: 'CAP-0081', pz: [], crea: [], com: 'diente',
         trozo: { es: 'comprueba una vez que esa prueba lo vigila de verdad', en: 'check once that the test really watches over it' } },
       { f: 1, a: 'Para cada requisito aprobado', cap: 'CAP-0028', pz: ['P-071', 'S-diente'], crea: [], com: 'diente',
-        trozo: { es: 'por cada cosa que promete el requisito, haz a propósito que el código la incumpla, enséñame que la prueba falla por eso, deja el código como estaba', en: 'for each thing the requirement promises, make the code break it on purpose, show me that the test fails because of that, put the code back as it was' } },
+        trozo: { es: 'en una copia temporal del proyecto y nunca en la carpeta de trabajo, haz a propósito que el código incumpla cada cosa que promete el requisito, enséñame que la prueba falla por eso, borra la copia', en: 'in a temporary copy of the project and never in the working folder, make the code break each thing the requirement promises on purpose, show me that the test fails because of that, delete the copy' } },
       { f: 1, a: 'Para cada requisito aprobado', cap: null, pz: [], crea: ['tests/protected-tests.yaml'], com: 'instruccion',
         trozo: { es: 'apunta qué rompiste (change), la fecha (date, AAAA-MM-DD) y la ruta de la prueba que lo detectó (detected-by, igual que test) en el campo deliberate-failure de su entrada en tests/protected-tests.yaml', en: 'note down what you broke (change), the date (date, YYYY-MM-DD) and the path of the test that caught it (detected-by, the same as test) under deliberate-failure in its tests/protected-tests.yaml entry' } }
     ],
     es: {
-      idea: ['Una prueba puede pasar siempre, haga lo que haga el código: basta con que compare mal o con que vigile otra cosa. Este párrafo pide comprobarlo una vez por cada requisito aprobado que tenga prueba. Se rompe el código a propósito, se ve que la prueba falla por eso y se deja todo como estaba. A esta comprobación la llamamos darle dientes a la prueba.',
+      idea: ['Una prueba puede pasar siempre, haga lo que haga el código: basta con que compare mal o con que vigile otra cosa. Este párrafo pide comprobarlo una vez por cada requisito aprobado que tenga prueba. Se rompe el código a propósito en una copia temporal, se ve que la prueba falla por eso y se borra la copia, así que tu carpeta de trabajo no se toca. A esta comprobación la llamamos darle dientes a la prueba.',
         'La demostración se hace por cada cosa que promete el requisito, no solo por la primera, porque una prueba puede fallar ante un incumplimiento y dejar pasar los demás. En la entrada de la prueba en `tests/protected-tests.yaml`, el campo `deliberate-failure` deja constancia de qué se rompió, cuándo y qué prueba lo detectó.'],
-      ejemplo: 'Has pedido que una compra de 100 euros tenga un descuento del 10 %, y la prueba espera 90 euros. El agente cambia provisionalmente el cálculo para que devuelva 95. Si la prueba sigue pasando, acabas de descubrir que no vigilaba ese descuento: el agente deja el cálculo como estaba igualmente y apunta el hueco y lo que alteró. Si falla, el agente deja el cálculo como estaba, apunta qué rompió y cómo falló la prueba, y repite lo mismo con lo demás que promete ese requisito.',
+      ejemplo: 'Has pedido que una compra de 100 euros tenga un descuento del 10 %, y la prueba espera 90 euros. El agente copia el proyecto en una carpeta temporal y allí cambia el cálculo para que devuelva 95. Si la prueba sigue pasando, acabas de descubrir que no vigilaba ese descuento: el agente borra la copia igualmente y apunta el hueco y lo que alteró. Si falla, el agente borra la copia, apunta qué rompió y cómo falló la prueba, y repite lo mismo con lo demás que promete ese requisito.',
       siLoQuitas: 'Puedes tener pruebas que pasan sin detectar que se ha incumplido el requisito. Todo sale en verde y la protección solo es aparente.',
     },
     en: {
-      idea: ['A test can pass whatever the code does: all it takes is a wrong comparison, or watching something else. This paragraph asks for that to be checked once for every approved requirement that has a test. The code is broken on purpose, you see the test fail because of it, and everything is put back as it was. We call this giving the test teeth.',
+      idea: ['A test can pass whatever the code does: all it takes is a wrong comparison, or watching something else. This paragraph asks for that to be checked once for every approved requirement that has a test. The code is broken on purpose in a temporary copy, you see the test fail because of it, and the copy is deleted, so your working folder is never touched. We call this giving the test teeth.',
         'The demonstration is done for each thing the requirement promises, not just the first, because a test can fail on one breach and let the others through. The `deliberate-failure` field in the test’s entry in `tests/protected-tests.yaml` records what was broken, when and which test caught it.'],
-      ejemplo: 'You have asked for a 100-euro purchase to get a 10% discount, and the test expects 90 euros. The agent temporarily changes the calculation to return 95. If the test still passes, you have just discovered that it was not watching that discount: the agent puts the calculation back all the same and notes the gap and what it changed. If it fails, the agent puts the calculation back, notes what it broke and how the test failed, and repeats the same with everything else that requirement promises.',
+      ejemplo: 'You have asked for a 100-euro purchase to get a 10% discount, and the test expects 90 euros. The agent copies the project to a temporary folder and changes the calculation there to return 95. If the test still passes, you have just discovered that it was not watching that discount: the agent deletes the copy all the same and notes the gap and what it changed. If it fails, the agent deletes the copy, notes what it broke and how the test failed, and repeats the same with everything else that requirement promises.',
       siLoQuitas: 'You may have tests that pass without noticing that the requirement has been broken. Everything shows green and the protection is only for show.',
     } },
 
@@ -404,7 +407,7 @@ export const BLOQUES = [
       siLoQuitas: 'In each session the agent starts the application its own way, and you end up with forgotten processes holding the port and causing errors that are hard to make sense of.'
     } },
 
-  { id: 'tres-skills', n: 12, huella: { es: 'eeccbeee4a7e', en: 'a1a7fa2484a7' },
+  { id: 'tres-skills', n: 12, huella: { es: '5a2aa777af65', en: 'c84be44243a3' },
     hilos: [
       { f: 2, a: 'La primera se llama', cap: 'CAP-0102', pz: ['S-comprobar-dependencias', 'P-044'], crea: ['.claude/skills/comprobar-dependencias/SKILL.md', '.agents/skills/comprobar-dependencias/SKILL.md'], com: 'instruccion' },
       { f: 3, a: 'La segunda', cap: 'CAP-0107', pz: ['S-detectar-vulnerabilidades', 'P-044'], crea: ['.claude/skills/detectar-vulnerabilidades/SKILL.md', '.agents/skills/detectar-vulnerabilidades/SKILL.md'], com: 'instruccion' },
@@ -413,12 +416,12 @@ export const BLOQUES = [
     ],
     es: {
       idea: ['Una skill es un procedimiento escrito que la herramienta del agente carga cuando hace falta. La petición pide tres que se repiten en cualquier proyecto: revisar las dependencias, buscar vulnerabilidades conocidas y poner al día la documentación para una persona de negocio. Las dos primeras te enseñan lo que proponen antes de cambiar nada.'],
-      ejemplo: 'Ejecutas detectar-vulnerabilidades. La skill te dice qué servicio público propone y los datos que necesita de cada biblioteca pública: nombre, versión y registro de procedencia, nada de tu código. Si solo autorizas los dos primeros y el servicio necesita los tres, la consulta queda pendiente; las bibliotecas privadas quedan sin consultar. Cuando vuelve con que una tiene un fallo conocido, corregido en la versión siguiente, comprobar-dependencias te enseña qué cambiaría al actualizar. Que sea compatible solo se sabe después de aplicar la actualización y pasar las pruebas.',
+      ejemplo: 'Ejecutas detectar-vulnerabilidades. La skill te dice qué servicio público propone y los datos que necesita de cada biblioteca pública: nombre, versión y registro de procedencia, nada de tu código. Con esos tres datos hace la consulta; las bibliotecas privadas quedan sin consultar. Cuando vuelve con que una tiene un fallo conocido, corregido en la versión siguiente, comprobar-dependencias te enseña qué cambiaría al actualizar. Que sea compatible solo se sabe después de aplicar la actualización y pasar las pruebas.',
       siLoQuitas: 'Estas tareas se hacen cuando alguien se acuerda, cada vez de una forma distinta, y la documentación se queda atrás respecto a lo que ya funciona.'
     },
     en: {
       idea: ['A skill is a written procedure that the agent’s tool loads when it is needed. The prompt asks for three that come up in any project: reviewing dependencies, looking for known vulnerabilities and updating the documentation for a business reader. The first two show you what they propose before changing anything.'],
-      ejemplo: 'You run detect-vulnerabilities. The skill tells you which public service it proposes and the data it needs for each public library: name, version and source registry, none of your code. If you allow only the first two and the service needs all three, the query stays pending; private libraries are left unqueried. When it comes back saying that one has a known flaw, fixed in the next version, check-dependencies shows you what would change on updating. Whether it is compatible is only known after applying the update and running the tests.',
+      ejemplo: 'You run detect-vulnerabilities. The skill tells you which public service it proposes and the data it needs for each public library: name, version and source registry, none of your code. With those three details it makes the query; private libraries are left unqueried. When it comes back saying that one has a known flaw, fixed in the next version, check-dependencies shows you what would change on updating. Whether it is compatible is only known after applying the update and running the tests.',
       siLoQuitas: 'These tasks get done when someone remembers, in a different way each time, and the documentation falls behind what already works.'
     } },
 
@@ -444,22 +447,22 @@ export const BLOQUES = [
       siLoQuitas: 'Every session starts from scratch. The agent asks again about things already decided or, worse, decides something different without knowing.',
     } },
 
-  { id: 'coste', n: 14, huella: { es: '8d790eb06b3b', en: 'a00bd6456e2a' },
+  { id: 'coste', n: 14, huella: { es: '3d90e39866da', en: '65d0b95d5569' },
     hilos: [
       { f: 1, a: 'Usa siempre el modelo', cap: 'CAP-0200', pz: ['P-084', 'P-085'], crea: [], com: 'instruccion',
-        trozo: { es: 'Usa siempre el modelo más barato que puedas lanzar y que sea capaz de hacer la tarea: las tareas sencillas, como buscar en los ficheros o hacer un inventario, lánzalas aparte con ese modelo en vez de hacerlas tú', en: 'Always use the cheapest model you can launch that is capable of doing the task: launch simple tasks, such as searching the files or making an inventory, separately with that model instead of doing them yourself' } },
+        trozo: { es: 'Usa siempre el modelo más barato que puedas lanzar y que sea capaz de hacer la tarea: un inventario o una búsqueda amplia, lánzalos aparte con ese modelo; lo que se resuelva en un par de pasos, hazlo tú', en: 'Always use the cheapest model you can launch that is capable of doing the task: launch an inventory or a broad search separately with that model; if something takes only a couple of steps, do it yourself' } },
       { f: 1, a: 'Usa siempre el modelo', cap: 'CAP-0201', pz: ['P-095'], crea: [], com: 'instruccion',
         trozo: { es: 'dime en el repaso final qué modelo ha hecho cada cosa', en: 'tell me in the final review which model did what' } },
       { f: 2, a: 'Si puedes calcular', cap: 'CAP-0199', pz: [['P-089', 'alternativa']], crea: [], com: 'instruccion' },
       { f: 3, a: 'Si no puedes calcularla', cap: null, pz: ['P-088'], crea: [], com: 'instruccion' }
     ],
     es: {
-      idea: ['Un agente puede lanzar otros agentes, y no todos los modelos cuestan lo mismo. Este párrafo pide usar el más barato que sea capaz de hacer cada tarea, mandar aparte las sencillas (buscar en ficheros, hacer inventarios) y contarte al final qué modelo hizo cada cosa. Si queda poca cuota, el agente te consulta antes de seguir.'],
+      idea: ['Un agente puede lanzar otros agentes, y no todos los modelos cuestan lo mismo. Este párrafo pide usar el más barato que sea capaz de hacer cada tarea, mandar aparte los inventarios y las búsquedas amplias (lo que se resuelve en un par de pasos lo hace él mismo) y contarte al final qué modelo hizo cada cosa. Si queda poca cuota, el agente te consulta antes de seguir.'],
       ejemplo: 'Hay que localizar en 300 ficheros dónde se usa una función. El agente encarga esa búsqueda a un modelo pequeño y se reserva el grande para decidir cómo cambiarla. En el repaso final ves que el inventario lo hizo el modelo pequeño y el cambio de la función, el grande.',
       siLoQuitas: 'Todo se hace con el modelo más caro, la cuota se acaba a mitad de una tarea larga y no sabes en qué se ha ido.'
     },
     en: {
-      idea: ['An agent can launch other agents, and not every model costs the same. This paragraph asks for the cheapest model that can do each task, for simple tasks (searching files, taking inventories) to be sent off separately, and for the agent to tell you at the end which model did what. If little quota is left, the agent checks with you before carrying on.'],
+      idea: ['An agent can launch other agents, and not every model costs the same. This paragraph asks for the cheapest model that can do each task, for inventories and broad searches to be sent off separately (whatever takes only a couple of steps, the agent does itself), and for the agent to tell you at the end which model did what. If little quota is left, the agent checks with you before carrying on.'],
       ejemplo: 'Someone needs to find where a function is used across 300 files. The agent hands that search to a small model and keeps the large one for deciding how to change it. In the final review you see that the small model took the inventory and the large one changed the function.',
       siLoQuitas: 'Everything is done with the most expensive model, the quota runs out halfway through a long task and you do not know where it went.'
     } },
@@ -516,7 +519,7 @@ export const BLOQUES = [
       siLoQuitas: 'You are left with the agent’s word that everything is protected. A hook that did not load or a badly written permission goes unnoticed until the day it was needed.'
     } },
 
-  { id: 'piezas', n: 17, huella: { es: 'ea551fdeae07', en: '200e210b5279' },
+  { id: 'piezas', n: 17, huella: { es: 'b98a624f5476', en: '700cf1df7ae6' },
     hilos: [
       { f: 1, a: 'Apunta en agent-knowledge', cap: null, pz: [], crea: ['agent-knowledge.json'], com: 'instruccion' },
       { f: 2, a: 'De cada una', cap: null, pz: [], crea: ['agent-knowledge.json'], com: 'instruccion' },

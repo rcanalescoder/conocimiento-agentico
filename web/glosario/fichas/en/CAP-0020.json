@@ -25,12 +25,12 @@
   "recomendaciones": [
     {
       "titulo": "Ask for the model before the code",
-      "texto": "Use this prompt when a feature brings new concepts. The agent proposes entities, values and rules, leaves the doubts in writing and does not program until you review. If you already have a project vocabulary, it will start from that.",
-      "pieza": "P-010"
+      "texto": "Use this skill when a feature brings new concepts. The agent proposes entities, values and rules, leaves the doubts in writing and does not program until you review. If you already have a project vocabulary, it will start from that.",
+      "pieza": "S-modelo-dominio"
     },
     {
       "titulo": "Separate the model from what is programmed on its own",
-      "texto": "This skill is for projects with a code generator, when the change adds or modifies entities. It separates what fits in the model from what has to be written and tested on its own.",
+      "texto": "The same skill separates what fits in the model from what has to be written and tested on its own. If the project has a code generator, it also validates the model with it.",
       "pieza": "S-modelo-dominio"
     },
     {
@@ -46,5 +46,5 @@
   ],
   "fuentes": [],
   "libro": "Chapters 3, 4 and 5 and appendices A and C, pages 73, 75, 104, 116, 132, 362, 398 and 454 (Spanish edition).",
-  "huella": "9a5a4559bc8e5740"
+  "huella": "94dcdfde83581270"
 }

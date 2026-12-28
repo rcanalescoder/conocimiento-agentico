@@ -1,6 +1,8 @@
 {
   "id": "H-04",
-  "alias": [],
+  "alias": [
+    "H-05"
+  ],
   "tipo": "hook",
   "papel": null,
   "titulo": {
@@ -8,15 +10,15 @@
     "en": "Warn about pending work"
   },
   "descripcion": {
-    "es": "Cuando el agente da por terminada su respuesta, te avisa si quedan tareas sin marcar. No le impide parar. Lo que el proyecto tenga distinto se escribe en project.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex.",
-    "en": "When the agent considers its answer finished, tells you if any tasks are still unticked. It does not stop it from finishing. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex."
+    "es": "Cuando el agente da por terminada su respuesta, te avisa si quedan tareas sin marcar y lo deja terminar. Si al abrir la sesión le dices cuál es el cambio en curso (variable SDD_CAMBIO), le devuelve el trabajo mientras ese cambio tenga tareas abiertas; si no cierra ninguna más, o si no puede leer la lista, lo deja parar y te avisa. Lo que aplaces lo anotas en .claude/aplazamientos.txt. Si también está instalado H-10 con un alcance acordado o a medio acordar, el que devuelve el trabajo es H-10 y este hook solo avisa. Lo que el proyecto tenga distinto se escribe en project.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex.",
+    "en": "When the agent considers its answer finished, tells you if any tasks are still unticked and lets it finish. If you name the current change when you open the session (variable SDD_CHANGE), it sends the work back while that change has open tasks; if no more are closed, or if it cannot read the list, it lets the agent stop and tells you. You note what you postpone in .claude/postponed.txt. If H-10 is also installed with a scope that is agreed or still being agreed, H-10 is the one that sends the work back and this hook only warns. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex."
   },
-  "version": "2.4",
-  "huella": "sha256:9e9887869a28c0afd881cb6dd8f7f06ea3f54c0db75b9819caf29d7d05a96513",
+  "version": "2.5",
+  "huella": "sha256:49ec4781cdb7a11d5d9d7f987e4d68779d074740bf038fbb8d53c83da1e1fc59",
   "archivo": "configuracion.json",
   "versionAnterior": {
-    "version": "2.3",
-    "huella": "sha256:f034884e53c5a01313b41116ff703ff1f8bbfdcdbe62cfa65f4fc2a42dee408d"
+    "version": "2.4",
+    "huella": "sha256:9e9887869a28c0afd881cb6dd8f7f06ea3f54c0db75b9819caf29d7d05a96513"
   },
   "hook": {
     "evento": "Stop",
@@ -31,7 +33,7 @@
     },
     "programa": {
       "fichero": "pendientes.mjs",
-      "huella": "sha256:3bce1a72e1f94cf8e88bbaf2a770999ed4927c73328968104ef49d1d340458c0"
+      "huella": "sha256:16d17536b378a51e32bf76877cf7fd057c12a63734b2a94a1f34e5756ff2de0f"
     }
   },
   "incompleto": false,

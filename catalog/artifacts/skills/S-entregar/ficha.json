@@ -11,12 +11,12 @@
   "descripcion": {
     "es": "Preparar la publicación de una versión y dejar escrito qué commit se publica, qué cambios lleva, con qué artefacto y cómo se vuelve a la anterior, después de comprobar que ese commit se construye y pasa las pruebas en una copia limpia. Usar cuando los cambios estén integrados en la rama principal y alguien quiera publicar una versión."
   },
-  "version": "1.3",
-  "huella": "sha256:a87495f32639fa161fe6db56d3fb5403bd396baec6edf2187d25b56bf71c7429",
+  "version": "1.4",
+  "huella": "sha256:6b4b5f551847f7bc23ee7fa1eefb983619e60f9d24502a1faf829fe255841572",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.2",
-    "huella": "sha256:37103d30b0247a6aa0d0b22626e98fdeb1f239d67d40edc3c41a548a08766946"
+    "version": "1.3",
+    "huella": "sha256:a87495f32639fa161fe6db56d3fb5403bd396baec6edf2187d25b56bf71c7429"
   },
   "capacidades": [
     "CAP-0114",

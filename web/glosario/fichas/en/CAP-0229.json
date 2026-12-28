@@ -26,7 +26,7 @@
     {
       "titulo": "Ask for scenarios for each rule and note what the specification does not answer",
       "texto": "The agent proposes the scenarios with Given, When and Then and the questions that remain open. You decide the answers before fixing the values.",
-      "pieza": "P-028"
+      "pieza": "S-escenarios"
     },
     {
       "titulo": "Review the scenarios without modifying them",
@@ -60,5 +60,5 @@
     }
   ],
   "libro": "Chapter 4, pages 90, 92 and 113 (Spanish edition).",
-  "huella": "59b8d3e17728d848"
+  "huella": "a194fc580dcc31f1"
 }

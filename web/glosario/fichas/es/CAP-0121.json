@@ -35,7 +35,7 @@
     {
       "titulo": "Añade preguntas para quien revisa",
       "texto": "Pide que la nota incluya qué comportamiento cambió, en qué requisito y en qué parte del código, y dos o tres preguntas que quien revise deba saber responder.",
-      "pieza": "P-063"
+      "pieza": "S-cierre"
     },
     {
       "titulo": "Haz obligatoria la revisión",

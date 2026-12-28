@@ -711,7 +711,9 @@ Explica con los términos del glosario qué representa cada concepto y qué regl
 
 - Fichero: `docs/domain-model.md`
 - Lo escribe: `agent`, `person`
-- Se relaciona con: `glossary`, `requirement`
+- Se relaciona con:
+  - `uses-glossary-terms` → `glossary`. Cada concepto del dominio se explica con términos que ya están definidos en el glosario.
+  - `cites-requirement` → `requirement`. Las reglas que obligan a cambiar varios datos a la vez se acuerdan en los requisitos.
 
 - `concepts` — Entidades y objetos valor. Distingue lo que mantiene su identidad de lo que se compara por su valor.
 - `identity-and-units` — Identidad y unidades. Indica qué identifica a cada entidad y en qué unidades se expresan las medidas.
@@ -724,7 +726,10 @@ Define las palabras del método, el recorrido de un cambio y quién propone, com
 
 - Fichero: `docs/method.md`
 - Lo escribe: `agent`, `person`
-- Se relaciona con: `glossary`, `change`, `commands`
+- Se relaciona con:
+  - `complements-glossary` → `glossary`. Las palabras del método se definen aquí; las del negocio, en el glosario.
+  - `describes-change` → `change`. Explica los pasos por los que pasa un cambio y quién aprueba cada uno.
+  - `describes-commands` → `commands`. Las órdenes ejecutan los pasos que el método describe.
 
 - `vocabulary` — Vocabulario del método. Explica qué significan los términos del método en el proyecto.
 - `workflow` — Recorrido de un cambio. Sigue una petición desde que se plantea hasta que se comprueba y se archiva.
@@ -736,7 +741,11 @@ Sitúa las partes de la aplicación existente. Distingue lo que se observa en el
 
 - Fichero: `docs/architecture.md`
 - Lo escribe: `agent`, `person`
-- Se relaciona con: `code-file`, `decision`, `structure`, `observation`
+- Se relaciona con:
+  - `locates-code` → `code-file`. Sitúa cada parte de la aplicación en el código que la contiene.
+  - `cites-decision` → `decision`. Enlaza las decisiones que explican por qué la aplicación está organizada así.
+  - `is-mapped-by` → `structure`. El plano de carpetas dice en qué carpeta está cada parte, en un formato que un programa puede leer.
+  - `cites-observation` → `observation`. Lo que se ve en el código sin que nadie lo haya acordado se anota como observación.
 
 - `parts` — Mapa de partes. Identifica cada parte de la aplicación existente y su cometido.
 - `dependencies` — Dependencias. Indica qué parte llama a cuál y qué necesita para funcionar.
@@ -751,9 +760,14 @@ Empareja cada regla del proyecto con la comprobación que la vigila. Separa las 
 
 - Fichero: `docs/constitution.md`
 - Lo escribe: `agent`, `person`
-- Se relaciona con: `decision`, `integration-policy`, `test`
+- Se relaciona con:
+  - `follows-decision` → `decision`. Una regla del proyecto nace de una decisión que alguien tomó. El documento no anota cuál.
+  - `is-guarded-by-policy` → `integration-policy`. La política de integración puede pedir que una persona revise los cambios en estas reglas. Se escribe en la política, no aquí.
+  - `cites-test` → `test`. Cada regla lleva al lado la prueba o comprobación que permite detectar su incumplimiento.
 
 - `rules-and-checks` — Reglas y comprobaciones. Escribe cada regla junto a la prueba o comprobación que detecta si se incumple.
+  - `rule` — Regla
+  - `check` — Comprobación
 - `unverified-rules` — Reglas pendientes de comprobación. Separa las propuestas que aún carecen de una comprobación acordada.
 
 ### Plano de carpetas (`structure`)
@@ -762,7 +776,10 @@ Indica qué carpetas pertenecen a cada parte y qué funciones utiliza una parte 
 
 - Fichero: `contracts/structure.json`
 - Lo escribe: `agent`, `person`
-- Se relaciona con: `architecture`, `contract`, `code-file`
+- Se relaciona con:
+  - `maps-parts` → `architecture`. Las partes son las que describe el documento de arquitectura.
+  - `lists-contract-calls` → `contract`. Anota qué funciones usa una parte de otra; el contrato fija cómo se llaman.
+  - `maps-code` → `code-file`. Indica qué carpetas del código pertenecen a cada parte.
 
 - `parts` — Parte y carpetas de código (`part`, `folders`)
 - `calls` — Origen, destino, función y parámetros (`from`, `to`, `function`, `parameters`)
@@ -773,7 +790,10 @@ Reúne lo aprendido al cerrar un cambio o al corregir una conversación, con los
 
 - Fichero: `docs/lessons.md`
 - Lo escribe: `agent`, `person`
-- Se relaciona con: `logbook`, `change`, `requirement`
+- Se relaciona con:
+  - `comes-from-logbook` → `logbook`. La lección dice de qué día y conversación viene; la bitácora guarda lo que pasó en esa sesión.
+  - `comes-from-change` → `change`. Al cerrar un cambio se anota lo que enseñó, con la prueba que lo demuestra.
+  - `leads-to-requirement` → `requirement`. Cuando la persona confirma la lección, su regla se lleva al sitio donde se aplica, como un requisito, una prueba o una instrucción del agente.
 
 - `status` — Estado. pendiente | aplicado | descartado
 - `kind` — Clase. experiencia | norma confirmada por la persona
@@ -791,7 +811,10 @@ Define qué comprobar sobre el mismo commit que se va a integrar. Las tres clave
 
 - Fichero: `docs/integration-policy.yaml`
 - Lo escribe: `agent`, `person`
-- Se relaciona con: `delivery`, `protected-test-entry`, `constitution`
+- Se relaciona con:
+  - `can-block-delivery` → `delivery`. Dice qué cambios detienen la entrega hasta que los mire una persona.
+  - `requires-listed-test` → `protected-test-entry`. Las pruebas que hay que pasar antes de integrar están en el inventario de protegidas.
+  - `guards-constitution` → `constitution`. Puede incluir las reglas del proyecto entre los ficheros que una persona revisa antes de integrar.
 
 - `required-tests` — Pruebas obligatorias
 - `human-review-paths` — Rutas que requieren revisión humana
@@ -803,7 +826,9 @@ Contrasta lo que guarda la aplicación con lo que cubre la copia y registra el r
 
 - Fichero: `docs/recovery.md`
 - Lo escribe: `agent`, `person`
-- Se relaciona con: `architecture`, `logbook`
+- Se relaciona con:
+  - `covers-stored-data` → `architecture`. Los datos que hay que poder recuperar son los que la arquitectura dice que se guardan.
+  - `records-drill` → `logbook`. La bitácora puede recoger la fecha y el resultado del ensayo de recuperación.
 
 - `stored-data` — Qué se guarda. Identifica qué datos conserva la aplicación y qué se perdería si fallase.
 - `backup-coverage` — Qué recoge la copia. Detalla qué incluye la copia y qué hay que obtener por separado.
@@ -816,7 +841,9 @@ Registran lo que hace hoy el código con entradas fijas. El comportamiento sigue
 
 - Fichero: `tests/characterisation/`
 - Lo escribe: `agent`
-- Se relaciona con: `observation`, `code-file`
+- Se relaciona con:
+  - `reproduces-observation` → `observation`. Reproduce con entradas fijas lo que una observación dice que hace el código.
+  - `records-code-version` → `code-file`. Anota qué versión del código se ejecutó para obtener los resultados.
 
 - `version-and-environment` — Versión y entorno. Identifica la versión observada y el entorno de ejecución.
 - `inputs` — Entradas fijas. Fija los datos y las condiciones para poder repetir la prueba.
@@ -830,7 +857,10 @@ Guarda una petición por acción en la carpeta del cambio. La persona decide si 
 - Fichero: `changes/{name}/external-action-{action}.md`
 - Fichero si el cambio está archivado: `changes/archive/{name}/external-action-{action}.md`
 - Lo escribe: `agent`
-- Se relaciona con: `change`, `proposal`, `handover`
+- Se relaciona con:
+  - `belongs-to-change` → `change`. La petición se guarda en la carpeta del cambio que la necesita.
+  - `follows-proposal` → `proposal`. El motivo de la acción se apoya en lo que propone el cambio.
+  - `is-noted-in-handover` → `handover`. Si la acción queda pendiente de permiso, el relevo lo dice a la sesión siguiente.
 
 - `action` — Acción solicitada. Describe qué necesita hacer una persona fuera del proyecto.
 - `destination` — Destino. Precisa quién debe recibir la petición o en qué sistema se haría la operación.
@@ -844,7 +874,10 @@ Guarda una petición por acción en la carpeta del cambio. La persona decide si 
 
 - Fichero: `./`
 - Lo escribe: `agent`, `person`
-- Se relaciona con: `method`, `integration-policy`, `protected-test-entry`
+- Se relaciona con:
+  - `follows-method` → `method`. Cada orden ejecuta un paso que el método ya describe.
+  - `runs-policy-checks` → `integration-policy`. La orden de comprobar ejecuta las pruebas que la política exige antes de integrar.
+  - `runs-listed-tests` → `protected-test-entry`. La orden de comprobar incluye las pruebas protegidas del inventario.
 
 - `check` — Ejecutar las comprobaciones y las pruebas
 - `approve` — Registrar la aprobación de la persona

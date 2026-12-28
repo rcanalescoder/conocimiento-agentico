@@ -8,12 +8,12 @@
   },
   "descripcion": null,
   "grupo": "Peticiones al agente a partir de lo visto en Kiro",
-  "version": "2.0",
-  "huella": "sha256:90f8235a49475fa3604cf6834aa6aaa89a1e9a9ea95b7433175491cd02b183b4",
+  "version": "2.1",
+  "huella": "sha256:c97bf0abbee9d857588b0b4a02fbc00d2c1c8a2ff8f5fccf703856659242b512",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:f6919ff33def10b48a9b0b6aad0ff578030fb6ab6642fa3e9f932e03a12c4222"
+    "version": "2.0",
+    "huella": "sha256:90f8235a49475fa3604cf6834aa6aaa89a1e9a9ea95b7433175491cd02b183b4"
   },
   "capacidades": [
     "CAP-0014"

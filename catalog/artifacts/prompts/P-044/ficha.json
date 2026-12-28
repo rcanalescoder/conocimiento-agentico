@@ -8,12 +8,12 @@
   },
   "descripcion": null,
   "grupo": "Peticiones de control de versiones, integración y entrega",
-  "version": "2.0",
-  "huella": "sha256:ad185cacbb8b7cd92085d0b96bbede5cb7179251d8061c24f64b2a77c071415d",
+  "version": "2.1",
+  "huella": "sha256:390038eb8e6542f7ab24cb2a00bee87d4220bcdba3f529805c21d5d73de58892",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:069ff60d54e05d9d523a9b6c12a7ad41855f2a1c85f6cb2a6064d48cba5604b4"
+    "version": "2.0",
+    "huella": "sha256:ad185cacbb8b7cd92085d0b96bbede5cb7179251d8061c24f64b2a77c071415d"
   },
   "capacidades": [
     "CAP-0102",

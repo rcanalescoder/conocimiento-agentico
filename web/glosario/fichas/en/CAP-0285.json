@@ -56,8 +56,8 @@
   "recomendaciones": [
     {
       "titulo": "Ask for a domain model that says which things are entities",
-      "texto": "Before writing code, ask the agent for a document where each concept appears as an entity or as a value object, with the reason and the way each entity is identified. That way the difference is written down and not decided again in every change. The prompt mentions the files docs/glossary.md and docs/domain-model.md: if they do not exist in your project, create them first or remove those references.",
-      "pieza": "P-010"
+      "texto": "Before writing code, ask the agent for a document where each concept appears as an entity or as a value object, with the reason and the way each entity is identified. That way the difference is written down and not decided again in every change. The skill takes the terms from docs/glossary.md and leaves the model in docs/domain-model.md; if they do not exist in your project, it creates them.",
+      "pieza": "S-modelo-dominio"
     },
     {
       "titulo": "Use the same names in the code as in the specification",
@@ -81,5 +81,5 @@
     }
   ],
   "libro": "Chapter 3, pages 72 and 73 (Spanish edition).",
-  "huella": "9432aada426bcd05"
+  "huella": "52ce5b8102bac797"
 }

@@ -2,6 +2,7 @@
 // After code is edited, formats it, checks it and runs the tests. If something fails, the agent sees it straight away.
 // It works in Claude Code and in Codex. It sees edits with file_path (Claude Code), with a patch (apply_patch, in Codex) and terminal commands:
 // after a terminal command it does not know which file changed, so it asks git which code has changed since the tests last passed.
+// To keep files and functions small, set it in ESLint as an error (for example, max-lines at 180 and max-lines-per-function at 40): it warns about that as well.
 // Reads from .claude/hooks/project.json: code, tests, minutes.
 import { existsSync, readFileSync, statSync, utimesSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
@@ -72,7 +73,7 @@ let minutes = MINUTES;
 
 // What is written here with exit code 2 reaches the agent. Only the end, so as not to fill its context.
 function report(what, output = '') {
-  console.error(`${what}\n${output.trim().split('\n').slice(-25).join('\n')}`);
+  console.error(`${what}\n${output.trim().split('\n').slice(-25).join('\n')}\nFix the cause: do not switch off a rule or a test to make it pass.`);
   process.exit(2);
 }
 
@@ -104,6 +105,13 @@ minutes = values.minutes;
 const markFolder = ['.claude', '.codex'].map((c) => join(root, c)).find((c) => existsSync(c));
 const mark = markFolder ? join(markFolder, '.tests-passed') : null;
 
+// When a file changed. For a deleted one, when the nearest folder that remains changed: deleting it changes the folder.
+function changed(path) {
+  for (let p = path; ; p = dirname(p)) {
+    try { return statSync(p).mtimeMs; } catch { if (p === dirname(p)) return 0; }
+  }
+}
+
 let code;
 if (byTerminal) {
   // There is no telling which file the command changed: it looks for code with changes newer than the last tests that passed. Without Git it does nothing.
@@ -113,9 +121,7 @@ if (byTerminal) {
   // What is already staged with "git add" does not show as modified: what differs from the last commit (if there is one) is added.
   const staged = git('diff', '-z', '--name-only', 'HEAD');
   const since = mark && existsSync(mark) ? statSync(mark).mtimeMs : 0;
-  code = [...new Set([...g.stdout.split('\0'), ...(staged.status === 0 ? staged.stdout.split('\0') : [])])].filter((f) => f && !/^\.(claude|codex)\//.test(f) && !f.includes('node_modules/') && isCode.test(f)).filter((f) => {
-    try { return statSync(join(root, f)).mtimeMs > since; } catch { return false; }
-  });
+  code = [...new Set([...g.stdout.split('\0'), ...(staged.status === 0 ? staged.stdout.split('\0') : [])])].filter((f) => f && !/^\.(claude|codex)\//.test(f) && !f.includes('node_modules/') && isCode.test(f)).filter((f) => changed(join(root, f)) > since);
   if (!code.length) process.exit(0);
 } else {
   code = files.filter((f) => isCode.test(f));

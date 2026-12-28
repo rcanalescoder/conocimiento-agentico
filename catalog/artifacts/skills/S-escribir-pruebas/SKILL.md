@@ -3,7 +3,7 @@ name: escribir-pruebas
 description: Escribir o modificar pruebas siguiendo docs/testing-guide.md, con la prueba antes que el código. Usar cada vez que se toque tests/ y siempre después de casos-limite.
 ---
 
-Versión: 1.3
+Versión: 1.4
 
 No usar cuando: el caso todavía no tiene resultado esperado ratificado (antes va casos-limite) o la prueba vigila una regla del inventario (va diente; si lo que cambia es la regla, cambiar-regla).
 
@@ -16,7 +16,7 @@ Proceso:
 4. Dejar al menos una prueba con los componentes reales por cada regla que se pruebe con dobles.
 5. Para cada requisito EARS, proponer una propiedad que deba cumplirse con cualquier entrada válida.
 6. ESPERA: la persona ratifica las propiedades antes de que se escriban sus pruebas.
-7. Ejecutar la prueba y enseñar que falla por el motivo esperado.
+7. Ejecutar la prueba y enseñar que falla por el motivo esperado. Si ya pasa, decir que el código lo resolvía, conservar la prueba y comprobar en una copia temporal que falla cuando se estropea lo que vigila.
 8. Solo después, escribir el código y volver a ejecutar la batería completa.
 
 Escribe: las pruebas en tests/ y las definiciones de paso de los escenarios.

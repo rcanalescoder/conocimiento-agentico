@@ -3,7 +3,7 @@ name: write-tests
 description: Write or modify tests following docs/testing-guide.md, with the test before the code. Use whenever tests/ is touched and always after edge-cases.
 ---
 
-Version: 1.3
+Version: 1.4
 
 Do not use when: the case does not yet have a ratified expected result (edge-cases comes first) or the test guards a rule in the inventory (use the tooth skill; if what changes is the rule, change-rule).
 
@@ -16,7 +16,7 @@ Process:
 4. Keep at least one test with the real components for each rule that is tested with doubles.
 5. For each EARS requirement, propose a property that must hold for any valid input.
 6. WAIT: the person ratifies the properties before their tests are written.
-7. Run the test and show that it fails for the expected reason.
+7. Run the test and show that it fails for the expected reason. If it already passes, say that the code handled it, keep the test and check in a temporary copy that it fails when what it guards is broken.
 8. Only then, write the code and run the full suite again.
 
 Writes: the tests in tests/ and the step definitions for the scenarios.

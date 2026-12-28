@@ -3,7 +3,7 @@ name: plan-change
 description: Write the plan for a change, check it against the constitution and split it into small tasks that note the requirements they cover. Use when the change's deltas are ratified and before the first code edit.
 ---
 
-Version: 1.1
+Version: 1.4
 
 Do not use when: the deltas are not ratified (propose-change comes first) or the change does not touch behaviour.
 

@@ -41,7 +41,7 @@
     {
       "titulo": "Change the contract without breaking consumers",
       "texto": "Add new fields without removing the old ones, publish a new version if the change is incompatible and rehearse the rollback.",
-      "pieza": "P-047"
+      "pieza": "S-versiones-coordinadas"
     }
   ],
   "relacionadas": [
@@ -52,5 +52,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 4, pages 98 to 101 (Spanish edition).",
-  "huella": "cdb1138ca9540ab3"
+  "huella": "a249f610996a3c3e"
 }

@@ -72,7 +72,7 @@
     {
       "titulo": "Keep the record of the run",
       "texto": "Keep the log left by whatever runs the tests, together with the command and the version of the code that was tested (the *commit*). A summary written by the agent can help you understand it, but it does not replace that log.",
-      "pieza": "P-062"
+      "pieza": "S-cierre"
     }
   ],
   "relacionadas": [
@@ -94,5 +94,5 @@
     }
   ],
   "libro": "Chapters 3 and 4, pages 53 and 81 (Spanish edition).",
-  "huella": "7f122dad8f205862"
+  "huella": "1c218fe1098a11db"
 }

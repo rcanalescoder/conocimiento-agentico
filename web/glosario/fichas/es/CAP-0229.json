@@ -26,7 +26,7 @@
     {
       "titulo": "Pide escenarios para cada regla y anota lo que la especificación no responde",
       "texto": "El agente propone los escenarios con Dado, Cuando y Entonces y las preguntas que quedan abiertas. Decide tú las respuestas antes de fijar los valores.",
-      "pieza": "P-028"
+      "pieza": "S-escenarios"
     },
     {
       "titulo": "Revisa los escenarios sin modificarlos",

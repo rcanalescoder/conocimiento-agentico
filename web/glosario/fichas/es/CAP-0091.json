@@ -59,8 +59,8 @@
   "recomendaciones": [
     {
       "titulo": "Pide una comparación con los requisitos",
-      "texto": "Usa esta petición cuando el cambio tenga escritos sus requisitos y sus tareas. El agente dice qué se pidió y no está, y qué está sin que nadie lo pidiera. Encárgasela a una sesión nueva para que no revise su propio relato.",
-      "pieza": "P-120"
+      "texto": "Usa esta skill cuando el cambio tenga escritos sus requisitos y sus tareas. El agente dice qué se pidió y no está, y qué está sin que nadie lo pidiera. Encárgasela a una sesión nueva para que no revise su propio relato.",
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Busca un dato por cada afirmación importante",

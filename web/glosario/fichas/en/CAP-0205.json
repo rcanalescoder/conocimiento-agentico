@@ -40,7 +40,7 @@
     {
       "titulo": "Ask for a note with questions for the reviewer",
       "texto": "Ask that each change closes with which behaviour changed, in which requirement and in which code, and with questions that have to be answered before it is considered closed.",
-      "pieza": "P-063"
+      "pieza": "S-cierre"
     }
   ],
   "relacionadas": [
@@ -62,5 +62,5 @@
     }
   ],
   "libro": "Chapter 9, page 205 (Spanish edition).",
-  "huella": "0cc30243b160dfd3"
+  "huella": "c18452c03ab4f7d1"
 }

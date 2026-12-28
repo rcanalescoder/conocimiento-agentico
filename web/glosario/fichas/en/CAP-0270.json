@@ -63,8 +63,8 @@
     },
     {
       "titulo": "Review all three without modifying them",
-      "texto": "Before implementing, ask it to cross-check the three documents and point out which requirement has no task, which task corresponds to no requirement and which term is used with two meanings. The prompt is written for Spec Kit's spec.md, plan.md and tasks.md, so replace those names with Kiro's.",
-      "pieza": "P-103"
+      "texto": "Before implementing, ask it to cross-check the three documents and point out which requirement has no task, which task corresponds to no requirement and which term is used with two meanings. The skill reads spec.md, plan.md and tasks.md. If you use Kiro, tell it that the requirements are in requirements.md and the plan in design.md.",
+      "pieza": "S-contrastar"
     }
   ],
   "relacionadas": [
@@ -75,5 +75,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 12, page 269 (Spanish edition).",
-  "huella": "e85e3d534d0d91ee"
+  "huella": "4e88061ed9ced7c5"
 }

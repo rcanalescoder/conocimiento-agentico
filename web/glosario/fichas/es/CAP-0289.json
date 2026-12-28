@@ -57,7 +57,7 @@
     {
       "titulo": "Pregunta por los cruces con las reglas existentes",
       "texto": "Antes de implementar algo nuevo sobre un sistema vivo, pide la lista de decisiones que quedan abiertas al combinarlo con lo que ya está, y qué haría el código si no se decide nada.",
-      "pieza": "P-003"
+      "pieza": "S-aclarar"
     }
   ],
   "relacionadas": [

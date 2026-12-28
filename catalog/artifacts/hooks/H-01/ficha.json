@@ -11,12 +11,12 @@
     "es": "Al abrir cada sesión, el agente lee las reglas del proyecto, el relevo de la sesión anterior y el punto de trabajo que anotan H-06 y H-07, sin que nadie tenga que repetírselo. Lo que el proyecto tenga distinto se escribe en project.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex.",
     "en": "When each session opens, the agent reads the project rules, the handover from the previous session and the note left by H-06 and H-07, without anyone repeating them. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex."
   },
-  "version": "2.4",
-  "huella": "sha256:c6189577a1f3abaa21fda8a5231868de61b7252c9bf0653e21335a621330fac5",
+  "version": "2.5",
+  "huella": "sha256:f648b9126b29141e67b51fde66a54907f83c7750c38d9f4a3c5796ea11c27965",
   "archivo": "configuracion.json",
   "versionAnterior": {
-    "version": "2.3",
-    "huella": "sha256:7c081de029f02130cd6a0a446ea7909576b97d7daada8a0c7de0d011507e03e7"
+    "version": "2.4",
+    "huella": "sha256:c6189577a1f3abaa21fda8a5231868de61b7252c9bf0653e21335a621330fac5"
   },
   "hook": {
     "evento": "SessionStart",
@@ -31,7 +31,7 @@
     },
     "programa": {
       "fichero": "inicio.mjs",
-      "huella": "sha256:cefa7b0f6f6141068af460c2707f1c4aed3acb469aec6e4fbe708626bab207a8"
+      "huella": "sha256:7d656e27bcb64778bf91471814b728419c3e8bd466784d8ef245473efe02dbdd"
     }
   },
   "incompleto": false,

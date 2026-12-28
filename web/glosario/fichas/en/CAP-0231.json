@@ -30,7 +30,7 @@
     {
       "titulo": "Read the specification before approving it",
       "texto": "Before approving the specification, review its requirements and any cases that have been left open. Once the plan and the task list also exist, ask for a review of the three documents without modifying them: which requirement has no task, which task answers to no requirement and which term is used with two meanings.",
-      "pieza": "P-103"
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Note which version you approved",
@@ -57,5 +57,5 @@
     }
   ],
   "libro": "Chapter 11, page 256 (Spanish edition).",
-  "huella": "e37030d799c2882a"
+  "huella": "473a20ee482268e7"
 }

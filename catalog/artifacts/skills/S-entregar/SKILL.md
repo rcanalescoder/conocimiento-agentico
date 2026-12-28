@@ -3,7 +3,7 @@ name: entregar
 description: Preparar la publicación de una versión y dejar escrito qué commit se publica, qué cambios lleva, con qué artefacto y cómo se vuelve a la anterior, después de comprobar que ese commit se construye y pasa las pruebas en una copia limpia. Usar cuando los cambios estén integrados en la rama principal y alguien quiera publicar una versión.
 ---
 
-Versión: 1.3
+Versión: 1.4
 
 No usar cuando: el cambio sigue en su rama (antes va incorporar-cambio) o la CI no ha pasado sobre el commit que se quiere publicar.
 
@@ -15,7 +15,7 @@ Proceso:
 3. Comprobar que el artefacto lo construyó la CI a partir de ese commit y anotar su hash. Si el proyecto genera un SBOM (la lista de componentes que lleva dentro), guardarlo junto al artefacto.
 4. Clonar el repositorio en una carpeta nueva, fuera de la carpeta de trabajo, situarse en ese commit exacto, instalar solo las dependencias que declara el repositorio y construir allí el artefacto y ejecutar las pruebas. Comparar el hash del artefacto construido en la copia limpia con el anotado en el paso 3.
 5. Si la copia limpia no se construye, si sus pruebas fallan o si los dos hashes no coinciden, no publicar. Decir qué lo explica (un fichero que solo existe en la carpeta de trabajo, un cambio sin confirmar, un paso que solo se hizo en local) y devolver la entrega a quien la preparó. Arreglarlo no es tarea de esta skill: va por incorporar-cambio.
-6. Escribir cómo se vuelve atrás: qué versión es la anterior, con qué orden se restaura y qué pasa con los datos. Si hay migraciones, seguir versiones-coordinadas.
+6. Decir cómo se vuelve atrás: qué versión es la anterior, con qué orden se restaura y qué pasa con los datos. Si versiones-coordinadas ya dejó escritos y ensayados esos pasos, enlazarlos sin copiarlos. Si hay migraciones y todavía no existen, seguirla antes de publicar.
 7. ESPERA: la persona decide si se publica y cuándo.
 8. Guardar el registro, con el hash comprobado en la copia limpia, y después etiquetar la versión en Git.
 

@@ -33,8 +33,7 @@
     },
     {
       "titulo": "Run the tests after every edit",
-      "texto": "Ask the agent to run the formatter and the fast tests after every edit, and not to disable a rule to make it pass. The prompt also asks it to keep files and functions small. If you configure these checks as a hook, they will run automatically according to that configuration; as a prompt, they depend on the agent following it.",
-      "pieza": "P-039"
+      "texto": "The catalogue’s hook H-03, pending review, runs the formatter and the fast tests after every edit, and reminds the agent not to disable a rule to make it pass. If the maximum size of files and functions is written as an ESLint rule, it reports that too. Being a hook, it runs on its own, without depending on the agent remembering it."
     },
     {
       "titulo": "Separate the cleanup from behaviour changes",
@@ -58,5 +57,5 @@
     }
   ],
   "libro": "Chapter 3, page 62; chapter 4, pages 79 and 81 (Spanish edition).",
-  "huella": "728387a53877a394"
+  "huella": "283097d3d37c33fd"
 }

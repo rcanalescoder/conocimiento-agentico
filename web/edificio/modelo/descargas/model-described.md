@@ -711,7 +711,9 @@ Use glossary terms to explain what each concept represents and which rules requi
 
 - File: `docs/domain-model.md`
 - Written by: `agent`, `person`
-- Related to: `glossary`, `requirement`
+- Related to:
+  - `uses-glossary-terms` → `glossary`. Each domain concept is explained using terms already defined in the glossary.
+  - `cites-requirement` → `requirement`. Rules that require several values to change together are agreed in the requirements.
 
 - `concepts` — Entities and value objects. Distinguish things that keep their identity from those compared by value.
 - `identity-and-units` — Identity and units. Specify what identifies each entity and the units used for measurements.
@@ -724,7 +726,10 @@ Define the terms used in the method, how a change progresses and who proposes, c
 
 - File: `docs/method.md`
 - Written by: `agent`, `person`
-- Related to: `glossary`, `change`, `commands`
+- Related to:
+  - `complements-glossary` → `glossary`. Terms used in the method are defined here; business terms belong in the glossary.
+  - `describes-change` → `change`. Explains the steps a change goes through and who approves each one.
+  - `describes-commands` → `commands`. The commands run the steps the method describes.
 
 - `vocabulary` — Method vocabulary. Explain what the terms used in the method mean in this project.
 - `workflow` — How a change progresses. Trace a request from its initial proposal through verification to archiving.
@@ -736,7 +741,11 @@ Map the parts of the existing application. Distinguish observations in the code 
 
 - File: `docs/architecture.md`
 - Written by: `agent`, `person`
-- Related to: `code-file`, `decision`, `structure`, `observation`
+- Related to:
+  - `locates-code` → `code-file`. Locates each part of the application in the code that contains it.
+  - `cites-decision` → `decision`. Links the decisions that explain why the application is organised this way.
+  - `is-mapped-by` → `structure`. The folder map says which folder holds each part, in a format a program can read.
+  - `cites-observation` → `observation`. Behaviour seen in the code but not yet agreed is recorded as an observation.
 
 - `parts` — Map of application parts. Identify each part of the existing application and its purpose.
 - `dependencies` — Dependencies. Show which part calls which and what each needs to run.
@@ -751,9 +760,14 @@ Pair each project rule with the check that enforces it. List proposed rules that
 
 - File: `docs/constitution.md`
 - Written by: `agent`, `person`
-- Related to: `decision`, `integration-policy`, `test`
+- Related to:
+  - `follows-decision` → `decision`. A project rule comes from a decision someone made. The document does not record which one.
+  - `is-guarded-by-policy` → `integration-policy`. The integration policy can require a person to review changes to these rules. This is written in the policy, not here.
+  - `cites-test` → `test`. Each rule is listed next to the test or check that detects a breach.
 
 - `rules-and-checks` — Rules and checks. Pair each rule with the test or check that detects a breach.
+  - `rule` — Rule
+  - `check` — Check
 - `unverified-rules` — Rules awaiting checks. List proposals that still lack an agreed check separately.
 
 ### Folder map (`structure`)
@@ -762,7 +776,10 @@ Identify the folders that belong to each part and the functions that one part ca
 
 - File: `contracts/structure.json`
 - Written by: `agent`, `person`
-- Related to: `architecture`, `contract`, `code-file`
+- Related to:
+  - `maps-parts` → `architecture`. The parts are those described in the architecture document.
+  - `lists-contract-calls` → `contract`. Records which functions one part uses from another; the contract sets how to call them.
+  - `maps-code` → `code-file`. Shows which code folders belong to each part.
 
 - `parts` — Part and source folders (`part`, `folders`)
 - `calls` — Caller, provider, function and parameters (`from`, `to`, `function`, `parameters`)
@@ -773,7 +790,10 @@ Gathers what was learnt when closing a change or correcting a conversation, with
 
 - File: `docs/lessons.md`
 - Written by: `agent`, `person`
-- Related to: `logbook`, `change`, `requirement`
+- Related to:
+  - `comes-from-logbook` → `logbook`. The lesson states the day and conversation it came from; the logbook keeps what happened in that session.
+  - `comes-from-change` → `change`. When a change is closed, what it taught is recorded with the evidence for it.
+  - `leads-to-requirement` → `requirement`. Once the person confirms the lesson, its rule moves to where it applies, such as a requirement, a test or an agent instruction.
 
 - `status` — Status. pending | applied | discarded
 - `kind` — Kind. experience | rule confirmed by the person
@@ -791,7 +811,10 @@ Define the checks for the exact commit to be integrated. The three keys hold lis
 
 - File: `docs/integration-policy.yaml`
 - Written by: `agent`, `person`
-- Related to: `delivery`, `protected-test-entry`, `constitution`
+- Related to:
+  - `can-block-delivery` → `delivery`. States which changes stop the delivery until a person looks at them.
+  - `requires-listed-test` → `protected-test-entry`. The tests that must pass before merging are in the protected test inventory.
+  - `guards-constitution` → `constitution`. Can list the project rules among the files a person reviews before merging.
 
 - `required-tests` — Mandatory tests
 - `human-review-paths` — Paths requiring human review
@@ -803,7 +826,9 @@ Compare the data the application stores with the contents of the backup and reco
 
 - File: `docs/recovery.md`
 - Written by: `agent`, `person`
-- Related to: `architecture`, `logbook`
+- Related to:
+  - `covers-stored-data` → `architecture`. The data to be recovered is the data the architecture says is stored.
+  - `records-drill` → `logbook`. The logbook may record the date and outcome of the recovery drill.
 
 - `stored-data` — Stored data. Identify what the application stores and what a failure would put at risk.
 - `backup-coverage` — Backup coverage. Specify what the backup includes and what must be obtained separately.
@@ -816,7 +841,9 @@ Record what the code does today with fixed inputs. This behaviour has yet to be 
 
 - File: `tests/characterisation/`
 - Written by: `agent`
-- Related to: `observation`, `code-file`
+- Related to:
+  - `reproduces-observation` → `observation`. Uses fixed inputs to reproduce what an observation says the code does.
+  - `records-code-version` → `code-file`. Records which version of the code produced the results.
 
 - `version-and-environment` — Version and environment. Identify the version observed and its runtime environment.
 - `inputs` — Fixed inputs. Fix the inputs and conditions so the test can be repeated.
@@ -830,7 +857,10 @@ Keep one request per action in the change folder. A person decides whether to ca
 - File: `changes/{name}/external-action-{action}.md`
 - File when the change is archived: `changes/archive/{name}/external-action-{action}.md`
 - Written by: `agent`
-- Related to: `change`, `proposal`, `handover`
+- Related to:
+  - `belongs-to-change` → `change`. The request is kept in the folder of the change that needs it.
+  - `follows-proposal` → `proposal`. The reason for the action rests on what the change proposes.
+  - `is-noted-in-handover` → `handover`. If the action is waiting for permission, the handover tells the next session.
 
 - `action` — Requested action. Describe what a person needs to do outside the project.
 - `destination` — Destination. Identify the recipient or the system where the action would take place.
@@ -844,7 +874,10 @@ Commands you run from the project root. Each project has only the ones it needs.
 
 - File: `./`
 - Written by: `agent`, `person`
-- Related to: `method`, `integration-policy`, `protected-test-entry`
+- Related to:
+  - `follows-method` → `method`. Each command runs a step already described in the method.
+  - `runs-policy-checks` → `integration-policy`. The check command runs the tests the policy requires before merging.
+  - `runs-listed-tests` → `protected-test-entry`. The check command includes the protected tests listed in the inventory.
 
 - `check` — Run the checks and tests
 - `approve` — Record human approval

@@ -54,8 +54,8 @@
   "recomendaciones": [
     {
       "titulo": "Add before you remove",
-      "texto": "Use this prompt when a change touches the structure of the data or a service used by others. It asks for the steps for going back to be written and rehearsed, for a backup to be made and for you to be told if something cannot be undone.",
-      "pieza": "P-047"
+      "texto": "Use this skill when a change touches the structure of the data or a service used by others. It asks for the steps for going back to be written and rehearsed, for a backup to be made and for you to be told if something cannot be undone.",
+      "pieza": "S-versiones-coordinadas"
     },
     {
       "titulo": "Rehearse going back with the data already changed",
@@ -74,5 +74,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 6 and appendix A, pages 157, 171 and 372 (Spanish edition).",
-  "huella": "7dd870a65e043631"
+  "huella": "3412c54feabb7b3f"
 }

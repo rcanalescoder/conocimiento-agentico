@@ -9,9 +9,9 @@ import { fileURLToPath } from 'node:url';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const N = {
-  es: { dir: (id) => path.join(RAIZ, 'catalog/artifacts/hooks', id), inicio: 'inicio', proteger: 'proteger-ratificado', afecta: 'que-afecta', editar: 'tras-editar', pend: 'pendientes', estricto: 'pendientes-estricto', relevo: 'anotar-relevo', terminal: 'vigilar-terminal',
+  es: { dir: (id) => path.join(RAIZ, 'catalog/artifacts/hooks', id), inicio: 'inicio', proteger: 'proteger-ratificado', afecta: 'que-afecta', editar: 'tras-editar', pend: 'pendientes', relevo: 'anotar-relevo', terminal: 'vigilar-terminal',
     protegidas: 'tests/protected', estado: 'status: ratified', borrador: 'status: draft', constitucion: 'docs/constitution.md', docRelevo: 'docs/handover.md', punto: 'throwaway/workpoint.md', tareas: 'tasks.md', aplaz: '.claude/aplazamientos.txt', env: 'SDD_CAMBIO', conoce: 'Punto de trabajo' },
-  en: { dir: () => path.join(RAIZ, 'web/traduccion-en/programas'), inicio: 'start', proteger: 'protect-ratified', afecta: 'what-applies', editar: 'after-edit', pend: 'pending', estricto: 'pending-strict', relevo: 'write-handover', terminal: 'watch-terminal',
+  en: { dir: () => path.join(RAIZ, 'web/traduccion-en/programas'), inicio: 'start', proteger: 'protect-ratified', afecta: 'what-applies', editar: 'after-edit', pend: 'pending', relevo: 'write-handover', terminal: 'watch-terminal',
     protegidas: 'tests/protected', estado: 'Status: ratified', borrador: 'Status: draft', constitucion: 'docs/constitution.md', docRelevo: 'docs/handover.md', punto: 'throwaway/workpoint.md', tareas: 'tasks.md', aplaz: '.claude/postponed.txt', env: 'SDD_CHANGE', conoce: 'Where we left off' }
 };
 
@@ -35,7 +35,7 @@ function lanza(n, id, nombre, d, entrada, env = {}) {
   return { ...r, decision };
 }
 
-// H-05 devuelve el trabajo al agente con una decisión, no con un error.
+// H-04 devuelve el trabajo al agente con una decisión, no con un error.
 const devuelve = (r) => r.status === 0 && r.stdout !== '' && JSON.parse(r.stdout).decision === 'block';
 
 for (const [idioma, n] of Object.entries(N)) {
@@ -45,6 +45,27 @@ for (const [idioma, n] of Object.entries(N)) {
     assert.equal(r.status, 0); assert.match(r.stdout, /Regla uno/); assert.match(r.stdout, /tarea 2/); assert.match(r.stdout, /Rama: main/);
     fs.rmSync(path.join(d, n.docRelevo));
     assert.equal(lanza(n, 'H-01', n.inicio, d, {}).status, 0);
+    // Codex no da la carpeta del proyecto: si la sesión se abre en una de dentro, se sube hasta la que tiene .git.
+    const g = proyecto(n, { '.git/HEAD': '', 'src/dentro/x.js': '' });
+    assert.match(lanza(n, 'H-01', n.inicio, g, { cwd: path.join(g, 'src/dentro') }, { CLAUDE_PROJECT_DIR: '' }).stdout, /Regla uno/);
+  });
+
+  test(`${idioma}: H-03 pasa las pruebas también cuando la terminal borra un fichero de código`, () => {
+    const d = proyecto(n, { 'src/b.js': '1', '.claude/x': '', 'package.json': JSON.stringify({ scripts: { test: 'node -e "require(\'fs\').statSync(\'src/b.js\')"' } }) });
+    const git = (...a) => spawnSync('git', ['-c', 'user.name=x', '-c', 'user.email=x@example.com', '-c', 'core.hooksPath=/dev/null', ...a], { cwd: d });
+    git('init', '-q'); git('add', '-A'); git('commit', '-qm', 'x');
+    const e = () => lanza(n, 'H-03', n.editar, d, { tool_name: 'Bash', cwd: d, tool_input: { command: 'rm src/b.js' } });
+    assert.equal(e().status, 0);
+    fs.rmSync(path.join(d, 'src/b.js'));
+    const r = e(); assert.equal(r.status, 2); assert.match(r.stderr, /src\/b\.js/); assert.match(r.stderr, /no desactives|do not switch off/);
+  });
+
+  test(`${idioma}: H-09 distingue decisiones y requisitos aunque project.json ponga otras carpetas`, () => {
+    const d = proyecto(n, { '.claude/hooks/project.json': JSON.stringify({ agreements: ['docs/reglas', 'docs/decisiones'], approved: 'tests/protected-tests.yaml' }),
+      'docs/reglas/COM-009.md': '---\nid: COM-009\nis-governed-by: ADR-003\n---\n# Tope\n\nLo cumple src/a.js\n', 'docs/decisiones/003-tope.md': '# ADR-003: el tope va en el servidor\n\nTexto.\n' });
+    const t = JSON.parse(lanza(n, 'H-09', n.afecta, d, { tool_name: 'Read', tool_input: { file_path: path.join(d, 'src/a.js') } }).stdout).hookSpecificOutput.additionalContext;
+    assert.ok(t.indexOf('docs/decisiones/003-tope.md') >= 0 && t.indexOf('docs/decisiones/003-tope.md') < t.indexOf('docs/reglas/COM-009.md'), t);
+    assert.match(t, /COM-009\.md \((no sale|not listed)/);
   });
 
   test(`${idioma}: H-02 pregunta por lo ratificado y deja pasar lo demás`, () => {
@@ -384,6 +405,14 @@ for (const [idioma, n] of Object.entries(N)) {
     for (const malo of ['', 'no es json', { tool_input: {} }]) assert.equal(lanza(n, 'H-02', n.proteger, d, malo).decision, 'bloquea');
   });
 
+  test(`${idioma}: H-08 pregunta si Git va a saltarse las comprobaciones del proyecto`, () => {
+    const d = proyecto(n);
+    const o = (command) => lanza(n, 'H-08', n.terminal, d, { tool_input: { command } }).decision;
+    for (const c of ['git commit --no-verify -m "x"', 'git commit -n -m x', 'git commit -anm x', 'git commit --no-veri -m x', 'git -C . commit -m x --no-verify', 'git push --no-verify', 'npm test && git push origin main --no-verify', 'git merge --no-verify otra', 'git -c core.hooksPath=/dev/null commit -m x', 'git config core.hooksPath /dev/null'])
+      assert.equal(o(c), 'pregunta', c);
+    for (const c of ['git commit -m "quita --no-verify"', 'git commit -m --no-verify', 'git commit -am x', 'git commit -m "x" -- -n', 'git push -n', 'git log -n 3', 'git merge -n otra', 'git config --get core.hooksPath', 'echo "git commit --no-verify"'])
+      assert.equal(o(c), 'deja', c);
+  });
   test(`${idioma}: H-08 pregunta por las órdenes que pueden cambiar lo ratificado`, () => {
     const d = proyecto(n);
     const o = (command) => lanza(n, 'H-08', n.terminal, d, { tool_input: { command } }).decision;
@@ -447,15 +476,16 @@ for (const [idioma, n] of Object.entries(N)) {
     assert.equal(lanza(n, 'H-03', n.editar, bien, 'no es json').status, 2);
   });
 
-  test(`${idioma}: H-04 avisa y H-05 no deja terminar`, () => {
+  test(`${idioma}: H-04 avisa y, si se le dice el cambio en curso, no deja terminar`, () => {
     const d = proyecto(n, { [`changes/tope/${n.tareas}`]: '- [x] hecha\n- [ ] escribir la prueba\n- [ ] publicar la nota\n' });
     const a = lanza(n, 'H-04', n.pend, d, {}); assert.equal(a.status, 0); assert.match(JSON.parse(a.stdout).systemMessage, /2/);
     assert.equal(lanza(n, 'H-04', n.pend, proyecto(n), {}).stdout, '');
-    const e = (cambio) => lanza(n, 'H-05', n.estricto, d, {}, { [n.env]: cambio });
-    assert.equal(e('').stdout, '');
-    assert.ok(devuelve(e('no-existe')));
+    const e = (cambio) => lanza(n, 'H-04', n.pend, d, {}, { [n.env]: cambio });
+    assert.ok(!devuelve(e(''))); assert.match(JSON.parse(e('').stdout).systemMessage, /2/);
+    // Sin la lista de tareas no se sabe qué queda: deja terminar y lo dice.
+    const sinLista = e('no-existe'); assert.ok(!devuelve(sinLista)); assert.match(JSON.parse(sinLista.stdout).systemMessage, /changes\/no-existe\/tasks\.md/);
     // Si insiste sin cerrar ninguna tarea, puede parar y se avisa a la persona; si cierra alguna, sigue.
-    const otra = (activo) => lanza(n, 'H-05', n.estricto, d, { session_id: path.basename(d), stop_hook_active: activo }, { [n.env]: 'tope' });
+    const otra = (activo) => lanza(n, 'H-04', n.pend, d, { session_id: path.basename(d), stop_hook_active: activo }, { [n.env]: 'tope' });
     assert.ok(devuelve(otra(false))); const para = otra(true); assert.equal(para.status, 0); assert.match(JSON.parse(para.stdout).systemMessage, /publicar la nota/);
     const lista = path.join(d, `changes/tope/${n.tareas}`), antes = fs.readFileSync(lista, 'utf8');
     fs.writeFileSync(lista, antes.replace('- [ ] publicar', '- [x] publicar')); assert.ok(devuelve(otra(true))); fs.writeFileSync(lista, antes);
@@ -463,6 +493,8 @@ for (const [idioma, n] of Object.entries(N)) {
     fs.mkdirSync(path.join(d, '.claude'), { recursive: true });
     fs.writeFileSync(path.join(d, n.aplaz), 'tope: publicar\n'); assert.ok(devuelve(e('tope')));
     fs.writeFileSync(path.join(d, n.aplaz), 'tope: publicar\ntope: escribir la prueba\n'); assert.equal(e('tope').stdout, '');
+    // Una casilla sin texto cuenta como abierta y no se lleva la línea siguiente.
+    fs.writeFileSync(lista, '- [ ]\n- [x] hecha\n'); const vacia = e('tope'); assert.ok(devuelve(vacia)); assert.doesNotMatch(JSON.parse(vacia.stdout).reason, /hecha/);
   });
 
   test(`${idioma}: H-06 y H-07 anotan el punto de trabajo, con Git y sin él`, () => {
@@ -487,7 +519,7 @@ for (const [idioma, n] of Object.entries(N)) {
       assert.equal(o('rm tests/a.test.mjs'), 'pregunta'); assert.equal(o('rm src/a.js'), 'deja');
       assert.equal(lanza(n, 'H-03', n.editar, d, { cwd: c, tool_input: { file_path: path.join(c, 'src/a.js') } }).status, 2);
       assert.match(lanza(n, 'H-04', n.pend, d, { cwd: c }).stdout, /1/);
-      assert.ok(devuelve(lanza(n, 'H-05', n.estricto, d, { cwd: c, session_id: path.basename(c) }, { [n.env]: 'tope' })));
+      assert.ok(devuelve(lanza(n, 'H-04', n.pend, d, { cwd: c, session_id: path.basename(c) }, { [n.env]: 'tope' })));
       lanza(n, 'H-06', n.relevo, d, { cwd: c }); assert.ok(fs.existsSync(path.join(c, n.punto)));
     }
     assert.ok(!fs.existsSync(path.join(d, n.punto)));
@@ -599,12 +631,12 @@ for (const [idioma, n] of Object.entries(N)) {
     assert.equal(r.status, 0); assert.match(r.stdout, /Nota extra/); assert.doesNotMatch(r.stdout, /Regla uno/); assert.equal(r.stderr, '');
   });
 
-  test(`${idioma}: H-04, H-05 y H-06 usan cambios, tareas y nota de la configuración`, () => {
+  test(`${idioma}: H-04 y H-06 usan cambios, tareas y nota de la configuración`, () => {
     const d = proyecto(n, { 'trabajo/uno/pendiente.md': '- [ ] algo\n- [x] hecho\n', ['changes/tope/' + n.tareas]: '- [ ] no cuenta\n' });
     fichaConfig(d, { [k.cambios]: 'trabajo', [k.tareas]: 'pendiente.md', [k.nota]: 'otra/nota.md' });
     const a = lanza(n, 'H-04', n.pend, d, {});
     assert.equal(a.status, 0); assert.match(JSON.parse(a.stdout).systemMessage, /trabajo\/: 1/);
-    const e = lanza(n, 'H-05', n.estricto, d, { session_id: 'config-' + path.basename(d) }, { [n.env]: 'uno' });
+    const e = lanza(n, 'H-04', n.pend, d, { session_id: 'config-' + path.basename(d) }, { [n.env]: 'uno' });
     assert.ok(devuelve(e)); assert.match(JSON.parse(e.stdout).reason, /trabajo\/uno\/pendiente\.md/);
     lanza(n, 'H-06', n.relevo, d, {});
     assert.ok(fs.existsSync(path.join(d, 'otra/nota.md'))); assert.ok(!fs.existsSync(path.join(d, n.punto)));
@@ -827,14 +859,14 @@ for (const [idioma, n] of Object.entries(N)) {
     for (const c of ['./comprobar', 'node --test tests/b.test.mjs', "rg -n 'a|b' tests", 'cat tests/b.test.mjs', 'ls tests', 'cd tests && ls', 'cd tests && echo x > otro.txt', 'rm tests/b.test.mjs', 'echo x > tests/nuevo.txt', 'ls tests/*', 'cat ./tests/./a.test.mjs', 'rm src/*', 'cd src && echo x > z.txt', 'rm ../tests/b.test.mjs']) assert.equal(claude(c), 'deja', c);
     assert.equal(claude('ls ../' + nombreD + '/tests', path.join(d, 'src')), 'deja');
   });
-  test(`${idioma}: H-05 con las tareas ilegibles deja parar, y lo dice en stderr y como systemMessage`, () => {
+  test(`${idioma}: H-04 con las tareas ilegibles deja parar, y lo dice en stderr y como systemMessage`, () => {
     const d = proyecto(n, {});
     fs.mkdirSync(path.join(d, 'changes/tope', n.tareas), { recursive: true });
-    const r = lanza(n, 'H-05', n.estricto, d, { session_id: 'ilegible-' + path.basename(d) }, { [n.env]: 'tope' });
+    const r = lanza(n, 'H-04', n.pend, d, { session_id: 'ilegible-' + path.basename(d) }, { [n.env]: 'tope' });
     assert.equal(r.status, 0);
     assert.ok(!devuelve(r), 'no devuelve el trabajo');
-    assert.match(JSON.parse(r.stdout).systemMessage, /H-05/);
-    assert.match(r.stderr, /H-05/);
+    assert.match(JSON.parse(r.stdout).systemMessage, /H-04/);
+    assert.match(r.stderr, /H-04/);
   });
 
   test(`${idioma}: H-08 borrar o mover una carpeta que contiene algo protegido cuenta; leerla o buscar en ella no`, () => {
@@ -847,6 +879,34 @@ for (const [idioma, n] of Object.entries(N)) {
       assert.equal(codexo(c), 'bloquea', `Codex: ${c}`);
     }
     for (const c of ['rm -rf tests/tmp', 'rm src/*', 'grep -r x tests > salida', 'ls tests', 'cat tests/b.test.mjs', 'node --test tests/b.test.mjs', 'find tests -name x', 'mv src/z.js src/y.js']) assert.equal(claude(c), 'deja', c);
+  });
+}
+
+// H-04 y H-10 saltan en el mismo cierre. Se prueban copiados juntos a un proyecto: en ningún estado del mapa retienen los dos al agente.
+for (const [idioma, dir, map, pend, env] of [['es', 'catalog/artifacts/hooks', 'es', 'pendientes', 'SDD_CAMBIO'], ['en', 'web/traduccion-en/programas', 'en', 'pending', 'SDD_CHANGE']]) {
+  test(`${idioma}: H-04 y H-10 no retienen nunca al agente en el mismo cierre`, () => {
+    const de = (h, f) => path.join(RAIZ, dir, idioma === 'es' ? h : '', f);
+    const planta = JSON.parse(fs.readFileSync(path.join(RAIZ, `catalog/metodo/value-map/${map}.json`), 'utf8')).values[0].floor;
+    const casos = {
+      'sin fichero de estado': [undefined, 'H-10'],
+      'sin alcance': [{}, 'H-10'],
+      'repaso ofrecido': [{ offered: '2026-12-28: lo dejamos para otro día' }, 'H-04'],
+      'ninguna planta': [{ scope: { floors: [], said: 'Ahora no', date: '2026-12-28' } }, 'H-04'],
+      'una planta': [{ scope: { floors: [planta], said: 'Sí, esa', date: '2026-12-28' } }, 'H-10'],
+      'estado ilegible': ['{roto', 'H-10']
+    };
+    for (const [caso, [estado, manda]] of Object.entries(casos)) for (const activo of [false, true]) {
+      const d = proyecto(N[idioma], { '.git/HEAD': '', 'changes/tope/tasks.md': '- [ ] escribir la prueba\n', ...(estado === undefined ? {} : { 'docs/value-map.json': typeof estado === 'string' ? estado : JSON.stringify(estado) }) });
+      const h = path.join(d, '.claude/hooks'); fs.mkdirSync(h, { recursive: true });
+      fs.copyFileSync(de('H-04', pend + '.mjs'), path.join(h, pend + '.mjs')); fs.copyFileSync(de('H-10', 'value-gate.mjs'), path.join(h, 'value-gate.mjs'));
+      fs.copyFileSync(path.join(RAIZ, `catalog/metodo/value-map/${map}.json`), path.join(h, 'value-map.json'));
+      const lanzaEn = (f) => spawnSync(process.execPath, [path.join(h, f)], { cwd: os.tmpdir(), input: JSON.stringify({ session_id: path.basename(d) + activo, cwd: d, stop_hook_active: activo }), encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: d, [env]: 'tope' } });
+      const cuatro = lanzaEn(pend + '.mjs'), diez = lanzaEn('value-gate.mjs');
+      const retiene = [devuelve(cuatro) && 'H-04', devuelve(diez) && 'H-10'].filter(Boolean);
+      assert.ok(retiene.length <= 1, `${caso}, activo ${activo}: ${retiene.join(' y ')}`);
+      if (!activo) assert.deepEqual(retiene, [manda], caso);
+      if (!devuelve(cuatro)) assert.match(JSON.parse(cuatro.stdout).systemMessage, /escribir la prueba/, caso);
+    }
   });
 }
 
@@ -1138,7 +1198,7 @@ for (const [idioma, dir] of [['es', path.join(RAIZ, 'catalog/artifacts/hooks/H-1
 
 // Todos los hooks declaran qué pasa si el programa falla: block (protegen o vigilan lo aprobado) o allow (informan, o actúan cuando la acción ya ha ocurrido).
 test('cada hook declara siFalla en la configuración y en la ficha, con el mismo valor', () => {
-  const esperado = { 'H-01': 'allow', 'H-02': 'block', 'H-03': 'allow', 'H-04': 'allow', 'H-05': 'allow', 'H-06': 'allow', 'H-07': 'allow', 'H-08': 'block', 'H-09': 'allow', 'H-10': 'allow' };
+  const esperado = { 'H-01': 'allow', 'H-02': 'block', 'H-03': 'allow', 'H-04': 'allow', 'H-06': 'allow', 'H-07': 'allow', 'H-08': 'block', 'H-09': 'allow', 'H-10': 'allow' };
   for (const [id, valor] of Object.entries(esperado)) {
     const dir = path.join(RAIZ, 'catalog/artifacts/hooks', id);
     const config = JSON.parse(fs.readFileSync(path.join(dir, 'configuracion.json'), 'utf8'));

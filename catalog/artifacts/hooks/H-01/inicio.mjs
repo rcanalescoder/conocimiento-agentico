@@ -3,7 +3,7 @@
 // Lo que un hook de SessionStart escribe por pantalla entra en el contexto del agente.
 // Lee de .claude/hooks/project.json: onStart.
 import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { dirname, join } from 'node:path';
 
 // Valores por defecto. No los cambies aquí: lo que tu proyecto tenga distinto va en .claude/hooks/project.json.
 const FICHEROS = ['docs/constitution.md', 'docs/handover.md', 'throwaway/workpoint.md'];
@@ -51,7 +51,14 @@ function leerConfiguracion(raiz, esperado) {
 // Al empezar, el proyecto es la carpeta en la que se abre la sesión: la variable de Claude Code o, si no existe, la carpeta que manda la herramienta.
 let entrada = {};
 try { if (!process.stdin.isTTY) entrada = JSON.parse(readFileSync(0, 'utf8')); } catch { /* sin datos, se usa la carpeta de la sesión */ }
-const raiz = process.env.CLAUDE_PROJECT_DIR || (typeof entrada.cwd === 'string' && entrada.cwd) || process.cwd();
+// Si la sesión se abre en una carpeta de dentro del repositorio, sube hasta la que tiene .git; si no hay Git, se queda en la de la sesión.
+function raizDe(inicio) {
+  for (let d = inicio; ; d = dirname(d)) {
+    if (existsSync(join(d, '.git'))) return d;
+    if (d === dirname(d)) return inicio;
+  }
+}
+const raiz = process.env.CLAUDE_PROJECT_DIR || raizDe((typeof entrada.cwd === 'string' && entrada.cwd) || process.cwd());
 const { valores, fallos } = leerConfiguracion(raiz, { onStart: ['rutas', FICHEROS] });
 if (fallos.length) console.error(`${fallos.join(' ')} Para lo que falla se usan los valores por defecto.`);
 for (const fichero of valores.onStart) {

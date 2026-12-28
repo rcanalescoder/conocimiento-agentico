@@ -8,12 +8,12 @@
   },
   "descripcion": null,
   "grupo": "Peticiones al agente a partir de lo visto en OpenSpec",
-  "version": "2.1",
-  "huella": "sha256:feb2d2b711bec8e6b80c74d551d97834ef4b25189d24f43cf6dbb0270cef6953",
+  "version": "2.2",
+  "huella": "sha256:a6b59f72754c9f88846a1114cd05f9da89f40624c00f291938daa49c795d3261",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:e2dfbbbfd220ce01a3ddffd471548aaa11b3d848fbaa6f2399273bd52fab118a"
+    "version": "2.1",
+    "huella": "sha256:feb2d2b711bec8e6b80c74d551d97834ef4b25189d24f43cf6dbb0270cef6953"
   },
   "capacidades": [],
   "capacidadesPropuestas": [

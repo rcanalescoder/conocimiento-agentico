@@ -53,7 +53,7 @@
     {
       "titulo": "Pide escenarios antes de implementar la regla",
       "texto": "Para cada regla, pide escenarios con Dado, Cuando y Entonces y las preguntas que la especificación deja sin respuesta. Léelos con quien conozca el comportamiento esperado.",
-      "pieza": "P-028"
+      "pieza": "S-escenarios"
     },
     {
       "titulo": "Añade propiedades donde hay límites",

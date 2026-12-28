@@ -25,6 +25,7 @@ const estaRatificada = (texto) => {
 
 // Órdenes que solo leen. Cualquier otra que nombre algo protegido pide permiso.
 const SOLO_LEEN = /^(cat|less|more|head|tail|wc|ls|pwd|cd|pushd|popd|grep|rg|diff|cmp|stat|file|echo|printf|test|\[|true|false|shasum|sha256sum|jq|od|xxd|sort|uniq|cut|tr|nl|du|basename|dirname)$/;
+// Las de Git que no cambian el contenido de un fichero: add y commit apuntan lo que ya está escrito.
 const GIT_SOLO_LEE = /^(status|diff|log|show|blame|ls-files|add|commit)$/;
 // Órdenes que cambian mucho de una vez sin nombrar los ficheros.
 const GIT_TODO = /^(reset\s.*--hard|clean|stash(?!\s+(list|show))|(checkout|restore)\s(.*\s)?(\.|\*|:\/)(\s|$))/;
@@ -70,6 +71,25 @@ function leerConfiguracion(raiz, esperado) {
     else fallos.push(`${nombre}: la clave «${clave}» debe ser ${TIPOS[tipo][1]}.`);
   }
   return { valores, fallos: [...new Set(fallos)] };
+}
+
+// Opciones con las que Git no ejecuta las comprobaciones del proyecto (sus hooks). El texto del mensaje (-m) no cuenta.
+function saltaControles(texto) {
+  const p = (texto.match(/(?:[^\s"']|"[^"]*"|'[^']*')+/g) || []).map((x) => x.replace(/["']/g, ''));
+  let i = 1;
+  for (; i < p.length && p[i].startsWith('-'); i++) {
+    if (/^-c$/.test(p[i]) && /^core\.hookspath=/i.test(p[i + 1] || '')) return 'core.hooksPath';
+    if (/^(-C|-c|--git-dir|--work-tree|--namespace)$/.test(p[i])) i++;
+  }
+  if (p[i] === 'config' && p.slice(i + 1).some((x) => /^core\.hookspath$/i.test(x)) && !p.slice(i + 1).some((x) => /^(get|--get)$/.test(x))) return 'core.hooksPath';
+  if (!/^(commit|push|merge|rebase|am|pull)$/.test(p[i])) return '';
+  const corta = p[i] === 'commit' || p[i] === 'am';
+  for (let k = i + 1; k < p.length && p[k] !== '--'; k++) {
+    if (/^--no-veri(f|fy)?$/.test(p[k])) return '--no-verify';
+    if (corta && /^-[aeiopqsvz]*n/.test(p[k])) return '-n';
+    if (/^(-[a-zA-Z]*[mFCct]|--(message|file|author|date|template|trailer))$/.test(p[k])) k++;
+  }
+  return '';
 }
 
 function bloquear(motivo) {
@@ -184,6 +204,7 @@ try {
     if (!rel || rel.startsWith('..') || isAbsolute(rel)) return palabra;
     return rutas.some((r) => dentroDe(rel, r)) ? delante + rel : palabra;
   }
+  let salta = '';
   for (const trozo of partir(limpia)) {
     // «do», «then» y otras palabras de la shell van delante de la orden de verdad.
     const bruta = trozo.trim().replace(/^[({\s]+/, '').replace(/^((do|then|else|elif|if|while|until)\s+)+/, '').replace(/^(\w+=\S*\s+)+/, '');
@@ -191,6 +212,7 @@ try {
     const parte = bruta.split(/\s+/).map(normalizar).join(' ');
     const palabras = parte.split(/\s+/);
     const programa = palabras[0].split('/').pop();
+    if (programa === 'git' && !salta) salta = saltaControles(bruta);
     if (programa === 'cd' || programa === 'pushd') {
       const destino = (bruta.split(/\s+/).slice(1).find((p) => !p.startsWith('-')) || '').replace(/^(["'])(.*)\1$/, '$2');
       if (!destino || carpeta === null || /[$`~*?[{]/.test(destino) || destino === '-') carpeta = null;
@@ -241,7 +263,14 @@ try {
     }
   }
 
-  if (enRiesgo.size) {
+  if (salta) {
+    if (!puedePreguntar) bloquear(`La orden pide a Git que no ejecute las comprobaciones del proyecto (${salta}), y esta herramienta no puede preguntarte desde un hook: la orden la lanza la persona a mano.`);
+    console.log(JSON.stringify({ hookSpecificOutput: {
+      hookEventName: 'PreToolUse',
+      permissionDecision: 'ask',
+      permissionDecisionReason: `La orden pide a Git que no ejecute las comprobaciones del proyecto (${salta}). Acéptala solo si sabes por qué hay que saltárselas.`
+    } }));
+  } else if (enRiesgo.size) {
     if (!puedePreguntar) bloquear(`La orden puede cambiar ${[...enRiesgo].join(', ')}, donde hay algo protegido, y esta herramienta no puede preguntarte desde un hook: la orden la lanza la persona a mano.`);
     console.log(JSON.stringify({ hookSpecificOutput: {
       hookEventName: 'PreToolUse',

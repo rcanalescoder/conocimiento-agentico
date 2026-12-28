@@ -56,9 +56,9 @@
       "texto": "El agente genera y corrige en su rama y al terminar presenta una pull request. Configura la protección de la rama para que solo permita integrar cuando pasen las comprobaciones obligatorias."
     },
     {
-      "titulo": "Numera y etiqueta cada versión que entregues",
-      "texto": "Pide que compare lo que hace el programa con la versión anterior, asigne un número con versionado semántico, lo ponga en el mismo commit y cree la etiqueta. La petición también indica que la aplicación muestre la versión al arrancar y en sus registros. Si hay dudas sobre la compatibilidad, que pregunte antes de elegir.",
-      "pieza": "P-046"
+      "titulo": "Numera cada versión y etiqueta la que entregues",
+      "texto": "Pide que compare lo que hace el programa con la versión anterior, asigne un número con versionado semántico y lo ponga en el mismo commit. La etiqueta se crea al entregar, con la versión ya comprobada. La skill también indica que la aplicación muestre la versión al arrancar y en sus registros. Si hay dudas sobre la compatibilidad, que pregunte antes de elegir.",
+      "pieza": "S-versiones-coordinadas"
     },
     {
       "titulo": "Guarda especificación y código en el mismo candidato",

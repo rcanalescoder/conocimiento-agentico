@@ -32,7 +32,7 @@
     {
       "titulo": "Change the provider without removing the old",
       "texto": "Add the new without withdrawing the old, publish a new version if the change is incompatible and check the rollback before deploying.",
-      "pieza": "P-047"
+      "pieza": "S-versiones-coordinadas"
     }
   ],
   "relacionadas": [
@@ -43,5 +43,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 4, pages 105 and 106 (Spanish edition).",
-  "huella": "ff7032a906ec1dd5"
+  "huella": "53d8f0ca99d0af11"
 }

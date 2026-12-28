@@ -29,7 +29,7 @@
     {
       "titulo": "Ask for the doubts together and before implementing",
       "texto": "Ask the agent to list the decisions that the specification does not resolve, what it would do by default in each and which alternatives it sees, and not to write code until you answer.",
-      "pieza": "P-003"
+      "pieza": "S-aclarar"
     },
     {
       "titulo": "Mark what the agent decides on its own",
@@ -55,5 +55,5 @@
     }
   ],
   "libro": "Chapter 2, page 45 (Spanish edition).",
-  "huella": "776a7eeaefdd3086"
+  "huella": "558794bb8c2400ef"
 }

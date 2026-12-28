@@ -1,5 +1,5 @@
 {
   "id": "S-aclarar",
-  "descripcion": "Find what a request or a specification leaves undecided and ask about it before planning. Use when a new feature arrives or when a requirement carries the [NEEDS CLARIFICATION] mark.",
+  "descripcion": "Find what a request or a specification leaves undecided, ask about all of it together with a recommendation and record what is decided, before planning. Use when a new feature arrives or when a requirement carries the [NEEDS CLARIFICATION] mark.",
   "titulo": "clarify"
 }

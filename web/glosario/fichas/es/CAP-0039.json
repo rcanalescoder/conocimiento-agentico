@@ -52,8 +52,7 @@
   "recomendaciones": [
     {
       "titulo": "Pasa a un programa todo lo que se pueda contar",
-      "texto": "Pide que tras cada edición se ejecuten el formateador y las pruebas rápidas, sin desactivar ninguna regla para que pase. Es el tipo de comprobación que debe repetirse en cada cambio.",
-      "pieza": "P-039"
+      "texto": "Con el hook H-03 del catálogo, pendiente de revisión, tras cada edición se ejecutan el formateador y las pruebas rápidas, y el agente recibe el aviso de que no desactive ninguna regla para que pase. Es el tipo de comprobación que debe repetirse en cada cambio."
     },
     {
       "titulo": "Pide un revisor que sepa qué cazaría la CI",

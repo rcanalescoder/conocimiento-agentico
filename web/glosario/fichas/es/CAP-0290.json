@@ -66,8 +66,7 @@
     },
     {
       "titulo": "Ejecuta comprobaciones después de cada edición",
-      "texto": "Pide al agente que, tras cada cambio, pase el formateador y las pruebas rápidas, y que no desactive una regla para conseguir que pase. La petición propone también un tamaño máximo de ficheros y funciones: ajústalo a tu proyecto.",
-      "pieza": "P-039"
+      "texto": "El hook H-03 del catálogo, pendiente de revisión, pasa el formateador y las pruebas rápidas tras cada cambio, y recuerda al agente que no desactive una regla para conseguir que pase. Si quieres un tamaño máximo de ficheros y funciones, escríbelo en ESLint con los números de tu proyecto y también avisará de él."
     },
     {
       "titulo": "Reserva la revisión por otro agente para lo que pide juicio",

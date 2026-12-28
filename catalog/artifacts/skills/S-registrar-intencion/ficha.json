@@ -11,10 +11,13 @@
   "descripcion": {
     "es": "Dejar escrito quién pide un cambio, con qué palabras, de dónde sale la petición y qué problema quiere resolver, antes de proponer nada. Usar cuando llegue una petición nueva, una incidencia, una queja de soporte o un dato de uso que pueda acabar en un cambio."
   },
-  "version": "1.0",
-  "huella": "sha256:25f0f456205879b9214fe2c76d422a4eb130a0707a8c6d1b434f5b110f213e7b",
+  "version": "1.1",
+  "huella": "sha256:4811096e33e391bf97f33a877fcec4defae42599b8a858c60dfa288789fac86c",
   "archivo": "SKILL.md",
-  "versionAnterior": null,
+  "versionAnterior": {
+    "version": "1.0",
+    "huella": "sha256:25f0f456205879b9214fe2c76d422a4eb130a0707a8c6d1b434f5b110f213e7b"
+  },
   "capacidades": [
     "CAP-0094"
   ],

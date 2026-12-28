@@ -11,12 +11,12 @@
   "descripcion": {
     "es": "Resume los cambios sin confirmar y señala riesgos. Usar al revisar el diff."
   },
-  "version": "1.2",
-  "huella": "sha256:1d3030749682a1ecceafc01be89cf8a4c0d20d8513cda596944032c5534a6514",
+  "version": "1.3",
+  "huella": "sha256:34766848a2de7114f29814bd3f3ea02383e246410cdca695e90f38d0d5212c1a",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.1",
-    "huella": "sha256:242553fcebd58c8d13bc962124b45a6fa454bf61f1dc2b0412bd469df593d54b"
+    "version": "1.2",
+    "huella": "sha256:1d3030749682a1ecceafc01be89cf8a4c0d20d8513cda596944032c5534a6514"
   },
   "capacidades": [
     "CAP-0100"

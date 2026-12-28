@@ -33,8 +33,8 @@
     },
     {
       "titulo": "Make the application show its version",
-      "texto": "If the person complaining can tell you which version they have, the incident can be related to what that version promised. The versioning prompt adds the number in the same commit and a Git tag, and asks for the application to display it.",
-      "pieza": "P-046"
+      "texto": "If the person complaining can tell you which version they have, the incident can be related to what that version promised. The skill puts the number in the same commit and asks for the application to display it at start-up and in its logs.",
+      "pieza": "S-versiones-coordinadas"
     },
     {
       "titulo": "Turn a performance requirement into a test with its environment",
@@ -50,5 +50,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 5, page 136, and chapter 19, page 350 (Spanish edition).",
-  "huella": "826f3bd752c7cda7"
+  "huella": "e26bfa2e9699d0af"
 }

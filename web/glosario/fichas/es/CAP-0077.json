@@ -24,9 +24,8 @@
   ],
   "recomendaciones": [
     {
-      "titulo": "Pide la comprobación tras cada edición",
-      "texto": "Pon esta petición en las instrucciones del proyecto. Además de formatear y probar, le pone un tamaño máximo a ficheros y funciones y le prohíbe desactivar una regla para que el resultado salga en verde.",
-      "pieza": "P-039"
+      "titulo": "Automatiza la comprobación tras cada edición",
+      "texto": "Instala el hook H-03 del catálogo, pendiente de revisión, en el proyecto. Además de formatear y pasar las pruebas, avisa de las reglas de tamaño que tengas en ESLint y recuerda al agente que no desactive una regla para que el resultado salga en verde."
     },
     {
       "titulo": "Pásalo a un hook cuando el agente se olvide",

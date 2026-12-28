@@ -30,8 +30,7 @@
   "recomendaciones": [
     {
       "titulo": "Set size and complexity limits in the project",
-      "texto": "Choose reasonable values for your language, turn on the corresponding rules in the linter and make continuous integration fail when they are exceeded. The numbers in the example are only a guide: adjust them to your code.",
-      "pieza": "P-039",
+      "texto": "Choose reasonable values for your language, turn on the corresponding rules in the linter and make continuous integration fail when they are exceeded. The catalogue’s hook H-03, pending review, reports those rules as soon as the agent edits, if they are in ESLint. The numbers in the example are only a guide: adjust them to your code.",
       "aparte": "The prompt asks for files and functions to be kept small and for the formatter and the quick tests to run after each edit; configuring the linter and continuous integration has to be requested separately. The check will only be mandatory if the main branch is protected to require it."
     },
     {
@@ -63,5 +62,5 @@
     }
   ],
   "libro": "Chapters 3, 8, 9 and 10 and appendix C, pages 77, 185, 209, 219 and 450 (Spanish edition).",
-  "huella": "44974bc3ff47ea18"
+  "huella": "f01dd278b8771c1e"
 }

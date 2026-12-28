@@ -23,7 +23,7 @@
     {
       "titulo": "Rehearse the rollback before you need it",
       "texto": "Deploy the new version, go back to the previous one and check that it starts with the data already migrated. Make a backup before touching data.",
-      "pieza": "P-047"
+      "pieza": "S-versiones-coordinadas"
     },
     {
       "titulo": "Ask for the set-up with confirmations",
@@ -43,5 +43,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 6, page 165 (Spanish edition).",
-  "huella": "24cbf6cdab727774"
+  "huella": "f716bd121e4813ec"
 }

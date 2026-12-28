@@ -9,14 +9,14 @@
     "es": "detectar-vulnerabilidades"
   },
   "descripcion": {
-    "es": "Consultar un servicio de internet que registre vulnerabilidades conocidas, enviándole solo el nombre y la versión de cada biblioteca, y decir cuáles afectan al proyecto. Usar antes de una entrega, después de añadir o actualizar una dependencia y cuando se publique un aviso de seguridad que pueda afectar al proyecto."
+    "es": "Consultar un servicio de internet que registre vulnerabilidades conocidas, enviándole solo el nombre y la versión de cada biblioteca con el registro del que procede, y decir cuáles afectan al proyecto. Usar antes de una entrega, después de añadir o actualizar una dependencia y cuando se publique un aviso de seguridad que pueda afectar al proyecto."
   },
-  "version": "1.1",
-  "huella": "sha256:59d6c558e00f2dccbfe179f2ed03ac9e7cbf43722d51c4de89acf947fbc6a62a",
+  "version": "1.2",
+  "huella": "sha256:7cf2a1cec5ff044b8d2d52278d51acb2445f03a498a1a78b57834f0ab6868d30",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "1.0",
-    "huella": "sha256:fa59190536c25a53471b22770e547f7af92f0c4814f9fee650b687a7a0ca46de"
+    "version": "1.1",
+    "huella": "sha256:59d6c558e00f2dccbfe179f2ed03ac9e7cbf43722d51c4de89acf947fbc6a62a"
   },
   "capacidades": [],
   "capacidadesPropuestas": [

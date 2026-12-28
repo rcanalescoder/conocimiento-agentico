@@ -59,8 +59,8 @@
   "recomendaciones": [
     {
       "titulo": "Ask for a comparison with the requirements",
-      "texto": "Use this prompt when the change has its requirements and tasks in writing. The agent says what was asked for and is missing, and what is there without anyone having asked for it. Give it to a new session so that the agent does not review its own account.",
-      "pieza": "P-120"
+      "texto": "Use this skill when the change has its requirements and tasks in writing. The agent says what was asked for and is missing, and what is there without anyone having asked for it. Give it to a new session so that the agent does not review its own account.",
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Look for a fact behind each important statement",
@@ -79,5 +79,5 @@
   ],
   "fuentes": [],
   "libro": "Chapters 10 and 11 and appendix B, pages 232, 256, 260 and 432 (Spanish edition).",
-  "huella": "ed9da39a20f7e493"
+  "huella": "c152bf5d03f2ddfb"
 }

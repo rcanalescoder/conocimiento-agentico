@@ -3,9 +3,9 @@ name: corregir-fallo
 description: Corregir un fallo dejando escrito qué hace hoy el programa, qué debería hacer y qué no debe cambiar, con una prueba que lo reproduzca. Usar cuando se informe de un comportamiento que contradice un requisito.
 ---
 
-Versión: 1.2
+Versión: 1.3
 
-No usar cuando: el comportamiento coincide con el requisito y lo que se quiere es otra regla (va cambiar-regla), o el módulo no tiene pruebas (antes va caracterizar).
+No usar cuando: el comportamiento coincide con el requisito y lo que se quiere es otra regla (va cambiar-regla), o el módulo no tiene pruebas ni regla ratificada (antes va caracterizar; si la regla ya está ratificada, la prueba del paso 4 sale de ella).
 
 Lee: la descripción del fallo, el requisito afectado en specs/ y las pruebas de esa capacidad.
 

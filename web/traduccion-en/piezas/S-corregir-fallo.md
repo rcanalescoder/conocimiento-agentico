@@ -3,9 +3,9 @@ name: fix-failure
 description: Fix a failure by writing down what the program does today, what it should do and what must not change, with a test that reproduces it. Use when a behaviour that contradicts a requirement is reported.
 ---
 
-Version: 1.2
+Version: 1.3
 
-Do not use when: the behaviour matches the requirement and what is wanted is a different rule (use change-rule), or the module has no tests (the characterise skill comes first).
+Do not use when: the behaviour matches the requirement and what is wanted is a different rule (use change-rule), or the module has neither tests nor a ratified rule (the characterise skill comes first; if the rule is already ratified, the test in step 4 comes from it).
 
 Reads: the description of the failure, the affected requirement in specs/ and the tests for that capability.
 

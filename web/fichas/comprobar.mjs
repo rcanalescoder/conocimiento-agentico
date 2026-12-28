@@ -3,6 +3,7 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { aqui, lee, modelo, piezas } from './comun.mjs';
+import { fallosDeChoques } from './choques.mjs';
 const { tipos, relaciones } = modelo(), T = new Set(tipos.map(t => t.id)), R = new Map(relaciones.map(r => [r.nombre, r]));
 const E = lee(join(aqui, 'ejemplo.json')), N = new Set(E.terminos.map(t => t.id)), P = new Map(piezas().map(p => [p.id, p]));
 const CAMPOS = ['valor', 'antes', 'despues', 'queda', 'comprobar', 'noUsar', 'modelo', 'negocio'];
@@ -35,20 +36,15 @@ for (const id of todas ? [...P.keys()] : ids) {
   }
 }
 if (todas) {
-  // Cada choque une dos piezas y se escribe una sola vez. En los de orden, «a» va antes que «b».
-  const pares = new Set();
-  for (const c of lee(join(aqui, 'choques.json'))) {
-    const n = `choque ${c.a} con ${c.b}`, mal = t => fallos.push(n + ': ' + t), par = [c.a, c.b].sort().join();
-    if (!P.has(c.a) || !P.has(c.b) || c.a === c.b) mal('pieza que no existe');
-    if (pares.has(par)) mal('repetido'); pares.add(par);
-    if (!['contradice', 'repite', 'orden', 'carga'].includes(c.tipo)) mal('tipo ' + c.tipo);
-    for (const l of ['es', 'en']) for (const k of ['que', 'regla']) {
-      const x = c[l]?.[k]; if (!x) { mal(`falta ${l}.${k}`); continue; }
-      const n = x.trim().split(/\s+/).length; if (n < 6 || n > 60) mal(`${l}.${k}: ${n} palabras`);
-      const v = x.match(VETADO) || x.match(INTERNO); if (v && !(v[0].toLowerCase() === 'clave' && CLAVE_OK.test(x))) mal(`${l}.${k}: «${v[0]}»`);
-      if (l === 'en' && AMERICANO.test(x)) mal(`en.${k}: americano`);
-    }
-  }
+  // Cada choque une dos piezas y se escribe una sola vez. En los de orden, «a» va antes que «b». Ninguno puede ser una contradicción.
+  const texto = (x, l) => {
+    const v = x.match(VETADO) || x.match(INTERNO), pegas = [];
+    if (v && !(v[0].toLowerCase() === 'clave' && CLAVE_OK.test(x))) pegas.push(`«${v[0]}»`);
+    if (l === 'en' && AMERICANO.test(x)) pegas.push('americano');
+    return pegas;
+  };
+  // Delante de los demás: la salida se corta en sesenta fallos y una contradicción tiene que verse siempre.
+  fallos.unshift(...fallosDeChoques(lee(process.env.CHOQUES || join(aqui, 'choques.json')), id => P.has(id), texto));
 }
 if (todas) for (const f of readdirSync(join(aqui, 'datos'))) if (!P.has(f.replace('.json', ''))) fallos.push(f + ': sobra, la pieza no existe');
 if (fallos.length) { console.log(fallos.slice(0, 60).join('\n')); console.log(fallos.length + ' fallos'); process.exit(1); }

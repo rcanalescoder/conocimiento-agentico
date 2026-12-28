@@ -71,7 +71,7 @@
     {
       "titulo": "No tomes el resumen como prueba",
       "texto": "Haz que el cierre enlace el registro que capturó quien ejecutó las pruebas, con la orden, el commit y el resultado. Un resumen redactado por el agente no sustituye a ese registro.",
-      "pieza": "P-062"
+      "pieza": "S-cierre"
     },
     {
       "titulo": "Apunta cada corrección antes de cerrar",

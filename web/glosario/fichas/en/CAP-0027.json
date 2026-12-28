@@ -25,8 +25,8 @@
   "recomendaciones": [
     {
       "titulo": "Ask for scenarios for each rule",
-      "texto": "Use this prompt when you have the rules written and want to discuss them with someone who knows the business. The agent proposes the scenarios and notes separately the questions the specification does not answer. Those questions are the first thing worth reading.",
-      "pieza": "P-028"
+      "texto": "Use this skill when you have the rules written and want to discuss them with someone who knows the business. The agent proposes the scenarios and notes separately the questions the specification does not answer. Those questions are the first thing worth reading.",
+      "pieza": "S-escenarios"
     },
     {
       "titulo": "Say what the person wants, not which buttons",
@@ -45,5 +45,5 @@
   ],
   "fuentes": [],
   "libro": "Chapters 4 and 11, pages 90, 91 and 258 (Spanish edition).",
-  "huella": "1a3981025ff0a6bf"
+  "huella": "3df5645e68e5e04b"
 }

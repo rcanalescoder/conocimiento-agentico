@@ -72,7 +72,7 @@
     {
       "titulo": "Guarda el registro de la ejecución",
       "texto": "Conserva el registro que deja quien ejecuta las pruebas, junto con la orden y la versión del código que se probó (el *commit*). Un resumen escrito por el agente puede ayudarte a entenderlo, pero no sustituye a ese registro.",
-      "pieza": "P-062"
+      "pieza": "S-cierre"
     }
   ],
   "relacionadas": [

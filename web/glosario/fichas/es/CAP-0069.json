@@ -33,8 +33,7 @@
     },
     {
       "titulo": "Ejecuta las pruebas después de cada edición",
-      "texto": "Pide al agente que, tras cada edición, pase el formateador y ejecute las pruebas rápidas, y que no desactive una regla para que pase. La petición también le pide mantener pequeños los ficheros y las funciones. Si configuras estas comprobaciones como hook, se ejecutarán automáticamente según esa configuración; como petición, dependen de que el agente la siga.",
-      "pieza": "P-039"
+      "texto": "El hook H-03 del catálogo, pendiente de revisión, pasa el formateador y las pruebas rápidas tras cada edición, y recuerda al agente que no desactive una regla para que pase. Si el tamaño máximo de ficheros y funciones está escrito como regla de ESLint, también avisa de él. Al ser un hook se ejecuta solo, sin depender de que el agente lo recuerde."
     },
     {
       "titulo": "Separa la limpieza de los cambios de comportamiento",

@@ -1,7 +1,9 @@
 {
   "id": "S-cierre",
   "alias": [
-    "cierre"
+    "cierre",
+    "P-062",
+    "P-063"
   ],
   "tipo": "skill",
   "papel": null,
@@ -9,24 +11,30 @@
     "es": "cierre"
   },
   "descripcion": {
-    "es": "Dejar la nota de cierre de un cambio con los resultados por caso y el enlace a execution.json, la parte para quien revisa y los aprendizajes. Usar cuando contrastar no encuentre huecos y documentar haya terminado, antes de pedir la integración."
+    "es": "Dejar la nota de cierre de un cambio con los resultados por caso y el enlace a execution.json, la parte para quien revisa y los aprendizajes. Usar cuando contrastar no encuentre huecos y documentar haya terminado, antes de pedir la integración y de usar incorporar-cambio."
   },
-  "version": "2.2",
-  "huella": "sha256:49afe13cad166463a1dabdb248058a1764d9e075631945ec237db232ca06d897",
+  "version": "2.3",
+  "huella": "sha256:85be52664ed55d7c4af54ad900eb9e58f0a4fdf869bea04b6c714bf0c3f7028d",
   "archivo": "SKILL.md",
   "versionAnterior": {
-    "version": "2.1",
-    "huella": "sha256:4fa7a3ed979e93f4ea5a88faa8f3f7f42646963e795dc7c0e7b022227ec87a14"
+    "version": "2.2",
+    "huella": "sha256:49afe13cad166463a1dabdb248058a1764d9e075631945ec237db232ca06d897"
   },
   "capacidades": [
-    "CAP-0197"
+    "CAP-0197",
+    "CAP-0094"
   ],
   "capacidadesPropuestas": [],
   "aplicabilidad": {
     "es": "Sin restricciones conocidas",
     "en": "No known restrictions"
   },
-  "relaciones": [],
+  "relaciones": [
+    {
+      "tipo": "amplia",
+      "pieza": "P-041"
+    }
+  ],
   "procedencia": {
     "fuente": "libro",
     "pagina": null

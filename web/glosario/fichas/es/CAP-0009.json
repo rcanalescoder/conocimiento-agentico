@@ -25,8 +25,8 @@
   "recomendaciones": [
     {
       "titulo": "Pide todas las preguntas antes de programar",
-      "texto": "Usa esta petición antes de añadir una funcionalidad a un proyecto que ya tiene sus reglas. El agente compara la especificación de lo nuevo con esas reglas y busca lo que queda sin decidir. De cada duda te cuenta qué haría el código si nadie la resuelve y qué alternativas hay, y te entrega todas las preguntas de una vez.",
-      "pieza": "P-003"
+      "texto": "Usa esta skill antes de añadir una funcionalidad a un proyecto que ya tiene sus reglas. El agente compara la especificación de lo nuevo con esas reglas y busca lo que queda sin decidir. De cada duda te cuenta qué haría el código si nadie la resuelve y qué alternativas hay, y te entrega todas las preguntas de una vez.",
+      "pieza": "S-aclarar"
     },
     {
       "titulo": "Marca la duda en el propio requisito",

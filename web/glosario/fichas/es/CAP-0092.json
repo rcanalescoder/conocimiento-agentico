@@ -40,7 +40,7 @@
     {
       "titulo": "Cierra cada tarea con una nota que enlace la evidencia",
       "texto": "Pide que enlace el registro capturado, el comando, el commit candidato y el resultado, y que no presente como prueba de ejecución una salida redactada por el propio agente.",
-      "pieza": "P-062"
+      "pieza": "S-cierre"
     }
   ],
   "relacionadas": [

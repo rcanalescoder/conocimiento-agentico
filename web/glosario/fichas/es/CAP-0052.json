@@ -34,8 +34,8 @@
     },
     {
       "titulo": "Pide un ejemplo suelto cuando dudes de una regla",
-      "texto": "Esta petición es más ligera y vale para una sola regla, sin preparar un cambio entero.",
-      "pieza": "P-028"
+      "texto": "La misma skill vale para una sola regla, sin preparar la reunión entera. Pídele los escenarios de ese requisito y lee primero las preguntas que deje pendientes.",
+      "pieza": "S-escenarios"
     },
     {
       "titulo": "Guarda pocos y que enseñen algo",

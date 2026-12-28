@@ -33,13 +33,13 @@
     },
     {
       "titulo": "Add before removing",
-      "texto": "When a change touches the structure of the data, ask for the new to be added without removing the old and for the code to work with both schemas, so that rolling back is possible. That prompt also asks to rehearse the rollback, make a copy of the data and warn you before applying a migration that destroys information, so set aside time for it.",
-      "pieza": "P-047"
+      "texto": "When a change touches the structure of the data, ask for the new to be added without removing the old and for the code to work with both schemas, so that rolling back is possible. That skill also asks to rehearse the rollback, make a copy of the data and warn you before applying a migration that destroys information, so set aside time for it.",
+      "pieza": "S-versiones-coordinadas"
     },
     {
       "titulo": "Number the versions and show them",
       "texto": "Ask for each change to receive a version number, for that number to travel in the same commit and for the application to show it at start-up and in its logs. When something fails, you will know which code was running.",
-      "pieza": "P-046"
+      "pieza": "S-versiones-coordinadas"
     }
   ],
   "relacionadas": [
@@ -50,5 +50,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 6, page 167 (Spanish edition).",
-  "huella": "f487ed0816f8d2a9"
+  "huella": "b182fce14ea7691a"
 }

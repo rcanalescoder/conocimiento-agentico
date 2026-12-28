@@ -1,0 +1,105 @@
+/* La vista «Ficheros» del plano: una tarjeta por carpeta del primer nivel, con todos sus ficheros, y la ficha del elegido.
+   Superficies blancas; el color va en iconos, marcas y líneas. */
+.fich { display: flex; flex: 1; min-width: 0; min-height: 0; background: #fff; color: #25313c; }
+.fich__rollo { flex: 1; min-width: 0; overflow: auto; padding: 14px 18px 22px; container-type: inline-size; }
+.fich__cabeza { display: flex; justify-content: space-between; align-items: center; gap: 8px 20px; flex-wrap: wrap; }
+.plano .fich p, .plano .fich h3, .plano .fich h4, .plano .fich ul, .plano .fich dl, .plano .fich dd { margin: 0; padding: 0; }
+.plano .fich ul { list-style: none; }
+.plano .fich li { margin: 0; padding: 0; }
+.plano .fich code { font-family: var(--mono); background: none; border: 0; padding: 0; color: inherit; letter-spacing: -.02em; overflow-wrap: anywhere; }
+.plano .fich .fich__total { font-size: 19px; font-weight: 750; letter-spacing: -.02em; color: #17365d; line-height: 1.3; }
+.plano .fich .fich__ahora { font-size: 13.5px; color: #50667d; }
+.fich__solo { display: inline-flex; align-items: center; gap: 8px; font-size: 13.5px; font-weight: 650; color: #17365d; cursor: pointer; }
+.plano .fich__solo input { width: 17px; height: 17px; min-height: 0; margin: 0; padding: 0; accent-color: #17365d; }
+.fich__ic { width: 17px; height: 17px; flex-shrink: 0; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+.fich__oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* cuándo aparece cada ruta: filtro y leyenda a la vez */
+.fich__clases { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 8px; margin: 12px 0 10px; }
+.plano .fich__clases button { display: block; text-align: left; white-space: normal; padding: 8px 11px; border-radius: 8px; color: #17365d; min-width: 0; }
+.plano .fich__clases button[aria-pressed="true"] { border-color: #17365d; outline: 1px solid #17365d; background: #fff; }
+.fich__clase { display: flex; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 700; }
+.fich__clase b { margin-left: auto; white-space: nowrap; flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.fich__clases small { display: block; margin-top: 3px; font-size: 12px; font-weight: 500; line-height: 1.3; color: #50667d; }
+.fich__marca { display: inline-block; width: 9px; height: 9px; flex-shrink: 0; }
+.fich__marca--siempre { background: #3768a4; border-radius: 50%; }
+.fich__marca--trabajo { background: #c5783e; transform: rotate(45deg) scale(.9); border-radius: 1px; }
+.fich__marca--herramienta { background: #80619d; border-radius: 2px; }
+.fich__marca--condicion { background: #4a825b; clip-path: polygon(50% 0, 100% 100%, 0 100%); width: 11px; height: 10px; }
+.fich__marca--opcional { border: 1.8px solid #647a8f; border-radius: 50%; }
+.plano .fich .fich__leyenda { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 12.5px; color: #435c74; margin-bottom: 12px; }
+.fich__leyenda span { display: inline-flex; align-items: center; gap: 6px; }
+.fich__esta { color: #3768a4; }
+.fich__nuevo { color: #4a825b; stroke-width: 2.8; }
+.fich__falta { color: #7d8fa1; }
+
+/* las carpetas */
+.fich__zonas { columns: 3 330px; column-gap: 14px; }
+.fich__zona { break-inside: avoid; border: 1px solid #cad6e1; border-top: 3px solid var(--fz); border-radius: 8px; padding: 9px 8px 8px; margin: 0 0 14px; background: #fff; }
+.fich__zona--azul { --fz: #3768a4; } .fich__zona--naranja { --fz: #c5783e; } .fich__zona--verde { --fz: #4a825b; }
+.fich__zona--marino { --fz: #17365d; } .fich__zona--violeta { --fz: #80619d; }
+.fich__zona--ancha { column-span: all; }
+.plano .fich__zona--ancha { margin-top: 14px; }
+.fich__zona--ancha .fich__grupos { columns: 3 310px; column-gap: 22px; }
+.fich__zona--ancha .fich__grupos ul { break-inside: avoid; }
+.plano .fich__zona h3 { font-size: 15.5px; line-height: 1.3; }
+.plano .fich__zona h3 > * { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 0; padding: 2px 6px; border: 0; background: none; color: #17365d; font-size: inherit; font-weight: 700; text-align: left; justify-content: flex-start; white-space: normal; border-radius: 5px; }
+.fich__zona h3 .fich__ic { color: var(--fz); width: 20px; height: 20px; }
+.fich__cuantas { margin-left: auto; font-size: 12px; font-weight: 600; color: #50667d; white-space: nowrap; }
+.plano .fich .fich__zona > p { font-size: 13px; color: #435c74; padding: 1px 6px 7px; line-height: 1.35; }
+.fich__grupos { border-top: 1px solid #dce4ec; padding-top: 4px; }
+.plano .fich__fila { display: flex; align-items: baseline; justify-content: flex-start; gap: 8px; width: 100%; min-height: 0; padding: 3px 6px 3px 4px; border: 0; border-left: 2px solid transparent; border-radius: 5px; background: none; text-align: left; white-space: normal; font-size: 12.8px; font-weight: 500; line-height: 1.38; color: #25313c; }
+.plano .fich__fila[data-hondo="1"] { padding-left: 24px; }
+.plano .fich__fila[data-hondo="2"] { padding-left: 42px; }
+.plano .fich__fila[data-hondo="3"] { padding-left: 60px; }
+.fich__fila .fich__marca { transform-origin: center; position: relative; top: 0; }
+.fich__txt { flex: 1; min-width: 0; }
+.fich__txt code { font-size: 12.4px; font-weight: 650; color: #17365d; margin-right: 5px; }
+.fich__fila--dir code { font-weight: 800; }
+.fich__breve { color: #435c74; }
+.fich__estado, .fich__unida { align-self: center; display: inline-flex; }
+.fich__estado .fich__ic, .fich__unida .fich__ic { width: 14px; height: 14px; }
+.fich__unida { color: #3768a4; }
+.fich__fila.es-falta .fich__txt code { color: #50667d; font-weight: 550; }
+.fich__fila.es-falta .fich__breve { color: #5b6e81; }
+.plano .fich__fila:hover, .plano .fich__zona h3 button:hover { background: #edf5fd; }
+.plano .fich__fila--unida { border-left-color: #3768a4; border-radius: 0 5px 5px 0; }
+.plano .fich__fila[aria-pressed="true"], .plano .fich__zona h3 button[aria-pressed="true"] { outline: 1.5px solid #17365d; outline-offset: -1.5px; }
+.plano .fich .fich__nada { font-size: 14px; padding: 18px 0; }
+
+/* la ficha del elegido */
+.fich__ficha { width: clamp(320px, 27vw, 430px); flex-shrink: 0; display: flex; flex-direction: column; min-height: 0; border-left: 1px solid #b7c8da; background: #fff; }
+.fich__ficha-cab { display: flex; align-items: flex-start; gap: 9px; padding: 13px 12px 11px 16px; border-bottom: 1px solid #d3dfe9; color: #3768a4; }
+.plano .fich__ficha-cab h3 { flex: 1; min-width: 0; font-size: 14.5px; line-height: 1.35; color: #17365d; }
+.plano .fich__cerrar { border: 0; min-height: 0; padding: 3px; color: #50667d; }
+.fich__ficha-cuerpo { overflow: auto; padding: 14px 16px 20px; flex: 1; }
+.plano .fich .fich__sobre { font-size: 14.5px; line-height: 1.5; }
+.plano .fich__ficha dl { margin: 13px 0; border-top: 1px solid #dce4ec; }
+.fich__ficha dl > div { padding: 8px 0; border-bottom: 1px solid #dce4ec; }
+.fich__ficha dt { font-size: 12px; font-weight: 600; color: #50667d; }
+.fich__ficha dd { font-size: 13.5px; line-height: 1.45; }
+.fich__ficha dd .fich__marca { margin-right: 7px; }
+.fich__ficha dd .fich__ic { width: 15px; height: 15px; margin-right: 6px; vertical-align: -2px; }
+.plano .fich__abrir { width: 100%; background: #17365d; border-color: #17365d; color: #fff; padding: 9px 12px; white-space: normal; }
+.plano .fich__abrir:hover { background: #234869; }
+.plano .fich__ficha h4 { font-size: 13.5px; color: #17365d; margin: 17px 0 4px; }
+.fich__ficha h4 span { font-weight: 600; color: #50667d; }
+.plano .fich__lista button { display: flex; align-items: flex-start; justify-content: flex-start; gap: 8px; width: 100%; min-height: 0; border: 0; border-bottom: 1px solid #e4ebf2; border-radius: 0; padding: 7px 2px; text-align: left; white-space: normal; font-size: 12.8px; color: #17365d; }
+.fich__lista .fich__ic { width: 15px; height: 15px; margin-top: 1px; color: #3768a4; }
+.fich__lista small { display: block; font-size: 12px; font-weight: 500; line-height: 1.35; color: #50667d; margin-top: 2px; overflow-wrap: anywhere; }
+.plano .fich .fich__sin { font-size: 13px; color: #50667d; margin-top: 13px; }
+
+/* con el inventario puesto, el árbol, el lienzo y las herramientas del diagrama se quitan */
+.plano .plano__segfich { display: none; }
+.plano--ficheros .plano__segfich { display: flex; }
+.plano--inventario .plano__herr > :not(.plano__segfich), .plano--inventario .plano__pista, .plano--inventario .plano__pie button,
+.plano--inventario .plano__boton-ruta, .plano--inventario .plano__mesa > :not(.fich) { display: none !important; }
+
+@container (max-width: 1080px) { .fich__clases { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container (max-width: 480px) { .fich__clases { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; } }
+@media (max-width: 780px) {
+  .fich { position: relative; }
+  .fich__rollo { padding: 11px 10px 18px; }
+  .plano .fich__fila { padding-block: 6px; }
+  .fich__ficha { position: absolute; inset: auto 0 0; width: 100%; max-height: 56%; border-left: 0; border-top: 2px solid #17365d; z-index: 4; }
+}

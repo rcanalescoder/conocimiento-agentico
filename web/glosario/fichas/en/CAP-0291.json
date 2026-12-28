@@ -62,8 +62,7 @@
   "recomendaciones": [
     {
       "titulo": "Run the quick tests after every edit",
-      "texto": "Ask the agent to run the formatter and the quick tests after editing the code. The prompt only tells the agent; for it to happen automatically, the hook has to be configured in the project.",
-      "pieza": "P-039"
+      "texto": "With the catalogue’s hook H-03 installed (it is pending review), the formatter and the quick tests run every time the agent edits the code, and the failure shows up at that moment. It does not depend on the agent following an instruction."
     },
     {
       "titulo": "Review what each test the hook runs checks",
@@ -89,5 +88,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 2, pages 36 and 38 (Spanish edition).",
-  "huella": "062c62862dbc8259"
+  "huella": "9e0a29a4ef1c52d0"
 }

@@ -19,7 +19,6 @@ export const AYUDAN = {
   },
   '2.2': {
     'P-050': ['Pregunta si la especificación no resuelve la duda y registra la respuesta.', 'Ask about unresolved ambiguities and record the answers.'],
-    'P-101': ['Pregunta de una en una, hasta cinco, y propone una opción.', 'Asks up to five questions one at a time and suggests an option.', 'alternativa'],
   },
   '2.3': {
     'P-032': ['Solo si delegas, elige y registra la opción recomendada como pendiente de ratificación.', 'Only if delegated, select and record the recommended option pending ratification.'],
@@ -58,7 +57,7 @@ export const AYUDAN = {
     'P-030': ['Formula lo exigido al llamador y lo que garantiza la función.', 'Specify caller obligations and function guarantees.'],
   },
   '3.15': {
-    'P-062': ['Vincula registro, orden, commit y resultado.', 'Links the log, command, commit and result.'],
+    'S-cierre': ['Vincula registro, orden, commit y resultado.', 'Links the log, command, commit and result.'],
   },
   '3.16': {
     'S-proponer-cambio': ['Registra quién ratifica los deltas, cuándo y sobre qué revisión.', 'Records who ratifies the deltas, when and on which revision.'],
@@ -80,13 +79,12 @@ export const AYUDAN = {
   '4.6': {
     'P-029': ['Propón entradas límite y resultados y espera confirmación.', 'Propose boundary inputs and outcomes and wait for confirmation.'],
     'S-escenarios': ['Ofrece escenarios por capacidad con resultados observables.', 'Offers scenarios by capability with observable results.', 'alternativa'],
-    'P-028': ['Propón escenarios por regla y recoge dudas.', 'Propose scenarios for each rule and record questions.'],
   },
   '4.8': {
     'P-031': ['Si el diseño contradice una decisión o añade una pieza, detente y documenta la decisión.', 'Stop and document a decision if the design conflicts with an earlier one or adds a component.'],
   },
   '4.10': {
-    'P-140': ['Guarda requisito, resultados por caso y responsable. Falla si falta una prueba aprobada en la lista.', 'Stores requirement, results by case and owner. Fails if an approved test is missing from the list.'],
+    'P-043': ['Guarda requisito, resultados por caso y responsable. Falla si falta una prueba aprobada en la lista.', 'Stores requirement, results by case and owner. Fails if an approved test is missing from the list.'],
     'P-074': ['Rechaza cambios de prueba o valor sin justificación y aprobación.', 'Reject test or value changes without justification and approval.'],
   },
   '4.11': {
@@ -94,10 +92,8 @@ export const AYUDAN = {
     'P-116': ['Abre la carpeta con motivo, alcance, diseño, tareas y deltas sin tocar specs/.', 'Starts a folder with rationale, scope, design, tasks and deltas without touching specs/.'],
     'P-117': ['Clasifica deltas por capacidad y añade escenarios.', 'Classify deltas by capability and add scenarios.'],
     'P-121': ['Prepara el archivo en la rama del cambio y confirma su llegada a la principal.', 'Prepare the archive on the change branch and confirm it reaches main.'],
-    'P-062': ['Enlaza el registro real con el candidato y su resultado.', 'Link the actual run log to the candidate and result.'],
   },
   '4.12': {
-    'S-modelo-dominio': ['Con generador, valida entidades y asociaciones en su formato de entrada.', 'With a generator, validate entities and associations in its input format.', 'alternativa'],
   },
   '4.13': {
     'P-121': ['Verifica que el candidato autorizado y comprobado llegó a la rama principal.', 'Verify that the checked, authorised candidate reached main.'],
@@ -109,14 +105,12 @@ export const AYUDAN = {
   },
   '5.1': {
     'S-registrar-intencion': ['Confirma y registra la petición original.', 'Confirm and record the original request.'],
-    'S-aclarar': ['Explica las consecuencias de opciones plausibles con ejemplos.', 'Illustrate the consequences of plausible choices.'],
+    'S-aclarar': ['Busca dudas al cruzar la petición con las reglas previas y explica con ejemplos las consecuencias de cada opción.', 'Finds questions by checking the request against existing rules and illustrates the consequences of each choice.'],
     'P-053': ['Localiza contratos y demás acuerdos y comunica discrepancias.', 'Find contracts and other agreements and report discrepancies.'],
     'S-requisitos': ['Escribe los deltas y pide confirmar la redacción antes de ratificar con los casos.', 'Draft deltas and confirm wording before ratification with cases.'],
     'P-117': ['Incluye un escenario por requisito del delta como mínimo.', 'Include at least one scenario per requirement in the delta.'],
     'P-104': ['Escribe la propuesta aparte y espera la ratificación.', 'Keep the proposal separate and await ratification.'],
     'P-027': ['Registra la petición inicial y describe las diferencias sobre lo vigente.', 'Record the initial request and describe differences from current agreements.'],
-    'P-003': ['Busca dudas al cruzar la petición con reglas previas y presenta las opciones juntas.', 'Find questions arising from interactions with existing rules and present options together.'],
-    'P-028': ['Redacta escenarios por regla y señala dudas abiertas.', 'Draft scenarios per rule and flag open questions.'],
     'P-144': ['De las cinco situaciones, propón casos para las que se apliquen, con sus resultados, y espera aprobación.', 'Propose cases and outcomes for whichever of the five situations apply and await approval.'],
     'P-122': ['Enlaza decisiones y propuestas de las que depende el cambio y comprueba si variaron.', 'Link decisions and proposals the change depends on and check for revisions.'],
     'S-escenarios': ['Desarrolla el escenario del delta y somételo a ratificación. Si usas tests/*.feature, empieza el nombre de cada escenario con el identificador completo del caso.', 'Develop the delta scenario and submit it for ratification. If you use tests/*.feature, start each scenario name with the full case ID.', 'alternativa'],
@@ -140,15 +134,14 @@ export const AYUDAN = {
     'S-escribir-pruebas': ['Tras comprobar el fallo esperado, escribe el código y repite la batería sin retocar el valor para que pase.', 'After confirming the expected failure, write the code and rerun the suite without adjusting the expectation to pass.'],
   },
   '5.6': {
-    'P-140': ['Explica el defecto en el commit y exige aprobación efectiva del responsable en el repositorio.', 'Explain the defect in the commit and require enforced owner approval in the repository.'],
+    'P-043': ['Explica el defecto en el commit y exige aprobación efectiva del responsable en el repositorio.', 'Explain the defect in the commit and require enforced owner approval in the repository.'],
     'P-074': ['Si el acuerdo se mantiene, conserva su versión y documenta el defecto y la aprobación.', 'If the agreement stands, keep its version and record the defect and approval.'],
   },
   '5.8': {
     'P-060': ['Actualiza o cita el cambio ratificado en el candidato.', 'Update or cite the ratified change in the candidate.'],
-    'P-043': ['Agrupa requisito y prueba en la misma solicitud y espera revisión sobre el candidato.', 'Group requirement and test in one pull request and await review of the candidate.'],
+    'P-043': ['Agrupa requisito y prueba en la misma solicitud, detecta resultados que cambian sin que cambie el requisito y espera la revisión del candidato.', 'Groups requirement and test in one pull request, detects outcomes that change without the requirement changing and awaits review of the candidate.'],
     'S-proponer-cambio': ['Propón la redacción completa con escenarios y espera ratificación.', 'Propose the full new text with scenarios and await ratification.'],
     'P-121': ['Prepara el candidato con especificación, código, pruebas y expediente tras la ratificación.', 'Prepare the candidate with specification, code, tests and change record after ratification.'],
-    'P-140': ['Detecta cambios de resultado sin cambio de requisito y discrepancias con el caso.', 'Detect outcome changes without requirement changes and mismatches with the case.'],
     'P-117': ['Propón el requisito completo modificado y su escenario.', 'Propose the full revised requirement and its scenario.'],
   },
   '6.1': {
@@ -164,13 +157,12 @@ export const AYUDAN = {
     'P-113': ['Pregunta antes de tocar permisos o configuración de integración continua.', 'Ask before changing permissions or CI configuration.'],
   },
   '7.2': {
-    'P-074': ['Exige justificación y aprobación exacta al cambiar la prueba o su resultado.', 'Require justification and exact approval for test or outcome changes.', 2],
+    'P-074': ['Exige justificación y aprobación exacta al cambiar la prueba o su resultado.', 'Require justification and exact approval for test or outcome changes.', 1],
     'P-069': ['Identifica reglas sin prueba.', 'Identifies untested rules.', 1],
     'S-diente': ['Busca reglas sin prueba y redacta las que falten.', 'Find untested rules and write missing tests.', 1],
     'P-125': ['Avisa si falta un fichero descrito o una prueba.', 'Warn about missing target files or tests.', 1],
-    'P-120': ['Contrasta implementación, deltas y tareas e informa de huecos.', 'Compare implementation, deltas and tasks and report gaps.', 3],
-    'S-contrastar': ['Señala requisitos sin implementación ni prueba y código sin requisito.', 'Flags requirements lacking implementation and tests and code without a requirement.', 3],
-    'P-011': ['Localiza discrepancias con fichero y línea sin elegir el valor correcto.', 'Locate mismatches by file and line without choosing the correct value.', 3],
+    'S-contrastar': ['Señala requisitos sin implementación ni prueba y código sin requisito.', 'Flags requirements lacking implementation and tests and code without a requirement.', 2],
+    'P-011': ['Localiza discrepancias con fichero y línea sin elegir el valor correcto.', 'Locate mismatches by file and line without choosing the correct value.', 2],
     'P-035': ['Vuelve a ejecutar la prueba sobre el candidato a integración.', 'Rerun the test on the integration candidate.', 1],
   },
   '7.18': {
@@ -213,10 +205,8 @@ export const AYUDAN = {
     'S-seguridad': ['Verifica que la integración busca secretos y registra controles ausentes.', 'Check that CI scans for secrets and record missing controls.'],
   },
   '16.1': {
-    'H-04': ['Avisa del número de casillas abiertas en los cambios sin impedir el cierre.', 'Reports the number of open checkboxes across changes without blocking closure.'],
-    'H-05': ['Puede devolver al agente las tareas abiertas del cambio seleccionado en lugar de limitarse a avisar.', 'Can send open tasks for the selected change back to the agent instead of just warning.', 'alternativa'],
+    'H-04': ['Avisa de cuántas casillas siguen abiertas en los cambios. Si se indica el cambio en curso, devuelve al agente las suyas en lugar de limitarse a avisar.', 'Reports how many tick boxes are still open across changes. If the current change is named, it sends its open tasks back to the agent instead of just warning.'],
     'S-auditar-agente': ['Informa de defensas revisadas, ausencias y puntos sin verificar.', 'Report checked safeguards, omissions and unverified items.'],
-    'P-120': ['Señala qué requisitos no tienen implementación ni prueba y qué código queda fuera del encargo.', 'Report requirements lacking implementation and tests and code outside the request.'],
   },
   '16.7': {
     'P-138': ['Demuestra cada hook sobre un fichero de ejemplo.', 'Demonstrate each hook on a sample file.'],

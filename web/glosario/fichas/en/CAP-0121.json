@@ -35,7 +35,7 @@
     {
       "titulo": "Add questions for the reviewer",
       "texto": "Ask for the note to include which behaviour changed, in which requirement and in which part of the code, plus two or three questions that the reviewer should be able to answer.",
-      "pieza": "P-063"
+      "pieza": "S-cierre"
     },
     {
       "titulo": "Make review mandatory",
@@ -52,5 +52,5 @@
   ],
   "fuentes": [],
   "libro": "Chapters 6 and 8 and appendix C, pages 144, 191 and 485 (Spanish edition).",
-  "huella": "1fdbaedb7706e810"
+  "huella": "0e9f07b5c81d3e95"
 }

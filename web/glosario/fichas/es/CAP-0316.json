@@ -31,7 +31,7 @@
     {
       "titulo": "Escribe las reglas como escenarios",
       "texto": "Pide al agente escenarios con Dado, Cuando y Entonces para cada regla y que anote las preguntas que la especificación no responde. Revísalos tú antes de convertirlos en pruebas.",
-      "pieza": "P-028"
+      "pieza": "S-escenarios"
     },
     {
       "titulo": "Elige una notación pequeña para lo que se repite",

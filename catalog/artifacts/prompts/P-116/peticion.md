@@ -1,1 +1,1 @@
-Crea una carpeta para el cambio dentro de changes/ con proposal.md, que explique el motivo y el alcance, el diseño, las tareas y los deltas. No toques specs/.
+Crea una carpeta para el cambio dentro de changes/ con dos ficheros: proposal.md, que explique el motivo y el alcance, y deltas.md, con los requisitos que se añaden, cambian o desaparecen y sus casos. No toques specs/ ni escribas todavía el diseño y las tareas: plan.md y tasks.md se preparan cuando yo ratifique los deltas.

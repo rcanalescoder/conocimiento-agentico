@@ -1,5 +1,5 @@
 {
- "edicion": "1.0.32",
+ "edicion": "1.0.33",
  "temas": [
   {
    "es": "Petición y acuerdos",
@@ -1261,9 +1261,6 @@
   "H-04": [
    "V-087"
   ],
-  "H-05": [
-   "V-087"
-  ],
   "H-06": [
    "V-114"
   ],
@@ -1304,10 +1301,6 @@
   "P-002": [
    "V-134"
   ],
-  "P-003": [
-   "V-001",
-   "V-008"
-  ],
   "P-004": [
    "V-127"
   ],
@@ -1323,12 +1316,6 @@
   "P-009": [
    "V-029",
    "V-034"
-  ],
-  "P-010": [
-   "V-006",
-   "V-023",
-   "V-178",
-   "V-179"
   ],
   "P-011": [
    "V-142"
@@ -1427,9 +1414,6 @@
    "V-110",
    "V-165"
   ],
-  "P-028": [
-   "V-029"
-  ],
   "P-029": [
    "V-028"
   ],
@@ -1479,9 +1463,6 @@
    "V-063",
    "V-224"
   ],
-  "P-039": [
-   "V-043"
-  ],
   "P-040": [
    "V-015",
    "V-089"
@@ -1499,6 +1480,7 @@
    "V-126"
   ],
   "P-043": [
+   "V-028",
    "V-044",
    "V-049",
    "V-050",
@@ -1509,6 +1491,8 @@
    "V-056",
    "V-059",
    "V-099",
+   "V-147",
+   "V-149",
    "V-187",
    "V-188",
    "V-190",
@@ -1537,14 +1521,6 @@
    "V-059",
    "V-099",
    "V-205"
-  ],
-  "P-046": [
-   "V-090"
-  ],
-  "P-047": [
-   "V-092",
-   "V-093",
-   "V-094"
   ],
   "P-048": [
    "V-060"
@@ -1595,13 +1571,6 @@
    "V-105",
    "V-106",
    "V-215"
-  ],
-  "P-062": [
-   "V-107",
-   "V-148"
-  ],
-  "P-063": [
-   "V-108"
   ],
   "P-064": [
    "V-109"
@@ -1745,9 +1714,6 @@
   "P-102": [
    "V-083"
   ],
-  "P-103": [
-   "V-084"
-  ],
   "P-104": [
    "V-079",
    "V-168"
@@ -1782,9 +1748,6 @@
    "V-111",
    "V-217"
   ],
-  "P-112": [
-   "V-035"
-  ],
   "P-113": [
    "V-057"
   ],
@@ -1803,9 +1766,6 @@
   ],
   "P-119": [
    "V-086"
-  ],
-  "P-120": [
-   "V-084"
   ],
   "P-121": [
    "V-088"
@@ -1832,11 +1792,6 @@
   "P-129": [
    "V-075",
    "V-127"
-  ],
-  "P-130": [
-   "V-023",
-   "V-178",
-   "V-179"
   ],
   "P-131": [
    "V-024"
@@ -1885,16 +1840,6 @@
    "V-149",
    "V-205",
    "V-208"
-  ],
-  "P-140": [
-   "V-028",
-   "V-050",
-   "V-053",
-   "V-055",
-   "V-147",
-   "V-149",
-   "V-191",
-   "V-203"
   ],
   "P-141": [
    "V-016",
@@ -2155,6 +2100,7 @@
    "V-107",
    "V-108",
    "V-128",
+   "V-148",
    "V-177",
    "V-202",
    "V-225"
@@ -2257,7 +2203,11 @@
    "V-225"
   ],
   "S-modelo-dominio": [
-   "V-024"
+   "V-006",
+   "V-023",
+   "V-024",
+   "V-178",
+   "V-179"
   ],
   "S-planificar": [
    "V-013"
@@ -2326,10 +2276,6 @@
    "es": "Avisar de lo pendiente",
    "en": "Warn about pending work"
   },
-  "H-05": {
-   "es": "No terminar con pendientes",
-   "en": "Do not finish with pending work"
-  },
   "H-06": {
    "es": "Anotar el relevo antes de compactar",
    "en": "Write the handover before compaction"
@@ -2362,10 +2308,6 @@
    "es": "Comportamiento actual antes de tocar",
    "en": "Current behaviour before making changes"
   },
-  "P-003": {
-   "es": "Cruces con las reglas que ya existen",
-   "en": "Cross-checking against existing rules"
-  },
   "P-004": {
    "es": "Capacidades que se repiten",
    "en": "Capabilities that repeat"
@@ -2389,10 +2331,6 @@
   "P-009": {
    "es": "Revisión de escenarios",
    "en": "Reviewing scenarios"
-  },
-  "P-010": {
-   "es": "Modelo de dominio",
-   "en": "Domain model"
   },
   "P-011": {
    "es": "Ejemplos de una regla",
@@ -2462,10 +2400,6 @@
    "es": "Cambios como deltas",
    "en": "Changes as deltas"
   },
-  "P-028": {
-   "es": "Escenarios BDD",
-   "en": "BDD scenarios"
-  },
   "P-029": {
    "es": "Casos límite",
    "en": "Edge cases"
@@ -2506,10 +2440,6 @@
    "es": "Secretos",
    "en": "Secrets"
   },
-  "P-039": {
-   "es": "Comprobación tras editar",
-   "en": "Check after editing"
-  },
   "P-040": {
    "es": "Mejoras y críticas",
    "en": "Improvements and criticisms"
@@ -2533,14 +2463,6 @@
   "P-045": {
    "es": "Integración y entrega en local",
    "en": "Integration and delivery locally"
-  },
-  "P-046": {
-   "es": "Criterios de versionado",
-   "en": "Versioning criteria"
-  },
-  "P-047": {
-   "es": "Compatibilidad y vuelta atrás",
-   "en": "Compatibility and rollback"
   },
   "P-048": {
    "es": "Tamaño del cambio (Piskala; Farrag)",
@@ -2597,14 +2519,6 @@
   "P-061": {
    "es": "Documentación para personas (Gao y Chen; Balepur et al.)",
    "en": "Documentation for people (Gao and Chen; Balepur et al.)"
-  },
-  "P-062": {
-   "es": "Informe de cierre (Casserini et al.; Tang et al.) (amplía P-041)",
-   "en": "Closing report (Casserini et al.; Tang et al.) (extends P-041)"
-  },
-  "P-063": {
-   "es": "Nota para quien revisa (Shen y Tamkin; Balepur et al.) (amplía P-041)",
-   "en": "Note for the reviewer (Shen and Tamkin; Balepur et al.) (extends P-041)"
   },
   "P-064": {
    "es": "Revisor con lista (Chowdhury et al.)",
@@ -2754,17 +2668,9 @@
    "es": "Especificar sin decidir la tecnología",
    "en": "Specifying without deciding the technology"
   },
-  "P-101": {
-   "es": "Aclarar antes de planificar",
-   "en": "Clarify before planning"
-  },
   "P-102": {
    "es": "Contrastar el plan con la constitución",
    "en": "Checking the plan against the constitution"
-  },
-  "P-103": {
-   "es": "Revisar sin tocar",
-   "en": "Review without making changes"
   },
   "P-104": {
    "es": "Separar lo ratificado de lo propuesto",
@@ -2798,10 +2704,6 @@
    "es": "Contexto con alcance",
    "en": "Context with a scope"
   },
-  "P-112": {
-   "es": "Propiedades a partir de los requisitos",
-   "en": "Properties from the requirements"
-  },
   "P-113": {
    "es": "Autonomía según el riesgo",
    "en": "Autonomy according to risk"
@@ -2829,10 +2731,6 @@
   "P-119": {
    "es": "Aplicar marcando tareas",
    "en": "Apply while ticking off tasks"
-  },
-  "P-120": {
-   "es": "Contrastar implementación y artefactos",
-   "en": "Checking implementation against artefacts"
   },
   "P-121": {
    "es": "Cruzar la frontera con autoridad",
@@ -2870,10 +2768,6 @@
    "es": "Aprobar cada versión de la skill",
    "en": "Approving each version of the skill"
   },
-  "P-130": {
-   "es": "Modelo antes que código",
-   "en": "Model before code"
-  },
   "P-131": {
    "es": "Separar estructura y comportamiento",
    "en": "Separating structure and behaviour"
@@ -2909,10 +2803,6 @@
   "P-139": {
    "es": "Responsables de lo aprobado",
    "en": "Owners of what is approved"
-  },
-  "P-140": {
-   "es": "Que no se aflojen las pruebas",
-   "en": "Keep the tests from being loosened"
   },
   "P-141": {
    "es": "Que ningún fichero quede fuera del plano",

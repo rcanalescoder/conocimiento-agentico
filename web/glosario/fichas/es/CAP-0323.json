@@ -31,8 +31,8 @@
     },
     {
       "titulo": "Compara lo hecho con lo acordado",
-      "texto": "La petición pide cruzar la implementación con los cambios aprobados y las tareas: qué requisitos no tienen código ni prueba y qué código no responde a ninguno, sin corregir nada.",
-      "pieza": "P-120"
+      "texto": "Pide cruzar la implementación con los cambios aprobados y las tareas: qué requisitos no tienen código ni prueba y qué código no responde a ninguno, sin corregir nada.",
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Usa la skill cuando las tareas estén cerradas",

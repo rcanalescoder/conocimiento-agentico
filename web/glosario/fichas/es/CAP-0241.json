@@ -33,8 +33,7 @@
     },
     {
       "titulo": "Pasa la comprobación tras cada edición y no la apagues",
-      "texto": "Pide que, después de editar, el agente ejecute el formateador y las pruebas rápidas, y que no desactive una regla para que el resultado pase. La petición también propone límites de tamaño para los ficheros y las funciones.",
-      "pieza": "P-039"
+      "texto": "El hook H-03 del catálogo, pendiente de revisión, ejecuta el formateador y las pruebas rápidas después de cada edición, y recuerda al agente que no desactive una regla para que el resultado pase. También avisa de los límites de tamaño para ficheros y funciones que tengas escritos en ESLint."
     },
     {
       "titulo": "Haz que el linter sea una condición de la integración",

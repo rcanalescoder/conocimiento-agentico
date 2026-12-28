@@ -11,19 +11,20 @@ description: Úsala cada vez que construyas un paquete, cambies el esquema de da
 
 ## Programa
 1. Cada paquete que construyas lleva su número MAYOR.MENOR.PARCHE y el commit del que sale. El número lo pones tú con las reglas anteriores, en el mismo commit; no lo dejes para después ni esperes a que te lo pida.
-2. Crea la etiqueta de Git con esa versión y haz que la aplicación la muestre al arrancar y en sus registros.
+2. Haz que la aplicación muestre esa versión al arrancar y en sus registros. La etiqueta de Git no se crea aquí: se pone al entregar, cuando la versión se ha construido y comprobado desde una copia limpia y yo decido publicarla.
 
 ## Esquema de datos
 1. Cuando cambies el esquema, escribe la migración como un fichero versionado en el repositorio y añade una fila a esquema_version con el número siguiente, una descripción y la fecha. No modifiques una migración ya aplicada; escribe otra.
 2. El código declara la versión mínima y la máxima del esquema que admite. Actualiza esa declaración en el mismo commit que la migración. Al arrancar, el programa lee esquema_version y, si el número no está en ese intervalo, se detiene con un mensaje que diga la versión del programa, la del esquema y qué hacer.
-3. Una migración añade sin quitar. El código nuevo tiene que funcionar con el esquema anterior y con el nuevo. La migración que retira lo viejo va en una versión posterior.
+3. Una migración añade sin quitar. El código nuevo tiene que funcionar con el esquema anterior y con el nuevo. La migración que retira lo viejo va en una versión posterior, cuando me hayas enseñado que nadie lo usa y yo lo apruebe.
+4. Si las dos versiones pueden estar abiertas a la vez, por ejemplo en una pestaña que nadie ha recargado, guarda con la antigua, con la nueva y otra vez con la antigua. No puede perderse nada de lo guardado y, si la antigua ya no puede guardar bien, tiene que avisar y no escribir.
 
 ## Servicios
 - Si el cambio en un contrato es incompatible, publícalo como versión nueva y deja la anterior en marcha. La anterior responde con las cabeceras Deprecation (con la fecha de deprecación acordada y la sintaxis del RFC 9745) y Sunset, y un Link a la explicación del cambio, y anota en el registro cada llamada que recibe y su origen. La fecha de Sunset la propones tú y la confirmo yo.
 
 ## Vuelta atrás
-1. Antes de desplegar, escribe los pasos para volver a la versión anterior y ensáyalos en el entorno de pruebas: despliega la versión nueva, vuelve a la etiqueta anterior y comprueba que arranca con los datos ya migrados.
-2. Haz una copia de los datos antes de aplicar una migración y anota cuánto se tarda en restaurarla.
+1. Antes de desplegar, escribe en `changes/<cambio>/plan.md`, o en el plan de despliegue que ya use el proyecto, los pasos para volver a la versión anterior y ensáyalos en el entorno de pruebas: despliega la versión nueva, vuelve a la versión publicada anterior y comprueba que arranca con los datos ya migrados.
+2. Haz una copia de los datos antes de aplicar una migración, anota cuánto se tarda en restaurarla y dímelo.
 3. Si una migración destruye información y no se puede deshacer, dímelo antes de aplicarla y espera mi aprobación.
 
 ## Antes de retirar algo

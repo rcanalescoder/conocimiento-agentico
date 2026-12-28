@@ -772,7 +772,9 @@
       ej = otro ? vista(otro) : e.ejemplo;
       numerar = !otro;
     }
-    const sitio = !enInicio && o.sitio && (otro || (e.ejemplo && e.ejemplo.ruta === o.sitio.ruta)) ? o.sitio : null;
+    // las líneas de un sitio valen en el momento en que se leyeron: el mismo fichero cambia de un momento a otro
+    const delMomento = o.sitio && (e.opcional || !o.sitio.lineas || (o.sitio.momento || 'cambio') === momento);
+    const sitio = delMomento && (enInicio ? ej && o.sitio.lineas : otro || (e.ejemplo && e.ejemplo.ruta === o.sitio.ruta)) ? o.sitio : null;
     const desp = sitio && numerar ? sitio.desplazamiento || 0 : 0;
     // la línea de cada campo es la del fichero del momento que se ve: recién arrancado, la calculada sobre ese fichero
     const lineaDe = c => (!numerar ? null : enInicio ? c.linea0 || null : c.linea ? c.linea + desp : null);
@@ -796,15 +798,19 @@
     };
     // cada campo se recuerda con su grupo: hay claves con el mismo nombre en grupos distintos (version de la cabecera y de cada pieza)
     const grupo = (titulo, items) => { if (items.length) campos.push({ grupo: titulo }); for (const x of items) campos.push({ ...x, id: titulo + '|' + x.etiqueta }); };
-    const deCabecera = (lst, nivel) => lst.flatMap(c => [{ etiqueta: c.clave, nivel, linea: c.linea, linea0: c.lineaInicio, detalle: det(c), vacia: !!c.vacio }, ...(c.hijos ? deCabecera(c.hijos, nivel + 1) : [])]);
+    // el plano llama `header.owner` o `findings.id` al campo que comparte nombre con otro de la misma pieza
+    const deParte = (parte, clave) => parte + '.' + clave;
+    const deCabecera = (lst, nivel, parte = 'header') => lst.flatMap(c => [{ etiqueta: c.clave, q: deParte(parte, c.clave), nivel, linea: c.linea, linea0: c.lineaInicio, detalle: det(c), vacia: !!c.vacio }, ...(c.hijos ? deCabecera(c.hijos, nivel + 1, parte) : [])]);
+    // el título cambia con el idioma del documento; el identificador, no
+    const conId = (x, detalle) => (x.ancla ? [[T.identificador, x.ancla], ...detalle] : detalle);
     const esJson = e.ejemplo && e.ejemplo.ruta && /\.json$/.test(e.ejemplo.ruta);
     grupo(e.ficha.codificacion === 'ficha' ? T.cabecera : T.claves, deCabecera(F.cabecera, 0));
-    if (F.pieza) grupo(T.clavesPieza, deCabecera(F.pieza, 1));
+    if (F.pieza) grupo(T.clavesPieza, deCabecera(F.pieza, 1, 'pieces'));
     if (F.titulo) grupo(T.tituloFicha, [{ etiqueta: F.titulo.forma, linea: F.titulo.linea, linea0: F.titulo.lineaInicio, detalle: F.titulo.regla ? [[T.reglas, F.titulo.regla]] : [], codigo: true }]);
     if (F.parrafos) grupo(T.parrafos, F.parrafos.map((t, i) => ({ etiqueta: '¶ ' + (i + 1), detalle: [['', t], [T.reglas, F.parrafosRegla]] })));
-    if (F.apartados.length) grupo(T.apartados, F.apartados.flatMap(a => [{ etiqueta: '## ' + a.titulo, linea: a.linea, linea0: a.lineaInicio, detalle: [a.vacio ? [T.vacio, '✓'] : null, a.regla ? [T.reglas, a.regla] : null].filter(Boolean), codigo: true },
-      ...(a.tabla ? a.tabla.columnas.map(c => ({ etiqueta: '| ' + c.titulo, nivel: 1, linea: a.tabla.linea, linea0: a.tabla.lineaInicio, detalle: det(c) })) : [])]));
-    if (F.tabla) grupo(T.columnas, F.tabla.columnas.map(c => ({ etiqueta: '| ' + c.titulo, linea: F.tabla.linea, linea0: F.tabla.lineaInicio, detalle: det(c) })));
+    if (F.apartados.length) grupo(T.apartados, F.apartados.flatMap(a => [{ etiqueta: '## ' + a.titulo, clave: a.ancla, linea: a.linea, linea0: a.lineaInicio, detalle: conId(a, [a.vacio ? [T.vacio, '✓'] : null, a.regla ? [T.reglas, a.regla] : null].filter(Boolean)), codigo: true },
+      ...(a.tabla ? a.tabla.columnas.map(c => ({ etiqueta: '| ' + c.titulo, clave: c.ancla, q: deParte(a.ancla, c.ancla), nivel: 1, linea: a.tabla.linea, linea0: a.tabla.lineaInicio, detalle: conId(c, det(c)) })) : [])]));
+    if (F.tabla) grupo(T.columnas, F.tabla.columnas.map(c => ({ etiqueta: '| ' + c.titulo, clave: c.ancla, q: deParte('columns', c.ancla), linea: F.tabla.linea, linea0: F.tabla.lineaInicio, detalle: conId(c, det(c)) })));
     if (F.tarea) grupo(T.lineaTarea, [{ etiqueta: F.tarea.estados.join(' '), detalle: [[T.identificador, F.tarea.id], [T.patron, F.tarea.patron], ['', F.tarea.requisitos]] }]);
     if (F.entrada) grupo(T.entrada, [{ etiqueta: '## …', detalle: [['', F.entrada.forma], [T.reglas, F.entrada.orden]] }]);
     if (F.delta) grupo(T.delta, [{ etiqueta: '### …', detalle: [['', F.delta.forma], ...F.delta.reglas.map(r => [T.reglas, r])] }]);
@@ -873,21 +879,42 @@
       for (const [x] of botones) x.setAttribute('aria-pressed', 'false');
       detalle.replaceChildren(h('p', { class: 'campo-detalle__nombre' }, h('code', null, sitio.etiqueta), h('span', { class: 'pie' }, ' · ' + (a === b ? T.linea + ' ' + a : T.lineas + ' ' + a + '–' + b))),
         p(queSitio(a, b), 'pie'));
+      resaltar(a, b);
+    }
+    function resaltar(a, b) {
       if (!vistaFichero) return;
       for (const l of vistaFichero.querySelectorAll('.codigo__l')) { const n = Number(l.getAttribute('data-n')); l.classList.toggle('marcada', n >= a && n <= b); }
       const l = vistaFichero.querySelector(`.codigo__l[data-n="${a}"]`), pre = vistaFichero.querySelector('pre');
       if (l && pre) desplazarDentro(pre, l);
     }
     // al volver se recupera el campo que estaba marcado; si no, la fila o el bloque elegidos; si no, el primer campo
-    const conCampo = o.campo && (botones.find(([, c]) => c.id === o.campo) || botones.find(([, c]) => c.etiqueta === o.campo));
+    // El dibujo pide `findings.id`, `FR-001-C01.owner` o `type`. Primero se busca el nombre entero y luego la clave sin su parte,
+    // que vale si solo hay una y la parte no es un apartado de esta ficha (el `reason` de otro apartado no sirve). Entre varios
+    // campos iguales gana el que está en la línea pedida.
+    const pedido = String(o.campo || ''), parte = pedido.split('.')[0], desdeDibujo = sitio && sitio.lineas;
+    const llamados = clave => botones.filter(([, c]) => c.etiqueta === clave || c.clave === clave);
+    const enLinea = v => v.find(([, c]) => desdeDibujo && lineaDe(c) === sitio.lineas[0]) || v[0];
+    const porId = pedido && botones.find(([, c]) => c.id === pedido);
+    const sinParte = pedido.includes('.') && !F.apartados.some(a => a.ancla === parte) ? llamados(pedido.slice(parte.length + 1)) : [];
+    const conCampo = pedido && (porId || enLinea(botones.filter(([, c]) => c.q === pedido)) || enLinea(llamados(pedido)) || (sinParte.length === 1 ? sinParte[0] : undefined));
     const primero = botones.find(([, c]) => lineaDe(c)) || (e.id === 'commands' && botones[0]);
+    // al marcar sin que nadie pulse se conserva el campo tal como se pidió (`pieces[1].id`): así, al volver o al cambiar de
+    // momento y regresar, se encuentra otra vez el mismo y no el primero que se llama igual
+    const marcarSolo = c => { marcar(c); if (o.campo || (o.sitio && o.sitio.lineas)) apuntarCampo(o.campo || null); };
     // sin campos que pulsar (una nota de carpeta) no se invita a pulsarlos: se explica la forma del fichero
     const sinCampos = () => detalle.replaceChildren(...(F.forma ? [h('p', { class: 'campo-detalle__nombre' }, T.formaFichero), p(F.forma)] : [p(T.sinCampos, 'pie')]));
     if (!botones.length) queueMicrotask(sinCampos);
-    else if (conCampo) queueMicrotask(() => marcar(conCampo[1]));
+    else if (conCampo) queueMicrotask(() => {
+      marcarSolo(conCampo[1]);
+      if (!desdeDibujo || porId) return;
+      // el campo es ese, pero en el fichero puede repetirse (un caso, una prueba): la línea es la que se pidió
+      resaltar(...sitio.lineas);
+      const pie = detalle.querySelector('.campo-detalle__nombre .pie');
+      if (pie) pie.textContent = ' · ' + T.linea + ' ' + sitio.lineas[0];
+    });
     else if (sitio && sitio.lineas) queueMicrotask(marcarSitio);
     else if (otro) queueMicrotask(() => detalle.replaceChildren(p(ej && ej.carpeta ? T.sitioCarpeta : enInicio ? T.sitioInicio : T.sitioOtro, 'pie')));
-    else if (primero && numerar) queueMicrotask(() => marcar(primero[1]));
+    else if (primero && numerar) queueMicrotask(() => marcarSolo(primero[1]));
     return h('div', { class: 'mficha' }, h('div', { class: 'mficha__campos' }, ul, detalle), muestra, reglas);
   }
 

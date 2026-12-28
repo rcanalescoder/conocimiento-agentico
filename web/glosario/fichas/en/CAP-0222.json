@@ -33,7 +33,7 @@
     {
       "titulo": "Change contracts without breaking consumers",
       "texto": "Add the new without removing the old, publish the incompatible version as a new one and rehearse how to roll back before deploying.",
-      "pieza": "P-047"
+      "pieza": "S-versiones-coordinadas"
     },
     {
       "titulo": "Combine the contract with contract tests in CI",
@@ -48,5 +48,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 4, pages 102 and 104 (Spanish edition).",
-  "huella": "b4898b15de83623c"
+  "huella": "d44f40db04615ca1"
 }

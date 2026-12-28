@@ -118,29 +118,33 @@ function contextOf(file, root) {
   const documents = values.agreements.filter((c) => existsSync(join(root, c))).flatMap((c) =>
     readdirSync(join(root, c), { recursive: true }).map((f) => `${c}/${String(f).split(sep).join('/')}`)
       .filter((f) => /\.(md|json|ya?ml)$/i.test(f)).map((f) => ({ f, text: read(join(root, f)) })));
+  // What is a decision and what is a requirement is known by the folder or, if project.json sets others, by the identifier inside them.
+  const isDecision = (d) => /(^|\/)adr\//i.test(d.f) || /^adr-\d+/i.test(basename(d.f)) || /^(id:[ \t]*["']?|#[ \t]*)ADR-\d+/m.test(d.text);
+  // A contract is not a requirement even if it is in Markdown.
+  const isRequirement = (d) => /\.md$/i.test(d.f) && !isDecision(d) && !/(^|\/)contracts\//i.test(d.f) && (/(^|\/)specs\//i.test(d.f) || /^id:/m.test(d.text));
   const found = new Set(documents.filter((d) => names(d.text, file)));
   // Those that name it only by its name are shown with that warning: there may be another file with the same name.
   const byName = new Set(documents.filter((d) => !found.has(d) && namesWithoutFolder(d.text, file)));
   for (const d of byName) found.add(d);
   // The decisions each requirement found refers to: is-governed-by: ADR-003 → adr/003-….md
   for (const d of [...found]) for (const [, n] of d.text.matchAll(/\bADR-(\d+)\b/g))
-    for (const a of documents) if (a.f.startsWith('adr/') && new RegExp(`^(adr-)?0*${Number(n)}\\b`, 'i').test(basename(a.f))) found.add(a);
+    for (const a of documents) if (isDecision(a) && new RegExp(`^(adr-)?0*${Number(n)}\\b`, 'i').test(basename(a.f))) found.add(a);
 
   // A requirement is said to have an approved test or not, before the summary, so that it does not depend on where it is cut.
   // All that is known is whether the requirement appears in that list, comments aside. If the list does not exist, nothing is said.
   const approved = existsSync(join(root, values.approved)) ? read(join(root, values.approved)).replace(/(^|\s)#.*$/gm, '') : null;
   const test = (d) => {
-    if (approved === null || !/^specs\/.*\.md$/i.test(d.f)) return '';
+    if (approved === null || !isRequirement(d)) return '';
     const id = (d.text.match(/^id:\s*["']?([\w.-]+)/m) || [])[1] || basename(d.f, '.md');
     const listed = new RegExp(`(?:^|[{,])[ \\t]*(?:-[ \\t]+)?["']?requirement["']?[ \\t]*:[ \\t]*["']?${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`, 'm').test(approved);
     return listed ? ` (listed in ${values.approved}: it has an approved test)` : ` (not listed in ${values.approved}: no approved test)`;
   };
   const line = (d) => `- ${d.f}${test(d)}${byName.has(d) ? ' (names it only by its name, without a folder: check that it is this file)' : ''}` +
-    (d.f.endsWith('.md') ? ': ' + (d.f.startsWith('adr/') ? ofDecision(d.text) : summary(d.text)) : '');
+    (d.f.endsWith('.md') ? ': ' + (isDecision(d) ? ofDecision(d.text) : summary(d.text)) : '');
 
   if (found.size) {
     // Decisions come first: they are the hardest to see in the code. For what does not fit, the path is given so that it can be opened.
-    const order = [...found].sort((a, b) => b.f.startsWith('adr/') - a.f.startsWith('adr/'));
+    const order = [...found].sort((a, b) => isDecision(b) - isDecision(a));
     const list = order.slice(0, MAXIMUM).map(line), rest = order.slice(MAXIMUM, MAXIMUM + REST).map((d) => d.f);
     if (rest.length) list.push(`- These name it too, and have to be opened to see what they say: ${rest.join(', ')}${order.length > MAXIMUM + REST ? ` and ${order.length - MAXIMUM - REST} more` : ''}.`);
     return `Before changing ${file}, take into account what has already been agreed about it:\n${list.join('\n')}\nIf the change does not fit with any of this, say so before going on.`;

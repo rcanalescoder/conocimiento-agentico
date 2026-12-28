@@ -33,8 +33,8 @@
     },
     {
       "titulo": "Haz que la aplicación muestre su versión",
-      "texto": "Si quien se queja puede decirte qué versión tiene, la incidencia se puede relacionar con lo que esa versión prometía. La petición de versionado añade el número en el mismo commit y una etiqueta de Git, y pide que la aplicación lo muestre.",
-      "pieza": "P-046"
+      "texto": "Si quien se queja puede decirte qué versión tiene, la incidencia se puede relacionar con lo que esa versión prometía. La skill pone el número en el mismo commit y pide que la aplicación lo muestre al arrancar y en sus registros.",
+      "pieza": "S-versiones-coordinadas"
     },
     {
       "titulo": "Convierte un requisito de rendimiento en una prueba con su entorno",

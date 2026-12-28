@@ -29,9 +29,9 @@
       "pieza": "S-contrastar"
     },
     {
-      "titulo": "Use the short prompt if you have no skills",
-      "texto": "In a single step it looks for requirements with no code or test and for code with no requirement. It is less detailed, and enough for a small change.",
-      "pieza": "P-120"
+      "titulo": "Use it before programming too",
+      "texto": "With the documents written and no code yet, the same skill cross-checks requirements and tasks, and points out terms with two meanings and anything that contradicts the project’s rules.",
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Decide what to do with the surplus",
@@ -46,5 +46,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 13 and appendices A and C, pages 294, 376, 381, 408 and 455 (Spanish edition).",
-  "huella": "e9389325ac255903"
+  "huella": "f5a4f147c4e43322"
 }

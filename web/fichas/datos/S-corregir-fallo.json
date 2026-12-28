@@ -1,6 +1,6 @@
 {
  "id": "S-corregir-fallo",
- "version": "1.2",
+ "version": "1.3",
  "modelo": {
   "crea": [
    "proposal",
@@ -27,7 +27,7 @@
   "despues": "El agente describe el fallo, Marta lo confirma y una prueba con la devolución de 12,50 € falla. Corrige solo el cálculo, pasa todas las pruebas y deja esa en el proyecto para los cambios siguientes.",
   "queda": "La prueba en tests/, la corrección en src/ y las tres descripciones en el fichero proposal.md de la carpeta del cambio. Si vigila una regla aprobada, queda anotada además en la lista de pruebas protegidas.",
   "comprobar": "Pide ver la prueba fallando antes del arreglo y pasando después. Deshaz la corrección un momento: la prueba tiene que volver a fallar por la devolución que no se resta.",
-  "noUsar": "Si la aplicación hace lo acordado y quieres una regla distinta, eso es cambiar la regla. Tampoco si esa parte no tiene pruebas: primero hay que escribir las que recojan lo que hace hoy.",
+  "noUsar": "Si la aplicación hace lo acordado y quieres una regla distinta, eso es cambiar la regla. Tampoco si esa parte no tiene pruebas ni una regla aprobada: primero hay que escribir las que recojan lo que hace hoy.",
   "modelo": "Lee el requisito afectado, crea la propuesta con las tres descripciones y la prueba, y apunta la prueba como protegida si vigila una regla aprobada.",
   "negocio": "Protege que cada devolución se reste del total del mes, tal como estaba acordado, sin cambiar de paso ninguna otra cuenta."
  },
@@ -37,7 +37,7 @@
   "despues": "The agent describes the defect, Marta confirms it and a test with the €12.50 refund fails. It fixes only the calculation, runs all the tests and leaves that one in the project for later changes.",
   "queda": "The test in tests/, the fix in src/ and the three descriptions in the proposal.md file in the change folder. If it watches over an approved rule, it is also recorded in the list of protected tests.",
   "comprobar": "Ask to see the test failing before the fix and passing afterwards. Undo the fix for a moment: the test has to fail again because the refund is not subtracted.",
-  "noUsar": "If the application does what was agreed and you want a different rule, that is changing the rule. Nor if that part has no tests: first write ones that record what it does today.",
+  "noUsar": "If the application does what was agreed and you want a different rule, that is changing the rule. Nor if that part has neither tests nor an approved rule: first write ones that record what it does today.",
   "modelo": "It reads the affected requirement, creates the proposal with the three descriptions and the test, and records the test as protected if it watches over an approved rule.",
   "negocio": "It makes sure every refund is subtracted from the monthly total, as agreed, without altering any other calculation along the way."
  }

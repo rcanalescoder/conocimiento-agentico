@@ -33,7 +33,7 @@
     {
       "titulo": "Compara de vez en cuando el código con el documento",
       "texto": "Pide al agente una comparación entre lo implementado y lo acordado, sin que corrija nada, y revisa las diferencias. Es la forma de ver la deriva antes de que pase meses.",
-      "pieza": "P-120"
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Pasa a la especificación anclada cuando el proyecto crezca",

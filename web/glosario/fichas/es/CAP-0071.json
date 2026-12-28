@@ -35,8 +35,8 @@
     },
     {
       "titulo": "Revisa también los documentos del cambio",
-      "texto": "Si trabajas con una especificación, un plan y una lista de tareas, esta petición busca requisitos sin tarea, tareas sin requisito y palabras con dos sentidos.",
-      "pieza": "P-103"
+      "texto": "Si trabajas con una especificación, un plan y una lista de tareas, esta skill busca requisitos sin tarea, tareas sin requisito y palabras con dos sentidos.",
+      "pieza": "S-contrastar"
     }
   ],
   "relacionadas": [

@@ -3,7 +3,7 @@ name: planificar
 description: Escribir el plan de un cambio, contrastarlo con la constitución y dividirlo en tareas pequeñas que anotan los requisitos que cubren. Usar cuando los deltas del cambio estén ratificados y antes de la primera edición de código.
 ---
 
-Versión: 1.1
+Versión: 1.4
 
 No usar cuando: los deltas no están ratificados (antes va proponer-cambio) o el cambio no toca el comportamiento.
 

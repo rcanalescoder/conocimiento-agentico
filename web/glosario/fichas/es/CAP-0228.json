@@ -23,7 +23,7 @@
     {
       "titulo": "Ensaya la vuelta atrás antes de necesitarla",
       "texto": "Despliega la versión nueva, vuelve a la anterior y comprueba que arranca con los datos ya migrados. Haz copia de seguridad antes de tocar datos.",
-      "pieza": "P-047"
+      "pieza": "S-versiones-coordinadas"
     },
     {
       "titulo": "Pide el montaje con confirmaciones",

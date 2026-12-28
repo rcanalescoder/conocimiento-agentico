@@ -30,7 +30,7 @@
     {
       "titulo": "Pregunta qué decisiones quedan sin tomar antes de pedir el código",
       "texto": "Antes de implementar algo nuevo, pide la lista de lo que la especificación no resuelve al combinarlo con las reglas que ya existen, con lo que haría el código si nadie decide nada. Esas preguntas son la parte esencial, y las respondes tú.",
-      "pieza": "P-003"
+      "pieza": "S-aclarar"
     },
     {
       "titulo": "Sustituye las palabras sin medida por una cifra",

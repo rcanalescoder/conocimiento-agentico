@@ -31,8 +31,8 @@
   "recomendaciones": [
     {
       "titulo": "Ask for every value in the model to carry its unit",
-      "texto": "When the agent proposes the domain model, ask it to state the units of each value object that represents a quantity and to explain why it considers it a value and not an entity. The prompt mentions docs/glossary.md and docs/domain-model.md: if you do not have them, create them or remove those references.",
-      "pieza": "P-010"
+      "texto": "When the agent proposes the domain model, ask it to state the units of each value object that represents a quantity and to explain why it considers it a value and not an entity. The skill takes the terms from docs/glossary.md and leaves the model in docs/domain-model.md; if you do not have them, it creates them.",
+      "pieza": "S-modelo-dominio"
     },
     {
       "titulo": "Write the unit in the name and in the specification",
@@ -55,5 +55,5 @@
     }
   ],
   "libro": "Chapter 3, page 73 (Spanish edition).",
-  "huella": "be53f8de78bf84a1"
+  "huella": "1cea54dab821fee7"
 }

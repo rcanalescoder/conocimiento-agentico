@@ -32,9 +32,8 @@
       "pieza": "P-024"
     },
     {
-      "titulo": "Have the agent check after every edit",
-      "texto": "Ask it to run the formatter and the quick tests after every edit to the code. For that to happen without you having to remember each time, it has to be configured as a project hook.",
-      "pieza": "P-039"
+      "titulo": "Check automatically after every edit",
+      "texto": "The catalogue’s hook H-03, pending review, runs the formatter and the quick tests after every edit to the code, without you having to remember each time. It only has to be installed in the project."
     },
     {
       "titulo": "Save the plan and compare the diff with it at the end",
@@ -50,5 +49,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 5, page 135 (Spanish edition).",
-  "huella": "aa151046980e8802"
+  "huella": "95786cf3980cde7b"
 }

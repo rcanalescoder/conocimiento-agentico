@@ -54,7 +54,7 @@
     {
       "titulo": "Que el informe enlace el registro de la ejecución",
       "texto": "Al cerrar una tarea, pide el registro capturado por quien ejecutó las pruebas, con el comando, el commit y el resultado. Un resumen redactado por el agente no debe presentarse como prueba independiente.",
-      "pieza": "P-062"
+      "pieza": "S-cierre"
     },
     {
       "titulo": "Lista lo que ninguna prueba comprueba",

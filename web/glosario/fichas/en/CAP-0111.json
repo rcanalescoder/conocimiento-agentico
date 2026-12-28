@@ -64,8 +64,8 @@
   "recomendaciones": [
     {
       "titulo": "Ask it to explain the number it chooses",
-      "texto": "Use this prompt at the end of each change. The agent compares what the program offers with the earlier version, writes why it has chosen that number and asks when it is not sure whether it breaks something.",
-      "pieza": "P-046"
+      "texto": "Use this skill at the end of each change. The agent compares what the program offers with the earlier version, writes why it has chosen that number and asks when it is not sure whether it breaks something.",
+      "pieza": "S-versiones-coordinadas"
     },
     {
       "titulo": "Coordinate program, data and services",
@@ -86,5 +86,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 6 and appendices A and C, pages 168, 169, 170, 372, 406, 407 and 455 (Spanish edition).",
-  "huella": "1cee62607c3bafc9"
+  "huella": "9f9cd4209ac20c86"
 }

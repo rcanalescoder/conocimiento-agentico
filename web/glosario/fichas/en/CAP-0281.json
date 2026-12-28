@@ -30,7 +30,7 @@
     {
       "titulo": "Ask which decisions are still open before requesting the code",
       "texto": "Before implementing something new, ask for the list of what the specification does not settle when it is combined with the rules that already exist, together with what the code would do if nobody decides anything. Those questions are the essential part, and you answer them.",
-      "pieza": "P-003"
+      "pieza": "S-aclarar"
     },
     {
       "titulo": "Replace words without a measure with a figure",
@@ -61,5 +61,5 @@
     }
   ],
   "libro": "Chapter 3, page 65 (Spanish edition).",
-  "huella": "ae1b9b22f96a2d1c"
+  "huella": "3a7cd64fca55953d"
 }

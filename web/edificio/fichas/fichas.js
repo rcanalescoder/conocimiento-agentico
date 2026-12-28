@@ -15,7 +15,7 @@
       caso: 'La aplicación de ejemplo', hace: 'Qué hace', cifras: 'Las cifras que se repiten',
       introDoc: 'Elige un documento del modelo y verás qué piezas lo crean, lo cambian o lo leen.', crea: 'Crea', cambia: 'Cambia', lee: 'Lee', creaL: 'Piezas que lo crean', cambiaL: 'Piezas que lo cambian', leeL: 'Piezas que lo leen',
       noDoc: 'Ninguna pieza lo toca de forma directa.', enModelo: 'Ver el documento en el modelo',
-      introCho: 'Hay piezas que piden cosas distintas en el mismo momento. Aquí ves cada caso y qué hacer con él.',
+      introCho: 'Hay piezas que piden cosas distintas en el mismo momento. Aquí ves cada caso y qué hacer con él.', nadaCho: 'Hemos leído las piezas del catálogo unas contra otras y no hay dos que pidan cosas distintas en el mismo momento. Cuando una necesita que otra vaya antes, lo dice su propio texto. Si encontramos un choque, aparecerá aquí con lo que hay que hacer.',
       contradice: 'Se contradicen', repite: 'Hacen lo mismo', orden: 'Importa el orden', carga: 'Juntas pesan demasiado',
       contradiceD: 'Dan instrucciones que no se pueden cumplir a la vez.', repiteD: 'Con una de las dos basta para el mismo trabajo.', ordenD: 'Funcionan juntas si se usan una detrás de otra.', cargaD: 'Las dos a la vez alargan el trabajo o llenan el contexto del agente.',
       primero: 'Primero', despuesDe: 'Después', queHacer: 'Qué hacer',
@@ -39,7 +39,7 @@
       caso: 'The example application', hace: 'What it does', cifras: 'The figures that come up again',
       introDoc: 'Choose a document in the model to see which items create, change or read it.', crea: 'Creates', cambia: 'Changes', lee: 'Reads', creaL: 'Items that create it', cambiaL: 'Items that change it', leeL: 'Items that read it',
       noDoc: 'No item touches it directly.', enModelo: 'See the document in the model',
-      introCho: 'Some items ask for different things at the same moment. Here is each case and what to do about it.',
+      introCho: 'Some items ask for different things at the same moment. Here is each case and what to do about it.', nadaCho: 'We have read the catalogue items against one another, and no two ask for different things at the same moment. When one needs another to go first, its own text says so. If we find a clash, it will appear here with what to do about it.',
       contradice: 'They contradict each other', repite: 'They do the same job', orden: 'The order matters', carga: 'Too much together',
       contradiceD: 'Their instructions cannot both be followed at once.', repiteD: 'One of the two is enough for the same job.', ordenD: 'They work together if used one after the other.', cargaD: 'Using both at once slows the work or fills the agent’s context.',
       primero: 'First', despuesDe: 'Then', queHacer: 'What to do',
@@ -118,6 +118,7 @@
   const signo = c => `<span class="fc-signo fc-signo--${c}"><svg viewBox="0 0 32 24" aria-hidden="true">${SIGNO[c]}</svg></span>`;
   const tarjeta = c => `<article class="fc-choque fc-choque--${c.tipo}"><div class="fc-choque__piezas">${lado(c.a, c.tipo === 'orden' ? T('primero') : '')}${signo(c.tipo)}${lado(c.b, c.tipo === 'orden' ? T('despuesDe') : '')}</div><p>${texto(c.que)}</p><p class="fc-regla"><strong>${T('queHacer')}.</strong> ${texto(c.regla)}</p></article>`;
   function vistaChoques() {
+    if (!D.choques.length) return `<p class="fc-intro">${T('nadaCho')}</p>`;
     return `<p class="fc-intro">${T('introCho')}</p>${['contradice', 'orden', 'repite', 'carga'].map(k => [k, D.choques.filter(c => c.tipo === k)]).filter(x => x[1].length).map(([k, l]) => `<section class="fc-grupo"><div class="gl-fila"><h2>${T(k)}</h2><small>${l.length}</small></div><p>${T(k + 'D')}</p><div class="fc-choques">${l.map(tarjeta).join('')}</div></section>`).join('')}`;
   }
 

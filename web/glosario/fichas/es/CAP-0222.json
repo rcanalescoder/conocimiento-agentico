@@ -33,7 +33,7 @@
     {
       "titulo": "Cambia los contratos sin romper a los consumidores",
       "texto": "Añade lo nuevo sin quitar lo viejo, publica la versión incompatible como una nueva y ensaya cómo volver atrás antes de desplegar.",
-      "pieza": "P-047"
+      "pieza": "S-versiones-coordinadas"
     },
     {
       "titulo": "Combina el contrato con pruebas de contrato en la CI",

@@ -32,8 +32,8 @@
     },
     {
       "titulo": "Rehearse the rollback before you need it",
-      "texto": "Ask the agent to write the steps for going back to the previous version and to rehearse them in the test environment. The prompt also covers data compatibility and backups before migrating, which goes beyond the smoke test.",
-      "pieza": "P-047"
+      "texto": "Ask the agent to write the steps for going back to the previous version and to rehearse them in the test environment. The skill also covers data compatibility and backups before migrating, which goes beyond the smoke test.",
+      "pieza": "S-versiones-coordinadas"
     },
     {
       "titulo": "Connect the failure to the rollback",
@@ -47,5 +47,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 6, page 157 (Spanish edition).",
-  "huella": "b12970652484bd3e"
+  "huella": "d6bb1b7890f8ae67"
 }

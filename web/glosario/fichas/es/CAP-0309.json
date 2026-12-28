@@ -38,8 +38,8 @@
     },
     {
       "titulo": "Contrasta lo hecho con lo acordado antes de revisar",
-      "texto": "Cuando las tareas estén hechas, pide una comparación entre la implementación y los cambios aprobados: qué requisitos no tienen código ni prueba y qué código no responde a ningún requisito. La petición pide no corregir nada, de modo que las decisiones siguen siendo tuyas.",
-      "pieza": "P-120"
+      "texto": "Cuando las tareas estén hechas, pide una comparación entre la implementación y los cambios aprobados: qué requisitos no tienen código ni prueba y qué código no responde a ningún requisito. La skill no corrige nada, de modo que las decisiones siguen siendo tuyas.",
+      "pieza": "S-contrastar"
     }
   ],
   "relacionadas": [

@@ -293,10 +293,10 @@ test('el paquete conserva una sola petición de inicio y los destinos que fija e
   assert.ok(inicio.alias.includes('P-151'));
   assert.ok(!indice.piezas.some(p => p.id === 'P-151'));
   assert.equal(huellaDe(Buffer.from(inicio.contenido)), inicio.huella);
-  const { plantillas } = JSON.parse(indice.metodo.esquema.contenido);
+  const { templates } = JSON.parse(indice.metodo.esquema.contenido);
   for (const p of indice.metodo.plantillas) {
     const nombre = path.basename(p.es.fichero);
-    assert.equal(p.seCopiaA, plantillas.lista[nombre].seCopiaA || plantillas.carpetaEnElProyecto + nombre);
+    assert.equal(p.seCopiaA, templates.list[nombre]['copied-to'] || templates['project-folder'] + nombre);
   }
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'inicio-'));
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
@@ -546,10 +546,10 @@ test('invisibles: también se revisan el esquema y las plantillas del método', 
     fs.writeFileSync(plantilla, 'Primera\nSegunda\u00AD\n');
     const esquema = path.join(raiz, 'catalog/metodo/esquema.json');
     const e = JSON.parse(fs.readFileSync(esquema, 'utf8'));
-    fs.writeFileSync(esquema, JSON.stringify({ ...e, nota: 'XX' }, null, 2).replace('"XX"', '"a\\u2066b"'));
+    fs.writeFileSync(esquema, JSON.stringify({ ...e, note: 'XX' }, null, 2).replace('"XX"', '"a\\u2066b"'));
     const errores = leerCapa(path.join(raiz, 'catalog'), 'libro').errores;
     assert.ok(hay(errores, new RegExp(`^\\[invisible\\] catalog/metodo/plantillas/es/${path.basename(plantilla).replace('.', '\\.')}:2 U\\+00AD:`)), errores.join(' | '));
-    assert.ok(hay(errores, /^\[invisible\] catalog\/metodo\/esquema\.json \(nota\) U\+2066: .*escape/), errores.join(' | '));
+    assert.ok(hay(errores, /^\[invisible\] catalog\/metodo\/esquema\.json \(note\) U\+2066: .*escape/), errores.join(' | '));
   } finally { fs.rmSync(raiz, { recursive: true, force: true }); }
 });
 

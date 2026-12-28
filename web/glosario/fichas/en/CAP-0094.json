@@ -30,13 +30,13 @@
     },
     {
       "titulo": "Close with a note for the reviewer",
-      "texto": "This prompt asks for an explanation of what changed, in which requirement and in which part of the code, with two or three questions that the reviewer must be able to answer.",
-      "pieza": "P-063"
+      "texto": "This skill asks for an explanation of what changed, in which requirement and in which part of the code, with two or three questions that the reviewer must be able to answer.",
+      "pieza": "S-cierre"
     },
     {
       "titulo": "Link to what was run",
-      "texto": "This other one asks for the facts that prove the work: what was read, what was touched, the command launched and its result.",
-      "pieza": "P-062"
+      "texto": "The same skill leaves in the note the facts that prove the work: what was read, what was touched, the command launched and its result.",
+      "pieza": "S-cierre"
     },
     {
       "titulo": "Ask for a quick summary before committing",
@@ -52,5 +52,5 @@
   ],
   "fuentes": [],
   "libro": "Chapters 5, 9 and 18 and appendices A, B and C, pages 133, 205, 212, 213, 338, 384, 387, 424, 452, 455 and 460 (Spanish edition).",
-  "huella": "0e8210730d267b75"
+  "huella": "a243426d9044cf6d"
 }

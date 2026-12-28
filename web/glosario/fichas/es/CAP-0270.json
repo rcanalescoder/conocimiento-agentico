@@ -63,8 +63,8 @@
     },
     {
       "titulo": "Revisa los tres sin modificarlos",
-      "texto": "Antes de implementar, pide que contraste los tres documentos y señale qué requisito no tiene tarea, qué tarea no corresponde a ningún requisito y qué término se usa con dos significados. La petición está escrita para spec.md, plan.md y tasks.md de Spec Kit, así que cambia esos nombres por los de Kiro.",
-      "pieza": "P-103"
+      "texto": "Antes de implementar, pide que contraste los tres documentos y señale qué requisito no tiene tarea, qué tarea no corresponde a ningún requisito y qué término se usa con dos significados. La skill lee spec.md, plan.md y tasks.md. Si usas Kiro, dile que los requisitos están en requirements.md y el plan en design.md.",
+      "pieza": "S-contrastar"
     }
   ],
   "relacionadas": [

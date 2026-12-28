@@ -54,6 +54,10 @@ window.PETICION_INICIAL = {
     [
      0,
      " Dime también qué queda sin comprobar."
+    ],
+    [
+     1,
+     " Esta guía explica el método para una aplicación nueva y se usa como consulta: para empezar está la petición de inicio (P-150). Si ya la estás siguiendo, manda ella en la primera versión, que se construye sin parar a que yo ratifique cada requisito. La ratificación previa que se pide aquí vale para cada cambio posterior sobre algo ya acordado."
     ]
    ]
   },
@@ -63,11 +67,11 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      0,
-     "Pídeme lo que quiero que haga la aplicación y hazme alguna propuesta de funcionamiento. Si tienes dudas, pregúntamelas todas juntas antes de construir nada. "
+     "Pídeme lo que quiero que haga la aplicación y hazme alguna propuesta de funcionamiento. Si tienes dudas, pregúntamelas todas juntas"
     ],
     [
      1,
-     "Pregúntame por lo que tiene que hacer la aplicación, con ejemplos; las decisiones técnicas propónmelas tú, dime por qué y apúntalas. Antes de escribir código de la aplicación, deja el proyecto preparado como te cuento aquí. Si tienes el catálogo de hardMent, conectado o descargado, consulta los pasos de P-142 para saber qué pieza corresponde a cada uno. Usa esas piezas antes de escribir las tuyas y copia sus programas sin cambiarles nada: lo que haya que adaptar a este proyecto (carpetas, tipos de fichero, la orden de las pruebas) va en el fichero project.json, que se coloca junto a ellos. Las skills se instalan en .agents/skills/ para Codex y en .claude/skills/ para Claude Code (con ambas herramientas, copias idénticas sin enlaces simbólicos) y, si tu herramienta no admite skills, avísame y enlaza los procedimientos desde las instrucciones del proyecto. Si alguna no encaja en este proyecto o el catálogo la da como propuesta sin revisar, dímelo antes de usarla. Al terminar, dime cuáles has usado y cuáles has adaptado."
+     ", con tu recomendación en cada una, y mientras contesto avanza en lo que no dependa de ellas. Pregúntame por lo que tiene que hacer la aplicación, con ejemplos; las decisiones técnicas propónmelas tú, dime por qué y apúntalas. Antes de escribir código de la aplicación, deja el proyecto preparado como te cuento aquí. Si tienes el catálogo de hardMent, conectado o descargado, consulta los pasos de P-142 para saber qué pieza corresponde a cada uno. Usa esas piezas antes de escribir las tuyas y copia sus programas sin cambiarles nada: lo que haya que adaptar a este proyecto (carpetas, tipos de fichero, la orden de las pruebas) va en el fichero project.json, que se coloca junto a ellos. Las skills se instalan en .agents/skills/ para Codex y en .claude/skills/ para Claude Code (con ambas herramientas, copias idénticas sin enlaces simbólicos) y, si tu herramienta no admite skills, avísame y enlaza los procedimientos desde las instrucciones del proyecto. Si alguna no encaja en este proyecto o el catálogo la da como propuesta sin revisar, dímelo antes de usarla. Al terminar, dime cuáles has usado y cuáles has adaptado."
     ]
    ],
    "piezas": [
@@ -111,7 +115,7 @@ window.PETICION_INICIAL = {
    "piezas": [
     "P-017",
     "P-021",
-    "P-010"
+    "S-modelo-dominio"
    ]
   },
   {
@@ -120,7 +124,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "Crea también estas carpetas y pon en cada una un README.md con la ruta como título, una línea en blanco y otra que diga qué guarda. En intentions, el propósito (purpose.md) y cada petición mía tal como llegó (INT-0001.md, INT-0002.md y así); en la bitácora basta con enlazarla. En specs, cada requisito en su propia ficha y cada ficha en la carpeta de su tema, como specs/game/FR-018.md. La ficha sigue la plantilla requirement.md y empieza con una cabecera que puedan leer los programas: su identificador, su versión, su estado (status, que puede ser proposed, ratified o deprecated si se retira), quién decide (owner), quién lo ratificó y cuándo (ratified-by y ratified-at) y los enlaces (relations) a la petición, las decisiones que lo condicionan y el código que lo cumple. Debajo, una frase que diga en qué situación pasa qué. En cases/ guarda los casos y resultados esperados por requisito siguiendo la plantilla cases.md (por ejemplo, cases/FR-018.md), usa su tabla si la prueba necesita leerlos como datos y empieza el nombre de la prueba por el identificador completo del caso, como FR-018-C03. En contracts, los contratos. En adr/ADR-NNN.md, cada decisión técnica con su motivo y las opciones descartadas. Si una decisión prohíbe o exige algo, apunta en ella, en un apartado que se llame «Cómo se comprueba», con qué comprobación se vigila; si no hay ninguna, escríbelo ahí y dímelo al proponérmela. En tests/ guarda las pruebas e inicia tests/protected-tests.yaml solo con un comentario hasta que haya casos reales, usando la plantilla como referencia para una entrada por caso ratificado (requisito, caso, versión, prueba, valor esperado y responsable). En changes/<cambio>/ abre proposal.md, deltas.md (qué requisitos añade, modifica o quita), plan.md y tasks.md, guarda la evidencia en execution.json y las observaciones en observed.md cuando las haya, y añade closing.md antes de pasar el cambio integrado a changes/archive/. En docs/domain-model.md describe las cosas de la aplicación y cómo se relacionan, y en docs/templates/ copia sin cambios las plantillas que uses del catálogo, salvo protected-tests.yaml. Lo que vale hoy es lo que está ratificado en la rama principal; lo que hay en changes es una propuesta. Escribe cada dato en un solo sitio y enlázalo desde los demás. En docs/model/ va el modelo del proyecto, que fija qué carpetas, ficheros y cabeceras tiene y cómo se enlazan entre sí. Consíguelo antes de escribir código: si tienes el catálogo de hardMent conectado, llama a su herramienta kit con que = modelo, que te da la dirección de la descarga, su huella y la lista de ficheros; si no, baja https://hardment.com/catalogosdd/modelo/descargas/modelo-materiales.zip y comprueba que su huella sha256 es la que da el catálogo (https://hardment.com/catalogosdd/catalogo.json, en kit.modelo). Copia sin cambiarlos en docs/model/ el fichero model.json y el comprobador que trae la descarga, con los programas que necesita y sus proyectos de ejemplo (si algún fichero es grande, pídelo a la herramienta por trozos, con desde y hasta, uniendo los trozos y comprobando que su huella es la del fichero entero que da cada respuesta; o sácalos del zip). Después prepara la orden check-model para que ejecute ese comprobador sobre el proyecto, protégela como la orden check y no la des por buena hasta que pase sin errores los proyectos de ejemplo; enséñame el resultado."
+     "Crea también estas carpetas y pon en cada una un README.md con la ruta como título, una línea en blanco y otra que diga qué guarda. En intentions, el propósito (purpose.md) y cada petición mía tal como llegó, sin claves ni datos que identifiquen a nadie (INT-0001.md, INT-0002.md y así); en la bitácora basta con enlazarla. En specs, cada requisito en su propia ficha y cada ficha en la carpeta de su tema, como specs/game/FR-018.md. La ficha sigue la plantilla requirement.md y empieza con una cabecera que puedan leer los programas: su identificador, su versión, su estado (status, que puede ser proposed, ratified o deprecated si se retira), quién decide (owner), quién lo ratificó y cuándo (ratified-by y ratified-at) y los enlaces (relations) a la petición, las decisiones que lo condicionan y el código que lo cumple. Debajo, una frase que diga en qué situación pasa qué. En cases/ guarda los casos y resultados esperados por requisito siguiendo la plantilla cases.md (por ejemplo, cases/FR-018.md), usa su tabla si la prueba necesita leerlos como datos y empieza el nombre de la prueba por el identificador completo del caso, como FR-018-C03. En contracts, los contratos. En adr/ADR-NNN.md, cada decisión técnica con su motivo y las opciones descartadas. Si una decisión prohíbe o exige algo, apunta en ella, en un apartado que se llame «Cómo se comprueba», con qué comprobación se vigila; si no hay ninguna, escríbelo ahí y dímelo al proponérmela. En tests/ guarda las pruebas e inicia tests/protected-tests.yaml solo con un comentario hasta que haya casos reales, usando la plantilla como referencia para una entrada por caso ratificado (requisito, caso, versión, prueba, valor esperado y responsable). En changes/<cambio>/ abre proposal.md, deltas.md (qué requisitos añade, modifica o quita), plan.md y tasks.md, guarda la evidencia en execution.json y las observaciones en observed.md cuando las haya, y añade closing.md antes de pasar el cambio integrado a changes/archive/. En docs/domain-model.md describe las cosas de la aplicación y cómo se relacionan, y en docs/templates/ copia sin cambios las plantillas que uses del catálogo, salvo protected-tests.yaml. Lo que vale hoy es lo que está ratificado en la rama principal; lo que hay en changes es una propuesta. Escribe cada dato en un solo sitio y enlázalo desde los demás. En docs/model/ va el modelo del proyecto, que fija qué carpetas, ficheros y cabeceras tiene y cómo se enlazan entre sí. Consíguelo antes de escribir código: si tienes el catálogo de hardMent conectado, llama a su herramienta kit con que = modelo, que te da la dirección de la descarga, su huella y la lista de ficheros; si no, baja https://hardment.com/catalogosdd/modelo/descargas/modelo-materiales.zip y comprueba que su huella sha256 es la que da el catálogo (https://hardment.com/catalogosdd/catalogo.json, en kit.modelo). Copia sin cambiarlos en docs/model/ el fichero model.json y el comprobador que trae la descarga, con los programas que necesita y sus proyectos de ejemplo (si algún fichero es grande, pídelo a la herramienta por trozos, con desde y hasta, uniendo los trozos y comprobando que su huella es la del fichero entero que da cada respuesta; o sácalos del zip). Después prepara la orden check-model para que ejecute ese comprobador sobre el proyecto, protégela como la orden check y no la des por buena hasta que pase sin errores los proyectos de ejemplo; enséñame el resultado."
     ]
    ],
    "piezas": [
@@ -133,7 +137,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "Para cada cambio sigue este orden: guarda la petición, busca qué requisitos, decisiones y contratos la tocan, acláramela con ejemplos, escribe en changes/<cambio>/deltas.md el requisito con sus casos y espera a que yo lo ratifique. Después pásalos a specs y cases y escribe las pruebas."
+     "Para cada cambio sobre algo ya acordado sigue este orden: guarda la petición, busca qué requisitos, decisiones y contratos la tocan, acláramela con ejemplos, escribe en changes/<cambio>/deltas.md el requisito con sus casos y espera a que yo lo ratifique. Después pásalos a specs y cases y escribe las pruebas."
     ],
     [
      0,
@@ -189,8 +193,7 @@ window.PETICION_INICIAL = {
    ],
    "piezas": [
     "P-043",
-    "P-141",
-    "P-140"
+    "P-141"
    ]
   },
   {
@@ -212,7 +215,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "Para cada requisito aprobado que tenga prueba, comprueba una vez que esa prueba lo vigila de verdad: por cada cosa que promete el requisito, haz a propósito que el código la incumpla, enséñame que la prueba falla por eso, deja el código como estaba y apunta qué rompiste (change), la fecha (date, AAAA-MM-DD) y la ruta de la prueba que lo detectó (detected-by, igual que test) en el campo deliberate-failure de su entrada en tests/protected-tests.yaml."
+     "Para cada requisito aprobado que tenga prueba, comprueba una vez que esa prueba lo vigila de verdad: en una copia temporal del proyecto y nunca en la carpeta de trabajo, haz a propósito que el código incumpla cada cosa que promete el requisito, enséñame que la prueba falla por eso, borra la copia y apunta qué rompiste (change), la fecha (date, AAAA-MM-DD) y la ruta de la prueba que lo detectó (detected-by, igual que test) en el campo deliberate-failure de su entrada en tests/protected-tests.yaml."
     ]
    ],
    "piezas": [
@@ -250,7 +253,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      0,
-     "Quiero tres skills en el proyecto. La primera se llama comprobar-dependencias: revisa qué versión tenemos de cada biblioteca, si sigue teniendo soporte y qué actualizaciones compatibles hay, separando las de seguridad de las que rompen algo, y me enseña qué cambiaría antes de actualizar nada. La segunda, detectar-vulnerabilidades, consulta un servicio de internet que registre vulnerabilidades conocidas, enviándole solo el nombre y la versión de cada biblioteca, y me dice cuáles nos afectan. La tercera, documentar, actualiza la documentación del proyecto con lo que ya funciona, redactada para que una persona de negocio entienda los cambios."
+     "Quiero tres skills en el proyecto. La primera se llama comprobar-dependencias: revisa qué versión tenemos de cada biblioteca, si sigue teniendo soporte y qué actualizaciones compatibles hay, separando las de seguridad de las que rompen algo, y me enseña qué cambiaría antes de actualizar nada. La segunda, detectar-vulnerabilidades, consulta un servicio de internet que registre vulnerabilidades conocidas, enviándole solo el nombre y la versión de cada biblioteca, con el registro del que procede, y me dice cuáles nos afectan. La tercera, documentar, actualiza la documentación del proyecto con lo que ya funciona, redactada para que una persona de negocio entienda los cambios."
     ]
    ],
    "piezas": [
@@ -295,7 +298,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      0,
-     "Usa siempre el modelo más barato que puedas lanzar y que sea capaz de hacer la tarea: las tareas sencillas, como buscar en los ficheros o hacer un inventario, lánzalas aparte con ese modelo en vez de hacerlas tú, y dime en el repaso final qué modelo ha hecho cada cosa. Si puedes calcular la cuota que nos queda y es menos del 10 %, pregúntame si queremos lanzarla de verdad. Si no puedes calcularla, dímelo antes de empezar una tarea larga para que la mire yo."
+     "Usa siempre el modelo más barato que puedas lanzar y que sea capaz de hacer la tarea: un inventario o una búsqueda amplia, lánzalos aparte con ese modelo; lo que se resuelva en un par de pasos, hazlo tú, y dime en el repaso final qué modelo ha hecho cada cosa. Si puedes calcular la cuota que nos queda y es menos del 10 %, pregúntame si queremos lanzarla de verdad. Si no puedes calcularla, dímelo antes de empezar una tarea larga para que la mire yo."
     ]
    ],
    "piezas": [
@@ -338,7 +341,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "Apunta en agent-knowledge.json, en la raíz del proyecto, las piezas del catálogo de hardMent que uses, en la lista pieces. De cada una registra id, version, hash del catálogo, path y adapted (false si la usaste sin cambios). La primera entrada lleva path: null y conserva la petición de inicio (P-150 si ya está registrada). Solo si empezaste directamente con esta guía, registra P-142, versión 1.10. Después añade los hooks y las skills instalados sin duplicados, por identificador en orden de bytes UTF-8. Completa language, model-version, sequences y los datos del catálogo general (catalog = https://hardment.com/conocimiento-agentico/catalogo.json, version y catalog-hash) y pídeme cualquier dato que falte."
+     "Apunta en agent-knowledge.json, en la raíz del proyecto, las piezas del catálogo de hardMent que uses, en la lista pieces. De cada una registra id, version, hash del catálogo, path y adapted (false si la usaste sin cambios). La primera entrada lleva path: null y conserva la petición de inicio (P-150 si ya está registrada). Solo si empezaste directamente con esta guía, registra P-142, versión 1.11. Después añade los hooks y las skills instalados sin duplicados, por identificador en orden de bytes UTF-8. Completa language, model-version, sequences y los datos del catálogo general (catalog = https://hardment.com/conocimiento-agentico/catalogo.json, version y catalog-hash) y pídeme cualquier dato que falte."
     ]
    ],
    "piezas": []
@@ -360,6 +363,10 @@ window.PETICION_INICIAL = {
     [
      0,
      " Also tell me what is left unchecked."
+    ],
+    [
+     1,
+     " This guide explains the method for a new application and is meant for reference: to get started, use the starting request (P-150). If you are already following it, it takes precedence for the first version, which is built without stopping for me to ratify each requirement. The prior ratification asked for here applies to every later change to something already agreed."
     ]
    ]
   },
@@ -369,11 +376,11 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      0,
-     "Ask me what I want the application to do and suggest some ways it could work. If you have questions, ask them all at once before building anything. "
+     "Ask me what I want the application to do and suggest some ways it could work. If you have questions, ask them all at once"
     ],
     [
      1,
-     "Ask me what the application has to do, using examples; suggest the technical decisions yourself, tell me why and write them down. Before writing any application code, leave the project prepared as I describe here. If you have the hardMent catalogue, connected or downloaded, look up the steps in P-142 to see which pieces go with each one. Use those pieces before writing your own, and copy their programs without changing anything in them: whatever has to be adapted to this project (folders, file types, the test command) goes in the project.json file, which sits next to them. Install skills in .agents/skills/ for Codex and .claude/skills/ for Claude Code (identical copies without symbolic links if you use both) and, if your tool does not support skills, tell me and link to the procedures from the project instructions. If one does not fit this project, or the catalogue lists it as a proposal that has not been reviewed, tell me before using it. When you finish, tell me which ones you have used and which you have adapted."
+     ", with your recommendation for each, and while I answer carry on with whatever does not depend on them. Ask me what the application has to do, using examples; suggest the technical decisions yourself, tell me why and write them down. Before writing any application code, leave the project prepared as I describe here. If you have the hardMent catalogue, connected or downloaded, look up the steps in P-142 to see which pieces go with each one. Use those pieces before writing your own, and copy their programs without changing anything in them: whatever has to be adapted to this project (folders, file types, the test command) goes in the project.json file, which sits next to them. Install skills in .agents/skills/ for Codex and .claude/skills/ for Claude Code (identical copies without symbolic links if you use both) and, if your tool does not support skills, tell me and link to the procedures from the project instructions. If one does not fit this project, or the catalogue lists it as a proposal that has not been reviewed, tell me before using it. When you finish, tell me which ones you have used and which you have adapted."
     ]
    ],
    "piezas": [
@@ -417,7 +424,7 @@ window.PETICION_INICIAL = {
    "piezas": [
     "P-017",
     "P-021",
-    "P-010"
+    "S-modelo-dominio"
    ]
   },
   {
@@ -426,7 +433,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "Create these folders too and give each a README.md with its path as the heading, a blank line and one line saying what it holds. In intentions, the purpose (purpose.md) and each request of mine exactly as it arrived (INT-0001.md, INT-0002.md and so on); in the logbook a link to it is enough. In specs, each requirement in its own entry and each entry in the folder for its subject, such as specs/game/FR-018.md. The entry follows the requirement.md template and starts with a header that programs can read: its identifier, its version, its status (proposed, ratified or deprecated if withdrawn), who decides (owner), who ratified it and when (ratified-by and ratified-at) and links (relations) to the request, any decisions that affect it and the code that implements it. Below that, a sentence saying what happens in which situation. In cases/ group cases and expected results by requirement using the cases.md template (for example, cases/FR-018.md), read the table if the test needs the data and start the test name with the full case ID, such as FR-018-C03. In contracts, the contracts. In adr/ADR-NNN.md, each technical decision with its rationale and the options ruled out. If a decision forbids or requires something, note in it, in a section called “How it is checked”, how it is checked; if nothing checks it, write that there and tell me when you propose it. Keep tests in tests/ and start tests/protected-tests.yaml with just a comment until there are real cases, using the template as a reference for one entry per ratified case (requirement, case, version, test, expected value and owner). For each change, create proposal.md, deltas.md (requirements added, changed or removed), plan.md and tasks.md in changes/<change>/, record evidence in execution.json and any observations in observed.md, and add closing.md before moving the folder to changes/archive/ after integration. Describe the concepts in the application and how they relate in docs/domain-model.md, and copy the catalogue templates you use into docs/templates/ unchanged, except for protected-tests.yaml. What counts today is what is ratified in the main branch; what is in changes is a proposal. Write each piece of information in one place only and link to it from the others. In docs/model/ goes the project model, which fixes which folders, files and headers a project has and how they link to each other. Get it before writing any code: if you have the hardMent catalogue connected, call its kit tool with que = modelo, which gives you the download address, its fingerprint and the list of files; if not, download https://hardment.com/catalogosdd/modelo/descargas/modelo-materiales.zip and check that its sha256 fingerprint is the one the catalogue gives (https://hardment.com/catalogosdd/catalogo.json, under kit.modelo). Copy into docs/model/, without changing them, the file model.json and the checker that comes in the download, with the programs it needs and its example projects (if any file is large, ask the tool for it in pieces, with the parameters desde and hasta (bytes), join the pieces and check that their fingerprint is the one of the whole file that each answer gives; or take them from the zip). Then set up the check-model command so that it runs that checker on the project, protect it like the check command, and do not treat it as good until it passes the example projects with no errors; show me the result."
+     "Create these folders too and give each a README.md with its path as the heading, a blank line and one line saying what it holds. In intentions, the purpose (purpose.md) and each request of mine exactly as it arrived, without keys or data that identify anyone (INT-0001.md, INT-0002.md and so on); in the logbook a link to it is enough. In specs, each requirement in its own entry and each entry in the folder for its subject, such as specs/game/FR-018.md. The entry follows the requirement.md template and starts with a header that programs can read: its identifier, its version, its status (proposed, ratified or deprecated if withdrawn), who decides (owner), who ratified it and when (ratified-by and ratified-at) and links (relations) to the request, any decisions that affect it and the code that implements it. Below that, a sentence saying what happens in which situation. In cases/ group cases and expected results by requirement using the cases.md template (for example, cases/FR-018.md), read the table if the test needs the data and start the test name with the full case ID, such as FR-018-C03. In contracts, the contracts. In adr/ADR-NNN.md, each technical decision with its rationale and the options ruled out. If a decision forbids or requires something, note in it, in a section called “How it is checked”, how it is checked; if nothing checks it, write that there and tell me when you propose it. Keep tests in tests/ and start tests/protected-tests.yaml with just a comment until there are real cases, using the template as a reference for one entry per ratified case (requirement, case, version, test, expected value and owner). For each change, create proposal.md, deltas.md (requirements added, changed or removed), plan.md and tasks.md in changes/<change>/, record evidence in execution.json and any observations in observed.md, and add closing.md before moving the folder to changes/archive/ after integration. Describe the concepts in the application and how they relate in docs/domain-model.md, and copy the catalogue templates you use into docs/templates/ unchanged, except for protected-tests.yaml. What counts today is what is ratified in the main branch; what is in changes is a proposal. Write each piece of information in one place only and link to it from the others. In docs/model/ goes the project model, which fixes which folders, files and headers a project has and how they link to each other. Get it before writing any code: if you have the hardMent catalogue connected, call its kit tool with que = modelo, which gives you the download address, its fingerprint and the list of files; if not, download https://hardment.com/catalogosdd/modelo/descargas/modelo-materiales.zip and check that its sha256 fingerprint is the one the catalogue gives (https://hardment.com/catalogosdd/catalogo.json, under kit.modelo). Copy into docs/model/, without changing them, the file model.json and the checker that comes in the download, with the programs it needs and its example projects (if any file is large, ask the tool for it in pieces, with the parameters desde and hasta (bytes), join the pieces and check that their fingerprint is the one of the whole file that each answer gives; or take them from the zip). Then set up the check-model command so that it runs that checker on the project, protect it like the check command, and do not treat it as good until it passes the example projects with no errors; show me the result."
     ]
    ],
    "piezas": [
@@ -439,7 +446,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "For each change, follow this order: save the request, look for which requirements, decisions and contracts it touches, clarify it with me using examples, write the requirement and its cases in changes/<change>/deltas.md, and wait for me to ratify them. Then move them to specs and cases and write the tests."
+     "For each change to something already agreed, follow this order: save the request, look for which requirements, decisions and contracts it touches, clarify it with me using examples, write the requirement and its cases in changes/<change>/deltas.md, and wait for me to ratify them. Then move them to specs and cases and write the tests."
     ],
     [
      0,
@@ -495,8 +502,7 @@ window.PETICION_INICIAL = {
    ],
    "piezas": [
     "P-043",
-    "P-141",
-    "P-140"
+    "P-141"
    ]
   },
   {
@@ -518,7 +524,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "For each approved requirement that has a test, check once that the test really watches over it: for each thing the requirement promises, make the code break it on purpose, show me that the test fails because of that, put the code back as it was and note down what you broke (change), the date (date, YYYY-MM-DD) and the path of the test that caught it (detected-by, the same as test) under deliberate-failure in its tests/protected-tests.yaml entry."
+     "For each approved requirement that has a test, check once that the test really watches over it: in a temporary copy of the project and never in the working folder, make the code break each thing the requirement promises on purpose, show me that the test fails because of that, delete the copy and note down what you broke (change), the date (date, YYYY-MM-DD) and the path of the test that caught it (detected-by, the same as test) under deliberate-failure in its tests/protected-tests.yaml entry."
     ]
    ],
    "piezas": [
@@ -556,7 +562,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      0,
-     "I want three skills in the project. The first is called check-dependencies: it checks which version we have of each library, whether it is still supported and which compatible updates are available, separating the security ones from those that break something, and shows me what would change before updating anything. The second, detect-vulnerabilities, queries an internet service that records known vulnerabilities, sending it only the name and version of each library, and tells me which ones affect us. The third, document, updates the project documentation with what already works, written so that a business person can understand the changes."
+     "I want three skills in the project. The first is called check-dependencies: it checks which version we have of each library, whether it is still supported and which compatible updates are available, separating the security ones from those that break something, and shows me what would change before updating anything. The second, detect-vulnerabilities, queries an internet service that records known vulnerabilities, sending it only the name and version of each library, with the registry it comes from, and tells me which ones affect us. The third, document, updates the project documentation with what already works, written so that a business person can understand the changes."
     ]
    ],
    "piezas": [
@@ -601,7 +607,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      0,
-     "Always use the cheapest model you can launch that is capable of doing the task: launch simple tasks, such as searching the files or making an inventory, separately with that model instead of doing them yourself, and tell me in the final review which model did what. If you can work out how much quota we have left and it is under 10%, ask me whether we really want to run the task. If you cannot work it out, tell me before starting a long task so that I can check it myself."
+     "Always use the cheapest model you can launch that is capable of doing the task: launch an inventory or a broad search separately with that model; if something takes only a couple of steps, do it yourself, and tell me in the final review which model did what. If you can work out how much quota we have left and it is under 10%, ask me whether we really want to run the task. If you cannot work it out, tell me before starting a long task so that I can check it myself."
     ]
    ],
    "piezas": [
@@ -644,7 +650,7 @@ window.PETICION_INICIAL = {
    "segs": [
     [
      1,
-     "In agent-knowledge.json at the project root, list the hardMent catalogue items you use under pieces. For each one, record id, version, hash from the catalogue, path and adapted (false if unchanged). Keep the initial prompt as the first entry with path: null (retain P-150 if already recorded). Only if you started directly with this guide, record P-142, version 1.10. Then add the installed hooks and skills once each, sorted by ID in UTF-8 byte order. Complete language, model-version, sequences and the general catalogue details (catalog = https://hardment.com/conocimiento-agentico/catalogo.json, version and catalog-hash) and ask me for any missing data."
+     "In agent-knowledge.json at the project root, list the hardMent catalogue items you use under pieces. For each one, record id, version, hash from the catalogue, path and adapted (false if unchanged). Keep the initial prompt as the first entry with path: null (retain P-150 if already recorded). Only if you started directly with this guide, record P-142, version 1.11. Then add the installed hooks and skills once each, sorted by ID in UTF-8 byte order. Complete language, model-version, sequences and the general catalogue details (catalog = https://hardment.com/conocimiento-agentico/catalogo.json, version and catalog-hash) and ask me for any missing data."
     ]
    ],
    "piezas": []

@@ -1,6 +1,6 @@
 {
  "id": "S-registrar-intencion",
- "version": "1.0",
+ "version": "1.1",
  "modelo": {
   "crea": [
    "intention"
@@ -16,21 +16,21 @@
   "expense"
  ],
  "es": {
-  "valor": "Lo que alguien pidió queda escrito con sus propias palabras, con quién, cuándo y por dónde llegó, antes de que nadie proponga una solución.",
+  "valor": "Lo que alguien pidió queda escrito con sus propias palabras, qué papel lo pide, cuándo y por dónde llegó, antes de que nadie proponga una solución.",
   "antes": "Luis comenta desde el móvil que no encuentra el justificante de la compra de 84,30 €. El agente entiende que quiere un buscador y lo construye. Luis solo quería verlo junto al gasto.",
   "despues": "El agente copia la frase de Luis, anota fecha y procedencia y le pregunta cómo sabría que está resuelto. Luis contesta que viendo la foto al abrir el gasto, y confirma el texto antes de que se guarde.",
-  "queda": "Un fichero intentions/INT-<número>.md con la petición literal, quién la hizo, cuándo, por dónde llegó, el problema que quiere resolver y los enlaces a peticiones parecidas.",
-  "comprobar": "Pasa al agente una queja con su fecha y abre el fichero nuevo de intentions/. Las palabras tienen que ser las originales, sin corregir, y no debe proponer ninguna solución.",
+  "queda": "Un fichero intentions/INT-<número>.md con la petición literal, sin claves ni datos que identifiquen a nadie, el papel de quien la hizo, cuándo, por dónde llegó, el problema que quiere resolver y los enlaces a peticiones parecidas.",
+  "comprobar": "Pasa al agente una queja con su fecha y abre el fichero nuevo de intentions/. Las palabras tienen que ser las originales, sin corregir, con los recortes señalados, y no debe proponer ninguna solución.",
   "noUsar": "Cuando la petición ya tiene su fichero en intentions/, donde se sigue preparando la propuesta, o cuando es una pregunta que no va a cambiar nada de la aplicación.",
   "modelo": "Crea la intención, que es la petición guardada tal como llegó, y mira los cambios abiertos para enlazar lo que ya se había pedido.",
   "negocio": "Conserva qué quería decir Luis con encontrar el justificante de un gasto, para que no acabe convertido en otra función."
  },
  "en": {
-  "valor": "What someone asked for is written down in their own words, with who, when and how it arrived, before anyone proposes a solution.",
+  "valor": "What someone asked for is written down in their own words, with the role asking, when and how it arrived, before anyone proposes a solution.",
   "antes": "Luis remarks from his phone that he cannot find the receipt for the €84.30 shop. The agent takes this to mean a search box and builds one. Luis only wanted to see it next to the expense.",
   "despues": "The agent copies Luis’s sentence, notes the date and the source and asks how he would know it was solved. Luis says by seeing the photo when he opens the expense, and confirms the text before it is saved.",
-  "queda": "A file intentions/INT-<number>.md with the request word for word, who made it, when, how it arrived, the problem to be solved and links to similar requests.",
-  "comprobar": "Give the agent a complaint with its date and open the new file in intentions/. The words must be the original ones, uncorrected, and it must not propose any solution.",
+  "queda": "A file intentions/INT-<number>.md with the request word for word, without keys or data that identify anyone, the role of whoever made it, when, how it arrived, the problem to be solved and links to similar requests.",
+  "comprobar": "Give the agent a complaint with its date and open the new file in intentions/. The words must be the original ones, uncorrected, with any cuts marked, and it must not propose any solution.",
   "noUsar": "When the request already has its file in intentions/, where you carry on to the proposal, or when it is a question that will change nothing in the application.",
   "modelo": "It creates the intention, which is the request kept as it arrived, and looks at the open changes to link anything already asked for.",
   "negocio": "It preserves what Luis meant by finding the receipt of an expense, so that it does not turn into a different feature."

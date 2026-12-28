@@ -35,7 +35,7 @@
     {
       "titulo": "Then compare the implementation with the deltas",
       "texto": "When the code is done, ask it to compare it with the deltas and the tasks and to say which requirements have no code or test. Without correcting anything, so that you decide what gets fixed.",
-      "pieza": "P-120"
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Require validation in the CI",
@@ -51,5 +51,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 13, page 291 (Spanish edition).",
-  "huella": "14afd3d5a17f54a8"
+  "huella": "43492c4e8a6c4a3d"
 }

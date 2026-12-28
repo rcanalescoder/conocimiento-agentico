@@ -1,6 +1,6 @@
 {
  "id": "S-modelo-dominio",
- "version": "1.1",
+ "version": "1.2",
  "modelo": {
   "crea": [],
   "cambia": [],
@@ -15,23 +15,23 @@
   "household-member"
  ],
  "es": {
-  "valor": "Antes de generar código, apruebas qué datos habrá, cómo se relacionan y qué límites cumplen, y sabes qué comportamiento queda fuera y habrá que programar y probar aparte.",
+  "valor": "Antes de escribir o generar código, apruebas qué datos habrá, cómo se relacionan y qué límites cumplen, y sabes qué comportamiento queda fuera y habrá que programar y probar aparte.",
   "antes": "Gastos de casa genera parte de su código y se va a añadir el reparto. El agente genera los datos sin poder expresar que las partes deben sumar el importe, lo deja en un comentario y nadie lo programa.",
   "despues": "El agente propone gasto, parte y persona de la casa, avisa de que la suma de las partes no cabe en el modelo y la anota para programarla y probarla. Marta aprueba y después se genera.",
-  "queda": "El modelo escrito en el fichero que lee el generador, que es el programa que produce código a partir de él, y en la carpeta del cambio la lista de lo que queda fuera.",
-  "comprobar": "Pide una restricción que el generador no admita. El agente tiene que decirlo y apuntarla en la lista de fuera, y no puede haber generado nada antes de tu aprobación.",
-  "noUsar": "Si el proyecto no tiene generador de código o el cambio solo toca cómo se comporta la aplicación, sin añadir ni cambiar datos.",
-  "modelo": "Lee las diferencias propuestas del cambio. El modelo que escribe es el que usa el generador, un fichero distinto del documento de modelo del dominio.",
+  "queda": "El modelo escrito en el fichero que lee el generador de código o, si no hay generador, en docs/domain-model.md; sus términos en docs/glossary.md; y en la carpeta del cambio, la lista de lo que queda fuera.",
+  "comprobar": "Pide una restricción que no quepa en el modelo. El agente tiene que decirlo y apuntarla en la lista de fuera, y el código del proyecto no puede haber cambiado antes de tu aprobación.",
+  "noUsar": "Si el cambio solo toca cómo se comporta la aplicación, sin añadir ni cambiar datos.",
+  "modelo": "Lee las diferencias propuestas del cambio y el glosario. Escribe el modelo del dominio en el fichero que usa el generador o, si no lo hay, en el documento de modelo del dominio.",
   "negocio": "Aclara cómo se relacionan cada gasto, sus partes y las personas de la casa, y qué regla sobre las partes hay que programar aparte."
  },
  "en": {
-  "valor": "Before code is generated, you approve which data there will be, how it connects and what limits it obeys, and you know which behaviour is left to be programmed and tested separately.",
+  "valor": "Before code is written or generated, you approve which data there will be, how it connects and what limits it obeys, and you know which behaviour is left to be programmed and tested separately.",
   "antes": "Household expenses generates some of its code and splitting is being added. The agent generates the data, cannot express that shares must add up, leaves a comment and nobody programs it.",
   "despues": "The agent proposes expense, share and household member, warns that the sum of the shares will not fit the model and lists it for programming and testing. Marta approves, then code is generated.",
-  "queda": "The model written in the file read by the generator, the program that produces code from it, and in the change folder a list of what falls outside.",
-  "comprobar": "Ask for a restriction the generator does not support. The agent has to say so and put it on the outside list, and must not have generated anything before your approval.",
-  "noUsar": "If the project has no code generator, or the change only affects how the app behaves, without adding or altering any data.",
-  "modelo": "It reads the change's proposed differences. The model it writes is the one the generator uses, a file distinct from the domain model document.",
+  "queda": "The model written in the file read by the code generator or, if there is no generator, in docs/domain-model.md; its terms in docs/glossary.md; and in the change folder, a list of what falls outside.",
+  "comprobar": "Ask for a restriction that does not fit in the model. The agent has to say so and put it on the outside list, and the project's code must not have changed before your approval.",
+  "noUsar": "If the change only affects how the app behaves, without adding or altering any data.",
+  "modelo": "It reads the change's proposed differences and the glossary. It writes the domain model in the file the generator uses or, if there is none, in the domain model document.",
   "negocio": "It makes clear how each expense, its shares and the household members connect, and which rule about shares has to be programmed separately."
  }
 }

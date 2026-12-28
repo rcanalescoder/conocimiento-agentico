@@ -24,9 +24,8 @@
   ],
   "recomendaciones": [
     {
-      "titulo": "Ask for the check after each edit",
-      "texto": "Put this prompt in the project instructions. Besides formatting and testing, it sets a maximum size for files and functions and forbids the agent from turning off a rule to get a green result.",
-      "pieza": "P-039"
+      "titulo": "Automate the check after each edit",
+      "texto": "Install the catalogue’s hook H-03, pending review, in the project. Besides formatting and testing, it reports the size rules you have in ESLint and reminds the agent not to turn off a rule to get a green result."
     },
     {
       "titulo": "Move it to a hook when the agent forgets",
@@ -45,5 +44,5 @@
   ],
   "fuentes": [],
   "libro": "Chapters 2, 4, 10 and 12 and appendices A and C, pages 36, 38, 122, 124, 247, 271, 273, 370 and 467 (Spanish edition).",
-  "huella": "286376174cf47653"
+  "huella": "3fc2af9ac271069c"
 }

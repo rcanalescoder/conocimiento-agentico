@@ -12,12 +12,12 @@
     "en": "Explains step by step how to bring the method to an application that is already built. What it does today is written down first, and then the project is organised."
   },
   "grupo": null,
-  "version": "1.10",
-  "huella": "sha256:cf03b8eecc1da0ef053c53e5a5bed484dcac723178f9f5d0d12a44699fc4eae9",
+  "version": "1.11",
+  "huella": "sha256:762cce4f6fbb6c690241102d76015a0874729a66370b8177b4c1a1eb9a329623",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "1.9",
-    "huella": "sha256:2220f6b91dbcdb9af2742025b0a27794751901e70e31395652d2204dec256ad9"
+    "version": "1.10",
+    "huella": "sha256:cf03b8eecc1da0ef053c53e5a5bed484dcac723178f9f5d0d12a44699fc4eae9"
   },
   "capacidades": [],
   "capacidadesPropuestas": [],
@@ -40,7 +40,7 @@
       "piezas": [
         "P-017",
         "P-021",
-        "P-010"
+        "S-modelo-dominio"
       ]
     },
     {
@@ -78,7 +78,7 @@
         "en": "The order of each change"
       },
       "piezas": [
-        "P-003",
+        "S-aclarar",
         "S-proponer-cambio",
         "S-escribir-pruebas",
         "S-cambiar-regla",
@@ -107,8 +107,7 @@
       },
       "piezas": [
         "P-043",
-        "P-141",
-        "P-140"
+        "P-141"
       ]
     },
     {

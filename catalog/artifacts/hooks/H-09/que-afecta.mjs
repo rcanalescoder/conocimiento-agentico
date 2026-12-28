@@ -118,29 +118,33 @@ function contextoDe(fichero, raiz) {
   const documentos = valores.agreements.filter((c) => existsSync(join(raiz, c))).flatMap((c) =>
     readdirSync(join(raiz, c), { recursive: true }).map((f) => `${c}/${String(f).split(sep).join('/')}`)
       .filter((f) => /\.(md|json|ya?ml)$/i.test(f)).map((f) => ({ f, texto: leer(join(raiz, f)) })));
+  // Qué es una decisión y qué un requisito se sabe por la carpeta o, si project.json pone otras, por el identificador que llevan dentro.
+  const esDecision = (d) => /(^|\/)adr\//i.test(d.f) || /^adr-\d+/i.test(basename(d.f)) || /^(id:[ \t]*["']?|#[ \t]*)ADR-\d+/m.test(d.texto);
+  // Un contrato no es un requisito aunque esté en Markdown.
+  const esRequisito = (d) => /\.md$/i.test(d.f) && !esDecision(d) && !/(^|\/)contracts\//i.test(d.f) && (/(^|\/)specs\//i.test(d.f) || /^id:/m.test(d.texto));
   const hallados = new Set(documentos.filter((d) => nombra(d.texto, fichero)));
   // Los que lo citan solo por el nombre se enseñan con esa advertencia: puede haber otro fichero que se llame igual.
   const porNombre = new Set(documentos.filter((d) => !hallados.has(d) && loCitaSinCarpeta(d.texto, fichero)));
   for (const d of porNombre) hallados.add(d);
   // Las decisiones que cita cada requisito hallado: is-governed-by: ADR-003 → adr/003-….md
   for (const d of [...hallados]) for (const [, n] of d.texto.matchAll(/\bADR-(\d+)\b/g))
-    for (const a of documentos) if (a.f.startsWith('adr/') && new RegExp(`^(adr-)?0*${Number(n)}\\b`, 'i').test(basename(a.f))) hallados.add(a);
+    for (const a of documentos) if (esDecision(a) && new RegExp(`^(adr-)?0*${Number(n)}\\b`, 'i').test(basename(a.f))) hallados.add(a);
 
   // De un requisito se dice si tiene prueba aprobada, antes del resumen, para que no dependa de dónde se corte.
   // Solo se sabe si el requisito sale en esa lista, sin contar los comentarios. Si la lista no existe, no se dice nada.
   const aprobadas = existsSync(join(raiz, valores.approved)) ? leer(join(raiz, valores.approved)).replace(/(^|\s)#.*$/gm, '') : null;
   const prueba = (d) => {
-    if (aprobadas === null || !/^specs\/.*\.md$/i.test(d.f)) return '';
+    if (aprobadas === null || !esRequisito(d)) return '';
     const id = (d.texto.match(/^id:\s*["']?([\w.-]+)/m) || [])[1] || basename(d.f, '.md');
     const esta = new RegExp(`(?:^|[{,])[ \\t]*(?:-[ \\t]+)?["']?requirement["']?[ \\t]*:[ \\t]*["']?${id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w-])`, 'm').test(aprobadas);
     return esta ? ` (sale en ${valores.approved}: tiene prueba aprobada)` : ` (no sale en ${valores.approved}: sin prueba aprobada)`;
   };
   const linea = (d) => `- ${d.f}${prueba(d)}${porNombre.has(d) ? ' (lo cita solo por el nombre, sin carpeta: comprueba que es este fichero)' : ''}` +
-    (d.f.endsWith('.md') ? ': ' + (d.f.startsWith('adr/') ? deDecision(d.texto) : resumen(d.texto)) : '');
+    (d.f.endsWith('.md') ? ': ' + (esDecision(d) ? deDecision(d.texto) : resumen(d.texto)) : '');
 
   if (hallados.size) {
     // Las decisiones van primero: son las que menos se ven en el código. De lo que no cabe se da la ruta, para que se pueda abrir.
-    const orden = [...hallados].sort((a, b) => b.f.startsWith('adr/') - a.f.startsWith('adr/'));
+    const orden = [...hallados].sort((a, b) => esDecision(b) - esDecision(a));
     const lista = orden.slice(0, MAXIMO).map(linea), resto = orden.slice(MAXIMO, MAXIMO + RESTO).map((d) => d.f);
     if (resto.length) lista.push(`- También lo nombran, y hay que abrirlos para saber qué dicen: ${resto.join(', ')}${orden.length > MAXIMO + RESTO ? ` y ${orden.length - MAXIMO - RESTO} más` : ''}.`);
     return `Antes de cambiar ${fichero}, ten en cuenta lo que ya está acordado sobre él:\n${lista.join('\n')}\nSi el cambio no encaja con algo de esto, dilo antes de seguir.`;

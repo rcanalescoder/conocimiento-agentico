@@ -1,6 +1,8 @@
 {
   "id": "H-03",
-  "alias": [],
+  "alias": [
+    "P-039"
+  ],
   "tipo": "hook",
   "papel": null,
   "titulo": {
@@ -8,15 +10,15 @@
     "en": "Check after editing"
   },
   "descripcion": {
-    "es": "Después de editar código, le da formato, lo revisa y pasa las pruebas del proyecto, para que el fallo aparezca en el momento y no al final. Viene preparado para JavaScript y TypeScript, y no ve lo que se cambia desde la terminal. El formato y la revisión solo se hacen si el proyecto ya tiene Prettier y ESLint. Si las fronteras entre las partes del proyecto están escritas como reglas de ESLint, avisa también de ellas al editar. Lo que el proyecto tenga distinto se escribe en project.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. Tras una orden de terminal no sabe qué fichero cambió: mira con Git qué código ha cambiado desde la última vez que pasaron las pruebas y, sin Git, no comprueba nada.",
-    "en": "After code is edited, formats it, checks it and runs the project tests, so that failures appear at once and not at the end. It comes set up for JavaScript and TypeScript, and does not see what is changed from the terminal. Formatting and checking only happen if the project already has Prettier and ESLint. If the boundaries between the parts of the project are written as ESLint rules, it warns about them on editing as well. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. After a terminal command it does not know which file changed: it asks Git which code has changed since the tests last passed and, without Git, it checks nothing."
+    "es": "Después de editar código, le da formato, lo revisa y pasa las pruebas del proyecto, para que el fallo aparezca en el momento y no al final. Viene preparado para JavaScript y TypeScript. El formato y la revisión solo se hacen si el proyecto ya tiene Prettier y ESLint. Si las fronteras entre las partes del proyecto, o el tamaño máximo de ficheros y funciones, están escritos como reglas de ESLint, avisa también de ellos al editar. Cuando algo falla, recuerda al agente que no desactive una regla ni una prueba para que pase. Lo que el proyecto tenga distinto se escribe en project.json, junto a los programas (en .claude/hooks/ o, si solo se usa Codex, en .codex/hooks/), sin tocar el programa. Funciona en Claude Code y en Codex. Tras una orden de terminal no sabe qué fichero cambió: mira con Git qué código ha cambiado desde la última vez que pasaron las pruebas y, sin Git, no comprueba nada.",
+    "en": "After code is edited, formats it, checks it and runs the project tests, so that failures appear at once and not at the end. It comes set up for JavaScript and TypeScript. Formatting and checking only happen if the project already has Prettier and ESLint. If the boundaries between the parts of the project, or the maximum size of files and functions, are written as ESLint rules, it warns about them on editing as well. When something fails, it reminds the agent not to turn off a rule or a test to make it pass. Whatever differs in the project is written in project.json, next to the programs (in .claude/hooks/ or, if only Codex is used, in .codex/hooks/), without touching the program. It works in Claude Code and in Codex. After a terminal command it does not know which file changed: it asks Git which code has changed since the tests last passed and, without Git, it checks nothing."
   },
-  "version": "2.4",
-  "huella": "sha256:c0ab49314498837dabfa98dd242dd350b37c611a3c16e0330b5595c97635ebda",
+  "version": "2.5",
+  "huella": "sha256:035af04220df0fb8d073456fedd1af0e42ce33cda464a62c65991f8c8ebf6106",
   "archivo": "configuracion.json",
   "versionAnterior": {
-    "version": "2.3",
-    "huella": "sha256:5aca6a62c4b429f275f642bf11f222b57d31825a7d8601f8f421d7d66ed6a365"
+    "version": "2.4",
+    "huella": "sha256:c0ab49314498837dabfa98dd242dd350b37c611a3c16e0330b5595c97635ebda"
   },
   "hook": {
     "evento": "PostToolUse",
@@ -31,13 +33,14 @@
     },
     "programa": {
       "fichero": "tras-editar.mjs",
-      "huella": "sha256:5839b59d95b35d19e8a13f9b1c6e75d4fc451419835acc3b6bdb8c9259ea3f3a"
+      "huella": "sha256:99a238de1fed5b048b0c66f314d13a704177192f926672b4b4446b19d85d2abf"
     }
   },
   "incompleto": false,
-  "capacidades": [],
+  "capacidades": [
+    "CAP-0077"
+  ],
   "capacidadesPropuestas": [
-    "CAP-0077",
     "CAP-0169"
   ],
   "aplicabilidad": {

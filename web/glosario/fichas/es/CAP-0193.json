@@ -29,7 +29,7 @@
     {
       "titulo": "Pide las dudas juntas y antes de implementar",
       "texto": "Que el agente enumere las decisiones que la especificación no resuelve, qué haría por defecto en cada una y qué alternativas ve, y que no escriba código hasta que le respondas.",
-      "pieza": "P-003"
+      "pieza": "S-aclarar"
     },
     {
       "titulo": "Marca lo que el agente decide por su cuenta",

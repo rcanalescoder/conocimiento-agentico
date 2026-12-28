@@ -53,7 +53,7 @@
     {
       "titulo": "Ask for a cross-check without changes",
       "texto": "Have the specification, the plan and the tasks reviewed without touching any file, and have it say which requirement has no task, which task answers to no requirement and which term is used with two meanings.",
-      "pieza": "P-103"
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Link each change to its decisions",
@@ -69,5 +69,5 @@
   ],
   "fuentes": [],
   "libro": "Appendix B, page 426 (Spanish edition).",
-  "huella": "c24cc239de654058"
+  "huella": "ae8f6f9c1c895386"
 }

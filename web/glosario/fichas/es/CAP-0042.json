@@ -29,9 +29,9 @@
       "pieza": "S-contrastar"
     },
     {
-      "titulo": "Usa la petición breve si no tienes skills",
-      "texto": "Busca en un solo paso los requisitos sin código ni prueba y el código sin requisito. Es menos detallada y basta para un cambio pequeño.",
-      "pieza": "P-120"
+      "titulo": "Úsala también antes de programar",
+      "texto": "Con los documentos escritos y sin código todavía, la misma skill cruza requisitos y tareas, y señala los términos con dos significados y lo que contradiga las reglas del proyecto.",
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Decide qué hacer con lo que sobra",

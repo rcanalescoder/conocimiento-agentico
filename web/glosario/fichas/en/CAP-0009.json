@@ -25,8 +25,8 @@
   "recomendaciones": [
     {
       "titulo": "Ask for all the questions before programming",
-      "texto": "Use this prompt before adding a feature to a project that already has its own rules. The agent compares the specification of the new feature with those rules and looks for what is left undecided. For each question it tells you what the code would do if nobody settled it and what the alternatives are, and it hands you all the questions at once.",
-      "pieza": "P-003"
+      "texto": "Use this skill before adding a feature to a project that already has its own rules. The agent compares the specification of the new feature with those rules and looks for what is left undecided. For each question it tells you what the code would do if nobody settled it and what the alternatives are, and it hands you all the questions at once.",
+      "pieza": "S-aclarar"
     },
     {
       "titulo": "Mark the doubt in the requirement itself",
@@ -49,5 +49,5 @@
   ],
   "fuentes": [],
   "libro": "Chapters 3, 11 and 18 and appendix B, pages 56, 63, 251, 339, 424 and 437 (Spanish edition).",
-  "huella": "ed66aca357eb4dcd"
+  "huella": "48a01630c3170850"
 }

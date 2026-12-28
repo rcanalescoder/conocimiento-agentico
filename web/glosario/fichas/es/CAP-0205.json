@@ -40,7 +40,7 @@
     {
       "titulo": "Pide una nota con preguntas para quien revisa",
       "texto": "Pide que cada cambio cierre con qué comportamiento cambió, en qué requisito y en qué código, y con preguntas que haya que contestar antes de darlo por cerrado.",
-      "pieza": "P-063"
+      "pieza": "S-cierre"
     }
   ],
   "relacionadas": [

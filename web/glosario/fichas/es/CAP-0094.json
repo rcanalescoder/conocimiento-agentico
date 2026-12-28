@@ -30,13 +30,13 @@
     },
     {
       "titulo": "Cierra con una nota para quien revisa",
-      "texto": "Esta petición pide explicar qué cambió, en qué requisito y en qué parte del código, con dos o tres preguntas que quien revisa tiene que saber contestar.",
-      "pieza": "P-063"
+      "texto": "Esta skill pide explicar qué cambió, en qué requisito y en qué parte del código, con dos o tres preguntas que quien revisa tiene que saber contestar.",
+      "pieza": "S-cierre"
     },
     {
       "titulo": "Enlaza lo que se ejecutó",
-      "texto": "Esta otra pide dejar los datos que demuestran el trabajo: lo leído, lo tocado, la orden lanzada y su resultado.",
-      "pieza": "P-062"
+      "texto": "La misma skill deja en la nota los datos que demuestran el trabajo: lo leído, lo tocado, la orden lanzada y su resultado.",
+      "pieza": "S-cierre"
     },
     {
       "titulo": "Pide un resumen rápido antes de confirmar",

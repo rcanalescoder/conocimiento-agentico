@@ -31,8 +31,8 @@
     },
     {
       "titulo": "Compare what was done with what was agreed",
-      "texto": "The prompt asks to cross-check the implementation against the approved changes and the tasks: which requirements have neither code nor a test and which code does not answer to any, without fixing anything.",
-      "pieza": "P-120"
+      "texto": "Ask it to cross-check the implementation against the approved changes and the tasks: which requirements have neither code nor a test and which code does not answer to any, without fixing anything.",
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Use the skill when the tasks are closed",
@@ -59,5 +59,5 @@
     }
   ],
   "libro": "Page 357 (Spanish edition).",
-  "huella": "4dffbd5d736e875d"
+  "huella": "fa0dade4a5db4a3e"
 }

@@ -23,7 +23,7 @@
     {
       "titulo": "Review the three documents without changing anything before implementing",
       "texto": "Ask for the review as a read-only pass: requirements without a task, tasks without a requirement, terms used with two meanings and contradictions with the constitution, ordered by severity. You decide what gets corrected and where.",
-      "pieza": "P-103"
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Check the plan against the constitution",
@@ -49,5 +49,5 @@
     }
   ],
   "libro": "Chapter 11, page 256 (Spanish edition).",
-  "huella": "1b1114066f2b05f0"
+  "huella": "8e88116b48bdaf02"
 }

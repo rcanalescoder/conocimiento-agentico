@@ -66,7 +66,7 @@
     {
       "titulo": "Review the three documents without touching them",
       "texto": "Ask for a read-only review that lists the requirements with no task, the tasks with no requirement, the terms with two meanings and anything that contradicts the constitution, ordered by severity.",
-      "pieza": "P-103"
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Protect the constitution and the approved tests",
@@ -88,5 +88,5 @@
     }
   ],
   "libro": "Chapter 11, pages 251, 252, 258 and 263 (Spanish edition).",
-  "huella": "46ed8d02656dcc54"
+  "huella": "3d17a1778f67d2a8"
 }

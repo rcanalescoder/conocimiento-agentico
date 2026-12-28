@@ -55,10 +55,10 @@ Enseña el resumen del aviso legal (y si lo has aceptado), carga el catálogo, e
 ### Cómo leer las cifras de `--prueba`
 
 ```
-Cifras: 349 capacidades / 149 peticiones y la de arranque / 38 skills / 10 hooks (217 huecos)
+Cifras: 349 capacidades / 135 peticiones y la de arranque / 38 skills / 9 hooks (217 huecos)
 ```
 
-- **«149 peticiones»** son las peticiones normales del catálogo, sin contar la de arranque. En el catálogo del equipo del ejemplo son las 147 del catálogo general más las 2 propias del equipo. La cifra sube con cada petición que se apruebe.
+- **«135 peticiones»** son las peticiones normales del catálogo, sin contar la de arranque. En el catálogo del equipo del ejemplo son las 133 del catálogo general más las 2 propias del equipo. La cifra sube con cada petición que se apruebe.
 - **«y la de arranque»** cuenta la primera petición del libro, `P-000` (página 24). Las piezas de inicio y de consulta se cuentan aparte de las peticiones normales. Para empezar o mejorar una aplicación, usa `get` con `arranque` (P-150).
 - **El 25 de «arranque 25»** (lo ves al generar con `node build/construir.mjs`; en `catalogo.json` es `cifras.enElArranque`) es otra cosa: el número de **capacidades** que cubre esa petición de arranque. No son peticiones ni frases. Cada una de esas capacidades dice en su campo `arranque` qué frases de `P-000` la cubren (formato en `docs/formato-catalogo.md`).
 - Los «217 huecos» son capacidades sin ninguna pieza enlazada.

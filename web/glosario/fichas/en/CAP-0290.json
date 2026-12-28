@@ -66,8 +66,7 @@
     },
     {
       "titulo": "Run checks after every edit",
-      "texto": "Ask the agent to run the formatter and the quick tests after every change, and not to disable a rule to make it pass. The prompt also proposes a maximum size for files and functions: adjust it to your project.",
-      "pieza": "P-039"
+      "texto": "The catalogue’s hook H-03, pending review, runs the formatter and the quick tests after every change, and reminds the agent not to disable a rule to make it pass. If you want a maximum size for files and functions, write it in ESLint with the numbers for your project and it will report that too."
     },
     {
       "titulo": "Keep review by another agent for what calls for judgement",
@@ -99,5 +98,5 @@
     }
   ],
   "libro": "Chapter 1, page 21; chapter 10, page 218; chapter 21, page 357 (Spanish edition).",
-  "huella": "85d24244f35258bc"
+  "huella": "4f4df901a2187cc3"
 }

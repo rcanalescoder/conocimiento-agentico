@@ -32,7 +32,7 @@
     {
       "titulo": "Cambia el proveedor sin quitar lo antiguo",
       "texto": "Añade lo nuevo sin retirar lo viejo, publica una versión nueva si el cambio es incompatible y comprueba la vuelta atrás antes de desplegar.",
-      "pieza": "P-047"
+      "pieza": "S-versiones-coordinadas"
     }
   ],
   "relacionadas": [

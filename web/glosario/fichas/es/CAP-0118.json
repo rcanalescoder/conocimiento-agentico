@@ -32,9 +32,9 @@
       "texto": "Trabaja en una rama por cambio y deja en la principal solo lo que ha pasado las comprobaciones. Revisa con git status y git diff antes de guardar."
     },
     {
-      "titulo": "Numera y etiqueta cada versión que entregas",
-      "texto": "Al terminar un cambio, pide que compare lo que ofrece el programa con la versión anterior, elija el número con versionado semántico, lo ponga en el mismo commit y cree la etiqueta de Git. La petición también pide mostrar la versión al arrancar y en los registros, y consultar si hay dudas sobre la compatibilidad.",
-      "pieza": "P-046"
+      "titulo": "Numera cada versión y etiqueta la que entregas",
+      "texto": "Al terminar un cambio, pide que compare lo que ofrece el programa con la versión anterior, elija el número con versionado semántico y lo ponga en el mismo commit. La etiqueta de Git se crea después, al entregar, cuando la versión está comprobada y decides publicarla. La skill también pide mostrar la versión al arrancar y en los registros, y consultar si hay dudas sobre la compatibilidad.",
+      "pieza": "S-versiones-coordinadas"
     },
     {
       "titulo": "Mantén las claves fuera del repositorio",

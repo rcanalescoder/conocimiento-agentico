@@ -16,7 +16,7 @@ function pide(catalogo, nombre, id) {
 }
 
 test('download entrega la configuración y el programa exactos', () => {
-  for (const id of ['H-01', 'H-02', 'H-03', 'H-04', 'H-05', 'H-06', 'H-07', 'H-08']) {
+  for (const id of ['H-01', 'H-02', 'H-03', 'H-04', 'H-06', 'H-07', 'H-08']) {
     const r = pide(CATALOGO, 'download', id);
     assert.ok(!r.isError, r.content[0].text);
     const carpeta = path.join(RAIZ, 'catalog/artifacts/hooks', id);

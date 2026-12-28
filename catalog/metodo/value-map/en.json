@@ -166,7 +166,7 @@
     "P-017",
     "P-035",
     "P-037",
-    "P-140"
+    "P-043"
    ]
   },
   {
@@ -176,7 +176,6 @@
    "done": "Running each scenario allows the initial data and limits to be prepared, an action to be performed and the specific outcome of one rule to be observed. The check can be repeated without knowing internal names or relying on particular controls or menus.",
    "pieces": [
     "P-009",
-    "P-028",
     "S-escenarios",
     "P-017",
     "S-requisitos"
@@ -316,7 +315,6 @@
    "done": "Opening a new feature proposal reveals questions arising from its interaction with existing rules, the alternatives and the consequences of leaving decisions unresolved. Comparison with the code confirms the analysis, and answers to resolved questions are retained.",
    "question": "How would you like to resolve the outstanding decisions for the new feature, considering their effects on what the application already does?",
    "pieces": [
-    "P-003",
     "S-aclarar",
     "P-017",
     "P-057",
@@ -330,7 +328,7 @@
    "done": "Opening the glossary reveals definitions of the application’s terms, their names in the code and synonyms that could cause confusion. Comparing it with requirements, scenarios and code shows that every difference in meaning is explained or marked as unresolved.",
    "pieces": [
     "P-021",
-    "P-010",
+    "S-modelo-dominio",
     "P-017"
    ]
   },
@@ -368,8 +366,7 @@
     "approval"
    ],
    "pieces": [
-    "P-010",
-    "P-130",
+    "S-modelo-dominio",
     "P-017"
    ]
   },
@@ -436,9 +433,8 @@
    "value": "There is a document with the things the application deals with and how they relate to each other.",
    "done": "Opening the document describing the application’s information makes its items, relationships and calculations understandable. Running at least two representative cases and comparing the outcomes with the data handled confirms those relationships, whether or not the application stores data permanently.",
    "pieces": [
-    "P-010",
-    "P-017",
-    "P-130"
+    "S-modelo-dominio",
+    "P-017"
    ]
   },
   {
@@ -644,7 +640,6 @@
    "done": "Rules that must hold across numerous input combinations, including boundary values, are tested. When a failure is triggered, the initial value used to generate the cases and a reduced example are saved; both allow another person to reproduce the breach.",
    "pieces": [
     "P-013",
-    "P-112",
     "S-escribir-pruebas"
    ]
   },
@@ -746,7 +741,7 @@
    "pieces": [
     "P-035",
     "P-037",
-    "P-140"
+    "P-043"
    ]
   },
   {
@@ -835,7 +830,6 @@
    "value": "Migrations are versioned and allow a compatible transition before the old is removed.",
    "done": "Numbered conversions run on old copies: they preserve the original, record each step once and allow the new application to use both formats. The old format remains until a later release; exclusion requires demonstrating that no earlier formats need conversion.",
    "pieces": [
-    "P-047",
     "S-versiones-coordinadas"
    ]
   },
@@ -845,7 +839,6 @@
    "value": "Going back to a previous version is rehearsed with the already migrated data before deployment.",
    "done": "Before release, the new version runs, data is converted and the previous version starts against that same data. Dated instructions and results show correct queries without restoring old copies. If both versions can be open at once, saving with the old one, the new one and the old one again loses nothing. It is ruled out with evidence that there is no previous version or that the change converts no data.",
    "pieces": [
-    "P-047",
     "S-versiones-coordinadas"
    ]
   },
@@ -1090,7 +1083,6 @@
    "value": "The version tells whether the change fixes, extends or breaks compatibility, and is linked to the delivered code.",
    "done": "Compare two releases and check that numbering distinguishes fixes, additions and incompatible changes to features, data or communications, matching across code, delivery, startup and logs. For a first version, the history must demonstrate that no earlier release exists for comparison.",
    "pieces": [
-    "P-046",
     "S-versiones-coordinadas"
    ]
   },
@@ -1253,8 +1245,7 @@
     "activation"
    ],
    "pieces": [
-    "H-03",
-    "P-039"
+    "H-03"
    ]
   },
   {
@@ -1342,11 +1333,10 @@
    ],
    "pieces": [
     "P-074",
-    "P-140",
+    "P-043",
     "P-017",
     "P-035",
     "P-037",
-    "P-043",
     "P-069",
     "P-105",
     "P-139",
@@ -1365,7 +1355,6 @@
    "pieces": [
     "P-043",
     "P-138",
-    "P-140",
     "H-02",
     "H-08",
     "P-141"
@@ -1471,7 +1460,7 @@
     "P-037",
     "P-105",
     "P-139",
-    "P-140"
+    "P-043"
    ]
   },
   {
@@ -1512,8 +1501,7 @@
     "decision"
    ],
    "pieces": [
-    "P-043",
-    "P-140"
+    "P-043"
    ]
   },
   {
@@ -1578,8 +1566,6 @@
     "request"
    ],
    "pieces": [
-    "P-103",
-    "P-120",
     "S-contrastar",
     "P-041",
     "S-cierre"
@@ -1594,8 +1580,7 @@
    "when": "Two interpretations lead to different outcomes.",
    "do": "Use an example to resolve the difference and keep open questions visible.",
    "pieces": [
-    "S-aclarar",
-    "P-003"
+    "S-aclarar"
    ]
   },
   {
@@ -1742,8 +1727,7 @@
     "P-043",
     "P-068",
     "P-139",
-    "P-045",
-    "P-140"
+    "P-045"
    ]
   },
   {
@@ -1921,12 +1905,11 @@
   {
    "id": "V-087",
    "moment": "agent-setup",
-   "value": "On finishing, warnings about unticked tasks appear and, with the strict variant, the work is sent back while it can continue.",
+   "value": "On finishing, warnings about unticked tasks appear and, if the current change is named, the work is sent back while it can continue.",
    "when": "Someone tries to finish with unresolved tasks.",
    "do": "Issue one warning and limit retries to work that can actually proceed.",
    "pieces": [
-    "H-04",
-    "H-05"
+    "H-04"
    ]
   },
   {
@@ -1959,7 +1942,6 @@
    "when": "A service with active clients changes or is retired.",
    "do": "Identify current users and approve retirement after checking the transition.",
    "pieces": [
-    "P-047",
     "S-versiones-coordinadas"
    ]
   },
@@ -1970,7 +1952,6 @@
    "when": "A change is declared complete.",
    "do": "Link observed reads, differences and results to the candidate file tree.",
    "pieces": [
-    "P-062",
     "S-cierre",
     "P-017"
    ]
@@ -1982,7 +1963,6 @@
    "when": "Another person is asked to review.",
    "do": "Show previous and new behaviour, references and pending decisions.",
    "pieces": [
-    "P-063",
     "S-cierre"
    ]
   },
@@ -2298,7 +2278,7 @@
    "when": "A claim is made about agreed behaviour.",
    "do": "Reproduce the result against an independent expectation.",
    "pieces": [
-    "P-062",
+    "S-cierre",
     "P-094"
    ]
   },
@@ -2431,9 +2411,8 @@
    "when": "A set of templates is installed.",
    "do": "Compare versions and fingerprints with the expected set.",
    "pieces": [
-    "P-010",
-    "P-017",
-    "P-130"
+    "S-modelo-dominio",
+    "P-017"
    ]
   },
   {
@@ -2604,8 +2583,7 @@
    "when": "Integration relies on an external baseline.",
    "do": "Obtain policy and approvals from the trusted external source.",
    "pieces": [
-    "P-043",
-    "P-140"
+    "P-043"
    ]
   },
   {

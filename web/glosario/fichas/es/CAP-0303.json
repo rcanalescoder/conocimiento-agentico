@@ -51,7 +51,7 @@
     {
       "titulo": "Pide las dudas antes que el código",
       "texto": "Antes de una funcionalidad nueva, pide al agente la lista de decisiones que la especificación no resuelve y qué haría el código si no decidiera nada. Así respondes tú antes de que el agente lo suponga.",
-      "pieza": "P-003"
+      "pieza": "S-aclarar"
     },
     {
       "titulo": "Revisa el encargo entero, no solo lo que se ve",

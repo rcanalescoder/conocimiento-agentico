@@ -9,12 +9,12 @@
   },
   "descripcion": null,
   "grupo": "Peticiones del espectro y para proteger lo ratificado",
-  "version": "2.1",
-  "huella": "sha256:67875994612a32dfc07ee74344f0d8e6e553abe6e0b67083b47b0fb3ecbc3232",
+  "version": "2.2",
+  "huella": "sha256:d919af9d2f920154899628071447226b9893c14fa2917bbd0a05f81fd51cb2b2",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "2.0",
-    "huella": "sha256:82d3b7331063213e56f2519a0ffe8bfc218e658138a16cbe33cfb7c7e79aefca"
+    "version": "2.1",
+    "huella": "sha256:67875994612a32dfc07ee74344f0d8e6e553abe6e0b67083b47b0fb3ecbc3232"
   },
   "capacidades": [
     "CAP-0028",

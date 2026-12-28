@@ -8,7 +8,7 @@ import { spawnSync } from 'node:child_process';
 import { dirname, join } from 'node:path';
 
 // Default values. Do not change them here: whatever differs in your project goes in .claude/hooks/project.json.
-// The note goes into a folder that Git does not track.
+// The note is rewritten in every session: add throwaway/ to .gitignore so that Git does not track it.
 const NOTE = 'throwaway/workpoint.md';
 const CHANGES = 'changes';
 const TASKS = 'tasks.md';
@@ -74,7 +74,7 @@ const folder = join(root, values.changes);
 for (const change of existsSync(folder) ? readdirSync(folder) : []) {
   const path = join(folder, change, values.tasks);
   if (!existsSync(path)) continue;
-  for (const m of readFileSync(path, 'utf8').matchAll(/^\s*- \[ \]\s*(.+?)\s*$/gm)) open.push(`- ${change}: ${m[1]}`);
+  for (const m of readFileSync(path, 'utf8').matchAll(/^\s*- \[ \][ \t]*(.*?)[ \t]*\r?$/gm)) open.push(`- ${change}: ${m[1] || '(box without text)'}`);
 }
 
 const note = join(root, values.note);

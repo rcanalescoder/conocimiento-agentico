@@ -1,5 +1,5 @@
 {
   "id": "S-modelo-dominio",
-  "descripcion": "Propose the domain model of a feature and separate what fits in it from the behaviour that is written separately. Use in projects with a code generator, before planning a change that adds or changes entities.",
+  "descripcion": "Propose the domain model of a feature and separate what fits in it from the behaviour that is written separately. Use before planning a change that adds or changes entities, whether or not there is a code generator.",
   "titulo": "domain-model"
 }

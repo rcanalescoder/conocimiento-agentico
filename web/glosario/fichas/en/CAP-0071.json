@@ -35,8 +35,8 @@
     },
     {
       "titulo": "Review the change's documents too",
-      "texto": "If you work with a specification, a plan and a list of tasks, this prompt looks for requirements with no task, tasks with no requirement and words with two meanings.",
-      "pieza": "P-103"
+      "texto": "If you work with a specification, a plan and a list of tasks, this skill looks for requirements with no task, tasks with no requirement and words with two meanings.",
+      "pieza": "S-contrastar"
     }
   ],
   "relacionadas": [
@@ -47,5 +47,5 @@
   ],
   "fuentes": [],
   "libro": "Chapters 4 and 9 and appendix A, pages 88, 89, 123, 213, 363 and 377 (Spanish edition).",
-  "huella": "d2d888092ec57eee"
+  "huella": "01fdfbf9517efa28"
 }

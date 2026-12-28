@@ -3,7 +3,7 @@ name: regenerar
 description: Regenerar la salida desde el modelo y el generador versionados y compararla con la del repositorio. Usar cuando cambie el modelo o el generador, y antes de cerrar un cambio que toque una capa generada.
 ---
 
-Versión: 1.2
+Versión: 1.3
 
 No usar cuando: el proyecto no tiene generador, o el cambio es de comportamiento que queda fuera del modelo (va por tests/ y src/).
 
@@ -14,7 +14,7 @@ Proceso:
 2. Regenerar la salida con la versión fijada del generador en una carpeta temporal, sin escribir todavía sobre la del repositorio.
 3. Compararla con la del repositorio y listar los ficheros que difieren, sin corregir nada.
 4. Decir, para cada diferencia, si alguien editó la salida a mano o si cambió la fuente sin regenerar.
-5. Si la persona ya ha pedido un cambio concreto, esa petición basta para hacerlo: seguir con el paso 6. Para las diferencias que no ha pedido, ESPERA: la persona decide si el cambio va al modelo, al generador o se descarta.
+5. Si la persona ya ha pedido un cambio concreto, esa petición basta para hacerlo: seguir con el paso 6. Si toca algo ya ratificado y el proyecto tiene su propia forma de ratificar (por ejemplo, una orden que lanza la persona), dejarlo preparado y ESPERAR a que lo ratifique así. Para las diferencias que no ha pedido, ESPERA: la persona decide si el cambio va al modelo, al generador o se descarta.
 6. Aplicar el cambio en la fuente elegida y generar ya sobre la salida del repositorio.
 7. Si una convención de arquitectura se repite en todos los módulos, proponer llevarla al generador y decir qué ficheros cambiarían al regenerar.
 

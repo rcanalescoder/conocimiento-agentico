@@ -57,7 +57,7 @@
     {
       "titulo": "Ask about the overlaps with existing rules",
       "texto": "Before implementing something new on a live system, ask for the list of decisions that remain open when it is combined with what is already there, and what the code would do if nothing is decided.",
-      "pieza": "P-003"
+      "pieza": "S-aclarar"
     }
   ],
   "relacionadas": [
@@ -74,5 +74,5 @@
     }
   ],
   "libro": "Chapter 2, pages 28 and 41 (Spanish edition).",
-  "huella": "b219f4de1e19101c"
+  "huella": "557c28ed023ed2b3"
 }

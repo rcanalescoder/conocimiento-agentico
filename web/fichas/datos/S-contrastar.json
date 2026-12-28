@@ -1,6 +1,6 @@
 {
  "id": "S-contrastar",
- "version": "1.2",
+ "version": "1.3",
  "modelo": {
   "crea": [],
   "cambia": [],
@@ -20,23 +20,23 @@
   "category"
  ],
  "es": {
-  "valor": "Recibes una lista ordenada por gravedad de lo que pediste y no está, y de lo que se ha construido sin que nadie lo pidiera, antes de enviar el cambio a revisión.",
+  "valor": "Antes de programar sabes qué requisito se ha quedado sin tarea, y con el trabajo hecho recibes una lista ordenada por gravedad de lo que pediste y no está y de lo que nadie había pedido.",
   "antes": "Todas las tareas de las devoluciones están marcadas como hechas. El total del mes las resta, pero el total por categoría no, y además aparece un botón para borrar gastos que nadie pidió.",
   "despues": "El agente cruza requisitos, tareas, código y pruebas, y señala que la devolución de 12,50 € no resta en su categoría y que el botón de borrar no responde a ningún requisito. No toca nada.",
   "queda": "Nada en el repositorio: la lista se entrega en la conversación y la nota de cierre la recoge después.",
   "comprobar": "Quita de la lista de tareas la que cubre un requisito y pide el contraste. Debe decir que ese requisito se ha quedado sin tarea y no modificar ningún fichero.",
-  "noUsar": "Con tareas todavía abiertas, o cuando ya sabes qué falta y quieres corregirlo. Dejar constancia de resultados y preguntas es trabajo del cierre.",
-  "modelo": "Lee los requisitos que cambian, el plan, las tareas, las reglas del proyecto, el glosario, el código y las pruebas, sin escribir en ninguno.",
+  "noUsar": "Con la programación a medias, o cuando ya sabes qué falta y quieres corregirlo. Dejar constancia de resultados y preguntas es trabajo del cierre.",
+  "modelo": "Lee los requisitos que cambian, el plan, las tareas, las reglas del proyecto y el glosario y, con las tareas hechas, también el código y las pruebas. No escribe en ninguno.",
   "negocio": "Comprueba que la devolución reste igual en el total del mes y en el de cada categoría."
  },
  "en": {
-  "valor": "You receive a list, ordered by seriousness, of what you asked for that is missing and what was built without anyone asking, before the change goes to review.",
+  "valor": "Before programming you know which requirement has no task, and once the work is done you receive a list, ordered by seriousness, of what you asked for that is missing and what nobody requested.",
   "antes": "Every refund task is ticked as done. The monthly total subtracts refunds, but the category total does not, and there is also a button to delete expenses that nobody requested.",
   "despues": "The agent cross-checks requirements, tasks, code and tests, and reports that the €12.50 refund is not subtracted in its category and that the delete button answers no requirement. It changes nothing.",
   "queda": "Nothing in the repository: the list is delivered in the conversation and the closing note picks it up later.",
   "comprobar": "Remove from the task list the task covering one requirement and ask for the comparison. It should say that requirement has no task and modify no file.",
-  "noUsar": "While tasks are still open, or when you already know what is missing and want it fixed. Recording results and questions belongs to closing the work.",
-  "modelo": "It reads the changing requirements, the plan, the tasks, the project rules, the glossary, the code and the tests, writing to none of them.",
+  "noUsar": "While the programming is half done, or when you already know what is missing and want it fixed. Recording results and questions belongs to closing the work.",
+  "modelo": "It reads the changing requirements, the plan, the tasks, the project rules and the glossary and, once the tasks are done, the code and the tests too. It writes to none of them.",
   "negocio": "It checks that a refund is subtracted the same way from the monthly total and from each category."
  }
 }

@@ -35,8 +35,8 @@
     },
     {
       "titulo": "Review the documents without modifying them",
-      "texto": "Ask an agent to read the specification, plan and tasks without touching any file and to tell you which requirement has no task, which task answers to no requirement and which term is used with two meanings. The prompt is written for Spec Kit's names and can be adapted to others.",
-      "pieza": "P-103"
+      "texto": "Ask an agent to read the specification, plan and tasks without touching any file and to tell you which requirement has no task, which task answers to no requirement and which term is used with two meanings. The skill reads the requirements from deltas.md or, if the project uses it, from spec.md.",
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Implement by tasks and mark progress",
@@ -46,7 +46,7 @@
     {
       "titulo": "Check at the end that everything reached code and tests",
       "texto": "After implementing, ask for what was done to be compared with the changes and the tasks, and for a report on requirements with no code or test and on code that answers to none. Having it correct nothing prevents the agent from fixing the problem without you seeing it.",
-      "pieza": "P-120"
+      "pieza": "S-contrastar"
     }
   ],
   "relacionadas": [
@@ -57,5 +57,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 11, page 260 (Spanish edition).",
-  "huella": "e47b9b0bea873a98"
+  "huella": "81bb38f3fd0d8b3d"
 }

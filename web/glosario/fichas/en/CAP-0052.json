@@ -34,8 +34,8 @@
     },
     {
       "titulo": "Ask for a single example when you doubt a rule",
-      "texto": "This prompt is lighter and works for a single rule, without preparing an entire change.",
-      "pieza": "P-028"
+      "texto": "The same skill works for a single rule, without preparing the whole meeting. Ask it for the scenarios of that requirement and read first the questions it leaves pending.",
+      "pieza": "S-escenarios"
     },
     {
       "titulo": "Keep a few that teach something",
@@ -50,5 +50,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 4 and appendices A and C, pages 91, 93, 94, 95, 96, 114, 121, 368, 395 and 453 (Spanish edition).",
-  "huella": "8d954ee9f3908a00"
+  "huella": "854057ef9bcf1f31"
 }

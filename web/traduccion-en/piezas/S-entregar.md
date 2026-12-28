@@ -3,7 +3,7 @@ name: release
 description: Prepare the release of a version and write down which commit is released, which changes it includes, with which artefact and how to roll back to the previous one, after checking that the commit builds and passes its tests in a clean copy. Use when the changes have been merged into the main branch and someone wants to release a version.
 ---
 
-Version: 1.3
+Version: 1.4
 
 Do not use when: the change is still on its branch (incorporate-change comes first) or CI has not passed on the commit you want to release.
 
@@ -15,7 +15,7 @@ Process:
 3. Check that the artefact was built by CI from that commit and note its hash. If the project generates an SBOM (the list of components it contains), store it alongside the artefact.
 4. Clone the repository into a new folder, outside the working folder, check out that exact commit, install only the dependencies the repository declares, and build the artefact and run the tests there. Compare the hash of the artefact built in the clean copy with the one noted in step 3.
 5. If the clean copy does not build, if its tests fail or if the two hashes do not match, do not release. Say what explains it (a file that only exists in the working folder, an uncommitted change, a step that was only done locally) and send the release back to whoever prepared it. Fixing it is not this skill's job: it goes through incorporate-change.
-6. Write down how to roll back: which version is the previous one, which command restores it and what happens to the data. If there are migrations, follow coordinated-versions.
+6. State how to roll back: which version is the previous one, which command restores it and what happens to the data. If coordinated-versions has already left those steps written and rehearsed, link to them without copying them. If there are migrations and the steps do not exist yet, follow it before publishing.
 7. WAIT: the person decides whether it is released and when.
 8. Save the record, with the hash checked in the clean copy, and then tag the version in Git.
 

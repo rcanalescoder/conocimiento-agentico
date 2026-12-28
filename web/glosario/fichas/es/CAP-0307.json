@@ -41,7 +41,7 @@
     {
       "titulo": "Haz que el agente pregunte antes de ampliar",
       "texto": "Antes de añadir una funcionalidad, pídele que enumere las decisiones que quedan abiertas al combinarla con las reglas que ya existen y que te entregue todas las preguntas juntas. Así eliges tú en lugar de descubrir después lo que eligió él.",
-      "pieza": "P-003"
+      "pieza": "S-aclarar"
     },
     {
       "titulo": "Cuando el prototipo siga adelante, saca sus reglas del código",

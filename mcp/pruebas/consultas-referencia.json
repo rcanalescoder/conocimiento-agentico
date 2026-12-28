@@ -15,7 +15,7 @@
     { "consulta": "contraseñas", "capacidades": { "primero": "CAP-0101" }, "piezas": { "entre": ["P-038"] }, "origen": "fase 7" },
     { "consulta": "permisos", "capacidades": { "entre": ["CAP-0086", "CAP-0278"] }, "piezas": { "entre": ["P-136", "S-seguridad", "P-037"] }, "origen": "fase 8" },
     { "consulta": "borrar", "capacidades": { "primero": "CAP-0105" }, "piezas": {}, "origen": "fase 7" },
-    { "consulta": "no tocar las pruebas", "capacidades": { "entre": ["CAP-0080", "CAP-0071"] }, "piezas": { "entre": ["P-103"] }, "origen": "fase 8", "porque": "Un primer arreglo las perdía: los sinónimos tienen que seguir casando por prefijo." },
+    { "consulta": "no tocar las pruebas", "capacidades": { "entre": ["CAP-0080"] }, "piezas": { "entre": ["S-cambiar-regla"] }, "origen": "fase 8", "porque": "Un primer arreglo las perdía: los sinónimos tienen que seguir casando por prefijo. CAP-0071 salía por el título de P-103, «Revisar sin tocar», retirada: ahora sale S-cambiar-regla, que solo cambia una prueba con tu aprobación." },
     { "consulta": "xyzzy", "capacidades": { "vacio": true }, "piezas": { "vacio": true }, "origen": "fase 8", "porque": "Lo que no está tiene que seguir dando vacío: es la señal de hueco." }
   ]
 }

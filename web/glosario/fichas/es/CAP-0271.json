@@ -35,7 +35,7 @@
     {
       "titulo": "Contrasta después la implementación con los deltas",
       "texto": "Cuando el código esté hecho, pide que lo compare con los deltas y con las tareas e indique qué requisitos no tienen código ni prueba. Sin corregir nada, para decidir tú qué se arregla.",
-      "pieza": "P-120"
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Exige la validación en la CI",

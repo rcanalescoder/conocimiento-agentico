@@ -32,9 +32,8 @@
       "pieza": "P-024"
     },
     {
-      "titulo": "Que el agente compruebe después de cada edición",
-      "texto": "Pide que, tras cada edición del código, pase el formateador y ejecute las pruebas rápidas. Para que ocurra sin que lo recuerdes cada vez, hay que configurarlo como un hook del proyecto.",
-      "pieza": "P-039"
+      "titulo": "Comprueba solo después de cada edición",
+      "texto": "El hook H-03 del catálogo, pendiente de revisión, pasa el formateador y las pruebas rápidas tras cada edición del código, sin que tengas que recordarlo cada vez. Basta con instalarlo en el proyecto."
     },
     {
       "titulo": "Guarda el plan y compara el diff con él al terminar",

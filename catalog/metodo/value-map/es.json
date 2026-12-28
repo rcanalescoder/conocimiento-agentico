@@ -166,7 +166,7 @@
     "P-017",
     "P-035",
     "P-037",
-    "P-140"
+    "P-043"
    ]
   },
   {
@@ -176,7 +176,6 @@
    "done": "Al ejecutar cada escenario, se pueden preparar los datos y límites iniciales, realizar una acción y observar el resultado concreto de una sola regla. La comprobación se repite sin conocer nombres internos ni depender de controles o menús específicos.",
    "pieces": [
     "P-009",
-    "P-028",
     "S-escenarios",
     "P-017",
     "S-requisitos"
@@ -316,7 +315,6 @@
    "done": "Al abrir una propuesta de función nueva, se identifican las dudas al combinarla con las reglas vigentes, sus alternativas y las consecuencias de no decidir. El contraste con el código confirma ese análisis y se conservan las respuestas a las dudas resueltas.",
    "question": "¿Cómo quieres resolver las decisiones pendientes de la nueva función, teniendo en cuenta sus consecuencias sobre lo que ya hace la aplicación?",
    "pieces": [
-    "P-003",
     "S-aclarar",
     "P-017",
     "P-057",
@@ -330,7 +328,7 @@
    "done": "Al abrir el glosario, se encuentran definidos los términos propios de la aplicación, sus nombres en el código y los sinónimos que pueden inducir a confusión. Al compararlo con requisitos, escenarios y código, toda diferencia de significado queda explicada o señalada como pendiente.",
    "pieces": [
     "P-021",
-    "P-010",
+    "S-modelo-dominio",
     "P-017"
    ]
   },
@@ -368,8 +366,7 @@
     "approval"
    ],
    "pieces": [
-    "P-010",
-    "P-130",
+    "S-modelo-dominio",
     "P-017"
    ]
   },
@@ -436,9 +433,8 @@
    "value": "Hay un documento con las cosas de las que trata la aplicación y cómo se relacionan.",
    "done": "Al abrir el documento que describe la información de la aplicación, se entienden sus elementos, relaciones y cálculos. Al ejecutar al menos dos casos representativos y contrastar los resultados con los datos manejados, se cumplen las relaciones descritas, haya o no almacenamiento permanente.",
    "pieces": [
-    "P-010",
-    "P-017",
-    "P-130"
+    "S-modelo-dominio",
+    "P-017"
    ]
   },
   {
@@ -644,7 +640,6 @@
    "done": "Se ejecutan reglas que deben mantenerse para numerosas combinaciones de entradas, incluidos sus límites. Al provocar un fallo, quedan guardados el valor inicial que generó los casos y un ejemplo reducido; ambos permiten a otra persona reproducir el incumplimiento.",
    "pieces": [
     "P-013",
-    "P-112",
     "S-escribir-pruebas"
    ]
   },
@@ -746,7 +741,7 @@
    "pieces": [
     "P-035",
     "P-037",
-    "P-140"
+    "P-043"
    ]
   },
   {
@@ -835,7 +830,6 @@
    "value": "Las migraciones quedan versionadas y permiten una transición compatible antes de retirar lo antiguo.",
    "done": "Se ejecutan conversiones numeradas sobre copias antiguas: conservan el original, registran cada paso una sola vez y permiten que la aplicación nueva use ambos formatos. Lo antiguo permanece hasta una versión posterior; descartarlo exige demostrar que no hay formatos anteriores que convertir.",
    "pieces": [
-    "P-047",
     "S-versiones-coordinadas"
    ]
   },
@@ -845,7 +839,6 @@
    "value": "La vuelta a una versión anterior se ensaya con los datos ya migrados antes del despliegue.",
    "done": "Antes de publicar, se ejecuta la versión nueva, se convierten los datos y se arranca la anterior sobre esos mismos datos. Las instrucciones y resultados fechados demuestran consultas correctas sin restaurar copias antiguas. Si ambas versiones pueden estar abiertas a la vez, guardar con la antigua, la nueva y otra vez la antigua no pierde nada. Se descarta si se acredita que no existe versión anterior o que el cambio no convierte datos.",
    "pieces": [
-    "P-047",
     "S-versiones-coordinadas"
    ]
   },
@@ -1090,7 +1083,6 @@
    "value": "La versión comunica si el cambio corrige, amplía o rompe compatibilidad y queda vinculada al código entregado.",
    "done": "Se comparan dos entregas y se comprueba que la numeración distingue correcciones, ampliaciones y cambios incompatibles en funciones, datos o comunicaciones, coincidiendo en código, entrega, arranque y registros. Si es la primera versión, el historial debe demostrar que no existe una entrega anterior que comparar.",
    "pieces": [
-    "P-046",
     "S-versiones-coordinadas"
    ]
   },
@@ -1253,8 +1245,7 @@
     "activation"
    ],
    "pieces": [
-    "H-03",
-    "P-039"
+    "H-03"
    ]
   },
   {
@@ -1342,11 +1333,10 @@
    ],
    "pieces": [
     "P-074",
-    "P-140",
+    "P-043",
     "P-017",
     "P-035",
     "P-037",
-    "P-043",
     "P-069",
     "P-105",
     "P-139",
@@ -1365,7 +1355,6 @@
    "pieces": [
     "P-043",
     "P-138",
-    "P-140",
     "H-02",
     "H-08",
     "P-141"
@@ -1471,7 +1460,7 @@
     "P-037",
     "P-105",
     "P-139",
-    "P-140"
+    "P-043"
    ]
   },
   {
@@ -1512,8 +1501,7 @@
     "decision"
    ],
    "pieces": [
-    "P-043",
-    "P-140"
+    "P-043"
    ]
   },
   {
@@ -1578,8 +1566,6 @@
     "request"
    ],
    "pieces": [
-    "P-103",
-    "P-120",
     "S-contrastar",
     "P-041",
     "S-cierre"
@@ -1594,8 +1580,7 @@
    "when": "Dos interpretaciones cambian el resultado.",
    "do": "Resolver la diferencia con un ejemplo y conservar las dudas abiertas.",
    "pieces": [
-    "S-aclarar",
-    "P-003"
+    "S-aclarar"
    ]
   },
   {
@@ -1742,8 +1727,7 @@
     "P-043",
     "P-068",
     "P-139",
-    "P-045",
-    "P-140"
+    "P-045"
    ]
   },
   {
@@ -1921,12 +1905,11 @@
   {
    "id": "V-087",
    "moment": "agent-setup",
-   "value": "Al terminar aparecen avisos de tareas sin marcar y, con la variante estricta, se devuelve el trabajo mientras pueda continuar.",
+   "value": "Al terminar aparecen avisos de tareas sin marcar y, si se indica el cambio en curso, se devuelve el trabajo mientras pueda continuar.",
    "when": "Se intenta cerrar con tareas sin resolver.",
    "do": "Emitir un aviso único y limitar reintentos a trabajo realizable.",
    "pieces": [
-    "H-04",
-    "H-05"
+    "H-04"
    ]
   },
   {
@@ -1959,7 +1942,6 @@
    "when": "Se modifica o retira un servicio con consumidores.",
    "do": "Identificar usuarios activos y autorizar la retirada tras verificar la transición.",
    "pieces": [
-    "P-047",
     "S-versiones-coordinadas"
    ]
   },
@@ -1970,7 +1952,6 @@
    "when": "Se declara finalizado un cambio.",
    "do": "Relacionar lecturas observables, diferencias y resultados con el árbol candidato.",
    "pieces": [
-    "P-062",
     "S-cierre",
     "P-017"
    ]
@@ -1982,7 +1963,6 @@
    "when": "Se solicita revisión a otra persona.",
    "do": "Mostrar comportamiento anterior y nuevo, referencias y decisiones pendientes.",
    "pieces": [
-    "P-063",
     "S-cierre"
    ]
   },
@@ -2298,7 +2278,7 @@
    "when": "Se afirma un comportamiento acordado.",
    "do": "Reproducir el resultado contra una expectativa independiente.",
    "pieces": [
-    "P-062",
+    "S-cierre",
     "P-094"
    ]
   },
@@ -2431,9 +2411,8 @@
    "when": "Se instala un conjunto de plantillas.",
    "do": "Comparar versiones y huellas con el conjunto previsto.",
    "pieces": [
-    "P-010",
-    "P-017",
-    "P-130"
+    "S-modelo-dominio",
+    "P-017"
    ]
   },
   {
@@ -2604,8 +2583,7 @@
    "when": "Se controla una integración con referencia externa.",
    "do": "Obtener política y aprobaciones desde la base externa de confianza.",
    "pieces": [
-    "P-043",
-    "P-140"
+    "P-043"
    ]
   },
   {

@@ -32,9 +32,9 @@
       "texto": "Work on one branch per change and leave on the main one only what has passed the checks. Review with git status and git diff before saving."
     },
     {
-      "titulo": "Number and tag each version you deliver",
-      "texto": "When a change is finished, ask it to compare what the program offers with the previous version, choose the number using semantic versioning, put it in the same commit and create the Git tag. The prompt also asks it to show the version at start-up and in the logs, and to ask you if there are doubts about compatibility.",
-      "pieza": "P-046"
+      "titulo": "Number every version and tag the one you deliver",
+      "texto": "When a change is finished, ask it to compare what the program offers with the previous version, choose the number using semantic versioning and put it in the same commit. The Git tag is created later, on delivery, once the version has been checked and you decide to publish it. The skill also asks it to show the version at start-up and in the logs, and to ask you if there are doubts about compatibility.",
+      "pieza": "S-versiones-coordinadas"
     },
     {
       "titulo": "Keep keys out of the repository",
@@ -57,5 +57,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 6, pages 141, 142, 144 and 147 (Spanish edition).",
-  "huella": "99065033154411e4"
+  "huella": "b75bc694488e577c"
 }

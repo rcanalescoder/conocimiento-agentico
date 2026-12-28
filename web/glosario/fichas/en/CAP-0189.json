@@ -38,8 +38,8 @@
     },
     {
       "titulo": "Ask for a note for the reviewer",
-      "texto": "When closing a change, ask the agent to write down which behaviour changed, in which requirement and in which part of the code, with questions that the reviewer must be able to answer. The prompt says that the change is not considered closed until they have been answered.",
-      "pieza": "P-063"
+      "texto": "When closing a change, ask the agent to write down which behaviour changed, in which requirement and in which part of the code, with questions that the reviewer must be able to answer. The skill says that the change is not considered closed until they have been answered.",
+      "pieza": "S-cierre"
     }
   ],
   "relacionadas": [
@@ -50,5 +50,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 2, page 45 (Spanish edition).",
-  "huella": "8647f5b1efcae2d3"
+  "huella": "37575cb2a2265693"
 }

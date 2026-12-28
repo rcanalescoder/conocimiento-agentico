@@ -56,7 +56,7 @@
     {
       "titulo": "Pide cambios que añadan antes de quitar",
       "texto": "Cuando un cambio toque el esquema de datos, pide que lo nuevo se añada sin quitar lo viejo y que el código funcione con los dos esquemas. Lo antiguo se retira en una versión posterior, cuando se vea que nadie lo usa.",
-      "pieza": "P-047"
+      "pieza": "S-versiones-coordinadas"
     },
     {
       "titulo": "Haz que el programa compruebe la versión de los datos al arrancar",
@@ -67,7 +67,7 @@
     {
       "titulo": "Ensaya la vuelta atrás con datos migrados",
       "texto": "Pide que se escriban los pasos y se prueben en un entorno de pruebas, y que haga una copia antes de migrar con el tiempo de restauración. La posibilidad de volver atrás depende de que la versión anterior sea compatible con los datos migrados o de que exista un procedimiento de recuperación adecuado.",
-      "pieza": "P-047"
+      "pieza": "S-versiones-coordinadas"
     }
   ],
   "relacionadas": [

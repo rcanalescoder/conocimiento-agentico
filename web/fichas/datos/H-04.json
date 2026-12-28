@@ -1,6 +1,6 @@
 {
  "id": "H-04",
- "version": "2.4",
+ "version": "2.5",
  "modelo": {
   "crea": [],
   "cambia": [],
@@ -10,27 +10,28 @@
  },
  "relaciones": [],
  "negocio": [
-  "budget",
+  "bank-statement",
+  "expense",
   "budget-left"
  ],
  "es": {
-  "valor": "Cada vez que el agente termina de responder y quedan tareas sin marcar, te dice cuántas son. Tú decides si cierras o le pides que siga, porque no le impide parar.",
-  "antes": "El agente escribe que el aviso del presupuesto está listo. En la lista de tareas queda sin marcar enseñar lo que queda, pero Marta no abre ese fichero y cierra la sesión.",
-  "despues": "Al terminar la respuesta aparece el aviso «Tareas sin marcar en changes/: 1». Marta pregunta cuál es y le pide que muestre lo que queda del presupuesto de 400 € antes de cerrar.",
-  "queda": "No escribe nada en el proyecto. Muestra un aviso en pantalla con el número de casillas vacías que hay en los ficheros tasks.md de todos los cambios.",
-  "comprobar": "Deja una casilla sin marcar en el tasks.md de un cambio y pregunta cualquier cosa al agente. Al acabar de responder tiene que salir el aviso con el número de tareas pendientes.",
-  "noUsar": "Si el proyecto no lleva listas de tareas con casillas, o si hay muchos cambios aparcados: el aviso los suma todos y saldrá tras cada respuesta.",
-  "modelo": "Lee las listas de tareas de los cambios, una línea con casilla por tarea, y cuenta las que siguen vacías.",
-  "negocio": "Hace visible que la parte del presupuesto que enseña cuánto queda por gastar estaba todavía sin hacer."
+  "valor": "Cuando el agente da por terminada la respuesta y quedan tareas sin marcar, te dice cuántas son. Si le has indicado el cambio en curso, además le devuelve el trabajo hasta que las cierre o no pueda avanzar.",
+  "antes": "El cambio de importar el extracto tiene tres tareas. El agente lee las líneas del CSV, crea los gastos, dice que está y se para sin tratar las líneas repetidas. Marta no abre la lista y cierra la sesión.",
+  "despues": "Al intentar parar, el agente recibe la tarea que falta, evitar gastos repetidos, y sigue. Si depende de una decisión de Marta, se lo dice y ella decide si la aplaza. Sin indicar el cambio, Marta ve «Tareas sin marcar en changes/: 1» y pregunta cuál es.",
+  "queda": "No escribe nada en el proyecto. Muestra el número de casillas vacías o devuelve al agente las primeras tareas abiertas. Lo que aplaces lo apuntas tú en .claude/aplazamientos.txt, con el nombre del cambio delante.",
+  "comprobar": "Deja una casilla sin marcar en el tasks.md de un cambio y pregunta algo al agente: al acabar sale el aviso. Abre después la sesión con el nombre del cambio en la variable SDD_CAMBIO y pide que termine: debe seguir trabajando.",
+  "noUsar": "Si el proyecto no lleva listas de tareas con casillas, o si hay muchos cambios aparcados y no vas a indicar el tuyo: el aviso los suma todos y sale tras cada respuesta.",
+  "modelo": "Lee las listas de tareas de los cambios, una línea con casilla por tarea, y cuenta las que siguen vacías. Con un cambio elegido, mira solo la suya.",
+  "negocio": "Evita que la importación del extracto se dé por acabada creando gastos repetidos, y deja a la vista si falta enseñar cuánto queda del presupuesto."
  },
  "en": {
-  "valor": "Each time the agent finishes a reply while tasks remain unticked, it tells you how many. You decide whether to close or ask it to carry on, as it does not stop the agent.",
-  "antes": "The agent writes that the budget warning is ready. Showing the budget left is still unticked in the task list, but Marta does not open that file and closes the session.",
-  "despues": "At the end of the reply a notice says there is 1 unticked task in changes/. Marta asks which it is and has the agent show what is left of the €400 budget before closing.",
-  "queda": "It writes nothing in the project. It shows an on-screen notice with the number of empty boxes in the tasks.md files of all changes.",
-  "comprobar": "Leave a box unticked in a change’s tasks.md and ask the agent anything. When it finishes replying, the notice must appear with the number of pending tasks.",
-  "noUsar": "If the project keeps no task lists with tick boxes, or has many parked changes: the notice adds them all up and appears after every reply.",
-  "modelo": "It reads the task lists of the changes, one line with a tick box per task, and counts those still empty.",
-  "negocio": "It shows that the part of the budget which tells you how much is left to spend had not yet been done."
+  "valor": "When the agent considers its reply finished while tasks remain unticked, it tells you how many. If you named the current change, it also sends the work back until they are closed or no progress is possible.",
+  "antes": "The statement import change has three tasks. The agent reads the CSV lines, creates the expenses, says it is done and stops without dealing with repeated lines. Marta does not open the list and closes the session.",
+  "despues": "When it tries to stop, the agent gets the missing task, avoiding duplicate expenses, and carries on. If that depends on a decision from Marta, it tells her and she decides whether to postpone it. Without a named change, she sees that 1 task is unticked and asks which one.",
+  "queda": "It writes nothing in the project. It shows the number of empty boxes or hands the agent the first open tasks. You note anything you postpone in .claude/postponed.txt, preceded by the change name.",
+  "comprobar": "Leave a box unticked in a change’s tasks.md and ask the agent something: the notice appears at the end. Then open the session with the change name in the SDD_CHANGE variable and ask it to finish: it must keep working.",
+  "noUsar": "If the project keeps no task lists with tick boxes, or has many parked changes and you will not name yours: the notice adds them all up and appears after every reply.",
+  "modelo": "It reads the task lists of the changes, one line with a tick box per task, and counts those still empty. With a chosen change, it looks only at that list.",
+  "negocio": "It stops the statement import being called finished while it creates duplicate expenses, and makes it visible if showing the budget left is still to be done."
  }
 }

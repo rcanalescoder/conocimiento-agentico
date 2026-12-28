@@ -29,12 +29,12 @@
     {
       "titulo": "Compare what was implemented with what was agreed",
       "texto": "When you finish an implementation, ask the agent to compare the code with the agreed changes and with the task list, and to tell you which requirements have neither code nor a test. It must not fix anything.",
-      "pieza": "P-120"
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Review the documents without touching them",
       "texto": "If you doubt that the documents are up to date, ask for a read-only review that points out requirements with no task, tasks with no requirement and terms with two meanings.",
-      "pieza": "P-103"
+      "pieza": "S-contrastar"
     },
     {
       "titulo": "Keep the gate as a mandatory check",
@@ -50,5 +50,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 11, page 257 (Spanish edition).",
-  "huella": "5639d6a38f5c7ca6"
+  "huella": "de4f7e63a330166e"
 }

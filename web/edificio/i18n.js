@@ -58,7 +58,7 @@ window.I18N = {
     existingWhen: {
       'P-001': 'Para que el agente escriba lo que hace hoy tu aplicación, sin cambiar nada.',
       'P-002': 'Antes de cambiar una parte que no tiene pruebas.',
-      'P-003': 'Antes de añadir algo nuevo: te dice con qué reglas de hoy choca.',
+      'S-aclarar': 'Antes de añadir algo nuevo: te dice con qué reglas de hoy choca y qué falta por decidir.',
       'P-004': 'Si le pides lo mismo en varias sesiones: te propone convertirlo en una skill.'
     },
     viewBuilding: 'Edificio',
@@ -388,7 +388,7 @@ window.I18N = {
     existingWhen: {
       'P-001': 'So the agent writes down what your application does today, without changing anything.',
       'P-002': 'Before changing a part that has no tests.',
-      'P-003': 'Before adding something new: it tells you which of today’s rules it clashes with.',
+      'S-aclarar': 'Before adding something new: it tells you which of today’s rules it clashes with and what is still to be decided.',
       'P-004': 'If you ask for the same thing in several sessions: it suggests turning it into a skill.'
     },
     viewBuilding: 'Building',

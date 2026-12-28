@@ -33,8 +33,7 @@
     },
     {
       "titulo": "Run the check after every edit and do not switch it off",
-      "texto": "Ask the agent, after editing, to run the formatter and the quick tests, and not to disable a rule just to make the result pass. The prompt also proposes size limits for files and functions.",
-      "pieza": "P-039"
+      "texto": "The catalogue’s hook H-03, pending review, runs the formatter and the quick tests after every edit, and reminds the agent not to disable a rule just to make the result pass. It also reports the size limits for files and functions that you have written in ESLint."
     },
     {
       "titulo": "Make the linter a condition of merging",
@@ -50,5 +49,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 6, page 153 (Spanish edition).",
-  "huella": "3f48e3d2c87220b4"
+  "huella": "8e7d0dde84ce6029"
 }
