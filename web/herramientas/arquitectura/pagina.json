@@ -9,7 +9,6 @@
       ],
       "adrs": [
         "ADR-001",
-        "ADR-002",
         "ADR-003",
         "ADR-004"
       ]
@@ -42,25 +41,80 @@
       ]
     }
   ],
+  "integradas": {
+    "ADR-002": "ADR-001"
+  },
   "adrs": {
     "ADR-001": {
       "corto": [
-        "Estructura común",
-        "Common structure"
+        "Modelo y comprobación",
+        "Model and checks"
       ],
       "resumen": [
-        "Todos los proyectos siguen el mismo modelo de carpetas y ficheros, y las ampliaciones se proponen como cambios de ese modelo común.",
-        "Every project follows the same model of folders and files, and extensions are proposed as changes to that shared model."
-      ]
-    },
-    "ADR-002": {
-      "corto": [
-        "Comprobación del modelo",
-        "Checking the model"
+        "El proyecto nace con el modelo de datos, tiene una orden que dice si lo cumple y no integra cambios mientras esa orden falle.",
+        "The project starts with the data model, has a command that says whether it meets it, and does not integrate changes while that command fails."
       ],
-      "resumen": [
-        "El modelo es formal y el catálogo reparte un comprobador de referencia; cada proyecto puede usarlo o escribir el suyo.",
-        "The model is formal and the catalogue ships a reference checker; each project can use it or write its own."
+      "momentos": [
+        {
+          "cuando": [
+            "Al empezar",
+            "At the start"
+          ],
+          "que": [
+            "Un programa coloca los ficheros y las órdenes",
+            "A program puts the files and commands in place"
+          ],
+          "fuerza": [
+            "Prepara",
+            "Prepares"
+          ],
+          "tipo": "prepara"
+        },
+        {
+          "cuando": [
+            "Mientras trabaja el agente",
+            "While the agent works"
+          ],
+          "que": [
+            "Al decir que ha terminado, se pasa check y recibe lo que falla",
+            "When it says it has finished, check runs and it gets back what fails"
+          ],
+          "fuerza": [
+            "Avisa",
+            "Warns"
+          ],
+          "tipo": "avisa"
+        },
+        {
+          "cuando": [
+            "Al integrar",
+            "When integrating"
+          ],
+          "que": [
+            "La rama principal rechaza lo que está en rojo, si su dueño activa la protección",
+            "The main branch rejects anything red, if its owner turns on protection"
+          ],
+          "fuerza": [
+            "Obliga",
+            "Enforces"
+          ],
+          "tipo": "obliga"
+        },
+        {
+          "cuando": [
+            "Si no se puede cumplir",
+            "If it cannot be met"
+          ],
+          "que": [
+            "Excepción con motivo, responsable y fecha de caducidad",
+            "Exception with a reason, a person responsible and an expiry date"
+          ],
+          "fuerza": [
+            "Caduca",
+            "Expires"
+          ],
+          "tipo": "caduca"
+        }
       ]
     },
     "ADR-003": {
@@ -187,10 +241,6 @@
       0,
       2.4
     ],
-    "ADR-002": [
-      1,
-      1.2
-    ],
     "ADR-012": [
       2,
       0.9
@@ -209,6 +259,10 @@
     ],
     "ADR-006": [
       4,
+      1.2
+    ],
+    "ADR-001": [
+      1,
       1.2
     ]
   },

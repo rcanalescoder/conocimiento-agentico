@@ -31,7 +31,7 @@
       "titulo": "Pide los dos scripts en cada proyecto que arranque algo",
       "texto": "Indica que se llamen `start` y `stop`, que no fallen si ya estaba arrancado o parado, que no dejen procesos colgados y que al arrancar digan dónde queda la aplicación.",
       "pieza": "P-018",
-      "aparte": "La petición de contexto también describe el producto, la tecnología y las reglas. P-142 explica cómo comprobar las órdenes `start` y `stop`. Para empezar o mejorar una aplicación, usa la [petición de inicio (P-150)](#arranque)."
+      "aparte": "La petición de contexto también describe el producto, la tecnología y las reglas. La guía del método explica cómo comprobar las órdenes `start` y `stop`. Para empezar o continuar una aplicación, usa la [petición de inicio (P-142)](#arranque)."
     },
     {
       "titulo": "Pruébalos tú dos veces seguidas",

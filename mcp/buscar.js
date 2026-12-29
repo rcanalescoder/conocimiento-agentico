@@ -149,8 +149,8 @@
 
     // Solo los nombres explícitos del acceso. «Inicio de sesión» y «start server» siguen siendo búsquedas.
     var acceso = norm(consulta).trim().replace(/\s+/g, ' ');
-    if (porId['P-150'] && /^(?:arranque|inicio|peticion (?:de )?(?:inicio|arranque|inicial)|empezar|start|starter|starter prompt|initial prompt|start prompt|getting started|get started)$/.test(acceso)) {
-      var inicio = porId['P-150'];
+    var inicio = porId['P-150'] || piezas.filter(function (p) { return p.id === 'P-142' && p.guia; })[0];
+    if (inicio && /^(?:arranque|inicio|peticion (?:de )?(?:inicio|arranque|inicial)|empezar|start|starter|starter prompt|initial prompt|start prompt|getting started|get started)$/.test(acceso)) {
       var coincide = (!tipo || tipo === inicio.tipo) && (!dimension || enDimension((inicio.capacidades || []).concat(inicio.capacidadesPropuestas || [])));
       return { capacidades: [], piezas: coincide ? [{ id: inicio.id, puntos: 10 }] : [] };
     }

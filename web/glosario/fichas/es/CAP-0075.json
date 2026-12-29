@@ -31,7 +31,7 @@
     {
       "titulo": "Incluye la pregunta en las instrucciones del proyecto",
       "texto": "Añade a `AGENTS.md` (o a `CLAUDE.md` si solo usas Claude Code) una línea que diga que, si un cambio pedido contradice las reglas generales, el agente debe preguntar antes de seguir. Si usas las dos herramientas, deja solo `@AGENTS.md` en `CLAUDE.md`. Lee lo que el agente ha guardado, porque eso es lo que leerá en cada sesión.",
-      "aparte": "P-142 explica cuándo debe preguntar el agente. Para empezar o mejorar una aplicación, usa la [petición de inicio (P-150)](#arranque)."
+      "aparte": "La guía del método explica cuándo debe preguntar el agente. Para empezar o continuar una aplicación, usa la [petición de inicio (P-142)](#arranque)."
     },
     {
       "titulo": "Protege lo que no debe cambiar sin tu permiso",

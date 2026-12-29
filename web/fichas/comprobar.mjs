@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Comprueba las fichas de las piezas.  node web/fichas/comprobar.mjs [ID…]   Sin argumentos exige las de todo el catálogo.
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { aqui, lee, modelo, piezas } from './comun.mjs';
 import { fallosDeChoques } from './choques.mjs';
@@ -45,6 +45,17 @@ if (todas) {
   };
   // Delante de los demás: la salida se corta en sesenta fallos y una contradicción tiene que verse siempre.
   fallos.unshift(...fallosDeChoques(lee(process.env.CHOQUES || join(aqui, 'choques.json')), id => P.has(id), texto));
+}
+// Lo primero de la ficha es la pieza con su texto: cada una lleva el suyo en los dos idiomas.
+if (todas) {
+  const edificio = join(aqui, '../edificio/fichas');
+  for (const l of ['es', 'en']) {
+    const t = lee(join(edificio, `textos-${l}.json`));
+    for (const id of P.keys()) if (!(t[id]?.texto || t[id]?.config)) fallos.push(`${id}: la ficha no enseña el texto de la pieza (${l})`);
+    for (const id of Object.keys(t)) if (!P.has(id)) fallos.push(`${id}: sobra en textos-${l}.json`);
+  }
+  const codigo = readFileSync(join(edificio, 'fichas.js'), 'utf8'), pieza = codigo.indexOf('<div data-pieza>'), cambia = codigo.indexOf("T('cambiaP')");
+  if (pieza < 0 || cambia < 0 || pieza > cambia) fallos.push('fichas.js: la pieza tiene que ir antes que la explicación');
 }
 if (todas) for (const f of readdirSync(join(aqui, 'datos'))) if (!P.has(f.replace('.json', ''))) fallos.push(f + ': sobra, la pieza no existe');
 if (fallos.length) { console.log(fallos.slice(0, 60).join('\n')); console.log(fallos.length + ' fallos'); process.exit(1); }

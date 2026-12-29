@@ -1,29 +1,32 @@
 {
   "id": "P-142",
-  "alias": [],
+  "alias": [
+    "P-150",
+    "P-151"
+  ],
   "tipo": "peticion",
   "papel": "inicial",
   "titulo": {
-    "es": "El método para una aplicación nueva",
-    "en": "The method for a new application"
+    "es": "Petición de inicio",
+    "en": "Starter prompt"
   },
   "descripcion": {
-    "es": "Explica paso a paso cómo se organiza y se comprueba una aplicación nueva, desde la primera conversación hasta las pruebas aprobadas.",
-    "en": "Explains step by step how a new application is organised and checked, from the first conversation to the approved tests."
+    "es": "La única petición que hace falta para empezar o para continuar. Prepara el proyecto, reparte el trabajo en un tablón de tarjetas y te enseña cada resultado antes de seguir.",
+    "en": "The only prompt you need to start or to carry on. It gets the project ready, divides the work into cards on a board and shows you each result before going further."
   },
   "grupo": null,
-  "version": "1.11",
-  "huella": "sha256:b5076de312823d9a6608ca5177b7289bdf48c0b503b3240f016e879326b42e99",
+  "version": "2.0",
+  "huella": "sha256:f61aa7061ddff43d3f3eb1d82c72e236aeec0ecee51004479b9bd9a09431873d",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "1.10",
-    "huella": "sha256:be64ae417013beaf4bdf6ddea5f12d54ab39bb67ec0ad951585d63a4b8ed1420"
+    "version": "1.12",
+    "huella": "sha256:5e484f6b7723e1ddfcbe1189c4c2bfe8f6837b34200f4b504882d2f3c0cfe797"
   },
   "capacidades": [],
   "capacidadesPropuestas": [],
   "aplicabilidad": {
-    "es": "Sirve para consultar el método. Para empezar o mejorar una aplicación, usa P-150.",
-    "en": "Use it to look up the method. To start or improve an application, use P-150."
+    "es": "Sirve para una carpeta vacía, para un proyecto arrancado con el libro o con otra petición, para una aplicación que ya existe y para seguir donde lo dejaste.",
+    "en": "Use it for an empty folder, for a project started with the book or with another prompt, for an application that already exists and to carry on where you left off."
   },
   "relaciones": [
     {
@@ -167,6 +170,20 @@
       ]
     }
   ],
+  "guia": {
+    "titulo": {
+      "es": "Guía del método",
+      "en": "Guide to the method"
+    },
+    "es": {
+      "fichero": "guia.md",
+      "huella": "sha256:f5f03254dff0e5b76252c98b87f37cae5cbd018da6744541529dde1b5f838c3d"
+    },
+    "en": {
+      "fichero": "guide.md",
+      "huella": "sha256:1bc3e5f743d607fef541de612d236833c960311007509b95e183112dc9514172"
+    }
+  },
   "procedencia": {
     "fuente": "catalogo"
   },

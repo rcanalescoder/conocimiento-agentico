@@ -4,26 +4,26 @@
   "tipo": "peticion",
   "papel": "inicial-existente",
   "titulo": {
-    "es": "El método para una aplicación existente",
-    "en": "The method for an existing application"
+    "es": "Guía para aplicaciones que ya existen",
+    "en": "Guide for applications that already exist"
   },
   "descripcion": {
     "es": "Explica paso a paso cómo llevar el método a una aplicación ya construida. Primero se escribe lo que hace hoy y después se organiza el proyecto.",
     "en": "Explains step by step how to bring the method to an application that is already built. What it does today is written down first, and then the project is organised."
   },
   "grupo": null,
-  "version": "1.11",
-  "huella": "sha256:762cce4f6fbb6c690241102d76015a0874729a66370b8177b4c1a1eb9a329623",
+  "version": "1.13",
+  "huella": "sha256:cadfbd5f74f1298c9c51b4668009490a20d819a7701b68d32fb885d4525aef03",
   "archivo": "peticion.md",
   "versionAnterior": {
-    "version": "1.10",
-    "huella": "sha256:cf03b8eecc1da0ef053c53e5a5bed484dcac723178f9f5d0d12a44699fc4eae9"
+    "version": "1.12",
+    "huella": "sha256:2a555b57b51ca7c4eb9aa1c9ef02429f820ab5557d10fd76fc6a1921317bfba2"
   },
   "capacidades": [],
   "capacidadesPropuestas": [],
   "aplicabilidad": {
-    "es": "Sirve para consultar el método. Para empezar o mejorar una aplicación, usa P-150.",
-    "en": "Use it to look up the method. To start or improve an application, use P-150."
+    "es": "Es una guía de consulta. Para empezar pega P-142, que la sigue cuando encuentra una aplicación ya hecha.",
+    "en": "It is a guide for reference. To start, paste P-142, which follows it when it finds an application that is already built."
   },
   "relaciones": [
     {

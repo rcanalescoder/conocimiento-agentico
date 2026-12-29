@@ -83,23 +83,23 @@ export const AYUDAN = {
   '4.8': {
     'P-031': ['Si el diseño contradice una decisión o añade una pieza, detente y documenta la decisión.', 'Stop and document a decision if the design conflicts with an earlier one or adds a component.'],
   },
-  '4.10': {
+  '4.11': {
     'P-043': ['Guarda requisito, resultados por caso y responsable. Falla si falta una prueba aprobada en la lista.', 'Stores requirement, results by case and owner. Fails if an approved test is missing from the list.'],
     'P-074': ['Rechaza cambios de prueba o valor sin justificación y aprobación.', 'Reject test or value changes without justification and approval.'],
   },
-  '4.11': {
+  '4.12': {
     'P-027': ['Describe y justifica las diferencias con la especificación vigente.', 'Describe and justify changes to the current specification.'],
     'P-116': ['Abre la carpeta con motivo, alcance, diseño, tareas y deltas sin tocar specs/.', 'Starts a folder with rationale, scope, design, tasks and deltas without touching specs/.'],
     'P-117': ['Clasifica deltas por capacidad y añade escenarios.', 'Classify deltas by capability and add scenarios.'],
     'P-121': ['Prepara el archivo en la rama del cambio y confirma su llegada a la principal.', 'Prepare the archive on the change branch and confirm it reaches main.'],
   },
-  '4.12': {
-  },
   '4.13': {
+  },
+  '4.14': {
     'P-121': ['Verifica que el candidato autorizado y comprobado llegó a la rama principal.', 'Verify that the checked, authorised candidate reached main.'],
     'S-proponer-cambio': ['Trabaja en la carpeta del cambio y deja intacta la especificación.', 'Work in the change folder and leave the specification intact.'],
   },
-  '4.14': {
+  '4.15': {
     'P-106': ['Conserva la decisión en su documento y enlázala desde el plan y la tarea.', 'Keep the decision in its own record and link from the plan and task.'],
     'P-122': ['Enlaza decisiones y propuestas relacionadas y avisa si cambian.', 'Link dependent decisions and proposals and flag changes.'],
   },
@@ -151,7 +151,7 @@ export const AYUDAN = {
     'P-138': ['Instala los controles de edición, terminal y pruebas con su configuración.', 'Install the edit, terminal and test hooks with their configuration.', 1],
     'P-113': ['Pide permiso antes de tocar especificaciones y pruebas ratificadas.', 'Ask before touching specifications and ratified tests.', 1],
   },
-  '6.4': {
+  '6.5': {
     'P-139': ['Exige revisión de responsables para configuración y scripts si se activa en la rama.', 'Requires owner review for configuration and scripts when enabled on the branch.'],
     'P-043': ['Ejecuta la versión de confianza al integrar.', 'Run the trusted version at integration.'],
     'P-113': ['Pregunta antes de tocar permisos o configuración de integración continua.', 'Ask before changing permissions or CI configuration.'],

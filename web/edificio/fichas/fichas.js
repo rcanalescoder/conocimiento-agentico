@@ -5,6 +5,9 @@
   const $ = s => document.querySelector(s);
   const TEXTOS = {
     es: {
+      laPeticion: 'La petición', laSkill: 'La skill', elHook: 'El hook', copiar: 'Copiar', copiado: 'Copiado', noCopia: 'No se ha podido copiar. Selecciona el texto y cópialo a mano.', cargaTexto: 'Cargando el texto…', falloTexto: 'No se ha podido cargar el texto. Ábrelo en el catálogo:',
+      entero: 'Ver el texto completo', principio: 'Ver solo el principio', original: 'Sin traducir todavía: es el original en castellano.', traducido: '',
+      paraClaude: 'En Claude Code, esto se añade a `.claude/settings.json`, sin borrar lo que ya tengas:', paraCodex: 'En Codex se declara en `.codex/hooks.json`, con el mismo programa. El proyecto tiene que ser de confianza y los hooks se aprueban con `/hooks`:', elPrograma: 'Y este es el programa que ejecuta. Guárdalo como `.claude/hooks/{f}` y léelo antes: se ejecuta en tu ordenador.',
       pagina: 'Fichas de las piezas del catálogo de activos agénticos · hardMent', salto: 'Saltar al contenido', titulo: 'Fichas', barra: 'Catálogo de activos agénticos',
       explorar: 'Explorar', arranque: 'Petición de inicio', modelo: 'Modelo del proyecto', visor: 'Visor', glosario: 'Glosario', guia: 'Guía explicada',
       consultar: 'Consultar las fichas', aporta: 'Por lo que aporta', documentos: 'Por documento', choques: 'Choques', buscar: 'Buscar una pieza', limpiar: 'Borrar búsqueda', cargando: 'Cargando las fichas…',
@@ -29,6 +32,9 @@
       docsN: '{n} documentos', doc1: '1 documento', valN: '{n} valores', val1: '1 valor', choN: '{n} choques', cho1: '1 choque', noExiste: 'No hay ninguna ficha con ese nombre.', caso2: 'El ejemplo es siempre el mismo: {a}'
     },
     en: {
+      laPeticion: 'The prompt', laSkill: 'The skill', elHook: 'The hook', copiar: 'Copy', copiado: 'Copied', noCopia: 'Could not copy. Select the text and copy it by hand.', cargaTexto: 'Loading the text…', falloTexto: 'The text could not be loaded. Open it in the catalogue:',
+      entero: 'Show the full text', principio: 'Show only the beginning', original: 'Not translated yet: this is the Spanish original.', traducido: 'Translated from the Spanish original.',
+      paraClaude: 'In Claude Code, add this to `.claude/settings.json`, without deleting what you already have:', paraCodex: 'In Codex it is declared in `.codex/hooks.json`, with the same program. The project has to be trusted and the hooks are approved with `/hooks`:', elPrograma: 'And this is the program it runs. Save it as `.claude/hooks/{f}` and read it first: it runs on your computer.',
       pagina: 'Item sheets for the agentic assets catalogue · hardMent', salto: 'Skip to content', titulo: 'Item sheets', barra: 'Agentic assets catalogue',
       explorar: 'Explore', arranque: 'Starter prompt', modelo: 'Project model', visor: 'Viewer', glosario: 'Glossary', guia: 'Explanatory guide',
       consultar: 'Browse the sheets', aporta: 'By benefit', documentos: 'By document', choques: 'Clashes', buscar: 'Search for an item', limpiar: 'Clear search', cargando: 'Loading the sheets…',
@@ -73,7 +79,7 @@
   const texto = t => esc(t).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/(^|[\s(])((?:\.?[\w<>{}.-]+\/)+[\w<>{}.*-]*[\w}>*]|[\w-]+\.(?:md|json|ya?ml|mjs|js|html)|\.\/[\w-]+)(?![^<]*<\/code>)/g, '$1<code>$2</code>');
   const panel = $('[data-panel]'), campo = $('[data-filtro]'), limpiar = $('[data-limpiar]'), estado = $('[data-estado]');
   const CLASES = { peticion: 'P', skill: 'S', hook: 'H' };
-  let D, F, tipo = 'todas';
+  let D, F, tipo = 'todas', textos = null, bloques = [];
   const cuenta = (n, uno, varios) => n === 1 ? T(uno) : T(varios, { n });
 
   fetch(`datos-${L}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => {
@@ -166,6 +172,7 @@
       <header class="ficha__cab"><div class="cab__texto"><p class="migas"><a href="#aporta/${f.tema + 1}">${esc(D.temas[f.tema])}</a></p><h2 tabindex="-1">${esc(f.titulo)}</h2><p class="fc-meta">${etiqueta(f)}</p><p class="frase">${esc(f.t.valor)}</p></div>
         <ul class="fc-resumen"><li><a href="#${id}/modelo"><b>${nDoc}</b>${cuenta(nDoc, 'doc1', 'docsN').replace(/^\d+ /, '')}</a></li><li><a href="#${id}/valores"><b>${f.valores.length}</b>${cuenta(f.valores.length, 'val1', 'valN').replace(/^\d+ /, '')}</a></li><li><a href="#${id}/choques"><b>${nCho}</b>${cuenta(nCho, 'cho1', 'choN').replace(/^\d+ /, '')}</a></li></ul></header>
       <div class="cuerpo"><div class="principal">
+        <h3>${T(ROTULO[f.tipo])}</h3><div data-pieza><p class="fc-aviso">${T('cargaTexto')}</p></div>
         <h3>${T('cambiaP')}</h3>
         <div class="fc-cambio"><section class="fc-antes"><h4>${T('sin')}</h4><p>${texto(f.t.antes)}</p></section><svg class="fc-flecha" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12h34M27 3l9 9-9 9"/></svg><section class="fc-despues"><h4>${T('con')}</h4><p>${texto(f.t.despues)}</p></section></div>
         <div class="fc-par"><section><h3>${T('queda')}</h3><p>${texto(f.t.queda)}</p></section><section><h3>${T('comprobar')}</h3><p>${texto(f.t.comprobar)}</p></section></div>
@@ -183,6 +190,35 @@
     <p class="fc-leyenda">${esc(T('caso2', { a: D.ejemplo.app }))}</p>`;
   }
 
+  // ---------- el texto de la pieza ----------
+  // Va lo primero de la ficha. Los textos están en su propio fichero, que se pide una sola vez, al abrir la primera ficha.
+  const ROTULO = { peticion: 'laPeticion', skill: 'laSkill', hook: 'elHook' };
+  const pideTextos = () => textos || (textos = fetch(`textos-${L}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(e => { textos = null; throw e; }));
+  const lineas = t => t.split('\n').reduce((n, l) => n + Math.max(1, Math.ceil(l.length / 90)), 0);
+  function bloque(t, etiqueta, nota) {
+    const n = bloques.push(t) - 1, largo = lineas(t) > 16;
+    return `${nota ? `<p>${texto(nota)}</p>` : ''}<div class="fc-pieza"><div class="fc-pieza__cab"><span>${etiqueta}</span><button type="button" data-copia="${n}">${T('copiar')}</button></div><pre id="fc-texto-${n}" class="fc-pieza__texto${largo ? ' a-medias' : ''}" tabindex="0">${esc(t)}</pre>${largo ? `<button type="button" class="fc-pieza__resto" data-resto="${n}" aria-controls="fc-texto-${n}" aria-expanded="false">${T('entero')}</button>` : ''}</div>`;
+  }
+  function dibujaPieza(f, x) {
+    bloques = [];
+    if (f.tipo !== 'hook') return bloque(x.texto, `${f.id} · ${f.version}`) + (x.original || T('traducido') ? `<p class="fc-leyenda">${T(x.original ? 'original' : 'traducido')}</p>` : '');
+    return bloque(x.config, '.claude/settings.json', T('paraClaude')) + (x.codex ? bloque(x.codex, '.codex/hooks.json', T('paraCodex')) : '') + (x.programa ? bloque(x.programa, esc(x.fichero), T('elPrograma', { f: x.fichero })) : '');
+  }
+  function ponPieza(id) {
+    const hueco = panel.querySelector('[data-pieza]'); if (!hueco) return Promise.resolve();
+    return pideTextos().then(t => { if (hueco.isConnected !== false) hueco.innerHTML = dibujaPieza(F.get(id), t[id]); })
+      .catch(() => { hueco.innerHTML = `<p class="fc-aviso">${T('falloTexto')} <a href="../?lang=${L}#/p/${id}">${id}</a></p>`; });
+  }
+  function copia(n, b) {
+    const listo = k => { b.textContent = T(k); estado.textContent = T(k); setTimeout(() => { b.textContent = T('copiar'); }, 2500); };
+    const aMano = () => { const s = window.getSelection(), r = document.createRange(); r.selectNodeContents($('#fc-texto-' + n)); s.removeAllRanges(); s.addRange(r); listo('noCopia'); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(bloques[n]).then(() => listo('copiado'), aMano); else aMano();
+  }
+  function despliega(n, b) {
+    const caja = $('#fc-texto-' + n), abre = caja.classList.contains('a-medias');
+    caja.classList.toggle('a-medias', !abre); b.textContent = T(abre ? 'principio' : 'entero'); b.setAttribute('aria-expanded', String(abre));
+  }
+
   // ---------- buscar ----------
   const llano = t => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
   function busca(q) {
@@ -195,7 +231,9 @@
   }
 
   function muestra(mueve) {
-    const ruta = decodeURIComponent(location.hash.slice(1)), [uno, dos] = [ruta.split('/')[0], ruta.split('/').slice(1).join('/')];
+    const ruta = decodeURIComponent(location.hash.slice(1)), [pedido, dos] = [ruta.split('/')[0], ruta.split('/').slice(1).join('/')];
+    // Un enlace antiguo a una pieza que se integró en otra abre la ficha de la que la contiene.
+    const uno = F.has(pedido) ? pedido : D.fichas.find(f => f.alias?.includes(pedido))?.id || pedido;
     let modo = 'aporta', html, ancla = '';
     if (uno === 'buscar' && dos) {
       const l = busca(dos); if (campo.value !== dos) campo.value = dos;
@@ -210,13 +248,15 @@
     }
     limpiar.hidden = !campo.value;
     panel.innerHTML = html;
+    const puesta = F.has(uno) ? ponPieza(uno) : null;
     document.title = (F.has(uno) ? F.get(uno).titulo + ' · ' : '') + T('pagina');
     document.querySelectorAll('[data-modo]').forEach(a => { if (a.dataset.modo === modo) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     if (!mueve && !ancla) return;
     if (uno === 'buscar') return;
     const e = (ancla && panel.querySelector(`[data-ancla="${ancla.replace(/\W/g, '')}"]`)) || (F.has(uno) ? panel : dos ? panel.querySelector('h2[tabindex]') : panel);
     const alto = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hm-envoltura-alto')) || 0;
-    window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - alto - 16 });
+    const va = () => window.scrollTo({ top: e.getBoundingClientRect().top + window.scrollY - alto - 16 });
+    va(); if (puesta && ancla) puesta.then(() => { if (e.isConnected) va(); }); // El texto empuja lo de abajo al llegar.
     const foco = F.has(uno) ? panel.querySelector('h2') : null; if (foco) foco.focus({ preventScroll: true });
   }
   $('[data-form]').addEventListener('submit', e => e.preventDefault());
@@ -225,5 +265,9 @@
     history[location.hash.startsWith('#buscar/') || !q ? 'replaceState' : 'pushState'](null, '', nueva); const v = campo.value; muestra(false); campo.value = v; limpiar.hidden = !v;
   });
   limpiar.addEventListener('click', () => { history.replaceState(null, '', '#aporta'); muestra(false); campo.focus(); });
+  panel.addEventListener('click', e => {
+    const b = e.target.closest('[data-copia],[data-resto]'); if (!b) return;
+    if (b.dataset.copia) copia(+b.dataset.copia, b); else despliega(+b.dataset.resto, b);
+  });
   panel.addEventListener('click', e => { const b = e.target.closest('[data-tipo]'); if (!b) return; tipo = b.dataset.tipo; muestra(false); const n = panel.querySelector(`[data-tipo="${tipo}"]`); if (n) n.focus({ preventScroll: true }); });
 })();

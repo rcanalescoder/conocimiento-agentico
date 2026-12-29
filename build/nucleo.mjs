@@ -207,12 +207,22 @@ export function leerCapa(dir, origen) {
       if (existe(rutaPrograma)) programa = fs.readFileSync(rutaPrograma);
       else capa.errores.push(`[lectura] ${rel}: falta el programa del hook «${nombre}»`);
     }
+    // La guía que acompaña a la petición de inicio: un texto por idioma, en la misma carpeta.
+    let guia = null;
+    if (ficha.guia && typeof ficha.guia === 'object') {
+      guia = {};
+      for (const L of ['es', 'en']) {
+        const f = ficha.guia[L] && ficha.guia[L].fichero;
+        if (typeof f !== 'string' || !/^[a-z0-9-]+\.md$/.test(f) || !existe(path.join(dir, rel, f))) capa.errores.push(`[lectura] ${rel}: falta la guía en «${L}»`);
+        else guia[L] = { fichero: f, datos: fs.readFileSync(path.join(dir, rel, f)) };
+      }
+    }
     const etiqueta = origen === 'libro' ? 'catalog' : 'equipo';
-    for (const [nombreFichero, bytes] of [[archivo, datos], [nombre, programa]]) {
+    for (const [nombreFichero, bytes] of [[archivo, datos], [nombre, programa], ...Object.values(guia || {}).map((g) => [g.fichero, g.datos])]) {
       const e = bytes && errorInvisible(`${etiqueta}/${rel}/${nombreFichero}`, bytes);
       if (e) capa.errores.push(e);
     }
-    capa.piezas.push({ ficha, carpeta: rel, datos, programa, ruta: `${rel}/ficha.json` });
+    capa.piezas.push({ ficha, carpeta: rel, datos, programa, guia, ruta: `${rel}/ficha.json` });
   }
   return capa;
 }
@@ -391,6 +401,9 @@ export function validar(general, equipo, esquemas) {
       if (f.hook.codex && f.hook.siFalla !== 'block' && f.hook.codex.onFailure !== undefined) errores.push(`[hook] pieza ${f.id}: solo un hook con siFalla «block» lleva onFailure en su bloque de Codex`);
       // Codex recorta el plazo de SessionEnd a 3 segundos: la declaración no puede pedir más.
       if (f.hook.codex && f.hook.codex.evento === 'SessionEnd' && f.hook.codex.timeout > 3) errores.push(`[hook] pieza ${f.id}: el plazo de SessionEnd en Codex no puede pasar de 3 segundos`);
+    }
+    for (const [L, g] of Object.entries(p.guia || {})) {
+      if (f.guia[L].huella !== huellaDe(g.datos)) errores.push(`[huella] pieza ${f.id}: la huella de su guía en «${L}» no coincide con la de ${g.fichero}`);
     }
     // Los pasos de una petición inicial nombran piezas que existen
     for (const paso of f.pasos || []) for (const id of paso.piezas || []) if (!piezas.has(id)) errores.push(`[pasos] pieza ${f.id}: el paso «${paso.titulo && paso.titulo.es}» nombra ${id}, que no existe`);
@@ -684,6 +697,8 @@ export function componer(general, equipo, { id, generado }) {
       ...(Array.isArray(f.reconocimiento) && f.reconocimiento.length ? { reconocimiento: f.reconocimiento } : {}),
       // Qué piezas corresponden a cada paso del método.
       ...(Array.isArray(f.pasos) && f.pasos.length ? { pasos: f.pasos } : {}),
+      // La guía que acompaña a la petición de inicio, entera y en los dos idiomas.
+      ...(p.guia ? { guia: { titulo: f.guia.titulo, ...Object.fromEntries(Object.entries(p.guia).map(([L, g]) => [L, { fichero: `${p.carpeta}/${g.fichero}`, huella: f.guia[L].huella, contenido: g.datos.toString('utf8') }])) } } : {}),
       // Solo los ADR llevan ámbito y decisión: en las demás piezas el índice no cambia ni un byte.
       ...(f.tipo === 'adr' ? { ambito: f.ambito, decision: f.decision } : {})
     };
@@ -939,8 +954,8 @@ ${bloqueAvisoLeeme(aviso)}Versión ${indice.version}, edición del ${indice.fech
 Este paquete contiene las piezas del catálogo en su formato nativo (peticiones, skills y hooks, con su configuración y su programa),
 con las rutas que da el campo «fichero» de \`catalogo.json\`, que es el índice completo: capacidades, dimensiones, relaciones,
 versiones y huellas.
-${indice.piezas.some(p => p.id === 'P-150') ? `
-Para empezar o mejorar una aplicación, usa \`starter/P-150/peticion.md\`. Sirve tanto para una carpeta vacía como para una aplicación existente.
+${indice.piezas.some(p => p.id === 'P-142') ? `
+Para empezar o continuar, usa \`starter/P-142/peticion.md\`. Sirve para una carpeta vacía, para un proyecto ya arrancado y para una aplicación existente.
 ` : ''}${indice.metodo ? `
 Copia en \`docs/templates/\` las plantillas que uses, salvo \`protected-tests.yaml\`. Conserva el glosario en blanco y rellena una copia en
 \`docs/glossary.md\`. Inicia \`tests/protected-tests.yaml\` solo con un comentario. La plantilla sirve de referencia para las entradas reales.
@@ -964,7 +979,7 @@ Antes de aplicarlo a un proyecto, pide a tu agente que lo evalúe o revísalo t�
 // general que le sirve de base y conserva sus piezas originales junto a las del equipo.
 export function ejemploRegistro(indice, idioma, textoSkill) {
   const general = indice.id === 'equipo' ? indice.base : indice;
-  const inicio = indice.piezas.find(p => p.id === 'P-150');
+  const inicio = indice.piezas.find(p => p.id === 'P-142');
   const skill = indice.piezas.find(p => p.id === 'S-aclarar');
   const nombre = (textoSkill ?? skill?.contenido)?.match(/^name:\s*(\S+)/m)?.[1];
   const entrada = (p, ruta) => ({ id: p.id, version: p.version, hash: p.huella, path: ruta, adapted: false });
@@ -1019,13 +1034,13 @@ Conserva \`docs/templates/glossary.md\` en blanco y rellena una copia en \`docs/
 Inicia \`tests/protected-tests.yaml\` solo con un comentario, por ejemplo \`# Inventario\`. Usa la plantilla como referencia al añadir la primera entrada real.
 El campo \`metodo\` de \`catalogo.json\` incluye el texto, la huella y el destino de cada plantilla.
 
-## Para empezar o mejorar una aplicación
+## Para empezar o para continuar
 
-Usa \`starter/P-150/peticion.md\`. Si la carpeta está vacía, el agente construye y prueba una primera versión.
-Si ya hay una aplicación, la prueba en una copia. Después te enseña qué falta y tú decides qué mejorar.
+Usa \`starter/P-142/peticion.md\`. Sirve para una carpeta vacía, para un proyecto arrancado con el libro o con otra petición y para una
+aplicación existente. El agente prepara el proyecto, reparte el trabajo en un tablón de tarjetas y al final te enseña qué falta para que decidas.
 
-\`starter/P-142/peticion.md\` y \`starter/P-143/peticion.md\` explican el método paso a paso para una aplicación nueva
-y para una existente. En \`catalogo.json\`, el campo \`pasos\` de cada una enlaza las piezas que corresponden a cada paso.
+\`starter/P-142/guia.md\` es la guía del método, con el detalle de cada paso, y \`starter/P-143/peticion.md\` es la guía para aplicaciones
+que ya existen. Son de consulta: la petición las usa cuando le hacen falta. En \`catalogo.json\`, el campo \`pasos\` de cada una enlaza las piezas que corresponden a cada paso.
 \`starter/P-000/peticion.md\` conserva la primera petición del libro tal como se publicó.
 
 ## Cuando la aplicación ya funciona: el mapa de valor
@@ -1066,7 +1081,7 @@ ya haya: \`evento\` es la clave dentro de \`hooks\`, \`orden\` es \`command\` y 
 nueva que actúa. No cambies el programa: lo que el proyecto tenga distinto va en \`project.json\`, junto a los programas, y cada programa dice al principio qué claves lee. La petición P-138 explica cómo hacerlo y sirve también para otras herramientas.
 
 El paquete del mapa de valor instala H-10 en \`.claude/hooks/\` también con Codex.
-En \`pieces\` conserva primero la petición utilizada con \`path: null\`. Empieza con P-150. Solo si aplicaste directamente una guía usa P-142 o P-143.
+En \`pieces\` conserva primero la petición utilizada con \`path: null\`. Es P-142. Si el proyecto ya tiene otra apuntada, se conserva.
 Después anota los hooks y las skills instalados, sin duplicados y por identificador en orden de bytes UTF-8. Usa la ruta real de cada hook
 y, con ambas herramientas, la de la skill en \`.agents/skills/\`. En \`hash\` va la huella de la pieza original. Marca \`adapted: true\` si la adaptas.
 Si falta algún dato, pídelo. Ajusta el idioma, los contadores, las piezas y las rutas al proyecto.
@@ -1092,6 +1107,10 @@ consolida y una persona decide si entra en una versión nueva.
 Este paquete es una salida generada: no se edita a mano. Huella del índice: ${indice.huella}.
 `;
 
+/** Las guías que acompañan a una petición: van en los dos paquetes, el castellano y el inglés, con los dos idiomas. */
+export const ficherosDeGuias = (piezas) => piezas.filter((p) => p.guia)
+  .flatMap((p) => ['es', 'en'].filter((L) => p.guia[L]).map((L) => ({ ruta: p.guia[L].fichero, datos: Buffer.from(p.guia[L].contenido, 'utf8') })));
+
 /** Produce los ficheros de una carpeta de dist/: catalogo.json, catalogo.zip y huellas.json. */
 export function salidas(indice, { aviso = null } = {}) {
   const json = Buffer.from(JSON.stringify(indice, null, 2) + '\n', 'utf8');
@@ -1102,7 +1121,8 @@ export function salidas(indice, { aviso = null } = {}) {
     ...(aviso ? [{ ruta: 'AVISO-LEGAL.md', datos: aviso.es }, { ruta: 'LEGAL-NOTICE.md', datos: aviso.en }] : []),
     ...ficherosDelMetodo(indice.metodo),
     ...indice.piezas.map((p) => ({ ruta: p.fichero, datos: Buffer.from(p.contenido, 'utf8') })),
-    ...indice.piezas.filter((p) => p.programa).map((p) => ({ ruta: p.programa.fichero, datos: Buffer.from(p.programa.contenido, 'utf8') }))
+    ...indice.piezas.filter((p) => p.programa).map((p) => ({ ruta: p.programa.fichero, datos: Buffer.from(p.programa.contenido, 'utf8') })),
+    ...ficherosDeGuias(indice.piezas)
   ];
   const zip = escribirZip(entradas, indice.fecha);
   const huellas = {

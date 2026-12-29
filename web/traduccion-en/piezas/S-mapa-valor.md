@@ -3,13 +3,13 @@ name: value-map
 description: Compare an application that already works with the catalogue value map, tell the person what is unattended and, if they say yes, complete it floor by floor until it is closed. Use when the first version works, when someone asks what the application lacks or when the value-gate hook asks for it.
 ---
 
-Version: 1.3
+Version: 1.4
 
 Do not use when: the application does not start yet or an urgent fix is half done.
 
 Reads: .claude/hooks/value-map.json (the package installs H-10 in .claude/hooks/ even with Codex), docs/value-map.json if it exists, what was asked for, what was agreed, the code and the tests.
 
-If the project uses agent-knowledge.json, record the initial prompt first in pieces with `path: null` (P-150, or P-142 or P-143 if used directly). Keep any existing initial entry. Then list installed hooks and skills once each, sorted by ID in UTF-8 byte order. Each entry needs id, version and hash from the catalogue, path and adapted (false for an unchanged original). Ask for any missing data.
+If the project uses agent-knowledge.json, record the starter prompt (P-142) first in pieces with `path: null`. If another one is already there, keep it. Then list installed hooks and skills once each, sorted by ID in UTF-8 byte order. Each entry needs id, version and hash from the catalogue, path and adapted (false for an unchanged original). Ask for any missing data.
 
 The map has eight floors. Each value has `value` (what is gained), `done` (when it counts as done), sometimes `question` (what the person decides) and `pieces` (the catalogue pieces that solve it). The OWASP one is closed with its `done` and risk by risk, in `parts`.
 

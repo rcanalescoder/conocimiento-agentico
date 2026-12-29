@@ -59,7 +59,7 @@ Cifras: 349 capacidades / 135 peticiones y la de arranque / 38 skills / 9 hooks 
 ```
 
 - **«135 peticiones»** son las peticiones normales del catálogo, sin contar la de arranque. En el catálogo del equipo del ejemplo son las 133 del catálogo general más las 2 propias del equipo. La cifra sube con cada petición que se apruebe.
-- **«y la de arranque»** cuenta la primera petición del libro, `P-000` (página 24). Las piezas de inicio y de consulta se cuentan aparte de las peticiones normales. Para empezar o mejorar una aplicación, usa `get` con `arranque` (P-150).
+- **«y la de arranque»** cuenta la primera petición del libro, `P-000` (página 24). Las piezas de inicio y de consulta se cuentan aparte de las peticiones normales. Para empezar o mejorar una aplicación, usa `get` con `arranque` (P-142).
 - **El 25 de «arranque 25»** (lo ves al generar con `node build/construir.mjs`; en `catalogo.json` es `cifras.enElArranque`) es otra cosa: el número de **capacidades** que cubre esa petición de arranque. No son peticiones ni frases. Cada una de esas capacidades dice en su campo `arranque` qué frases de `P-000` la cubren (formato en `docs/formato-catalogo.md`).
 - Los «217 huecos» son capacidades sin ninguna pieza enlazada.
 - Hay una tercera categoría que `--prueba` no imprime pero está en el catálogo (`cifras.conPiezaPropuesta`, 24 en el ejemplo): capacidades **con propuesta**, cuyas únicas piezas están enlazadas por una propuesta nuestra y sin revisar. No cuentan como hueco ni como cubiertas: con pieza + con propuesta + huecos = el total de capacidades. Una capacidad con pieza puede tener además propuestas pendientes: «con propuesta» son solo las que no tienen ninguna pieza aprobada. El servidor las enseña con la marca «[propuesta sin revisar]».
@@ -122,9 +122,9 @@ Devuelve capacidades y piezas por relevancia. Una capacidad sin pieza lleva la m
 
 ### `get`
 
-Parámetro: `id`. Acepta una pieza (`P-006`, `S-aclarar` o `aclarar`, `H-01`, o `arranque` para P-150), una capacidad (`CAP-0001` o su alias), una dimensión (su id) o `catalogo`.
+Parámetro: `id`. Acepta una pieza (`P-006`, `S-aclarar` o `aclarar`, `H-01`, o `arranque` para P-142), una capacidad (`CAP-0001` o su alias), una dimensión (su id) o `catalogo`.
 
-P-150 sirve tanto en una carpeta vacía como en una aplicación existente. Las entradas `arranque-existente` y `P-151` llevan a esa misma petición. Para consultar el método paso a paso, pide P-142 (`arranque-completo`) o P-143 (`arranque-existente-completo`). Las dos fichas enlazan las piezas de cada paso.
+P-142 sirve en una carpeta vacía, en un proyecto empezado y en una aplicación que ya existe. Las entradas `arranque-existente`, `P-150` y `P-151` llevan a esa misma petición. Para consultar el detalle de cada paso, pide la guía del método con `guia-del-metodo` (o `arranque-completo`) y la guía para aplicaciones que ya existen con P-143 (o `arranque-existente-completo`). Las dos enlazan las piezas de cada paso.
 
 De una pieza dice también su procedencia (del libro con su página, del equipo, o escrita para el catálogo si el libro todavía no la trae) y, cuando la idea es de otra persona, una línea «Reconocimiento» con su nombre.
 
@@ -186,7 +186,7 @@ Arrancan el servidor como proceso hijo y hablan el protocolo de verdad, con un c
 
 ### `kit`
 
-La herramienta `kit` entrega los mismos paquetes que la web. Con `que: "valor"` obtienes el mapa de valor de P-150. Con `que: "modelo"`, el modelo del proyecto con sus plantillas, su comprobador y sus ejemplos para `docs/model/`. Con `que: "visor"`, el extractor que genera el `vista.json` del proyecto. El índice del catálogo (`kit` en `catalogo.json`) lleva de cada uno su versión, tamaño y huella sha256; el servidor baja el zip, lo coteja con esa huella y, si no coincide, no entrega nada.
+La herramienta `kit` entrega los mismos paquetes que la web. Con `que: "valor"` obtienes el mapa de valor. Con `que: "modelo"`, el paquete que pide P-142: el modelo del proyecto con sus plantillas, su comprobador y sus ejemplos para `docs/model/`, las dos guías y el mapa de valor. Con `que: "visor"`, el extractor que genera el `vista.json` del proyecto. El índice del catálogo (`kit` en `catalogo.json`) lleva de cada uno su versión, tamaño y huella sha256; el servidor baja el zip, lo coteja con esa huella y, si no coincide, no entrega nada.
 
 ```json
 { "que": "modelo" }
@@ -200,7 +200,7 @@ Sin `fichero` da la versión, la dirección de descarga, la huella del zip y la 
 Si existe `agent-knowledge.json`, pasa a `novedades` su `catalog`, la `version` en `desde` y sus `pieces` en `piezas`. Los tres parámetros son opcionales. Si omites `catalog` se usa el catálogo conectado.
 
 ```json
-{ "catalog": "https://hardment.com/conocimiento-agentico/catalogo.json", "desde": "1.0.30", "piezas": [{ "id": "P-150", "version": "1.0" }] }
+{ "catalog": "https://hardment.com/conocimiento-agentico/catalogo.json", "desde": "1.0.30", "piezas": [{ "id": "P-142", "version": "1.9" }] }
 ```
 
 El MCP avisa si el proyecto declara un catálogo distinto del conectado. Si tienes conectado el del equipo y el proyecto usa el general, compara solo con la edición general de base (`base`), sin mezclar versiones, adaptaciones ni novedades del equipo. Si no tiene el catálogo solicitado, avisa sin comparar. Nunca descarga una dirección indicada por el proyecto.
@@ -254,9 +254,9 @@ En la raíz del proyecto, `agent-knowledge.json` registra el catálogo y las pie
   "catalog-hash": "sha256:8e9dd54bfcecf843b5c6712c9c8dfa2686037299f30ebdeac6be20d26ea5a8c9",
   "pieces": [
     {
-      "id": "P-150",
-      "version": "1.0",
-      "hash": "sha256:8175c7baf6979a5c5b9f51dfe2c2a7cdef95e9170634b01d62c28e2903a5aa63",
+      "id": "P-142",
+      "version": "1.9",
+      "hash": "sha256:ae285ebc200413c4eb245e6483ec31bb12a64e61df962f444b63af6d5b6428af",
       "path": null,
       "adapted": false
     },
@@ -271,8 +271,8 @@ En la raíz del proyecto, `agent-knowledge.json` registra el catálogo y las pie
 }
 ```
 
-En `pieces` conserva primero la petición utilizada con `path: null`. Empieza con P-150. Solo si empezaste directamente con la guía de una aplicación nueva o existente corresponde P-142 o P-143, respectivamente. Después registra los hooks y las skills instalados sin duplicados, por identificador en orden de bytes UTF-8. Cada `hash` es la huella de la pieza original. Usa `adapted: true` si la adaptas. Pide los datos que te falten.
+En `pieces` conserva primero la petición utilizada con `path: null`. Si empiezas ahora, es P-142. Si el proyecto empezó con otra petición, deja la que ya esté apuntada. Después registra los hooks y las skills instalados sin duplicados, por identificador en orden de bytes UTF-8. Cada `hash` es la huella de la pieza original. Usa `adapted: true` si la adaptas. Pide los datos que te falten.
 
 El modelo 3.0 usa el catálogo general. Para consultar las novedades propias del equipo, indica en `novedades` su `catalog` (`https://hardment.com/conocimiento-agentico/equipo/catalogo.json`), su versión y sus piezas por separado. Ese registro del equipo no cumple el modelo 3.0.
 
-**English.** Model 3.0 uses the general catalogue. Use the example above with the language, counters and paths of your project and the versions and hashes from your edition. Keep the initial prompt first with `path: null` (P-150, or P-142 or P-143 if used directly), followed by installed hooks and skills sorted by ID in UTF-8 byte order without duplicates. Set `adapted` to true only for changed copies. Pass `catalog`, `desde` (version) and `piezas` (pieces) to `novedades`. A team server warns about the mismatch and uses its general base edition. Ask for team updates separately using the team URL and version. A team record is outside model 3.0.
+**English.** Model 3.0 uses the general catalogue. Use the example above with the language, counters and paths of your project and the versions and hashes from your edition. Keep the initial prompt first with `path: null` (P-142 when starting now; leave the one already recorded if the project began with another), followed by installed hooks and skills sorted by ID in UTF-8 byte order without duplicates. Set `adapted` to true only for changed copies. Pass `catalog`, `desde` (version) and `piezas` (pieces) to `novedades`. A team server warns about the mismatch and uses its general base edition. Ask for team updates separately using the team URL and version. A team record is outside model 3.0.

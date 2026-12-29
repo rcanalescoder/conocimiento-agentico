@@ -165,6 +165,8 @@ En cada carpeta de `dist/`:
 
 El estado de cada proyecto no va en ese fichero, sino en `docs/value-map.json` del propio proyecto, y lo comprueba el hook H-10.
 
-Hay cuatro papeles de arranque. `inicial-breve` (P-150) e `inicial-existente-breve` (P-151) son las peticiones que se copian; `inicial` (P-142) e `inicial-existente` (P-143) son las completas, que explican todo el modelo. En el MCP, `get arranque` y `get arranque-existente` dan las breves; `get arranque-completo` y `get arranque-existente-completo`, las completas.
+Hay tres papeles de arranque. `arranque` (P-000) es el texto impreso en el libro, que no cambia. `inicial` (P-142) es la única petición con la que se empieza, en una carpeta vacía, en un proyecto empezado o en una aplicación que ya existe. `inicial-existente` (P-143) es la guía para aplicaciones que ya existen y se usa como consulta. P-150 y P-151 están retiradas y son alias de P-142.
+
+La ficha de P-142 lleva además el campo `guia`, con el título de la guía del método y, por idioma, su `fichero` y su `huella`. Ese texto viaja en el índice (`piezas[].guia`) y en los paquetes, y el MCP lo entrega con `get guia-del-metodo` (también `arranque-completo`). `get arranque`, `arranque-existente`, `P-150` y `P-151` dan P-142, y `arranque-existente-completo` da P-143. El paquete del modelo (`kit.modelo`) incluye las dos guías en `guides/` y el mapa de valor en `value-map/`.
 
 `kit.valor` es la descarga `valor/descargas/mapa-valor.zip`: el mapa, el procedimiento y el programa de comprobación en los dos idiomas. La construye `node build/paquete-valor.mjs`, que hay que repetir si cambia cualquiera de los tres.

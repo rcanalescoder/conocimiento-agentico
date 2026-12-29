@@ -94,6 +94,14 @@ nav .fc-doc[aria-current], .fc-doc--crea { background: var(--fam); color: #fff; 
 .fc-ir { display: grid; gap: 8px; align-content: start; } .fc-ir a { padding: 9px 13px; border: 1px solid var(--cat-titulo); border-radius: 8px; color: var(--cat-titulo); font-weight: 750; text-align: center; text-decoration: none; } .fc-ir a:first-child { background: var(--cat-titulo); color: #fff; } .fc-ir a:hover { text-decoration: underline; }
 .fc-paso { display: flex; justify-content: space-between; gap: 16px; margin: 26px 0; padding-top: 18px; border-top: 1px solid var(--linea); } .fc-paso a { max-width: 46%; font-weight: 700; color: var(--cat-titulo); text-decoration: none; } .fc-paso a:hover { text-decoration: underline; } .fc-paso a:last-child { text-align: right; margin-left: auto; } .fc-paso small { display: block; color: var(--cat-secundario); }
 
+/* El texto de la pieza: lo primero de la ficha. Si es largo enseña el principio y un botón lo despliega entero. */
+.fc-pieza { border: 1px solid var(--fc); border-radius: 8px; margin: 0 0 14px; overflow: hidden; background: #fff; }
+.fc-pieza__cab { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 7px 8px 7px 14px; background: var(--fc); color: #fff; font-weight: 750; font-size: .9rem; } .fc-pieza__cab span { font-family: var(--mono); min-width: 0; overflow-wrap: anywhere; }
+.fc-pieza__cab button { flex: none; min-height: 34px; padding: 4px 16px; border: 1px solid #fff; border-radius: 6px; background: #fff; color: var(--fc); font-family: inherit; font-weight: 800; font-size: .88rem; cursor: pointer; } .fc-pieza__cab button:hover { text-decoration: underline; }
+.fc-pieza__texto { margin: 0; padding: 12px 14px; font-family: var(--mono); font-size: var(--cat-codigo); line-height: 1.6; color: var(--cat-texto, #25313c); white-space: pre-wrap; overflow-wrap: anywhere; }
+.fc-pieza__texto.a-medias { max-height: calc(16lh + 12px); padding-bottom: 0; overflow: hidden; }
+.fc-pieza__resto { display: block; width: 100%; min-height: 42px; border: 0; border-top: 1px dashed var(--fc); background: #fff; color: var(--fc); font-family: inherit; font-weight: 750; font-size: .92rem; cursor: pointer; text-decoration: underline; }
+
 @media (max-width: 899px) {
   .fc-dos { grid-template-columns: minmax(0, 1fr); } .fc-temas { border: 0; padding: 0; } .fc-temas ol { display: flex; flex-wrap: wrap; gap: 6px; } .fc-temas a { min-height: 40px; padding: 6px 12px; border: 1px solid var(--linea); font-size: .9rem; }
   .fc-plano { grid-template-columns: repeat(2, minmax(0, 1fr)); }

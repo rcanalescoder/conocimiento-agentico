@@ -3,13 +3,13 @@ name: mapa-valor
 description: Comparar una aplicación que ya funciona con el mapa de valor del catálogo, contar a la persona qué tiene sin atender y, si dice que sí, completarlo planta a planta hasta cerrarlo. Usar cuando la primera versión funcione, cuando pregunten qué le falta a la aplicación o cuando lo pida el hook value-gate.
 ---
 
-Versión: 1.3
+Versión: 1.4
 
 No usar cuando: la aplicación todavía no arranca o hay una corrección urgente a medias.
 
 Lee: .claude/hooks/value-map.json (el paquete instala H-10 en .claude/hooks/ también con Codex), docs/value-map.json si existe, lo que se pidió, lo acordado, el código y las pruebas.
 
-Si el proyecto usa agent-knowledge.json, registra primero en pieces la petición inicial con `path: null` (P-150, o P-142 o P-143 si se aplicó directamente). Conserva la que ya figure. Después registra los hooks y las skills instalados sin duplicados, por identificador en orden de bytes UTF-8. Cada entrada lleva id, version y hash del catálogo, path y adapted (false si se usó el original). Si falta algún dato, pídelo.
+Si el proyecto usa agent-knowledge.json, registra primero en pieces la petición de inicio (P-142) con `path: null`. Si ya figura otra, consérvala. Después registra los hooks y las skills instalados sin duplicados, por identificador en orden de bytes UTF-8. Cada entrada lleva id, version y hash del catálogo, path y adapted (false si se usó el original). Si falta algún dato, pídelo.
 
 El mapa tiene ocho plantas. Cada valor trae `value` (lo que se gana), `done` (cuándo se da por hecho), a veces `question` (lo que decide la persona) y `pieces` (las piezas del catálogo que lo resuelven). El de OWASP se cierra con su `done` y riesgo a riesgo, en `parts`.
 

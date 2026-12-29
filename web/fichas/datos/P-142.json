@@ -1,6 +1,6 @@
 {
  "id": "P-142",
- "version": "1.11",
+ "version": "2.0",
  "modelo": {
   "crea": [
    "purpose",
@@ -10,6 +10,7 @@
    "case-set",
    "glossary",
    "decision",
+   "decision-exception",
    "change",
    "proposal",
    "deltas",
@@ -37,6 +38,7 @@
  "relaciones": [
   "derives-from",
   "is-governed-by",
+  "excepts-decision",
   "is-implemented-by",
   "is-case-of",
   "cites-case",
@@ -46,28 +48,29 @@
   "is-motivated-by"
  ],
  "negocio": [
+  "expense",
+  "household-member",
   "budget",
-  "monthly-total",
-  "category"
+  "monthly-total"
  ],
  "es": {
-  "valor": "Es el recorrido completo para empezar una aplicación desde cero: de tus preguntas y ejemplos salen requisitos que tú ratificas, pruebas protegidas y una sola orden, check, que comprueba lo acordado y dice qué queda fuera.",
-  "antes": "Marta pide Gastos de casa en una conversación y el agente programa. Que se avise al llegar al 80 % solo consta en el chat, y Noa, al incorporarse, no lo sabe.",
-  "despues": "El agente pregunta con ejemplos, escribe el aviso como requisito con su caso (326,40 € de 400 € avisa) y espera a que Marta lo ratifique. Después viene la prueba, y por último el código.",
-  "queda": "Carpetas intentions/, specs/, cases/, contracts/, adr/, tests/ y changes/, las órdenes check, approve y check-model, hooks, tres skills, docs/handover.md y agent-knowledge.json.",
-  "comprobar": "Intenta cambiar el resultado de un caso aprobado, editando y por terminal, e integrar con una prueba que falla. Las tres cosas tienen que bloquearse.",
-  "noUsar": "Para una prueba de una tarde que vas a tirar. Sirve para consultar el método paso a paso; para empezar una aplicación de verdad, usa la petición de inicio, P-150.",
-  "modelo": "Crea los documentos del método, desde el propósito y el glosario hasta requisitos, casos, pruebas protegidas y cierre, y los enlaza entre sí.",
-  "negocio": "Fija con palabras acordadas qué son el presupuesto, el total del mes y la categoría, y cuándo tiene que avisar la aplicación."
+  "valor": "Con un solo texto empiezas una aplicación, mejoras la que ya tienes o sigues donde lo dejaste. Ves en un tablón qué está hecho, qué espera tu respuesta y qué está bloqueado, y nada se da por terminado sin pasar sus pruebas.",
+  "antes": "Marta pide Gastos de casa y el agente programa toda la tarde. Dice que ha terminado, pero nadie ha decidido qué pasa con las devoluciones ni sabe que no hay ninguna copia de los datos.",
+  "despues": "El agente reúne sus dudas, prepara el proyecto mientras Marta contesta y reparte el trabajo en tarjetas. La de las devoluciones espera su respuesta; mientras tanto, él sigue con otra que no depende de ella.",
+  "queda": "Una carpeta por tarjeta en changes/, los requisitos con sus casos y pruebas, el vocabulario, la bitácora, las guías en docs/model/guides y las órdenes ./check, check-model y ./approve, que solo usas tú.",
+  "comprobar": "Cierra la sesión, abre otra en la misma carpeta y vuelve a pegar la petición. El agente tiene que leer el tablón, decirte por dónde ibais y seguir sin preguntarte otra vez lo que ya decidiste.",
+  "noUsar": "Para una prueba de una tarde que vas a tirar o para una pregunta suelta. Preparar el proyecto, contestar las dudas y aprobar las pruebas lleva más tiempo que un cambio de una línea.",
+  "modelo": "Prepara la estructura del proyecto con un programa y guarda cada tarjeta como un cambio, con su propósito, su plan y sus tareas. Enlaza requisitos, casos y pruebas protegidas.",
+  "negocio": "Pregunta con ejemplos de la casa qué cuenta como gasto, cómo se calcula el total del mes y cuándo avisa el presupuesto, antes de programarlo."
  },
  "en": {
-  "valor": "It is the full route for starting an app from scratch: your answers and examples become requirements you ratify, protected tests and a single command, check, that verifies what was agreed and says what is left out.",
-  "antes": "Marta asks for Household expenses in a conversation and the agent codes. The warning at 80% exists only in the chat, and Noa, joining later, does not know about it.",
-  "despues": "The agent asks with examples, writes the warning as a requirement with its case (€326.40 of €400 warns) and waits for Marta to ratify it. Then comes the test, and only then the code.",
-  "queda": "Folders intentions/, specs/, cases/, contracts/, adr/, tests/ and changes/, the commands check, approve and check-model, hooks, three skills, docs/handover.md and agent-knowledge.json.",
-  "comprobar": "Try to change the result of an approved case, by editing and from the terminal, and to merge with a failing test. All three have to be blocked.",
-  "noUsar": "For an afternoon experiment you will throw away. It serves to look up the method step by step; to start a real app, use the starting prompt, P-150.",
-  "modelo": "It creates the method's documents, from purpose and glossary to requirements, cases, protected tests and closing, and links them to one another.",
-  "negocio": "It settles in agreed words what the budget, monthly total and category are, and when the app has to warn you."
+  "valor": "With a single text you start an application, improve the one you have or carry on where you left off. A board shows what is done, what is waiting for your answer and what is blocked, and nothing counts as finished until it passes its tests.",
+  "antes": "Marta asks for Household expenses and the agent codes all afternoon. It says it has finished, but nobody has decided what happens with refunds or knows that the data has no backup.",
+  "despues": "The agent gathers its questions, gets the project ready while Marta answers and divides the work into cards. The one about refunds waits for her answer; meanwhile, it carries on with another that does not depend on it.",
+  "queda": "One folder per card in changes/, the requirements with their cases and tests, the vocabulary, the logbook, the guides in docs/model/guides and the commands ./check, check-model and ./approve, which only you use.",
+  "comprobar": "Close the session, open another in the same folder and paste the prompt again. The agent has to read the board, tell you where you were and carry on without asking again about what you have already decided.",
+  "noUsar": "For an afternoon experiment you will throw away, or for a single question. Getting the project ready, answering the questions and approving the tests takes longer than a one-line change.",
+  "modelo": "It sets up the project's structure with a program and keeps each card as a change, with its purpose, plan and tasks. It links requirements, cases and protected tests.",
+  "negocio": "It asks, with examples from the household, what counts as an expense, how the monthly total is worked out and when the budget warns you, before coding any of it."
  }
 }

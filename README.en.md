@@ -20,7 +20,7 @@ You can use it as it is, or as a base for setting up your organisation's catalog
 
 ## An example of what changes
 
-When you ask for an app, the agent deals with what you asked for, but it does not always warn you about what you forgot: backups, permissions or what happens when two people correct the same entry. The catalogue gathers these matters in a [value map](https://hardment.com/conocimiento-agentico/mapa-de-activos.html?lang=en). The start prompt (`P-150`) has the agent compare it with your project, show you what is missing and ask whether you want to complete it.
+When you ask for an app, the agent deals with what you asked for, but it does not always warn you about what you forgot: backups, permissions or what happens when two people correct the same entry. The catalogue gathers these matters in a [value map](https://hardment.com/conocimiento-agentico/mapa-de-activos.html?lang=en). The starter prompt (`P-142`) has the agent compare it with your project, show you what is missing and ask whether you want to complete it.
 
 We measured this with an app for household expenses. These are the values achieved, out of 118 that can be checked in a project:
 

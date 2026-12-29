@@ -4,6 +4,7 @@
 .primer-paso__titulo { margin: 0 0 12px; font-size: var(--cat-bloque); line-height: 1.35; }
 .primer-paso p { margin: 0 0 12px; color: var(--tinta-3); }
 .primer-paso__acciones { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
+.primer-paso__acciones [data-primer-copiar]:empty { display: none; }
 .primer-paso .boton-arranque { display: inline-flex; margin: 0; background: #fff; }
 .local__consulta { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 32px; margin-top: 20px; }
 .buscar { flex: 1 1 28rem; max-width: 36rem; }
@@ -280,6 +281,10 @@ a:hover .chip--p { background: var(--p); color: #fff; } a:hover .chip--s { backg
 .pieza__programa .copiar { background: var(--h); border-color: var(--h); }
 .pieza__programa .copiar:hover { background: #fff; color: var(--h); }
 .enlace-boton { margin: 0 12px 10px; background: none; border: 0; padding: 0; color: var(--s); font-weight: 700; cursor: pointer; text-decoration: underline; font-size: 13.5px; }
+/* En una capacidad, un texto largo enseña el principio; el botón lo despliega entero, sin barra propia. */
+.caja-recortable { max-height: none; margin-bottom: 8px; }
+.caja-recortable.a-medias { max-height: calc(16lh + 10px); padding-bottom: 0; overflow: hidden; border-bottom-style: dashed; }
+.pieza--p .enlace-boton { color: var(--p); }
 .historial summary { cursor: pointer; font-weight: 700; color: var(--tinta-3); }
 .huella code { font-size: 12px; }
 .cubre { font-size: 13.5px; color: var(--tinta-2); }

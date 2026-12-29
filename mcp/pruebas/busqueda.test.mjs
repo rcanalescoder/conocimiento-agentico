@@ -40,10 +40,10 @@ test('la batería cubre al menos quince consultas y todas llevan origen', () => 
   for (const c of consultas) assert.ok(c.consulta && c.origen, `consulta sin origen: ${JSON.stringify(c)}`);
 });
 
-test('las consultas explícitas de inicio llevan a P-150 en ambos idiomas sin confundirlas con el texto del libro', () => {
+test('las consultas explícitas de inicio llevan a P-142 en ambos idiomas sin confundirlas con el texto del libro', () => {
   for (const q of ['arranque', 'petición de inicio', 'Peticion de arranque', 'inicio', 'starter prompt', 'start']) {
     const resultado = ctx.buscarEnCatalogo(catalogo, q, { limite: 1 });
-    assert.equal(resultado.piezas[0]?.id, 'P-150', q);
+    assert.equal(resultado.piezas[0]?.id, 'P-142', q);
     assert.deepEqual(ctx.buscarEnCatalogo(catalogo, q, { tipo: 'skill' }).piezas, []);
   }
   assert.equal(ctx.buscarEnCatalogo(catalogo, 'P-000').piezas[0]?.id, 'P-000');

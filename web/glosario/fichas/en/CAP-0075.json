@@ -31,7 +31,7 @@
     {
       "titulo": "Include the question in the project's instructions",
       "texto": "Add a line to `AGENTS.md` (or `CLAUDE.md` if you only use Claude Code) saying that, if a requested change contradicts the general rules, the agent must ask before going on. If you use both tools, put only `@AGENTS.md` in `CLAUDE.md`. Read what the agent has saved, because that is what it will read in every session.",
-      "aparte": "P-142 explains when the agent should ask. To build or improve an application, use the [starter prompt (P-150)](#arranque)."
+      "aparte": "The guide to the method explains when the agent should ask. To start or carry on with an application, use the [starter prompt (P-142)](#arranque)."
     },
     {
       "titulo": "Protect what must not change without your permission",
@@ -51,5 +51,5 @@
   ],
   "fuentes": [],
   "libro": "Chapter 2, page 39 (Spanish edition).",
-  "huella": "e83dfaa7c39c491e"
+  "huella": "4daa0589dfdc6dff"
 }

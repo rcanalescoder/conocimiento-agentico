@@ -23,7 +23,7 @@
   "despues": "El agente pregunta juntas sus dudas, entre ellas la de las devoluciones, y enseña las pruebas. Marta las aprueba, él construye y, al acabar, repasa lo pedido y señala lo que no ha podido comprobar.",
   "queda": "Pruebas aprobadas, un fichero de vocabulario, un documento en la raíz, una bitácora con fechas y decisiones, los guiones start y stop, tres skills (procedimientos guardados para el agente), el fichero CLAUDE.md y una carpeta throwaway para lo desechable.",
   "comprobar": "Borra entera la carpeta throwaway y arranca la aplicación con start. Todo tiene que seguir funcionando y la pantalla tiene que decirte dónde abrirla.",
-  "noUsar": "En un proyecto que ya está en marcha o para un cambio suelto. Es un mensaje largo con muchas reglas, y para empezar hoy conviene más la petición de inicio P-150.",
+  "noUsar": "En un proyecto que ya está en marcha o para un cambio suelto. Para empezar hoy conviene más la P-142. ¿Ya has usado esta? Pega ahora la P-142 en la misma carpeta y seguirá desde lo que tengas.",
   "modelo": "Pide crear las pruebas, el vocabulario, la bitácora y las órdenes de arranque y parada, además de ficheros propios del agente que quedan fuera de esta lista.",
   "negocio": "Fija desde el principio qué significan gasto, devolución y total del mes, para que Luis y Marta lean la misma cifra de la misma manera."
  },
@@ -33,7 +33,7 @@
   "despues": "The agent asks all its questions together, including the one about refunds, and shows the tests. Marta approves them, it builds and, at the end, goes through the requests and points out what it could not check.",
   "queda": "Approved tests, a vocabulary file, a document at the root, a logbook with dates and decisions, the start and stop scripts, three skills (saved procedures for the agent), the CLAUDE.md file and a throwaway folder for disposable work.",
   "comprobar": "Delete the whole throwaway folder and launch the application with start. Everything has to keep working and the screen has to tell you where to open it.",
-  "noUsar": "On a project already under way, or for a single change. It is a long message with many rules, and to get started today the starting prompt P-150 is the better choice.",
+  "noUsar": "On a project already under way, or for a single change. To get started today, P-142 is the better choice. Have you already used this one? Paste P-142 now in the same folder and it will carry on from what you have.",
   "modelo": "It asks for the tests, the vocabulary, the logbook and the start and stop commands to be created, plus files for the agent that fall outside this list.",
   "negocio": "It settles from the start what expense, refund and monthly total mean, so that Luis and Marta read the same figure in the same way."
  }

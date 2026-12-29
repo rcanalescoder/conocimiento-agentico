@@ -3,7 +3,7 @@
 // Une lo escrito en datos/ y choques.json con el catálogo, el modelo y el mapa de valor.
 import { existsSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { aqui, raiz, lee, modelo, piezas } from './comun.mjs';
+import { aqui, raiz, lee, modelo, piezas, textoDe } from './comun.mjs';
 const parcial = process.argv.includes('--parcial');
 const M = modelo(), E = lee(join(aqui, 'ejemplo.json')), V = lee(join(aqui, 'valores.json'));
 const choques = existsSync(join(aqui, 'choques.json')) ? lee(join(aqui, 'choques.json')) : [];
@@ -39,7 +39,7 @@ for (const L of ['es', 'en']) {
   const fichas = P.filter(p => hay.has(p.id)).map(p => {
     const d = hay.get(p.id);
     return {
-      id: p.id, tipo: p.tipo, titulo: V.titulos[p.id][L].replace(/\s*\([^)]*\)/g, ''), version: p.version, tema: tema(p.id), modelo: d.modelo, relaciones: d.relaciones, negocio: d.negocio, t: d[L],
+      id: p.id, tipo: p.tipo, titulo: V.titulos[p.id][L].replace(/\s*\([^)]*\)/g, ''), version: p.version, tema: tema(p.id), modelo: d.modelo, relaciones: d.relaciones, negocio: d.negocio, t: d[L], ...(p.alias?.length ? { alias: p.alias } : {}),
       valores: V.piezas[p.id] || [], usa: usadas(p.id), usadaPor: inversas[p.id] || []
     };
   });
@@ -52,5 +52,7 @@ for (const L of ['es', 'en']) {
     ejemplo: { app: E.app[L], personas: E.personas[L], hace: E.hace[L], cifras: E.cifras[L], terminos: E.terminos.map(t => ({ id: t.id, nombre: t[L], es: t[L + 'Es'] || t[L === 'es' ? 'esEs' : 'enEs'] })), relaciones: E.relaciones },
     choques: choques.filter(c => hay.has(c.a) && hay.has(c.b)).map(c => ({ a: c.a, b: c.b, tipo: c.tipo, ...c[L] })), fichas
   };
+  // Los textos van aparte: la página los pide al abrir una ficha, y el índice no carga con ellos.
+  writeFileSync(join(destino, `textos-${L}.json`), JSON.stringify(Object.fromEntries(P.filter(p => hay.has(p.id)).map(p => [p.id, textoDe(p, L)]))) + '\n');
   const s = JSON.stringify(datos); writeFileSync(join(destino, `datos-${L}.json`), s + '\n'); console.log(L, fichas.length, 'fichas', Math.round(s.length / 1024) + ' KB');
 }

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
-import { escribirZip, leerAviso, ficherosDelMetodo, ejemploRegistro } from '../../build/nucleo.mjs';
+import { escribirZip, leerAviso, ficherosDelMetodo, ficherosDeGuias, ejemploRegistro } from '../../build/nucleo.mjs';
 import { construye } from './unir.mjs';
 
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
@@ -39,7 +39,7 @@ the original is in Spanish and is the one that is sealed and versioned (\`catalo
   versions and checksums. Its \`fichero\` fields give the paths of the Spanish package, not of this one.
 - \`catalogo-en.json\`: the English side of the index (titles, descriptions, capability names, text of the pieces),
   keyed by the same identifiers as \`catalogo.json\`.
-- Start with \`starter/P-150/prompt.md\`. Keep the templates you use in \`docs/templates/\` and fill in \`docs/glossary.md\` separately.
+- Start with \`starter/P-142/prompt.md\`. Keep the templates you use in \`docs/templates/\` and fill in \`docs/glossary.md\` separately.
   Use the inventory template for reference only. Start \`tests/protected-tests.yaml\` with just a comment.
 - \`AGENTS.md\`: instructions for an agent that is given this package ("use this catalogue").
 ${aviso ? '- \`LEGAL-NOTICE.md\` and \`AVISO-LEGAL.md\`: the legal notice, in English and in the Spanish original, which prevails.\n' : ''}- \`SHA256SUMS\`: the sha256 checksum of every other file in this package. Check it with \`shasum -a 256 -c SHA256SUMS\`.
@@ -89,8 +89,8 @@ version ${aviso.versionEn}. Before installing, activating or applying any piece:
 - \`catalogo-en.json\`: the English side of the index (titles, descriptions, capability names, text of the pieces), keyed by the same identifiers.
 - \`artifacts/prompts/<ID>/prompt.md\`: prompts, texts for asking an agent to do something. \`artifacts/skills/<ID>/SKILL.md\`: skills.
   \`artifacts/hooks/<ID>/configuration.json\`: the configuration of the hooks (\`event\`, \`matcher\`, \`command\`), with the program each one runs (\`.mjs\`) next to it. \`artifacts/adrs/<ID>/adr.md\`: decisions (ADRs).
-  \`starter/P-150/prompt.md\`: the starter prompt, for both an empty folder and an existing application. The agent delivers or tests the application first and then shows you the value map.
-  \`starter/P-142/prompt.md\` and \`starter/P-143/prompt.md\` explain the method step by step, for a new application and for an existing one. Use them if the person wants to look up the method.
+  \`starter/P-142/prompt.md\`: the starting request, for an empty folder, for a project started with the book or with another request, for an existing application and for carrying on. The agent gets the project ready, divides the work into cards on a board and then shows you the value map.
+  \`starter/P-142/guide.md\` is the guide to the method, with the detail of each step, and \`starter/P-143/prompt.md\` is the guide for applications that already exist. They are for reference: the starting request uses them when it needs them.
   In \`catalogo.json\`, each of those two has in \`pasos\` the pieces that go with each paragraph. \`starter/P-000/prompt.md\` is the first prompt in the book, as published.
 - \`metodo/value-map/en.json\`: the value map, what a well-made application has and almost nobody asks for: 118 values on eight floors, each with when it counts as done (\`done\`) and which pieces solve it (\`pieces\`), and another 120 that depend on a moment or on the conversation (\`rest\`).
   When the application works, skill S-mapa-valor explains how to use it and hook H-10 does not let the agent finish while there is work left in what the person asked for; before counting anything as done, it runs the project’s tests. With their permission, install both and copy next to the program the map, as \`value-map.json\`, and \`metodo/value-map/page.html\`, as \`value-map-page.html\`: with it the hook writes \`docs/value-map.html\`, where the person sees how their application was and how it is now. Compare first without fixing anything, tell them what is unattended and ask whether they want everything, a part or nothing.
@@ -128,7 +128,7 @@ deleting what is already there: \`event\` is the key inside \`hooks\`. Copy \`on
 check in a new session that it acts. Do not change the program: whatever differs in the project goes in \`project.json\`, next to the programs, and each program says at the top which keys it reads. Prompt P-138 explains how to do it and also works for other tools.
 
 The value map package installs H-10 in \`.claude/hooks/\` even with Codex.
-In \`pieces\` keep the initial prompt first with \`path: null\`. Start with P-150. Use P-142 or P-143 only if you applied that guide directly.
+In \`pieces\` keep the initial prompt first with \`path: null\`. It is P-142. If the project already has another one recorded, keep it.
 Then list installed hooks and skills once each, sorted by ID in UTF-8 byte order. Record the actual path of each hook and, with both tools,
 the skill path under \`.agents/skills/\`. Set \`adapted: true\` if you adapt a piece. Ask for any missing details.
 Adjust the language, counters, pieces and paths to the project. Model 3.0 uses the general catalogue.${indice.id === 'equipo' ? ' This example takes its version and hash from `base`. For team updates, specify the team catalogue and its version separately.' : ''}
@@ -184,6 +184,7 @@ export function zipInglesDesdeIndice(jsonSellado) {
     }
     entradas.push({ ruta: rutaEn(p.fichero), datos: Buffer.from(texto, 'utf8') });
   }
+  entradas.push(...ficherosDeGuias(indice.piezas));
   const aviso = leerAviso(RAIZ);
   entradas.push({ ruta: 'README.md', datos: Buffer.from(leeme(indice, traducidas, indice.piezas.length, aviso), 'utf8') });
   entradas.push({ ruta: 'AGENTS.md', datos: Buffer.from(agentes(indice, en, aviso), 'utf8') });

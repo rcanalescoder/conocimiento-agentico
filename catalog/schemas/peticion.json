@@ -214,6 +214,15 @@
         }
       }
     },
+    "guia": {
+      "type": "object",
+      "required": ["titulo", "es", "en"],
+      "properties": {
+        "titulo": { "type": "object" },
+        "es": { "type": "object", "required": ["fichero", "huella"] },
+        "en": { "type": "object", "required": ["fichero", "huella"] }
+      }
+    },
     "arranque": {
       "type": "object",
       "required": [

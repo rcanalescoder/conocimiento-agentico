@@ -12,16 +12,16 @@ export const TEXTOS = {
       pagina: 'La petición de inicio · Catálogo de activos agénticos · hardMent',
       titulo: 'La petición de inicio', salto: 'Saltar al contenido', barra: 'Catálogo de activos agénticos',
       explorar: 'Explorar', fichas: 'Fichas', pestana: 'Petición de inicio', modelo: 'Modelo del proyecto', visor: 'Visor', glosario: 'Glosario', guia: 'Guía explicada',
-      entradilla: 'P-150 sirve tanto para crear una aplicación como para revisar una que ya funciona. El agente mira la carpeta y te dice cuál de los dos casos ha encontrado.',
+      entradilla: 'Sirve para empezar una aplicación, para mejorar una que ya funciona y para seguir donde lo dejaste, también si arrancaste con la petición del libro. El agente mira la carpeta y te dice qué caso ha encontrado.',
       version: 'Versión', estado: 'Propuesta en revisión', modeloSello: 'Modelo', enObras: 'en obras', catalogo: 'Catálogo',
-      idioma: 'Idioma', indice: 'En esta página', menu: 'Índice', capitulosMenu: 'Bloques de P-142',
-      breveTitulo: 'Empezar o mejorar una aplicación', copiarBreve: 'Copiar P-150',
-      breveTexto: 'Abre la carpeta en Claude Code o Codex y pega la petición. Si está vacía, describe al final qué quieres construir. Si ya hay una aplicación, puedes dejar el final en blanco o contar qué te preocupa. El agente la probará en una copia con datos inventados.',
+      idioma: 'Idioma', indice: 'En esta página', menu: 'Índice', capitulosMenu: 'Bloques de la guía',
+      breveTitulo: 'Empezar o continuar una aplicación', copiarBreve: 'Copiar P-142',
+      breveTexto: 'Abre la carpeta en Claude Code o Codex y pega la petición. Si está vacía, describe al final qué quieres construir. Si ya hay una aplicación, puedes dejar el final en blanco o contar qué te preocupa. Mientras contestas a sus preguntas, el agente prepara el proyecto con el paquete de materiales. Después reparte el trabajo en tarjetas pequeñas, en un tablón que dice qué está en curso, qué espera tu respuesta y qué ha terminado.',
       mapa: 'Ver el antes y el ahora de un proyecto', paquete: 'Descargar el paquete del mapa',
       revision: 'Si aceptas, la skill S-mapa-valor guía al agente planta por planta. Con tu permiso se instala el control H-10. Cada vez que el agente quiere terminar, H-10 mira qué queda abierto y le pide seguir. Antes de dar algo por hecho ejecuta las pruebas del proyecto; si fallan, no lo acepta. Si el agente no cierra nada nuevo en cinco intentos seguidos, H-10 le deja terminar y te avisa de lo que queda sin cerrar. Los demás puntos quedan comprobados con su prueba, descartados con motivo o pendientes de tu respuesta. H-10 no puede saber si el agente ha revisado a fondo: por eso conviene que leas el resultado. El control actualiza `docs/value-map.html` en tu proyecto.',
       recorridoAlt: 'El recorrido completo: pides tu aplicación, la pruebas, el agente te enseña qué falta, tú decides y lo completa',
       recorridoPie: 'Cuando la aplicación funciona, el mapa de valor te muestra qué falta. Tú decides si quieres mejorar todo, una parte o nada.',
-      leerMetodo: 'Leer los 17 bloques de P-142',
+      leerMetodo: 'Leer los 17 bloques de la guía del método',
       entender: 'Ver cómo trabaja el método', copiado: 'Petición de inicio copiada.',
       copiarBloque: 'Copiar bloque', bloqueCopiado: 'Bloque {n} copiado.', copiaFallo: 'No se ha podido copiar. Selecciona el texto y cópialo a mano.',
       vistaLimpia: 'La petición',
@@ -57,7 +57,7 @@ export const TEXTOS = {
     },
     secciones: [
       { id: 'antes', titulo: 'Cómo trabaja el método, paso a paso', texto: [
-        'Los 17 bloques de P-142 explican cómo se organiza una aplicación nueva y cómo se comprueba lo que acordaste con el agente. P-143 explica qué cambia cuando ya hay una aplicación y necesitas distinguir lo que hace hoy de lo que quieres conservar.',
+        'Los 17 bloques de la guía del método explican cómo se organiza una aplicación nueva y cómo se comprueba lo que acordaste con el agente. P-143 explica qué cambia cuando ya hay una aplicación y necesitas distinguir lo que hace hoy de lo que quieres conservar.',
         'El agente te pide ejemplos, te explica las decisiones técnicas que propone y te pregunta quién responde de cada carpeta. Antes de instalar nada necesita tu permiso.',
         'Al preparar el proyecto deja una nota en cada carpeta y las órdenes `check` y `approve` para comprobar y aprobar los cambios. También te enseña qué queda protegido y lo demuestra con tres pruebas. Hasta que ratifiques el primer requisito, en `specs/` solo hay una nota.',
         { h: 'Cómo leer esta página' },
@@ -70,12 +70,12 @@ export const TEXTOS = {
         { consejo: 'Puedes copiar un bloque para estudiarlo por separado. Fíjate en qué otros pasos dependen de él.' }
       ] },
       { id: 'peticion', titulo: 'El método para una aplicación nueva', texto: [
-        'Aquí puedes leer P-142 (versión {version}) de principio a fin. Pulsa el número de un párrafo para ir a su explicación.',
+        'Aquí puedes leer la guía del método, que acompaña a P-142 (versión {version}), de principio a fin. Pulsa el número de un párrafo para ir a su explicación.',
         'La vista «Del libro a la versión actual» separa, bloque a bloque, lo que ya pedía la petición del libro y lo que se añadió para que lo acordado se pueda comprobar. El número de cada trozo indica en qué orden aparece dentro del párrafo.',
         { bloque: 'peticion' }
       ] },
       { id: 'bloques', titulo: 'El método, bloque a bloque', texto: [
-        'Los {bloques} párrafos de P-142, en su orden, agrupados en {capitulos} capítulos. A la izquierda está el texto de cada paso; a la derecha, qué pide y un ejemplo. Debajo van lo que deja en el proyecto, cómo se comprueba y, aparte, lo que el catálogo tiene para él.',
+        'Los {bloques} párrafos de la guía del método, en su orden, agrupados en {capitulos} capítulos. A la izquierda está el texto de cada paso; a la derecha, qué pide y un ejemplo. Debajo van lo que deja en el proyecto, cómo se comprueba y, aparte, lo que el catálogo tiene para él.',
         'El recorrido de cada bloque va frase a frase. Las flechas solo unen lo que la frase pide con lo que deja en el proyecto y con la comprobación que lo vigila. Al lado, sin flechas, está lo del catálogo: el nombre de la capacidad y las piezas opcionales que amplían la frase o que la resuelven de otra manera. Pulsa cualquier elemento para ver qué más está conectado con él.',
         { bloque: 'bloques' }
       ] },
@@ -111,16 +111,16 @@ export const TEXTOS = {
       pagina: 'The starter prompt · Agentic assets catalogue · hardMent',
       titulo: 'The starter prompt', salto: 'Skip to content', barra: 'Agentic assets catalogue',
       explorar: 'Explore', fichas: 'Item sheets', pestana: 'Starter prompt', modelo: 'Project model', visor: 'Viewer', glosario: 'Glossary', guia: 'Explanatory guide',
-      entradilla: 'Use P-150 to build an application or review one that already works. The agent checks the folder and tells you which situation applies.',
+      entradilla: 'Use it to start an application, to improve one that already works and to carry on where you left off, even if you started with the prompt from the book. The agent looks at the folder and tells you which case it has found.',
       version: 'Version', estado: 'Proposal under review', modeloSello: 'Model', enObras: 'work in progress', catalogo: 'Catalogue',
-      idioma: 'Language', indice: 'On this page', menu: 'Contents', capitulosMenu: 'Blocks in P-142',
-      breveTitulo: 'Start or improve an application', copiarBreve: 'Copy P-150',
-      breveTexto: 'Open the folder in Claude Code or Codex and paste the prompt. If the folder is empty, describe what you want to build at the end. If it contains an application, leave the last line blank or say what concerns you. The agent will test a copy using made-up data.',
+      idioma: 'Language', indice: 'On this page', menu: 'Contents', capitulosMenu: 'Blocks in the guide',
+      breveTitulo: 'Start or carry on with an application', copiarBreve: 'Copy P-142',
+      breveTexto: 'Open the folder in Claude Code or Codex and paste the prompt. If the folder is empty, describe what you want to build at the end. If it contains an application, leave the last line blank or say what concerns you. While you answer its questions, the agent gets the project ready with the package of materials. It then divides the work into small cards, on a board that shows what is in progress, what is waiting for your answer and what is finished.',
       mapa: 'See a project before and after the review', paquete: 'Download the value map package',
       revision: 'If you agree, the S-mapa-valor skill guides the agent through each floor. With your permission, the agent installs the H-10 hook. Each time the agent wants to finish, H-10 looks at what is still open and asks it to carry on. Before accepting anything as done, it runs the project’s tests; if they fail, it does not accept it. If the agent closes nothing new in five attempts in a row, H-10 lets it finish and tells you what is still open. Every other item has evidence that it passed, a reason for excluding it or a question for you. H-10 cannot tell how thorough the agent’s review was, so read the result yourself. The hook updates `docs/value-map.html` in your project.',
       recorridoAlt: 'The whole journey: you ask for your app, try it, the agent shows you what’s missing, you decide and it completes it',
       recorridoPie: 'Once the application works, the value map shows you what is missing. You decide whether to improve everything, some of it or nothing.',
-      leerMetodo: 'Read all 17 blocks of P-142',
+      leerMetodo: 'Read all 17 blocks of the guide to the method',
       entender: 'See how the method works', copiado: 'Starter prompt copied.',
       copiarBloque: 'Copy block', bloqueCopiado: 'Block {n} copied.', copiaFallo: 'It could not be copied. Select the text and copy it by hand.',
       vistaLimpia: 'The prompt',
@@ -154,7 +154,7 @@ export const TEXTOS = {
     },
     secciones: [
       { id: 'antes', titulo: 'How the method works, step by step', texto: [
-        'The 17 blocks in P-142 explain how a new application is organised and how to check what you agreed with the agent. P-143 explains how to distinguish what an existing application does today from what you want to keep.',
+        'The 17 blocks in the guide to the method explain how a new application is organised and how to check what you agreed with the agent. P-143 explains how to distinguish what an existing application does today from what you want to keep.',
         'The agent asks you for examples, explains its technical recommendations and asks who is responsible for each folder. It needs your permission before installing anything.',
         'The agent leaves a note in each folder and sets up the `check` and `approve` commands to check and approve changes. It also shows you what is protected and gives three demonstrations. Until you ratify the first requirement, `specs/` holds only a note.',
         { h: 'How to read this page' },
@@ -167,12 +167,12 @@ export const TEXTOS = {
         { consejo: 'You can copy a block to study it on its own. Look at which other steps depend on it.' }
       ] },
       { id: 'peticion', titulo: 'The method for a new application', texto: [
-        'Read P-142 (version {version}) from start to finish or select a paragraph number to jump to its explanation.',
+        'Read the guide to the method, which comes with P-142 (version {version}), from start to finish or select a paragraph number to jump to its explanation.',
         'The “From the book to the current version” view separates, block by block, what the book’s prompt already asked for and what was added so that what is agreed can be checked. The number on each piece shows the order in which it appears in the paragraph.',
         { bloque: 'peticion' }
       ] },
       { id: 'bloques', titulo: 'The method, block by block', texto: [
-        'The {bloques} paragraphs of P-142, in order, grouped into {capitulos} chapters. On the left is the text of each step; on the right, what it asks for and an example. Below come what it leaves in the project, how it is checked and, separately, what the catalogue has for it.',
+        'The {bloques} paragraphs of the guide to the method, in order, grouped into {capitulos} chapters. On the left is the text of each step; on the right, what it asks for and an example. Below come what it leaves in the project, how it is checked and, separately, what the catalogue has for it.',
         'The path of each block goes sentence by sentence. The arrows only join what the sentence asks for with what it leaves in the project and with the check that watches it. Beside them, without arrows, is the catalogue: the name of the capability and the optional pieces that extend the sentence or solve it another way. Select any element to see what else is connected to it.',
         { bloque: 'bloques' }
       ] },

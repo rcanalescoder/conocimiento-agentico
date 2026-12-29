@@ -141,15 +141,30 @@ export function leerTodos() {
     salida.push(a);
   }
   for (const x of lista.en) if (!lista.es.some(b => b.f === x.f)) errores.push(`en/${x.f}: no tiene versión en castellano`);
-  const numeros = lista.es.map(x => +x.numero);
-  if (numeros.some((n, i) => n !== i + 1)) errores.push('los números de los ADR no son consecutivos desde 001');
+  // Un número no se reutiliza: si una decisión pasa a formar parte de otra, su hueco solo vale si pagina.json dice cuál la recoge.
+  const integradas = JSON.parse(fs.readFileSync(new URL('./arquitectura/pagina.json', import.meta.url), 'utf8')).integradas ?? {};
+  for (const [vieja, nueva] of Object.entries(integradas)) {
+    if (ids.has(vieja)) errores.push(`${vieja} figura como integrada en ${nueva} y su fichero sigue ahí`);
+    if (!ids.has(nueva)) errores.push(`${vieja} se integra en ${nueva}, que no existe`);
+  }
+  const numeros = [...ids, ...Object.keys(integradas)].map(x => +x.slice(4)).sort((a, b) => a - b);
+  if (numeros.some((n, i) => n !== i + 1)) errores.push('los números de los ADR no son consecutivos desde 001 (si una decisión se integró en otra, apúntalo en «integradas» de pagina.json)');
   return { adrs: salida, errores };
 }
 
 // ---------- Markdown mínimo → HTML ----------
 const esc = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 export const enLinea = s => esc(s).replace(/`([^`]+)`/g, '<code>$1</code>').replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
-// Párrafos, listas con «- » y listas numeradas con «1. ».
+// Filas de una tabla «| a | b |»: la primera es la cabecera y la segunda, la línea de guiones, no se devuelve.
+export const filasDe = ls => ls.filter((_, i) => i !== 1).map(l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim()));
+const esTabla = ls => ls.length > 2 && ls.every(l => /^\|.*\|$/.test(l.trim())) && /^[|\s:-]+$/.test(ls[1]);
+// La tabla «Obligación | Quién lo nota | Qué ocurre» de «Cómo se comprueba», si la decisión la trae: [{ numero, obligacion, quien, pasa }].
+export function obligacionesDe(md) {
+  const bloque = md.split(/\n{2,}/).map(b => b.split('\n').filter(Boolean)).find(esTabla);
+  if (!bloque) return [];
+  return filasDe(bloque).slice(1).map(([o, quien, pasa]) => { const m = o.match(/^(\d+\.\d+) (.+)$/); return { numero: m ? m[1] : '', obligacion: m ? m[2] : o, quien, pasa }; });
+}
+// Párrafos, listas con «- », listas numeradas con «1. » y tablas.
 export function htmlBloques(md) {
   const salida = [];
   for (const bloque of md.split(/\n{2,}/)) {
@@ -157,6 +172,10 @@ export function htmlBloques(md) {
     if (!ls.length) continue;
     if (ls.every(l => /^- /.test(l))) salida.push('<ul>' + ls.map(l => `<li>${enLinea(l.slice(2))}</li>`).join('') + '</ul>');
     else if (ls.every(l => /^\d+\. /.test(l))) salida.push('<ol>' + ls.map(l => `<li>${enLinea(l.replace(/^\d+\. /, ''))}</li>`).join('') + '</ol>');
+    else if (esTabla(ls)) {
+      const [cab, ...filas] = filasDe(ls);
+      salida.push(`<div class="tabla-marco"><table><thead><tr>${cab.map(c => `<th scope="col">${enLinea(c)}</th>`).join('')}</tr></thead><tbody>${filas.map(([c, ...cs]) => `<tr><th scope="row">${enLinea(c)}</th>${cs.map(x => `<td>${enLinea(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`);
+    }
     else salida.push(`<p>${enLinea(ls.join(' '))}</p>`);
   }
   return salida.join('\n');

@@ -6,13 +6,13 @@
     es: {
       salto: 'Saltar al contenido', titulo: 'Glosario', barra: 'Catálogo de activos agénticos', explorar: 'Explorar', fichas: 'Fichas', arranque: 'Petición de inicio', modelo: 'Modelo del proyecto', visor: 'Visor', guia: 'Guía explicada', terminos: 'Términos', cargando: 'Cargando las fichas…',
       pagina: 'Glosario del catálogo de activos agénticos · hardMent', recos: 'Recomendaciones', relacionado: 'Relacionado', mas: 'Para saber más', libro: 'En el libro', enCatalogo: 'Verlo en el catálogo',
-      peticion: 'Petición', skill: 'Skill', hook: 'Hook', copiar: 'Copiar', copiada: 'Copiada', libroInicio: 'Texto del libro (P-000)', inicio: 'Para empezar, abre P-150', ejemplo: 'Ejemplo', nada: 'Ningún término coincide con «{q}».', abreCatalogo: 'Este término se explica con sus piezas en el catálogo',
+      peticion: 'Petición', skill: 'Skill', hook: 'Hook', copiar: 'Copiar', copiada: 'Copiada', libroInicio: 'Texto del libro (P-000)', inicio: 'Para empezar, abre P-142', ejemplo: 'Ejemplo', nada: 'Ningún término coincide con «{q}».', abreCatalogo: 'Este término se explica con sus piezas en el catálogo',
       fallo: 'No se han podido cargar las fichas. Recarga la página; si sigue igual, inténtalo más tarde.', anterior: 'Anterior', siguiente: 'Siguiente', eligeSeccion: 'Elige una sección o busca un término', cuantos: '{n} términos', soloEs: '', otro: '¿Buscas solo la definición?', otroEnlace: 'Están todas en el mapa de términos del libro.'
     },
     en: {
       salto: 'Skip to content', titulo: 'Glossary', barra: 'Agentic assets catalogue', explorar: 'Explore', fichas: 'Item sheets', arranque: 'Starter prompt', modelo: 'Project model', visor: 'Viewer', guia: 'Explanatory guide', terminos: 'Terms', cargando: 'Loading the entries…',
       pagina: 'Agentic assets catalogue glossary · hardMent', recos: 'Recommendations', relacionado: 'Related', mas: 'Further reading', libro: 'In the book', enCatalogo: 'See it in the catalogue',
-      peticion: 'Prompt', skill: 'Skill', hook: 'Hook', copiar: 'Copy', copiada: 'Copied', libroInicio: 'Book text (P-000)', inicio: 'To get started, open P-150', ejemplo: 'Example', nada: 'No term matches “{q}”.', abreCatalogo: 'This term is explained with its pieces in the catalogue',
+      peticion: 'Prompt', skill: 'Skill', hook: 'Hook', copiar: 'Copy', copiada: 'Copied', libroInicio: 'Book text (P-000)', inicio: 'To get started, open P-142', ejemplo: 'Example', nada: 'No term matches “{q}”.', abreCatalogo: 'This term is explained with its pieces in the catalogue',
       fallo: 'The entries could not be loaded. Reload the page; if it still does not work, try again later.', anterior: 'Previous', siguiente: 'Next', eligeSeccion: 'Choose a section or search for a term', cuantos: '{n} terms', soloEs: 'This entry is only available in Spanish for now.', otro: 'Only need the definition?', otroEnlace: 'They are all in the map of the book’s terms.'
     }
   };

@@ -1910,6 +1910,10 @@
    "V-119",
    "V-121",
    "V-127",
+   "V-130",
+   "V-131",
+   "V-132",
+   "V-135",
    "V-138",
    "V-139",
    "V-140",
@@ -2037,21 +2041,6 @@
   "P-148": [
    "V-095",
    "V-096"
-  ],
-  "P-150": [
-   "V-028",
-   "V-056",
-   "V-130",
-   "V-131",
-   "V-132",
-   "V-135",
-   "V-150",
-   "V-152",
-   "V-158",
-   "V-165",
-   "V-180",
-   "V-207",
-   "V-225"
   ],
   "S-aclarar": [
    "V-001",
@@ -2809,12 +2798,12 @@
    "en": "No file outside the plan"
   },
   "P-142": {
-   "es": "El método para una aplicación nueva",
-   "en": "The method for a new application"
+   "es": "Petición de inicio",
+   "en": "Starter prompt"
   },
   "P-143": {
-   "es": "El método para una aplicación existente",
-   "en": "The method for an existing application"
+   "es": "Guía para aplicaciones que ya existen",
+   "en": "Guide for applications that already exist"
   },
   "P-144": {
    "es": "Cinco situaciones antes de dar un cambio por terminado",
@@ -2839,10 +2828,6 @@
   "P-149": {
    "es": "Varios diseños medidos con la misma orden",
    "en": "Several designs measured with the same command"
-  },
-  "P-150": {
-   "es": "Empezar o mejorar una aplicación",
-   "en": "Start or improve an application"
   },
   "S-aclarar": {
    "es": "Aclarar la petición",

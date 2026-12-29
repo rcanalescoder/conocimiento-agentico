@@ -1,6 +1,8 @@
 #!/usr/bin/env node
-// Escribe las dos explicaciones del método como piezas del catálogo (catalog/starter/P-142 y P-143) y su traducción inglesa,
-// a partir del texto que enseña la página. Con --comprueba no escribe: dice si algo ha quedado distinto.
+// Escribe la guía del método, que va junto a la petición de inicio (catalog/starter/P-142/guia.md y guide.md), y la guía para
+// aplicaciones que ya existen (P-143, con su traducción inglesa), a partir del texto que enseña la página, y las fichas de las dos.
+// La petición de inicio (P-142/peticion.md y web/traduccion-en/piezas/P-142.md) se escribe a mano: aquí solo se comprueba.
+// Con --comprueba no escribe: dice si algo ha quedado distinto.
 //   node web/herramientas/generar-peticiones.mjs [--comprueba]
 import { readFileSync, writeFileSync, existsSync, mkdirSync, readdirSync } from 'node:fs';
 import { createHash } from 'node:crypto';
@@ -11,15 +13,22 @@ import { peticiones } from './peticiones-texto.mjs';
 const RAIZ = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SOLO_COMPROBAR = process.argv.includes('--comprueba');
 const P = peticiones();
+const leerSiHay = (rel) => (existsSync(path.join(RAIZ, rel)) ? readFileSync(path.join(RAIZ, rel), 'utf8') : '');
 const PIEZAS = [
-  { id: 'P-142', papel: 'inicial', de: P.inicial, otra: 'P-143',
-    titulo: { es: 'El método para una aplicación nueva', en: 'The method for a new application' },
-    descripcion: { es: 'Explica paso a paso cómo se organiza y se comprueba una aplicación nueva, desde la primera conversación hasta las pruebas aprobadas.',
-      en: 'Explains step by step how a new application is organised and checked, from the first conversation to the approved tests.' } },
-  { id: 'P-143', papel: 'inicial-existente', de: P.existente, otra: 'P-142',
-    titulo: { es: 'El método para una aplicación existente', en: 'The method for an existing application' },
+  { id: 'P-142', papel: 'inicial', alias: ['P-150', 'P-151'], pasos: P.inicial.pasos,
+    es: leerSiHay('catalog/starter/P-142/peticion.md'), en: leerSiHay('web/traduccion-en/piezas/P-142.md'), propia: true,
+    guia: { titulo: { es: 'Guía del método', en: 'Guide to the method' }, es: P.inicial.es, en: P.inicial.en },
+    titulo: { es: 'Petición de inicio', en: 'Starter prompt' },
+    descripcion: { es: 'La única petición que hace falta para empezar o para continuar. Prepara el proyecto, reparte el trabajo en un tablón de tarjetas y te enseña cada resultado antes de seguir.',
+      en: 'The only prompt you need to start or to carry on. It gets the project ready, divides the work into cards on a board and shows you each result before going further.' },
+    aplicabilidad: { es: 'Sirve para una carpeta vacía, para un proyecto arrancado con el libro o con otra petición, para una aplicación que ya existe y para seguir donde lo dejaste.',
+      en: 'Use it for an empty folder, for a project started with the book or with another prompt, for an application that already exists and to carry on where you left off.' } },
+  { id: 'P-143', papel: 'inicial-existente', alias: [], pasos: P.existente.pasos, es: P.existente.es, en: P.existente.en,
+    titulo: { es: 'Guía para aplicaciones que ya existen', en: 'Guide for applications that already exist' },
     descripcion: { es: 'Explica paso a paso cómo llevar el método a una aplicación ya construida. Primero se escribe lo que hace hoy y después se organiza el proyecto.',
-      en: 'Explains step by step how to bring the method to an application that is already built. What it does today is written down first, and then the project is organised.' } }
+      en: 'Explains step by step how to bring the method to an application that is already built. What it does today is written down first, and then the project is organised.' },
+    aplicabilidad: { es: 'Es una guía de consulta. Para empezar pega P-142, que la sigue cuando encuentra una aplicación ya hecha.',
+      en: 'It is a guide for reference. To start, paste P-142, which follows it when it finds an application that is already built.' } }
 ];
 const sha = (t) => 'sha256:' + createHash('sha256').update(t).digest('hex');
 const fallos = [];
@@ -47,26 +56,28 @@ for (const z of PIEZAS) {
   const antes = existsSync(rutaFicha) ? JSON.parse(readFileSync(rutaFicha, 'utf8')) : null;
   const version = antes ? antes.version : '1.0';
   // La petición dice de sí misma qué versión es, para que el proyecto la apunte: tiene que ser la de su ficha.
-  for (const [idioma, t] of [['es', z.de.es], ['en', z.de.en]]) {
-    const m = t.match(new RegExp(`${z.id}, (?:versión|version) ([0-9.]+[0-9])\\.`));
+  for (const [idioma, t] of [['es', z.es], ['en', z.en], ...(z.guia ? [['guía es', z.guia.es], ['guía en', z.guia.en]] : [])]) {
+    const m = t.match(new RegExp(`${z.id}, (?:versión|version) ([0-9.]+[0-9])[.)]`));
     if (!m) fallos.push(`${z.id}/${idioma}: el texto no dice su identificador y su versión`);
     else if (m[1] !== version) fallos.push(`${z.id}/${idioma}: el texto dice versión ${m[1]} y la ficha ${version}`);
   }
   // Si el texto cambia respecto a la última edición publicada, la versión tiene que subir (en la ficha y en el texto).
   const publicada = ultimaPublicada(z.id);
-  if (publicada && publicada.version === version && publicada.huella !== sha(z.de.es)) fallos.push(`${z.id}: el texto ha cambiado y la versión sigue siendo la ${version}, ya publicada: súbela en la ficha y en el texto`);
+  if (publicada && publicada.version === version && publicada.huella !== sha(z.es)) fallos.push(`${z.id}: el texto ha cambiado y la versión sigue siendo la ${version}, ya publicada: súbela en la ficha y en el texto`);
   const ficha = {
-    id: z.id, alias: [], tipo: 'peticion', papel: z.papel, titulo: z.titulo, descripcion: z.descripcion, grupo: null,
-    version, huella: sha(z.de.es), archivo: 'peticion.md', versionAnterior: antes ? antes.versionAnterior : null,
+    id: z.id, alias: z.alias, tipo: 'peticion', papel: z.papel, titulo: z.titulo, descripcion: z.descripcion, grupo: null,
+    version, huella: sha(z.es), archivo: 'peticion.md', versionAnterior: antes ? antes.versionAnterior : null,
     capacidades: [], capacidadesPropuestas: [],
-    aplicabilidad: { es: 'Sirve para consultar el método. Para empezar o mejorar una aplicación, usa P-150.', en: 'Use it to look up the method. To start or improve an application, use P-150.' },
+    aplicabilidad: z.aplicabilidad,
     relaciones: [{ tipo: 'amplia', pieza: 'P-000' }],
-    pasos: z.de.pasos,
+    pasos: z.pasos,
+    ...(z.guia ? { guia: { titulo: z.guia.titulo, es: { fichero: 'guia.md', huella: sha(z.guia.es) }, en: { fichero: 'guide.md', huella: sha(z.guia.en) } } } : {}),
     procedencia: { fuente: 'catalogo' }, estado: 'propuesta'
   };
-  pon(`${carpeta}/peticion.md`, z.de.es);
+  if (z.guia) { pon(`${carpeta}/guia.md`, z.guia.es); pon(`${carpeta}/guide.md`, z.guia.en); }
+  if (!z.propia) pon(`${carpeta}/peticion.md`, z.es);
   pon(`${carpeta}/ficha.json`, JSON.stringify(ficha, null, 2) + '\n');
-  pon(`web/traduccion-en/piezas/${z.id}.md`, z.de.en);
+  if (!z.propia) pon(`web/traduccion-en/piezas/${z.id}.md`, z.en);
 }
 if (fallos.length) { for (const f of fallos) console.error('✗ ' + f); process.exit(1); }
-console.log(SOLO_COMPROBAR ? 'Las dos explicaciones del método coinciden con lo que enseña la página.' : 'Hecho.');
+console.log(SOLO_COMPROBAR ? 'La petición de inicio y las dos guías coinciden con lo que enseña la página.' : 'Hecho.');

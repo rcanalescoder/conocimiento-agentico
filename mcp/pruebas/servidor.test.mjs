@@ -337,24 +337,27 @@ test('buscar.js es un script clásico, determinista y con la firma acordada', ()
   assert.deepEqual(f(cat, 'zzzz'), { capacidades: [], piezas: [] });
 });
 
-test('P-150 es la única entrada de inicio. Los accesos anteriores la explican sin modificar la descarga', async t => {
+test('P-142 es la única entrada de inicio. Los accesos anteriores la explican sin modificar la descarga', async t => {
   const dir = mkdtempSync(join(tmpdir(), 'mcp-inicio-'));
   t.after(() => rmSync(dir, { recursive: true, force: true }));
   const indice = componer(leerCapa(join(aqui, '../../catalog'), 'libro'), null, { id: 'general' });
-  assert.ok(!indice.piezas.some(p => p.id === 'P-151'));
+  assert.ok(!indice.piezas.some(p => ['P-150', 'P-151'].includes(p.id)));
   const fichero = join(dir, 'catalogo.json');
   writeFileSync(fichero, JSON.stringify(indice));
   const c = cliente(['--catalogo', fichero]);
   try {
-    for (const [clave, pieza] of [['arranque', 'P-150'], ['arranque-completo', 'P-142'], ['arranque-existente-completo', 'P-143']])
+    for (const [clave, pieza] of [['arranque', 'P-142 · Petición de inicio'], ['arranque-completo', 'P-142 · Guía del método'], ['guia-del-metodo', 'P-142 · Guía del método'], ['arranque-existente-completo', 'P-143 · Guía para aplicaciones que ya existen'], ['P-143', 'P-143 · Guía para aplicaciones que ya existen']])
       assert.match(texto(await c.llama('get', { id: clave })), new RegExp('^# ' + pieza), clave);
-    for (const id of ['P-142', 'P-143']) {
+    // La guía del método se entrega entera, con su propia huella y diciendo por dónde se empieza.
+    const guiaOriginal = readFileSync(join(aqui, '../../catalog/starter/P-142/guia.md'), 'utf8');
+    for (const id of ['arranque-completo', 'guia-del-metodo']) {
       const guia = texto(await c.llama('get', { id }));
-      assert.match(guia, /El método para una aplicación/);
-      assert.match(guia, /Para empezar, usa P-150/);
-      assert.doesNotMatch(guia, /Petición inicial|La petición con la que se/);
+      assert.ok(guia.includes(guiaOriginal), id);
+      assert.match(guia, /Para empezar, usa P-142/);
+      assert.match(guia, /## Piezas para cada paso/);
+      assert.equal((await c.llama('download', { id })).content[1].text, guiaOriginal);
     }
-    const original = readFileSync(join(aqui, '../../catalog/starter/P-150/peticion.md'), 'utf8');
+    const original = readFileSync(join(aqui, '../../catalog/starter/P-142/peticion.md'), 'utf8');
     const fichaInicio = texto(await c.llama('get', { id: 'arranque' }));
     assert.ok(fichaInicio.includes(original));
     assert.match(fichaInicio, /path: null/);
@@ -363,18 +366,22 @@ test('P-150 es la única entrada de inicio. Los accesos anteriores la explican s
     assert.match(texto(await c.llama('get', { id: 'P-000' })), /^# P-000 · Texto original del libro/);
     for (const consulta of ['arranque', 'petición de inicio', 'starter prompt', 'start']) {
       const r = texto(await c.llama('search', { consulta, limite: 1 }));
-      assert.match(r, /P-150/, consulta);
+      assert.match(r, /P-142/, consulta);
       assert.doesNotMatch(r, /P-000/);
     }
-    for (const id of ['arranque-existente', 'P-151', 'p-151']) {
+    for (const id of ['arranque-existente', 'P-150', 'p-150', 'P-151', 'p-151']) {
       const ficha = texto(await c.llama('get', { id }));
-      assert.match(ficha, /^# P-150/);
-      assert.match(ficha, /P-150 sirve para los dos casos/);
+      assert.match(ficha, /^# P-142 · Petición de inicio/);
+      assert.match(ficha, /P-142 sirve para una carpeta vacía, un proyecto empezado y una aplicación que ya existe/);
       const descarga = await c.llama('download', { id });
-      assert.match(descarga.content[0].text, /P-150 sirve para los dos casos/);
+      assert.match(descarga.content[0].text, /P-142 sirve para una carpeta vacía, un proyecto empezado y una aplicación que ya existe/);
       assert.equal(descarga.content[1].text, original);
-      assert.match(texto(await c.llama('search', { consulta: id })), /P-150 sirve para los dos casos/);
+      assert.match(texto(await c.llama('search', { consulta: id })), /P-142 sirve para una carpeta vacía, un proyecto empezado y una aplicación que ya existe/);
     }
+    // Quien empezó con la petición retirada no tiene que rehacer nada.
+    const seguir = texto(await c.llama('novedades', { catalog: 'https://hardment.com/conocimiento-agentico/catalogo.json', desde: indice.version, piezas: [{ id: 'P-150', version: '1.0' }] }));
+    assert.match(seguir, /P-150: tu proyecto empezó con esta petición y sigue siendo válida\. Para continuar, usa P-142/);
+    assert.doesNotMatch(seguir, /ya no está en el catálogo/);
     assert.match(texto(await c.llama('get', { id: 'S-mapa-valor' })), /value-map\.json/);
   } finally { c.cierra(); }
 });

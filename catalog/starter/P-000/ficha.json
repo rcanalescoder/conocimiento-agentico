@@ -45,8 +45,8 @@
   ],
   "capacidadesPropuestas": [],
   "aplicabilidad": {
-    "es": "Es la petición del libro tal como se publicó. En el modelo, el cuaderno es logbook.md, el documento de la raíz es README.md y el vocabulario se guarda en docs/glossary.md. Para empezar, usa P-150.",
-    "en": "This is the prompt as published in the book. In the model, logbook.md is the logbook, README.md describes the project at its root and docs/glossary.md holds the vocabulary. To get started, use P-150."
+    "es": "Es la petición del libro tal como se publicó. ¿Ya la has usado? Pega ahora la P-142 en la misma carpeta y seguirá desde lo que tengas. En el modelo, el cuaderno es logbook.md, el documento de la raíz es README.md y el vocabulario se guarda en docs/glossary.md.",
+    "en": "This is the prompt as published in the book. Have you already used it? Paste P-142 now in the same folder and it will carry on from what you have. In the model, logbook.md is the logbook, README.md describes the project at its root and docs/glossary.md holds the vocabulary."
   },
   "relaciones": [],
   "procedencia": {

@@ -176,8 +176,8 @@ const TIPOS = ['capacidad', 'peticion', 'skill', 'hook', 'adr'];
 
     // Solo los nombres explícitos del acceso. «Inicio de sesión» y «start server» siguen siendo búsquedas.
     var acceso = norm(consulta).trim().replace(/\s+/g, ' ');
-    if (porId['P-150'] && /^(?:arranque|inicio|peticion (?:de )?(?:inicio|arranque|inicial)|empezar|start|starter|starter prompt|initial prompt|start prompt|getting started|get started)$/.test(acceso)) {
-      var inicio = porId['P-150'];
+    var inicio = porId['P-150'] || piezas.filter(function (p) { return p.id === 'P-142' && p.guia; })[0];
+    if (inicio && /^(?:arranque|inicio|peticion (?:de )?(?:inicio|arranque|inicial)|empezar|start|starter|starter prompt|initial prompt|start prompt|getting started|get started)$/.test(acceso)) {
       var coincide = (!tipo || tipo === inicio.tipo) && (!dimension || enDimension((inicio.capacidades || []).concat(inicio.capacidadesPropuestas || [])));
       return { capacidades: [], piezas: coincide ? [{ id: inicio.id, puntos: 10 }] : [] };
     }
@@ -621,9 +621,9 @@ function indexa(c) {
     pieza: new Map(c.piezas.map((p) => [p.id, p])),
     cap: new Map(c.capacidades.map((x) => [x.id, x])),
     dim: new Map(c.dimensiones.map((d) => [d.id, d])),
-    // El resto de opciones mantiene la lectura de catálogos que aún no incluían P-150.
+    // P-142 es la entrada del catálogo. Un catálogo anterior que aún lleve P-150 se sigue leyendo como estaba.
     arranque: c.piezas.find(p => p.id === 'P-150') || c.piezas.find(p => p.papel === 'inicial') || c.piezas.find(p => p.papel === 'arranque' || p.id === 'P-000') || null,
-    // Dos recorridos para consultar cómo se aplica el método.
+    // Dos guías de consulta: la del método, que va junto a la petición de inicio, y la de aplicaciones que ya existen.
     arranqueCompleto: c.piezas.find((p) => p.papel === 'inicial') || null,
     arranqueExistenteCompleto: c.piezas.find((p) => p.papel === 'inicial-existente') || null
   };
@@ -835,7 +835,7 @@ const HERRAMIENTAS = [
   },
   {
     name: 'get',
-    description: 'Consulta una ficha por identificador. Para saber qué le falta a un proyecto, empieza por «catalogo» (las dimensiones y su pregunta) y sigue con el id de cada dimensión (sus capacidades y sus huecos). Acepta una pieza (P-006, S-aclarar o su alias aclarar, H-01, o «arranque» para empezar o mejorar una aplicación con P-150. P-142 y P-143 explican el método paso a paso), una capacidad (CAP-0001 o su alias), una dimensión (su id) o «catalogo» para el resumen. En una pieza devuelve la ficha y su contenido completo.',
+    description: 'Consulta una ficha por identificador. Para saber qué le falta a un proyecto, empieza por «catalogo» (las dimensiones y su pregunta) y sigue con el id de cada dimensión (sus capacidades y sus huecos). Acepta una pieza (P-006, S-aclarar o su alias aclarar, H-01, o «arranque» para empezar, mejorar o continuar una aplicación con P-142. «guia-del-metodo» devuelve el detalle de cada paso y P-143, la guía para aplicaciones que ya existen), una capacidad (CAP-0001 o su alias), una dimensión (su id) o «catalogo» para el resumen. En una pieza devuelve la ficha y su contenido completo.',
     inputSchema: {
       type: 'object',
       properties: { id: { type: 'string', description: 'Identificador o alias. «catalogo» devuelve el resumen del catálogo.' } },
@@ -961,18 +961,27 @@ async function herramientaSearch(args) {
 }
 
 const REGISTRO = EN
-  ? 'If the project uses agent-knowledge.json, record the initial prompt first in pieces with path: null (P-150, or P-142 or P-143 if the guide was used directly). Keep the original entry if already recorded. Then list installed hooks and skills once each, sorted by ID in UTF-8 byte order. Each entry must include id, version, the original hash, path and adapted (false if unchanged). Ask for missing data.'
-  : 'Si el proyecto usa agent-knowledge.json, registra primero en pieces la petición inicial con path: null (P-150, o P-142 o P-143 si se aplicó la guía directamente). Conserva la entrada que ya exista. Después registra los hooks y las skills instalados sin duplicados, por identificador en orden de bytes UTF-8. Cada entrada lleva id, version, hash del original, path y adapted (false si se usó sin cambios). Pide los datos que falten.';
+  ? 'If the project uses agent-knowledge.json, record the initial prompt first in pieces with path: null (P-142 when starting now). Keep the original entry if already recorded, even if it names another prompt. Then list installed hooks and skills once each, sorted by ID in UTF-8 byte order. Each entry must include id, version, the original hash, path and adapted (false if unchanged). Ask for missing data.'
+  : 'Si el proyecto usa agent-knowledge.json, registra primero en pieces la petición inicial con path: null (P-142 si empiezas ahora). Conserva la entrada que ya exista, aunque nombre otra petición. Después registra los hooks y las skills instalados sin duplicados, por identificador en orden de bytes UTF-8. Cada entrada lleva id, version, hash del original, path y adapted (false si se usó sin cambios). Pide los datos que falten.';
+
+// La guía del método va dentro de P-142, con su texto y su huella por idioma. Se entrega como una ficha propia.
+function guiaDelMetodo(p) {
+  const g = p?.guia?.[EN && p.guia.en ? 'en' : 'es'];
+  return g ? { id: p.id, tipo: 'guia', titulo: p.guia.titulo, version: p.version, origen: p.origen, estado: p.estado, procedencia: p.procedencia,
+    pasos: p.pasos, contenido: g.contenido, huella: g.huella, fichero: g.fichero, esGuia: true } : null;
+}
 
 function fichaPieza(p, c, ix) {
   const guia = tituloGuia(p, c);
   const l = [`# ${p.id} · ${guia || t(p.titulo)}`];
-  l.push(`Tipo: ${p.tipo}${p.papel && !guia && !(p.id === 'P-000' && ix.arranque?.id === 'P-150') ? ' (' + p.papel + ')' : ''} · versión ${p.version} · origen: ${p.origen} · estado: ${p.estado}`);
+  l.push(`Tipo: ${p.tipo}${p.papel && !guia && !(ix.arranque?.guia && p.papel !== 'inicial') && !(p.id === 'P-000' && ix.arranque?.id === 'P-150') ? ' (' + p.papel + ')' : ''} · versión ${p.version} · origen: ${p.origen} · estado: ${p.estado}`);
   if (p.alias && p.alias.length) l.push('Alias: ' + p.alias.join(', '));
   if (esAdr(p)) l.push(...fichaDecision(p));
   l.push('Procedencia: ' + procedencia(p, c));
   if (guia) l.push(EN ? 'This guide explains the method step by step. To get started, use P-150 (get arranque).' : 'Esta guía explica el método paso a paso. Para empezar, usa P-150 (get arranque).');
+  else if (p.esGuia) l.push(EN ? 'This guide gives the detail of each step. To get started, use P-142 (get arranque).' : 'Esta guía da el detalle de cada paso. Para empezar, usa P-142 (get arranque).');
   else if (p.descripcion) l.push('Descripción: ' + t(p.descripcion));
+  if (p.guia) l.push(EN ? 'Guide to the method: get guia-del-metodo.' : 'Guía del método: get guia-del-metodo.');
   if (p.grupo) l.push('Grupo: ' + (EN && p.grupoEn ? p.grupoEn : p.grupo));
   const caps = (p.capacidades || []).map((id) => `${id} ${ix.cap.has(id) ? t(ix.cap.get(id).nombre) : ''}`.trim());
   const prop = (p.capacidadesPropuestas || []).map((id) => `${id} ${ix.cap.has(id) ? t(ix.cap.get(id).nombre) : ''} [propuesta sin revisar]`.trim());
@@ -990,7 +999,7 @@ function fichaPieza(p, c, ix) {
   if (p.adapta) l.push('Adapta la pieza del libro: ' + p.adapta);
   if (p.versionAnterior) l.push(`Cambió desde la edición base (antes v${p.versionAnterior.version}).`);
   l.push('Huella: ' + p.huella + (p.fichero ? ' · fichero sugerido: ' + ficheroSugerido(p) : ''));
-  if (['P-150', 'P-142', 'P-143'].includes(p.id)) {
+  if (['P-150', 'P-142', 'P-143'].includes(p.id) && !p.esGuia) {
     l.push(REGISTRO);
     const general = c.id === 'general' ? c : c.base;
     if (general?.id === 'general' && versionSegura(general.version) && /^sha256:[0-9a-f]{64}$/.test(general.huella)) {
@@ -1084,13 +1093,20 @@ function resumenCatalogo(c, ix) {
     l.push(`Libro «${t(pr.libro.titulo)}», de ${pr.libro.autor}.` + (pr.libro.pagina ? ' Página: ' + t(pr.libro.pagina) : ''));
   }
   if (pr.compra && pr.compra.length) l.push('Dónde comprarlo: ' + pr.compra.map((x) => `${t(x.formato)}: ${x.url}`).join(' · '));
-  if (ix.arranque) l.push(`\nPetición de arranque: ${ix.arranque.id} (get arranque).` + (ix.arranque.id === 'P-150' ? ' Sirve para una aplicación nueva o existente.' : ''));
+  if (ix.arranque) l.push(`\nPetición de arranque: ${ix.arranque.id} (get arranque).` + (ix.arranque.id === 'P-150' || ix.arranque.guia ? ' Sirve para una aplicación nueva o existente.' : ''));
   return l.join('\n');
 }
 
 // Resuelve las mismas entradas en get y download, sin alterar el contenido ni su huella.
 function entrada(ix, clave) {
   const inicio = ix.arranque;
+  if (inicio?.guia) {
+    if (['arranque-existente', 'p-150', 'p-151'].includes(clave)) return { tipo: 'pieza', obj: inicio, aviso: EN
+      ? 'P-142 covers an empty folder, a project already under way and an existing application. If you began with another prompt, it carries on from what you have.'
+      : 'P-142 sirve para una carpeta vacía, un proyecto empezado y una aplicación que ya existe. Si empezaste con otra petición, sigue desde lo que tengas.' };
+    const guia = ['arranque-completo', 'guia-del-metodo'].includes(clave) ? guiaDelMetodo(inicio) : null;
+    if (guia) return { tipo: 'pieza', obj: guia };
+  }
   if (inicio?.id === 'P-150' && (clave === 'arranque-existente' || clave === 'p-151')) {
     return { tipo: 'pieza', obj: inicio, aviso: EN
       ? 'P-150 covers both cases. If the folder contains an application, the agent tests a copy.'
@@ -1362,6 +1378,11 @@ function textoNovedades(c, ix, desde0, piezas) {
     const h = ix.porClave.get(it.id.toLowerCase());
     const p = h && h.tipo === 'pieza' ? h.obj : null;
     if (!p) { lineas.push(EN ? `- ${it.id} is missing from this catalogue. Check with the administrator before using it again.` : `- ${it.id}: ya no está en el catálogo. Pregunta al administrador antes de seguir usándola.`); hay = true; continue; }
+    // La petición con la que empezó el proyecto sigue siendo válida aunque hoy se empiece con otra: se dice y no se pide nada.
+    if (p.guia && it.id !== p.id) {
+      lineas.push(EN ? `- ${it.id}: your project began with this prompt and it is still valid. To carry on, use ${p.id} (get arranque).` : `- ${it.id}: tu proyecto empezó con esta petición y sigue siendo válida. Para continuar, usa ${p.id} (get arranque).`);
+      continue;
+    }
     const adaptaciones = c.piezas.filter((q) => q.adapta === p.id && q.estado !== 'propuesta');
     const cambio = (it.hash && it.hash !== p.huella) || (it.version && it.version !== p.version);
     let s = EN ? `- ${p.id}: you have v${it.version || '?'}. ` : `- ${p.id}: tienes la v${it.version || '?'}; `;
@@ -1532,7 +1553,7 @@ const INSTRUCCIONES = [
   EN ? 'If agent-knowledge.json exists at the project root, call novedades with catalog, desde (version) and piezas (pieces) at the start of the session. Tell the user about any changes or mismatches.'
     : 'Si hay un agent-knowledge.json en la raíz, al empezar llama a novedades con catalog, desde (version) y piezas (pieces). Cuenta al usuario cualquier cambio o discrepancia.',
   REGISTRO,
-  EN ? 'To start or improve an application, use get arranque (P-150). P-142 and P-143 explain the method for new and existing applications. Use kit for the value map, model and viewer.' : 'Para empezar o mejorar una aplicación, usa get «arranque» (P-150). P-142 y P-143 explican el método paso a paso para una aplicación nueva y para una existente. Las descargas que piden las entrega la herramienta kit (que: valor, modelo o visor), con las mismas huellas que las de la web.',
+  EN ? 'To start or improve an application, use get arranque (P-142). Its guide (get guia-del-metodo) and P-143, the guide for applications that already exist, give the detail. Use kit for the value map, model and viewer.' : 'Para empezar o mejorar una aplicación, usa get «arranque» (P-142). Su guía (get «guia-del-metodo») y P-143, la guía para aplicaciones que ya existen, dan el detalle. Las descargas que piden las entrega la herramienta kit (que: valor, modelo o visor), con las mismas huellas que las de la web.',
   'Cuando una aplicación ya funcione, sobre todo si la acabas de construir, no des el trabajo por terminado: ofrece al usuario compararla con el mapa de valor (kit que: valor). Cuéntale qué tiene sin atender con ejemplos de su aplicación, pregúntale si quiere todo, una parte o nada, y haz solo lo que diga.',
   'Consúltalo cuando el usuario plantee un problema de ingeniería que pueda tener una pieza hecha (calidad, pruebas, seguridad, datos, procesos…). Empieza con search; usa get para la ficha y el contenido.',
   'Cuando pregunte qué le falta a su proyecto o a lo que acabas de construir, no busques solo los temas que ya se te ocurren: llama primero a get con «catalogo» para ver las dimensiones y la pregunta de cada una, recórrelas una a una contra el proyecto (get con el id de la dimensión enseña sus capacidades y sus huecos) y responde ordenado por dimensiones, empezando por las que más riesgo dejan sin cubrir.',

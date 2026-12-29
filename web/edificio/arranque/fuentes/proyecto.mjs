@@ -66,7 +66,7 @@ export const ARRANQUE = {
   siCondicion: NODOS.filter(n => n.condicion).map(n => ({
     rutas: { es: [n.ruta], en: [n.ruta] }, condicion: n.condicion
   })),
-  estadoAlTerminar: {"es":"Propósito, INT-0001, decisiones técnicas y términos están proposed: el agente no ratifica. Su número es contenido y no se compara. Hay al menos una entrada de bitácora y la primera entrada de pieces identifica la petición utilizada (P-150, o P-142 o P-143 si se aplicó directamente la guía).","en":"Purpose, INT-0001, technical decisions and terms are proposed: the agent does not ratify. Their number is content and is not compared. There is at least one logbook entry and the first entry in pieces identifies the prompt used (P-150, or P-142 or P-143 if the guide was used directly)."},
+  estadoAlTerminar: {"es":"Propósito, INT-0001, decisiones técnicas y términos están proposed: el agente no ratifica. Su número es contenido y no se compara. Hay al menos una entrada de bitácora y la primera entrada de pieces identifica la petición utilizada (P-142, o la que ya estuviera apuntada).","en":"Purpose, INT-0001, technical decisions and terms are proposed: the agent does not ratify. Their number is content and is not compared. There is at least one logbook entry and the first entry in pieces identifies the prompt used (P-142, or the one already recorded)."},
   vacias: [{"es":"specs/, cases/ y tests/protected/: solo su nota","en":"specs/, cases/ and tests/protected/: only their note"},{"es":"changes/: solo su nota y archive/ con su nota","en":"changes/: only its note and archive/ with its note"},{"es":"adr/: su nota y las decisiones técnicas que el agente propuso, todas proposed","en":"adr/: its note and the technical decisions the agent proposed, all proposed"}]
 };
 

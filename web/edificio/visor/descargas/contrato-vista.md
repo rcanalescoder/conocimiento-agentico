@@ -4,9 +4,9 @@ Borrador pendiente de aprobación (18 de diciembre de 2026). Es el formato del f
 
 ## Qué lee el extractor 3.0 / What the 3.0 extractor reads
 
-El extractor 3.0 lee los ficheros actuales de la carpeta, incluidos los cambios locales. Para revisar un commit, usa una copia limpia de ese commit. El registro es `agent-knowledge.json`. Si hay piezas, `pieces[0]` identifica la petición utilizada con `path: null`. Se empieza con P-150. También se admiten P-142 y P-143 cuando se usa directamente la guía para una aplicación nueva o existente. La entrada identifica el texto sin demostrar que se ejecutó.
+El extractor 3.0 lee los ficheros actuales de la carpeta, incluidos los cambios locales. Para revisar un commit, usa una copia limpia de ese commit. El registro es `agent-knowledge.json`. Si hay piezas, `pieces[0]` identifica la petición utilizada con `path: null`. Se empieza con P-142. También se admiten P-150 y P-143 en los proyectos que empezaron con ellas. La entrada identifica el texto sin demostrar que se ejecutó.
 
-The 3.0 extractor reads the current files, including local changes. To review a commit, use a clean copy of it. The record is `agent-knowledge.json`. If there are entries, `pieces[0]` identifies the prompt used, with `path: null`. Start with P-150. P-142 and P-143 are also accepted when the guide for a new or existing application is used directly. The entry identifies the text without proving that it was run.
+The 3.0 extractor reads the current files, including local changes. To review a commit, use a clean copy of it. The record is `agent-knowledge.json`. If there are entries, `pieces[0]` identifies the prompt used, with `path: null`. Start with P-142. P-150 and P-143 are also accepted in projects that began with them. The entry identifies the text without proving that it was run.
 
 ## Contrato anterior / Earlier contract
 

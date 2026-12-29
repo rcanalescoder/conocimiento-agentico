@@ -20,7 +20,7 @@ Puedes usarlo tal cual o como base para montar el catálogo de tu organización 
 
 ## Un ejemplo de lo que cambia
 
-Cuando pides una aplicación, el agente resuelve lo que has pedido, pero no siempre te avisa de lo que has olvidado: las copias de seguridad, los permisos o qué ocurre si dos personas corrigen el mismo dato. El catálogo reúne esas cuestiones en un [mapa de valor](https://hardment.com/conocimiento-agentico/mapa-de-activos.html?lang=es). La petición de inicio (`P-150`) hace que el agente lo compare con tu proyecto, te enseñe lo que falta y te pregunte si quieres completarlo.
+Cuando pides una aplicación, el agente resuelve lo que has pedido, pero no siempre te avisa de lo que has olvidado: las copias de seguridad, los permisos o qué ocurre si dos personas corrigen el mismo dato. El catálogo reúne esas cuestiones en un [mapa de valor](https://hardment.com/conocimiento-agentico/mapa-de-activos.html?lang=es). La petición de inicio (`P-142`) hace que el agente lo compare con tu proyecto, te enseñe lo que falta y te pregunte si quieres completarlo.
 
 Lo medimos con una aplicación para llevar los gastos de casa. Estos son los valores conseguidos, de 118 que se pueden comprobar en un proyecto:
 

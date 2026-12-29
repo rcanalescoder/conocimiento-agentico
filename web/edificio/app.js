@@ -54,7 +54,7 @@
     // ---------- datos ----------
     const CAPS = new Map(C.capacidades.map(c => [c.id, c]));
     const PZ = new Map(C.piezas.map(p => [p.id, p]));
-    const piezaInicio = PZ.get('P-150');
+    const piezaInicio = PZ.get('P-142');
     const ITER_EN = new Map((C.cambios || []).filter(x => x.iteracionEn).map(x => [x.iteracion, x.iteracionEn]));
     const GRUPOS_EN = new Map(C.piezas.filter(p => p.grupoEn).map(p => [p.grupo, p.grupoEn]));
     // Las frases de la petición de arranque: en inglés, su traducción si la hay.
@@ -82,7 +82,7 @@
       const id = (p.capacidades || [])[0] || (p.capacidadesPropuestas || [])[0];
       return id && CAPS.get(id) ? CAPS.get(id).dimension : null;
     };
-    const textoPieza = p => p.id === 'P-142' ? T('guideNew') : p.id === 'P-143' ? T('existingTitle') : p.id === 'P-000' ? T('bookPrompt') : tx(p.titulo) || p.id;
+    const textoPieza = p => p.id === 'P-143' ? T('existingTitle') : p.id === 'P-000' ? T('bookPrompt') : tx(p.titulo) || p.id;
     const propuesta = p => p.estado === 'propuesta';
     let soloPropio = false;
     // Las capacidades de una planta, en el orden en que se dibujan: con pieza, con propuesta y huecos.
@@ -540,7 +540,20 @@
       h('p', { class: 'glosario__de' }, solo ? T('glossaryFrom') : [T('glossaryTitle'), h('small', {}, ' · ', T('glossaryFrom'))]),
       h('dl', {}, GLOSARIO.filter(g => !solo || g[0] === solo).map(definicion)));
 
-    function tarjetaPeticion(p, abierta) {
+    const cajaPeticion = p => h('div', { class: 'caja-peticion' }, enFrases(cont(p)).map(f => h('span', { class: 'frase' }, f)));
+    // En una capacidad la pieza va lo primero. Si su texto es largo se ve el principio, y un botón enseña el resto.
+    function recortable(caja, texto) {
+      if (texto.split('\n').reduce((n, l) => n + Math.max(1, Math.ceil(l.length / 90)), 0) <= 16) return caja;
+      const boton = h('button', { type: 'button', class: 'enlace-boton enlace-boton--resto', 'aria-expanded': 'false' }, T('showWhole'));
+      caja.classList.add('caja-recortable'); caja.classList.add('a-medias');
+      boton.addEventListener('click', () => {
+        const entero = caja.classList.contains('a-medias');
+        caja.classList.toggle('a-medias', !entero);
+        boton.textContent = T(entero ? 'showStart' : 'showWhole'); boton.setAttribute('aria-expanded', String(entero));
+      });
+      return [caja, boton];
+    }
+    function tarjetaPeticion(p, abierta, enCapacidad) {
       const pg = p.procedencia && p.procedencia.pagina;
       return h('article', { class: 'pieza pieza--p' + (propuesta(p) ? ' pieza--propuesta' : '') },
         h('header', { class: 'pieza__cab' },
@@ -550,7 +563,7 @@
           botonCopiar(cont(p), T('copiedFull', { id: p.id, v: p.version }))),
         insignias(p),
         h('h4', { class: 'pieza__titulo' }, textoPieza(p)),
-        h('div', { class: 'caja-peticion' }, enFrases(cont(p)).map(f => h('span', { class: 'frase' }, f))),
+        enCapacidad ? recortable(cajaPeticion(p), cont(p)) : cajaPeticion(p),
         notaTraduccion(p),
         abierta ? [
           p.grupo ? h('p', { class: 'pieza__grupo' }, T('group'), ': ', grupoTx(p.grupo)) : null,
@@ -560,8 +573,8 @@
             h('p', { class: 'huella' }, T('fingerprint'), ' ', h('code', {}, String(p.huella).replace('sha256:', '').slice(0, 16) + '…'))) : null,
           cubre(p)] : null);
     }
-    function tarjetaSkill(p, abierta) {
-      let visible = !!abierta;
+    function tarjetaSkill(p, abierta, enCapacidad) {
+      let visible = !!abierta || !!enCapacidad;
       const pre = h('pre', { class: 'caja-skill' }, cont(p));
       pre.hidden = !visible;
       const boton = h('button', { type: 'button', class: 'enlace-boton', 'aria-expanded': String(visible) }, visible ? T('hideSkill') : T('showSkill'));
@@ -574,7 +587,7 @@
           botonCopiar(cont(p), T('copiedFull', { id: p.id, v: p.version }))),
         insignias(p),
         h('p', { class: 'pieza__desc' }, tx(p.descripcion)),
-        boton, pre, notaTraduccion(p),
+        enCapacidad ? recortable(pre, cont(p)) : [boton, pre], notaTraduccion(p),
         abierta ? [enlaceFicha(p), procedencia(p), relaciones(p), cubre(p), glosario('skill')] : null);
     }
     function configuracionHook(p) {
@@ -673,7 +686,7 @@
         abierta ? null : boton, cuerpo,
         abierta ? [procedencia(p), relaciones(p), cubre(p)] : null);
     }
-    const tarjeta = (p, abierta) => esADR(p) ? tarjetaADR(p, abierta) : p.tipo === 'skill' ? tarjetaSkill(p, abierta) : p.tipo === 'hook' ? tarjetaHook(p, abierta) : tarjetaPeticion(p, abierta);
+    const tarjeta = (p, abierta, enCapacidad) => esADR(p) ? tarjetaADR(p, abierta) : p.tipo === 'skill' ? tarjetaSkill(p, abierta, enCapacidad) : p.tipo === 'hook' ? tarjetaHook(p, abierta) : tarjetaPeticion(p, abierta, enCapacidad);
 
     // ---------- fichas ----------
     function migas(...partes) {
@@ -717,15 +730,21 @@
       h('header', { class: 'pieza__cab' }, h('span', { class: 'pieza__tipo' }, T('prompt')), h('span', { class: 'pieza__id' }, p.id),
         h('span', { class: 'pieza__meta' }, `${T('version')} ${p.version}`),
         botonCopiar(cont(p), T('copiedFull', { id: p.id, v: p.version }))));
-    // Las peticiones de entrada distintas de P-150 (la del libro y la guía para una aplicación nueva) tienen su propia ficha.
+    // La guía del método acompaña a la petición de inicio: se lee por pasos y se puede copiar entera.
+    const cabeceraGuia = () => {
+      const g = piezaInicio && piezaInicio.guia;
+      return g ? h('div', { class: 'pieza pieza--p' },
+        h('header', { class: 'pieza__cab' }, h('span', { class: 'pieza__tipo' }, tx(g.titulo)), h('span', { class: 'pieza__id' }, piezaInicio.id),
+          h('span', { class: 'pieza__meta' }, `${T('version')} ${piezaInicio.version}`),
+          botonCopiar(g[L].contenido, T('copiedGuide')))) : null;
+    };
+    // La petición del libro tiene su propia ficha, que lleva a la petición de inicio (P-142).
     function fichaEntrada(p) {
-      const guia = p.id === 'P-142' && VERJAS;
       return [
         migas({ t: `${p.id} · ${textoPieza(p)}` }),
         h('h2', {}, textoPieza(p)),
-        p.id === 'P-000' && PZ.has('P-142') ? h('p', {}, T('bookExtended'), ' ', enlace('p/P-142', textoPieza(PZ.get('P-142')))) : null,
-        piezaInicio ? h('p', {}, enlace('arranque', T('railStart'))) : null,
-        guia ? [cabeceraTexto(p), metodo()] : tarjeta(p, true)
+        piezaInicio ? h('p', { class: 'nota' }, p.id === 'P-000' ? [T('bookExtended'), ' '] : null, enlace('arranque', T('railStart'))) : null,
+        tarjeta(p, true)
       ];
     }
     function fichaExiste() {
@@ -869,6 +888,7 @@
       const [, texto, url] = x.match(/^\[([^\]]+)\]\((.+)\)$/);
       return h('a', { href: url === '#arranque' ? '#/arranque' : url }, texto);
     });
+    const enlacePieza = p => esArranque(p) ? h('a', { href: '#/arranque' }, T('startTitle')) : enlace(LETRA[p.tipo].toLowerCase() + '/' + p.id, `${p.id} · ${textoPieza(p)}`);
     function resumenGlosario(c, s) {
       const leer = window.conIdioma(casa.glosario, L) + '#' + c.id, r = s.recomendacion, p = r && r.pieza && PZ.get(r.pieza);
       const rel = (s.relacionadas || []).map(id => CAPS.get(id)).filter(Boolean);
@@ -876,7 +896,7 @@
         h('section', { class: 'res-ejemplo' }, h('h3', {}, h('span', {}, T('resExample')), ' ', conMarcas(s.ejemplo.titulo || '')),
           s.ejemplo.parrafos.map(x => h('p', {}, conMarcas(x))), s.ejemplo.codigo ? h('pre', {}, s.ejemplo.codigo) : null),
         r ? h('section', { class: 'res-consejo' }, h('h3', {}, h('span', {}, T('resAdvice')), ' ', conMarcas(r.titulo)), h('p', {}, conMarcas(r.texto)),
-          p ? h('p', { class: 'res-pieza' }, esArranque(p) ? h('a', { href: '#/arranque' }, T('startTitle')) : enlace(LETRA[p.tipo].toLowerCase() + '/' + p.id, `${p.id} · ${textoPieza(p)}`)) : null) : null,
+          p ? h('p', { class: 'res-pieza' }, enlacePieza(p)) : null) : null,
         h('section', { class: 'res-mas' },
           s.mas.length ? [h('h3', {}, T('resMore')), h('ul', {}, s.mas.slice(0, 5).map(x => h('li', {}, h('a', { href: leer }, conMarcas(x)))))] : null,
           h('p', {}, h('a', { class: 'al-glosario', href: leer }, T('readGlossary')))),
@@ -890,6 +910,11 @@
       const marcos = (lista, clave) => ((c.marcos && c.marcos[clave]) || []).map(x => lista.find(m => m.codigo === x)).filter(Boolean);
       const sw = marcos(C.marcos.swebok, 'swebok'), iso = marcos(C.marcos.iso25010, 'iso25010');
       const agentica = !!(c.marcos && c.marcos.agentico), s = resumenDe(c);
+      const recomendada = s && s.recomendacion && s.recomendacion.pieza && PZ.get(s.recomendacion.pieza);
+      const deArranque = enArranque(c) ? h('div', { class: 'en-arranque' },
+        h('p', {}, h('span', { class: 'mu mu--arranque' }), h('strong', {}, T('coveredByStart'))),
+        c.arranque.map(i => h('blockquote', { class: c.deVerjas ? 'es-verja' : null }, FRASES[i - 1])),
+        h('a', { href: '#/arranque' }, T('startTitle'))) : null;
       return [
         migas(cabDim(d), { t: tx(c.nombre) }),
         h('p', { class: 'ficha__kicker', color: d.color }, (T('types')[c.tipo] || c.tipo), ' · ', tx(d.nombre)),
@@ -898,16 +923,15 @@
           soloArr ? h('span', { class: 'insignia insignia--cap-arranque' }, T('capStartOnly')) : h('span', { class: 'insignia insignia--cap-' + e }, T('capStates')[e]),
           c.origen === 'equipo' ? h('span', { class: 'insignia insignia--equipo' }, T('origins').equipo) : null),
         s ? h('p', { class: 'que' }, conMarcas(s.definicion)) : c.que ? h('p', { class: 'que' }, tx(c.que)) : null,
-        s ? resumenGlosario(c, s) : enGlosario(c) ? h('p', {}, h('a', { class: 'al-glosario', href: window.conIdioma(casa.glosario, L) + '#' + c.id }, T('readGlossary'))) : null,
         !s && c.que && c.queEstado === 'sin-revisar' ? h('p', { class: 'nota' }, T('queUnreviewed')) : null,
-        enArranque(c) ? h('div', { class: 'en-arranque' },
-          h('p', {}, h('span', { class: 'mu mu--arranque' }), h('strong', {}, T('coveredByStart'))),
-          c.arranque.map(i => h('blockquote', { class: c.deVerjas ? 'es-verja' : null }, FRASES[i - 1])),
-          h('a', { href: '#/arranque' }, T('startTitle'))) : null,
-        k.length ? [h('h3', {}, T('pieces')), k.map(p => tarjeta(p))]
-          : q.length ? null : soloArr ? h('p', { class: 'nota nota--arranque' }, T('noPieceStart')) : enGlosario(c) ? null : h('p', { class: 'nota nota--hueco' }, ES_EQUIPO ? T('noPieceTeam') : T('noPiece')),
+        // La pieza va antes que la explicación: es lo que se viene a buscar. Si no hay, se dice aquí mismo.
+        soloArr ? [deArranque, h('p', { class: 'nota nota--arranque' }, T('noPieceStart'))] : null,
+        k.length ? [h('h3', {}, T('pieces')), k.map(p => tarjeta(p, false, true))]
+          : q.length || soloArr ? null : h('p', { class: 'nota nota--hueco' }, ES_EQUIPO ? T('noPieceTeam') : T('noPiece'), recomendada ? [' ', T('noPieceAdvice'), ' ', enlacePieza(recomendada), '.'] : null),
         q.length ? [h('h3', { class: 'titulo-propuesta' }, T('proposedHead')), h('p', { class: 'nota' }, T('proposedNote')),
-          q.map(p => h('div', { class: 'propuesta' }, h('p', { class: 'propuesta__etiqueta' }, T('proposedLink')), tarjeta(p)))] : null,
+          q.map(p => h('div', { class: 'propuesta' }, h('p', { class: 'propuesta__etiqueta' }, T('proposedLink')), tarjeta(p, false, true)))] : null,
+        s ? resumenGlosario(c, s) : enGlosario(c) ? h('p', {}, h('a', { class: 'al-glosario', href: window.conIdioma(casa.glosario, L) + '#' + c.id }, T('readGlossary'))) : null,
+        soloArr ? null : deArranque,
         // «agentico» es una marca aparte de SWEBOK: casi todas las capacidades que la llevan tienen también su área
         // SWEBOK. «No tiene sitio en SWEBOK» solo se dice cuando de verdad no tiene ninguna.
         sw.length || iso.length || agentica ? [h('h3', {}, T('profession')),
@@ -976,7 +1000,7 @@
       }
       return lineas.filter(l => l.length).map(l => h('span', { class: 'linea' }, l.map(([de, x]) => h('span', { class: de ? 'es-verja' : 'es-base' }, x))));
     }
-    // P-150 es la única petición de inicio. P-142 y P-143 se leen por pasos.
+    // P-142 es la única petición de inicio. Su guía del método y P-143 se leen por pasos.
     const enlacePaquete = () => h('a', { href: '/conocimiento-agentico/descargas.html?lang=' + L + '#mapa' }, T('mapKit'));
     function peticionInicio() {
       const p = piezaInicio;
@@ -1044,6 +1068,7 @@
         h('p', { class: 'inicial__pie' }, aLaPagina()),
         h('p', { class: 'ir-arranque__pista' }, T('startPageHint')),
         textoArranque(),
+        cabeceraGuia(),
         metodo()
       ];
     }
@@ -1121,7 +1146,7 @@
     }
     function busca(q) {
       if (!String(q || '').trim()) return null;
-      if (piezaInicio && /^p-151$/i.test(q.trim())) return { caps: [], piezas: [piezaInicio.id], aviso: true };
+      if (piezaInicio && /^p-15[01]$/i.test(q.trim())) return { caps: [], piezas: [piezaInicio.id], aviso: true };
       const r = globalThis.buscarEnCatalogo(C_BUSCA, q, { limite: 60 });
       return { caps: r.capacidades.map(x => x.id), piezas: r.piezas.map(x => x.id) };
     }
@@ -1160,7 +1185,7 @@
         const real = resuelve(CAPS, ALIAS_CAP, id);
         if (real) { if (real !== id) normaliza('c/' + real); return { tipo: 'cap', id: real, dim: CAPS.get(real).dimension }; }
       }
-      if (t === 'ya-existe' || /^p-151$/i.test(t) || /^p-151$/i.test(id)) {
+      if (t === 'ya-existe' || /^p-15[01]$/i.test(t) || /^p-15[01]$/i.test(id)) {
         normaliza('arranque');
         return { tipo: 'arranque', aviso: true };
       }
@@ -1169,7 +1194,7 @@
         const pz = real && PZ.get(real);
         if (pz && pz.id === 'P-143') return { tipo: 'existe' };
         if (pz && esArranque(pz)) {
-          // P-150 se lee y se copia arriba en la página de inicio; las demás, en su propia ficha.
+          // P-142 se lee y se copia arriba en la página de inicio; la del libro, en su propia ficha.
           if (pz === piezaInicio) { normaliza('arranque'); return { tipo: 'arranque' }; }
           if (real !== id || t !== 'p') normaliza('p/' + real);
           return { tipo: 'entrada', id: real };
@@ -1203,7 +1228,7 @@
       else if (ruta.tipo === 'piezas') contenido = fichaPiezas();
       else if (ruta.tipo === 'cambios') contenido = fichaCambios();
       else { contenido = fichaPortada(); firmaPortada = [L, activa(), enDespiece(), soloPropio].join('|'); }
-      document.documentElement.setAttribute('data-ancha', (ruta.tipo === 'arranque' || ruta.tipo === 'existe' || ruta.id === 'P-142' && ruta.tipo === 'entrada') && VERJAS ? 'si' : 'no');
+      document.documentElement.setAttribute('data-ancha', (ruta.tipo === 'arranque' || ruta.tipo === 'existe') && VERJAS ? 'si' : 'no');
       const f = ponFicha(contenido);
 
       let res = resaltadosDe(r);

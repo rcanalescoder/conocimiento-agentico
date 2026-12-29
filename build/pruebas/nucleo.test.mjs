@@ -276,11 +276,11 @@ test('los cuatro ZIP enseñan el mismo registro 3.0 con las huellas de su edici�
       assert.equal(registro.catalog, 'https://hardment.com/conocimiento-agentico/catalogo.json');
       assert.equal(registro.version, general.version);
       assert.equal(registro['catalog-hash'], general.huella);
-      assert.deepEqual(registro.pieces.map(p => p.id), ['P-150', 'S-aclarar']);
+      assert.deepEqual(registro.pieces.map(p => p.id), ['P-142', 'S-aclarar']);
       for (const pieza of registro.pieces) {
         const original = general.piezas.find(p => p.id === pieza.id);
         const nombre = idioma === 'es' ? 'aclarar' : 'clarify';
-        const ruta = pieza.id === 'P-150' ? null : `.claude/skills/${nombre}/SKILL.md`;
+        const ruta = pieza.id === 'P-142' ? null : `.claude/skills/${nombre}/SKILL.md`;
         assert.deepEqual(pieza, { id: original.id, version: original.version, hash: original.huella, path: ruta, adapted: false });
       }
     }
@@ -289,10 +289,11 @@ test('los cuatro ZIP enseñan el mismo registro 3.0 con las huellas de su edici�
 
 test('el paquete conserva una sola petición de inicio y los destinos que fija el esquema', t => {
   const indice = componer(leerCapa(path.join(AQUI, '../../catalog'), 'libro'), null, { id: 'general' });
-  const inicio = indice.piezas.find(p => p.id === 'P-150');
-  assert.ok(inicio.alias.includes('P-151'));
-  assert.ok(!indice.piezas.some(p => p.id === 'P-151'));
+  const inicio = indice.piezas.find(p => p.id === 'P-142');
+  assert.deepEqual(inicio.alias, ['P-150', 'P-151']);
+  assert.ok(!indice.piezas.some(p => inicio.alias.includes(p.id)));
   assert.equal(huellaDe(Buffer.from(inicio.contenido)), inicio.huella);
+  for (const L of ['es', 'en']) assert.equal(huellaDe(Buffer.from(inicio.guia[L].contenido)), inicio.guia[L].huella);
   const { templates } = JSON.parse(indice.metodo.esquema.contenido);
   for (const p of indice.metodo.plantillas) {
     const nombre = path.basename(p.es.fichero);
@@ -302,15 +303,16 @@ test('el paquete conserva una sola petición de inicio y los destinos que fija e
   t.after(() => fs.rmSync(dir, { recursive: true, force: true }));
   const zip = path.join(dir, 'catalogo.zip');
   fs.writeFileSync(zip, salidas(indice)['catalogo.zip']);
-  for (const f of ['LEEME.md', 'AGENTS.md', inicio.fichero]) {
+  for (const f of ['LEEME.md', 'AGENTS.md', inicio.fichero, inicio.guia.es.fichero]) {
     const r = spawnSync('unzip', ['-p', zip, f], { encoding: 'utf8' });
     if (r.error?.code === 'ENOENT') return t.skip('No está disponible unzip');
     assert.equal(r.status, 0, r.stderr);
     if (f === inicio.fichero) assert.equal(r.stdout, inicio.contenido);
+    else if (f === inicio.guia.es.fichero) assert.equal(r.stdout, inicio.guia.es.contenido);
     else {
       for (const ruta of [inicio.fichero, 'docs/templates/', 'docs/glossary.md', 'tests/protected-tests.yaml'])
         assert.ok(r.stdout.includes(ruta), f + ' → ' + ruta);
-      assert.doesNotMatch(r.stdout, /P-151|docs\/plantillas|glosario\.md|dientes\.yaml/);
+      assert.doesNotMatch(r.stdout, /P-15[01]|docs\/plantillas|glosario\.md|dientes\.yaml/);
     }
   }
 });

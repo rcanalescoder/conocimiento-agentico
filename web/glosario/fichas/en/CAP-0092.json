@@ -31,7 +31,7 @@
       "titulo": "Start with a notebook in the root",
       "texto": "Ask the agent to keep a notebook with the date, your words and what is decided in each change, and to note separately, as an assumption, whatever it decides on its own.",
       "pieza": "P-019",
-      "aparte": "P-019 records where to resume work in another session. P-142 explains how to keep a record of changes in `logbook.md`. To build or improve an application, use the [starter prompt (P-150)](#arranque)."
+      "aparte": "P-019 records where to resume work in another session. The guide to the method explains how to keep a record of changes in `logbook.md`. To start or carry on with an application, use the [starter prompt (P-142)](#arranque)."
     },
     {
       "titulo": "Note the attempt before running it",
@@ -57,5 +57,5 @@
     }
   ],
   "libro": "Chapters 2, 9, 18 and 20 and appendix B, pages 39, 200, 335, 341, 350 and 425 (Spanish edition).",
-  "huella": "b4036c784212f919"
+  "huella": "c7f41846579abb11"
 }
