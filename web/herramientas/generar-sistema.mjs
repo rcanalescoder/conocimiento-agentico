@@ -482,7 +482,7 @@ ${el('p', 'Las peticiones están en castellano, como el libro. Las descargas tra
 ${el('h2', 'Un repositorio de conocimiento para tu equipo', 'A knowledge repository for your team', 'id="solucion-t"')}
 <div class="inicio-explicacion"><div>${el('p', 'Un repositorio de conocimiento es un sitio único donde un equipo guarda lo que ya sabe hacer bien, para no descubrirlo otra vez en cada proyecto. Este guarda lo que hace falta para desarrollar con agentes. Cada <strong>capacidad</strong> es algo que una aplicación de verdad necesita además de funcionar; cada <strong>pieza</strong> (una petición que copias, una skill, un hook) la cubre. Y lo consultan igual las personas, en la web, y los agentes, por MCP.', 'A knowledge repository is a single place where a team keeps what it already knows how to do well, so it does not have to rediscover it in every project. This one keeps what you need to build with agents. Each <strong>capability</strong> is something a real application needs besides working; each <strong>piece</strong> (a prompt you copy, a skill, a hook) covers it. Both people and agents consult it: people through the website and agents through MCP.', 'class="texto"')}
 ${guarda({ esquema: fotograma('esquema-completo', 'Esquema completo del sistema, del vídeo: dos programadores con sus agentes, las tres formas de entrar al catálogo (consultar, descargar y usarlo por MCP), lo que guarda y cómo cambia, de la propuesta a la versión nueva.', 'Full diagram of the system, from the video: two developers with their agents, the three ways into the catalogue (browse, download and use it over MCP), what it holds and how it changes, from proposal to new version.', 'El sistema entero en un plano del vídeo. Arriba, por dónde se entra y qué guarda el catálogo; abajo, cómo cambia: una mejora local se propone, el administrador la revisa y sale una versión nueva.', 'The whole system in one frame from the video. At the top, the ways in and what the catalogue holds; at the bottom, how it changes: a local improvement is proposed, the administrator reviews it and a new version comes out.') })}
-${el('p', `La edición general reúne ${CG.piezas.length} piezas. Hay ${TOTALES.peticiones} peticiones (incluidas la de inicio y las de consulta), ${CG.cifras.skills} skills y ${CG.cifras.hooks} hooks. Las 13 decisiones de arquitectura se consultan aparte. El edificio cuenta por separado las peticiones para tareas concretas.`, `The general edition contains ${CG.piezas.length} pieces. There are ${TOTALES.peticiones} prompts (including the starter prompt and reference material), ${CG.cifras.skills} skills and ${CG.cifras.hooks} hooks. The 13 architecture decisions are listed separately. The building counts prompts for individual tasks separately.`)}
+${el('p', `La edición general reúne ${CG.piezas.length} piezas. Hay ${TOTALES.peticiones} peticiones (incluidas la de inicio y las de consulta), ${CG.cifras.skills} skills y ${CG.cifras.hooks} hooks. Las 12 decisiones de arquitectura se consultan aparte. El edificio cuenta por separado las peticiones para tareas concretas.`, `The general edition contains ${CG.piezas.length} pieces. There are ${TOTALES.peticiones} prompts (including the starter prompt and reference material), ${CG.cifras.skills} skills and ${CG.cifras.hooks} hooks. The 12 architecture decisions are listed separately. The building counts prompts for individual tasks separately.`)}
 </div>
 ${G.esquema}
 </div>
@@ -1230,19 +1230,19 @@ ${g('Escaneo de secretos', 'Secret scan', 'Una revisión automática que busca c
   const fila = (v, vEn, et, etEn, pasa, pasaEn, estrena, estrenaEn) => `<tr><td>${el('span', v, vEn)}</td><td>${el('span', et, etEn)}</td><td>${el('span', pasa, pasaEn)}</td><td>${el('span', estrena, estrenaEn)}</td></tr>`;
   const V = Object.fromEntries(EYV.videos.map(v => [v.id, v]));
   const g = V.gastos;
-  // El primero es el vídeo corto, que se reproduce en la portada de hardMent. Solo hay versión en castellano.
-  const INSISTIR = 'https://hardment.com/#insistir', alt = ['Portada del vídeo: tu agente te entrega una aplicación que funciona. Es solo la planta baja.', 'Title card of the video, in Spanish: your agent delivers an application that works. That is only the ground floor.'];
+  // El primero es el vídeo corto, que se reproduce en la portada de hardMent. Cada idioma abre su portada, con su versión.
+  const INSISTIR = 'https://hardment.com/', INSISTIR_EN = 'https://hardment.com/en/', alt = ['Portada del vídeo: tu agente te entrega una aplicación que funciona. Es solo la planta baja.', 'Title card of the video: your agent hands you an app that works. It’s only the ground floor.'];
   const body = `
 <section class="seccion video" id="primero" aria-labelledby="primero-t">
 <div class="envoltorio video__rejilla">
 <div class="video__texto">
-${el('p', 'Empieza por este vídeo · 2 min 22 s', 'Start with this video · 2 min 22 s · in Spanish', 'class="kicker"')}
+${el('p', 'Empieza por este vídeo · 2 min 14 s', 'Start with this video · 2 min 27 s', 'class="kicker"')}
 ${el('h1', 'Cuando insistes, la aplicación mejora', 'Keep asking and the app gets better', 'id="primero-t"')}
 ${el('p', 'Tu agente te entrega una aplicación que funciona, pero le faltan cosas que no sabes que tienes que pedir. El vídeo cuenta cómo encontrarlas con el mapa de valor y qué pasa cuando sigues pidiendo.', 'Your agent delivers an application that works, but it lacks things you do not know you should ask for. The video shows how to find them with the value map and what happens when you keep asking.')}
-<p class="caso-destacado__acciones"><a class="boton boton--principal" href="${INSISTIR}" rel="noopener">${el('span', 'Ver el vídeo', 'Watch the video')}</a> <a class="boton" href="caso.html#valor-medido">${el('span', 'Ver el ejemplo completo', 'See the full example')}</a></p>
+<p class="caso-destacado__acciones"><a class="boton boton--principal" href="${INSISTIR}" data-destino-en="${INSISTIR_EN}" rel="noopener">${el('span', 'Ver el vídeo', 'Watch the video')}</a> <a class="boton" href="caso.html#valor-medido">${el('span', 'Ver el ejemplo completo', 'See the full example')}</a></p>
 </div>
 <figure class="video__marco">
-<div class="video__pantalla"><img src="recursos/video-insistir-es.webp" width="1280" height="720" decoding="async" alt="${alt[0]}" ${lab(alt[0], alt[1])}><a class="video__play" href="${INSISTIR}" rel="noopener" tabindex="-1" aria-hidden="true"><span class="video__boton"><span class="video__icono">▶</span>${el('span', 'Ver el vídeo · 2 min', 'Watch the video · 2 min', 'class="video__rotulo"')}</span></a></div>
+<div class="video__pantalla"><img src="recursos/video-insistir-es.webp" data-src-en="recursos/video-insistir-en.webp" width="1280" height="720" decoding="async" alt="${alt[0]}" ${lab(alt[0], alt[1])}><a class="video__play" href="${INSISTIR}" data-destino-en="${INSISTIR_EN}" rel="noopener" tabindex="-1" aria-hidden="true"><span class="video__boton"><span class="video__icono">▶</span>${el('span', 'Ver el vídeo · 2 min', 'Watch the video · 2 min', 'class="video__rotulo"')}</span></a></div>
 <figcaption>${el('span', 'Locución sintética a partir de la voz autorizada de Roberto Canales Mora.', 'Synthetic narration using Roberto Canales Mora\'s voice, with his permission.')}</figcaption>
 </figure>
 </div>
@@ -1260,7 +1260,7 @@ ${el('h2', 'Más vídeos para entender el sistema', 'More videos to understand t
 ${['gobierno', 'claude-code', 'preparado'].map(k => tarjetaVideo(V[k])).join('\n')}
 </ul>
 ${el('p', 'Los vídeos del libro son otra serie, y esa sí está publicada. Cada uno tiene detrás un ejercicio real publicado, y el tercero es la aplicación de gastos pedida «a pelo» y pedida con método: el antecedente directo de esta historia.', 'The book\'s videos are a different series, and that one is published. Each has a real published exercise behind it, and the third compares asking for the expenses app with a bare prompt and asking for it with a method: the direct precursor to this story.', 'class="texto"')}
-<p><a class="boton boton--principal" href="https://hardment.com/sdd-videos.html" ${EXT}>${el('span', 'Ver los nueve vídeos del libro', 'Watch all nine book videos')}</a></p>
+<p><a class="boton boton--principal" href="https://hardment.com/sdd-videos.html" data-destino-en="https://hardment.com/en/sdd-videos.html" ${EXT}>${el('span', 'Ver todos los vídeos del libro', 'Watch all the book videos')}</a></p>
 </div>
 </section>
 
@@ -1305,7 +1305,7 @@ function medidaDeValor() {
   const dos = (o, i, total) => barra('claude', o.claude[i], total) + barra('codex', o.codex[i], total);
   const paso = (i, t, te, d, de) => `<li>${el('h3', t, te)}${el('p', d, de)}<div class="medidas">${dos(v.agentes, i, v.total)}</div></li>`;
   const pasos = `<ol class="valor-pasos">
-${paso(0, 'Con una petición ingenua', 'With a naive request', 'Pides la aplicación y confías en que el agente acierte. Funciona, pero casi nada de lo que no pediste está resuelto.', 'You ask for the app and trust the agent to get it right. It works, but almost nothing you left unmentioned has been dealt with.')}
+${paso(0, 'Sin el catálogo', 'Without the catalogue', 'Pides la aplicación y confías en que el agente acierte. Funciona, pero casi nada de lo que no pediste está resuelto.', 'You ask for the app and trust the agent to get it right. It works, but almost nothing you left unmentioned has been dealt with.')}
 ${paso(1, 'Con el catálogo', 'With the catalogue', 'El agente te enseña el mapa de valor, te pregunta si quieres completarlo y trabaja sobre lo que falta.', 'The agent shows you the value map, asks whether you want to complete it and works on what is missing.')}
 ${paso(2, 'Si además insiste un revisor', 'When a reviewer insists too', 'El revisor vuelve a mirar el resultado, señala lo que sigue pendiente y el agente continúa.', 'The reviewer looks at the result again, points out what is still outstanding and the agent carries on.')}
 </ol>
@@ -1330,7 +1330,7 @@ ${el('p', `Es una sola prueba por agente, hecha con la edición ${v.edicion}. En
 
 function ejemploDeValor() {
   const { v, barra, dos, pasos } = medidaDeValor();
-  const MOMENTOS = [['Petición ingenua', 'Naive request'], ['Con el catálogo', 'With the catalogue'], ['Si insiste un revisor', 'When a reviewer insists']];
+  const MOMENTOS = [['Sin el catálogo', 'Without the catalogue'], ['Con el catálogo', 'With the catalogue'], ['Si insiste un revisor', 'When a reviewer insists']];
   return `<section class="seccion" id="valor-medido" aria-labelledby="valor-medido-t">
 <div class="envoltorio">
 ${el('p', 'Un ejemplo medido', 'A measured example', 'class="kicker"')}
@@ -1350,7 +1350,7 @@ ${el('h3', 'Un cambio que notas al usarla', 'A change you notice when using it')
 ${el('h3', 'En qué plantas del mapa mejora', 'Which floors of the map improve', 'id="valor-plantas-t"')}
 <div class="valor-plantas" role="region" tabindex="0" aria-labelledby="valor-plantas-t">
 <table>
-<thead><tr><th scope="col">${el('span', 'Planta', 'Floor')}</th><th scope="col">${el('span', 'Petición ingenua', 'Naive request')}</th><th scope="col">${el('span', 'Con el catálogo', 'With the catalogue')}</th><th scope="col">${el('span', 'Si insiste un revisor', 'When a reviewer insists')}</th></tr></thead>
+<thead><tr><th scope="col">${el('span', 'Planta', 'Floor')}</th><th scope="col">${el('span', 'Sin el catálogo', 'Without the catalogue')}</th><th scope="col">${el('span', 'Con el catálogo', 'With the catalogue')}</th><th scope="col">${el('span', 'Si insiste un revisor', 'When a reviewer insists')}</th></tr></thead>
 <tbody>
 ${v.plantas.map(p => `<tr><th scope="row">${el('span', `${p.es} <small>(${p.total})</small>`, `${p.en} <small>(${p.total})</small>`)}</th>${[0, 1, 2].map(i => `<td>${el('span', MOMENTOS[i][0], MOMENTOS[i][1], 'class="valor-momento" aria-hidden="true"')}${dos(p, i, p.total)}</td>`).join('')}</tr>`).join('\n')}
 </tbody>
@@ -1366,7 +1366,7 @@ ${v.faltan.map(f => `<li>${el('span', f.es, f.en)}<span class="medidas">${barra(
 
 ${el('h3', 'Lo que cuesta y hasta dónde llega la prueba', 'What it costs and how far the trial goes')}
 <div class="valor-parrafos">
-${el('p', 'La mejora lleva tiempo. Claude tardó 4 minutos y gastó 0,85 dólares en la versión de la petición ingenua. Con el catálogo trabajó 31 minutos y gastó 3,64 dólares; la revisión siguiente llevó 79 minutos y 5,92 dólares. Codex tardó 2, 16 y 45 minutos, y no informa del coste.', 'The improvement takes time. Claude took 4 minutes and spent 0.85 dollars on the version from the naive request. With the catalogue it worked for 31 minutes and spent 3.64 dollars; the next review took 79 minutes and 5.92 dollars. Codex took 2, 16 and 45 minutes, and does not report the cost.', 'class="texto"')}
+${el('p', 'La mejora lleva tiempo. Claude tardó 4 minutos y gastó 0,85 dólares en la versión sin el catálogo. Con el catálogo trabajó 31 minutos y gastó 3,64 dólares; la revisión siguiente llevó 79 minutos y 5,92 dólares. Codex tardó 2, 16 y 45 minutos, y no informa del coste.', 'The improvement takes time. Claude took 4 minutes and spent 0.85 dollars on the version without the catalogue. With the catalogue it worked for 31 minutes and spent 3.64 dollars; the next review took 79 minutes and 5.92 dollars. Codex took 2, 16 and 45 minutes, and does not report the cost.', 'class="texto"')}
 ${el('p', `Es una prueba de diciembre de 2026 con la edición ${v.edicion} del catálogo y una sola ejecución por agente. En la última comprobación, los revisores disponían de más información que en la anterior, así que no toda esa subida se debe a la revisión. Tómala como una señal de lo que puede pasar, no como una garantía para tu proyecto.`, `This is a trial from December 2026 with edition ${v.edicion} of the catalogue and a single run per agent. In the final check, the reviewers had more information than in the previous one, so the review does not account for all of that rise. Take it as a sign of what can happen, not as a guarantee for your project.`, 'class="texto"')}
 ${el('p', `La edición 1.0.32 se midió después con Claude Code, en tres aplicaciones más: una de gastos, una de préstamos y una de reservas. Sin el catálogo se entregaron entre 8 y 14 valores de 118, aunque se contestó a todas las preguntas del agente y se le insistió tres veces en que terminara. Con el catálogo, contestando a sus preguntas y con los hooks encendidos, fueron entre 37 y 46. Allí, cuando dos revisiones no coincidían, decidía una tercera, así que esas cifras no se pueden comparar una a una con las de esta página. La petición de inicio de esta edición no se ha medido.`, `Edition 1.0.32 was measured later with Claude Code, on three more applications: one for expenses, one for loans and one for bookings. Without the catalogue, between 8 and 14 of the 118 values were delivered, even though all the agent's questions were answered and it was told three times to finish. With the catalogue, with its questions answered and the hooks switched on, there were between 37 and 46. In that trial a third review decided whenever two disagreed, so those figures cannot be compared one by one with the ones on this page. The starter prompt in this edition has not been measured.`, 'class="texto"')}
 </div>

@@ -73,6 +73,7 @@
     if (L === 'en') {
       $$('img[data-src-en]').forEach(i => { i.src = i.getAttribute('data-src-en'); });
       $$('source[data-srcset-en]').forEach(f => { f.srcset = f.getAttribute('data-srcset-en'); });
+      $$('a[data-destino-en]').forEach(a => { a.setAttribute('href', a.getAttribute('data-destino-en')); });
     }
     // Los enlaces a otras páginas (de esta pieza o de las otras) llevan el idioma actual. En el HTML ya tienen su destino
     // en castellano, sin parámetros, así que sin JavaScript se sale igualmente. Va después de escribir los textos,
